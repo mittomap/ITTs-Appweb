@@ -49,7 +49,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'`. Mở nhiều thẻ: thẻ kia ghi thì dữ liệu nhận ngay, màn gom lại vẽ một lần (`veLai`, đợi 150 ms); kiểm `hai-the-test.js` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`); đã đăng nhập thì bé ẩn, chỉ hiện khi có lời cần nhắn (`DISPLAY.beAn`, docs/10 mục 73, test `be-an-test.js`) |
-| `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
+| `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, luôn bật, học viên không có công tắc; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `doc-chon.js` | Đọc đáp án khi bấm chọn trong màn học: `A.docChon.cau(phần, câu)` trả câu này đọc gì, lúc nào; công tắc `CongTacDoc` (`next/man/nen/chung.tsx`); admin › Quy tắc học (`docChon`...`docAm`), trình soạn khóa (`doc` của phần). Luyện tập, Thi thử không gọi. Kiểm: `scripts/doc-chon-test.js`. Chi tiết docs/02 |
 | `titles.js`, `streak.js` | Danh hiệu (có Chia sẻ ảnh), lịch chuỗi ngày (lửa đỏ, khung số màu `--ac` chữ trắng, không có nút chia sẻ), khối 7 ngày ở Tiến độ |
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
@@ -65,7 +65,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
-| Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thanh dưới "Thêm", hộp Liên hệ trung tâm (nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |

@@ -431,7 +431,7 @@ profile.contactSeed | số | 1 là đã điền sẵn liên hệ mẫu
 profile.examRes | object | Kết quả thi học viên tự báo
 profile.examRes.d | chữ, ngày | Của ngày thi nào
 profile.examRes.r | chữ | ok đậu, no chưa đậu
-profile.mute | đúng/sai | Học viên tắt tiếng báo đúng, sai
+profile.mute | đúng/sai | Không còn dùng (từ 31/12/2026): trước đây là học viên tắt tiếng báo đúng, sai
 profile.docOff | đúng/sai | Học viên tắt đọc đáp án khi bấm chọn
 profile.targetScore | chữ | Điểm mục tiêu của bản cũ, chỉ còn đọc
 course | chữ | Khóa đang học

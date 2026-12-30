@@ -331,7 +331,6 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
         </div>
         {ky ? CH.map((c) => <DongChang key={c.id} M={M} c={c} trong={trong} />) : trong}
         <div className="flex flex-col gap-3 px-4 py-3.5 [border-top:1px_solid_var(--line)]">
-          <Html h={A.tiengSw()} />
           <CongTacDoc xong={M.veBai} />
           {khach ? null : (
             <button className="switch" role="switch" data-act="unlockall" aria-checked={moHet} title="Mở khóa toàn bộ các bài và phần" onClick={M.batMoHet}>

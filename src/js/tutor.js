@@ -1,4 +1,4 @@
-/* Bạn đồng hành nổi góc dưới bên phải. Khách: bé đứng sẵn. Đã đăng nhập: bé ẩn, chỉ hiện khi có lời cần nhắn rồi ẩn lại (anh 30/12/2026, DISPLAY.beAn); muốn hỏi thì mở hộp Trợ giúp (A.helpSheet).
+/* Bạn đồng hành nổi góc dưới bên phải. Khách: bé đứng sẵn. Đã đăng nhập: bé ẩn, chỉ hiện khi có lời cần nhắn rồi ẩn lại (anh 30/12/2026, DISPLAY.beAn); muốn hỏi thì mở hộp Liên hệ trung tâm (A.helpSheet).
    Bấm bé là mở Trợ lý bé (assist.js). Tắt trợ lý trong admin thì bé quay về mở Hỏi Mentor như trước */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
@@ -23,7 +23,7 @@
     const v = A.curView && A.curView(), page = (v && v.title) || document.title.replace(/\s*[·|–-].*$/, '');
     A.mentorAsk({ where: A.mq.tx('fabWhere', { page }), title: A.mq.tx('fabTitle') });
   };
-  A.hoiBe = ask; A.hoiBeCo = asOn; /* hộp Trợ giúp (hub.js) mở cùng một chỗ */
+  A.hoiBe = ask; A.hoiBeCo = asOn; /* hộp Liên hệ trung tâm (hub.js) mở cùng một chỗ */
   function draw() {
     el.innerHTML = `${bubbleHidden() && !force ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
       <button class="tutor-cam [&_svg]:w-15.5 [&_svg]:h-15.5" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() && A.assistFill ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;

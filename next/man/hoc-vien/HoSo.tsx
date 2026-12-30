@@ -386,7 +386,6 @@ function HoSo() {
           </Muc>
           <Muc id="giao-dien" ve="gear" ten="pfLook">
             <MauNhan />
-            <Html h={A.tiengSw()} />
             <CongTacDoc />
           </Muc>
           <LienHe />

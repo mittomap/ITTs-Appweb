@@ -57,7 +57,7 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
         <div className="flex-1 min-w-0">
           <div className="eyebrow flex items-center gap-2 text-ac">
             <i className="w-2 h-2 rounded-full bg-ac flex-none" aria-hidden="true" />
-            {T('eyebrow')}
+            <span>{T('eyebrow')}</span>
           </div>
           <h2 style={{ fontSize: 24 }}>{T('title')}</h2>
           <p className={'muted' + (mo ? ' mq-gon' : '')}>{C().intro || ''}</p>

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4edb0ce1e6c00a11 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4b430353e6688576 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -5640,7 +5640,7 @@
     ["gxGet1", "Mọi chặng {goi}", "{kythi} có {so} chặng, từ {tu} tới {den}."],
     ["gxGet2", "Đề luyện, đề thi thử", "Đủ các phần, có bấm giờ."],
     ["gxGet3", "Sổ câu sai", "Câu nào sai, app gom lại cho bạn ôn."],
-    ["gxGet4", "Bé kèm từng câu", "Bí chỗ nào, mở Trợ giúp để hỏi bé."]
+    ["gxGet4", "Bé kèm từng câu", "Bí chỗ nào thì hỏi bé ngay trên app."]
   ];
   function HocPhiGom({ ex }) {
     const L4 = A.pathOf(ex).map((id) => A.findCourse(id)).filter((c) => !!c && !c.altOf), RG = L4.map((c) => A.stageRange(c).split(" → ")).filter((x) => x.length === 2), V = { kythi: ex, so: L4.length, tu: RG.length ? RG[0][0] : "", den: RG.length ? RG[RG.length - 1][1] : "" };

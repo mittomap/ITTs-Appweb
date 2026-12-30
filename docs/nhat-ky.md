@@ -4,6 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Tiếng báo đúng, sai luôn bật**, bỏ công tắc ở mục lục bài học và Hồ sơ (Team academic yêu cầu). docs/02 mục Tiếng báo đúng, sai.
+- [app] **Nút dấu hỏi trên thanh trên cùng thành nút Liên hệ trung tâm** (Team academic yêu cầu): có chữ, Zalo và hotline đứng đầu hộp. docs/02 mục cuối, docs/10 mục 73.
 - [app] [web] **Thẻ lật từ vựng: xám khi chưa lật, cả thẻ xanh lá khi đã lật** (Team academic yêu cầu), bỏ nền hồng theo bé; Sổ tay của tôi và thẻ học thử trên web cùng kiểu. docs/10 mục 82.
 - [app] **Thẻ Học thử miễn phí ở Trang chủ làm lại theo kiểu thẻ OLMS** (Team academic gửi mẫu): biểu tượng, tên, một câu mô tả có số đề đang mở, chân thẻ có mũi tên. Người hết hạn thấy cùng kiểu ở khối Bạn vẫn làm được. docs/10 mục 80.
 - [app] **Đích của mọi con đường là logo trung tâm** thay lá cờ (anh yêu cầu): Trang chủ, Lộ trình, Khóa học, Tiến độ. docs/10 mục 74.

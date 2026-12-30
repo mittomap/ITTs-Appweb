@@ -454,7 +454,7 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 | Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang bài học được. |
 | Trượt, cuộn trang hoặc bấm ra ngoài khi tour đang chạy (14/12/2026) | Trang bị khóa: chặn cuộn bằng chuột, chạm, phím (PageUp/Down, Home/End, mũi tên lên xuống, Space) và kéo thanh cuộn (lệch là kéo về chỗ cũ); lớp phủ chặn mọi cú bấm ngoài thẻ lời. Chỉ tour tự cuộn tới chỗ cần chỉ. Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay không trượt theo hiệu ứng, rồi cuộn lại cho chỗ được chỉ nằm gọn. Thẻ lời trên điện thoại cao quá màn hình thì cuộn trong thẻ. Đóng tour là mở khóa. Áp dụng cho mọi tour dùng bộ máy `tour.js`: tour học viên, màn chọn bé, tour quản trị, nút Chỉ tôi làm. |
 | Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
-| Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở bằng nút dấu hỏi). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
+| Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở ở Liên hệ trung tâm › Xem hướng dẫn). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
 | Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |
 | Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Dâu, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
 | Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |
@@ -480,7 +480,7 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 - **Trang mới cần tour riêng:** thêm vào `A.TOUR_PAGES` (tên, `re` đường dẫn, `go` link xem thử) và thêm bước có `page` tương ứng.
 - **Dạng câu hỏi / loại phần mới:** thêm mẹo `kind:<mã>` / `part:<mã>` trong admin › Hướng dẫn học viên › Mẹo lần đầu.
 - **Dạng phần mới trong đề thi thử** (kiểu `type` mới trong `secs[].parts[]`): thêm vào hàm `howOf` trong `tour.js` (đổi kiểu phần sang mã `de:…`) và thêm mẹo `de:<mã>`. Smoke test gom mã `de:` của mọi đề trong `A.MOCKS` và báo nếu thiếu mẹo; đồng thời kiểm tra màn trước giờ thi của đề 1 (VSTEP), đề 5 (A2) và APTIS B1 có đủ số dạng.
-- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút dấu hỏi, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
+- **Kiểm tra:** `scripts/smoke-test.js` mở từng trang có tour ở 1280px và 390px, báo bước thiếu chỗ chỉ, kiểm tra nút Xem hướng dẫn, Esc, và đủ mẹo cho mọi dạng câu, loại phần.
 - **Xem thử như học viên mới:** nút Xem thử trong admin, hoặc link `?tour=<trang>` (`home`, `course`, `lesson`, `practice`, `mock`, `1` = trang đang mở) và `?hints=lai` (xóa mẹo đã xem). Bộ test tự động không tự chạy tour trừ khi có `?tour`.
 
 ## 12. Hướng dẫn trang quản trị: giữ đồng bộ khi sửa admin

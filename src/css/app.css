@@ -1746,8 +1746,8 @@ body.tour-on .tutor-bubble,body.tour-on #adm-fab{display:none}
 /* Điện thoại nhỏ: thu gọn các nút trên thanh trên cùng để đủ chỗ cho nút hướng dẫn, không nút nào bị cắt icon */
 @media (max-width:440px){.topbar{gap:8px;padding-left:12px;padding-right:12px}.topbar .stats{gap:5px;flex:none}
   .topbar .chip-stat{height:36px;padding:0 8px;gap:3px;font-size:13px}.topbar .chip-stat svg{width:16px;height:16px}
-  .topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:34px;padding:0;justify-content:center}}
-@media (max-width:359px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand-logo img{height:38px;margin-block:-4px}.topbar .stats{gap:4px}.topbar .chip-stat{padding:0 6px}.topbar .chip-help,.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:32px}}
+  .topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:34px;padding:0;justify-content:center}}
+@media (max-width:359px){.topbar{gap:6px;padding-left:10px;padding-right:10px}.topbar .brand-logo img{height:38px;margin-block:-4px}.topbar .stats{gap:4px}.topbar .chip-stat{padding:0 6px}.topbar .chip-cart,.topbar .stats>a.chip-stat[href="#/ho-so"]{width:32px}}
 /* Mẹo lần đầu theo dạng câu / loại phần (A.hintSay) và nút dấu hỏi xem lại cách làm (A.hintBtn) */
 .hint-say{flex-wrap:wrap;animation:pop .3s}
 .hint-say p{flex:1 1 220px;background:var(--acT);border-color:color-mix(in srgb,var(--ac) 30%,var(--line))}
@@ -2966,7 +2966,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .sn-done summary::-webkit-details-marker{display:none}.sn-done summary b{flex:1}.sn-done summary svg{flex:none;color:var(--ink2)}.sn-done[open] summary svg:last-child{transform:rotate(90deg)}
 .sn-done summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px}.sn-done .sn-read{margin-top:10px;font-size:16px}
 
-/* Lối đi chung (views/hub.js, 22/12/2026): hàng bấm được trong hộp Trợ giúp, hộp Thêm, trang Bài thầy giao; thanh chọn sổ câu sai */
+/* Lối đi chung (views/hub.js, 22/12/2026): hàng bấm được trong hộp Liên hệ trung tâm, hộp Thêm, trang Bài thầy giao; thanh chọn sổ câu sai */
 .hb-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:12px;background:var(--soft2);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .hb-row>svg{flex:none;color:var(--mute)}.hb-tx{flex:1;min-width:0;display:flex;flex-direction:column}.hb-row .hb-tx b{color:var(--ink);display:flex;align-items:center;gap:8px;font-size:15px}.hb-tx small{color:var(--mute);font-size:13px;line-height:1.4}
 @media (hover:hover){.hb-row:hover{background:var(--soft)}}
@@ -4285,6 +4285,10 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .lt-the{--lt:var(--tvL)}.lt-ic{color:var(--tvL)}.lt-nhan{background:color-mix(in srgb,var(--tvL) 11%,var(--card));color:color-mix(in srgb,var(--tvL) 86%,#000)}.lt-ghi{color:color-mix(in srgb,var(--tvL) 48%,#000)}
 .lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
 .lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
+/* Nút Liên hệ trên thanh bài học: luôn chữ ngắn để không lấn việc học; màn hẹp thì chữ nhỏ dưới biểu tượng, Liên hệ và Sổ tay cùng dáng, không đẩy thanh thành hai hàng */
+.l-top .chip-help .lh-d{display:none}.l-top .chip-help .lh-n{display:inline}
+@media (max-width:899px){.l-top .chip-help.chip-help{flex-direction:column;justify-content:center;gap:2px;height:44px;min-width:50px;padding:0 6px;border-radius:12px;font-size:11px;line-height:1.1}.l-top .chip-help svg{width:16px;height:16px}}
+@media (min-width:641px) and (max-width:899px){.l-top .l-notes{flex-direction:column;gap:2px;min-width:50px;min-height:44px;padding:4px 6px;line-height:1.1}.l-top .l-notes>span{font-size:11px;white-space:nowrap}}
 /* Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi mẫu; docs/10 mục 83): chỉ trong trang này, đổi biến màu nhấn nên nút, nhãn, tab, ô đang chọn cùng đổi */
 .mq-xanh{--ac:#1D4ED8;--acD:#1E40AF;--acT:#DEE9FF;--acI:#1E3A8A}
 .mq-xanh .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:none}
@@ -4295,3 +4299,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .mq-xanh .mq-off>summary{color:var(--acI)}
 .mq-xanh .mq-z-stage,.mq-xanh .mq-zheld{--bac:var(--ac)}
 .mq-xanh .mq-rc-id b{color:var(--ink)}
+@media (min-width:760px) and (max-width:859px){.g-top .stats:has(.chip-cart) .chip-help span{display:none}} /* mở bán lại: khách ở máy tính bảng có thêm nút giỏ, Liên hệ thu về biểu tượng */
+/* Khách ở máy tính: Liên hệ có chữ cạnh nút fanpage nên menu canh giữa khoảng còn lại, không để nút đè lên mục cuối. Máy tính bảng: Liên hệ chỉ còn chữ, các nút sát lại */
+@media (min-width:1100px){.topbar.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}}
+@media (min-width:760px) and (max-width:899px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tnav .g-tn{padding-inline:6px;font-size:14px}.g-top .stats{gap:5px}.g-top .stats>:is(.chip-help,.chip-fb){padding-inline:9px}.g-top .chip-help svg,.g-top .chip-login svg{display:none}}

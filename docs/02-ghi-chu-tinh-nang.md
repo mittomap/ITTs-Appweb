@@ -60,7 +60,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 - **Sổ câu sai:** ba sổ (Bài học, Luyện tập, Thi thử) chung một hàng thẻ, câu nhiều ý hiện từng ý.
 - **Bài thầy giao:** `#/bai-giao` gom bài của mọi buổi kèm trạng thái và điểm.
 - **Luyện tập:** xem lại bài đã nộp (`…/ket-qua`); giữ kỳ thi đang chọn giữa Luyện tập, Thi thử, Tiến độ. Bài trong bài học thoát giữa chừng không mất câu đã làm.
-- **Điện thoại:** thanh dưới có "Thêm"; dấu hỏi mở bảng trợ giúp.
+- **Điện thoại:** thanh dưới có "Thêm"; nút Liên hệ trung tâm trên cùng mở hộp liên hệ, hướng dẫn.
 - **Admin:** "Đang chờ xử lý" đầu Tổng quan, Đơn chuyển khoản nằm ở Việc cần xử lý, tìm theo tên, số điện thoại, mã đơn, giá tháng ở đầu Bảng giá, nút "Xuất bản n" ở mọi trang. **Cổng Mentor:** gọn trên điện thoại.
 - **Màn hai cột** (docs/10 mục 42): bài đọc dính theo khi cuộn ở bài học, Luyện tập, Thi thử, xem lại bài; điện thoại có thẻ Bài đọc / Câu hỏi nhớ chỗ (`rl.js`, `app.css`).
 - **Khung cao hơn màn hình** (`src/js/cuon.js`, docs/10 mục 42): còn chữ thì đáy mờ dần và có dòng "Xem tiếp bên dưới" (chữ sửa ở admin › Chữ trên app, `cuonTiep`); cột bài đọc cao vừa phần màn còn thấy (`--cao`); cột tạm tính, kết quả, học phí trượt tới lộ đáy rồi mới dính (`--dinh`); chọn đáp án thì bài đọc giữ chỗ đang đọc.
@@ -528,12 +528,12 @@ Nguyên tắc: mỗi đoạn chữ phải hợp với người đọc thật (h�
 
 ## Tour hướng dẫn, chọn bé lần đầu, mẹo theo dạng bài (13/12/2026)
 
-- **Từ 22/12/2026: chỉ tour Trang chủ tự chạy, 4 bước, một lần cho mỗi tài khoản.** "Để sau" hay nút đóng là đóng hẳn. `itts-tour-state` đồng bộ theo tài khoản (`dong-bo.js`) nên máy thứ hai không chạy lại. Tour các trang khác, các bước `on: false` chỉ mở bằng nút dấu hỏi.
-- **Tour chính (Trang chủ, bản 13/12, 8 bước):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Dâu). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, Nhà tiên tri (tỷ lệ đậu), các khu của app (cả menu một bước), chuỗi ngày, nhắn Tutor, nút dấu hỏi. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
-- **Tour ngắn từng trang (2–3 bước, mở bằng nút dấu hỏi):** Khóa học (danh sách bài học, tab thông tin, Sổ câu sai), Trong bài học (thẻ tiến trình, danh sách bài học/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
+- **Từ 22/12/2026: chỉ tour Trang chủ tự chạy, 4 bước, một lần cho mỗi tài khoản.** "Để sau" hay nút đóng là đóng hẳn. `itts-tour-state` đồng bộ theo tài khoản (`dong-bo.js`) nên máy thứ hai không chạy lại. Tour các trang khác, các bước `on: false` chỉ mở ở Liên hệ trung tâm › Xem hướng dẫn.
+- **Tour chính (Trang chủ, bản 13/12, 8 bước):** mở đầu bằng **màn chọn bé**: 3 bé tự giới thiệu đúng tính cách (câu `pitch` trong `BUDDIES`), bấm bé nào là áp ngay tên, màu nhấn và giọng của bé đó để xem thử; nút “Chọn Bé …” hoặc “Để sau” (giữ bé đang chọn, mặc định Bé Dâu). Bé được chọn dẫn tiếp: Học tiếp, Việc hôm nay, Nhà tiên tri (tỷ lệ đậu), các khu của app (cả menu một bước), chuỗi ngày, nhắn Tutor, nút Liên hệ trung tâm. Lý do rút từ 14 còn 7 bước: học viên mới chỉ nhớ vài chỗ chính, chi tiết từng khu để dành lúc lần đầu mở khu đó.
+- **Tour ngắn từng trang (2–3 bước, mở ở Liên hệ trung tâm › Xem hướng dẫn):** Khóa học (danh sách bài học, tab thông tin, Sổ câu sai), Trong bài học (thẻ tiến trình, danh sách bài học/phần, Sổ tay), Luyện tập (Luyện nhanh 5 phút, điểm mạnh yếu, Bộ đếm), Thi thử (luật thi như thật, Sổ câu sai).
 - **Mẹo lần đầu theo dạng bài:** lần đầu gặp một dạng câu hỏi (20 question template + Flashcard, Lý thuyết, Lời thoại, Gõ đáp án, Luyện nói, Luyện viết) hoặc một loại phần học (Vocabulary, Noticing, Grammar, Practice, luyện dạng đề, Nghe, Đọc, Viết, Nói, Chữa lỗi, Chiến lược), bé nói 1–2 câu cách làm ngay trên câu đó, thay câu cổ vũ thường lệ, có nút “Đã hiểu”. Không che màn hình. Nút dấu hỏi cạnh nhãn dạng câu (bài học và đề luyện) mở lại mẹo bất cứ lúc nào.
 - **Cách làm đề thi thử (13/12/2026):** màn trước giờ thi (cả VSTEP và A2/APTIS) có khối **Cách làm từng dạng câu**, tự liệt kê đúng các dạng có trong đề đó (Chọn đáp án, Nghe rồi chọn, Đọc bài rồi chọn, Điền từ vào đoạn văn, Nối với thông báo, Điền thông tin, Viết câu từ gợi ý, Viết bài, Nói), mỗi dạng 1 câu cách thao tác; các luật thi cũ gom dưới tiêu đề **Lưu ý khi thi**. Đang thi, nút dấu hỏi trên thanh đề (cạnh đồng hồ) mở lại cách làm của phần đang làm. Không có mẹo tự bật lên giữa giờ thi để khỏi làm phân tâm. Lời sửa trong admin › Mẹo lần đầu, mã `de:…`.
-- **Xem lại:** nút dấu hỏi trên thanh trên cùng (và trên thanh bài học) mở tour của trang đang xem; trang không có tour riêng thì mở tour chính.
+- **Xem lại:** nút Liên hệ trung tâm trên thanh trên cùng (và trên thanh bài học) › Xem hướng dẫn mở tour của trang đang xem; trang không có tour riêng thì mở tour chính.
 - **Mọi kích thước, trợ năng:** như bản đầu: thẻ cạnh chỗ chỉ trên màn rộng, sát mép trên/dưới trên điện thoại, tự cuộn (cả khung cuộn riêng như danh sách bài học), Esc, phím mũi tên, giữ focus trong thẻ, tôn trọng giảm chuyển động. Pháo giấy chỉ ở cuối tour chính.
 - **Admin › nhóm “Hướng dẫn học viên”:** *Tour học viên* (mỗi bước: Trang, Chỉ vào chọn từ danh sách tên dễ hiểu, Tiêu đề, Lời, Biểu cảm, Đang dùng; nút mũi tên lên, xuống để đổi thứ tự; nút **Xem thử** từng trang mở app và chạy ngay tour đó bằng bản nháp), *Mẹo lần đầu* (nút **Xem thử mẹo**), *Màn chọn bé lần đầu* (dẫn tới ô Câu tự giới thiệu của từng bé). Không phải nhập mã kỹ thuật nào.
 - **Chỉ vào để thêm bước:** bật “Sửa trực tiếp tại giao diện” trên app, ở trang có tour bấm **Thêm bước tour** (nút nổi), rê chuột hoặc chạm thấy khung sáng, bấm vào chỗ muốn giới thiệu (chỗ quá nhỏ thì bấm “Chọn khung lớn hơn”), gõ tiêu đề, lời, chọn đứng sau bước nào, **Lưu và xem thử**. Bước lưu vào bản nháp như mọi chỗ sửa trực tiếp, xuất bản trong trang quản trị thì học viên mới thấy.
@@ -647,14 +647,14 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Sổ tay hướng dẫn bằng ảnh: đã bỏ (30/12/2026)
 
-- Anh yêu cầu xóa toàn bộ mã. Đã gỡ mục menu, dòng trong Trợ giúp, trang `#/so-tay`, bản in `huong-dan/`, mục Sổ tay bằng ảnh trong admin (cả cuốn học viên và cuốn quản trị), ảnh chụp, bộ chụp ảnh. Các mục cũ hơn trong file này còn nhắc "Sổ tay bằng ảnh" là ghi chép lúc đó.
+- Anh yêu cầu xóa toàn bộ mã. Đã gỡ mục menu, dòng trong hộp Trợ giúp (nay là Liên hệ trung tâm), trang `#/so-tay`, bản in `huong-dan/`, mục Sổ tay bằng ảnh trong admin (cả cuốn học viên và cuốn quản trị), ảnh chụp, bộ chụp ảnh. Các mục cũ hơn trong file này còn nhắc "Sổ tay bằng ảnh" là ghi chép lúc đó.
 - **Link cũ** (`/so-tay/...`, `/huong-dan/`, trong admin `#/so-tay`): app về Trang chủ, admin về Hướng dẫn sử dụng. Bản nháp, bản xuất bản cũ còn phần này vẫn mở được, phần thừa tự bỏ (`src/js/content.js`).
 - **Cách dùng từng trang** nay do trợ lý bé trả lời, trước đây bé đọc từ Sổ tay: 34 câu mã `hd-...` ở `ASSIST.faq` (`src/js/data/assist.js`), sửa ở admin › Thư viện kiến thức trợ lý, nhóm Cách dùng app.
 - Vẫn còn, là thứ khác: Sổ tay từ vựng, Sổ tay của bài học, Sổ câu sai, Sổ tay công việc trong admin.
 
 ## Tiếng báo đúng, sai (23/12/2026)
 - Chấm xong một câu thì app kêu: đúng là hai nốt đi lên, sai là hai nốt đi xuống, đúng một phần là hai nốt ngang. Máy đang để im lặng thì app cũng im. Có ở bài học, từng câu trong video TOEIC, Luyện tập không bấm giờ, Luyện nhanh, Sổ câu sai, các module, ô thử của khách. Thi thử và bài kiểm tra trình độ không kêu.
-- Học viên tắt ở cuối mục lục bài học hoặc Hồ sơ › Giao diện. Admin › Quy tắc học: tắt cả app, chỉnh to nhỏ.
+- Luôn bật sẵn cho mọi học viên, không có công tắc (Team academic 31/12/2026: "mặc định có tiếng đúng sai không cần tab chọn"); người từng tắt cũng có tiếng lại, `profile.mute` cũ không còn được đọc. Admin › Quy tắc học: tắt cả app, chỉnh to nhỏ.
 - **File:** `src/js/tieng.js`, kiểm bằng `scripts/tieng-test.js`.
 
 ## Đọc đáp án khi bấm chọn (29/12/2026)
@@ -776,7 +776,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
 - **Màu ô đang chọn ở form tư vấn (31/12/2026):** mục tiêu xanh dương, trình độ tím, thời gian xanh lá (`DISPLAY.tvMau`, sửa ở admin › Cỡ hiển thị; `A.applyTvMau`). Luật: docs/10 mục 77. Thẻ lộ trình cạnh câu hỏi (máy tính): thẻ trắng, vòng số hồng đậm dần, mỗi chặng một ô (`TheLoTrinh` ở `HoiLoTrinh.tsx`, mục 78).
-- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67. Menu trang quản trị và Cổng Mentor có bộ màu riêng, 15 ô (`navMauQt`, `A.mauMucQt`); mục con có biểu tượng riêng, màu theo nhóm. Hộp Trợ giúp: mỗi dòng một màu.
+- **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67. Menu trang quản trị và Cổng Mentor có bộ màu riêng, 15 ô (`navMauQt`, `A.mauMucQt`); mục con có biểu tượng riêng, màu theo nhóm. Hộp Liên hệ trung tâm: mỗi dòng một màu.
 - **Trang quản trị, Cổng Mentor tự lấy bản mới (31/12/2026):** hỏi `version.json` lúc mở, lúc sang trang khác, lúc quay lại tab; có bản mới thì tải lại đúng trang đang xem. Còn thay đổi chưa lưu, đang gõ, đang mở hộp thoại, Mentor đang trực thì không tải (`banMoi` ở `src/admin/admin.js`).
 - Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
 
@@ -1290,7 +1290,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 
 ## Trợ lý bé (22/12/2026)
 
-- Khách bấm bé ở góc dưới, học viên mở Trợ giúp › Hỏi bé (từ 30/12/2026) thì mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
+- Khách bấm bé ở góc dưới, học viên mở Liên hệ trung tâm › Hỏi bé (từ 30/12/2026) thì mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Bé nhớ kỳ thi, đầu ra đang nói; nút ghi rõ và mở đúng kỳ thi, chưa rõ thì hỏi lại. Mở xong bé báo "Mình vừa mở trang học phí TOEIC, bạn tham khảo nhé" theo giọng bé đang chọn, kèm 1 đến 2 câu nên hỏi tiếp; điện thoại thì khung chat thu lại, câu báo ở bong bóng cạnh bé.
 - Câu bé báo sau khi bấm nút theo đúng điều đã xảy ra (28/12/2026): vừa mở, đang ở sẵn, app đưa sang trang khác, phần đang khóa, cần đăng nhập, mạng yếu, chưa mở được. Sửa ở admin, thẻ Chữ & gợi ý.
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
@@ -1502,7 +1502,7 @@ File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài ki�
 - Mọi tin viết sẵn để dán vào Zalo là lời học viên tự nhắn: lời chào, câu hỏi chính, một đoạn kể ngắn, câu nhờ. Không nhãn ("Quan tâm:", "Mình đã chọn:"), không gạch đầu dòng, không "Xem tại", không mũi tên. Vẫn đủ kỳ thi, mức cần đạt, trình độ, giờ học, ngày thi, chặng, gói, giá mà học viên đã chọn.
 - App: `A.zaloMsg(chủ đề, câu, { ask, quote, end })` trong `account.js` ghép câu. Mỗi phần tử là một mệnh đề viết thường; bắt đầu bằng "+" là vế nối vào câu trước. `ask` thay câu "mình muốn hỏi về ..."; `quote` là lời học viên tự gõ, để nguyên; `end` là câu nhờ riêng.
 - Chữ sửa trong admin: Cài đặt › Tư vấn (`zaloHi`, `zaloAsk`, `zaloEnd`) và các ô "Tin Zalo viết sẵn: ..." (`zs*`, `zm*`, `zo*`, `erZalo*`). Bỏ `zaloMsg`, `zaloMine`, `zaloSug`.
-- Chỗ dùng: kết quả lộ trình và học phí của khách, Tư vấn lộ trình, đăng ký lớp, hộp Mua thêm, đặt mua, đơn chuyển khoản, quên mật khẩu, phản ánh lỗi bài, đăng ký thi, Mentor trả lời trễ, hộp Trợ giúp, trợ lý bé.
+- Chỗ dùng: kết quả lộ trình và học phí của khách, Tư vấn lộ trình, đăng ký lớp, hộp Mua thêm, đặt mua, đơn chuyển khoản, quên mật khẩu, phản ánh lỗi bài, đăng ký thi, Mentor trả lời trễ, hộp Liên hệ trung tâm, trợ lý bé.
 - Tốc độ học: chọn Bình thường, Nhanh thì tin kể tốc độ (`zmPace`); Cấp tốc là lớp có giáo viên thì tin hỏi lịch lớp (`zsCls`, `zmCls`, `zmClsAsk`).
 - Web làm cùng cách: `zlJoin` trong `site.js`, chữ `leadPop.zl*`.
 - Kiểm: `node scripts/tin-nhan-test.js` (`IN=1` in hết tin ra đọc).
@@ -1967,8 +1967,8 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - Đã đăng nhập (học viên, dùng thử, quản trị): không còn nút tròn ở góc dưới, trên điện thoại thanh dưới không chừa chỗ cho bé nữa. Khách giữ như cũ.
 - Bé tự hiện kèm lời nhắn khoảng 8 giây rồi ẩn: sai liền mấy câu, đúng liền, xong bài, làm vội, dạng câu đang yếu, khóa sắp hết hạn hoặc đã hết hạn, lâu chưa học, và câu báo sau khi trợ lý mở giúp một trang (điện thoại). Lời chào, lời tán gẫu theo trang, theo giờ thì không hiện nữa.
 - Đang làm bài thì bé chỉ nói chuyện của bài; lời hạn khóa, lâu chưa học để dành cho trang sau. Điện thoại không tự nhắn lúc vừa mở app (như trước, `greetPhone`); hạn khóa vẫn có thẻ báo ở Trang chủ. Bấm × chỉ đóng lời đang hiện.
-- Hỏi bé: nút Trợ giúp trên thanh trên, mục Hỏi bé đứng đầu; điện thoại còn có Thêm › Trợ giúp.
-- Bỏ bước tour "Cần hỏi gì thì bấm vào mình"; bước Trợ giúp đã nói cách hỏi bé.
+- Hỏi bé: nút Liên hệ trung tâm trên thanh trên, mục Hỏi bé; điện thoại còn có Thêm › Liên hệ trung tâm.
+- Bỏ bước tour "Cần hỏi gì thì bấm vào mình"; bước Liên hệ trung tâm đã nói cách hỏi bé.
 - Admin › Cỡ hiển thị: `beAn` (tắt thì bé đứng sẵn như trước). Dữ liệu: thêm khóa `beAn` trong nội dung `DISPLAY`, không thêm bảng, cột.
 - Mã: `tutor.js` (`an`, `can`), `hub.js` (`helpSheet`), `.tutor-fab.an-be` ở `app.css`. Kiểm: `node scripts/be-an-test.js`.
 
@@ -1983,3 +1983,10 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - **Đổi bé** ở Hồ sơ, mục Bạn đồng hành. Chữ sửa ở admin › Chữ trên app (`thc*`).
 - **Vá kèm:** học hết chặng cuối thì app từng mời học lại chính chặng đó ở tốc độ khác từ Bài 1; nay chuyển sang kỳ thi còn lại, hết cả thì mời thi thử (`A.myCourse`). Nút phụ không còn mời bài cuối của kỳ thi đã học xong.
 - **Kiểm:** `node scripts/the-chang-test.js` (11 tình trạng, 4 cỡ màn), smoke-test tự gọi.
+
+## Nút Liên hệ trung tâm trên thanh trên cùng (31/12/2026, Team academic: "thay cái nút chấm hỏi là 1 nút liên hệ trung tâm để dễ nhận biết")
+
+- Thay nút dấu hỏi ở mọi trang và trong bài học: biểu tượng điện thoại kèm chữ "Liên hệ trung tâm". Khách, trong bài học và màn dưới 1100px ghi "Liên hệ". Trong bài học ở màn hẹp, chữ nhỏ nằm dưới biểu tượng như nút Sổ tay.
+- Hộp mở ra xếp: Nhắn Zalo, Gọi hotline, Hỏi Mentor (đã đăng nhập), Hỏi bé, Xem hướng dẫn. Hộp Thêm trên điện thoại có dòng cùng tên.
+- Chữ sửa ở admin › Chữ trên app: `hbHelpT` (chữ đủ, tiêu đề hộp), `hbHelpN` (chữ ngắn), `hbHelpS`, tin Zalo soạn sẵn `hbZaloTopic`, `hbZaloEnd`. Số điện thoại, Zalo ở Thông tin trung tâm. Dữ liệu: thêm khóa chữ `hbHelpN` trong `UI_TEXT`, không thêm bảng, cột.
+- Mã: `A.tourBtn` (`tour.js`), `A.helpSheet` (`views/hub.js`). Trang quản trị, Cổng Mentor vẫn dùng nút Hướng dẫn riêng. Kiểm: `node scripts/be-an-test.js`.
