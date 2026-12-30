@@ -83,7 +83,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     /* 3. Số tháng: ít nhất đủ học xong hoặc tới ngày thi, nhiều nhất phủ tới ngày thi (dời thi thì phủ ngày mới); 5 lên 6 vì 6 tháng rẻ hơn */
     if (N && !r.lop) { const g = ca.goiCon, lo = thang((ca.ngay ? Math.min(ca.ngay, N.xong) : N.xong) - g), xa = ca.ngay || N.xong + 14; let hi = Math.max(lo, thang(xa - g + (ca.ngay && ca.ngay - N.xong >= 14 ? 3 : 6)) /* xong sớm từ 2 tuần thì không mua thêm tháng vì vài ngày (ca 13: 276 ngày là 9 tháng) */, M.thieu ? thang(N.xong + 20 - g) : 0); if (hi === 5) hi = 6; if (r.mua < lo || r.mua > hi) loi.push(`số tháng: app ${r.mua}, hợp lý ${lo} đến ${hi}`); }
     /* 4. Hướng đi phải có trong lời khuyên */
-    const CO = { gio: [/(học|lên|thêm)[^|]*\d+ (giờ|phút)[^|]*mỗi ngày/i, 'học bao nhiêu giờ mỗi ngày thì đủ'], '1-1': [/1.1|1 kèm 1/, 'học 1 kèm 1'], doi: [/dời/i, 'dời ngày thi'] }, cach = r.chu.split(' | ').slice(2).join(' | ');
+    const CO = { gio: [/(học|lên|thêm)[^|]*\d+ (giờ|phút)[^|]*mỗi ngày/i, 'học bao nhiêu giờ mỗi ngày thì đủ'], '1-1': [/1.1/, 'học theo buổi 1-1'], doi: [/dời/i, 'dời ngày thi'] }, cach = r.chu.split(' | ').slice(2).join(' | ');
     if (M.thieu || r.lop) ca.noi.filter((k) => !CO[k][0].test(cach)).forEach((k) => loi.push('thiếu hướng: ' + CO[k][1]));
     /* 5. Con số trên màn: người đang học không thấy giờ của cả chương trình; số ngày của gói, số ngày tới lúc thi phải gọi đúng tên */
     const cau = [...new Set(man.split(/\n+|(?<=[.!?]) /).map((x) => x.trim()).filter(Boolean))], nhacC = [];

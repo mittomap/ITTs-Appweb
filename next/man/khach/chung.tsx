@@ -209,15 +209,9 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
   const ve = useDuLieu(),
     sig = String((N || {}).sig || ''),
     mx = Math.max(1, Math.round(+(G().mMax || 0) || 12)),
-    /* Tự học hay kèm Mentor (bảng giá 28/12/2026): không có khối Bạn muốn thêm gì thì chọn ngay trên thanh; App kèm Mentor chỉ có các mốc bán kèm */
-    [kemTu, datKemTu] = useState(false),
-    coKem = !R0 && !!A.mentorKem(ex, 1) && A.comboMarks(A.GOAL, ex).length > 0,
-    kem = (R0 && R0.ok && R0.kemMarks) || (coKem && kemTu ? A.comboMarks(A.GOAL, ex) : null),
-    m0 = K().thang.nay(ex, gm, sig),
-    m = kem ? kem.find((x) => x >= m0) || kem[kem.length - 1] : m0,
-    MK = coKem && kemTu ? A.mentorKem(ex, m) : undefined,
+    m = K().thang.nay(ex, gm, sig),
     R = R0 && R0.ok && !R0.cls ? K().tinhCaThem(K().nay(), m) : R0 /* giá Mentor đi theo số tháng đang kéo */,
-    ST = kem || Array.from({ length: mx }, (_, k) => k + 1),
+    ST = Array.from({ length: mx }, (_, k) => k + 1),
     P = A.monthPlan(m, ex),
     X = G().text || {},
     them = R && R.ok ? R.totalPrice - R.planPrice : 0,
@@ -238,7 +232,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
     const XB = K().nay(),
       RB = XB.ex === ex && XB.goal && XB.now ? K().tinhCaThem(XB, m) : null,
       cid = (RB && RB.ok && RB.courses.length && RB.courses[0].id) || A.pathOf(ex)[0];
-    const gio = Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }, MK ? { mentor: MK.id } : {});
+    const gio = Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] });
     if (!A.muaOn()) {
       /* tạm tắt mua: nhắn tư vấn viên kèm gói đang chọn và những câu khách đã trả lời ở phần tư vấn */
       const T = XB.ex === ex && XB.goal ? K().tomTat(XB) : null,
@@ -255,24 +249,14 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
   return (
     <div className="gx-mo flex flex-col gap-1.5" data-ex={ex} data-gm={gm || 0} data-sig={sig}>
       <div className="gx-moh flex items-center justify-between gap-2.5">{nhan ? <div className="gx-eb">{nhan}</div> : <b>{U('gxMoT', 'Chọn số tháng học')}</b>}</div>
-      {coKem ? (
-        <div className="sh-seg flex mx-0 mt-2 mb-3.5 [&_button]:flex-1" role="radiogroup" aria-label={U('gxKemH', 'Cách học')}>
-          {[false, true].map((k) => (
-            <button key={String(k)} type="button" role="radio" data-gxkem={k ? 1 : 0} aria-checked={kemTu === k} onClick={() => datKemTu(k)}>
-              {k ? U('gxKem1', 'Kèm Mentor') : U('gxKem0', 'Tự học')}
-            </button>
-          ))}
-        </div>
-      ) : null}
       {/* − và + đứng sát số tháng (thread audit 22/12/2026: nút nằm tận mép phải, xa con số) */}
       <ThanhKeo
-        key={kem ? 'kem' : 'app'}
         q="gxmo"
         moc={ST}
         nay={m}
         chu={(v) => v + ' ' + U('gCcMonth', 'tháng')}
         nhan={U('gMoPick', 'Kéo để chọn số tháng')}
-        vach={A.moMarks(ST, U('gCcMonth', 'tháng'), !!kem)}
+        vach={A.moMarks(ST, U('gCcMonth', 'tháng'))}
         keo={dat}
         truoc={nut(-1, '−', U('gxMoLess', 'Bớt một tháng'), m <= ST[0])}
         sau={nut(1, '+', U('gxMoMore', 'Thêm một tháng'), m >= ST[ST.length - 1])}
@@ -285,7 +269,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
               <p>{A.endLine(ex, m, gon && R0 ? A.moHet(R0, m, A.UI_TEXT!.gxMoEnd, A.UI_TEXT!.gxMoEndT) : U('gxMoEnd', 'Học tới {ngay}.', { kythi: ex, ngay: A.moEnd(m).toLocaleDateString('vi-VN') }))}</p>
               <p className="gx-fit">
                 {gm && !gon ? A.moFit(m, N || { gm }) : null}
-                {gm && m !== gm && !(kem && !kem.includes(gm)) ? (
+                {gm && m !== gm ? (
                   <>
                     {' '}
                     <button type="button" className="b-link ml-1 [font-size:inherit] p-0" data-gxmo-to={gm} onClick={() => dat(gm)}>
@@ -294,16 +278,12 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
                   </>
                 ) : null}
               </p>
-              {kem ? (
-                <p className="gx-fit">{MK ? MK.sub : A.uiTx('mtKemMoc', { ds: kem.join(', ') })}</p>
-              ) : (
-                ((h) => (!gon || A.campLive(ex).length || (m === gm && !/camp-l trong/.test(h)) ? <Html h={h} /> : null))(A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm))
-              )}
+              {((h) => (!gon || A.campLive(ex).length || (m === gm && !/camp-l trong/.test(h)) ? <Html h={h} /> : null))(A.campLine(m, ex, (x) => A.monthPlan(x, ex)!.price, 'gxmo', '', true, (N || { gm: undefined }).gm))}
             </div>
             <div className="gx-mop text-right flex-none">
               {gm ? null : <small>{U('gxMoSum', 'Tổng {thang} tháng', { thang: m })}</small>}
               <Html h={A.campWas(m, ex, P.price)} />
-              <b>{A.money(P.price + (MK ? MK.price : 0))}</b>
+              <b>{A.money(P.price)}</b>
             </div>
           </div>
         ) : null}
@@ -343,7 +323,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
             <Icon ve="chat" s={18} />{' '}
           </>
         )}
-        {MK ? U('gxBuyKem', 'Mua {thang} tháng kèm Mentor', { thang: m }) : U('gxBuy', 'Mua {thang} tháng', { thang: m })}
+        {U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
       <p className="gx-sm mt-2">{A.packNote(ex)}</p>
       {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}

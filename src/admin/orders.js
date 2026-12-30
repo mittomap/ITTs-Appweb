@@ -89,7 +89,7 @@
     askMe('Hủy đơn này?', html, 'Hủy đơn', 'Giữ đơn').then((ok) => { document.removeEventListener('input', f); document.removeEventListener('click', full, true); if (!ok) return; const g = num();
       if (g > 100000000) { A.toast('Số tiền này lớn quá, bạn xem lại nhé.', { type: 'warn' }); return; }
       act(b, 'off', o.id, g ? 'Đã hủy đơn, cần hoàn ' + A.money(g) : 'Đã hủy đơn', { why: y.trim(), got: g }).then(() => { const x = X.list.find((z) => z.id === o.id); if (x && x.st === 'off' && (+x.got || 0) !== g) return gotSet(x, g, 'Đã ghi cần hoàn ' + A.money(g)); /* máy chủ bản cũ chưa nhận số tiền cùng lúc hủy */ }); }); };
-  /* Cấp khóa, ngày Mentor cho học viên trả tiền ngoài app, đền bù (buổi học 1 kèm 1 không cấp ở đây: ghi ở bảng theo dõi của trung tâm), học bổng. Máy chủ: tk.gs act cap; app học viên tự nhận khi mở lại */
+  /* Cấp khóa, ngày Mentor cho học viên trả tiền ngoài app, đền bù (buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây: ghi ở bảng theo dõi của trung tâm), học bổng. Máy chủ: tk.gs act cap; app học viên tự nhận khi mở lại */
   const kyGoi = () => { const S = []; (A.examList ? A.examList() : ['VSTEP', 'APTIS', 'TOEIC']).forEach((x) => { if (!S.some((y) => A.packOf(y).includes(x))) S.push(x); }); return S; };
   const CAP = { phone: '', kt: '', thang: '', ngay: '', ly: '' };
   const capGui = (p) => fetch(api(), { method: 'POST', body: new URLSearchParams(Object.assign({ action: 'mentor_tk_cap', key: key() }, p)) }).then((r) => r.json()).catch(() => ({ error: 'net' }));
