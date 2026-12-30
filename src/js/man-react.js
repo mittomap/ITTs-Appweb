@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c74a0e6a7190859a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7fc616ca5210e9fa */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4721,8 +4721,7 @@
   ];
   function AiSoanBai() {
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "gx-team gx-bleed", "aria-labelledby": "gx-team-h", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "gx-in", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "gx-team-h", className: "gx-h2", children: U("gxTeamH", "Ai soạn bài trong app") }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "mx-0 mt-1 mb-4.5 text-mute text-15", children: U("gxTeamS", "Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "gx-team-h", className: "gx-h2 mb-4.5", children: U("gxTeamS", "Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn") }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(4,minmax(0,1fr))] gap-4 max-1100:grid-cols-[repeat(2,minmax(0,1fr))] max-600:grid-cols-[1fr] max-600:gap-2.5", children: GV.map(([anh, ten, vai, diem], i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figure", { className: "gx-tm m-0 flex gap-3.5 items-center bg-card rounded-20 p-3.5 [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&_figcaption]:flex [&_figcaption]:flex-col [&_figcaption]:gap-0.75 [&_figcaption]:min-w-0 [&_b]:text-15 [&_b]:leading-[1.3] max-600:[&_img]:w-15 max-600:[&_img]:h-15", children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: `assets/gioi-thieu/gv/gv-${anh}.webp`, alt: "", loading: "lazy", width: "96", height: "96" }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figcaption", { children: [
