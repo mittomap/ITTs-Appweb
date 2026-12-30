@@ -121,6 +121,7 @@ node scripts/cover-levels-test.js  # bìa mặc định mọi trình độ (ản
 node scripts/logic-test.js         # vào được, ra được, Back đúng, nút tới đúng chỗ, con số khớp: 8 loại học viên, admin, Mentor (~1 phút; smoke-test tự gọi; thêm tên loại để chạy riêng)
 node scripts/bam-test.js           # khi sửa màn học, nút, hộp thoại: bấm nhanh hai lần không nhảy câu, nút chuyển trang đứng yên; mọi dạng câu, 7 khóa, máy tính + điện thoại (~2 phút; KHOA=vstep-b1 chạy một khóa; smoke-test tự gọi)
 node scripts/dieu-hanh-test.js     # Điều hành buổi: Phòng Mentor đứng đầu, các khối cùng bề rộng, nút thấy ngay: 9 tình trạng, 7 cỡ màn (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp)
+node scripts/hai-the-test.js       # mở ba thẻ cùng lúc: không đứng máy, dữ liệu sang thẻ kia, đang gõ thì không vẽ lại (~15 giây; smoke-test tự gọi)
 node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hết, có dấu báo, không che câu: 28 màn, 7 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục để chụp mọi màn)
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
