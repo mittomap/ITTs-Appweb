@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 19: 31 bảng, 377 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 19: 31 bảng, 380 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -337,6 +337,9 @@ create table accounts (
   created_at         timestamptz not null default now(),      -- Lúc tạo
   updated_at         timestamptz not null default now(),      -- Lúc lưu gần nhất
   is_granted         boolean not null default false,          -- Có khóa hay ngày Mentor do trung tâm cấp. Từng lần cấp nằm ở orders, status granted
+  locked_at          timestamptz,                             -- Lúc trung tâm tạm khóa tài khoản. Trống là không khóa
+  lock_reason        text not null default '',                -- Lý do tạm khóa, học viên đọc được khi đăng nhập
+  locked_by          text not null default '',                -- Người bấm tạm khóa, là tên gõ tay
   CHECK ((login_phone ~ '^0[0-9]{9}$'::text)),
   FOREIGN KEY (id) REFERENCES profiles(id) DEFERRABLE INITIALLY DEFERRED,
   PRIMARY KEY (id),
@@ -406,10 +409,10 @@ create table orders (
   note                text not null default '',                -- Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp
   terms_agreed_at     timestamptz,                             -- Lúc khách đánh dấu đồng ý điều khoản và chính sách hoàn tiền, theo giờ máy chủ. Đơn trung tâm cấp thì trống
   opened_at           timestamptz,                             -- Lúc app học viên thấy đơn đã nhận tiền và mở gói. Hạn Mentor tính từ đây, trống thì từ processed_at
-  CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text]))),
+  CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text, 'revoked'::text]))),
   CHECK (
 CASE
-    WHEN (status = 'granted'::text) THEN (total_amount = 0)
+    WHEN (status = ANY (ARRAY['granted'::text, 'revoked'::text])) THEN (total_amount = 0)
     ELSE (total_amount > 0)
 END),
   FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL,
