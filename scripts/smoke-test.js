@@ -155,7 +155,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
     }
     /* Quyền Hỏi Mentor (audit vòng 4): chưa có gói trả phí thì gửi bằng chữ theo số câu thử, Hỏi thêm cũng tính, rút lại thì trả lượt;
-       buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; bấm bé mở hộp Hỏi Mentor; chữ trên trang lấy từ MENTOR_ROOM.text */
+       buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; Trợ giúp › Hỏi bé mở trợ lý; chữ trên trang lấy từ MENTOR_ROOM.text */
     if (vp.width > 1000) {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.waitForTimeout(300);
       const r = await p.evaluate(() => {
@@ -173,8 +173,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
         A.appActive = aa; const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
         return o;
       });
-      await p.click('.tutor-cam'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, hết hạn app thì buổi chờ, giờ VN, chữ từ admin, bấm bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
+      await p.evaluate(() => { App.helpSheet(); }); await p.click('.dlg-hub [data-dlg=be]'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, hết hạn app thì buổi chờ, giờ VN, chữ từ admin, Trợ giúp › Hỏi bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
@@ -775,6 +775,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
   { console.log('\nTin nhắn gửi tư vấn viên…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tin-nhan-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'tin gửi tư vấn viên đọc như người nhắn, đủ thông tin (tin-nhan-test.js) qua hết'); }
   { console.log('\nMàn Module khác (React)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'module-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, '7 màn Module khác chạy đúng (module-test.js)'); }
   { console.log('\nĐăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ (React)…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'man-react-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ chạy đúng (man-react-test.js)'); }
+  { console.log('\nBé ẩn khi đã đăng nhập…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'be-an-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); if (r.status) fail++; }
   { console.log('\nÔ chọn xổ xuống…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'o-chon-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'Ô chọn mở, chọn đúng, không cắt chữ (o-chon-test.js)'); }
   { console.log('\nCấu hình Zoom trong admin…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'zoom-cau-hinh-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { ORIGIN: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'Đổi phòng, đổi tài khoản Zoom trong admin, không lộ khóa (zoom-cau-hinh-test.js)'); }
   { console.log('\nTrang khóa gộp mọi chặng…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'khoa-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE }) }); check(r.status === 0, 'mọi chặng trên một trang, link vào đúng chặng (khoa-test.js)'); }

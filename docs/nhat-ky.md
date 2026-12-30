@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Ẩn nút bé ở góc khi đã đăng nhập** (anh yêu cầu): bé chỉ hiện khi có lời cần nhắn (sai liền, xong bài, khóa sắp hết hạn, lâu chưa học) rồi tự ẩn; hỏi bé ở Trợ giúp › Hỏi bé. Khách giữ như cũ. docs/10 mục 72, bài kiểm mới `be-an-test.js`.
 - [app] **Mở app ở nhiều thẻ cùng lúc không còn đứng máy**: lần đầu mở trên một máy, thẻ này ghi khoảng 50 lượt thì thẻ kia vẽ lại đủ 50 lượt, kẹt 10 đến 30 giây; nay gom lại vẽ một lần. Xem trên app (tô sáng chữ) đợi trang tải xong mới tô. Đây là lý do `sua-truc-tiep.cjs` hay hỏng. Bài kiểm mới `hai-the-test.js`.
 - [app] **Đổi phòng, đổi tài khoản Zoom ngay trong admin** (Team academic yêu cầu): thẻ Phòng và tài khoản Zoom ở Mentor › Đang trực, kiểm với Zoom rồi mới lưu, có nút quay lại; database thêm cột `mentor_rooms.zoom_keys`. Sơ đồ database tô vàng cột Vercel chưa có. docs/08 mục đầu, docs/luong/hoi-mentor.md. Còn dở: chưa thử với Zoom thật.
 - [app][web] **Bỏ Sổ tay hướng dẫn bằng ảnh** (anh yêu cầu): xóa mã, ảnh, mục admin, bộ chụp; link cũ về Trang chủ; cách dùng từng trang chuyển sang trợ lý bé trả lời. docs/02 mục Sổ tay hướng dẫn bằng ảnh.

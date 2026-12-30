@@ -812,3 +812,11 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Một màn một việc: Tư vấn trả lời "học thế nào, bao nhiêu tháng, app bao nhiêu tiền"; Mentor, Giáo viên 1-1 chọn ở Học phí.
 - Phần đọc thêm (thẻ Chi tiết) được cuộn, nút chính vẫn đứng yên trên điện thoại.
 - Kiểm: `node scripts/mot-khung-test.js`.
+
+## 72. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
+
+- Người đang học không cần một nút nổi trên mọi trang. Bé chỉ ra khi có lời đáng nói: việc vừa xảy ra, hạn khóa, lâu chưa học. Lời chào, lời tán gẫu không phải lý do để hiện.
+- Nói xong bé tự ẩn hẳn; đang rê chuột vào thì chờ đọc xong; lời nhắc hạn khóa, lâu chưa học nán lại 3 giây khi người học bấm hay cuộn. Bấm × chỉ đóng lời đó. Đang làm bài thì chỉ nói chuyện của bài, không bao giờ đứng một mình không lời. Bé ghé qua không làm trang nhảy, không chừa chỗ sẵn.
+- Ẩn một nút thì lối thay thế phải thấy ngay: Hỏi bé đứng đầu hộp Trợ giúp, nút Trợ giúp có trên thanh trên của mọi trang và trong bài học.
+- Khách chưa đăng nhập vẫn thấy bé, vì bé là trợ lý tư vấn (mục 34).
+- Kiểm: `node scripts/be-an-test.js`.

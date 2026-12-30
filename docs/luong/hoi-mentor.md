@@ -10,7 +10,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 | `next/man/hoi-mentor/` | Trang `#/hoi-mentor`, viết bằng React (từng file làm gì: `next-postgres.md` mục Màn React) |
 | `next/man/mentor/hop-hoi.ts` | Hộp Hỏi Mentor câu này (`A.mentorAsk`), hộp sửa và hỏi thêm một câu, gửi câu hỏi, câu đang viết dở (`A.hoiMentor`) |
 | `views/pages.js` `A.homeMentorState`, `A.homeMentor` | Dòng Mentor ở Trang chủ (đang trực / giờ mở lại / gói hết / câu hỏi thử), chữ `hmM*` |
-| `tutor.js`, `bubble.js` | Bé nổi mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
+| `tutor.js`, `bubble.js` | Bé nổi (đã đăng nhập thì ẩn) và Trợ giúp › Hỏi bé mở trợ lý bé (`tro-ly-be.md`; từ đó có nút sang Hỏi Mentor), bong bóng lời |
 | `next/man/quan-tri/mentor-*.tsx` | Phần vẽ của Cổng Mentor, Điều hành buổi, phân ca (React; luật ở `next-postgres.md` mục Màn quản trị) |
 | `next/man/mentor/dieu-hanh/` | Dữ liệu, nút bấm của Điều hành buổi, Cổng Mentor, Tài khoản Mentor. `admin.js` chỉ còn menu, chọn trang và chuyển việc sang đây (`MT.bam`, `MT.khiGo`, `MT.khiDoi`) |
 | `src/admin/flag-mentor.js` | Bật chế độ Mentor (nguồn, sửa tay); `mentor.html` SINH RA từ `admin.html` khi build |
