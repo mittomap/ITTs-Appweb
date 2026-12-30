@@ -914,7 +914,16 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Màu để một chỗ: `DISPLAY.ngayMau`, sửa ở admin › Cỡ hiển thị; `A.mauNgay` (`util.js`) đọc và tự chọn màu chữ. Hàng chọn ngày mới thì gọi hàm này, không gõ mã màu riêng.
 - Kiểm: `scripts/mau-menu-test.js` (đủ bảy màu khác nhau, chữ đọc rõ, bỏ chọn thì trắng lại).
 
-## 82. Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi hình mẫu: "Thiết kế giao diện mentor theo hình này")
+## 82. Thẻ lật từ vựng: xám là chưa lật, xanh lá là đã lật (31/12/2026, Team academic: "ban đầu màu xám nhấn vào đổi tông xanh")
+
+- Màu chỉ nói một điều: thẻ đã lật hay chưa. Chưa lật: cả thẻ nền xám nhạt, chữ mực. Lật rồi: cả thẻ sang xanh lá nhạt, từ và nghĩa màu xanh đậm. Lướt mắt là biết còn thẻ nào chưa xem.
+- Không đổi màu thẻ theo bé, theo chủ đề. Mọi thẻ lật dùng chung: thẻ trong bài học (`.fc`), thẻ lớn ở Sổ tay của tôi (`.vflash`), thẻ học thử trên web (`.gm-card`).
+- Ô "Xem nghĩa" nền trắng, rộng hết thẻ, sát đáy, cao bằng nhau ở mọi thẻ. Nghĩa hiện đúng trong ô đó, chỗ đã giữ sẵn nên lật thẻ không làm hàng cao lên.
+- Nghĩa ghi kèm câu dịch ("nghĩa · câu dịch") thì nghĩa đứng riêng, đậm; câu dịch chữ nhỏ bên dưới. Không để hai thứ thành một khối đậm. Dùng `NghiaThe` ở `next/man/nen/chung.tsx`.
+- Khung tranh nền trắng rộng hết thẻ, tranh nằm giữa.
+- Kiểm: `scripts/the-lat-test.js`.
+
+## 83. Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi hình mẫu: "Thiết kế giao diện mentor theo hình này")
 
 - **Ngoại lệ của nút đỏ, màu theo bé (mục 72), chỉ trong trang Hỏi Mentor của học viên.** Lớp `.mq-xanh` bọc cả trang, đổi biến `--ac`, `--acD`, `--acT`, `--acI`, nên nút chính, tab, ô đang chọn, chấm số cùng xanh. Không dùng lớp này ở trang khác; hộp thoại, menu trái, Cổng Mentor giữ màu chung.
 - Thêm khối vào trang này thì dùng `text-ac`, `bg-acT`, `text-acI`; không viết `--red`, `redT` cho phần nhấn. Đỏ chỉ còn cho lỗi và nút Rời phòng. Xanh lá là phòng đang mở, vàng là phòng đang gặp học viên khác.
