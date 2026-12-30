@@ -76,6 +76,7 @@ node scripts/goi-y-goi-test.js                           # khi đụng lời khu
 node scripts/tu-van-loai-test.js                        # khi đụng Tư vấn, lời khuyên, tốc độ chọn sẵn: 22 loại người dùng (khách, chưa mua, đang học, hết hạn, còn Mentor, TOEIC, đơn chờ...), BANG=1 in bảng app khuyên gì (~20 giây); smoke-test tự gọi
 node scripts/toc-do-test.js                              # khi đụng tốc độ học, chương trình từng tốc độ (toc-do.js, goal-calc.js, bảng ở admin); smoke-test tự gọi (~15 giây)
 node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử: 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
+node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng

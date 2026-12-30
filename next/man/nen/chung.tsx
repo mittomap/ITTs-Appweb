@@ -1,5 +1,5 @@
 import { useReducer, type CSSProperties, type ReactNode } from 'react';
-import { A, chu, type MaModule } from './app';
+import { A, chu, chuMua, type MaModule } from './app';
 import { Html } from './html';
 import { useDuLieu } from './man';
 
@@ -175,10 +175,12 @@ export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: st
 
 /* ---------- Module mua thêm ---------- */
 /* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */
+/* Biểu tượng trước chữ mua: giỏ hàng, hoặc bong bóng chat khi nút đang là Liên hệ tư vấn viên (logo Zalo chỉ dành cho nút mở Zalo, anh 30/12/2026). hoi = false: nút không hỏi tư vấn viên thì bỏ biểu tượng */
+export const IcMua = ({ s, hoi = true }: { s: number; hoi?: boolean }) => (A.muaOn() ? <Icon ve="cart" s={s} /> : hoi ? <Icon ve="chat" s={s} /> : null);
 export const NhanKhoa = () => (
   <span className="tag t-gray mod-lock inline-flex items-center gap-1">
     <Icon ve="lock" s={12} />
-    {' Mua để mở'}
+    {A.muaOn() ? ' Mua để mở' : ' Chưa mở'}
   </span>
 );
 const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc');
@@ -196,8 +198,8 @@ export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: 
           {` ${moi}` + (mua ? '' : ' ' + chu('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn.'))}
         </span>
         <button className="btn btn-sm b-o text-redI border-[color-mix(in_srgb,var(--red)_30%,transparent)]" data-buymod={id}>
-          <Icon ve="cart" s={16} />
-          {' ' + (mua ? 'Mua module' : chu('modBuyWith', 'Mua kèm khóa'))}
+          <IcMua s={16} />
+          {' ' + (mua ? chuMua('Mua module') : chu('modBuyWith', 'Mua kèm khóa'))}
         </button>
       </div>
     );
