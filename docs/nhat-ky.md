@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Mở app ở nhiều thẻ cùng lúc không còn đứng máy**: lần đầu mở trên một máy, thẻ này ghi khoảng 50 lượt thì thẻ kia vẽ lại đủ 50 lượt, kẹt 10 đến 30 giây; nay gom lại vẽ một lần. Xem trên app (tô sáng chữ) đợi trang tải xong mới tô. Đây là lý do `sua-truc-tiep.cjs` hay hỏng. Bài kiểm mới `hai-the-test.js`.
 - [app] **Đổi phòng, đổi tài khoản Zoom ngay trong admin** (Team academic yêu cầu): thẻ Phòng và tài khoản Zoom ở Mentor › Đang trực, kiểm với Zoom rồi mới lưu, có nút quay lại; database thêm cột `mentor_rooms.zoom_keys`. Sơ đồ database tô vàng cột Vercel chưa có. docs/08 mục đầu, docs/luong/hoi-mentor.md. Còn dở: chưa thử với Zoom thật.
 - [app][web] **Bỏ Sổ tay hướng dẫn bằng ảnh** (anh yêu cầu): xóa mã, ảnh, mục admin, bộ chụp; link cũ về Trang chủ; cách dùng từng trang chuyển sang trợ lý bé trả lời. docs/02 mục Sổ tay hướng dẫn bằng ảnh.
 - [app] **Trang Học viên trong admin** (Team academic duyệt): tìm tài khoản, xem gói và hạn, cấp, thu hồi, tạm khóa, mở thẳng từ Quản trị web. Database lên phiên bản 20. docs/02 mục cuối, bài kiểm `scripts/hoc-vien-test.js`.

@@ -19,13 +19,18 @@
 
   /* Mở app ở hai tab (audit 4): tab kia vừa ghi thì tab này đọc lại ngay và vẽ lại màn hình, để lần ghi sau không đè mất đơn hay tiến độ của tab kia.
      Bản thật ghi đơn ở máy chủ (docs/04). */
-  let wait = false;
+  let wait = false, hen = 0, tu = 0;
+  const ve = () => { if (A.reroute && document.getElementById('app')) A.reroute(); };
+  const veLai = () => {
+    hen = 0; tu = 0; const f = document.activeElement;
+    /* đang gõ dở thì chờ rời ô, không vẽ lại dưới tay */
+    if (f && /^(TEXTAREA|INPUT|SELECT)$/.test(f.tagName) && f.closest('#app')) { if (!wait) { wait = true; f.addEventListener('blur', () => setTimeout(() => { wait = false; ve(); }, 300), { once: true }); } } else ve();
+  };
   window.addEventListener('storage', (e) => {
     if (e.key !== (A.auth ? A.auth.key(KEY) : KEY) || e.newValue == null) return; /* khóa thật có đuôi theo người đăng nhập (auth.js) */
     const n = load(); if (!n) return; S = n;
-    const draw = () => { if (A.reroute && document.getElementById('app')) A.reroute(); }, f = document.activeElement;
-    /* đang gõ dở thì chờ rời ô, không vẽ lại dưới tay */
-    if (f && /^(TEXTAREA|INPUT|SELECT)$/.test(f.tagName) && f.closest('#app')) { if (!wait) { wait = true; f.addEventListener('blur', () => setTimeout(() => { wait = false; draw(); }, 300), { once: true }); } } else draw();
+    /* Dữ liệu nhận ngay, màn hình gom lại vẽ một lần: tab kia mở lần đầu ghi liền khoảng 50 lượt, vẽ theo từng lượt thì tab này đứng im 10 đến 30 giây (30/12/2026, hai-the-test.js) */
+    const nay = Date.now(); if (!tu) tu = nay; clearTimeout(hen); hen = setTimeout(veLai, Math.max(0, Math.min(150, tu + 600 - nay)));
   });
 
   A.store = {
