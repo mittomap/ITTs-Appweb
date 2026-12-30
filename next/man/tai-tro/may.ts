@@ -22,6 +22,8 @@ export type Suat = {
   acc?: number; /* mã đã nằm trong một tài khoản */
   any?: boolean; /* chương trình có sẵn: tài khoản mẫu cũng nhận được */
   note?: string;
+  add?: { k: string; n: number; gia: number }[]; /* add-on kèm gói */
+  v?: number; /* số lần trung tâm sửa gói */
   st: string; /* new, act, claim, off, exp */
   ve?: string; /* người vừa kích hoạt bên web */
   ph?: string;
@@ -42,6 +44,7 @@ export const phaiChon = (g: Suat) => !g.got && nhieuKhoa(g);
 export const soKhac = (g: Suat) => !g.ve && !!g.tail && !g.mine && !!soCuaToi() && soCuaToi().slice(-3) !== g.tail;
 export const chuTrongMau = (g: Suat) => ({
   clb: g.club || 'người gửi mã',
+  them: F.addTx(g.add),
   ct: g.prog,
   khoa: phaiChon(g)
     ? F.orNames(g)
