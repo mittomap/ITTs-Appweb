@@ -219,6 +219,8 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
+**Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới. Sơ đồ database tô nền vàng các cột Vercel chưa có: đồng bộ xong thì sửa `TREN_VERCEL` ở `docs/so-do-database/mo-ta.mjs` thành số bản vừa chạy rồi `npm run so-do`.
+
 ## Đề từng kỳ thi (phiên bản 17, 28/12/2026)
 
 Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `data` không phân biệt được đề VSTEP, APTIS, TOEIC.

@@ -2,7 +2,22 @@
 
 Bản chạy thử dùng Google Apps Script gắn vào chính Google Sheet nhận đăng ký của website. Hàng chờ, tin nhắn hỏi Mentor và các lần cộng bù được lưu ở 3 tab mới trong Sheet đó. Bản chính thức sẽ chuyển sang Vercel + Supabase (xem `docs/07-dac-ta-mentor-zoom.md`).
 
-> **Khóa Zoom chỉ đặt ở Script Properties** (bước 3). Không dán khóa vào mã, vào chat hay vào repo. Không ai cần anh gửi khóa.
+> **Đổi phòng Zoom, đổi tài khoản Zoom: làm ngay trong admin (từ 30/12/2026)**, xem mục dưới. Các bước 1 tới 7 chỉ cần khi dựng máy chủ mới từ đầu.
+> Khóa Zoom chỉ dán vào hộp trong admin. Không dán vào mã, vào chat hay vào repo. Không ai cần anh gửi khóa.
+
+## Đổi phòng, đổi tài khoản Zoom trong admin
+
+Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Lần đầu trên máy này thì nhập mật khẩu máy chủ ở ô phía trên trước.
+
+**Đổi hoặc nối một phòng:** bấm **Đổi phòng** (hoặc **Nối phòng**), dán cả lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã, link. Bấm **Lưu phòng**. Máy chủ hỏi Zoom trước, sai thì báo ngay và giữ phòng cũ.
+
+**Đổi sang tài khoản Zoom khác:**
+1. Đăng nhập [marketplace.zoom.us](https://marketplace.zoom.us) bằng tài khoản mới, tạo app Meeting SDK (Bước 1) và app Server-to-Server OAuth với 3 quyền (Bước 7).
+2. Trên tài khoản mới, tạo cuộc họp cho từng phòng đang dùng (Bước 2).
+3. Trong admin bấm **Đổi tài khoản Zoom**, dán 5 khóa và phòng mới của từng phòng, bấm **Kiểm tra và lưu**. Khóa và phòng đổi cùng một lúc.
+4. Mở Cổng Mentor, bấm **Vào trực** để thử.
+
+Đổi nhầm thì bấm **Quay lại cấu hình trước**. Đang có Mentor trực hoặc học viên trong phòng thì máy chủ không cho đổi, đợi hết ca rồi làm. Khóa đã lưu không xem lại được, trang chỉ hiện 4 ký tự cuối của Client ID.
 
 Làm 1 lần, khoảng 30 phút. Có 6 bước.
 
@@ -27,7 +42,9 @@ Bản chạy thử dùng được ngay khóa Development, vì app chỉ vào cá
 
 Mentor mở phòng ngay trong Cổng Mentor sau khi bấm Vào trực (xem phần Vào trực bên dưới).
 
-## Bước 3. Dán khóa vào Script Properties
+## Bước 3. Đặt mật khẩu máy chủ, dán khóa vào Script Properties
+
+Chỉ `MENTOR_KEY` là phải đặt ở đây. Khóa Zoom và phòng nhập trong admin cũng được, máy chủ ghi vào đúng các dòng dưới.
 
 1. Mở Google Sheet nhận đăng ký của website, chọn **Tiện ích mở rộng › Apps Script**.
 2. Bấm biểu tượng bánh răng **Cài đặt dự án**, kéo xuống **Thuộc tính tập lệnh (Script Properties)**, bấm **Thêm thuộc tính tập lệnh** và thêm từng dòng:
@@ -38,7 +55,7 @@ Mentor mở phòng ngay trong Cổng Mentor sau khi bấm Vào trực (xem phầ
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
 | `MENTOR_KEY` | Mật khẩu máy chủ anh tự đặt, ít nhất 8 ký tự. quản trị nhập 1 lần ở admin › Mentor › thẻ Đang trực |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
-| `ROOM_p2` | Như trên, cho Phòng 2. Từ 15/12/2026 không cần dán tay: admin › Mentor › Đang trực › **Nối phòng Zoom cho Phòng 2** (dán số phòng, mật mã, link), máy chủ tự lưu thuộc tính này |
+| `ROOM_p2` | Như trên, cho Phòng 2. Không cần dán tay: nối trong admin (mục đầu trang) |
 
 3. Bấm **Lưu thuộc tính tập lệnh**.
 
@@ -90,7 +107,7 @@ Lưu ý:
    - `meeting:update:meeting:admin`: tắt phòng chờ của cuộc họp. API: PATCH /meetings/{id}. Không phải `meeting:write`.
    Thêm quyền xong không cần làm gì thêm: máy chủ tự bỏ token cũ, lấy token mới khi Mentor vào phòng lần sau (kết quả lỗi chỉ nhớ 1 phút).
 5. Tab **Kích hoạt** (Activation): bấm **Kích hoạt ứng dụng**.
-6. Apps Script › Cài đặt dự án › Script Properties, thêm 3 dòng: `ZOOM_API_ACCOUNT` (Account ID), `ZOOM_API_ID` (Client ID), `ZOOM_API_SECRET` (Client Secret). Không cần triển khai lại.
+6. Admin › Mentor › Đang trực › **Đổi tài khoản Zoom** (chưa có khóa nào thì nút ghi **Nhập khóa Zoom**), dán Account ID, Client ID, Client Secret vào phần App Server-to-Server OAuth, các ô khác để trống.
 7. Thêm quyền (scope) `meeting:update:meeting:admin` cho app này để máy chủ tự tắt phòng chờ. Token cũ thiếu quyền thì máy chủ tự lấy token mới rồi thử lại.
 
 Có app này thì app còn tự đọc tên cuộc họp làm tên phòng. Chưa có thì trang Điều hành vẫn mở phòng được nhưng Mentor vào như người tham gia; khi đó quản trị cần cuộc họp đã được chủ phòng bắt đầu trên zoom.us (việc kỹ thuật, học viên không thấy).
@@ -128,7 +145,7 @@ Nút nào bị tắt ở tài khoản thì Zoom tự bỏ khỏi thanh công c�
 - **Phòng 2 phải nằm trong cùng tài khoản Zoom của trung tâm** (tài khoản có app Meeting SDK và app Server-to-Server). Phòng tạo ở tài khoản Zoom khác thì app Meeting SDK chưa duyệt không vào được, và trang Điều hành không lấy được vai chủ trì.
 - **Hai phòng chạy cùng lúc:** một người dùng Zoom chỉ chủ trì được 1 cuộc họp tại một thời điểm (gói Pro). Nên tạo Phòng 2 dưới **một người dùng khác có giấy phép (Licensed) trong cùng tài khoản** (Zoom › Quản lý người dùng › Thêm người dùng), rồi người đó tạo cuộc họp. Máy chủ tự lấy vai chủ trì theo chủ của từng cuộc họp. Gói Business trở lên có thể bật cho 1 người chủ trì 2 cuộc họp cùng lúc thay cho cách này.
 - Cài đặt cuộc họp giống Phòng 1: định kỳ, không cố định giờ; có mật mã; bật Phòng chờ; cho phép vào trước chủ phòng: tắt.
-- Có số phòng, mật mã, link thì vào admin › Mentor › Đang trực, bấm **Nối phòng Zoom cho Phòng 2**, dán vào, Lưu. Học viên thấy phòng ngay. Phòng không thuộc tài khoản trung tâm thì trang báo ngay khi lưu.
+- Có số phòng, mật mã, link thì vào admin › Mentor › Đang trực, bấm **Nối phòng** ở dòng Phòng 2, dán vào, Lưu. Học viên thấy phòng ngay. Phòng không thuộc tài khoản trung tâm thì trang báo ngay khi lưu.
 
 ## Tự cập nhật mã Apps Script (không phải dán tay)
 
@@ -166,8 +183,10 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 |---|---|
 | Admin báo "Không kết nối được máy chủ" | Link /exec sai, hoặc bản triển khai chưa để **Bất kỳ ai** truy cập |
 | Admin báo "Sai mật khẩu máy chủ" | Mật khẩu nhập ở admin khác `MENTOR_KEY` |
-| "Máy chủ chưa có khóa Zoom" | Thiếu `ZOOM_SDK_KEY` hoặc `ZOOM_SDK_SECRET`. Sau khi sửa Script Properties, triển khai lại Phiên bản mới |
-| Học viên bấm Vào phòng thì báo chưa nối Zoom | Thiếu `ROOM_<mã phòng>`, hoặc sai dạng `số|mật mã|link` |
+| "Máy chủ chưa có khóa Zoom" | Nhập khóa app Meeting SDK ở admin › Mentor › Đang trực › Đổi tài khoản Zoom |
+| Thẻ Zoom ghi "Zoom chưa nhận khóa" | Bấm Vào trực ở Cổng Mentor để thử. Phòng mở được thì không sao; không mở được thì chép lại khóa |
+| Báo "Đang có Mentor trực" khi đổi | Đợi Mentor kết thúc ca, hoặc bấm Mời ra ở bảng phòng, rồi đổi |
+| Học viên bấm Vào phòng thì báo chưa nối Zoom | Phòng chưa nối: bấm Nối phòng ở thẻ Phòng và tài khoản Zoom |
 | Khung Zoom không hiện, app mở Zoom ở tab mới | Trình duyệt chặn tải bộ Zoom. App tự chuyển sang mở link Zoom, lượt vẫn tính bình thường |
 | Form đăng ký website lỗi | Kiểm tra lại bước 4: file nhận đăng ký phải là bản mới, và `ADMIN_KEY` đã điền lại |
 

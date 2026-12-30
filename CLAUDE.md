@@ -104,6 +104,7 @@ node scripts/chan-trang-test.js                         # khi đụng khung tran
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
 node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)
+node scripts/zoom-cau-hinh-test.js                       # khi đụng đổi phòng, đổi tài khoản Zoom trong admin (zoom-cau-hinh.ts, mqZoomCard, mentor.gs zoomset, roomset) (~30 giây, Zoom giả); smoke-test tự gọi
 node scripts/mentor-noi-test.js                          # khi đụng next/man/mentor/, mentor.gs: máy chủ chậm, mất mạng thì không được chạy hàng chờ mẫu; phòng Mentor luôn trên câu hỏi cũ (~1 phút); smoke-test tự gọi
 node test/tich-hop/bam-het.cjs                            # bấm mọi kiểu nút, ô ở mọi màn của 7 vai: không lỗi JS, không màn trắng (~8 phút cả bộ, chỉ một vai: thêm tên vai và mt hoặc dt); kiem-nhanh tự gọi
 node test/tich-hop/sua-truc-tiep.cjs                      # khi đụng sửa trực tiếp trên app, thêm bước tour, kéo thả, nhập nhiều câu (~25 giây); kiem-nhanh tự gọi

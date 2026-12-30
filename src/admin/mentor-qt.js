@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 2d269697ed18bdf6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 7b8f82fe9f292811 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -82,6 +82,11 @@
     mqGoneAt: 0,
     mqFrz: null,
     mqAutoT: 0,
+    /* Cấu hình Zoom ở Đang trực (zoom-cau-hinh.ts): máy chủ trả tình trạng, không bao giờ có khóa */
+    ZCF: null,
+    zcfBusy: "",
+    zcfErr: "",
+    zcfAt: 0,
     ME: null,
     MESTAT: null,
     MEISS: [],
@@ -131,6 +136,175 @@
     /* Điều hành buổi: chạy luật mỗi giây (gọi lại, hết lượt), đếm giây tại chỗ; vẽ lại khi hàng chờ đổi mà người dùng không đang gõ */
     /* Dấu trạng thái trang Điều hành buổi: đổi thì vẽ lại (tính cả lúc vẽ, để kết quả hỏi máy chủ về trước khi đồng hồ chạy vẫn được vẽ) */
     mqPres: ""
+  };
+
+  // man/mentor/dieu-hanh/zoom-cau-hinh.ts
+  var nhan = (r) => {
+    S.zcfBusy = "";
+    S.zcfAt = Date.now();
+    if (r && r.zcf) {
+      S.ZCF = r.zcf;
+      S.zcfErr = "";
+    } else
+      S.zcfErr = !r ? "Máy chủ chưa trả lời. Kiểm tra mạng rồi bấm Kiểm tra lại." : r.error === "uid" || r.error === "action" ? "Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút." : r.error === "key" ? "Sai mật khẩu máy chủ. Nhập lại ở ô phía trên." : r.error === "busy" ? "Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây." : r.error || "Chưa đọc được cấu hình Zoom.";
+  };
+  var zoomTai = (force) => {
+    if (S.zcfBusy || !force && S.zcfAt) return;
+    S.zcfBusy = "Đang hỏi Zoom…";
+    A.mq.zoomGet().then((r) => {
+      nhan(r);
+      if (K.route === "mentorq") K.rerender();
+    });
+  };
+  var tachMoi = (t) => {
+    const url = (t.match(/https:\/\/[\w.-]*zoom\.us\/[^\s<>"]+/) || [""])[0], so = (url.match(/\/(?:j|s|w|wc)\/(\d{9,12})/) || t.match(/(?:Meeting ID|ID cuộc họp|Mã cuộc họp)\D{0,4}(\d[\d ]{8,14})/i) || ["", ""])[1].replace(/\D/g, ""), ma = (t.match(/(?:Passcode|Password|Mật mã|Mật khẩu)\s*:\s*([^\s]+)/i) || ["", ""])[1];
+    return { url, so, ma };
+  };
+  var o = (id, ten, V, them = "") => `<label class="qtr-f"><span>${ten}</span><input id="${id}" class="qtr-in" value="${esc(V[id] || "")}" autocomplete="off" spellcheck="false" ${them}></label>`;
+  var kin = (id, ten, V) => o(id, ten, V, 'type="password" autocomplete="new-password"').replace('autocomplete="off" ', "");
+  var oPhong = (r, V) => o("zp-num-" + r.id, "Số phòng họp (Meeting ID)", V, 'placeholder="Dán cả lời mời Zoom vào đây cũng được"') + o("zp-pw-" + r.id, "Mật mã phòng (Passcode)", V, 'placeholder="Để trống thì máy chủ tự lấy từ Zoom"') + o("zp-url-" + r.id, "Link mời", V, 'placeholder="Không bắt buộc"');
+  var loi = (e) => e ? `<p class="mq-err" role="alert">${esc(e)}</p>` : "";
+  var hop = (o1, V = {}, e = "") => {
+    const go2 = (ev) => {
+      if (ev.target && /^z[pk]-/.test(ev.target.id)) V[ev.target.id] = ev.target.value;
+    };
+    const dan = (ev) => {
+      const id = ev.target && ev.target.id || "", t = ev.clipboardData ? ev.clipboardData.getData("text") : "";
+      if (!/^zp-(num|url)-/.test(id) || !/zoom\.us|Meeting ID/i.test(t)) return;
+      const m = tachMoi(t), p = id.replace(/^zp-(num|url)-/, "");
+      if (!m.so && !m.url) return;
+      ev.preventDefault();
+      Object.entries({ num: m.so, pw: m.ma, url: m.url }).forEach(([k, v]) => {
+        const el = document.getElementById(`zp-${k}-${p}`);
+        if (el && v) V[el.id] = el.value = v;
+      });
+    };
+    document.addEventListener("input", go2);
+    document.addEventListener("paste", dan);
+    A.dialog({ title: o1.title, cls: o1.cls, ok: o1.ok, cancel: "Hủy", html: loi(e) + o1.html(V) }).then((ok) => {
+      document.removeEventListener("input", go2);
+      document.removeEventListener("paste", dan);
+      if (!ok) return;
+      const truoc = S.ZCF && S.ZCF.old || 0;
+      S.zcfBusy = "Đang kiểm tra với Zoom rồi lưu…";
+      K.rerender();
+      o1.gui(V).then((r) => {
+        S.zcfBusy = "";
+        if (!r || !r.ok) {
+          K.rerender();
+          if (!r) {
+            S.zcfBusy = "Mạng chậm, đang xem máy chủ đã lưu chưa…";
+            K.rerender();
+            A.mq.zoomGet().then((z) => {
+              nhan(z);
+              K.rerender();
+              if (z && z.zcf && z.zcf.old !== truoc) {
+                Object.keys(V).forEach((k) => delete V[k]);
+                A.mq.poll(true);
+                o1.xong({});
+              } else hop(o1, V, z && z.zcf ? "Mạng chậm, máy chủ chưa lưu. Bấm lại lần nữa." : "Chưa nối được máy chủ nên chưa lưu. Kiểm tra mạng rồi bấm lại.");
+            });
+            return;
+          }
+          hop(o1, V, r.error === "key" ? "Sai mật khẩu máy chủ. Nhập lại ở trang này rồi thử lại." : r.error === "busy" ? "Máy chủ đang bận, bấm lại sau ít giây." : r.error || "Chưa lưu được, thử lại sau.");
+          return;
+        }
+        Object.keys(V).forEach((k) => delete V[k]);
+        zoomTai(true);
+        A.mq.poll(true);
+        o1.xong(r);
+        K.rerender();
+      });
+    });
+  };
+  var tenPhong = (id) => (S.ZCF && S.ZCF.rooms || []).find((r) => r.id === id) || { id, name: id };
+  var gtPhong = (V, id) => ({ id, num: (V["zp-num-" + id] || "").trim(), pw: (V["zp-pw-" + id] || "").trim(), url: (V["zp-url-" + id] || "").trim() });
+  var zoomBam = (a, b) => {
+    if (S.zcfBusy) return;
+    if (a === "mqzxem") {
+      zoomTai(true);
+      return K.rerender();
+    }
+    const r = tenPhong(b.dataset.room || "");
+    if (a === "mqzroom") {
+      const V = r.set ? { ["zp-num-" + r.id]: r.num } : {};
+      return hop(
+        {
+          title: (r.set ? "Đổi Zoom của " : "Nối Zoom cho ") + esc(r.name),
+          cls: "",
+          ok: "Lưu phòng",
+          html: (v) => `<div class="flex flex-col gap-3 text-left"><p class="muted m-0">Trên zoom.us, tạo cuộc họp định kỳ, không cố định giờ, có mật mã. Rồi chép lời mời của cuộc họp đó.</p>${oPhong(r, v)}</div>`,
+          gui: (v) => {
+            const p = gtPhong(v, r.id);
+            return A.mq.roomSet(r.id, { num: p.num, pw: p.pw, url: p.url });
+          },
+          xong: () => {
+            K.log((r.set ? "Đổi" : "Nối") + " phòng Zoom của " + r.name);
+            A.toast("Đã lưu phòng Zoom của " + r.name);
+          }
+        },
+        V
+      );
+    }
+    if (a === "mqzgo") {
+      const con = (S.ZCF && S.ZCF.rooms || []).filter((x) => x.set && x.on && x.id !== r.id).length;
+      return hop({
+        title: "Gỡ Zoom khỏi " + esc(r.name) + "?",
+        cls: "dlg-sm",
+        ok: "Gỡ phòng",
+        html: () => `<p class="muted">${con ? `${esc(r.name)} sẽ ẩn khỏi trang Hỏi Mentor, Mentor không vào trực phòng này được.` : "Đây là phòng cuối cùng. Gỡ xong học viên không gặp Mentor qua video được, chỉ còn nhắn tin hỏi."} Cuộc họp trên zoom.us vẫn còn.</p>`,
+        gui: () => A.mq.roomSet(r.id, { clear: "1" }),
+        xong: () => {
+          K.log("Gỡ phòng Zoom khỏi " + r.name);
+          A.toast("Đã gỡ phòng Zoom khỏi " + r.name);
+        }
+      });
+    }
+    if (a === "mqzlui")
+      return hop({
+        title: "Quay lại cấu hình trước?",
+        cls: "dlg-sm",
+        ok: "Quay lại",
+        html: () => `<p class="muted">Bỏ lần đổi lúc ${esc(A.mq.hm(S.ZCF.old))} ngày ${esc(new Date(S.ZCF.old).toLocaleDateString("vi-VN"))}, dùng lại ${S.ZCF.oldKey ? "tài khoản và phòng Zoom" : "phòng Zoom"} trước đó. Đổi ý thì bấm lại lần nữa.</p>`,
+        gui: () => A.mq.zoomSet({ undo: "1", at: S.ZCF.old }),
+        xong: () => {
+          K.log("Zoom: quay lại cấu hình trước");
+          A.toast("Đã quay lại cấu hình Zoom trước");
+        }
+      });
+    if (a === "mqztk") {
+      const lanDau = !(S.ZCF && (S.ZCF.sdk.set || S.ZCF.api.set));
+      const quyen = ["meeting:read:meeting:admin", "user:read:zak:admin", "meeting:update:meeting:admin"].map((q) => `<code class="mt-1 block">${q}</code>`).join("");
+      const P = (S.ZCF && S.ZCF.rooms || []).filter((x) => x.set);
+      const khoi = (t, phu, trong) => `<section class="flex flex-col gap-2.5"><div><h3 class="m-0 text-[16px]">${t}</h3><p class="muted m-0">${phu}</p></div>${trong}</section>`;
+      return hop({
+        title: lanDau ? "Nhập khóa Zoom" : "Đổi tài khoản Zoom",
+        cls: "",
+        ok: "Kiểm tra và lưu",
+        html: (v) => `<div class="flex flex-col gap-5 text-left"><p class="muted m-0">Mở <a href="https://marketplace.zoom.us" target="_blank" rel="noopener">marketplace.zoom.us</a> bằng tài khoản Zoom ${lanDau ? "của trung tâm" : "mới"}, tạo hai app rồi chép khóa vào đây.${lanDau ? "" : " Phần nào để trống thì giữ như cũ."}</p>` + khoi("App Meeting SDK", "Loại General App, bật Meeting SDK. Khóa ở mục App Credentials.", o("zk-sdkId", "Client ID", v) + kin("zk-sdkSec", "Client Secret", v)) + khoi(
+          "App Server-to-Server OAuth",
+          `Khóa ở mục App Credentials. Ở mục Scopes thêm 3 quyền dưới đây, rồi bấm Kích hoạt (Activate).${quyen}`,
+          o("zk-apiAcc", "Account ID", v) + o("zk-apiId", "Client ID", v) + kin("zk-apiSec", "Client Secret", v)
+        ) + P.map((x) => khoi("Phòng Zoom mới của " + esc(x.name), "Cần nhập khi sang tài khoản Zoom khác, vì phòng cũ nằm ở tài khoản cũ.", oPhong(x, v))).join("") + "</div>",
+        gui: (v) => {
+          const f = {}, R = P.map((x) => gtPhong(v, x.id)).filter((x) => x.num || x.pw || x.url);
+          ["sdkId", "sdkSec", "apiAcc", "apiId", "apiSec"].forEach((k) => {
+            const g = (v["zk-" + k] || "").trim();
+            if (g) f[k] = g;
+          });
+          if (R.length) f.rooms = R;
+          return A.mq.zoomSet(f);
+        },
+        xong: (r2) => {
+          const z = r2.zset || {}, thieu = (z.miss || []).length;
+          K.log(lanDau ? "Nhập khóa Zoom" : "Đổi tài khoản Zoom");
+          A.toast(
+            thieu ? "Đã lưu, nhưng app Server-to-Server còn thiếu quyền: " + z.miss.join(", ") + ". Thêm quyền trên Zoom rồi bấm Kiểm tra lại." : z.sdk === "bad" || z.sdk === "" ? "Đã lưu, nhưng chưa kiểm được khóa Meeting SDK. Mở Cổng Mentor, bấm Vào trực để thử phòng." : lanDau && !P.length ? "Đã lưu khóa. Giờ bấm Nối phòng cho từng phòng." : "Đã lưu. Mở Cổng Mentor, bấm Vào trực để thử phòng.",
+            { type: thieu || z.sdk === "bad" || z.sdk === "" ? "warn" : "ok", long: true }
+          );
+        }
+      });
+    }
   };
 
   // man/mentor/dieu-hanh/phong.ts
@@ -264,13 +438,13 @@
   ];
   var mqCfgSync = () => {
     if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return;
-    const C = A.mq.cfg(), o = {};
+    const C = A.mq.cfg(), o2 = {};
     MQ_CFG_KEYS.forEach((k) => {
-      if (C[k] != null) o[k] = C[k];
+      if (C[k] != null) o2[k] = C[k];
     });
     const ban = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true, tat = !ban && localStorage.getItem("itts-mq-tatban") === "1";
-    if (ban) o.ban = 1;
-    const j = JSON.stringify(o), sent = A.mq.api() + j;
+    if (ban) o2.ban = 1;
+    const j = JSON.stringify(o2), sent = A.mq.api() + j;
     if (!tat && localStorage.getItem("itts-mq-cfgsent") === sent) return;
     A.mq.send("cfg", Object.assign({ cfg: j }, tat ? { tatban: "1" } : {})).then((r) => {
       if (r && r.ok) {
@@ -304,7 +478,7 @@
       });
     } catch (x) {
     }
-    [mqND, mqAnsD, mqDkOk].forEach((o) => Object.keys(o).forEach((k) => delete o[k]));
+    [mqND, mqAnsD, mqDkOk].forEach((o2) => Object.keys(o2).forEach((k) => delete o2[k]));
   };
   var dkGet = (k) => {
     try {
@@ -313,11 +487,11 @@
       return null;
     }
   };
-  var dkSet = (k, o) => {
+  var dkSet = (k, o2) => {
     try {
-      if (o) localStorage.setItem(MQ_DK + k, JSON.stringify(Object.assign(o, { at: Date.now() })));
+      if (o2) localStorage.setItem(MQ_DK + k, JSON.stringify(Object.assign(o2, { at: Date.now() })));
       else localStorage.removeItem(MQ_DK + k);
-      mqDkOk[k] = !!o;
+      mqDkOk[k] = !!o2;
       return true;
     } catch (e) {
       mqDkOk[k] = false;
@@ -337,11 +511,11 @@
   var mqAnsBase = (a) => String((A.mq.cur(a) || {}).answer || "") + "|" + (a.status || "");
   var mqAnsGet = (a) => {
     if (mqAnsD[a.id] == null) {
-      const o = dkGet("a:" + a.id);
-      if (o && o.base === mqAnsBase(a) && a.status !== "off") {
-        mqAnsD[a.id] = o.v;
+      const o2 = dkGet("a:" + a.id);
+      if (o2 && o2.base === mqAnsBase(a) && a.status !== "off") {
+        mqAnsD[a.id] = o2.v;
         mqDkOk["a:" + a.id] = true;
-      } else if (o) dkSet("a:" + a.id, null);
+      } else if (o2) dkSet("a:" + a.id, null);
     }
     return mqAnsD[a.id] != null ? mqAnsD[a.id] : (A.mq.cur(a) || {}).answer || "";
   };
@@ -357,12 +531,12 @@
       dirty: false,
       base: mqNb(e)
     };
-    const o = dkGet("n:" + e.id);
-    if (o && o.d && o.base === D.base && !K.same(o.d, { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw })) {
-      Object.assign(D, o.d, { dirty: true });
+    const o2 = dkGet("n:" + e.id);
+    if (o2 && o2.d && o2.base === D.base && !K.same(o2.d, { note: D.note, tip: D.tip, rate: D.rate, tags: D.tags, docs: D.docs, hw: D.hw })) {
+      Object.assign(D, o2.d, { dirty: true });
       mqDkOk["n:" + e.id] = true;
       if (mqLive(e)) setTimeout(() => mqAutoSave(e), 0);
-    } else if (o) dkSet("n:" + e.id, null);
+    } else if (o2) dkSet("n:" + e.id, null);
     return D;
   };
   var mqNoteSave = (e, say, auto) => {
@@ -465,13 +639,13 @@
     try {
       Object.keys(localStorage).forEach((k) => {
         if (!k.startsWith(MQ_DK)) return;
-        let o = null;
+        let o2 = null;
         try {
-          o = JSON.parse(localStorage.getItem(k) || "null");
+          o2 = JSON.parse(localStorage.getItem(k) || "null");
         } catch (e) {
-          o = null;
+          o2 = null;
         }
-        if (!o || Date.now() - (+o.at || 0) > 3 * 864e5) localStorage.removeItem(k);
+        if (!o2 || Date.now() - (+o2.at || 0) > 3 * 864e5) localStorage.removeItem(k);
       });
     } catch (e) {
     }
@@ -670,16 +844,16 @@
     return S.mqAC;
   };
   var mqTone = (c, f, at, len, vol) => {
-    const o = c.createOscillator(), g = c.createGain();
-    o.type = "sine";
-    o.frequency.value = f;
+    const o2 = c.createOscillator(), g = c.createGain();
+    o2.type = "sine";
+    o2.frequency.value = f;
     g.gain.setValueAtTime(1e-4, at);
     g.gain.exponentialRampToValueAtTime(vol, at + 0.02);
     g.gain.exponentialRampToValueAtTime(1e-4, at + len);
-    o.connect(g);
+    o2.connect(g);
     g.connect(c.destination);
-    o.start(at);
-    o.stop(at + len + 0.05);
+    o2.start(at);
+    o2.stop(at + len + 0.05);
   };
   var mqBeep = (ring) => {
     const c = mqAudio();
@@ -1050,7 +1224,7 @@
         S.mqShIdle = 0;
         S.mqEndK = "";
         if (!(wm && end - now <= wm * 6e4 && end > now)) return mqShSet(null);
-        const o = { n: Math.max(1, Math.ceil((end - now) / 6e4)), time: A.mq.hm(end), cut: A.mq.hm(cut), wait: W(waitN) }, txt2 = A.mq.tx(cut > now ? "mEndSoon" : "mEndSoonX", o);
+        const o2 = { n: Math.max(1, Math.ceil((end - now) / 6e4)), time: A.mq.hm(end), cut: A.mq.hm(cut), wait: W(waitN) }, txt2 = A.mq.tx(cut > now ? "mEndSoon" : "mEndSoonX", o2);
         if (mqSS("end10") !== String(end)) {
           mqSS("end10", String(end));
           mqShSay(txt2);
@@ -1812,39 +1986,7 @@
       if (a === "mqnrate" || a === "mqntag" || a === "mqndocrm") mqAutoSave(e, true);
       return K.rerender();
     }
-    if (a === "mqroomset") {
-      const rid = b.dataset.room, r = A.mq.roomsAll ? A.mq.roomsAll().find((x) => x.id === rid) : null, V = { "mqr-num": "", "mqr-pw": "", "mqr-url": "" };
-      const onIn = (ev) => {
-        if (ev.target.id in V) V[ev.target.id] = ev.target.value;
-      };
-      document.addEventListener("input", onIn);
-      A.dialog({
-        title: "Nối phòng Zoom cho " + esc(r && r.name || rid),
-        cls: "dlg-sm",
-        ok: "Lưu",
-        cancel: "Hủy",
-        html: `<p class="muted">Chép từ cuộc họp Zoom của phòng này (tạo trong tài khoản Zoom của trung tâm). Lưu xong học viên thấy phòng ngay, không cần sửa Apps Script.</p>
-          <div class="stack" style="gap:10px;text-align:left"><label class="qtr-f"><span>Số phòng họp (Meeting ID)</span><input id="mqr-num" class="qtr-in" inputmode="numeric" placeholder="Ví dụ: 812 3456 7890"></label>
-          <label class="qtr-f"><span>Mật mã (Passcode)</span><input id="mqr-pw" class="qtr-in" autocomplete="off"></label>
-          <label class="qtr-f"><span>Link mời</span><input id="mqr-url" class="qtr-in" placeholder="https://us06web.zoom.us/j/..."></label></div>`
-      }).then((ok) => {
-        document.removeEventListener("input", onIn);
-        if (!ok) return;
-        A.mq.roomSet(rid, { num: V["mqr-num"], pw: V["mqr-pw"], url: V["mqr-url"].trim() }).then((res) => {
-          if (!res || !res.ok) {
-            A.toast(res && res.error || "Chưa lưu được, thử lại sau", "err");
-            return;
-          }
-          K.log("Nối phòng Zoom cho " + rid);
-          A.mq.poll(true);
-          A.toast(
-            res.room && res.room.acct === "other" ? "Đã lưu. Lưu ý: phòng này không thuộc tài khoản Zoom của trung tâm nên Mentor chưa vào được vai chủ trì trong trang." : "Đã nối phòng Zoom, học viên thấy phòng này ngay"
-          );
-          setTimeout(K.rerender, 800);
-        });
-      });
-      return;
-    }
+    if (/^mqz(room|go|tk|lui|xem)$/.test(a)) return zoomBam(a, b);
     if (a === "mqcred") {
       const id = b.dataset.id, e = A.mq.read(false).list.concat(A.mq.read(false).hist).find((x) => x.id === id) || {}, V = { "mqc-n": "1", "mqc-why": "", "mqc-by": S.mqCredBy };
       const onIn = (ev) => {
@@ -2050,8 +2192,8 @@
   var MQDK = "itts-mq-dock";
   var mqDK = () => K.readJSON(MQDK, {});
   var mqDkBarH = () => innerWidth > 900 ? 36 : 44;
-  function mqDockFit(el, o) {
-    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o || {}), wide = innerWidth > 900;
+  function mqDockFit(el, o2) {
+    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o2 || {}), wide = innerWidth > 900;
     const sb = document.body.getBoundingClientRect(), z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1, vw = innerWidth / z, vh = innerHeight / z;
     const side = wide && document.querySelector(".mqs-side"), sl = side ? side.getBoundingClientRect().left / z : 0;
     const def = wide ? sl > 200 ? vw - sl - 20 : 480 : vw * 0.62, barH = mqDkBarH();
@@ -2067,10 +2209,10 @@
     return { W, H, r, b, w0, vw, vh, barH };
   }
   var MQDH = ["n", "s", "e", "w", "ne", "nw", "se", "sw"];
-  var mqDkSave = (o) => {
-    if (o)
+  var mqDkSave = (o2) => {
+    if (o2)
       try {
-        localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), o)));
+        localStorage.setItem(MQDK, JSON.stringify(Object.assign(mqDK(), o2)));
       } catch (er) {
       }
   };
@@ -2083,10 +2225,10 @@
     const w = Math.max(
       200,
       c.reduce((m, x) => Math.abs(x - st.W) > Math.abs(m - st.W) ? x : m, st.W)
-    ), H2 = w * ar, o = { w };
-    o.r = h.includes("e") ? st.r - (w - st.W) : st.r;
-    o.b = h.includes("s") ? st.b - (H2 - st.H) : st.b;
-    return o;
+    ), H2 = w * ar, o2 = { w };
+    o2.r = h.includes("e") ? st.r - (w - st.W) : st.r;
+    o2.b = h.includes("s") ? st.b - (H2 - st.H) : st.b;
+    return o2;
   }
   function mqDockUi(on) {
     if (!on) {
@@ -2140,7 +2282,7 @@
       const el = S.mqZ.el;
       if (!el || !e.target.closest('[data-dk="move"]') || e.target.closest("button")) return;
       const st = mqDockFit(el), d = e.shiftKey ? 40 : 12;
-      const o = {
+      const o2 = {
         ArrowLeft: { r: st.r + d },
         ArrowRight: { r: st.r - d },
         ArrowUp: { b: st.b + d },
@@ -2149,10 +2291,10 @@
         "=": { w: st.W + d },
         "-": { w: st.W - d }
       }[e.key];
-      if (!o) return;
+      if (!o2) return;
       e.preventDefault();
-      const f = mqDockFit(el, o);
-      mqDkSave("w" in o ? { w: Math.round(f.W) } : { r: f.r, b: f.b });
+      const f = mqDockFit(el, o2);
+      mqDkSave("w" in o2 ? { w: Math.round(f.W) } : { r: f.r, b: f.b });
     });
   }
   var mqInDock = (t) => t && t.closest && t.closest(".mq-dock,.mq-dock-ui");
@@ -2407,6 +2549,7 @@
     mqTHint0,
     mqTime,
     mqDock,
+    zoomTai,
     mqSigNow,
     mqSS
   };

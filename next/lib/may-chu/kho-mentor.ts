@@ -1,8 +1,9 @@
 /* Chỗ cất phần cài đặt và tình hình trực của Hỏi Mentor: bảng mentors, mentor_rooms.
    mentor_rooms: mỗi phòng một dòng, thêm một dòng code '*' giữ cài đặt và tình hình chung của mọi phòng (giờ trực, bản đệm Zoom, đếm sai mật khẩu).
-   mentor.ts giữ nguyên văn luật của mentor.gs, vẫn gọi theo tên như Script Properties (MENTOR_CFG, MENTOR_TEAM, MENTOR_DEMO, ROOM_<phòng>, MT_STAT_<Mentor>, mentor_state).
+   mentor.ts giữ nguyên văn luật của mentor.gs, vẫn gọi theo tên như Script Properties (MENTOR_CFG, MENTOR_TEAM, MENTOR_DEMO, ROOM_<phòng>, ZOOM_<khóa>, MT_STAT_<Mentor>, mentor_state).
    File này đổi qua lại giữa tên đó và cột trong bảng, nên thêm một tên mới thì thêm cả hai chiều ở đây. */
 import type { Db } from '../db';
+import { giaiMa, maHoa } from './chung';
 
 type Ca = { day?: string; live: Record<string, unknown>; late: unknown[]; off: Record<string, number> };
 /* Xếp phòng theo mã để so chữ biết có đổi hay không */
@@ -10,7 +11,7 @@ export const chuCa = (s: Partial<Ca>) => JSON.stringify({ day: s.day, live: Obje
 const doi = (s: string | undefined) => { try { return JSON.parse(s || 'null'); } catch { return null; } };
 
 export async function docKho(c: Db) {
-  const r = (await c.query(`select (select json_agg(m order by m.sort_order, m.code) from mentors m) m, (select json_agg(r) from mentor_rooms r where code <> '*') r, (select row_to_json(x) from (select schedule, demo_login, shift_date, late_requests, closed_devices, zoom_cache from mentor_rooms where code = '*') x) d`)).rows[0];
+  const r = (await c.query(`select (select json_agg(m order by m.sort_order, m.code) from mentors m) m, (select json_agg(r) from mentor_rooms r where code <> '*') r, (select row_to_json(x) from (select schedule, demo_login, shift_date, late_requests, closed_devices, zoom_cache, zoom_keys from mentor_rooms where code = '*') x) d`)).rows[0];
   const K = new Map<string, string>(), D = new Map<string, string>(), d = r.d, M = r.m || [], R = r.r || [];
   const doiNgu = M.filter((m: any) => m.in_team).map((m: any) => ({ id: m.code, name: m.name, on: m.is_active, xung: m.pronoun, voice: m.voice, open: m.is_trial, rooms: m.room_codes, shifts: m.shifts, h: m.login_code_hash, k: m.locked_at ? new Date(m.locked_at).getTime() : 0 }));
   if (M.length) K.set('MENTOR_TEAM', JSON.stringify(doiNgu));
@@ -22,6 +23,8 @@ export async function docKho(c: Db) {
   }
   if (d?.schedule) K.set('MENTOR_CFG', JSON.stringify(d.schedule));
   if (d?.demo_login) K.set('MENTOR_DEMO', JSON.stringify(d.demo_login));
+  /* Khóa Zoom: { ZOOM_SDK_KEY, ..., ZOOM_OLD }. Không giải mã được (đổi DATA_KEY mà quên giữ khóa cũ) thì dùng biến môi trường, không làm hỏng cả hàng chờ */
+  if (d?.zoom_keys) try { for (const [k, v] of Object.entries(JSON.parse(giaiMa(d.zoom_keys, 'zoom_keys')))) K.set(k, String(v)); } catch { console.error('zoom_keys: không giải mã được, kiểm DATA_KEY'); }
   if (d?.shift_date || Object.keys(live).length) K.set('mentor_state', chuCa({ day: d?.shift_date || undefined, live, late: d?.late_requests, off: d?.closed_devices }));
   for (const [k, x] of Object.entries<any>(d?.zoom_cache || {})) if (x.e > Date.now()) D.set(k, x.v);
   return { K, D };
@@ -30,7 +33,9 @@ export async function docKho(c: Db) {
 /* Ghi những tên đã đổi */
 export async function ghiKho(c: Db, ten: Iterable<string>, K: Map<string, string>) {
   /* Danh sách Mentor trước, thống kê sau: người mới phải có dòng rồi mới cộng lượt */
-  for (const k of [...ten].sort((a, b) => Number(a.startsWith('MT_STAT_')) - Number(b.startsWith('MT_STAT_')))) {
+  const L = [...ten], zoom = L.filter((k) => k.startsWith('ZOOM_'));
+  if (zoom.length) await c.query("insert into mentor_rooms (code, zoom_keys) values ('*', $1) on conflict (code) do update set zoom_keys = excluded.zoom_keys", [maHoa(JSON.stringify(Object.fromEntries([...K].filter(([k, v]) => k.startsWith('ZOOM_') && v))), 'zoom_keys')]);
+  for (const k of L.filter((x) => !x.startsWith('ZOOM_')).sort((a, b) => Number(a.startsWith('MT_STAT_')) - Number(b.startsWith('MT_STAT_')))) {
     const v = K.get(k) || '', o = doi(v);
     if (k === 'MENTOR_TEAM') {
       const T: any[] = Array.isArray(o) ? o.filter((m) => m && m.id) : [];
@@ -49,9 +54,9 @@ export async function ghiKho(c: Db, ten: Iterable<string>, K: Map<string, string
       const cot = k === 'MENTOR_CFG' ? 'schedule' : 'demo_login';
       await c.query(`insert into mentor_rooms (code, ${cot}) values ('*', $1) on conflict (code) do update set ${cot} = excluded.${cot}`, [o === null ? null : JSON.stringify(o)]);
     } else if (k === 'mentor_state') {
-      const s: Ca = o || { live: {}, late: [], off: {} }, L = JSON.stringify(s.live || {});
+      const s: Ca = o || { live: {}, late: [], off: {} }, LV = JSON.stringify(s.live || {});
       await c.query("insert into mentor_rooms (code, shift_date, late_requests, closed_devices) values ('*',$1,$2,$3) on conflict (code) do update set shift_date = excluded.shift_date, late_requests = excluded.late_requests, closed_devices = excluded.closed_devices", [s.day || null, JSON.stringify(s.late || []), JSON.stringify(s.off || {})]);
-      await c.query('insert into mentor_rooms (code, current_shift) select key, value from json_each($1::json) on conflict (code) do update set current_shift = excluded.current_shift where mentor_rooms.current_shift::text is distinct from excluded.current_shift::text', [L]);
+      await c.query('insert into mentor_rooms (code, current_shift) select key, value from json_each($1::json) on conflict (code) do update set current_shift = excluded.current_shift where mentor_rooms.current_shift::text is distinct from excluded.current_shift::text', [LV]);
       await c.query('update mentor_rooms set current_shift = null where current_shift is not null and not code = any($1)', [Object.keys(s.live || {})]);
     } else throw new Error('Cài đặt chưa có chỗ cất: ' + k);
   }

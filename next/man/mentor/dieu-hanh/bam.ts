@@ -1,3 +1,4 @@
+import { zoomBam } from './zoom-cau-hinh';
 import { A } from '../gio';
 import { mqNm, mqZOpen } from './phong';
 import { esc, K, S, PORTAL, mqSS } from './trang-thai';
@@ -716,43 +717,7 @@ export function bam(a: string, b: any) {
     if (a === 'mqnrate' || a === 'mqntag' || a === 'mqndocrm') mqAutoSave(e, true);
     return K.rerender();
   }
-  if (a === 'mqroomset') {
-    const rid = b.dataset.room,
-      r = A.mq.roomsAll ? A.mq.roomsAll().find((x: any) => x.id === rid) : null,
-      V: Record<string, string> = { 'mqr-num': '', 'mqr-pw': '', 'mqr-url': '' };
-    const onIn = (ev: any) => {
-      if (ev.target.id in V) V[ev.target.id] = ev.target.value;
-    };
-    document.addEventListener('input', onIn);
-    A.dialog({
-      title: 'Nối phòng Zoom cho ' + esc((r && r.name) || rid),
-      cls: 'dlg-sm',
-      ok: 'Lưu',
-      cancel: 'Hủy',
-      html: `<p class="muted">Chép từ cuộc họp Zoom của phòng này (tạo trong tài khoản Zoom của trung tâm). Lưu xong học viên thấy phòng ngay, không cần sửa Apps Script.</p>
-          <div class="stack" style="gap:10px;text-align:left"><label class="qtr-f"><span>Số phòng họp (Meeting ID)</span><input id="mqr-num" class="qtr-in" inputmode="numeric" placeholder="Ví dụ: 812 3456 7890"></label>
-          <label class="qtr-f"><span>Mật mã (Passcode)</span><input id="mqr-pw" class="qtr-in" autocomplete="off"></label>
-          <label class="qtr-f"><span>Link mời</span><input id="mqr-url" class="qtr-in" placeholder="https://us06web.zoom.us/j/..."></label></div>`,
-    }).then((ok) => {
-      document.removeEventListener('input', onIn);
-      if (!ok) return;
-      A.mq.roomSet(rid, { num: V['mqr-num'], pw: V['mqr-pw'], url: V['mqr-url'].trim() }).then((res: any) => {
-        if (!res || !res.ok) {
-          A.toast((res && res.error) || 'Chưa lưu được, thử lại sau', 'err');
-          return;
-        }
-        K.log('Nối phòng Zoom cho ' + rid);
-        A.mq.poll(true);
-        A.toast(
-          res.room && res.room.acct === 'other'
-            ? 'Đã lưu. Lưu ý: phòng này không thuộc tài khoản Zoom của trung tâm nên Mentor chưa vào được vai chủ trì trong trang.'
-            : 'Đã nối phòng Zoom, học viên thấy phòng này ngay',
-        );
-        setTimeout(K.rerender, 800);
-      });
-    });
-    return;
-  }
+  if (/^mqz(room|go|tk|lui|xem)$/.test(a)) return zoomBam(a, b);
   if (a === 'mqcred') {
     const id = b.dataset.id,
       e =
