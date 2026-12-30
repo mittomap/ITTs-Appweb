@@ -154,6 +154,7 @@
     if (k === 'MODULES' && isO(v) && isO(def)) Object.keys(def).forEach((r) => { if (!isO(v[r])) return; if (v[r].tips == null && isA(def[r].tips)) v[r].tips = clone(def[r].tips);
       /* Bản lưu trước 28/12/2026 (chưa có công tắc Tạm khóa): câu giới thiệu Nghe chép, Bộ sưu tập từ vựng là của nội dung demo cũ, lấy bản mới. Công tắc đó bỏ từ 30/12/2026; bản trước 28/12 thì cả ô menu cũng chưa có */
       if (v[r].tam == null && v[r].menu == null && (r === 'vocab' || r === 'dict')) { v[r].desc = def[r].desc; v[r].tips = clone(def[r].tips); }
+      const mauCu = { vocab: '#C2410C', type: '#1D4ED8', dict: '#9333EA', pic: '#0F766E', shadow: '#BE185D', phrase: '#4338CA' }[r]; if (mauCu && String(v[r].color).toUpperCase() === mauCu) { v[r].color = def[r].color; v[r].tint = def[r].tint; } /* 30/12/2026: màu module không trùng màu menu; màu tự chọn trong admin thì giữ */
       if (v[r].menu == null) v[r].menu = !!def[r].menu; /* 29/12/2026: mục con ở menu trái */
       delete v[r].tam; });
     /* 28/12/2026: bộ topic tự soạn cũ (demo) đã bỏ: bản lưu còn giữ nguyên bộ đó thì lấy bộ OLMS */

@@ -10,6 +10,11 @@ export function Be({ mood, s }: { mood: string; s?: number }) {
   return <Html h={A.cam(mood, s)} />;
 }
 export const kieu = (o: Record<string, string | number>) => o as CSSProperties; /* biến CSS --x */
+/* Màu riêng của biểu tượng từng mục, cùng một mục cùng màu ở menu và Trang chủ (A.mauMuc): CSS đọc biến --mi */
+export const mauMuc = (icon: string) => {
+  const m = A.mauMuc(icon);
+  return m ? kieu({ '--mi': m }) : undefined;
+};
 
 /* Khối đầu trang (A.pageHead) */
 export function DauTrang({

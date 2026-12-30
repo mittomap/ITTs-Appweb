@@ -231,7 +231,7 @@
     const f = A.mq.freeLeft ? A.mq.freeLeft() : 0;
     return { k: 'free' + (f ? 1 : 0), top: false, on: false, t: U('hmMT', 'Hỏi Mentor'), sub: f ? U('hmMFree', 'Bạn được hỏi thử {n} câu miễn phí').replace('{n}', f) : U('hmMNone', 'Bạn có thể hỏi bài và nhờ Mentor chữa bài Viết, Nói. Xem các gói Mentor') };
   };
-  A.homeMentor = (S) => !S ? '' : `<a class="card gt-s hm-m [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2" href="#/hoi-mentor" data-tour-at="home-mentor" data-k="${S.k}"><span class="gt-s-ic">${A.icon.mentor(20)}</span><span><b>${A.esc(S.t)}${S.on ? '<i class="w-2.25 h-2.25 rounded-[50%] bg-[color:var(--grn,#16a34a)] flex-none" aria-hidden="true"></i>' : ''}</b><small>${A.esc(S.sub)}</small></span>${A.icon.next(16)}</a>`;
+  A.homeMentor = (S) => !S ? '' : `<a class="card gt-s hm-m [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2" href="#/hoi-mentor" data-tour-at="home-mentor" data-k="${S.k}"><span class="gt-s-ic" style="--mi:${A.mauMuc('mentor') || 'var(--org)'}">${A.icon.mentor(20)}</span><span><b>${A.esc(S.t)}${S.on ? '<i class="w-2.25 h-2.25 rounded-[50%] bg-[color:var(--grn,#16a34a)] flex-none" aria-hidden="true"></i>' : ''}</b><small>${A.esc(S.sub)}</small></span>${A.icon.next(16)}</a>`;
   /* Trang chủ của khách; trang chủ người đã đăng nhập: next/man/trang-chu/TrangChu.tsx */
   A.homeGuest = () => (A.goalState && A.goalState.on() ? A.views.guestFind() : A.views.tryHub()); /* admin tắt Trang chọn lộ trình: Trang chủ khách là trang Học thử */
   /* Đã học mấy buổi trên tổng số buổi: MỘT cách tính cho mọi màn, nên số % luôn khớp dòng "Đã học n/tổng buổi". % câu đúng nằm ở từng buổi, không trộn vào đây */
