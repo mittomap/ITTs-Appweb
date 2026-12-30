@@ -282,14 +282,14 @@
     if (!demo && st.account.items.some((x) => x.demo)) { st.account.items = st.account.items.filter((x) => !x.demo); store.save(); }
     const now = d0(Date.now());
     const see = (x) => {
-      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end = new Date(+(A.moAdd || addM)(TI.start, mo) + (+x.extD || 0) * DAY), left = mo || +x.extD > 0 ? leftOf(end, TI.wait ? TI.start : now) : 0 /* 0 tháng: suất đã thu hồi */, total = Math.round((end - TI.start) / DAY);
+      const mo = x.months + (x.ext || 0), TI = mo ? A.termInfo(x.cid || CID[x.name], x.bundle, x.at, x.bundle && st.account.items.filter((i) => i.bundle === x.bundle).map((i) => i.cid)) : { start: x.at, wait: false }, end0 = new Date(+(A.moAdd || addM)(TI.start, mo) + (+x.extD || 0) * DAY), dg = !mo && !(+x.extD > 0) && +x.dong /* trung tâm thu hồi lúc đó (thu-hoi.js) */, left = mo || +x.extD > 0 ? leftOf(end0, TI.wait ? TI.start : now) : 0 /* 0 tháng: suất đã thu hồi */, end = dg ? d0(dg) : end0, total = Math.round((end - TI.start) / DAY);
       return Object.assign({}, x, { start: TI.start, wait: TI.wait, known: TI.known, cid: x.cid || CID[x.name], short: ((c) => c && A.stageRange(c) ? A.courseName(c) : x.name.replace(/^Khóa /, ''))(A.findCourse(x.cid || CID[x.name])), end, left, total, pct: Math.round(left / Math.max(total, 1) * 100) });
     };
     const items = st.account.items.slice().sort((a, b) => a.at - b.at).map(see);
     /* Gói chung: ai có gói của một kỳ thi trong nhóm thì có mọi chặng của cả nhóm, một hạn (lấy hạn dài nhất). Tài khoản mua một kỳ thi từ trước cũng vậy. Phần thêm chỉ tính lúc đọc, không ghi vào dữ liệu,
        nên thu hồi suất tài trợ hay đổi GOAL.mPacks thì tự đúng theo. Chặng mua lẻ ngày trước chưa có gói thì giữ nguyên, mua gói tháng là mở hết */
     [...new Set(items.filter((x) => x.bundle).map((x) => A.packKey(x.bundle)))].forEach((K) => { const EX = A.packOf(K); if (EX.length < 2) return;
-      const best = items.filter((x) => x.bundle && EX.includes(x.bundle)).sort((a, b) => b.left - a.left || b.end - a.end)[0]; if (!best) return; const T = { at: best.at, months: best.months, ext: best.ext || 0, extD: best.extD || 0 }, S = (st.profile || {}).starts || {};
+      const best = items.filter((x) => x.bundle && EX.includes(x.bundle)).sort((a, b) => b.left - a.left || b.end - a.end)[0]; if (!best) return; const T = { at: best.at, months: best.months, ext: best.ext || 0, extD: best.extD || 0, dong: best.dong }, S = (st.profile || {}).starts || {};
       EX.forEach((ex) => { const F = A.findCourse(S[ex]), P = A.pathOf(ex), ids = P.concat((A.COURSES || []).filter((c) => c && c.altOf && P.includes(c.altOf) && (c === F || (A.curReady(c) && A.courseHasLessons(c) && !(A.curClass && A.curClass(c))))).map((c) => c.id)); /* mọi tốc độ tự học trên app của chặng (24/12/2026: đổi tốc độ qua lại, bài đã học vẫn mở được); lớp có giáo viên học phí riêng nên không kèm */
         ids.forEach((cid) => { const i = items.findIndex((x) => x.cid === cid), it = items[i]; if (it && (it.left > best.left || (it.bundle && it.left === best.left))) return;
           const c = A.findCourse(cid), v = see(Object.assign({}, it || { name: 'Khóa ' + A.courseName(c), cid, kind: 'Khóa học', price: 0, paid: 0, own: 0, demo: best.demo }, T, { bundle: ex })); if (it) items[i] = v; else items.push(v); }); }); });
@@ -332,11 +332,11 @@
     if (!mNgay && (st.mentor.buys || []).some((x) => x.demo)) { st.mentor.buys = st.mentor.buys.filter((x) => !x.demo); st.mentor.used = Math.max(0, (st.mentor.used || 0) - (st.mentor.usedDemo || 0)); st.mentor.usedDemo = 0; store.save(); }
     if (!mHan && st.mentor.unl && st.mentor.unl.demo) { st.mentor.unl = null; store.save(); }
     /* bonus: số ngày trung tâm cộng bù (ghi nhận sai sót ở admin › Điều hành buổi, src/js/mentorq.js) */
-    const M = st.mentor, bonus = A.mq && A.mq.bonus ? A.mq.bonus() : 0, total = M.buys.reduce((t, x) => t + x.n, 0) + bonus, U = M.unl;
+    const M = st.mentor, B = M.buys.filter((x) => !x.dong) /* đã thu hồi thì bỏ, thu-hoi.js */, bonus = A.mq && A.mq.bonus ? A.mq.bonus(+M.dong || 0) : 0, total = B.reduce((t, x) => t + x.n, 0) + bonus, U = M.unl;
     /* Ngày Mentor dùng trong A.MENTOR_VALID tháng kể từ ngày mua (ngày quà Trọn bộ cũng vậy). Ngày đã học trừ vào lần mua cũ nhất trước,
        ngày cộng bù không hết hạn và được trừ sau cùng. gLeft: số ngày còn lại là ngày quà (chỉ dùng để gặp Zoom, không mở nhắn hỏi không giới hạn) */
     const now0 = +d0(Date.now()); let u = +M.used || 0, left = 0, gLeft = 0, expired = 0, nextExp = 0;
-    M.buys.slice().sort((a, b) => a.at - b.at).forEach((x) => {
+    B.slice().sort((a, b) => a.at - b.at).forEach((x) => {
       const take = Math.min(x.n, u), rem = x.n - take, end = +addM(x.at, A.MENTOR_VALID); u -= take;
       if (end < now0) { expired += rem; return; }
       left += rem; if (A.mentorGift(x)) gLeft += rem; if (rem && (!nextExp || end < nextExp)) nextExp = end;
@@ -344,7 +344,7 @@
     left += Math.max(0, bonus - u);
     /* pend: số tháng Mentor không giới hạn đã mua kèm Trọn bộ, chưa bắt đầu (học viên bấm Bắt đầu Mentor khi cần) */
     const uEnd = U ? new Date(+addM(U.at, +U.months || 0) + (+U.days || 0) * DAY) : null, uLeft = uEnd ? leftOf(uEnd, d0(Date.now())) : 0, uTotal = uEnd ? Math.round((uEnd - U.at) / DAY) : 1;
-    return { buys: M.buys, used: M.used, total, bonus, left, gLeft, paidLeft: left - gLeft, expired, nextExp, unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100), pend: +M.pend || 0 };
+    return { buys: B, used: M.used, total, bonus, left, gLeft, paidLeft: left - gLeft, expired, nextExp, unl: U, uEnd, uLeft, uPct: Math.round(uLeft / uTotal * 100), pend: +M.pend || 0 };
   };
   /* Bắt đầu Mentor đã mua kèm Trọn bộ: tính từ hôm nay (đang có Mentor còn hạn thì cộng nối tiếp) */
   A.startMentor = (quiet) => {

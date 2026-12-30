@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Trang Học viên trong admin** (Team academic duyệt): tìm tài khoản, xem gói và hạn, cấp, thu hồi, tạm khóa, mở thẳng từ Quản trị web. Database lên phiên bản 20. docs/02 mục cuối, bài kiểm `scripts/hoc-vien-test.js`.
 - [app][web] **Ô chọn xổ xuống theo kiểu app, ô chọn chặng ở Tiến độ hiện trọn tên** (Team academic gửi ảnh): danh sách xám của trình duyệt được thay ở app, admin, Cổng Mentor, web, Quản trị web. docs/10 mục 68, bài kiểm mới `o-chon-test.js`.
 - [app][web] **Ba nhóm bán: App, Mentor, Giáo viên 1-1** (anh duyệt): bỏ App kèm Mentor và mục Học 1 kèm 1; Mentor có theo ngày, tháng, buổi (Mentor 1-1); Giáo viên 1-1 một giá; bán theo cấp, không bắt chọn B1, B2 hay VSTEP, APTIS; giờ trực Mentor 18:00 đến 20:00, mỗi lượt tối đa 10 phút; chính sách hiệu lực 30/12/2026. docs/02 mục Ba nhóm bán.
 - [app] **Màn chờ trang quản trị, Cổng Mentor nằm chính giữa** (Team academic yêu cầu), và trang quản trị mở nhanh hơn: máy chủ chạy cùng vùng với database (trước đó cách nhau nửa vòng trái đất), chưa đăng nhập thì hiện ô đăng nhập trước, không chờ tải hết bài. docs/luong/next-postgres.md, docs/04 dòng 14h.

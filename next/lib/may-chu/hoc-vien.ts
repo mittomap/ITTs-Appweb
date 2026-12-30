@@ -1,0 +1,49 @@
+/* Trang Học viên ở admin (src/admin/hoc-vien.js): tìm tài khoản, xem gói, tạm khóa. Lệnh mentor_tk_ds, mentor_tk_xem, mentor_tk_khoa, gọi từ tai-khoan.ts sau khi đã kiểm mật khẩu máy chủ.
+   Cùng câu trả lời với tk.gs (tkDoc, tkXem): đổi một nơi thì đổi cả hai */
+import { db } from '../db';
+import { chu, loi, ngayGio, ngayVN, type P, type TraLoi } from './chung';
+import { choAdmin, MUA, so } from './don';
+import { bung, docHoc } from './hoc';
+import { cap } from './tai-khoan';
+
+/* Đang có gói (co), đã hết hạn (het), chưa có gói (chua): đọc từ câu app gửi ở lần lưu gần nhất (accounts.owned_courses_text), vd "Gói VSTEP và APTIS đến 30/06/2027; Mentor 3 ngày" */
+export function tinhTrang(what: string, nay: string, luu: number): 'co' | 'het' | 'chua' | 'cu' {
+  if (!what) return 'chua'; const D = what.match(/\d{2}\/\d{2}\/\d{4}/g) || [], m = /Mentor \d+ ngày/.test(what); if (!D.length && !m) return 'cu'; /* app bản cũ gửi tên khóa không kèm ngày: chưa rõ hạn */
+  return (m && Date.now() - luu < 184 * 864e5) /* ngày Mentor dùng trong 6 tháng */ || D.some((d) => d.slice(6) + '-' + d.slice(3, 5) + '-' + d.slice(0, 2) >= nay) ? 'co' : 'het';
+}
+const boDau = (s: unknown) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+export async function danhSach(p: P): Promise<TraLoi> {
+  const nay = ngayVN(), q = boDau(p.q).trim(), dt = q.replace(/\D/g, ''), laSo = dt.length >= 3 && dt.length === q.replace(/[\s.+-]/g, '').length, tu = Math.max(0, parseInt(p.tu, 10) || 0), dem: Record<string, number> = { tat: 0, co: 0, het: 0, chua: 0, cu: 0, khoa: 0 };
+  const L = (await db.query(`select a.login_phone sdt, p.registered_name ten, a.created_at tao, a.updated_at luu, a.owned_courses_text what, a.locked_at is not null khoa,
+      (select count(*)::int from orders o where o.account_id = a.id and o.status in ('granted', 'revoked') and o.processed_at is null) cho
+    from accounts a join profiles p on p.id = a.id order by a.updated_at desc`)).rows
+    .filter((r) => !q || (laSo ? r.sdt.includes(dt.replace(/^84(?=\d{9}$)/, '0')) : boDau(r.ten).includes(q)))
+    .map((r) => ({ ...r, tao: ngayGio(r.tao), luu: ngayGio(r.luu), khoa: r.khoa ? 1 : 0, tt: tinhTrang(r.what, nay, ngayGio(r.luu)) }));
+  for (const x of L) { dem.tat++; dem[x.tt]++; if (x.khoa) dem.khoa++; }
+  const loc = L.filter((x) => !Object.hasOwn(dem, p.loc || '') || p.loc === 'tat' || (p.loc === 'khoa' ? x.khoa : x.tt === p.loc));
+  return { ok: true, dem, tong: loc.length, ds: loc.slice(tu, tu + 50) };
+}
+
+/* Phần học cần cho trang Học viên, cắt từ dữ liệu app lưu lên */
+function phanHoc(data: string) {
+  try {
+    const a = JSON.parse((JSON.parse(data || '{}').k || {})['itts-app-v1'] || '{}') || {}, B = a.lessons || {}, N = Object.keys(a.activity || {}).filter((d) => +a.activity[d] > 0).sort();
+    return { account: a.account || null, mentor: a.mentor || null, afi: a.afi || null, orders: a.orders || [], xong: Object.keys(B).filter((k) => B[k]?.done).length, hoc: N.at(-1) || '' };
+  } catch { return null; }
+}
+
+export async function xemHocVien(phone: string): Promise<TraLoi> {
+  const o = (await db.query('select a.*, p.registered_name from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
+  const don = (await db.query(`select o.*, ${MUA} from orders o where status not in ('granted', 'revoked') and (o.account_id = $1 or (o.account_id is null and o.buyer_phone = $2)) order by o.created_at desc limit 50`, [id, phone])).rows.map(so).map(choAdmin), L = await cap(db, id, phone, true);
+  if (!o) return { ok: true, co: 0, sdt: phone, cap: L, don };
+  const bu = (await db.query("select (data->>'n')::numeric::int n, created_at from mentor_sessions where status = 'credit' and account_id = $1", [id])).rows.map((x) => ({ n: x.n, at: ngayGio(x.created_at) }));
+  return { ok: true, co: 1, sdt: phone, ten: o.registered_name, tao: ngayGio(o.created_at), luu: ngayGio(o.updated_at), what: o.owned_courses_text, khoa: o.locked_at ? { at: ngayGio(o.locked_at), ly: o.lock_reason, by: o.locked_by } : null, may: o.device_codes.length, cap: L, don, bu, hoc: phanHoc(await bung(await docHoc(db, o.id))) };
+}
+
+/* Tạm khóa, mở khóa đăng nhập. Dữ liệu học, gói đã mua giữ nguyên */
+export async function tamKhoa(phone: string, p: P): Promise<TraLoi> {
+  const mo = p.mo === '1', ly = chu(p.ly, 160); if (!mo && !ly) return loi('bad');
+  const r = (await db.query('update accounts set locked_at = $2, lock_reason = $3, locked_by = $4 where login_phone = $1 returning locked_at', mo ? [phone, null, '', ''] : [phone, new Date(), ly, chu(p.by, 60)])).rows[0];
+  return r ? { ok: true, khoa: mo ? null : { at: ngayGio(r.locked_at), ly, by: chu(p.by, 60) } } : loi('none');
+}

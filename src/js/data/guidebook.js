@@ -437,7 +437,7 @@
         ], 'Tắt Đang mời nâng cấp để tạm ẩn thẻ.', '#/uu-dai-khoa-them'),
       P(Q, 'Bán hàng', 'tai-khoan-nhan-tien', 'Cài tài khoản nhận tiền',
         'Trước khi mở bán thật.', [
-          I('Cho học viên tự mua trên app', 'Tắt thì mọi nút mua thành nút Liên hệ tư vấn viên, giỏ hàng và màn thanh toán được ẩn. Học viên đóng tiền xong, bạn mở khóa ở Đơn chuyển khoản › Cấp khóa. Bật lại thì các màn mua hiện như cũ.', 'css:.qtr-f:has([data-p=\'PAYMENT:["buyOn"]\'])'),
+          I('Cho học viên tự mua trên app', 'Tắt thì mọi nút mua thành nút Liên hệ tư vấn viên, giỏ hàng và màn thanh toán được ẩn. Học viên đóng tiền xong, bạn cấp gói ở trang Học viên. Bật lại thì các màn mua hiện như cũ.', 'css:.qtr-f:has([data-p=\'PAYMENT:["buyOn"]\'])'),
           I('Tài khoản nhận tiền', 'Khi bạn điền đủ ngân hàng, số tài khoản và chủ tài khoản, app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'css:.qtr-f:has([data-p=\'PAYMENT:["bankName"]\'])'),
           I('Nội dung chuyển khoản', 'Tiền tố trước mã đơn để kế toán đối soát.', 'css:.qtr-f:has([data-p=\'PAYMENT:["refPrefix"]\'])'),
           I('Cách thanh toán', 'Tắt Đang dùng để ẩn một cách, mũi tên để đổi thứ tự.', 'css:.qtr-tbl-wrap[data-key="PAYMENT"]')
