@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 12c577a3955cd38c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 44668745d19751f6 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2897,30 +2897,80 @@
     } catch (e) {
     }
   };
+  var MAU_COT = ["bg-[#9BD5FF]", "bg-[#C9AEFF]", "bg-[#FFA9CB]", "bg-[#86DDCB]"];
+  var nhanMuc = (c) => {
+    const b = c.exam === "VSTEP" ? A.VSTEP_LEVELS.find((x) => x.level === c.target) : void 0;
+    return b ? b.band : t4("cBacDat", { muc: c.target || "" });
+  };
+  function CotChang({ goc: goc3, c, i, n, gio }) {
+    const q = A.courseAccess(c.id), nay = c.owned && q !== "exp" && A.myCourse() === c.id, tt = nay ? t4("ownOn") : q === "exp" ? chu("mapExp", "Đã hết hạn") : c.owned ? chu("tabOwned", "Đã sở hữu") : "", lop = A.curClass(c), tuan = lop ? Math.ceil((c.sessions || 0) / lop.lop) : A.goalLegWeeks(c.id, gio);
+    return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+      "a",
+      {
+        href: "#/khoa-hoc/" + c.id,
+        "data-bac": c.id,
+        className: "group flex-1 min-w-0 flex flex-col text-ink no-underline rounded-14",
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "px-1 pb-1.5 flex flex-col", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { className: "text-16 leading-[1.3] can-hover:group-hover:underline " + (n > 3 ? "max-480:text-13" : "max-480:text-15"), children: A.stageRange(goc3) || goc3.target }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { className: "text-14 text-ink2 max-480:text-13", children: A.lauTx(tuan, "con") })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+            "span",
+            {
+              className: "relative h-[var(--c)] max-480:h-[var(--cn)] flex flex-col items-start gap-1 rounded-t-14 rounded-b-4 p-2.5 transition-[filter] can-hover:group-hover:brightness-95 " + (n > 3 ? "max-480:p-1.5 " : "max-480:p-2 ") + MAU_COT[i % MAU_COT.length],
+              style: kieu2({ "--c": 124 + i * Math.min(52, Math.round(130 / Math.max(1, n - 1))) + "px", "--cn": 120 + i * Math.min(38, Math.round(96 / Math.max(1, n - 1))) + "px" }),
+              children: [
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "rounded-8 bg-card text-redI font-bold text-14 px-2 py-0.5 whitespace-nowrap max-480:text-13 max-480:px-1", children: nhanMuc(goc3) }),
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "text-14 font-semibold mt-0.5 max-480:text-13", children: `${c.sessions} ${A.sesW(c)}` }),
+                tt ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)(
+                  "span",
+                  {
+                    className: "text-13 flex items-center gap-1 whitespace-nowrap " + (nay ? "font-bold rounded-8 bg-card px-2 py-0.5 max-480:px-1.5" : q === "exp" ? "text-ink2" + (n > 3 ? " max-480:whitespace-normal" : "") : "font-semibold"),
+                    children: [
+                      nay ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("i", { className: "w-2 h-2 rounded-full bg-ac flex-none", "aria-hidden": "true" }) : q === "exp" ? null : /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: n > 3 ? "flex" : "flex max-480:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "check", s: 13 }) }),
+                      n > 3 && q !== "exp" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "max-480:sr-only", children: tt }) : tt
+                    ]
+                  }
+                ) : null,
+                /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "absolute right-2 bottom-2 flex", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "next", s: 16 }) })
+              ]
+            }
+          )
+        ]
+      }
+    );
+  }
   function DanhSachChang() {
-    const X2 = A.examList().filter((e) => A.COURSES.some((c) => c.exam === e));
+    const TD = A.GOAL.paceOptions || [["mid", "Bình thường"], ["fast", "Nhanh"], ["rush", "Cấp tốc"]], dau = A.findCourse(A.myCourse()), [sp, datSp] = (0, import_react11.useState)(() => dau && dau.owned ? A.speedOf(dau) : "mid");
+    const X2 = A.examList().map((e) => {
+      const P = A.pathOf(e), thu = (c) => P.indexOf(c.id) < 0 ? 99 : P.indexOf(c.id);
+      const G3 = A.COURSES.filter((c) => c.exam === e && !c.draft && !c.altOf).sort((a, b) => thu(a) - thu(b));
+      return { e, G: G3, nhieu: G3.some((g) => A.tocDoCua(g).filter((x) => x.c).length > 1) };
+    }).filter((x) => x.G.length);
     if (!X2.length) return null;
-    const dong = (c) => {
-      const I = A.COURSE_INFO[c.id] || {};
-      return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("a", { className: "gl-ci", href: "#/khoa-hoc/" + c.id, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Html, { h: A.courseThumb(c, 36) }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("span", { className: "gl-cit", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: A.courseName(c) }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { children: [I.from && I.to ? `${I.from} → ${I.to}` : c.target || "", c.sessions ? c.sessions + " bài học" : ""].filter(Boolean).join(" · ") })
-        ] }),
-        c.owned ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "tag t-grn", children: chu("tabOwned", "Đã sở hữu") }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(Icon, { ve: "next", s: 16 })
-      ] }, c.id);
-    };
+    const toi3 = A.myHpd(), vi = X2.find((x) => x.nhieu), cua = (g) => (A.tocDoCua(g).find((x) => x.sp === sp) || { c: null }).c || g, it = vi ? A.phutItNhat(cua(vi.G[0])) / 60 : 0, gio = Math.max(toi3, it), gon3 = (h) => A.goalHm(h).replace(/(giờ \d+) phút$/, "$1");
     return /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("details", { className: "card gl-all mt-4.5 p-0 [&[open]_summary]:[border-bottom:1px_solid_var(--line)]", "data-tour-at": "cindex", children: [
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("summary", { children: [
         chu("cIndexT", "Xem thông tin từng chặng"),
         /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { children: chu("cIndexS", "Xem nội dung, số bài và mức đạt được của mỗi chặng") })
       ] }),
-      X2.map((e) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "gl-cg px-5 pt-3 pb-4", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("h3", { children: e }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-2", children: A.COURSES.filter((c) => c.exam === e && !c.draft).map(dong) })
-      ] }, e))
+      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "px-5 pt-4 pb-5 flex flex-col gap-5 max-480:px-3.5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex flex-col gap-2", children: [
+          vi ? /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "flex flex-wrap items-center gap-x-3 gap-y-1.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { className: "text-14 font-semibold", "aria-hidden": "true", children: t4("cBacTd") }),
+            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "sh-seg", role: "radiogroup", "aria-label": t4("cBacTd"), children: TD.map(([k, ten]) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", role: "radio", "data-bacsp": k, "aria-checked": k === sp, onClick: () => datSp(k), children: ten }, k)) })
+          ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "m-0 text-14 text-ink2", "aria-live": "polite", children: t4(it > toi3 + 1e-9 ? "cBacIt" : "cBacGio", { gio: gon3(gio) }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-x-8 gap-y-7", children: X2.map(({ e, G: G3 }) => /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "min-w-0 max-w-[720px] flex flex-col gap-3", "aria-label": e, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("h3", { className: "m-0 text-16 font-bold", children: [
+            e,
+            e === "VSTEP" ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("small", { className: "ml-2 text-13 font-normal text-ink2", children: t4("cBacThang") }) : null
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("div", { className: "flex items-end gap-1 mt-auto", children: G3.map((g, i) => /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(CotChang, { goc: g, c: cua(g), i, n: G3.length, gio }, g.id)) })
+        ] }, e)) })
+      ] })
     ] });
   }
   function MoiTuVan({ mo }) {

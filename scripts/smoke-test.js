@@ -231,7 +231,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       o.old = document.querySelectorAll('.cm-pick, .vd-r, [data-cgoal]').length;
       const r = [...document.querySelectorAll('[data-gq="hpd"]')].pop(); o.slider = !!r;
       if (r) { r.focus(); r.click(); await w(); const f = document.activeElement; o.focus = r.offsetParent ? !!f && f.dataset.gq === 'hpd' && f.getAttribute('aria-checked') === 'true' : !!document.querySelector('.tv-bo[data-cau="5"] .tv-mua'); /* điện thoại: trả lời câu cuối xong thì sang kết quả */ }
-      o.rows = document.querySelectorAll('.gl-all .gl-ci').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
+      o.rows = document.querySelectorAll('.gl-all [data-bac]').length; o.buy = !!document.querySelector('.gl-buy [data-gbuy], [data-gbuy]');
       document.querySelector('[data-ctab="own"]').click(); await w(); o.back = !!document.querySelector('.course-card.offer, .g-own1'); return o; });
     check(mp.tabs === 'goal' && mp.hoi && mp.ghim && mp.top && !mp.old && mp.slider && mp.focus && mp.rows >= 4 && mp.back, `${vp.width}px trang Khóa học: khối Tư vấn đạt mục tiêu mới nằm trên các thẻ khóa, có câu hỏi riêng, ghim khi cuộn, không còn bản đồ tuyến, thanh trượt giờ/ngày giữ tiêu điểm, danh sách từng khóa, quay lại tab Đã sở hữu (${JSON.stringify(mp)})`);
     /* Đường buổi (duong-buoi.js): một hàng, bấm +N mở đủ, Thu gọn về lại, có khung thông tin buổi */
