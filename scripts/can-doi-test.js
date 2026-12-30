@@ -1,6 +1,6 @@
 /* Bố cục có tổ chức (docs/10 mục 66; anh 30/12/2026, ảnh trang Học phí: "thiếu cân đối và thiếu tổ chức chặt, sau này không được áp dụng lại").
    Mở mọi trang của từng loại người dùng, admin, Cổng Mentor ở máy tính và máy tính bảng, đo bằng can-doi-do.js: khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề.
-   Đầu tiên thử thước đo trên trang mẫu dựng lại đúng màn anh chê (test/mau/bo-cuc-kem.html): phải bắt đủ bốn lỗi; và trang mẫu đã xếp lại (bo-cuc-gon.html): không được báo gì.
+   Đầu tiên thử thước đo trên trang mẫu dựng lại đúng màn anh chê (`kem` ở test/mau/bo-cuc.js): phải bắt đủ bốn lỗi; và trang mẫu đã xếp lại (`gon`): không được báo gì.
      python3 scripts/may-chu.py &  node scripts/can-doi-test.js [loại người dùng] [cỡ]     (~1 phút; smoke-test tự gọi). GHI=file.json ghi hết, ANH=/thư/mục chụp chỗ sai. */
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path'), DO = require('./can-doi-do.js');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5, ANH = process.env.ANH;
@@ -15,8 +15,8 @@ const BO_QUA = [{ ten: 'k1-r', cho: 1, vi: 'Mục tiêu ở khối Học 1 kèm 
 const TH = new Map(); let man = 0, hong = 0;
 (async () => {
   const b = await chromium.launch();
-  { const p = await b.newPage({ viewport: { width: 1184, height: 800 } }), M = (f) => 'file://' + path.join(__dirname, '../test/mau', f);
-    await p.goto(M('bo-cuc-kem.html')); const k = new Set((await p.evaluate(DO)).map((x) => x.loai)); await p.goto(M('bo-cuc-gon.html')); const g = await p.evaluate(DO);
+  { const p = await b.newPage({ viewport: { width: 1184, height: 800 } }), M = require('../test/mau/bo-cuc.js');
+    await p.setContent(M.kem); const k = new Set((await p.evaluate(DO)).map((x) => x.loai)); await p.setContent(M.gon); const g = await p.evaluate(DO);
     for (const l of ['lệch trục', 'nhãn xa nút', 'thẻ rỗng ruột', 'trộn canh lề']) if (!k.has(l)) { hong++; console.log('LỖI thước đo không bắt được "' + l + '" ở trang mẫu kém'); }
     g.forEach((x) => { hong++; console.log('LỖI thước đo báo nhầm trang mẫu gọn: ' + x.loai + ' ' + x.ten + ' ' + x.cho); }); await p.close(); }
   const mo = async (co) => { const [w, h] = CO[co], c = await b.newContext({ viewport: { width: w, height: h }, locale: 'vi-VN', timezoneId: 'Asia/Ho_Chi_Minh', reducedMotion: 'reduce' }), p = await c.newPage();

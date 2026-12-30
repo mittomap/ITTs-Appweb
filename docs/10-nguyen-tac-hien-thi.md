@@ -720,7 +720,7 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 
 ## 66. Bố cục phải có trục, có khuôn (30/12/2026, anh gửi ảnh phần Học phí của web: "thiếu cân đối và thiếu tổ chức chặt như này, sau này không được áp dụng lại")
 
-**Vì sao màn đó kém** (đo ở cửa sổ 1184px; màn dựng lại ở `test/mau/bo-cuc-kem.html`, cùng nội dung xếp gọn ở `bo-cuc-gon.html`):
+**Vì sao màn đó kém** (đo ở cửa sổ 1184px; màn dựng lại là `kem` trong `test/mau/bo-cuc.js`, cùng nội dung xếp gọn là `gon`):
 
 | Thấy gì | Số đo | Vì sao khó chịu |
 |---|---|---|
