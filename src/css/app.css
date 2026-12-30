@@ -1008,7 +1008,7 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 
 /* Lịch chuỗi ngày học */
 .chip-btn{font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
-.chip-btn:hover{background:#FFF4EA}
+.chip-btn:hover{background:var(--acT)}
 .dlg-streak{width:min(400px,100%);text-align:left;align-items:stretch;gap:10px;padding:20px;background:linear-gradient(180deg,#FFF4EA,var(--card) 30%)}
 .dlg-streak h2{font-size:18px}
 .stk-head h3{margin:0 0 2px;font-size:17px;color:var(--ink)}
@@ -2984,6 +2984,9 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 @media (max-width:619px){.gx-legc{gap:12px}.gx-lc{padding:16px}}
 /* Học thử, Xem thử ở phần khách luôn đỏ chữ trắng, kể cả khi khách chọn bé khác (anh 30/12/2026) */
 .btn.b-r.gx-solid.gx-do{background:var(--redI);box-shadow:0 4px 0 #7F0E17}
+/* Đăng nhập trên thanh đầu trang khách: đỏ chữ trắng như nút Học thử, bé nào cũng vậy (anh 30/12/2026) */
+.chip-stat.chip-btn.chip-login{background:var(--redI);border-color:transparent;color:#fff}
+@media (hover:hover){.chip-stat.chip-btn.chip-login:hover{background:#96101A;border-color:transparent;color:#fff}}
 .gx-tis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
 .gx-ti .gx-thb{margin-bottom:8px}.gx-ti b{font-size:16.5px}
 @media (max-width:900px){.gx-tis{grid-template-columns:1fr 1fr}}

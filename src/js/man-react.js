@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7e1a6a179bfa1ce6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 473f9410773efd6d */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -653,7 +653,7 @@
     ] });
     return ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       chung,
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "chip-stat chip-btn chip-login cursor-pointer text-ink [&_span]:whitespace-nowrap", "data-login": "", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "chip-stat chip-btn chip-login cursor-pointer [&_span]:whitespace-nowrap", "data-login": "", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "user", s: 18 }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: chu("loginTitle", "Đăng nhập") })
       ] })

@@ -171,7 +171,7 @@ function CumNut() {
   return A.auth?.guest ? (
     <>
       {chung}
-      <button type="button" className="chip-stat chip-btn chip-login cursor-pointer text-ink [&_span]:whitespace-nowrap" data-login="">
+      <button type="button" className="chip-stat chip-btn chip-login cursor-pointer [&_span]:whitespace-nowrap" data-login="">
         <Icon ve="user" s={18} />
         <span>{U('loginTitle', 'Đăng nhập')}</span>
       </button>
