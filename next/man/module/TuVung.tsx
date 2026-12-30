@@ -39,7 +39,7 @@ function DanhSach() {
     P = A.pager('vtopics', ds, { per: luoi.per, key: loc + q, don: 'pgkChuDe' });
   return (
     <div className="stack vt">
-      <TenTrangKhach ten="Bộ sưu tập từ vựng" />
+      <TenTrangKhach ten={A.MODULES.vocab.name} />
       <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Trình độ">
           {['all', ...CAP].map((k) => {

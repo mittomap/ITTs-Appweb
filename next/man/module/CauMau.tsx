@@ -39,7 +39,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
-      <TenTrangKhach ten="Câu mẫu Writing" />
+      <TenTrangKhach ten={A.MODULES.phrase.name} />
       <div className="luoi g-other">
         {A.PHRASES.map((x, i) => {
           const b = diem()[x.id];

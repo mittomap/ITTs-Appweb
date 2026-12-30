@@ -104,7 +104,7 @@ function DanhSach() {
     luot = H.flatMap(([, h]) => h);
   return (
     <>
-      <TenTrangKhach ten="Nghe chép chính tả" />
+      <TenTrangKhach ten={A.MODULES.dict.name} />
       {luot.length ? (
         <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
           <div>
