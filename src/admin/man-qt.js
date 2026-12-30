@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e3b4b82649fa6f2a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 460a41f646721a3e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -398,7 +398,7 @@
       ] });
     if (k === "img" && key === "MENTOR_ROOM")
       return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-cover flex flex-col gap-2 w-full qtr-cv-sq", "data-sq": "1", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover", children: s ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: s, alt: "Ảnh phòng hiện tại" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Chưa có ảnh: hiện số phòng" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-cv-prev h-24 max-w-90 rounded-12 overflow-hidden border border-line bg-soft2 grid place-items-center text-mute text-13 [&_img]:w-full [&_img]:h-full [&_img]:object-cover", children: s ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("img", { src: s, alt: "Ảnh phòng hiện tại" }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: "Chưa có ảnh: hiện chữ viết tắt tên Mentor" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-cv-ctl flex gap-2 flex-wrap items-center", children: [
           /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(O, { className: "qtr-in", ...d, value: s.startsWith("data:") ? "" : s, placeholder: "Dán link ảnh (https://…)", spellCheck: false }),
           /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("label", { className: "qtr-btn ghost sm", children: [
@@ -1611,14 +1611,12 @@
       ] }) : null
     ] }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? " pz" : ""}${Qt.mqZ.err ? " err" : ""}`, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: chuoi`mqh-zcall${Qt.mqZ.st === "joining" ? " wait" : ""}`, role: Qt.mqZ.st === "joining" ? "status" : void 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20", children: [
-          Qt.mqZ.st === "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" })
-          ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28 mqh-zart [&_img]:w-[92%] [&_img]:h-[92%] [&_img]:object-contain [&_img]:[object-position:bottom]", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("img", { src: r.img || "assets/mentor/mentor-1.png", alt: "" }) })
-        ] }),
+        Qt.mqZ.st === "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20", "aria-hidden": "true", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("i", { className: "mqh-zc-ring" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28", children: zIni(A.mq.myName()) })
+        ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("b", { children: Qt.mqZ.err ? "Chưa mở được phòng Mentor" : Qt.mqZ.st === "joining" ? "Đang mở phòng Mentor" : "Phòng Mentor" }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: Qt.mqZ.err ? Qt.mqZ.err : Qt.mqZ.st === "joining" ? "Chờ một chút nhé" : pz >= 0 ? A.mq.tx("hBreak", { s: bS }) : next.length ? "Có học viên đang chờ, app đang mở phòng cho bạn." : "Có học viên vào hàng, app đổ chuông và tự mở phòng." }),
         Qt.mqZ.st !== "joining" ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "mqh-zrow flex items-center gap-y-2.5 gap-x-4 flex-wrap mt-3.5", children: Qt.mqZ.err ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [

@@ -27,7 +27,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `next/` | Bản Next.js + PostgreSQL, dùng chung `src/`; `next/man/`: màn viết bằng React, cả hai bản dùng: `next-postgres.md` |
 | `huong-dan/` | Ảnh Sổ tay, SINH RA (bản in `index.html` dựng lúc build) |
-| `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
+| `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) |
 | `.github/workflows/` | `tester.yml` (7:00 sáng, `scripts/tester-that.js` đi trên bản thật), `ci.yml` (bộ kiểm chia bốn máy, `scripts/kiem-nhanh.sh` với `PHAN=1/4`..`4/4`, đủ cả bốn mới đạt → đưa `main` kèm html sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng, ghi lỗi vào commit, không gửi mail: `scripts/bao-loi.js`, đọc lỗi `node scripts/bao-loi.js xem`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
 ## Lõi `src/js/`
@@ -54,7 +54,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `doc-chon.js` | Đọc đáp án khi bấm chọn trong màn học: `A.docChon.cau(phần, câu)` trả câu này đọc gì, lúc nào; công tắc `CongTacDoc` (`next/man/nen/chung.tsx`); admin › Quy tắc học (`docChon`...`docAm`), trình soạn khóa (`doc` của phần). Luyện tập, Thi thử không gọi. Kiểm: `scripts/doc-chon-test.js`. Chi tiết docs/02 |
-| `titles.js`, `streak.js` | Danh hiệu, lịch chuỗi ngày, khối 7 ngày ở Tiến độ |
+| `titles.js`, `streak.js` | Danh hiệu (có Chia sẻ ảnh), lịch chuỗi ngày (lửa đỏ, khung số màu `--ac` chữ trắng, không có nút chia sẻ), khối 7 ngày ở Tiến độ |
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |

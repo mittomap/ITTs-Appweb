@@ -8,7 +8,7 @@
   const mk = (at) => (typeof at === 'string' ? at.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : at);
   const esc = A.esc, ic = A.icon;
   const GB = () => ({ books: Array.isArray(A.GUIDEBOOK_BOOKS) ? A.GUIDEBOOK_BOOKS : [], pages: (Array.isArray(A.GUIDEBOOK) ? A.GUIDEBOOK : []).filter((p) => !(p && p.id === 'dang-ky-thi' && !window.ITTS_ADMIN && A.examRegFor && !A.examRegFor()) && !(p && p.mua != null && !window.ITTS_ADMIN && !!p.mua !== A.muaOn()) /* mua: 1 = trang chỉ có khi cho mua trên app, 0 = chỉ có khi đang tắt */ && !(p && p.id === 'video-toeic' && A.examOff && A.examOff('TOEIC'))) });
-  const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, (A.RULES || {}).unlockPct || 90).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
+  const fill = (s) => String(s == null ? '' : s).replace(/\{pct\}/g, (A.RULES || {}).unlockPct || 90).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Dâu');
   A.gbBook = (id) => (GB().books || []).find((b) => b.id === id);
   A.gbPages = (book) => (GB().pages || []).filter((p) => p && p.on !== false && p.book === book && p.id);
   /* Chương theo thứ tự xuất hiện; số trang 1.1, 1.2... */

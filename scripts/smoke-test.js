@@ -112,6 +112,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.evaluate(() => { localStorage.setItem('itts-mq-force', 'open'); localStorage.removeItem('itts-mentor-q'); localStorage.setItem('itts-mq-consent', JSON.stringify({ at: Date.now(), v: 2 })); });
       await p.goto(BASE + '#/hoi-mentor'); await p.waitForTimeout(500);
+      check(await p.locator('.mq-rooms .mq-rc').count() && !(await p.locator('.mq-rooms .mq-rc img').count()), `${vp.width}px Hỏi Mentor: thẻ phòng không có ảnh nhân vật (anh bỏ 30/12/2026)`);
       const go = await p.locator('.mq-rc-go').count();
       if (go) { await p.locator('.mq-rc-go').first().click(); await p.waitForTimeout(600); if (await p.locator('.dlg-back [data-dlg="1"]').count()) { await p.click('.dlg-back [data-dlg="1"]'); await p.waitForTimeout(400); } }
       const inQ = await p.locator('.mq-mywait [data-mq-ahead]').count();
@@ -494,6 +495,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     for (let i = 0; i < 3 && await p.locator('.tour, .tour-pop, .dlg-back').count(); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(200); }
     const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }
     check(await go.count() > 0 || await p.locator('#mq-zslot, .mqh-zslot').count() > 0, `${vp.width}px Cổng Mentor › Điều hành buổi: có nút Vào trực hoặc khung video`);
+    check(!(await p.locator('img[src*="assets/mentor/"]').count()) && !(await p.evaluate(() => window.App.MENTOR_ROOM.rooms.some((r) => /assets\/mentor/.test(r.img || '')))), `${vp.width}px Cổng Mentor: không còn hình nhân vật Mentor (anh bỏ 30/12/2026)`);
     const hosted = await p.evaluate(() => window.App.mqDemoHost && window.App.mqDemoHost()); await p.waitForTimeout(600);
     await p.addStyleTag({ content: '.mqs-main::after{content:"";display:block;height:1800px}' });
     const top0 = await p.evaluate(() => !!document.querySelector('.mq-dock'));
@@ -648,6 +650,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(await p.evaluate(() => ['VSTEP', 'APTIS', 'TOEIC'].every((ex) => { const L = (App.GOAL.test.sets || []).filter((x) => x.exam === ex); if (L.length < 5) return false; localStorage.removeItem('itts-gf-used'); const seen = new Set();
       for (let i = 0; i < L.length; i++) { App.gfStartTest(ex); const t = JSON.parse(sessionStorage.getItem('itts-gf-test')); seen.add(t.set); } return seen.size === L.length; })), `${vp.width}px đề kiểm tra: mỗi kỳ thi từ 5 đề, làm liền không lặp`);
     await p.goto(BASE + '#/hoc-thu'); await p.waitForTimeout(500); check(!!(await p.$('.gx-legc a[href*="aptis-"]')) && !!(await p.$('.gx-thero .gx-dev')) && !(await p.$('[data-gxtry]')), `${vp.width}px khách: Trải nghiệm mở bằng clip app thật (không còn thẻ làm thử một câu), Buổi 1 theo APTIS đã chọn`);
+    /* Chưa tự chọn bé thì Bé Dâu, từ khung chờ dựng sẵn tới lúc app chạy (anh 30/12/2026: sau khi đăng xuất vẫn thấy Bé Cam) */
+    { const F = fs.readFileSync(path.join(__dirname, '..', 'src/man-dau.json'), 'utf8'), B = await p.evaluate(() => { const s = App.store.get(), c = s.buddy; s.buddy = ''; const o = [App.buddy()]; s.buddy = 'cam'; o.push(App.buddy()); s.buddy = c; return o.join(); });
+      check(B === 'dau,cam' && /data-bname=[^>]*>Bé Dâu</.test(F) && !/var\(--bac,#(C2410C|F08A3C)\)/.test(fs.readFileSync(path.join(__dirname, '..', 'src/css/app.css'), 'utf8')), 'Bé mặc định là Bé Dâu, ai tự chọn Bé Cam thì giữ ' + B); }
+    { const T = await p.evaluate(() => { const L = [...document.querySelectorAll('.gx-legc > a.gx-lc')], b = document.querySelector('.gx-do'), k = b && getComputedStyle(b); return { n: L.length, mau: new Set(L.map((x) => getComputedStyle(x).backgroundColor)).size, nut: L.filter((x) => x.querySelector('.gx-lnut')).length, bd: document.documentElement.dataset.bd, do: k && k.backgroundColor + k.color, dn: (() => { const d = document.querySelector('.chip-login'), g = d && getComputedStyle(d); return g && g.backgroundColor + g.color; })() }; });
+      check(T.n > 1 && T.mau === Math.min(T.n, 6) && T.nut === T.n && T.do === 'rgb(180, 20, 31)rgb(255, 255, 255)' && T.dn === T.do, 'Học thử: mỗi thẻ chặng một màu, có nút Học ngay; nút Học thử, Đăng nhập đỏ chữ trắng ' + JSON.stringify(T)); }
     await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(500); check(!!(await p.$('#gl-r-gxmo, [data-gxself]')) && !!(await p.$('.gx-feeg .gx-gets')) && !!(await p.$('.gx-legc .gx-lc')), `${vp.width}px khách: Học phí xem ngay: học phí gồm gì, chỗ chọn số tháng và các chặng`);
     /* Học phí khi chưa tư vấn (anh 23/12/2026: "nhìn như kiểu ko biết giá này là sao, tại sao mua luôn"): giá 1 tháng, học phí gồm gì, nút chính là Tư vấn; mở Tự chọn mới có thanh trượt, đặt ở 1 tháng, nút Mua viền nhẹ */
     { const c2 = await b.newContext({ viewport: vp }), q = await c2.newPage(); await q.goto(BASE + '#/khoa-hoc'); await q.waitForTimeout(700); if (!(await q.evaluate(() => App.auth.guest))) { await q.evaluate(() => App.auth.logout()); await q.waitForTimeout(900); await q.goto(BASE + '#/khoa-hoc'); await q.waitForTimeout(700); }
