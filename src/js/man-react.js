@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7613b90c7d179dfe */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 10a6e624b2fce6c9 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -183,6 +183,7 @@
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
     TenBe: () => TenBe,
+    TenTrangKhach: () => TenTrangKhach,
     TocDoDoc: () => TocDoDoc,
     kieu: () => kieu2,
     linkKhoa: () => linkKhoa,
@@ -432,6 +433,14 @@
         phu ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "ph-sub", children: phu }) : null
       ] }),
       ben ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "ph-aside", children: ben }) : null
+    ] });
+  }
+  function TenTrangKhach({ ten, ve = ["#/module", "Học thử"] }) {
+    var _a;
+    if (!((_a = A.auth) == null ? void 0 : _a.guest)) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "ten-khach flex items-center gap-3 max-759:hidden", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "ib", href: ve[0], "aria-label": "Quay lại " + ve[1], children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "back" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("b", { className: "text-22 leading-[1.3]", children: ten })
     ] });
   }
   function MoDau({

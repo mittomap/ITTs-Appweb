@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useRef, useState } from 'react';
 import { A, chu, mmss, type BaiNghe, type ChepDo } from '../nen/app';
-import { AnhKho, Be, DauTrang, Icon, TocDoDoc } from '../nen/chung';
+import { AnhKho, Be, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
 
@@ -104,10 +104,7 @@ function DanhSach() {
     luot = H.flatMap(([, h]) => h);
   return (
     <>
-      <DauTrang
-        ten={t('ncT', { n: A.CHEP.length })}
-        phu={chu('ncS', 'Bạn nghe từng câu rồi gõ lại. App chỉ ra từ nghe sai, kèm bản dịch và từ mới.')}
-      />
+      <TenTrangKhach ten="Nghe chép chính tả" />
       {luot.length ? (
         <section className="cp-stats grid grid-cols-[repeat(auto-fit,minmax(130px,1fr))] gap-2.5">
           <div>

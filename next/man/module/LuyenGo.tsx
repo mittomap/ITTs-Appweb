@@ -1,6 +1,6 @@
 import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { A, mmss, type BaiChep, type LuotChep } from '../nen/app';
-import { Be, DauTrang, Icon, LoiBe, TocDoDoc } from '../nen/chung';
+import { Be, Icon, LoiBe, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -38,18 +38,7 @@ function DanhSach() {
     L = bai.filter((x) => x.lv === muc);
   return (
     <>
-      <DauTrang
-        tren="Module · Luyện gõ nhanh"
-        ten="Chép lại câu mẫu thật nhanh, thật chuẩn"
-        phu={
-          <>
-            {'Chữ bạn gõ đúng có màu '}
-            <b style={{ color: 'var(--grnI)' }}>xanh</b>
-            {', chữ sai có màu '}
-            <b className="text-[#8A4B00]">vàng</b>. Đồng hồ chạy khi bạn bắt đầu gõ.
-          </>
-        }
-      />
+      <TenTrangKhach ten="Luyện gõ nhanh" />
       <TongKet bai={bai} />
       <div className="filters">
         {MUC.map(([m, t]) => (
@@ -312,7 +301,7 @@ function ChepBai({ x }: { x: BaiChep }) {
         ref={o}
         className="cp-in"
         rows={x.lv === 'short' ? 2 : x.lv === 'para' ? 5 : 9}
-        placeholder="Gõ lại đoạn mẫu ở đây..."
+        placeholder="Gõ lại đoạn mẫu ở đây, đồng hồ chạy khi bạn bắt đầu gõ"
         spellCheck={false}
         autoComplete="off"
         autoCapitalize="off"
