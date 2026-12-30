@@ -60,6 +60,30 @@
       { id: 'thi-that', on: false, name: 'Thi Nói như thật với Mentor', short: 'Thi Nói như thật', need: 'Thi trọn đề Nói rồi chữa ngay trong buổi.', ai: 'mentor', buoi: 1, gia: 149000, exams: 'VSTEP, APTIS', at: 'bai-noi', motLan: true },
       { id: 'va-loi', on: false, name: 'Vá 3 lỗi hay sai với Mentor', short: 'Vá 3 lỗi', need: 'Mỗi buổi sửa một lỗi bạn sai nhiều nhất.', ai: 'mentor', buoi: 3, gia: 549000, exams: 'VSTEP, APTIS', at: 'cau-sai', motLan: true }
     ],
+    /* Phần giới thiệu trước thẻ giá ở trang Giáo viên 1-1 (next/man/khach/GioiThieuGv.tsx). doan: [sai>đúng] vẽ chữ sai khoanh tròn, chữ đúng viết tay ở trên. nhan: dòng tô đỏ, mũi tên từ ghi chú trỏ vào dòng tô đầu tiên */
+    gioi: {
+      on: true, t: 'Học riêng với giáo viên, bạn được gì?', nut: 'Chọn số buổi, xem giá',
+      y: [
+        { t: 'Nắm rõ điểm yếu', s: 'Buổi đầu, giáo viên chỉ ra chỗ bạn mất điểm nhiều nhất.' },
+        { t: 'Lộ trình cá nhân hóa', s: 'Kế hoạch theo mức bạn cần và ngày bạn thi, chỗ yếu học trước.' },
+        { t: 'Hướng dẫn chi tiết từng bài', s: 'Giáo viên giảng từng bước. Chưa hiểu chỗ nào, hỏi ngay chỗ đó.' },
+        { t: 'Sửa lỗi ngay trong buổi', s: 'Sai âm nào, câu nào, giáo viên chỉ ra ngay để bạn nói, viết lại.' },
+        { t: 'Tiết kiệm thời gian học', s: 'Phần đã vững thì bỏ qua. Cả {phut} phút dành cho chỗ bạn còn sai.' },
+        { t: 'Bận thì dời được lịch', s: 'Hẹn giờ trước từng buổi, cần dời thì báo trước 24 giờ.' }
+      ],
+      vd: {
+        t: 'Buổi đầu của Minh', nhan: 'Ví dụ minh họa', s: 'Đang A2, cần B1, còn 2 tháng là thi',
+        doan: 'Last weekend I [go>went] to Da Lat with my family. The weather was nice and we [eat>ate] a lot of strawberries.',
+        ghi: 'Việc đã xong thì chia quá khứ. Sai 2 lần, học phần này trước.', keT: 'Kế hoạch 15 buổi, mỗi tuần 2 buổi', cuoi: 'Nghe, Đọc ổn rồi, không học lại.',
+        ke: [
+          { b: 'Buổi 1', s: 'Xem bài, lập kế hoạch', nhan: false },
+          { b: 'Buổi 2–6', s: 'Viết: thì quá khứ, nối câu', nhan: true },
+          { b: 'Buổi 7', s: 'Chữa đề thi thử làm ở nhà', nhan: false },
+          { b: 'Buổi 8–14', s: 'Nói: trả lời đủ ý phần 2, 3', nhan: false },
+          { b: 'Buổi 15', s: 'Chữa thêm một đề', nhan: false }
+        ]
+      }
+    },
     text: {
       nhom: 'Mentor hay Giáo viên', nhomMentor: 'Mentor', mentor: 'Mentor 1-1', gv: 'Giáo viên 1-1', cach: 'Cách mua Mentor', cach_day: 'Theo ngày', cach_month: 'Theo tháng', cach_buoi: 'Theo buổi', ngay: 'ngày', thang: 'tháng', dv: 'buổi',
       ky: 'Kỳ thi', can: 'Bạn quan tâm phần nào?', canS: 'Chọn được nhiều mục. Mua rồi thì hỏi phần nào của {kythi} cũng được.', canK: 'Bấm một mục để xem buổi học làm gì. Chưa rõ mình cần gì thì cứ nhắn, tư vấn viên hỏi thêm.', hoanB: 'Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.', hoanCs: 'Xem chính sách hoàn học phí', so: 'Số {dv}', nen: 'Mục này nên học khoảng {n} buổi.', nen2: 'Mục này nên học từ {n} đến {m} buổi.', nenN: 'Riêng mục này khoảng {n} buổi, tư vấn viên xếp giúp bạn.', nenN2: 'Riêng mục này khoảng {n} đến {m} buổi, tư vấn viên xếp giúp bạn.',

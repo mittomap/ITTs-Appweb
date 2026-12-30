@@ -1,6 +1,8 @@
+import { useRef } from 'react';
 import { A } from '../nen/app';
 import { KhoiNguoiDay } from '../nen/kem1';
 import { dangKy, useDuLieu } from '../nen/man';
+import { GioiThieuGv, gioiGv } from './GioiThieuGv';
 import { U, chonKy } from './chung';
 
 /* Hai trang riêng của khách trên thanh trên cùng: Học cùng Mentor (#/hoc-cung-mentor), Giáo viên 1-1 (#/giao-vien-1-1). Anh 30/12/2026: "Thêm các tab trên cùng học cùng mentor, giáo viên 1 - 1".
@@ -12,7 +14,9 @@ const kyCua = (ai: Ai) => chonKy(A.nguoiKy(ai));
 
 function Trang({ ai }: { ai: Ai }) {
   useDuLieu();
+  const gia = useRef<HTMLDivElement>(null);
   const mt = ai === 'mentor',
+    gioi = !mt && !!gioiGv(),
     kia: Ai = mt ? 'gv' : 'mentor',
     cach: string[] = mt ? A.k1Cach(A.TUTOR, { ex: kyCua(ai), ai }) : [],
     the = mt
@@ -41,12 +45,15 @@ function Trang({ ai }: { ai: Ai }) {
         <div className="gx-in flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <h1 className="gx-h1 text-[length:clamp(24px,2.4vw,30px)] leading-[1.2] tracking-[-.022em] m-0">{mt ? U('gNavMen', 'Học cùng Mentor') : U('gNavGv', 'Giáo viên 1-1')}</h1>
-            <p className="text-15 leading-[1.5] text-ink2 m-0">
+            <p className={'text-15 leading-[1.5] text-ink2 m-0' + (gioi ? ' max-759:hidden' : '')}>
               {mt ? U('ndMS', 'Vướng bài thì gọi video hỏi Mentor, hoặc hẹn buổi học riêng.') : U('ndGS', 'Giáo viên lập kế hoạch và dạy riêng bạn, mỗi buổi {phut} phút.', phut())}
             </p>
             {sang('max-759:hidden min-[1100px]:ml-auto')}
           </div>
+          {gioi ? <GioiThieuGv toi={gia} /> : null}
+          <div ref={gia} tabIndex={-1} data-the-gia className={'outline-none scroll-mt-[calc(var(--topH,64px)+8px)]' + (gioi ? ' mt-6 max-900:mt-2' : '')}>
           <KhoiNguoiDay key={ai} ex={kyCua(ai)} chi={ai} canApp={mt ? `${A.esc(U('ndMCan', 'Cần có gói app còn hạn.'))} <a class="b-link" href="#/khoa-hoc">${A.esc(U('ndMCanB', 'Xem học phí'))}</a>` : ''} />
+          </div>
           {/* điện thoại: để dưới thẻ, cho giá và nút lên màn đầu */}
           {sang('min-[760px]:hidden')}
         </div>

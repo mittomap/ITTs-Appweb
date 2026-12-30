@@ -52,6 +52,10 @@ const TH = new Map(); let man = 0, hong = 0;
     { const r = await do1('.gx-feeg2 .gx-mo'); if (!r || r.gia.length !== 1) bao('Học phí', 'giá phải ghi đúng một lần, đang có: ' + (r ? r.gia.join(', ') : 'không thấy thanh số tháng')); }
     /* Trang Học cùng Mentor, Giáo viên 1-1: từng cách mua đều trọn một màn; vừa mở đã thấy cả thẻ (máy tính) hoặc nút chính (điện thoại) */
     for (const [tr, nhom] of [['hoc-cung-mentor', ['cach:day', 'cach:month', 'cach:buoi']], ['giao-vien-1-1', ['']]]) { await di(tr);
+      /* Giáo viên 1-1 có phần giới thiệu đứng trước (anh 31/12/2026): vừa mở thấy trọn phần giới thiệu (máy tính) và nút xuống giá, bấm nút là thấy thẻ giá */
+      const gt = tr === 'giao-vien-1-1' && await p.$('[data-gioi]');
+      if (gt) { man++; const r = await do1('[data-gioi]'), y = await p.evaluate(() => { const B = [...document.querySelectorAll('[data-xuong-gia]')].find((e) => e.offsetHeight); return B ? B.getBoundingClientRect().bottom : 0; }); if (!y || y > r.day + 1) bao(tr, 'vừa mở chưa thấy nút xuống giá'); if (!dt && r.b > r.day + 1) bao(tr, `phần giới thiệu bị cắt ${Math.round(r.b - r.day)}px ở đáy`);
+        for (const e of await p.$$('[data-xuong-gia]')) if (await e.isVisible()) { await e.click(); break; } await p.waitForTimeout(900); }
       for (const n of nhom) { const o = n && await p.$(`.k1-the [data-k1="${n}"]`); if (n && !o) { bao(tr, 'không thấy ô ' + n); continue; } if (o) { await o.click(); await p.waitForTimeout(150); await p.evaluate(() => scrollTo(0, 0)); }
         if (!dt) await soiThe(tr + ' ' + n, '.k1-the', 1); else { man++; const r = await do1('.k1-the'); if (!r || !r.nut || r.nut > r.day) bao(tr + ' ' + n, 'vừa mở chưa thấy nút chính' + (r && r.nut ? `, thiếu ${Math.round(r.nut - r.day)}px` : '')); } } }
     /* Dải đầu trang và khối bên dưới chung mép trái (lệch 12 đến 24px ở màn 760 đến 1359, sửa 30/12/2026) */
