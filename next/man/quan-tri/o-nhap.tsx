@@ -709,7 +709,8 @@ export function table(key?: any, path?: any, arr?: any, opt: any = {}) {
 }
 
 export function mapView(key?: any, path?: any, obj?: any) {
-  const ks = Object.keys(obj),
+  /* dot: số máy dùng để bản lưu cũ không tự mở lại kỳ thi đang ẩn, không phải ô để nhập */
+  const ks = Object.keys(obj).filter((k) => !(key === 'EXAMS' && k === 'dot')),
     vals = Object.values(obj),
     fixed = Qt.fixedKeys(key, path),
     ap = JSON.stringify(path);

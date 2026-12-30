@@ -13,7 +13,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > **Theo chính sách trên web** (ô đồng ý, hợp đồng, đổi, bảo lưu, dừng gói, câu hoàn học phí): `src/js/hop-dong.js`, `A.csTx`, `A.hoanTx` (`checkout.js`), `DongY` (`ThanhToan.tsx`); bảng nối: repo web `docs/chinh-sach.md`; test `scripts/chinh-sach-test.js`. Bài kiểm nào cần mua xong thì gọi `scripts/tra-tien-gia.js`.
 >
 > **Chuyển khoản QR:** `views/checkout.js` (`A.payLive`, `ordSend`, `pollWaits`, đơn chờ ở localStorage `itts-ord-wait`), máy chủ `scripts/apps-script/order.gs` (rẽ `mentor_ord_*` trong `mentorRoute`), admin › Việc cần xử lý › Đơn chuyển khoản `src/admin/orders.js`. Đơn gửi kèm `items` (từng món: loại, mã, khóa, tên, giá); bản PostgreSQL lưu ở `order_items`, bản Google Sheet bỏ qua. Test: `node scripts/order-test.js` (`CHI_MAY_CHU=1` chỉ phần máy chủ).
-> **Ẩn kỳ thi:** công tắc `EXAMS[kỳ thi].on` (`A.examOff`, docs/luong/hoc-toeic.md); `A.examList()` đã bỏ kỳ tắt.
+> **Ẩn kỳ thi:** công tắc `EXAMS[kỳ thi].on` (`A.examOff`, docs/luong/hoc-toeic.md); `A.examList()` đã bỏ kỳ tắt. TOEIC đang ẩn từ 30/12/2026, chỉ tài khoản quản trị còn thấy.
 
 > Các đoạn có `afi` trong `checkout.js`, `account.js` là gói tài trợ thành viên: `docs/luong/afi.md`. Sửa thanh toán thì chạy thêm `scripts/afi-test.js`.
 

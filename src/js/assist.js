@@ -24,6 +24,8 @@
      cx = { ex, said, goal, last }: kỳ thi, đầu ra, câu vừa nói tới trong đoạn chat; said = 0 khi kỳ thi chỉ lấy theo trang đang mở (không có thì hiểu câu này đứng riêng) */
   A.assistReply = (q, cx) => {
     cx = cx || {}; const N = named(q), P0 = ' ' + C.plain(q) + ' ', off = !N.length && cx.ex === 'TOEIC' && / (a2|b1|b2) /.test(P0), cex = N.length || off || !A.examList().includes(cx.ex) ? '' : cx.ex; /* hỏi B1, B2 thì không còn nói về TOEIC */
+    /* Hỏi về kỳ thi app đang ẩn: nói thẳng app đang luyện kỳ thi nào, không lấy giá, lộ trình của kỳ thi khác trả lời thay. Nhắc kèm kỳ thi đang có (vd xin đổi sang VSTEP) thì trả lời như thường */
+    const kin = Object.keys(A.EXAMS || {}).find((e) => A.examOff(e) && P0.includes(' ' + e.toLowerCase() + ' ')); if (kin && !N.length) return { text: T('noExam').replace(/\{kythi\}/g, kin).replace('{dsKyThi}', A.examList().join(', ')), go: ['zalo'], id: 'an-' + kin.toLowerCase(), ex: '', said: false, clr: true, goal: '' };
     const r = reply(q, cx, N, cex), ex = N.length === 1 ? N[0] : N.length ? '' : r.eex || cex, said = N.length === 1 || !!(ex && (cx.said || ex !== cx.ex)); delete r.eex;
     return Object.assign(r, { ex, said, clr: N.length > 1 || off, goal: r.goal || goalOf(q, ex) || (ex && ex === cx.ex ? cx.goal || '' : '') });
   };

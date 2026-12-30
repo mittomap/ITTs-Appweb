@@ -1,6 +1,6 @@
 /* Luyện tập chia ba tab kỳ thi (anh 27/12/2026), mỗi tab luyện theo dạng hoặc đề mini (28/12/2026), Thi thử ba tab cùng cách (anh 28/12/2026): mỗi kỳ thi một tab, một địa chỉ, đề và bộ lọc riêng; ai chỉ có một kỳ thi thì không thấy tab.
    Chạy: python3 scripts/may-chu.py & node scripts/kho-de-test.js   (~60 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp luôn ảnh. Không gọi máy chủ thật. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', ANH = process.env.ANH, NGAY = 864e5;
 const goi = (ids) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - 5 * NGAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
 const VS = ['vstep-a2', 'vstep-b1', 'vstep-b2'], AP = ['aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
