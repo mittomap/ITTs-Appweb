@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { A, chu, type Bai, type KhoaHoc } from '../nen/app';
-import { CauBe, Icon, MoDau } from '../nen/chung';
+import { CauBe, Icon, mauMuc, MoDau } from '../nen/chung';
 import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
@@ -145,7 +145,7 @@ function DungThu() {
       <div className="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">
         {L.map((x) => (
           <a key={x[3]} className="gt-s" href={x[3]}>
-            <span className="gt-s-ic">
+            <span className="gt-s-ic" style={mauMuc(x[0])}>
               <Icon ve={x[0]} s={20} />
             </span>
             <span>
