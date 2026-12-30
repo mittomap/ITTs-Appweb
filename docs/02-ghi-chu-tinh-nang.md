@@ -1278,7 +1278,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 
 ## Trợ lý bé (22/12/2026)
 
-- Bấm bé ở góc dưới mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
+- Khách bấm bé ở góc dưới, học viên mở Trợ giúp › Hỏi bé (từ 30/12/2026) thì mở khung chat: trả lời về khóa, học phí, cách học, hạn gói của chính học viên, cách dùng app. Khách cũng dùng được. Có câu gợi ý theo trang, nút dẫn đúng chỗ, "Chưa đúng ý?" và Nhắn tư vấn viên (Zalo kèm câu vừa hỏi).
 - Bé nhớ kỳ thi, đầu ra đang nói; nút ghi rõ và mở đúng kỳ thi, chưa rõ thì hỏi lại. Mở xong bé báo "Mình vừa mở trang học phí TOEIC, bạn tham khảo nhé" theo giọng bé đang chọn, kèm 1 đến 2 câu nên hỏi tiếp; điện thoại thì khung chat thu lại, câu báo ở bong bóng cạnh bé.
 - Câu bé báo sau khi bấm nút theo đúng điều đã xảy ra (28/12/2026): vừa mở, đang ở sẵn, app đưa sang trang khác, phần đang khóa, cần đăng nhập, mạng yếu, chưa mở được. Sửa ở admin, thẻ Chữ & gợi ý.
 - Không dùng AI, API: câu trả lời lấy từ Thư viện kiến thức trợ lý và dữ liệu đang chạy. Không chắc thì đưa câu để chọn hoặc chuyển người.
@@ -1931,3 +1931,15 @@ Anh: "hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của m�
 - **Bỏ phần chọn Mentor, Giáo viên khỏi Tư vấn.** Còn một câu và nút Xem Mentor và Giáo viên 1-1: khách tới khối đó ở Học phí, người đã đăng nhập mở Mua thêm › Mentor. Giá ở Tư vấn chỉ là giá app. Lớp Cấp tốc (khi bật) vẫn chọn được trong thẻ Tốc độ.
 - **Chữ sửa trong admin:** Trang chọn lộ trình › Chữ (`tabKn`, `tabTd`, `tabGia`, `tabCt`, `danTx`, `danBtn`, `pickLate`), Chữ giao diện (`gfNextQ`).
 - **Kiểm:** `node scripts/mot-khung-test.js` (324 màn, 5 cỡ), smoke-test tự gọi.
+
+## Bé ẩn khi đã đăng nhập (30/12/2026)
+
+Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên". Nguyên tắc: docs/10 mục 73.
+
+- Đã đăng nhập (học viên, dùng thử, quản trị): không còn nút tròn ở góc dưới, trên điện thoại thanh dưới không chừa chỗ cho bé nữa. Khách giữ như cũ.
+- Bé tự hiện kèm lời nhắn khoảng 8 giây rồi ẩn: sai liền mấy câu, đúng liền, xong bài, làm vội, dạng câu đang yếu, khóa sắp hết hạn hoặc đã hết hạn, lâu chưa học, và câu báo sau khi trợ lý mở giúp một trang (điện thoại). Lời chào, lời tán gẫu theo trang, theo giờ thì không hiện nữa.
+- Đang làm bài thì bé chỉ nói chuyện của bài; lời hạn khóa, lâu chưa học để dành cho trang sau. Điện thoại không tự nhắn lúc vừa mở app (như trước, `greetPhone`); hạn khóa vẫn có thẻ báo ở Trang chủ. Bấm × chỉ đóng lời đang hiện.
+- Hỏi bé: nút Trợ giúp trên thanh trên, mục Hỏi bé đứng đầu; điện thoại còn có Thêm › Trợ giúp.
+- Bỏ bước tour "Cần hỏi gì thì bấm vào mình"; bước Trợ giúp đã nói cách hỏi bé.
+- Admin › Cỡ hiển thị: `beAn` (tắt thì bé đứng sẵn như trước). Dữ liệu: thêm khóa `beAn` trong nội dung `DISPLAY`, không thêm bảng, cột.
+- Mã: `tutor.js` (`an`, `can`), `hub.js` (`helpSheet`), `.tutor-fab.an-be` ở `app.css`. Kiểm: `node scripts/be-an-test.js`.
