@@ -18,6 +18,10 @@ const CO = { 'nhãn mục tiêu': '.hz-k', 'tên bài': '.hz-t', 'chặng, số 
       return { ex: e.dataset.ex, cao: Math.round(r(e).height), thieu: Object.keys(CO).filter((k) => !hien(e.querySelector(CO[k]))), de: !!be && nut.some((n) => r(n).top < r(be).bottom - 1 && r(n).bottom > r(be).top + 1 && r(n).left < r(be).right && r(n).right > r(be).left) }; }) }), CO);
     console.log(w + 'px'); check(R.the.length === 2, 'có đủ 2 thẻ'); check(!R.tran, 'không tràn ngang');
     R.the.forEach((t) => { check(t.cao <= CAO[w], `${t.ex}: cao ${t.cao}px, tối đa ${CAO[w]}px`); check(!t.thieu.length, `${t.ex}: đủ thành phần${t.thieu.length ? ', thiếu ' + t.thieu.join(', ') : ''}`); check(!t.de, `${t.ex}: bé không đè nút`); });
+    /* chưa chọn học từ chặng nào: thẻ chỉ có tên mục tiêu, không kèm bé, cao theo chữ (anh 31/12/2026: "Bỏ icon trái dâu ở dưới khóa học") */
+    await p.evaluate(() => { const s = App.store.get(); s.profile.starts = {}; s.lessons = {}; App.store.save(); }); await p.reload(); await p.waitForSelector('.g-own1 .hz'); await p.waitForTimeout(700);
+    const G = await p.evaluate(() => [...document.querySelectorAll('.g-own1 .hz')].map((e) => ({ be: [...e.querySelectorAll('.mascot')].filter((x) => x.getBoundingClientRect().height).length, cao: e.offsetHeight, duong: !!e.querySelector('.rd') }))), gon = G.filter((x) => !x.duong);
+    check(G.length > 0 && G.every((x) => !x.be), 'thẻ mục tiêu không kèm hình bé'); check(gon.length > 0 && gon.every((x) => x.cao <= (w < 641 ? 170 : 120)), 'thẻ chưa chọn chặng cao theo chữ ' + JSON.stringify(gon.map((x) => x.cao)));
     /* tên bài dài xuống hai dòng thì vẫn trong mức; đừng để kết quả phụ thuộc máy đo chữ rộng hay hẹp vài px */
     if (w >= 760) { const h = await p.evaluate(() => { const e = document.querySelector('.g-own1'), t = e.querySelector('.hz-t'); t.textContent = 'Bài 4 · The waiting game - Getting around the city'; return [Math.round(e.getBoundingClientRect().height), t.getClientRects().length && Math.round(t.offsetHeight / parseFloat(getComputedStyle(t).lineHeight))]; }); check(h[0] <= CAO[w], `tên bài dài (${h[1]} dòng): cao ${h[0]}px, tối đa ${CAO[w]}px`); }
     await p.close();
