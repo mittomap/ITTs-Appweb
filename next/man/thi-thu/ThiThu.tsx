@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { A, chu, type DeThi } from '../nen/app';
-import { DauTrang, Icon, MoDau } from '../nen/chung';
+import { Icon, MoDau } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { NhomDe, NutSoSai, TabKho, TamKhoa, TheDe, diemCao, moKho } from '../luyen-tap/the-de';
@@ -151,9 +151,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
             </a>
           }
         />
-      ) : (
-        <DauTrang ten={`Thi thử ${ky}`} phu={ds.length || tam ? undefined : chu('fmtNoteToeic', '')} />
-      )}
+      ) : null /* không thẻ chỉ ghi lại tên trang (docs/10 mục 7) */}
       {tam ? <TamKhoa ky={ky} /> : ds.length ? <Html h={A.testNote(ky)} /> : null}
       <CauTrucDe key={ky} ky={ky} />
       {ds.length ? (

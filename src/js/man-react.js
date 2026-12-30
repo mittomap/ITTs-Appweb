@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 8677943fb3cfd7f6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a8ca89a13a89b71a */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -456,9 +456,11 @@
     rong,
     cls,
     tour,
-    tourBe
+    tourBe,
+    khongBe
   }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "hz" + (cls ? " " + cls : ""), "data-tour-at": tour, children: [
+    const trong = khongBe && !hinh2 && !noi;
+    return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "hz" + (cls ? " " + cls : "") + (trong ? " hz-kb" : ""), "data-tour-at": tour, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5", children: [
         tren ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14", children: typeof tren === "string" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: tren }) : tren }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { className: "hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2", children: ten }),
@@ -466,7 +468,7 @@
         giua2,
         nut ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2", children: nut }) : null
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-be", "data-tour-at": tourBe, children: [
+      trong ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "hz-be", "data-tour-at": tourBe, children: [
         noi ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden", children: noi }) : null,
         hinh2 || /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Be, { mood, s: 180 })
       ] }),
@@ -1237,6 +1239,7 @@
     };
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card pad stack", id: "pl-set", children: [
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { style: { fontSize: 18 }, children: dau ? "Lập lộ trình của bạn" : "Cài đặt lộ trình" }),
+      dau && A.examDays() === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "form", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("label", { htmlFor: "pl-date", children: "Ngày thi" + (A.studyExams().length > 1 && T.exam ? " " + T.exam : "") }),
@@ -1271,13 +1274,7 @@
     const days = A.examDays();
     if (days == null || days <= 0)
       return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          DauTrang,
-          {
-            ten: "Lộ trình đến ngày thi",
-            phu: days === 0 ? "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." : "Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau."
-          }
-        ),
+        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : null,
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CaiDat, { dau: true }, "dau")
       ] });
     const q = L3.tongQuan(), n = q.T.filter(L3.xong).length, xong2 = n === q.T.length;
@@ -1779,7 +1776,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
             MoDau,
             {
-              mood: het ? "think" : "happy",
+              khongBe: true,
               cls: "hz-g" + (hoi ? "" : " hz-r" + (het || LG.length > 3 ? "" : " hz-ngan")) + (bac ? " hz-rs" : ""),
               tren: nhieu ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
                 /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "ex-chip inline-flex items-center px-3 py-0.75 rounded-full bg-[color-mix(in_srgb,var(--ex)_16%,#fff)] text-[color-mix(in_srgb,var(--ex)_70%,#000)] text-17 font-extrabold tracking-[.03em] leading-[1.5]", children: ex }),

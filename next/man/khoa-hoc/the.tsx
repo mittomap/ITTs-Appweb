@@ -359,7 +359,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
       style={nhieu ? kieu({ '--ex': mau }) : undefined}
     >
       <MoDau
-        mood={het ? 'think' : 'happy'}
+        khongBe
         cls={
           'hz-g' + (hoi ? '' : ' hz-r' + (het || LG.length > 3 ? '' : ' hz-ngan')) + (bac ? ' hz-rs' : '')
         } /* hz-g: thu nhỏ cỡ (app.css); hz-ngan: dòng chặng ngắn, máy tính đặt cạnh nhãn mục tiêu */
