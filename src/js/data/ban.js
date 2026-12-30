@@ -26,7 +26,7 @@
   A.TUTOR = {
     v: 2, on: true, tam: false, mins: 60, max: 20, exams: 'VSTEP, APTIS, TOEIC',
     title: 'Mentor và Giáo viên 1-1', sub: 'Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.', titleB: 'Học 1-1 theo buổi', subB: 'Mỗi buổi {phut} phút, một người dạy một học viên.', btn: 'Liên hệ tư vấn viên',
-    ask: 'mình muốn học theo buổi với {ai}, {kythi}', askS: 'Mình cần {goi}, chọn {n} buổi, giá {gia}', askS0: 'Mình chọn {n} buổi, giá {gia}', askU: 'mình muốn mua {goi}, {kythi}', askUS: 'Mình thấy giá {gia}', askThu: 'mình muốn hỏi gói {goi}, {kythi}',
+    ask: 'mình muốn học theo buổi với {ai}, {kythi}', askS: 'Mình quan tâm: {goi}. Mình chọn {n} buổi, giá {gia}', askS0: 'Mình chọn {n} buổi, giá {gia}', askU: 'mình muốn mua {goi}, {kythi}', askUS: 'Mình thấy giá {gia}', askThu: 'mình muốn hỏi gói {goi}, {kythi}',
     gia: [
       { buoi: 1, mentor: 199000, gv: 300000 },
       { buoi: 5, mentor: 900000, gv: 1450000 },
@@ -35,21 +35,21 @@
       { buoi: 20, mentor: 3100000, gv: 5200000 }
     ],
     goi: [
-      { id: 'len-bac', on: true, name: 'Lên một bậc', need: 'Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm', mentor: false, gv: true, buoi: '15, 20', exams: '',
+      { id: 'len-bac', on: true, icon: 'chart', name: 'Lên một bậc', need: 'Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm', mentor: false, gv: true, buoi: '15, 20', exams: '',
         tips: ['Buổi đầu lập kế hoạch theo chỗ bạn mất điểm nhiều nhất', 'Giữa chừng làm đề thi thử ở nhà, vào buổi học chữa đề đó', 'Buổi cuối chữa thêm một đề'] },
-      { id: 'ky-nang', on: true, name: 'Chữa kỹ năng yếu', need: 'Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc', mentor: true, gv: true, buoi: '5, 10', exams: '',
+      { id: 'ky-nang', on: true, icon: 'wrench', name: 'Chữa kỹ năng yếu', need: 'Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc', mentor: true, gv: true, buoi: '5, 10', exams: '',
         tips: ['Buổi đầu tìm lỗi lặp lại', 'Các buổi sau luyện từng phần', 'Làm trọn đề kỹ năng đó ở nhà, vào buổi học chữa'] },
-      { id: 'cham-chua', on: true, name: 'Chấm chữa bài', need: 'Đã làm bài, cần người chữa', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
+      { id: 'cham-chua', on: true, icon: 'pen', name: 'Chấm chữa bài', need: 'Đã làm bài, cần người chữa', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
         tips: ['Bạn gửi bài trước buổi học 24 giờ', '[APTIS] Mỗi buổi chữa một đề Viết hoặc một đề Nói', '[VSTEP] Mỗi buổi chữa một bài luận hoặc một đề Nói', 'Sửa lỗi ngay tại buổi học, có điểm ước tính'] },
-      { id: 'thi-noi', on: true, name: 'Thi thử Nói', need: 'Sắp thi, muốn quen phòng thi', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
+      { id: 'thi-noi', on: true, icon: 'mic', name: 'Thi thử Nói', need: 'Sắp thi, muốn quen phòng thi', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
         tips: ['12 phút thi liền, không dừng, không nhắc', 'Khoảng 30 phút nhận điểm ước tính, nghe lại bản ghi và chữa', 'Thời gian còn lại làm lại phần yếu nhất'] },
-      { id: 'phat-am', on: true, name: 'Phát âm rõ', need: 'Người nghe hay hỏi lại', mentor: true, gv: true, buoi: '10', exams: '',
+      { id: 'phat-am', on: true, icon: 'volume', name: 'Phát âm rõ', need: 'Người nghe hay hỏi lại', mentor: true, gv: true, buoi: '10', exams: '',
         tips: ['Luyện âm cuối và các cặp âm hay nhầm', 'Luyện trọng âm, nối âm, ngữ điệu', 'Ghi âm ở buổi đầu và buổi cuối để bạn so sánh'] },
-      { id: 'noi-tu-tin', on: true, name: 'Nói tự tin', need: 'Biết từ mà không dám nói', mentor: true, gv: true, buoi: '10', exams: '',
+      { id: 'noi-tu-tin', on: true, icon: 'smile', name: 'Nói tự tin', need: 'Biết từ mà không dám nói', mentor: true, gv: true, buoi: '10', exams: '',
         tips: ['Mỗi buổi một chủ đề', 'Nói từ 30 giây, tăng dần lên 2 phút', '[VSTEP, APTIS] Hai buổi cuối nói theo đề thi'] },
-      { id: 'nuoc-rut', on: true, name: 'Ôn nước rút', need: 'Còn 2 đến 4 tuần là thi', mentor: false, gv: true, buoi: '5', exams: '',
+      { id: 'nuoc-rut', on: true, icon: 'timer', name: 'Ôn nước rút', need: 'Còn 2 đến 4 tuần là thi', mentor: false, gv: true, buoi: '5', exams: '',
         tips: ['Bạn làm đề ở nhà, buổi học dành để chữa', 'Giáo viên chọn những phần dễ lấy điểm để ôn trước'] },
-      { id: 'lay-goc', on: true, name: 'Lấy lại gốc', need: 'Mất gốc, cần học lại từ đầu', mentor: true, gv: true, buoi: '15, 20', exams: '',
+      { id: 'lay-goc', on: true, icon: 'layers', name: 'Lấy lại gốc', need: 'Mất gốc, cần học lại từ đầu', mentor: true, gv: true, buoi: '15, 20', exams: '',
         tips: ['Phần lớn thời gian học ngữ pháp và từ vựng nền', 'Sau đó viết câu, nói câu', 'Buổi cuối kiểm tra lại'] }
     ],
     co: { mentor: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'], gv: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Giáo viên lập kế hoạch học cho bạn', 'Mục tiêu nào cũng một giá', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'] },
@@ -62,7 +62,7 @@
     ],
     text: {
       nhom: 'Mentor hay Giáo viên', nhomMentor: 'Mentor', mentor: 'Mentor 1-1', gv: 'Giáo viên 1-1', cach: 'Cách mua Mentor', cach_day: 'Theo ngày', cach_month: 'Theo tháng', cach_buoi: 'Theo buổi', ngay: 'ngày', thang: 'tháng', dv: 'buổi',
-      ky: 'Kỳ thi', can: 'Bạn quan tâm phần nào?', canS: 'Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm vào để xem buổi học làm gì.', hoanB: 'Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.', hoanCs: 'Xem chính sách hoàn học phí', so: 'Số {dv}', nen: 'Mục này nên học khoảng {n} buổi.', nen2: 'Mục này nên học từ {n} đến {m} buổi.',
+      ky: 'Kỳ thi', can: 'Bạn quan tâm phần nào?', canS: 'Chọn được nhiều mục. Mua rồi thì hỏi phần nào của {kythi} cũng được.', canK: 'Bấm một mục để xem buổi học làm gì. Chưa rõ mình cần gì thì cứ nhắn, tư vấn viên hỏi thêm.', hoanB: 'Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.', hoanCs: 'Xem chính sách hoàn học phí', so: 'Số {dv}', nen: 'Mục này nên học khoảng {n} buổi.', nen2: 'Mục này nên học từ {n} đến {m} buổi.', nenN: 'Riêng mục này khoảng {n} buổi, tư vấn viên xếp giúp bạn.', nenN2: 'Riêng mục này khoảng {n} đến {m} buổi, tư vấn viên xếp giúp bạn.',
       moi: '{n} buổi, {gia} mỗi buổi', tong: 'Tổng cộng', co: 'Bao gồm', khong: 'Không bao gồm', gapT: 'Cách gặp Mentor', gapCs: 'Xem chính sách Mentor', khac: '{ds} ({ai})',
       motLan: 'Mỗi người mua một lần.', thuS: '{n} buổi, mỗi buổi {phut} phút.', thuS1: 'Một buổi {phut} phút.'
     }

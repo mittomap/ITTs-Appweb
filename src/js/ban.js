@@ -73,16 +73,14 @@
   A.NGUOI = { '#/hoc-cung-mentor': 'mentor', '#/giao-vien-1-1': 'gv' };
   A.nguoiKy = (ai) => A.examList().filter((e) => A.k1On(A.TUTOR, e) && (ai === 'gv' ? A.k1Goi(A.TUTOR, e, 'gv').length : A.k1Cach(A.TUTOR, { ex: e, ai: 'mentor' }).length));
   /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
-  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
-  A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
+  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.chat(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl'), hinh: ((A.TUTOR || {}).goi || []).reduce((H, g) => { const k = A.k1Icon(g); if (A.icon[k]) H[k] = A.icon[k](18); return H; }, {}) }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
+  A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.gs || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
   /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
   A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.chat(16) + ' ' }); };
-  /* Bấm một mục: phần giải thích hiện dưới lưới, chưa thấy hết thì cuộn vừa đủ */
-  A.k1Cuon = (goc, v) => { if (!/^goi:/.test(v)) return; const k = goc && goc.querySelector('.k1-ct'); if (k && k.firstChild) k.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); };
   /* Khối .k1 nằm trong goc: nghe bấm ô, kéo thanh. lay() trả { S, o }, dat(S) vẽ lại. Trả hàm gỡ */
   A.k1Nghe = (goc, lay, dat) => {
     const bam = (e) => { const b = e.target.closest && e.target.closest('[data-k1],[data-k1hoi]'); if (!b || !goc.contains(b)) return; e.preventDefault(); const { S, o } = lay(), v = b.dataset.k1; if (!v) return A.k1Hoi(S, o);
-      dat(A.k1Bam(Object.assign({}, S, (({ ai, cach }) => ({ ai, cach }))(A.k1Du(A.TUTOR, S, o))), v)); requestAnimationFrame(() => { const f = goc.querySelector(`[data-k1="${v}"]`); if (f) f.focus({ preventScroll: true }); A.k1Cuon(goc, v); }); };
+      dat(A.k1Bam(Object.assign({}, S, (({ ai, cach }) => ({ ai, cach }))(A.k1Du(A.TUTOR, S, o))), v, A.TUTOR)); requestAnimationFrame(() => { const f = goc.querySelector(`[data-k1="${v}"]`); if (f) f.focus({ preventScroll: true }); }); };
     const thanh = (e) => (e.target.dataset && e.target.dataset.gr === 'k1n' && goc.contains(e.target) ? +e.target.dataset.stops.split(',')[+e.target.value] : 0);
     const keo = (e) => { const v = thanh(e); if (v) { const { S, o } = lay(); A.k1Keo(A.TUTOR, S, o, goc, v); } };
     const tha = (e) => { const v = thanh(e); if (!v) return; const { S, o } = lay(); dat(A.k1Tha(A.TUTOR, S, o, v)); requestAnimationFrame(() => { const r = goc.querySelector('[data-gr="k1n"]'); if (r) r.focus({ preventScroll: true }); }); };
