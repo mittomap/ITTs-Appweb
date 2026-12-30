@@ -21,7 +21,9 @@ Anh chốt 22/12/2026: quản lý ở web để dùng thật ngay; kích hoạt 
 - Mã tự chọn mà chưa chọn khóa thì dừng ở bước chọn, chọn xong mới báo đã mở. Bỏ dở thì Trang chủ, Khóa học, thanh toán có dòng nhắc (`A.afiPickNote`).
 - Khóa vừa mở được bỏ khỏi giỏ và đơn đang mua dở (`A.afi.dropOrder`).
 - Mất mạng hoặc máy chủ web bận (`server`, `cham`, `no_db`...): `send` trả `net`, `store.afiGo` giữ việc dở, lần mở app sau `A.afi.sync` làm tiếp. Không mở khóa khi máy chủ chưa trả lời.
-- App hỏi lại web tối đa 6 giờ một lần (`check`) để đóng khóa bị thu hồi. Máy khác của cùng tài khoản tự có khóa.
+- **Add-on kèm gói** (30/12/2026, `R.add` = `[{ k, n, gia }]`): khi suất đã mở (100%: lúc kích hoạt; giảm một phần: lúc trả đủ), `cong` đưa ngày Mentor vào `store.mentor.buys` (`afi: <mã>`, `cap: afi-<mã>-md-<v>` để hai máy không cộng đôi), tháng Mentor vào `store.mentor.unl` (nhớ ở `R.mm`). Buổi 1-1 (`m1`, `g1`) chỉ nằm ở `R.add` và lịch sử mua, trung tâm xếp lịch.
+- Trung tâm thêm vào gói ở Quản trị web: `check` trả `goi`, `nang` cộng đúng phần chênh một lần theo số `v`, báo học viên (`goiThem`). Thu hồi thì `boCong` bỏ phần được tặng chưa dùng, phần tự mua giữ nguyên; dòng buys đã có `dong` (trang Học viên thu hồi) thì bỏ qua.
+- App hỏi lại web tối đa 30 phút một lần (`check`) để đóng khóa bị thu hồi và nhận phần thêm. Máy khác của cùng tài khoản tự có khóa.
 - Trang thành viên không dùng chữ "quà", "miễn phí" (ghi "Đã gồm học phí") vì trưởng nhóm được bán suất (anh chốt 22/12/2026).
 
 **Người có voucher xem kỳ thi khác** (`A.afiNote`): một dòng "Voucher của bạn dùng cho…, không áp dụng cho…", học phí tính như bình thường. Có ở trang Tư vấn đạt mục tiêu (dưới ô chọn kỳ thi), trang một khóa, trang thanh toán. Lấy theo kỳ thi của từng voucher, không viết cứng TOEIC. Ở ô mã thanh toán, app hỏi máy chủ trước: mã không hợp với đơn thì báo tại ô, đơn giữ nguyên.
@@ -37,7 +39,7 @@ Anh chốt 22/12/2026: quản lý ở web để dùng thật ngay; kích hoạt 
 | `scripts/apps-script/afi.gs` | Chỉ còn: gửi dữ liệu cũ sang web một lần (`afiChuyen`), chuyển tiếp yêu cầu của app đang mở bản cũ, báo web khi quản trị cấp lại mật khẩu (`afiQuen`). **Không ghi vào ba tab Tai tro... nữa**, giữ làm bản lưu |
 | Đoạn nối | `account.js` (`planOf`), `views/checkout.js`, `app.js` (`afiRoute`), `auth.js`, `order.gs` |
 
-Trạng thái ở app: `store.afi[<mã>]` = `{ cids, pct, months, club, prog, until, how, done, paid, sent, off }`.
+Trạng thái ở app: `store.afi[<mã>]` = `{ cids, pct, months, club, prog, until, how, done, paid, sent, off, add, v, mm }`. Thêm khóa vào gói sau này thì ghi thêm `mo[<khóa>]` = `{ ext0, at }`.
 
 ## Test
 

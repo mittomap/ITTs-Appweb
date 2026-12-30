@@ -1,6 +1,6 @@
 /* Luồng [afi] phía app (docs/luong/afi.md): chữ của trang mở khóa bằng mã tài trợ. Sửa ở admin app › Bán hàng › Tài trợ thành viên.
    Câu lạc bộ, trưởng nhóm, đợt, mã, voucher, trang nhận mã, trang trưởng nhóm KHÔNG nằm ở đây: Quản trị web giữ (repo itts-app-web-info, docs/luong/tai-tro.md).
-   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {kythi} kỳ thi, {ma} mã, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {co} kỳ thi voucher dùng được, {kt} kỳ thi đang xem, {tk} tài khoản đang đăng nhập */
+   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {kythi} kỳ thi, {ma} mã, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {co} kỳ thi voucher dùng được, {kt} kỳ thi đang xem, {tk} tài khoản đang đăng nhập, {them} phần kèm theo gói */
 (function (A) {
   A.AFI = {
     on: true,
@@ -31,7 +31,7 @@
       errExp: 'Mã đã quá hạn kích hoạt. Bạn nhờ {clb} gửi mã mới nhé.',
       errPhone: 'Mã này đã dùng cho số điện thoại đuôi {duoi}. Bạn nhập đúng số đó, hoặc hỏi lại người gửi mã.',
       passLabel: 'Mật khẩu bạn đã tạo ở máy đầu tiên', passHint: 'Mã này đã mở trên một máy khác. Bạn nhập đúng mật khẩu đó để học tiếp ở đây.', passErr: 'Mật khẩu chưa đúng. Nếu quên, bạn nhờ trung tâm mở lại máy giúp nhé.', errPassLock: 'Mã này đã bị nhập sai mật khẩu nhiều lần nên tạm khóa. Bạn liên hệ trung tâm để được mở lại.',
-      inclNote: 'Gồm khóa học trong app, chưa gồm buổi học với Mentor.',
+      inclNote: 'Gồm khóa học trong app, chưa gồm buổi học với Mentor.', inclAdd: 'Gồm khóa học trong app và {them}.', vcAdd: 'Kèm {them}', addPay: 'Phần kèm theo mở sau khi bạn thanh toán.', addBuoi: 'Buổi học 1-1: bạn nhắn trung tâm để xếp lịch.', addMd: '{n} ngày Mentor', addMm: '{n} tháng Mentor', addM1: '{n} buổi Mentor 1-1', addG1: '{n} buổi Giáo viên 1-1', goiThem: 'Trung tâm vừa thêm vào gói của bạn. Hiện bạn có: {them}.',
       errDup: 'Số điện thoại này là của một người khác đã nhận suất. Bạn tạo lại tài khoản bằng đúng số của mình, hoặc hỏi {clb} nhé.',
       goneDevs: 'Suất học của bạn đã mở đủ số máy cho phép. Bạn học tiếp trên máy đã dùng, hoặc nhờ trung tâm mở cho máy này.',
       errDevs: 'Mã này đã mở trên đủ số máy cho phép. Bạn liên hệ trung tâm để được mở lại.',

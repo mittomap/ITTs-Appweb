@@ -406,18 +406,16 @@ export function mqHostBlock(d?: any) {
       <>
         <section className={chuoi`mqh-zslot mqh-zoff relative aspect-[16/9] min-h-90 p-0 max-640:aspect-[auto] max-640:min-h-0${pz >= 0 ? ' pz' : ''}${Qt.mqZ.err ? ' err' : ''}`}>
           <div className={chuoi`mqh-zcall${Qt.mqZ.st === 'joining' ? ' wait' : ''}`} role={Qt.mqZ.st === 'joining' ? 'status' : undefined}>
-            <div className="relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20">
-              {Qt.mqZ.st === 'joining' ? (
-                <>
-                  <i className="mqh-zc-ring" />
-                  <i className="mqh-zc-ring" />
-                  <i className="mqh-zc-ring" />
-                </>
-              ) : null}
-              <span className="mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28 mqh-zart [&_img]:w-[92%] [&_img]:h-[92%] [&_img]:object-contain [&_img]:[object-position:bottom]">
-                <img src={r.img || 'assets/mentor/mentor-1.png'} alt="" />
-              </span>
-            </div>
+            {Qt.mqZ.st === 'joining' ? (
+              <div className="relative w-28 h-28 mb-3 grid place-items-center max-640:w-20 max-640:h-20" aria-hidden="true">
+                <i className="mqh-zc-ring" />
+                <i className="mqh-zc-ring" />
+                <i className="mqh-zc-ring" />
+                <span className="mqh-zc-pic relative z-1 w-28 h-28 rounded-[50%] grid place-items-center text-[38px] font-bold tracking-[.5px] overflow-hidden bg-[#3A3E4A] text-[#F3F4F6] [box-shadow:0_0_0_4px_rgba(255,255,255,.06),0_10px_30px_rgba(0,0,0,.4)] max-640:w-20 max-640:h-20 max-640:text-28">
+                  {zIni(A.mq.myName())}
+                </span>
+              </div>
+            ) : null}
             <b>{Qt.mqZ.err ? 'Chưa mở được phòng Mentor' : Qt.mqZ.st === 'joining' ? 'Đang mở phòng Mentor' : 'Phòng Mentor'}</b>
             <small>
               {Qt.mqZ.err

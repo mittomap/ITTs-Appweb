@@ -144,7 +144,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Chưa có video:**
   - Ảnh tròn lớn ở giữa, dưới là tên và một dòng trạng thái.
   - Đáy khung có thanh nhỏ ghi tên phòng.
-  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì dùng ảnh Mentor.
+  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì chỉ có tên và dòng trạng thái canh giữa khung, không có hình; lúc đang mở phòng thì vòng chữ viết tắt tên Mentor. Không dùng hình nhân vật Mentor trang trí ở bất cứ đâu (anh bỏ 30/12/2026).
 - **Đang kết nối hoặc đang gọi:**
   - Có vòng sóng lan quanh ảnh (`mqZr`) và ba chấm.
   - Lúc trống hoặc đã vào phòng thì đứng yên, không có hiệu ứng chờ, để khỏi trông như bị treo.
@@ -184,7 +184,7 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 
 ## 16. Nhãn cạnh ảnh nổi: chừa chỗ bằng độ rộng, không bằng đệm (16/12/2026)
 
-- Lỗi gặp: thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
+- Lỗi gặp (ảnh này đã bỏ 30/12/2026, quy tắc vẫn giữ): thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
 - Quy tắc: muốn nhãn (`.tag`) tránh ảnh hay nút nổi thì giới hạn `max-width` của nhãn, cho chữ xuống dòng (`white-space:normal`). Không cộng đệm chừa chỗ vào chính viên nhãn: đệm chỉ dùng cho khối chứa (dòng tên, đoạn chữ).
 - Đã rà: các nhãn trong thẻ phòng (đang trống, đang gọi, đang gặp, tạm nghỉ, đến lượt bạn), trang Hỏi Mentor (1280px và 390px) và Cổng Mentor (Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố, 1280px) bằng lượt kiểm tự động "chữ tràn khỏi khung": không còn chỗ nào tràn. Admin và Cổng Mentor không có nhãn nào đặt cạnh ảnh nổi. Các chữ cố ý cắt bằng dấu "…" (tên học viên dài ở Điều hành buổi) giữ nguyên.
 
@@ -757,7 +757,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 ## 67. Biểu tượng menu: mỗi mục một màu (30/12/2026, Team academic: "Thêm màu cho các icon, mỗi icon dùng màu khác nhau")
 
 - **Ngoại lệ của luật icon một màu theo chữ:** chỉ menu chính của app học viên, tức menu trái, thanh dưới điện thoại (cả khách), bảng Thêm, và các ô ở Trang chủ. Cùng một mục thì cùng màu ở mọi chỗ. Icon ở nơi khác vẫn theo màu chữ.
-- **Các ô ở Trang chủ theo cùng bộ màu** (30/12/2026, Team academic: "màu của các icon Học thử miễn phí và module không trùng nhau"): Đề luyện tập, Đề thi thử, Hỏi Mentor, Học lại Bài 1, Sổ câu sai, bài thầy giao lấy đúng màu mục đó ở menu (`mauMuc` ở `next/man/nen/chung.tsx`, biến `--mi`). Sáu module mỗi cái một màu (`MODULES.*.color`, `tint`), khác nhau và khác bốn màu Luyện tập, Thi thử, Hỏi Mentor, Khóa học. Đổi một màu thì chạy bài kiểm: hai màu gần giống nhau cũng bị báo.
+- **Các ô ở Trang chủ theo cùng bộ màu** (30/12/2026, Team academic: "màu của các icon Học thử miễn phí và module không trùng nhau"): Đề luyện tập, Đề thi thử, Hỏi Mentor, Học lại Bài 1, Sổ câu sai, bài thầy giao lấy đúng màu mục đó ở menu (`mauMuc` ở `next/man/nen/chung.tsx`, biến `--mi`). Sáu module mỗi cái một màu (`MODULES.*.color`, `tint`), khác nhau và khác mọi mục menu, vì nhánh Module khác ở menu trái mở ra thì chúng đứng cạnh nhau (Câu mẫu Writing từng gần giống Hỏi Mentor). Đổi một màu thì chạy bài kiểm: hai màu gần giống nhau cũng bị báo.
 - Trong một menu không có hai mục trùng màu. Chữ của mục giữ màu chung; vẫn là line icon nét 2, không thêm ô nền màu.
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
