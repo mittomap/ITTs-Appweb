@@ -82,7 +82,7 @@
         'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Dưới mỗi chặng có 3 tốc độ học, mỗi tốc độ là một chương trình riêng. Bạn bấm vào tốc độ nào thì thấy bài của tốc độ đó, muốn chuyển sang thì bấm Học theo tốc độ này.', [
           I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
           I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
-          I('Cấu trúc đề, Thang điểm', 'Có ở khóa VSTEP và TOEIC. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
+          I('Cấu trúc đề, Thang điểm', 'Một số khóa có thêm thẻ này. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
           I('Sổ câu sai của chặng', 'Mọi câu bạn làm sai trong chặng đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
           I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
@@ -105,7 +105,7 @@
           I('Bỏ qua', 'Bạn làm câu khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng câu',
-        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn có một câu, làm xong bạn bấm Tiếp tục. Bài đọc có nhiều câu thì bài vẫn ở cạnh từng câu. Các câu nghe chung một đoạn nằm chung một màn, bạn làm hết rồi bấm Kiểm tra một lần.', [
+        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Mỗi màn có một câu, làm xong bạn bấm Tiếp tục. Bài đọc có nhiều câu thì bài vẫn ở cạnh từng câu. Các câu nghe chung một đoạn nằm chung một màn, bạn làm hết rồi bấm Kiểm tra một lần.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Bạn bấm vào chặng hoặc tốc độ khác để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
@@ -157,7 +157,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Bạn luyện riêng từng dạng bài, hoặc làm đề mini đủ các dạng của một kỹ năng. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [
-          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Luyện tập, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Luyện tập, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ học một kỳ thi thì trang mở thẳng đề của kỳ thi đó, không có hàng này.', 'kho'),
           I('Theo dạng, Đề mini', 'Theo dạng là luyện riêng một dạng bài. Đề mini là một kỹ năng đủ các dạng nhưng ngắn hơn đề thật.', 'css:.ltd-dau .sh-seg'),
           I('Lọc theo kỹ năng', 'Bạn chọn Nghe, Đọc, Viết hoặc Nói.', 'css:#pr-filter .filters'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
@@ -196,7 +196,7 @@
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề thi thử có đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Khi có khóa còn hạn, bạn làm được mọi đề thi thử của kỳ thi đó.', [
-          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Nếu bạn chỉ học một kỳ thi thì trang mở thẳng đề của kỳ thi đó, không có hàng này.', 'kho'),
           I('Cấu trúc đề', 'Thời gian, số phần, số câu và nội dung từng kỹ năng của kỳ thi.', 'css:table'),
           I('Thẻ đề', 'Trình độ, thời lượng, chủ đề, các kỹ năng của đề và điểm cao nhất bạn đạt.', 'mock-card'),
           I('Vào thi', 'Mở trang chuẩn bị của đề.', 'text:Vào thi'),
@@ -295,7 +295,7 @@
         ], 'Bạn dùng một số điện thoại để nhắn tư vấn viên và để tạo tài khoản, khóa học được mở vào đúng số đó.', '#/thanh-toan'), { mua: 0 }),
       Object.assign(P(H, 'Hồ sơ và khóa học', 'thanh-toan', 'Mua khóa và thanh toán',
         'Bạn xem gói tháng, nhập mã giới thiệu nếu có rồi chọn cách thanh toán. Khi chuyển khoản, bạn quét mã QR đã điền sẵn số tiền và nội dung. Khóa học tự mở sau khi trung tâm xác nhận đã nhận tiền.', [
-          I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn. TOEIC mua riêng.', 'text:Gói VSTEP và APTIS'),
+          I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn.', 'text:Gói VSTEP và APTIS'),
           I('Người mua', 'Đây là thông tin tài khoản dùng cho đơn. Bạn bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản bằng mã QR. Khi trung tâm chưa mở nhận tiền trên app, nút cuối trang là Nhắn tư vấn viên để đặt mua.'),
