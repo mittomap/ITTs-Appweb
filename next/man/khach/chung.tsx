@@ -310,6 +310,8 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, phu, R: R0 }: { ex: str
           />
         </div>
       ) : null}
+      {/* điện thoại, trang Học phí: khối này bám đáy màn (app.css .gx-bam) */}
+      <div className="gx-bam flex flex-col gap-1.5">
       <div className="gx-tot [&:empty]:hidden flex justify-between items-center gap-3 mx-0 mt-2 mb-1 text-15 [&_small]:block [&_small]:text-13 [&_small]:text-faint [&_b]:text-20" id="gx-tot" data-add={them} aria-live="polite">
         {P ? (
           <>
@@ -332,6 +334,7 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, phu, R: R0 }: { ex: str
         )}
         {U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
+      </div>
       <p className="gx-sm mt-2">{[A.packNote(ex), phu].filter(Boolean).join(' ')}</p>
       {/* câu chung với trang thanh toán (UI_TEXT.noRefund) */}
       {hoan ? (

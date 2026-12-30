@@ -124,7 +124,8 @@ function HocPhi() {
             </div>
           </div>
           <div className="gx-feeg grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr] gx-feeg2">
-            <div className="gx-card">
+            {/* điện thoại: giá và nút trước, "Học phí gồm" xuống cuối thẻ, để máy nhỏ vừa mở đã thấy nút chính (docs/10 mục 66 luật 9) */}
+            <div className="gx-card max-900:flex max-900:flex-col">
               {XS.length > 1 ? (
                 <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-3">
                   <b>{U('gExamQ', 'Bạn thi gì?')}</b>
@@ -151,7 +152,11 @@ function HocPhi() {
                       {' ' + U('moOne', 'cho 1 tháng')}
                     </p>
                   ) : null}
-                  {tu ? null : <HocPhiGom ex={ex} />}
+                  {tu ? null : (
+                    <div className="max-900:order-1 max-900:mt-4 max-900:pt-4 max-900:[border-top:1px_solid_var(--line)]">
+                      <HocPhiGom ex={ex} />
+                    </div>
+                  )}
                   {cuaBan}
                   <div className={(tu ? "" : "mt-3 pt-3 [border-top:1px_solid_var(--line)] ") + "gx-ask1 flex flex-col gap-2.5 [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2"}>
                     {daTuVan || !tuVan || tu ? null : (

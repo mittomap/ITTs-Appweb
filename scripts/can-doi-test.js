@@ -6,7 +6,7 @@ const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), p
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), [ONLY, COO] = process.argv.slice(2), DAY = 864e5, ANH = process.env.ANH;
 const CO = { mt: [1366, 768], rong: [1920, 950], bang: [820, 1100] };
 /* Thẻ giá nằm trọn một màn (anh 30/12/2026: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Cỡ là phần trang còn lại sau khi trừ thanh trình duyệt của máy 1366x768, 1440x900, màn 1920 và điện thoại */
-const CO_GIA = { 'máy 14 inch': [1366, 650], 'máy 1440': [1440, 790], 'màn rộng': [1920, 950], 'điện thoại': [390, 664] };
+const CO_GIA = { 'máy 14 inch': [1366, 650], 'máy 1440': [1440, 790], 'màn rộng': [1920, 950], 'điện thoại': [390, 664], 'điện thoại nhỏ': [360, 580] };
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
 const khach = (exam, goal, now, W, hpd) => ({ khach: { exam, goal, now, nowMode: 'self', when: W, hpd, whenMode: 'range', gf: { goal: 1, now: 1, hpd: 1, when: 1 } } });
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
@@ -42,10 +42,13 @@ const TH = new Map(); let man = 0, hong = 0;
     const soiThe = async (cho, s, dau) => { man++; const r = await do1(s); if (!r) return bao(cho, 'không thấy ' + s);
       if (!r.nut) bao(cho, 'thẻ không có nút chính'); const con = r.day - r.tren; if (r.h > con + 1) bao(cho, `cao ${Math.round(r.h)}px, màn còn ${Math.round(con)}px`);
       if (dau && r.b > r.day + 1) bao(cho, `vừa mở trang đã bị cắt ${Math.round(r.b - r.day)}px ở đáy`); return r; };
+    /* khối Tổng cộng và nút bám đáy (điện thoại): nằm trong màn, không che hàng mốc tháng */
+    const soiBam = async (cho) => { const r = await p.evaluate(() => { const o = (s) => { const e = document.querySelector('.gx-feeg2 ' + s); return e && e.offsetHeight ? e.getBoundingClientRect() : null; }, B = o('.gx-bam'), T = o('.gl-ticks'), tb = document.querySelector('.tabbar'); return B && T && { che: T.bottom - B.top, day: B.bottom - (tb && tb.offsetHeight ? tb.getBoundingClientRect().top : innerHeight) }; });
+      if (r && r.che > 0) bao(cho, `khối bám đáy che hàng mốc tháng ${Math.round(r.che)}px`); if (r && r.day > 1) bao(cho, 'Tổng cộng và nút nằm ngoài màn'); };
     const di = async (x) => { await p.goto('about:blank'); await p.goto(O + 'index.html#/' + x); await p.waitForTimeout(700); };
     await di('khoa-hoc');
-    if (dt) { man++; const r = await do1('.gx-feeg2>.gx-card'); if (!r || !r.nut || r.nut > r.day) bao('Học phí', 'vừa mở chưa thấy nút chính'); } else await soiThe('Học phí', '.gx-feeg2>.gx-card', 1);
-    if (!k) { await p.click('[data-gxself]'); await p.waitForTimeout(300); if (!dt) await soiThe('Học phí, tự chọn số tháng', '.gx-feeg2>.gx-card'); }
+    if (dt) { man++; const r = await do1('.gx-feeg2>.gx-card'); if (!r || !r.nut || r.nut > r.day) bao('Học phí', 'vừa mở chưa thấy nút chính'); await soiBam('Học phí'); } else await soiThe('Học phí', '.gx-feeg2>.gx-card', 1);
+    if (!k) { await p.click('[data-gxself]'); await p.waitForTimeout(500); if (dt) await soiBam('Học phí, tự chọn số tháng'); else await soiThe('Học phí, tự chọn số tháng', '.gx-feeg2>.gx-card'); }
     { const r = await do1('.gx-feeg2 .gx-mo'); if (!r || r.gia.length !== 1) bao('Học phí', 'giá phải ghi đúng một lần, đang có: ' + (r ? r.gia.join(', ') : 'không thấy thanh số tháng')); }
     const nhom = ['ai:mentor', 'cach:day', 'cach:month', 'cach:buoi', 'ai:gv']; for (const n of nhom) { const o = await p.$(`.k1-the [data-k1="${n}"]`); if (!o) { bao('Mentor và Giáo viên', 'không thấy ô ' + n); continue; } await o.click(); await p.waitForTimeout(150); if (n !== 'ai:mentor') await soiThe('Mentor và Giáo viên, ' + n, dt ? '.k1-the .k1-k' : '.k1-the'); }
     if (k) { await di('tu-van'); if (!dt /* điện thoại: chờ thread Tư vấn bỏ khối chọn Mentor trong thẻ (30/12/2026) rồi đo nốt */) await soiThe('Tư vấn, thẻ Học phí', '.gx-buyc'); }

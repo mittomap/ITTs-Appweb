@@ -3162,6 +3162,10 @@ a.ws-chip{text-decoration:none}
 .gx-mo .gx-pm{width:36px;height:36px;border-radius:50%;flex:none}
 .gx-mo .gx-buy.gx-solid{width:100%;justify-content:center;padding-block:14px;font-size:16px}
 @media (max-width:900px){.gx-feeg.gx-feeg2{grid-template-columns:minmax(0,1fr)}}
+/* Điện thoại, trang Học phí: Tổng cộng và nút chính bám đáy màn khi thẻ dài hơn màn, máy nhỏ vừa mở đã thấy giá và nút (docs/10 mục 66 luật 9). Máy xoay ngang thì để yên trong thẻ */
+@media (max-width:900px) and (min-height:500px){.gx-feeg2 .gx-bam{position:sticky;bottom:var(--tabh,0px);z-index:4;padding-bottom:10px;background:var(--card);border-top:1px solid var(--line)}.gx-feeg2 .gx-bam .gx-buy{margin-top:0}}
+/* máy thấp: bớt nhãn đã rõ nghĩa để mốc tháng không bị khối bám đáy che */
+@media (max-width:900px) and (max-height:620px){.gx-feeg2 .gx-mo .gx-moh{display:none}.gx-feeg2>.gx-card{padding-top:12px}.gx-feeg2 .gx-fex{margin-bottom:8px}.gx-feeg2 .gx-bam{padding-bottom:6px}.gx-feeg2 .gx-bam .gx-tot{margin-top:2px}}
 .gx-thero{background:radial-gradient(1000px 420px at 90% 0%,color-mix(in srgb,var(--bac,#D0182F) 16%,transparent) 0%,transparent 62%),var(--gxP)}.gx-tacts .b-link{align-self:flex-start}
 .gx-thu.gx-demo{margin-top:0}
 /* Thẻ lộ trình: tối đa 3 ô một hàng, 4 ô trở lên (mọi chặng + Luyện đề) thành hai cột, không lòi khỏi thẻ (ngat-dong-do.js "lòi thẻ") */.gx-olegs span{white-space:nowrap}
