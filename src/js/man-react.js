@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu fcf7ae2bf7b64ef1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 4267d8f66b61bfde */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -570,7 +570,10 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten }) }, c.href)) }) : null
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.icon ? { "--mi": c.mau } : void 0, children: [
+        c.icon ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: c.icon, s: 17 }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten })
+      ] }, c.href)) }) : null
     ] });
   }
   function Menu({ L: L3, lop }) {
@@ -2455,7 +2458,7 @@
       [
         Q.hpd,
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Chon, { q: "hpd", ds: gio.map((h) => [h, A.goalHpdTx(h)]), nay: +(S.hpd || 0), n: 5, bam: tl("hpd") }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Chon, { q: "hpd", ds: gio.map((h) => [h, A.goalHpdTx(h)]), nay: +(S.hpd || 0), n: gio.length > 5 ? 3 : 5, bam: tl("hpd") }),
           H.hpd ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("small", { className: "gl-hint", children: dien(H.hpd, { ngay: R.days }) }) : null
         ] })
       ]
