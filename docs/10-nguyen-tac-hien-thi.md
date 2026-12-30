@@ -761,3 +761,11 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
+
+## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
+
+- Cứ viết thẻ `<select>` bình thường. `src/js/o-chon.js` tự vẽ danh sách xổ xuống theo kiểu app (chuột, bàn phím) ở app, admin, Cổng Mentor, web, Quản trị web. Chạm tay thì để máy mở bảng chọn của máy. Không dựng kiểu danh sách riêng cho từng màn.
+- Mũi tên, chỗ chừa cho mũi tên nằm ở phần `o-chon` cuối `app.css`; lớp riêng của ô không đặt lại nền ảnh, đệm phải.
+- Ô phải rộng đủ mục dài nhất, tính cả tên chặng kèm tốc độ. Không trừ bề rộng theo % ở khung co theo ô (`max-width:calc(100% - 84px)` làm ô luôn hẹp hơn chữ).
+- Trên điện thoại, ô chọn dài thì chiếm trọn hàng, hình bé lớn nhường chỗ.
+- Kiểm: `node scripts/o-chon-test.js`.

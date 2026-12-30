@@ -3,6 +3,7 @@
  "app": [
   "src/js/duong-dan.js",
   "src/js/ngat-dong.js",
+  "src/js/o-chon.js",
   "src/js/auth.js",
   "src/js/pv.js",
   "src/js/util.js",
