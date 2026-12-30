@@ -825,6 +825,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77).
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
@@ -868,3 +869,22 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
 - Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
 - Kiểm: `scripts/duong-ngay-test.js`.
+
+## 77. Form tư vấn: ba nhóm câu, ba màu ô đang chọn (31/12/2026, anh: "mỗi màu active của từng nội dung dùng các màu khác nhau, chỉ cần 3 màu khác nhau là được")
+
+- Ngoại lệ của mục 72, chỉ cho form tư vấn. Năm câu cùng tô đỏ, lại thêm nút chính đỏ, thì cả màn đỏ và không còn điểm nhấn.
+- Chia theo nội dung: **mục tiêu** (Bạn thi gì, Cần đạt mức nào) xanh dương; **trình độ** (Đang ở trình độ nào, Chưa chắc trình độ?) tím; **thời gian** (Khi nào thi, Mỗi ngày học bao lâu) xanh lá. Không thêm màu thứ tư; câu mới thì xếp vào một trong ba nhóm.
+- Đỏ để dành cho nút chính (Liên hệ tư vấn viên, Xem gói gợi ý). Hàng tab Gợi ý, Tốc độ, Chi tiết là chỗ xem, không phải câu trả lời: ô đang mở nền xám nhạt, chữ đậm.
+- Cùng một câu thì cùng màu ở mọi nơi: form trong tài khoản, từng câu của khách, thẻ Tính toán lộ trình ở màn mở đầu, hàng tóm tắt trên điện thoại, và form tư vấn trên web.
+- Ba màu sửa ở admin › Cỡ hiển thị (`DISPLAY.tvMau`). CSS: biến `--tvM`, `--tvD`, `--tvG`, câu nào nhận màu nào gom một chỗ ở cuối `app.css` (`--oc`).
+- Mentor, Giáo viên 1-1 và các hàng chọn khác giữ ô đỏ theo mục 72.
+- Kiểm: `scripts/mau-menu-test.js` (đủ ba màu, không màu nào là đỏ của nút, chữ trắng đọc rõ).
+
+## 78. Thẻ lộ trình cạnh câu hỏi tư vấn (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại màu sắc của lộ trình ở trang tư vấn lộ trình")
+
+- Thẻ nền trắng (không nền kem): biểu tượng bản đồ, tiêu đề chữ đậm màu mực, nhãn hồng nhạt ghi số chặng học.
+- Số chặng trong vòng tròn hồng đậm dần, nối bằng nét đứt; mỗi chặng một ô viền mảnh có tên và một dòng phụ ngắn. Số tháng (khi đã tính được) nằm bên phải ô, không chen vào tên.
+- Ghi chú nằm trong một ô riêng ở cuối, có biểu tượng thông tin. Không kèm bé, clip.
+- Số chặng, dòng phụ theo mục tiêu thật của khách. Luyện đề trước khi thi không tính là một chặng học.
+- Hồng (`DISPLAY.tvMau.loTrinh`) đứng riêng, không trùng ba màu ô đang chọn (mục 77) và đỏ của nút chính.
+- Điện thoại đang hỏi thì không vẽ thẻ này, để câu hỏi vừa một khung hình; lộ trình hiện ở màn kết quả.
