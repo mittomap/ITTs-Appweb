@@ -771,6 +771,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
+- **Màu ô đang chọn ở form tư vấn (31/12/2026):** mục tiêu xanh dương, trình độ tím, thời gian xanh lá (`DISPLAY.tvMau`, sửa ở admin › Cỡ hiển thị; `A.applyTvMau`). Luật: docs/10 mục 77. Thẻ lộ trình cạnh câu hỏi (máy tính): thẻ trắng, vòng số hồng đậm dần, mỗi chặng một ô (`TheLoTrinh` ở `HoiLoTrinh.tsx`, mục 78).
 - **Màu biểu tượng menu (30/12/2026):** mỗi mục một màu ở menu trái, thanh dưới điện thoại, bảng Thêm, các ô ở Trang chủ, mục con VSTEP, APTIS, TOEIC của Luyện tập (hình: `A.kyHinh` ở util.js); 15 ô màu cũng ở trang Cỡ hiển thị (`A.DISPLAY.navMau`, `A.mauMuc`), docs/10 mục 67. Menu trang quản trị và Cổng Mentor có bộ màu riêng, 15 ô (`navMauQt`, `A.mauMucQt`); mục con có biểu tượng riêng, màu theo nhóm. Hộp Trợ giúp: mỗi dòng một màu.
 - **Trang quản trị, Cổng Mentor tự lấy bản mới (31/12/2026):** hỏi `version.json` lúc mở, lúc sang trang khác, lúc quay lại tab; có bản mới thì tải lại đúng trang đang xem. Còn thay đổi chưa lưu, đang gõ, đang mở hộp thoại, Mentor đang trực thì không tải (`banMoi` ở `src/admin/admin.js`).
 - Người học phóng to trình duyệt thì chữ to lên như bình thường; thu nhỏ thì app vẫn giữ độ đầy.
@@ -1967,8 +1968,9 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 
 - **Thay khối mở đầu có hình bé** khi đã biết học viên ở chặng nào (`next/man/trang-chu/TheChang.tsx`). Trái: lời chào, bài học tiếp, phần đang dở, thanh tiến độ kèm %, nút Học tiếp và nút phụ. Phải: con đường uốn từ bài đang học tới đích. Chưa chọn mục tiêu, chưa mua gì thì vẫn là khối có bé.
 - **Con đường chỉ vẽ một đoạn:** máy tính 9 chỗ phía trước, điện thoại 5 chỗ, thêm 1 đến 2 bài vừa học xong. Các bài kế tiếp đi liền nhau, chỗ lá cờ nhảy tới mốc kế tiếp, đoạn nhảy qua vài bài có dấu ba chấm, chỗ cuối luôn là bài cuối chặng. Còn tối đa hai bài thì bài đang học đứng gần đích, phía trước là đường đã đi.
+- **Đích là logo trung tâm** (30/12/2026, anh: "đổi lá cờ Đích là icon logo của trung tâm"): `LogoDich` ở `next/man/nen/chung.tsx`, ảnh `assets/favicon.png`, dùng chung cho đích của thẻ chặng, Toàn bộ lộ trình (ngày thi), con đường và bậc thang ở Khóa học, đường chấm ở Tiến độ. Lá cờ chỉ còn ở các mốc.
 - **Mốc là bài kiểm tra có thật trong khóa** (tên bài bắt đầu bằng Mini Test, Full Mock, Kiểm tra..., danh sách ở UI_TEXT `thcTen`), ghi "Mốc 2 · Bài 11". Không gọi là "Chặng" vì chặng là A1 → A2.
-- **Màu:** bài xong và đoạn đã đi xanh lá, bài đang học theo màu bé. Học hết chặng thì cả đường xanh, đích ghi "Đã học hết".
+- **Màu:** bài xong và đoạn đã đi xanh lá, bài đang học theo màu bé. Học hết chặng thì cả đường xanh, đích ghi "Đã học hết", logo giữ màu đỏ trên nền trắng, viền xanh.
 - **Nhãn trên bài đang đứng:** Đang học, Bài tiếp theo (chưa làm câu nào), Đang dừng (hết hạn), Học thử (chưa mua).
 - **Đổi bé** ở Hồ sơ, mục Bạn đồng hành. Chữ sửa ở admin › Chữ trên app (`thc*`).
 - **Vá kèm:** học hết chặng cuối thì app từng mời học lại chính chặng đó ở tốc độ khác từ Bài 1; nay chuyển sang kỳ thi còn lại, hết cả thì mời thi thử (`A.myCourse`). Nút phụ không còn mời bài cuối của kỳ thi đã học xong.

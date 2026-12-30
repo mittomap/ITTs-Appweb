@@ -15,7 +15,7 @@ function DanhSach() {
   useDuLieu();
   return (
     <div className="stack">
-      <TenTrangKhach ten="Nhìn tranh gõ từ vựng" />
+      <TenTrangKhach ten={A.MODULES.pic.name} />
       <div className="luoi g-other">
         {A.PIC_SETS.map((s, i) => {
           const b = diem()[s.id];
@@ -200,7 +200,7 @@ function LamBai({ so }: { so: number }) {
                 {' Gợi ý'}
               </button>
               <button className="btn b-o" data-act="say" onClick={() => A.tts.play(dap, null)}>
-                <Icon ve="ear" s={16} />
+                <Icon ve="headphones" s={16} />
                 {' Nghe'}
               </button>
               <TocDoDoc />

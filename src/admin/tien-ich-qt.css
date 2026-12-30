@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu b98676e47b49e4be */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu e69377ecbff66b34 */
 *,
 ::before,
 ::after {
@@ -235,9 +235,6 @@
 }
 .-mt-2 {
   margin-top: calc(4px * -2);
-}
-.-mt-6\.5 {
-  margin-top: calc(4px * -6.5);
 }
 .mt-0 {
   margin-top: 0px;
@@ -770,9 +767,6 @@
 .max-w-65 {
   max-width: calc(4px * 65);
 }
-.max-w-80 {
-  max-width: calc(4px * 80);
-}
 .max-w-90 {
   max-width: calc(4px * 90);
 }
@@ -1012,6 +1006,9 @@
 }
 .grid-cols-\[32px_1fr\] {
   grid-template-columns: 32px 1fr;
+}
+.grid-cols-\[38px_minmax\(0\,1fr\)\] {
+  grid-template-columns: 38px minmax(0, 1fr);
 }
 .grid-cols-\[104px_minmax\(0\,1fr\)\] {
   grid-template-columns: 104px minmax(0, 1fr);
@@ -1599,9 +1596,6 @@
 .bg-\[color\:var\(--grn\,\#16a34a\)\] {
   background-color: var(--grn,#16a34a);
 }
-.bg-\[color\:var\(--gxP\)\] {
-  background-color: var(--gxP);
-}
 .bg-\[color\:var\(--ld\)\] {
   background-color: var(--ld);
 }
@@ -1722,8 +1716,11 @@
 .p-5\.5 {
   padding: calc(4px * 5.5);
 }
-.p-\[clamp\(20px\,2\.4vw\,30px\)\] {
-  padding: clamp(20px, 2.4vw, 30px);
+.p-\[clamp\(18px\,2vw\,26px\)\] {
+  padding: clamp(18px, 2vw, 26px);
+}
+.p-px {
+  padding: 1px;
 }
 .px-0 {
   padding-inline: 0px;
@@ -1952,9 +1949,6 @@
 }
 .pl-1\.5 {
   padding-left: calc(4px * 1.5);
-}
-.pl-2 {
-  padding-left: calc(4px * 2);
 }
 .pl-2\.5 {
   padding-left: calc(4px * 2.5);
@@ -2471,6 +2465,9 @@
 .\[box-shadow\:0_0_0_3px_var\(--card\)\] {
   box-shadow: 0 0 0 3px var(--card);
 }
+.\[box-shadow\:0_0_0_3px_var\(--grn\)\] {
+  box-shadow: 0 0 0 3px var(--grn);
+}
 .\[box-shadow\:0_0_0_4px_rgba\(255\,255\,255\,\.06\)\,0_10px_30px_rgba\(0\,0\,0\,\.4\)\] {
   box-shadow: 0 0 0 4px rgba(255, 255, 255, .06), 0 10px 30px rgba(0, 0, 0, .4);
 }
@@ -2500,9 +2497,6 @@
 }
 .\[box-shadow\:0_6px_24px_rgba\(18\,21\,28\,\.06\)\] {
   box-shadow: 0 6px 24px rgba(18, 21, 28, .06);
-}
-.\[box-shadow\:0_10px_24px_-10px_rgba\(60\,30\,12\,\.35\)\] {
-  box-shadow: 0 10px 24px -10px rgba(60, 30, 12, .35);
 }
 .\[box-shadow\:0_12px_30px_-20px_rgba\(60\,30\,12\,\.4\)\] {
   box-shadow: 0 12px 30px -20px rgba(60, 30, 12, .4);
@@ -4786,9 +4780,6 @@
 }
 .\[\&_li\]\:text-15 li {
   font-size: 15px;
-}
-.\[\&_li\]\:opacity-55 li {
-  opacity: 55%;
 }
 @media (max-width: 759px) {
   .max-759\:\[\&_li\]\:items-stretch li {

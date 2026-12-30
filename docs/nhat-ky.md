@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Đích của mọi con đường là logo trung tâm** thay lá cờ (anh yêu cầu): Trang chủ, Lộ trình, Khóa học, Tiến độ. docs/10 mục 74.
 - [app] [web] **Bỏ họa tiết hạt dâu, lát cam, tim phía sau bé** ở mọi khối đầu trang (anh yêu cầu), nền trơn nhạt; bé giữ nguyên. docs/10 mục 35.
 - [app][web] **Biểu tượng cho mọi mục con trong menu quản trị, màu cho hộp Trợ giúp** (Team academic yêu cầu); trang quản trị mở sẵn tự lấy bản mới, trước đây phải tự tải lại mới thấy thay đổi. docs/02, docs/10 mục 67.
 - [app][web] **Màu cho biểu tượng menu ở trang quản trị, Cổng Mentor, Quản trị web** (Team academic yêu cầu): mỗi mục một màu, sửa ở admin › Cỡ hiển thị. docs/10 mục 67.
