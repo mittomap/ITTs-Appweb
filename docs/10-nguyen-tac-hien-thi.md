@@ -422,7 +422,7 @@ Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa ti�
 - Thời lượng chỉ để ước lượng thì ghi "khoảng 35 phút"; "35 phút" trơn là giới hạn giờ.
 - Màn nhiều bước bên trong một trang: nút Quay lại của trình duyệt về bước trước, tải lại trang ở nguyên bước đang làm (`history.state`, `next/man/luyen-tap/mayTongHop.ts`).
 - Phần Viết, Nói để trống không được gắn nhãn như đã làm; bài mẫu xem lại được sau khi xong mà không phải làm lại.
-- Màn viết trên điện thoại một cột (`.ex-write`), không ép hai cột.
+- Màn viết trên điện thoại một cột , chuyển qua lại giữa Đề bài và Bài viết (mục 70), không ép hai cột.
 
 ## 38. Tên khóa con và mục tiêu (anh chốt 22/12/2026)
 
@@ -781,6 +781,18 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Phông không có ký hiệu phiên âm (ɪ, ʃ, ˈ...), máy tự lấy phông của máy cho phần này, như phông cũ.
 - `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông có nét 400, 600, hoặc mất phần nới dấu cách.
 - Video bé giảng bài TOEIC trong `assets/toeic/be-*.mp4` quay trước ngày này nên chữ trên bảng còn phông cũ; dựng lại bằng `scripts/be-giang/dung.js` thì ra phông mới.
+
+## 70. Màn làm đề (Thi thử, Luyện tập) chung một khung với màn bài học (30/12/2026, anh chê màn cũ: "hơi đơn điệu và bố cục cũng chưa đúng với ngôn ngữ thiết kế của app", "tương tự cho luyện tập"; duyệt bản mẫu cùng ngày)
+
+- **Khung** (`KhungDe`, `next/man/nen/khung-de.tsx`): cột trái, thanh số câu (mục 26, 42), một thẻ gồm hai cột và chân thẻ. Thanh số câu và thẻ chung hai mép.
+- **Cột trái** chỉ có từ 1100px. Thi thử: các kỹ năng (đã nộp có dấu tích, chưa tới có ổ khóa), kỹ năng đang thi mở ra các phần kèm tiến độ. Luyện tập: kỹ năng của kỳ thi, danh sách bài cùng kỹ năng, điểm cao nhất. Có cột trái thì ẩn dãy kỹ năng và hàng phần ở trên, không nói hai lần.
+- **Bên trái là thứ để nhìn, bên phải là thứ để làm:** bài đọc, bảng nghe, đề viết, câu hỏi nói đứng yên bên trái; câu hỏi, ô viết, đồng hồ và nút thu bên phải. Phần chỉ có câu hỏi (Core) thì một cột.
+- **Một bảng nghe cho cả phần**, tự đổi sang đoạn của câu đang đọc; đang phát thì giữ đoạn đang phát. Không đặt máy phát trong từng câu khi đang làm. Xem lại sau khi nộp thì nghe lại, lời thoại nằm ngay trên câu.
+- **Các câu của một phần nằm chung một khung**, cách nhau bằng một nét, không mỗi câu một thẻ nổi.
+- **Chân thẻ đứng yên ở đáy màn:** Quay lại bên trái, việc chính bên phải. Còn phần sau thì việc chính là Phần tiếp, Nộp bài nhẹ hơn.
+- **Thi thử giống phòng thi:** đoạn nghe VSTEP phát một lần, không dừng giữa chừng; không có bé nổi; không gợi ý.
+- **Điện thoại, máy tính bảng:** một cột. Bảng nghe thành một hàng gọn đứng yên; bài đọc, đề viết và phần làm là hai thẻ chuyển qua lại.
+- Kiểm: `scripts/khung-de-test.js`, `ghim-test.js`, `cuon-test.js`.
 
 ## 71. Màn tư vấn, màn giá phải vừa một khung hình (30/12/2026, anh: "các form tư vấn lộ trình quá bựa không có UX-UI trong 1 khung hình, hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của màn hình bao gồm cả mobile")
 

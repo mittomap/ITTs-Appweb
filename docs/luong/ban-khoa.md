@@ -67,7 +67,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 Module không bán, không tặng từ 30/12/2026 (mở hết cho mọi người). Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
-**Cấp khóa, ngày Mentor ngoài app (học 1-1):** `src/admin/orders.js` (`capCard`, `capDi`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` thu lại), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
+**Cấp, thu hồi gói ngoài app:** admin › Học viên, `src/admin/hoc-vien.js` (`cap`, `thu`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` rút lại, `thu=app` hoặc `mentor` thu hồi; app đóng gói ở `js/thu-hoi.js`), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
 
 ## Dữ liệu học viên đã có, dùng lại
 
