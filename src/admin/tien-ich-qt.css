@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu bcd3bd13bef79c11 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 70100a26988279c7 */
 *,
 ::before,
 ::after {
@@ -1602,11 +1602,11 @@
 .bg-\[color\:var\(--gxP\)\] {
   background-color: var(--gxP);
 }
-.bg-\[color\:var\(--lc\)\] {
-  background-color: var(--lc);
-}
 .bg-\[color\:var\(--ld\)\] {
   background-color: var(--ld);
+}
+.bg-\[color\:var\(--ln\)\] {
+  background-color: var(--ln);
 }
 .bg-\[color\:var\(--mc\)\] {
   background-color: var(--mc);
@@ -2342,6 +2342,9 @@
 .text-\[color\:var\(--ld\)\] {
   color: var(--ld);
 }
+.text-\[color\:var\(--lx\)\] {
+  color: var(--lx);
+}
 .text-\[color\:var\(--mc\)\] {
   color: var(--mc);
 }
@@ -2666,11 +2669,34 @@
   content: var(--tw-content);
   z-index: calc(1 * -1);
 }
-.before\:bg-\[color\:var\(--lt\)\]::before {
+.before\:bg-\[color\:var\(--lv\)\]::before {
+  content: var(--tw-content);
+  background-color: var(--lv);
+}
+.before\:\[clip-path\:var\(--hd\)\]::before {
+  content: var(--tw-content);
+  clip-path: var(--hd);
+}
+.after\:absolute::after {
+  content: var(--tw-content);
+  position: absolute;
+}
+.after\:inset-px::after {
+  content: var(--tw-content);
+  top: 1px;
+  right: 1px;
+  bottom: 1px;
+  left: 1px;
+}
+.after\:-z-1::after {
+  content: var(--tw-content);
+  z-index: calc(1 * -1);
+}
+.after\:bg-\[color\:var\(--lt\)\]::after {
   content: var(--tw-content);
   background-color: var(--lt);
 }
-.before\:\[clip-path\:var\(--hd\)\]::before {
+.after\:\[clip-path\:var\(--hd\)\]::after {
   content: var(--tw-content);
   clip-path: var(--hd);
 }
@@ -2843,6 +2869,14 @@
     content: var(--tw-content);
     clip-path: var(--hn);
   }
+  .min-1001\:after\:right-\[-23px\]::after {
+    content: var(--tw-content);
+    right: -23px;
+  }
+  .min-1001\:after\:\[clip-path\:var\(--hn\)\]::after {
+    content: var(--tw-content);
+    clip-path: var(--hn);
+  }
 }
 @media (min-width: 1024px) {
   .min-1024\:block {
@@ -2976,6 +3010,10 @@
   .max-1000\:before\:-bottom-4::before {
     content: var(--tw-content);
     bottom: calc(4px * -4);
+  }
+  .max-1000\:after\:bottom-\[-15px\]::after {
+    content: var(--tw-content);
+    bottom: -15px;
   }
 }
 @media (max-width: 900px) {
@@ -4366,9 +4404,6 @@
 }
 .\[\&_figcaption\]\:text-\[\#646B79\] figcaption {
   color: #646B79;
-}
-.\[\&_figcaption\]\:text-ink2 figcaption {
-  color: var(--ink2);
 }
 .\[\&_footer\]\:justify-end footer {
   justify-content: flex-end;
