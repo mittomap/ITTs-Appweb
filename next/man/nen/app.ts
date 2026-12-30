@@ -1389,6 +1389,8 @@ export interface AppCu {
     dung(): void;
     loa(d: DocCau | null, dapAn: unknown): string;
   };
+  /** Liên hệ sửa ở admin (data/settings.js): facebook, facebook2, zalo... */
+  CONTACT: Record<string, string | undefined>;
   contact(): {
     brand?: string;
     hotline?: string;
