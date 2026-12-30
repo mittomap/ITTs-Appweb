@@ -100,7 +100,6 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
 | `man/tai-tro/*` | [afi] Trang nhập mã, nhận voucher |
-| `man/so-tay/SoTay.tsx` | Sổ tay hướng dẫn |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
@@ -122,7 +121,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/mentor/*` | Luật hàng chờ Hỏi Mentor, hộp hỏi, Điều hành buổi (TypeScript, không vẽ màn): gói thành `mentorq.js`, `views/mentor.js`, `mentor-qt.js`. Từng file: `hoi-mentor.md` mục Mã hàng chờ |
 | `man/quan-tri/*` | Trang quản trị và Cổng Mentor, gói riêng `src/admin/man-qt.js` (đầu vào `index.ts`), xem mục **Màn quản trị** bên dưới |
 
-**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Sổ tay hướng dẫn đã nằm trong màn React nhưng ruột còn là chuỗi `A.gbHtml` vì admin dùng chung, viết lại cùng lúc với admin. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
+**Đã chuyển (24/12/2026):** Module khác, Bộ sưu tập từ vựng, Sổ tay từ vựng, Luyện gõ nhanh và Nghe chép, Nhìn tranh, Shadowing, Câu mẫu Writing, Đăng ký thi (3 màn), Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập (danh sách, làm đề, đề Tổng hợp, Luyện nhanh, Sổ câu sai), Thi thử (danh sách, VSTEP, A2, APTIS, TOEIC), Tư vấn, kiểm tra đầu vào, màn khách (Trang chủ, Tư vấn, Học thử, Học phí), giỏ hàng, thanh toán, biên nhận, Bộ sưu tập danh hiệu, Tài liệu và bài thầy giao, Hỏi Mentor, màn học (mọi khóa, cả TOEIC và link câu mẫu), trang nhận voucher tài trợ, thẻ mời đăng nhập, đề đang khóa, bài đang khóa, bài đang soạn, không tìm thấy, khung app: **mọi màn học viên**. Trang chủ khách đời cũ (`guestHome`) đã bỏ.
 
 Màn khách cần gói `react`: lúc gói đang tải thì giữ màn có sẵn trong `index.html` (`src/man-dau.json`), khách bấm sớm thì app bấm giúp khi vẽ xong; tải lỗi mới hiện nút Thử lại (`app.js` `render`, `sessionsload.js` `A.goiCan`).
 
@@ -137,7 +136,7 @@ Vẽ ở đây, dữ liệu và nút bấm ở `src/admin/*.js`. `admin.js` nghe
 | `goc.tsx` | Gốc React, ruột trang (`Ruot`), gỡ dấu tạm trên nút |
 | `khung.tsx`, `trang.tsx`, `chung.tsx` | Menu, thanh trên, đăng nhập; các trang có bố cục riêng; mảnh dùng chung |
 | `o-nhap.tsx`, `form.tsx` | Trang sửa dữ liệu: ô nhập theo kiểu giá trị, bảng, nhóm ô |
-| `don-chuyen-khoan.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
+| `don-chuyen-khoan.tsx`, `hoc-vien.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `hoc-vien.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
 | `soan.tsx` + `soan-*.tsx` | Trình soạn bài, cặp với `studio.js`, `toeic.js`, `qt-them.js`, thẻ tài liệu ở `homework.js`: khung (`soan`), ô nhập (`soan-o`), câu hỏi (`soan-cau`, `soan-cau-them`), khóa, đề, video, tài liệu và bài giao |
 | `kho.tsx` | Kho bài tập, phần bài học ở trang Xuất bản, cặp với `src/admin/kho.js` (chỉ hiện ở bản Next) |
 | `mentor-cong.tsx`, `mentor-phong.tsx`, `mentor-admin.tsx` | Cổng Mentor; Điều hành buổi; phân ca, máy chủ, theo dõi buổi |
@@ -215,6 +214,8 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
 
 **Database phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
+
+**Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
@@ -372,7 +373,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 3. `npm run nhap-sheet -- <file>`: đếm lại từng bảng, lệch thì không ghi gì. Xuất Sheet thêm một lần rồi chạy với `--so-sanh`, làm **trước khi trỏ tên miền**: liệt kê dòng thiếu và dòng Sheet sửa sau lần xuất đầu. Giờ sửa chỉ so được ở tài khoản, đơn, đăng ký thi, bài nộp; các phần khác chỉ thấy dòng mới. Có lệch thì tạo database trống khác rồi nhập lại từ file mới nhất. `docMa` ở `/api/suc-khoe` phải là true.
 4. Nhập lại nội dung đã xuất bản nếu có; đặt lại mật khẩu quản trị, khóa Zoom ở biến môi trường (không có trong file).
 5. Trỏ tên miền. `appUrl` trong Quản trị web đổi sang địa chỉ mới; chạy đồng bộ web. Bản GitHub Pages đặt `MENTOR_ROOM.api` sang `<địa chỉ mới>/api/may-chu` để ai mở link cũ vẫn dùng chung dữ liệu.
-6. Bỏ bài khỏi mã nguồn (mục Kho bài). Sửa theo: ảnh Sổ tay trang Xuất bản (chữ đã tự đổi ở bản Next: `next/khach/chu-xuat-ban.js`); `scripts/tester-that.js`; trang gom link; QR; docs/03.
+6. Bỏ bài khỏi mã nguồn (mục Kho bài). Sửa theo: câu hướng dẫn trang Xuất bản (chữ đã tự đổi ở bản Next: `next/khach/chu-xuat-ban.js`); `scripts/tester-that.js`; trang gom link; QR; docs/03.
 
 Dữ liệu nằm riêng trong từng trình duyệt (học thử, nháp admin, yêu cầu tư vấn) không theo sang tên miền mới. Tài khoản tạo bằng số điện thoại thì theo.
 

@@ -128,7 +128,7 @@ export function list() {
         )}
       </section>
       <p className="qtr-help">
-        Câu “Tự động” lấy thẳng từ Bảng giá, Thông tin khóa, Thông tin kỳ thi, Sổ tay hướng dẫn. Sửa ở các mục đó là câu trả lời đổi theo; ở đây chỉ thêm cách
+        Câu “Tự động” lấy thẳng từ Bảng giá, Thông tin khóa, Thông tin kỳ thi. Sửa ở các mục đó là câu trả lời đổi theo; ở đây chỉ thêm cách
         hỏi.
       </p>
     </>

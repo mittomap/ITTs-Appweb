@@ -559,7 +559,7 @@ Người quản trị app là nhân sự khác người dựng app, nên trang q
 
 ## Trang Khóa học: 4 kiểu tab kỳ thi để anh xem thử, khóa B2 Cấp tốc, ảnh nhỏ khóa (17/12/2026, chiều)
 
-- Kiểu D: mỗi mục tiêu chỉ một nhãn "Gợi ý cho bạn"; học viên đã có khóa trong đường học tiếp thì bỏ đường trùng phần còn lại (có VSTEP B1 thì không lặp thêm "Đã có nền B1"). Sổ tay chụp trang Khóa học không có thanh "Xem thử kiểu" (scripts/guidebook/build.js ẩn `.cm-pick`).
+- Kiểu D: mỗi mục tiêu chỉ một nhãn "Gợi ý cho bạn"; học viên đã có khóa trong đường học tiếp thì bỏ đường trùng phần còn lại (có VSTEP B1 thì không lặp thêm "Đã có nền B1").
 - **Anh yêu cầu:** trang chưa chốt, đưa cả 4 phương án lên app, bấm chọn kiểu nào thì trang hiện kiểu đó. Anh nghiêng về **D (Chọn theo mục tiêu)**: học viên chọn đầu ra trước, rồi mới chọn đường (chậm hay nhanh, luyện đề, chấm bài); mỗi đường phải nói rõ khác nhau ở đâu.
 - **Thanh "Xem thử kiểu trang"** (trên tab kỳ thi, `.cm-pick`): nút A, D, E (F bỏ 18/12); bấm là đổi, nhớ trên máy (`localStorage['itts-courses-style']`). Chỉ hiện khi `A.COURSE_MAP.review` bật (từ 18/12/2026 hiện với mọi người kể cả khách chưa đăng nhập, để anh duyệt ở bản demo; chỉ tắt khi `ITTS_HIDE_ADMIN`). **Công cụ duyệt tạm:** chốt xong tắt `review`, đặt `style`, gỡ kiểu không dùng (docs/04).
 - **Kiểu mặc định** `A.COURSE_MAP.style` = `D` (admin › Thông tin kỳ thi › Sơ đồ lộ trình: Kiểu tab kỳ thi). `A.courseMap(exam, goal)` gọi `mapA` / `mapD` / `mapE` / `mapF` (pages.js), dữ liệu chung `mapData` (khóa chính theo `A.PATHS`, khóa cấp tốc theo `altOf`, `top` = chỗ đã tới kể cả qua khóa cấp tốc, `below`, `covered`).
@@ -635,16 +635,12 @@ Soát toàn bộ app học viên (38 trang) và admin (24 mục) ở máy tính 
 
 Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
-## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
+## Sổ tay hướng dẫn bằng ảnh: đã bỏ (30/12/2026)
 
-- **Mô tả:** thay video giới thiệu. Hai cuốn: **Sổ tay học viên** (8 chương, 30 trang: Bắt đầu, Khóa học và bài học, Luyện tập, Thi thử, Module khác, Lộ trình và tiến độ, Hồ sơ và khóa học, Đăng ký thi và hỗ trợ) và **Sổ tay quản trị** (7 chương, 24 trang: Làm quen, Soạn nội dung, Bán hàng và thanh toán, Học viên và kỳ thi, Cài đặt app, Bạn đồng hành và hướng dẫn, Lưu và xuất bản). 97 ảnh chụp thật.
-- **Mỗi trang:** câu mở đầu, nút Mở màn hình này, ảnh máy tính (và điện thoại với cuốn học viên) có số tròn đỏ, lời giải thích đánh số, mẹo cuối trang (lời bé), nút trang trước/sau và Mục lục. Rê chuột hoặc chạm vào số thì sáng cả ô trên ảnh lẫn dòng giải thích; bấm ảnh để phóng to (Esc đóng).
-- **Tra cứu:** trang mục lục chia chương, đánh số 1.1, 1.2…; ô tìm kiếm (không cần dấu) tìm trong tên trang, lời mở đầu và từng dòng giải thích; trên màn hình rộng có mục lục bên trái.
-- **Ở đâu:** app: menu **Sổ tay hướng dẫn** (`#/so-tay`, `#/so-tay/<trang>`), điện thoại: thẻ Sổ tay hướng dẫn trong Hồ sơ; admin: **Hướng dẫn nhân sự › Sổ tay bằng ảnh** (`#/so-tay`, xem cả hai cuốn); bản in/PDF: `huong-dan/index.html`.
-- **Đọc rộng:** trên máy tính có một tai trắng mảnh (14 × 48px, từ 23/12/2026, thay nút tròn) mọc ra từ mép menu trái, mũi tên đỏ, rê chuột thì nền đỏ (cùng nút với mép sidebar Nội dung khóa học, nơi nút này bấm để thu gọn/mở và kéo để đổi độ rộng), luôn hiện ở mép phải menu, khi menu ẩn thì gắn vào mép trái màn hình; bấm để ẩn/hiện menu trái, mũi tên đổi chiều. Ảnh máy tính tối đa ~1100px, ảnh điện thoại đứng một mình giữ khổ điện thoại (340px) và nằm giữa, khi ẩn thì nội dung rộng hơn và mục lục sổ tay luôn hiện. Mục lục tự tô sáng và cuộn trang đang xem vào giữa (mở bằng link, bấm trước/sau, bấm trong mục lục). Nhớ lựa chọn (`localStorage itts-gbwide`). Thanh cuộn mục lục sổ tay, menu trái app và admin dùng chuẩn thanh cuộn mảnh màu đỏ như sidebar Nội dung khóa học.
-- **Bản in/PDF** luôn nền trắng chữ tối, kể cả khi máy để giao diện tối.
-- **Sửa được:** admin › Hướng dẫn nhân sự › Sổ tay bằng ảnh › thẻ *Sửa nội dung* (mỗi trang một dòng) và *Tên các sổ tay*; trong app bật Chế độ sửa, Sửa trang này. Tour: bước Trợ giúp ở Trang chủ nhắc Sổ tay; tour admin chính có bước Sổ tay bằng ảnh.
-- **File:** `src/js/data/guidebook.js`, `src/js/data/guidebook-shots.js` (sinh ra), `src/js/guidebook.js` (vẽ dùng chung app/admin), `scripts/guidebook/` (chụp ảnh, xem README).
+- Anh yêu cầu xóa toàn bộ mã. Đã gỡ mục menu, dòng trong Trợ giúp, trang `#/so-tay`, bản in `huong-dan/`, mục Sổ tay bằng ảnh trong admin (cả cuốn học viên và cuốn quản trị), ảnh chụp, bộ chụp ảnh. Các mục cũ hơn trong file này còn nhắc "Sổ tay bằng ảnh" là ghi chép lúc đó.
+- **Link cũ** (`/so-tay/...`, `/huong-dan/`, trong admin `#/so-tay`): app về Trang chủ, admin về Hướng dẫn sử dụng. Bản nháp, bản xuất bản cũ còn phần này vẫn mở được, phần thừa tự bỏ (`src/js/content.js`).
+- **Cách dùng từng trang** nay do trợ lý bé trả lời, trước đây bé đọc từ Sổ tay: 34 câu mã `hd-...` ở `ASSIST.faq` (`src/js/data/assist.js`), sửa ở admin › Thư viện kiến thức trợ lý, nhóm Cách dùng app.
+- Vẫn còn, là thứ khác: Sổ tay từ vựng, Sổ tay của bài học, Sổ câu sai, Sổ tay công việc trong admin.
 
 ## Tiếng báo đúng, sai (23/12/2026)
 - Chấm xong một câu thì app kêu: đúng là hai nốt đi lên, sai là hai nốt đi xuống, đúng một phần là hai nốt ngang. Máy đang để im lặng thì app cũng im. Có ở bài học, từng câu trong video TOEIC, Luyện tập không bấm giờ, Luyện nhanh, Sổ câu sai, các module, ô thử của khách. Thi thử và bài kiểm tra trình độ không kêu.
@@ -934,7 +930,7 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
   - Mentor: Điều hành buổi (cùng tên với Cổng Mentor), Tài khoản Mentor, Khung giờ & phòng.
   - Trải nghiệm học viên: Bạn đồng hành, Lời nhắn theo ngữ cảnh, **Danh hiệu** (thẻ Sưu tầm, Cuối phần), **Chữ trên app** (thẻ Theo trang = `UI_TEXT` và các chữ khác, Đã sửa trực tiếp trên app = `UI_EDITS`).
   - Hướng dẫn học viên (những gì học viên thấy trong app): **Tour học viên** (`TOUR`, `#/tour-huong-dan`), Mẹo lần đầu.
-  - Hướng dẫn nhân sự (cho quản trị và Mentor): **Hướng dẫn sử dụng** (thẻ Các việc, Sửa sổ tay công việc), **Tour quản trị & Mentor** (`#/huong-dan-quan-tri`, thẻ Trang quản trị, Cổng Mentor `#/tour-mentor`), **Sổ tay bằng ảnh** (thẻ Xem sổ tay, Sửa nội dung, Tên các sổ tay; cả cuốn học viên lẫn cuốn quản trị, vì người sửa là nhân sự).
+  - Hướng dẫn nhân sự (cho quản trị và Mentor): **Hướng dẫn sử dụng** (thẻ Các việc, Sửa sổ tay công việc), **Tour quản trị & Mentor** (`#/huong-dan-quan-tri`, thẻ Trang quản trị, Cổng Mentor `#/tour-mentor`).
   - Cài đặt: Thông tin trung tâm, Quy tắc học, Tài khoản mẫu (nay có cả công tắc bật tắt `RULES.demoAccount`, ẩn khỏi trang Quy tắc học qua `MOVED`), Cỡ hiển thị, Xuất bản & sao lưu, Lịch sử thay đổi.
 - **Khóa học:** `#/khoa-hoc` là danh sách khóa (thẻ từng khóa: số bài có nội dung, số đề luyện, đề thi thử; nút Thêm hoặc xếp lại khóa mở bảng `COURSES`). `#/khoa-hoc/<mã khóa>` là trang riêng của khóa, 4 thẻ: **Bài học** (số bài, nút Mở trình soạn đúng khóa `#/soan/khoa-hoc/<mã>`), **Trang giới thiệu** (`#/gioi-thieu-khoa/~<mã>`), **Đề của khóa** (`#/khoa-hoc/<mã>/de`, đề luyện tập và thi thử gắn với khóa, bấm mở trình soạn), **Thông tin** (`#/thong-tin-khoa/<vị trí>`). Số liệu lấy từ `A.studio.course(cid)` trong `src/admin/studio.js`. Nút về ở góc trình soạn (khu Khóa học) quay lại trang của khóa đang soạn. Link cũ `#/khoa-hoc/<số>` (trang Danh sách khóa cũ) tự mở trang khóa tương ứng.
 - **Module:** `#/module` là danh sách 6 module (số bài đang có). `#/module/<mã>` mở thẻ đầu của module đó. Thẻ theo `MOD_TABS`: Bộ sưu tập từ vựng = Topic (`VTOPICS`), Từ cho Sổ tay (`VOCAB_TOPICS`), Hình flashcard (`flash`); Luyện gõ nhanh = Bài chép mẫu (`COPY_EXTRA`); Nghe chép chính tả = Bài nghe chép (`CHEP`); Nhìn tranh = Bộ hình và từ (`PIC_SETS`); Shadowing = Bài nói (`SHADOW`); Câu mẫu Writing = Nhóm câu (`PHRASES`); mọi module có thẻ cuối **Thông tin** (`#/thong-tin-module/~<mã>`, dòng của `MODULES`). Thêm module mới: thêm dòng vào `MOD_TABS` cùng màn học trong app; menu không đổi.
@@ -1304,7 +1300,7 @@ Anh: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá
 Quy trình: docs/14. Bài kiểm giữ lại: `van-hanh-test.js`, `tk-test.js`.
 
 - **Đổi máy không mất khóa, tiến độ.** Đăng nhập bằng số điện thoại ở máy nào cũng có đủ khóa, hạn, bài đã học, đơn đang chờ. Rời bài học, có đơn mới, đăng xuất là lưu; còn lại 10 phút một lần. Hai máy cùng học thì gộp: mỗi bên đổi một chuyện thì giữ cả hai. Hồ sơ đăng ký thi (CCCD), bản ghi âm, phản ánh không gửi lên.
-- **Quên mật khẩu.** Admin › Đơn chuyển khoản › Học viên quên mật khẩu: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
+- **Quên mật khẩu.** Admin › Học viên, mở tài khoản, Cấp mật khẩu tạm: cấp mật khẩu tạm 6 số, chỉ dùng một lần (bản Google Sheet còn tự hết hạn sau 24 giờ, bản Next.js thì không), gửi vào đúng Zalo của số đó. Máy còn mật khẩu cũ thì thôi gửi, hiện thẻ Nhập lại.
 - **Chặng bắt đầu.** Chưa biết trình độ thì hỏi chặng rồi tốc độ trong một màn ở Trang chủ, Khóa học, Lộ trình; đổi lúc nào cũng được. Trang chủ, Lộ trình, Khóa học đọc chung `A.myCourse`.
 - **Lộ trình.** Chỉ khuyên điều bấm vào là kịp thật (app xếp thử rồi mới gợi ý). Báo trước khi khóa hết hạn trước ngày thi. Nghỉ nhiều ngày thì nói rõ số ngày.
 - **Luyện Nói, Thi thử phần Nói** nghe lại được bài vừa nói.
@@ -1726,7 +1722,7 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
 - **Có cả gói tuần, tháng lẫn ngày lẻ:** ô ghi câu hỏi nói rõ ngày lẻ đang để dành và dùng trước ngày nào (`fUnl`, `fUnlDay`). Gọi video lúc đó không trừ ngày lẻ (`right().unl`).
 - **Cổng Mentor thấy mục tiêu học viên:** dòng đầu hồ sơ ghi kỳ thi, đầu ra, ngày thi, tốc độ (`prof().muc` trong mentorq.js, `mqStudent` trong admin.js; chữ `pGoal`, `pGoal0`, `pExam`, `pExam0`, `pPace`). Câu đồng ý chia sẻ thêm "mục tiêu, ngày thi" (`CONSENT_V` 2), nên ai đã tích ô cũ sẽ được hỏi lại một lần.
 - **Chữ cũ đã đổi:** `nrHow`, `nrPend`, `grText`, `aPend`, `aGift`, `aUnl`, `pTitle`, `pText`, `kMoreOut`, `how5`. Ngày được tặng, Mentor chưa bắt đầu chỉ còn ở đơn mua theo cách bán cũ nên giữ lại để đọc đơn đó.
-- **8 ngày Mentor kèm Học 1-1:** cấp ở Admin › Đơn chuyển khoản › Cấp khóa, ngày Mentor cho học viên (23/12/2026, `tk.gs` act `cap`). Hạn dùng của 8 ngày này còn chờ chốt: docs/04 dòng 8h.
+- **8 ngày Mentor kèm Học 1-1:** cấp ở Admin › Học viên, mở tài khoản, Cấp gói (23/12/2026, `tk.gs` act `cap`). Hạn dùng của 8 ngày này còn chờ chốt: docs/04 dòng 8h.
 - **Mentor tạm nghỉ:** mọi Mentor đang trực đều nghỉ thì đầu thẻ ghi "Mentor đang tạm nghỉ" (`stBreak`, `stBreakS`), ô Dự kiến ghi "Khi Mentor quay lại", không còn ghi "đang sẵn sàng" cạnh thẻ báo nghỉ. Điện thoại: phòng có Mentor đứng trước phòng trống.
 
 ## Trang khóa: mọi chặng của một kỳ thi trên một trang (23/12/2026)
@@ -1760,7 +1756,7 @@ Anh: "học APTIS, thì a vào 1 chỗ là xong, chặng chưa tới thì nó th
 - **Số đề thi thử:** Lộ trình xếp đúng số đề Tư vấn đã tính cho mục tiêu, trừ đề đã làm (`deCan`). Đề còn dư chỉ xếp khi có ngày trống.
 - Chữ sửa ở admin: `plShort`, `plLateS`, `plShortS`, `plTightS`, `plOkS` (Chữ giao diện); `plOverUpS`, `plOkAll`, `plOkTight`; `hoursRate`, `hoursDe`, `advMock`, `oddsMine`, `oddsLateMine` (chữ form tư vấn). Kiểm: `node scripts/kip-test.js`.
 
-- **Cấp khóa, ngày Mentor cho học viên (23/12/2026):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
+- **Cấp khóa, ngày Mentor cho học viên (23/12/2026; từ 30/12 nằm ở trang Học viên, mục cuối file):** trước đây học 1-1 tặng 24 tháng app và 8 ngày Mentor nhưng admin không có chỗ cấp. Nay admin › Đơn chuyển khoản có ô cấp theo số điện thoại, xem tên và gói đang có trước khi cấp, ghi vào lịch sử mua của học viên. Chữ báo cho học viên sửa ở `settings.js` (`capGot`, `capApp`, `capMt`, `capLine`).
 - **Khóa hết hạn vẫn xem được bài đã nộp (23/12/2026):** trang Bài thầy giao giữ điểm, nhận xét; muốn nộp lại thì gia hạn.
 
 ## Chữ xuống dòng đúng chỗ (24/12/2026)
@@ -1862,9 +1858,8 @@ Team academic: "Tạm thời ẩn code và giao diện và các nút mua ngay, �
 - **Một công tắc:** `A.PAYMENT.buyOn` (admin › Bán hàng › Thanh toán › Cho học viên tự mua trên app), mặc định tắt. Mã giỏ hàng, thanh toán, QR giữ nguyên; bật công tắc là các màn đó hiện lại. Mã hỏi qua `A.muaOn()`.
 - **Khi tắt:** nút mua ở mọi chỗ (Tư vấn, Học phí, trang khóa, module, Mentor, Mua thêm, gia hạn, trang khách) thành Liên hệ tư vấn viên. Bấm vào thì `A.muaHoi(gói, dòng thêm)` mở khung tin Zalo có sẵn gói, tổng tiền, tài khoản. `#/gio-hang`, `#/thanh-toan` và link cũ tới một khóa mở màn Liên hệ tư vấn viên (`next/man/mua/LienHe.tsx`), giữ gói đã chọn trước đó.
 - **Vẫn chạy:** đơn đã báo chuyển khoản, biên nhận, mã kích hoạt, voucher tài trợ còn 0đ. Voucher còn phải trả thêm thì nhắn tư vấn viên.
-- **Mở khóa cho người đã đóng tiền:** admin › Đơn chuyển khoản › Cấp khóa.
+- **Mở khóa cho người đã đóng tiền:** admin › Học viên, mở tài khoản, bấm Cấp gói.
 - **Chữ:** `UI_TEXT.tv*` là chữ của màn liên hệ; `UI_TEXT.tv_<khóa>` thay cho `<khóa>` khi đang tắt (`A.uiRaw`). Sửa ở admin › Chữ giao diện, tìm "Tắt mua".
-- **Sổ tay:** trang có `mua: 0` chỉ hiện khi tắt, `mua: 1` chỉ hiện khi bật (`src/js/guidebook.js`).
 - **Web:** `sync-from-app.js` ghi `buyOn` vào `app-data.json`; nút Mua N tháng, Đăng ký N tháng đổi theo.
 - **Kiểm:** `node scripts/tat-mua-test.js` (11 loại người dùng, đúng như người thật đang thấy). Bài kiểm luồng mua gọi `require('./chu-thuong.js').muaThu()` để bật riêng trong trình duyệt kiểm.
 - **Nút Zalo:** logo Zalo thật (`A.icon.zalo`), nút mở Zalo có logo thì tự thành màu xanh; nút Liên hệ, Hỏi tư vấn viên giữ màu nút chính, biểu tượng `chat` (docs/10 mục 52b).
@@ -1877,6 +1872,20 @@ Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàn
 - Admin › Tổng quan › Sẵn sàng mở bán có dòng Máy chủ kiểm gói Mentor.
 - Chữ báo lỗi: admin › Mentor › chữ Hỏi Mentor, ba ô `srvGoi`, `srvThu`, `srvTk`.
 
+## Trang Học viên trong admin (30/12/2026)
+
+Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi gói, tạm khóa; nối hai chiều với tài trợ thành viên.
+
+- **Ở đâu:** admin › Việc cần xử lý › Học viên (`/admin/hoc-vien`). Hai thẻ Học viên quên mật khẩu và Cấp khóa ở trang Đơn chuyển khoản đã dời sang đây; mỗi đơn có nút Mở tài khoản.
+- **Danh sách:** tìm theo số hoặc tên (không cần dấu), lọc Đang có gói, Đã hết hạn, Chưa có gói, Đang tạm khóa. Số chưa có tài khoản thì mời cấp trước.
+- **Một học viên:** gói đang có (hạn, đến từ mua, trung tâm cấp hay mã tài trợ nào), lịch sử, thông tin tài khoản. Hạn tính bằng đúng `A.units`, `A.mentor` của app trên dữ liệu học viên lưu lên lần gần nhất.
+- **Cấp gói:** cộng tháng, ngày Mentor. Học viên chưa nhận thì Rút lại được.
+- **Thu hồi:** đóng hẳn gói app hoặc mọi gói Mentor, bắt buộc ghi lý do, học viên đọc được. Gói app đóng khi app của học viên mở và có mạng; Mentor thì máy chủ chặn ngay khi đã bật Đang bán thật, kể cả người đang xếp hàng. Tiến độ giữ nguyên, app không tự hoàn tiền. Cấp nhầm số tháng thì thu hồi rồi cấp lại. Hai máy của một học viên gộp lại thì gói vẫn đóng (`dong`, xem `js/thu-hoi.js`).
+- **Tạm khóa:** không đăng nhập được, máy đang học thì đăng xuất ở lần kết nối tới; học viên thấy lý do. Gói, tiến độ còn nguyên, hạn vẫn tính tiếp.
+- **Nối với tài trợ:** Quản trị web mở `<app>/admin/hoc-vien#sdt=<số>` là tới đúng người. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
+- **Chưa có:** đếm buổi Mentor 1-1, Giáo viên 1-1 đã học (docs/04).
+- **Chữ học viên đọc:** `UI_TEXT.thuGot`, `thuApp`, `thuMt`, `tkKhoa`, `tkKhoaRa` (admin › Chữ giao diện).
+- **Kiểm:** `node scripts/hoc-vien-test.js`.
 ## Chân trang trung tâm ở trang khách (30/12/2026)
 
 Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (Tư vấn lộ trình, Học thử, Học phí...). Kiểm: `node scripts/chan-trang-test.js`.
@@ -1885,3 +1894,11 @@ Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (
 - **Chữ sửa một nơi:** Quản trị web › Chân trang, Chính sách. Web ghi ra `assets/data/chan-trang.json`, app đọc khi khách cuộn gần tới chân trang. Chưa đọc được thì hiện bản dự phòng `src/js/data/chan-trang.js`; web đổi chữ thì chạy `node scripts/chan-trang-chep.js` để chép lại.
 - **Số điện thoại, email, fanpage:** `A.CONTACT` (admin › Thông tin trung tâm). Cột Luyện thi chỉ có kỳ thi đang hiện (`A.examList`).
 - Điện thoại: đáy chân trang chừa chỗ thanh tab và bé nổi. Kiểu dáng: `.ct-foot` trong `app.css`.
+
+## Thẻ giá nằm trọn một màn (30/12/2026)
+
+- Trang Học phí của khách: tên trang nhỏ lại, câu phụ cùng hàng; giá chỉ ghi ở dòng Tổng cộng (có thêm Mentor mới ghi riêng giá gói app); "Học phí gồm" xuống hàng dưới thẻ khi đang có thanh chọn tháng; bỏ nhãn kỳ thi trùng với ô "Bạn thi gì?".
+- Dòng chữ đỏ mời nhắn Zalo đổi thành nút `btn b-zalo` (chữ: `gAsk`, sửa ở Chữ trên app). Thẻ Học phí ở kết quả tư vấn không còn nút Zalo thứ hai khi đang tắt mua.
+- Mục chọn thêm Mentor: chưa tích thì chưa hiện thanh số ngày.
+- Thẻ Mentor và Giáo viên 1-1: câu giới thiệu đứng cùng hàng tiêu đề, số buổi nên học đứng cạnh tên chủ đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
+- Đo: `node scripts/can-doi-test.js the-gia`. Luật: docs/10 mục 66 luật 9.

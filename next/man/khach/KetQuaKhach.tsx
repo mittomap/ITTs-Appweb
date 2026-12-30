@@ -195,10 +195,9 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             </div>
           ) : (
             <>
-              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam gon={!!gm} R={K().tinhCaThem(X)} />
-              <p className="gx-sm">{U('gxFeeNote', 'Chưa gồm lệ phí thi.')}</p>
-              {/* tạm tắt mua: nút chính ở trên đã là Liên hệ tư vấn viên, chỉ giữ lối nhờ tìm cách kịp ngày thi */}
-              {zalo && (A.muaOn() || treHan) ? (
+              <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={U('gxFeeT', 'Học phí')} dam gon={!!gm} phu={U('gxFeeNote', 'Chưa gồm lệ phí thi.')} R={K().tinhCaThem(X)} />
+              {/* tạm tắt mua: nút chính ở trên đã là Liên hệ tư vấn viên (tin gửi kèm lộ trình), không để thêm nút Zalo thứ hai trong thẻ */}
+              {zalo && A.muaOn() ? (
                 <NutZalo
                   cls="btn b-link"
                   chu={treHan ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')}

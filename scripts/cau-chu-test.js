@@ -24,7 +24,7 @@ const CAM = [
   [/không ép mua/i, '"không bắt buộc phải mua"'],
   [/trông thế nào/i, '"diễn ra thế nào"']
 ];
-const BO = /sessions-|data\/(practice|vtopics|chep|mocks|mock-olms|vocab|phrases|shadow|syllabus|chu-cu|guidebook-shots)|\/lib\//;
+const BO = /sessions-|data\/(practice|vtopics|chep|mocks|mock-olms|vocab|phrases|shadow|syllabus|chu-cu)|\/lib\//;
 /* Chuỗi trong nháy và chữ giữa hai thẻ; bỏ chú thích */
 const chuoi = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]/g, ' ')).split('\n').flatMap((l, i) => (l.match(/'(?:[^'\\]|\\.)*'|"(?:[^"\\]|\\.)*"|`(?:[^`\\]|\\.)*`|>[^<>`]+</g) || []).map((x) => [i + 1, x.slice(1, -1)]));
 /* Số từ nhiều nhất ở chữ học viên thấy trong settings.js (docs/12 mục "Ngắn"). Dài hơn thì cắt, đừng nới số.

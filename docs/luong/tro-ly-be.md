@@ -9,7 +9,7 @@ Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học vi
 | Phần | File |
 |---|---|
 | Câu trả lời soạn sẵn, chữ khung chat, câu gợi ý, cụm từ luôn chuyển người | `src/js/data/assist.js` (`A.ASSIST`); sửa ở admin › Trải nghiệm học viên › Thư viện kiến thức trợ lý |
-| Câu trả lời tự dựng từ dữ liệu đang chạy: giá, chặng, cấu trúc đề, kho đề, Sổ tay; ô tự điền (giá, liên hệ, cơ sở, giờ làm việc `{gioLam}`); câu riêng của học viên (hạn gói, buổi nên học, lượt Mentor); mã nút | `src/js/assist-kb.js` |
+| Câu trả lời tự dựng từ dữ liệu đang chạy: giá, chặng, cấu trúc đề, kho đề; ô tự điền (giá, liên hệ, cơ sở, giờ làm việc `{gioLam}`); câu riêng của học viên (hạn gói, buổi nên học, lượt Mentor); mã nút | `src/js/assist-kb.js` |
 | Hiểu câu hỏi (hàm thuần): viết tắt, đồng nghĩa, gõ sai, chấm điểm, luật chuyển người | `src/js/assist-core.js` |
 | Kỳ thi đang ẩn: bỏ mọi câu, nút của kỳ thi đó; hỏi thẳng thì trả lời theo `noExam` (`data/assist.js`) | `assist-kb.js`, `assist.js` |
 | Khung chat (`A.assistOpen`), `A.assistReply(câu)`, ghi câu chưa trả lời được | `src/js/assist.js`; bé nổi mở nó ở `tutor.js`; CSS `.as-*` cuối `app.css` |
@@ -32,7 +32,7 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 - Chưa rõ kỳ thi mà bấm nút cần kỳ thi: bé hỏi lại, **không tự mở VSTEP**. `A.guestExam()` luôn trả về một kỳ thi (VSTEP nếu khách chưa chọn), nên muốn biết khách đã tự chọn chưa thì dùng `A.guestPicked()`; đổi kỳ thi của khách thì gọi `A.setGuestExam()`.
 - Mở trang xong phải kiểm trang đúng kỳ thi rồi mới báo "Mình vừa mở...". Không đúng thì nói chưa mở được, để lại nút. Trang mới có tab kỳ thi: thêm vào `PAGE` (cách đặt kỳ thi, cách nhận ra trang đúng).
 - **"Đã tới trang chưa" so với `A.shownHash()` (màn app đã vẽ), không so thẳng `A.loc.hash`** (28/12/2026, anh gặp: đang ở Bài 4 mà bé nói chưa mở được Bài 4). Trang được phép tự nối thêm vào đường dẫn: bài học nối `/phan-3`, `/tu-danh-gia`, kho đề nối `/kho-de-vstep` (danh sách `DEEP` trong `assist-open.js`; màn mới có `path()` nối đuôi khác thì thêm vào đó). Trang đang tải thì chờ. Bé báo theo điều thật thấy: mở được, đang ở sẵn, app đưa sang trang khác (`moved`), phần đang khóa (`khoa`, nhận theo `.les-lock`), cần đăng nhập (`login`, `.lg-wall`), mạng yếu (`load`), không mở được (`fail`). Chữ ở `A.ASSIST.open`.
-- Nút ở câu soạn sẵn ghi mã (`khoa-hoc`, `ho-so`); lỡ ghi cả đường dẫn `#/ho-so` thì app tự hiểu là trang đó. `#ma-trang` (không có `/`) là một trang Sổ tay.
+- Nút ở câu soạn sẵn ghi mã (`khoa-hoc`, `ho-so`); lỡ ghi cả đường dẫn `#/ho-so` thì app tự hiểu là trang đó.
 - Số bài nói với học viên lấy từ `A.sesTx(khóa)` (đếm bài đang có), không lấy thẳng `sessions` là số dự kiến.
 
 ## Dữ liệu, riêng tư

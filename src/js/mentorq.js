@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 9e3c18c0581a1330 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 2d269697ed18bdf6 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1694,7 +1694,7 @@
       else if (res && LOI_GOI[res.error]) entLost();
     });
   };
-  var bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
+  var bonus = (tu = 0) => ((api() ? read() : load()).cred || []).filter((c) => c.me && (!tu || +c.at > tu)).reduce((t, c) => t + (+c.n || 0), 0);
   A.mq = {
     turnLeft,
     paused,

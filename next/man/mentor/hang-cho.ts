@@ -1232,7 +1232,8 @@ export const entSend = () => {
     else if (res && LOI_GOI[res.error!]) entLost(); /* máy chủ không cho vào vì hết gói: thôi gửi lại, trả ngày vừa trừ */
   });
 };
-export const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n! || 0), 0);
+/* tu: chỉ tính ngày cộng bù sau mốc này (trung tâm thu hồi Mentor, src/js/thu-hoi.js) */
+export const bonus = (tu = 0) => ((api() ? read() : load()).cred || []).filter((c) => c.me && (!tu || +c.at! > tu)).reduce((t, c) => t + (+c.n! || 0), 0);
 
 A.mq = {
   turnLeft,
