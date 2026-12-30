@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 271b74a6be3cc70b */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 2ca569027dc03b8f */
 *,
 ::before,
 ::after {
@@ -2569,8 +2569,8 @@
   -webkit-user-select: none;
   user-select: none;
 }
-.\[--thB\:\#EFEAE5\] {
-  --thB: #EFEAE5;
+.\[--thB\:\#E4E7ED\] {
+  --thB: #E4E7ED;
 }
 .\[-webkit-box-orient\:vertical\] {
   -webkit-box-orient: vertical;

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 52caef328476bc15 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 880bdf21acebb6f3 */
 *,
 ::before,
 ::after {
@@ -2154,8 +2154,8 @@
   -webkit-user-select: none;
   user-select: none;
 }
-.\[--thB\:\#EFEAE5\] {
-  --thB: #EFEAE5;
+.\[--thB\:\#E4E7ED\] {
+  --thB: #E4E7ED;
 }
 .\[-webkit-box-orient\:vertical\] {
   -webkit-box-orient: vertical;

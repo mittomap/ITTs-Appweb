@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 249e2564e66abede */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 93ead73c2e22c978 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4726,7 +4726,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]", children: DS.map((x) => (
         /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { className: "gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4", href: x.href, "data-gtex0": x.ky, onClick: x.ky ? () => A.setGuestExam(x.ky) : void 0, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DienThoai, { c: x.c, nho: true }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DienThoai, { c: x.c, nho: true }) }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: U(x.k + "T", x.ten) }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: U(x.k + "S", x.phu) })
@@ -5309,7 +5309,7 @@
   var HET = "itts-gx-mall";
   function O({ anh, ten, phu, href }) {
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("a", { className: "gx-ti flex flex-col gap-1 text-ink no-underline max-759:grid max-759:grid-cols-[1fr] max-759:px-4 max-759:py-3.5 max-759:rounded-16 max-759:bg-soft2 [&_small]:text-mute [&_small]:text-14", href, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-dev ph", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: U("gxImg_" + anh.replace(/-/g, "_"), `assets/gioi-thieu/${anh}.webp`), alt: "", loading: "lazy", decoding: "async" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-dev ph", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: U("gxImg_" + anh.replace(/-/g, "_"), `assets/gioi-thieu/${anh}.webp`), alt: "", loading: "lazy", decoding: "async" }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: ten }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: phu })
     ] });
