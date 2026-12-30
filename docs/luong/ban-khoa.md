@@ -31,6 +31,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 > - Chỉ còn bán: app theo tháng, App kèm Mentor, Mentor theo ngày và tháng, Học 1 kèm 1 theo buổi 60 phút. Đã bỏ: gói Chấm, chữa đề thi thử (10 bài), buổi đầu tiên 350.000đ, buổi 90 phút, giá 1-1 theo đầu ra.
 > - Chọn gói, giá, câu Zalo, khung hiện: hàm `A.k1*` cuối `goal-calc.js` (web chép nguyên file). Đừng viết lại cách tính ở chỗ khác.
 
+> **Chân trang của trung tâm** ở mọi trang khách (30/12/2026): `next/man/nen/ChanTrang.tsx`, docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `node scripts/chan-trang-test.js`.
+
 ## Trang và hàm
 
 | Chỗ | Hàm | File |

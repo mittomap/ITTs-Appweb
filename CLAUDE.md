@@ -92,6 +92,7 @@ node scripts/sat-thang-test.js                           # khi đụng số thá
 node scripts/so-gio-test.js                              # khi đụng số phút, số buổi, số tuần (A.partMins, plan.js, goal-calc.js): tư vấn, trang chặng, Lộ trình phải khớp (~20 giây); smoke-test tự gọi
 node scripts/tk-test.js                                  # khi đụng tài khoản, đăng nhập, đồng bộ (auth.js, login.js, dong-bo.js, tk.gs); smoke-test tự gọi
 node scripts/dong-vai.js                                 # đóng vai người thật từng bước, nhiều người chung một máy chủ giả (cách dùng: đầu file, docs/14 mục 3)
+node scripts/chan-trang-test.js                         # khi đụng khung trang khách (Khung.tsx), chân trang (ChanTrang.tsx, data/chan-trang.js), hoặc web đổi chữ chân trang (~25 giây); smoke-test tự gọi
 node scripts/order-test.js                               # khi đụng chuyển khoản QR (checkout.js, order.gs, admin Đơn chuyển khoản): máy chủ giả + trình duyệt; smoke-test tự gọi
 node scripts/chinh-sach-test.js                          # khi đụng ô đồng ý, hợp đồng, đổi gói, bảo lưu, 3 thiết bị (hop-dong.js, checkout.js, dong-bo.js, tk.gs) (~20 giây, máy chủ giả); smoke-test tự gọi
 node scripts/mentor-e2e.js                               # khi đụng Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor, CI chạy riêng)

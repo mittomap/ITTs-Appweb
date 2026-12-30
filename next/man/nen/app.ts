@@ -1408,6 +1408,17 @@ export interface AppCu {
     branches?: string[];
     company?: string;
   };
+  /* Chữ chân trang trung tâm, bản dự phòng (src/js/data/chan-trang.js) */
+  CHAN_TRANG: {
+    about: string;
+    legal: string;
+    biz: string;
+    colCourses: string;
+    colContact: string;
+    colPolicy: string;
+    exams: { ex: string; slug: string; name: string }[];
+    policies: { slug: string; name: string }[];
+  };
   SHOW_ADMIN_LINK?: boolean;
   /* Đăng ký thi */
   thi: Thi;
