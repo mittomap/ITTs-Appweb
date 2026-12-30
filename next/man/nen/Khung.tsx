@@ -119,9 +119,9 @@ function ThanhDungThu({ hash }: { hash: string }) {
   const L = A.tryStops(),
     nay = L.find((x) => x.re.test(hash));
   return (
-    <div className="try-bar bg-[color-mix(in_srgb,var(--bac,#C2410C)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5" role="region" aria-label={U('tryBarT', 'Bạn đang dùng thử')}>
+    <div className="try-bar bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5" role="region" aria-label={U('tryBarT', 'Bạn đang dùng thử')}>
       <div className="flex items-center gap-2.5 flex-wrap [&_p]:m-0 [&_p]:flex-[1_1_260px] [&_p]:leading-[1.4] max-759:[&_p]:flex-[1_1_auto]">
-        <span className="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#C2410C)] flex-none" aria-hidden="true" />
+        <span className="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#D0182F)] flex-none" aria-hidden="true" />
         <p>
           <b>{U('tryBarT', 'Bạn đang dùng thử')}</b>{' '}
           <span className="try-s">{U('tryBarS', 'với dữ liệu của một học viên mẫu. Phần bạn làm ở đây không được lưu.')}</span>

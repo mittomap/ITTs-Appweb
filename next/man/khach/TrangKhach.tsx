@@ -161,7 +161,7 @@ function MoDauKhach() {
   ) : R!.cls ? (
     <p className="m-0 text-15 text-ink2">{U('gxOpenCls', 'Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.')}</p>
   ) : (
-    <div className="gx-oout bg-[color-mix(in_srgb,var(--bac,#C2410C)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5" aria-live="polite">
+    <div className="gx-oout bg-[color-mix(in_srgb,var(--bac,#D0182F)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5" aria-live="polite">
       <div className="gx-owk flex flex-wrap flex-col items-start gap-0.5">
         <b>{U('gxOpenWk', '{tuan}', { tuan: A.lauR(R!) })}</b>
         <span>{U('gxOpenWkS', 'mỗi ngày học {gio}', { gio: gioTx })}</span>

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 736ebc9dd6c1e898 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7e1a6a179bfa1ce6 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -611,9 +611,9 @@
   }
   function ThanhDungThu({ hash }) {
     const L3 = A.tryStops(), nay = L3.find((x) => x.re.test(hash));
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "try-bar bg-[color-mix(in_srgb,var(--bac,#C2410C)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5", role: "region", "aria-label": chu("tryBarT", "Bạn đang dùng thử"), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "try-bar bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5", role: "region", "aria-label": chu("tryBarT", "Bạn đang dùng thử"), children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "flex items-center gap-2.5 flex-wrap [&_p]:m-0 [&_p]:flex-[1_1_260px] [&_p]:leading-[1.4] max-759:[&_p]:flex-[1_1_auto]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-2 h-2 rounded-[50%] bg-[color:var(--bac,#C2410C)] flex-none", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "w-2 h-2 rounded-[50%] bg-[color:var(--bac,#D0182F)] flex-none", "aria-hidden": "true" }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { children: chu("tryBarT", "Bạn đang dùng thử") }),
           " ",
@@ -4188,7 +4188,7 @@
       hpdOn ? null : /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "gx-ohint mx-0 -mt-0.5 mb-0 text-[13.5px] text-ink2", children: U("gxOpenHpdS", "Đang tính theo mức nhiều bạn chọn, bấm để đổi") })
     ] }) : null;
     const gioTx = K().tenGio(hpd);
-    const lo = !du ? null : !ids.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenNoRoute", "Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.") }) : R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenCls", "Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.") }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oout bg-[color-mix(in_srgb,var(--bac,#C2410C)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5", "aria-live": "polite", children: [
+    const lo = !du ? null : !ids.length ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenNoRoute", "Mức này cần tư vấn riêng. Bạn trả lời thêm vài câu để app tính kỹ hơn nhé.") }) : R.cls ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("p", { className: "m-0 text-15 text-ink2", children: U("gxOpenCls", "Cấp tốc là lớp có giáo viên. Tư vấn viên sẽ báo lịch học.") }) : /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-oout bg-[color-mix(in_srgb,var(--bac,#D0182F)_7%,var(--card))] rounded-16 px-4 py-3.5 flex flex-col gap-2.5", "aria-live": "polite", children: [
       /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("div", { className: "gx-owk flex flex-wrap flex-col items-start gap-0.5", children: [
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: U("gxOpenWk", "{tuan}", { tuan: A.lauR(R) }) }),
         /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { children: U("gxOpenWkS", "mỗi ngày học {gio}", { gio: gioTx }) })
