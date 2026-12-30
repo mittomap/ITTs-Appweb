@@ -95,12 +95,15 @@
     });
     return best;
   };
+  let giuHl = 0;
   A.leShow = (t, quiet) => {
     document.querySelectorAll('.itts-pv-hl').forEach((x) => x.classList.remove('itts-pv-hl'));
-    const el = A.leFind(t);
+    let el = A.leFind(t);
     if (!el) { if (!quiet && A.toast) A.toast('Chữ này không hiện ở trang đang mở. Có thể nó chỉ hiện trong hộp thoại, thông báo hoặc theo tình huống.'); return false; }
     el.classList.add('itts-pv-hl'); el.scrollIntoView({ block: 'center', behavior: 'smooth' });
-    setTimeout(() => el.classList.remove('itts-pv-hl'), 6000);
+    /* Màn vẽ lại trong lúc đang tô (dữ liệu vừa tải xong, thẻ khác vừa ghi) thì tô lại đúng chữ đó */
+    clearInterval(giuHl); const het = Date.now() + 6000;
+    giuHl = setInterval(() => { if (Date.now() > het) { clearInterval(giuHl); el.classList.remove('itts-pv-hl'); } else if (!el.isConnected) { const m = A.leFind(t); if (m) { el = m; el.classList.add('itts-pv-hl'); } } }, 200);
     return true;
   };
   {
@@ -108,7 +111,9 @@
     if (hl) {
       sp.delete('hl'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + A.loc.hash);
       if (!document.getElementById('itts-link-css')) { const css = document.createElement('style'); css.id = 'itts-link-css'; css.textContent = '.itts-pv-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}'; document.head.appendChild(css); }
-      let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 12) return A.leShow(hl); setTimeout(tick, 250); }; setTimeout(tick, 400);
+      let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 12) return A.leShow(hl); setTimeout(tick, 250); };
+      /* Đợi trang tải xong mới tô: máy chậm mà tô sớm thì hết 6 giây trước khi người xem thấy trang (30/12/2026). Tải quá 15 giây thì tô luôn */
+      let da = 0; const chay = () => { if (!da++) setTimeout(tick, 400); }; if (document.readyState === 'complete') chay(); else { addEventListener('load', chay, { once: true }); setTimeout(chay, 15000); }
     }
   }
 
