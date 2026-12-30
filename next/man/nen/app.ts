@@ -529,8 +529,10 @@ export interface Rl {
   passage(o: { key: string; title?: string; paras: string[]; html?: unknown }): string;
   html(doan: string[], dau: DanhDau[]): unknown;
   asked(doan: string[], hoi: string[]): string[];
-  nav(o: object[], x: { sticky?: boolean; hint?: string; extra?: string }): string;
+  nav(o: object[], x: { hint?: string; extra?: string }): string;
   say(o: { right: number; total: number; u?: string; skip: number; weak?: string; where?: string }): string;
+  soi(ep?: boolean): void;
+  dauPhan(): boolean;
   jump(khung: Element | null, i: number | string): void;
   moBai(khung: Element | null, y: number): void;
   paras(doan: string[], q: TimDoan): number[] | null;

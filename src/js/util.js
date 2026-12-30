@@ -175,7 +175,7 @@ window.App = window.App || {};
       let a = 0, z = T;
       const st = SQW[key] || (SQW[key] = { s: 0, cur: -1 });
       if (T > K) {
-        const n = Math.max(1, K - 2), m = n >= 7 ? 2 : 1;
+        const n = Math.max(1, K - 2), m = n >= 7 ? 2 : n >= 3 ? 1 : 0; /* dãy chỉ đủ chỗ 1, 2 số: không chừa mép, kẻo ẩn luôn số đang làm */
         let s = st.s;
         if (mv) s += mv * Math.max(1, n - 1);
         else if (cur !== st.cur || cur < s || cur >= s + n) { if (cur > s + n - 1 - m) s = cur - (n - 1 - m); if (cur < s + m) s = cur - m; } /* chỉ kéo về số đang làm khi số đó đổi: tự lật bằng … thì giữ nguyên */
