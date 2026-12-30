@@ -1586,7 +1586,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Lời hẹn Mentor:** gửi lúc ca còn từ 30 phút thì hẹn trước giờ hết ca, còn lại hẹn ca sau (`A.mq.askTxt`, khớp `askLate`).
 - **Thanh toán trên điện thoại:** cất thanh trang dưới đáy để thanh Tổng đứng một mình; bỏ thông báo nổi sau "Tôi đã chuyển khoản" vì thẻ đơn đã nói.
 - **Số ngày tới ngày thi** ghi kèm tên kỳ thi. Ô trống trong câu điền từ được đếm cạnh nút Kiểm tra.
-- **Quản trị:** giá lệch hơn 30% thì hỏi lại trước khi lưu (`giaLech`); bảng giá ghi rõ bản nháp và giá học viên đang thấy; Tổng quan có nhóm Việc hay gặp (`VIEC`), ô tìm cũng nhận các cách gọi đó; bấm Đã sửa khi chưa sửa gì thì hỏi lại; phản ánh chưa có trên máy chủ ghi "Chỉ trên máy này".
+- **Quản trị:** giá lệch hơn 30% thì hỏi lại trước khi lưu (`giaLech`); bảng giá ghi rõ bản nháp và giá học viên đang thấy; ô tìm nhận các cách gọi việc hay gặp (`VIEC`); khối Đi nhanh tới ở Tổng quan đã bỏ 30/12/2026; bấm Đã sửa khi chưa sửa gì thì hỏi lại; phản ánh chưa có trên máy chủ ghi "Chỉ trên máy này".
 
 ## Sửa sau vòng chấm 10 (23/12/2026)
 

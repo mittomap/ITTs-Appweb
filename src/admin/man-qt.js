@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 9c8c17fbde3bab46 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu d5e074c2ecf07e93 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3738,27 +3738,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "qtr-stats", "data-tour-at": "dash-stats", children: S.map((s, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "qtr-stat", href: s[2][0] === "#" ? s[2] : Qt.STUDIO_KEYS.includes(s[2]) ? Qt.studioHash(s[2], []) : Qt.enc(s[2], []), children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: s[0] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: s[1] })
-      ] }, iK)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "qtr-card", "data-tour-at": "dash-quick", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h2", { children: "Đi nhanh tới" }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-quick grid grid-cols-[repeat(auto-fill,minmax(200px,1fr))] gap-4.5 mt-3 [&_h3]:text-[13.5px] [&_h3]:text-mute", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau("dash"), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC.edit }),
-              " Việc hay gặp"
-            ] }),
-            Qt.VIEC().map((v, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: v[1], children: v[0] }, iK))
-          ] }),
-          Qt.SECTIONS.slice(1, -1).filter((g) => !g.hidden).map((g, iK) => /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { style: mau(g.ic), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC[g.ic] }),
-              " ",
-              g.g
-            ] }),
-            g.items.filter(Qt.shown).map((s, iK2) => /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: Qt.secHref(s.id), children: s.name }, iK2))
-          ] }, iK))
-        ] })
-      ] })
+      ] }, iK)) })
     ] });
   }
   function guides() {

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 0f6dbe3ca9ddb222 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 6eb5b1d89ae5d0ec */
 *,
 ::before,
 ::after {
@@ -4575,18 +4575,12 @@
 .\[\&_h3\]\:text-20 h3 {
   font-size: 20px;
 }
-.\[\&_h3\]\:text-\[13\.5px\] h3 {
-  font-size: 13.5px;
-}
 .\[\&_h3\]\:leading-\[1\.3\] h3 {
   --tw-leading: 1.3;
   line-height: 1.3;
 }
 .\[\&_h3\]\:text-\[color\:var\(--bc\)\] h3 {
   color: var(--bc);
-}
-.\[\&_h3\]\:text-mute h3 {
-  color: var(--mute);
 }
 @media (max-width: 759px) {
   .max-759\:\[\&_h3\]\:text-16 h3 {
