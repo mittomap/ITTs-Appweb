@@ -26,7 +26,7 @@ const pairs = (o, n, out) => {
   if (o && n && typeof o === 'object' && typeof n === 'object' && !Array.isArray(o) && !Array.isArray(n)) Object.keys(o).forEach((k) => pairs(o[k], n[k], out));
 };
 /* Bản cũ trước 29/12/2026 còn dev.html trong git; từ đó dựng từ danh sách nạp mã của chính bản đó */
-const dungDev = (dir) => { const f = path.join(dir, 'src/thu-tu-ma.json'); if (!fs.existsSync(f)) throw new Error('bản cũ hơn 29/12/2026: dùng scripts/chu-cu.js của bản đó'); return `<!DOCTYPE html><div id="app"></div>${JSON.parse(fs.readFileSync(f, 'utf8')).app.map((x) => `<script src="${x}"></script>`).join('')}`; };
+const dungDev = (dir) => { const f = path.join(dir, 'src/thu-tu-ma.json'); if (!fs.existsSync(f)) throw new Error('bản cũ hơn 29/12/2026: dùng scripts/chu-cu.js của bản đó'); return `<!DOCTYPE html><meta charset="utf-8"><div id="app"></div>${JSON.parse(fs.readFileSync(f, 'utf8')).app.map((x) => `<script src="${x}"></script>`).join('')}`; };
 (async () => {
   let old = {}; if (fs.existsSync(OUT)) { const w = { App: {} }; new Function('window', fs.readFileSync(OUT, 'utf8'))(w); old = w.App.CHU_CU || {}; }
   const br = await chromium.launch(), now = await dump(br, ROOT), map = {};

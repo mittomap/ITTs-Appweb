@@ -19,7 +19,7 @@
 |---|---|
 | Bài học, câu hỏi, sổ câu sai, lộ trình đến ngày thi, module, nội dung khóa **VSTEP, APTIS**; **Thi thử** (đề lấy từ OLMS), **Luyện tập** (tách từ đề thi thử, theo dạng, đề mini) | `docs/luong/hoc-vstep-aptis.md` |
 | **TOEIC**, video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
-| Trang Khóa học, tư vấn theo đầu ra, **lời khuyên chọn gói, số tháng, tốc độ học**, % khả năng đạt, kiểm tra đầu vào, **bảng giá theo tháng, App kèm Mentor**, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
+| Trang Khóa học, tư vấn theo đầu ra, **lời khuyên chọn gói, số tháng, tốc độ học**, % khả năng đạt, kiểm tra đầu vào, **bảng giá theo tháng, Mentor, Giáo viên 1-1**, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
 | **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
@@ -39,7 +39,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | File chung | Luồng giữ chính | Luồng khác được làm |
 |---|---|---|
 | `src/js/views/pages.js` | Trang bán (Khóa học, trang khách); phần tính của Trang chủ, Khóa học, Tiến độ (giao diện là React ở `next/man/`) | Thêm lời gọi sang file của mình |
-| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày, tháng, Học 1 kèm 1 (`A.TUTOR`, khung và giá `A.k1*` ở `goal-calc.js`, app và web dùng chung), Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
+| `src/js/ban.js`, `src/js/data/ban.js` | Trang bán | Mentor theo ngày, tháng, Mentor 1-1 và Giáo viên 1-1 theo buổi (`A.TUTOR`, khung và giá `A.k1*` ở `goal-calc.js`, app và web dùng chung), Chiến dịch ưu đãi; kỳ thi nào chung gói hỏi `A.packSame`, `A.packOf` (`account.js`) |
 | `src/js/goal-calc.js` (nhịp học, số tháng, giá tháng, lời khuyên chọn gói) | Trang bán | Màn nào cần số thì gọi hàm ở đây. Web chép nguyên file: đổi xong phải đồng bộ web |
 | `src/js/account.js` | Trang bán | Đọc qua hàm `A.*`; không chép lại cách tính giá |
 | `src/js/data/courses.js`, `roadmap.js` | Trang bán (cấu trúc trường) | Thêm khóa, lộ trình của kỳ thi mình; thêm trường mới thì báo luồng trang bán |

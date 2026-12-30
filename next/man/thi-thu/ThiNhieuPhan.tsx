@@ -623,11 +623,11 @@ function KetQua({ M }: { M: MayNhieuPhan }) {
         <>
           <div className="mk-note-row flex items-center gap-3 flex-wrap px-3.5 py-3 rounded-14 bg-card border border-line">
           <p className="muted mk-note text-13">
-            {`Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.`}
+            {`Phần ${tuCham} hãy tự đối chiếu với bài mẫu, hoặc học theo buổi với Mentor, Giáo viên để có người chấm và chữa.`}
           </p>
-          <Html h={A.k1ThuO('bai-noi', A.examOf(T), A.targetField(A.examOf(T)).val) ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />
+          <Html h={A.k1ThuO('bai-noi', A.examOf(T)) ? '' : A.k1Nut('cham-chua', A.uiTx('k1ChamBtn'))} />
         </div>
-        <Html h={A.k1ThuO('bai-noi', A.examOf(T), A.targetField(A.examOf(T)).val)} />
+        <Html h={A.k1ThuO('bai-noi', A.examOf(T))} />
         </>
       ) : null}
       <VaoSoSai id={T.id} chu="Ôn lại các câu làm sai của đề này, làm lại ngay trong sổ." />

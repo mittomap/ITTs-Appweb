@@ -944,7 +944,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .acc-opt em{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
 .acc-opt em b{color:var(--redI);font-size:15px}
 .acc-opt em small{color:var(--grnI);font-weight:700;font-size:13px}
-.shop-tabs button{padding:9px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer}
+.shop-tabs button{padding:9px 8px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap}@media (max-width:560px){.shop-tabs{grid-auto-columns:auto!important}.shop-tabs button{font-size:13px}}
 .shop-tabs button[aria-selected=true]{background:var(--card);color:var(--redI);box-shadow:0 1px 3px rgba(15,23,42,.12)}
 #shop-body{display:flex;flex-direction:column;gap:10px}
 .acc-opt.owned{opacity:.6;cursor:default}
@@ -4029,7 +4029,7 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 @media (max-width:900px){.nc{grid-template-columns:minmax(0,1fr)}.nc-anh{display:none}}
 @media (max-width:759px){.vt-table .vt-pic{width:64px;height:64px}.vt-hd{width:52px;height:52px}.nc-acts .btn{flex:1}.nc-cau{font-size:18px}}
 .nc .audio .meta{flex:1 1 120px}.nc-top{align-items:flex-start;flex-wrap:nowrap}
-/* Học 1 kèm 1 (A.k1Html ở goal-calc.js): .k1-the thẻ trên trang, .k1-hop trong cửa sổ Mua thêm; .k1-thu dòng gói thử. Web giới thiệu có bản kiểu riêng cùng tên lớp */
+/* Mentor và Giáo viên (A.k1Html ở goal-calc.js): .k1-the thẻ trên trang, .k1-hop trong cửa sổ Mua thêm; .k1-ck hai cột Bao gồm, Không bao gồm; .k1-thu dòng gói thử (đang tắt). Web giới thiệu có bản kiểu riêng cùng tên lớp */
 .k1{display:flex;flex-direction:column;gap:18px;min-width:0}
 .k1-h h2,.k1-h h3{margin:0;font-size:22px}.k1-h p{margin:4px 0 0;color:var(--mute);font-size:15px}
 .k1-t{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:stretch}.k1-l{display:flex;flex-direction:column;gap:14px;min-width:0}.k1-l>b{font-size:15px}
@@ -4041,9 +4041,15 @@ span.vt-cover,span.vt-hd{display:grid;place-items:center;font-size:56px;backgrou
 .k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-k>.btn{width:100%;justify-content:center}
 .k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}.k1-m>b{font-size:15px}
 .k1-thu{display:flex;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}.k1 .k1-thu{background:var(--bg);border:0}.k1-thu p{margin:3px 0 0;font-size:14.5px;color:var(--mute)}.k1-thu-r{display:flex;align-items:center;gap:14px;flex:none}.k1-thu-r>b{white-space:nowrap}
-.k1-hop .k1-t{grid-template-columns:1fr;gap:16px}.k1-hop .k1-k{background:var(--soft2)}
-@media (max-width:900px){.k1-t{grid-template-columns:1fr}.k1-k{padding:16px}}
-@media (max-width:560px){.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}}
+.k1-tab{display:flex;flex-wrap:wrap;gap:10px 14px}.k1-tab:empty{display:none}.k1-can b{font-size:15px}.k1 .sh-mo{padding:0}.k1 .sh-mo .gl-sl{max-width:none}
+.k1-gap{font-size:14px;line-height:1.5}.k1-gap b{font-size:14.5px}.k1-gap ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:5px}.k1-gap a{display:inline-block;margin-top:8px;text-decoration:underline;text-underline-offset:3px}.sh-list>.k1-gap{padding:4px 14px 8px}
+.k1-ck{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}.k1-ck b{font-size:14.5px}.k1-ck ul{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:14px;line-height:1.45}.k1-ck li{position:relative;padding-left:22px}
+.k1-ck li::before{content:"";position:absolute;left:2px;top:.32em;width:11px;height:6px;border:solid var(--grnI);border-width:0 0 2px 2px;transform:rotate(-45deg)}.k1-ck .k1-kh li{color:var(--mute)}.k1-ck .k1-kh li::before{top:.66em;height:0;border-width:0 0 2px;border-color:var(--mute);transform:none}
+.sh-list>.k1-ck{padding:4px 14px 6px}.k1-ct:empty{display:none}.k1-ct{border-radius:14px;background:var(--soft2);padding:14px 16px;display:flex;flex-direction:column;gap:6px;scroll-margin:84px}.k1-ct ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}.k1-t>.k1-k{align-self:start}.k1-ph{display:flex;flex-direction:column;gap:18px;min-width:0}
+.dlg-shop .sh-seg button{white-space:nowrap}@media (max-width:520px){.dlg-shop #shop-body>.sh-seg button{padding-left:8px;padding-right:8px}}
+.k1-hop .k1-t{grid-template-columns:1fr;gap:16px}.k1-hop .k1-ph{display:contents}.k1-hop .k1-ph .k1-ck,.k1-hop .k1-ph>.k1-n{order:1}.k1-hop .k1-k{order:-1}.k1-hop .k1-k{background:var(--soft2)}
+@media (max-width:900px){.k1-t{grid-template-columns:1fr}.k1-ph{display:contents}.k1-ph .k1-ck,.k1-ph>.k1-n{order:1}.k1-t .k1-k{order:-1}.k1-k{padding:16px}}
+@media (max-width:560px){.k1-ck{grid-template-columns:1fr}.k1-g button{padding:10px}.k1-g b{font-size:14.5px}.k1-thu{flex-direction:column;align-items:stretch}.k1-thu-r{justify-content:space-between}}
 
 /* Nút mở Zalo màu xanh Zalo, nhận ra nhờ logo trong nút (A.icon.zalo). Nút hỏi, liên hệ tư vấn viên, tư vấn lộ trình theo màu nút chính, dùng A.icon.chat; dạng link chữ thì logo xanh, chữ giữ màu chính (anh, 30/12/2026) */
 .btn.btn.btn.btn:not(.b-link,.b-q):has(.ic-zl){background:#0068FF;color:#fff;border:0;box-shadow:0 4px 0 #0050C7}

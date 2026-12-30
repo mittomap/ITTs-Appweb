@@ -674,8 +674,7 @@
   A.MENTOR_ROOM = {
     on: true,
     slots: [
-      { name: 'Ca sáng', from: '09:00', to: '12:00', on: true },
-      { name: 'Ca chiều tối', from: '15:00', to: '20:00', on: true }
+      { name: 'Ca tối', from: '18:00', to: '20:00', on: true } /* anh chốt 30/12/2026: thứ Hai đến Chủ nhật, 18:00 đến 20:00 */
     ],
     days: [1, 2, 3, 4, 5, 6, 0],
     rooms: [
@@ -691,8 +690,8 @@
     zoomTrim: true, /* thanh công cụ Zoom chỉ giữ mic và camera; ẩn chia sẻ, chat, phụ đề, phản ứng, ghi hình, AI, nút đổi bố cục... (rời phòng dùng nút của app) */
     hvVoice: 'nu', /* giọng câu gọi học viên: 'nu' (nữ) hoặc 'nam'. Câu gọi Mentor chọn Thầy/Cô và giọng trên thẻ từng Mentor (Tài khoản Mentor) */
     autoAV: true, /* Mentor: phòng không có học viên thì tự tắt mic, camera; có học viên được gọi hoặc vào phòng thì tự bật. Học viên: vào phòng tự bật mic, camera */ /* khung video Zoom rộng tối đa (px), căn giữa; khung chính là người kia, hình mình là ô nhỏ */
-    turnMins: 5,
-    lastMins: 5, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
+    turnMins: 10, /* anh chốt 30/12/2026 (trước là 5) */
+    lastMins: 10, /* nhận lượt cuối: người mới chỉ vào hàng chờ khi còn kịp bắt đầu lượt trước giờ hết khung trực ít nhất ngần này phút */
     warnMins: 1,
     callSecs: 30, /* anh đổi 17/12/2026: mỗi lần gọi chờ 30 giây */
     ringSecs: 10, /* đọc câu gọi học viên một lần, sau đó nhắc bằng tiếng chuông mỗi ngần này giây (24/12/2026) */
@@ -799,7 +798,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     ownUp: 'Chọn mục tiêu cao hơn',
     coWait: 'Bạn chuyển đúng số tiền, giữ nguyên nội dung, xong thì bấm nút bên dưới để báo trung tâm.',
     coPaidBtn: 'Tôi đã chuyển khoản',
-    coSaid: 'Bạn đóng trang này được rồi, đơn vẫn nằm ở Trang chủ.', coHowM: 'Bạn lưu ảnh QR rồi chọn ảnh đó trong app ngân hàng, hoặc chép số tài khoản bên dưới. Nhớ giữ nguyên nội dung chuyển khoản.', coMentTurn: 'Mỗi lượt gọi video dài tối đa {n} phút.',
+    coSaid: 'Bạn đóng trang này được rồi, đơn vẫn nằm ở Trang chủ.', coHowM: 'Bạn lưu ảnh QR rồi chọn ảnh đó trong app ngân hàng, hoặc chép số tài khoản bên dưới. Nhớ giữ nguyên nội dung chuyển khoản.', coMentGi: 'Mentor gọi video gỡ câu sai, bài ngắn trong app cho bạn.', coMentTurn: 'Mỗi lượt gọi video dài tối đa {n} phút.',
     coHomeBtn: 'Về Trang chủ',
     coPaidLess: 'Đơn {ma} đã được xác nhận, nhưng số tiền không khớp với đơn trên máy này. Bạn liên hệ trung tâm và gửi kèm mã đơn để được mở khóa.',
     moOne: 'cho 1 tháng',
@@ -979,13 +978,13 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     upEarlyCard: '{label}, bạn nâng cấp với giá như người mới mua',
     inBundle: 'Đã gồm trong Trọn bộ',
     bundleInc: 'Gồm các khóa:',
-    mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu, hoặc học 1 kèm 1 để có người chấm và chữa.',
+    mkScoreNote: 'Điểm Nghe, Đọc có thể lệch đôi chút so với bảng chính thức. Viết và Nói, bạn tự chấm theo bài mẫu, hoặc học theo buổi để có người chấm và chữa.',
     limMtName: 'Mentor theo ngày', limMtUsed: 'Đã dùng {n}/{tong} ngày', limMtNone: 'Chưa mua', limMtNoneSub: 'Gọi video với Mentor, mua theo ngày', giaTam: 'Giá tạm',
     /* Mentor theo ngày, tháng, kèm gói app (28/12/2026); mốc tháng không đắt hơn; chiến dịch ưu đãi (ban.js, 23/12/2026) */
     moStar: 'Mốc giảm sâu', mtHow: 'Cách mua Mentor', k1ChamBtn: 'Xem gói Chấm chữa bài', mtDay: 'Theo ngày', mtDayU: 'ngày', mtWeek: 'Theo tuần', mtWeekU: 'tuần', mtMonth: 'Theo tháng', mtMix: 'Theo tuần, tháng', mtMonthU: 'tháng', mtQty: 'Số {dv} hỏi Mentor', mtLeft: 'Bạn đang còn {n} ngày Mentor.',
-    mtKemSub: 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.', mtKemDoi: 'Gói app đổi sang {thang} tháng.', mtKemMoc: 'App kèm Mentor có các mốc {ds} tháng.', mtCap: 'Gói app của bạn còn đủ cho {n} tháng Mentor. Muốn dài hơn thì bạn gia hạn app trước.', mtCap0: 'Gói app của bạn còn dưới một tháng nên chỉ mua được Mentor theo ngày. Gia hạn app rồi thì mua được theo tháng.',
-    mtNoApp0: 'Mentor đi kèm gói app', mtNoApp0S: 'Gói App kèm Mentor từ {gia} cho 1 tháng. Bạn chọn lộ trình trước, rồi thêm Mentor ở đó.', mtNoApp1: 'Bạn gia hạn app trước nhé', mtNoApp1S: 'Mentor dùng cùng gói app. Ở bước thanh toán, bạn thêm được Mentor cho cùng số tháng.', mtNoApp1B: 'Gia hạn app',
-    moBetter: '{moc} tháng là {gia}, thấp hơn {thang} tháng {hon}.', moSame: '{moc} tháng cũng giá {gia}.', moNeedLow: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng không đắt hơn nên app gợi ý {moc} tháng.', gxFeeKem: 'App kèm Mentor: {gia} cho 1 tháng', gxKemH: 'Cách học', gxKem0: 'Tự học', gxKem1: 'Kèm Mentor', gxBuyKem: 'Mua {thang} tháng kèm Mentor',
+    mtKemSub: 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.', mtCap: 'Gói app của bạn còn đủ cho {n} tháng Mentor. Muốn dài hơn thì bạn gia hạn app trước.', mtCap0: 'Gói app của bạn còn {n} ngày nên chỉ mua được Mentor theo ngày. Ngày Mentor chưa dùng hết mà app hết hạn thì gia hạn app để dùng tiếp.',
+    mtNoApp0: 'Mentor theo ngày, theo tháng cần có gói app', mtNoApp0S: 'Mentor gỡ câu sai và bài ngắn ngay trong app. Bạn chọn lộ trình trước, rồi thêm Mentor ở đó.', mtNoApp1: 'Bạn gia hạn app trước nhé', mtNoApp1S: 'Mentor theo ngày, theo tháng cần gói app còn hạn. Gia hạn xong, bạn quay lại đây chọn Mentor.', mtNoApp1B: 'Gia hạn app',
+    moBetter: '{moc} tháng là {gia}, thấp hơn {thang} tháng {hon}.', moSame: '{moc} tháng cũng giá {gia}.', moNeedLow: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng không đắt hơn nên app gợi ý {moc} tháng.',
     campEnd: 'đến hết {ngay}', campOr: 'hoặc', campBetter: '{moc} tháng đang ưu đãi còn {gia}, thấp hơn {thang} tháng.', campPick: 'Chọn {moc} tháng', campNeed: 'Lộ trình cần {thang} tháng, giá {gia}. Gói {moc} tháng đang ưu đãi còn {giaMoc}.', campIdle: 'Mua {moc} tháng đang có giá ưu đãi {het}.', campUntil: 'Áp dụng {het}.', campBtn: 'Xem học phí', whyPromoCamp: 'Mã {ma} không dùng chung với giá ưu đãi',
     bundleTerm: '{thang} tháng, dùng chung một thời hạn',
     whyEarly: '{label} · còn {con}',

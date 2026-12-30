@@ -28,7 +28,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
 | `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
-| `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: tải bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
+| `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: chưa đăng nhập thì mở ô đăng nhập trước, đăng nhập rồi thì tải đủ bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
 | `next/scripts/chuan-bi.mjs` | Đóng gói `src/` vào `next/public/` (sinh ra, không vào git). Đọc bản đã build của app, nên `./scripts/build.sh` chạy trước |
 | `next/scripts/env.mjs`, `goi-ts.mjs` | Dùng chung cho các lệnh: đọc `.env.local`; đóng gói file `.ts` của `lib/` để lệnh dùng đúng công thức của máy chủ |
@@ -356,7 +356,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 **Đã làm 27/12/2026** (bước 1 đến 3, và `/api/suc-khoe` trả `ok`). Database ở phiên bản 3, nạp 13 khóa, 184 bài học, 2.108 phần, 112 đề luyện, 10 đề thi thử, 10.573 câu và trang học; gói bài tải từ mạng khớp bản nạp từ mã nguồn. Bản này để thử: học viên và đội ngũ vẫn dùng bản GitHub Pages. Còn bước 4 (đi thử có ghi dữ liệu, cần nhánh Neon riêng) và bước 5.
 
 1. Vercel: tạo project mới từ repo app, Root Directory `next`, giữ bật "Include files outside the root directory", Node 22.
-2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project.
+2. Tạo PostgreSQL (Vercel Storage › Neon, vùng Singapore), nối vào project. **Vùng chạy hàm (`regions` ở `next/vercel.json`) phải trùng vùng database.** Database đang dùng nằm ở Mỹ (iad1), Neon không cho đổi vùng sau khi tạo; tới 30/12/2026 hàm lại chạy ở Singapore nên mỗi câu truy vấn mất thêm khoảng 230 ms, trang quản trị mở lần đầu hơn 25 giây. Nay `regions` là `iad1`. Dời database về Singapore: docs/04 dòng 14h.
 3. Điền biến môi trường. Lệnh build `vercel-build` build, tự tạo bảng, rồi đưa mọi bài học và đề vào database.
 4. Mở `/api/suc-khoe` thấy `ok`, rồi đi thử tạo tài khoản, đặt đơn, hỏi Mentor, xuất bản **trên bản thử có database riêng** (nhánh Neon, tự chạy `npm run tao-bang` với địa chỉ của nhánh đó; xem lại biến môi trường Preview không trỏ vào database chính). Database chính để trống: lệnh nhập từ Sheet từ chối khi bảng đã có dữ liệu.
 5. Tên miền `app.thetutors.edu.vn`: đã trỏ 28/12/2026, đang chặn Google (docs/04 dòng 8g).
