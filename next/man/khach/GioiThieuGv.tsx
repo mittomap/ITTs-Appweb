@@ -82,7 +82,7 @@ export function GioiThieuGv({ toi }: { toi: RefObject<HTMLElement | null> }) {
   return (
     <section data-gioi="gv" className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-x-12 mt-2 max-900:mt-0 max-900:grid-cols-1 max-900:gap-y-5">
       <div className="flex flex-col gap-4">
-        <h2 className="m-0 text-[length:clamp(21px,2vw,26px)] leading-[1.25] tracking-[-.02em] text-balance">{G.t}</h2>
+        <h2 className="m-0 text-[length:clamp(21px,2vw,26px)] leading-[1.25] tracking-[-.02em]">{G.t}</h2>
         <ul className="list-none m-0 p-0 flex-1 flex flex-col justify-between gap-2.5">
           {G.y.map((y, i) => (
             <li key={i} className="grid grid-cols-[22px_minmax(0,1fr)] gap-3">
