@@ -27,7 +27,7 @@ module.exports = {
   'chon-be': [...dm({ query: '?tour=1', route: '#/' }), { route: '#/', vp: 'd' }],
   'chuoi-ngay': dm({ route: '#/', click: '[data-streak]' }),
   'tren-dien-thoai': [{ route: '#/', vp: 'm' }],
-  'bai-thay-giao': dm({ route: '#/khoa-hoc/vstep-b1ft/buoi-4/tu-danh-gia', giao: 1, scroll: 'homework' }), /* giao: máy chụp tự gắn tài liệu, bài giao mẫu vào bài này */
+  'bai-thay-giao': dm({ route: '#/khoa-hoc/vstep-b1ft/buoi-1/tu-danh-gia', giao: 1, scroll: 'homework' }), /* giao: máy chụp tự gắn tài liệu, bài giao mẫu vào bài này */
   'video-toeic': dm({ route: '#/khoa-hoc/toeic-450/buoi-3/phan-1', click: '.tv-cover' }),
   'mo-truoc': dm({ route: '#/khoa-hoc/vstep-b1ft', click: 'button:has-text("Mở Bài 5")' }),
   'hoc-mot-buoi': dm({ route: '#/khoa-hoc/vstep-b1ft/buoi-4', click: RE }),
