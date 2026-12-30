@@ -7,10 +7,12 @@ import { ThiVstep } from './ThiVstep';
 
 /* Mở một đề thi thử: đề có secs là đề nhiều phần (A2, APTIS, TOEIC), còn lại là đề VSTEP bậc 3-5 */
 dangKy('mock', (ma) => {
-  const id = ma || '';
+  const id = ma || '',
+    de = A.MOCKS.find((x) => x.id === id);
+  if (de && A.examOff(A.examOf(de))) return null; /* kỳ thi đang ẩn */
   if (!A.guestCan('m', id) && !A.testDone('m', id))
     return () => A.views.testWall('Thi thử', 'm', id); /* chưa có khóa còn hạn của kỳ thi: chỉ đề thử đầu; đề đã nộp vẫn mở để xem lại */
-  const T = A.MOCKS.find((x) => x.id === id);
+  const T = de;
   if (!T) return null;
   const soan = (phan: number | string) => '#/soan/thi-thu/' + A.MOCKS.indexOf(T) + (phan === '' ? '' : '/' + phan);
   if (T.secs) {

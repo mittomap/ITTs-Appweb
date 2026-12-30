@@ -274,7 +274,7 @@
   const MOI = 'moi';
   A.demoOwnAsk = (must) => {
     if (!A.auth || A.auth.who !== 'demo' || !A.dialog) return;
-    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => ((A.EXAMS || {})[x] || {}).on !== false), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), kem0 = kem();
+    const tx = (k) => A.uiTx(k, {}), esc = A.esc, ON = ['VSTEP', 'APTIS', 'TOEIC'].filter((x) => !A.examOff(x)), nhom = (x) => ON.filter((y) => A.packSame(x, y)), EX = ON.filter((x) => nhom(x)[0] === x) /* mỗi gói một thẻ: VSTEP và APTIS chung */, cur = own(), kem0 = kem();
     const MT = A.mentorModes().map((m) => m[0]), DA = A.demoAdd();
     let mt = must ? [] : DA.mt.slice(), pick = must ? [] : cur.length ? EX.filter((x) => nhom(x).some((y) => cur.includes(y))) : [MOI];
     const mau = (x) => { const c = String(((A.EXAMS || {})[x] || {}).color || ''); return /^#[0-9a-f]{3,8}$/i.test(c) ? c : 'var(--ink2)'; };

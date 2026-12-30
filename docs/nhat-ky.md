@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Ẩn TOEIC khỏi mọi màn của khách, học viên, tài khoản demo và khỏi web** (anh yêu cầu, bài đang làm tiếp): chỉ ẩn, không xóa; đăng nhập bằng tài khoản quản trị vẫn thấy đủ. Danh sách chỗ ẩn, cách mở lại: docs/luong/hoc-toeic.md › Ẩn, mở lại cả kỳ thi TOEIC.
 - [app] **Mục con của Module khác ở menu trái có biểu tượng**, mỗi mục một màu, đúng hình và màu ở trang Module, Trang chủ (Team academic yêu cầu). docs/02 mục Mục con ở menu trái.
 - [app][web] **Module khác bỏ hết khóa** (Team academic yêu cầu): sáu module mở hết bài cho mọi người, kể cả khách và người hết hạn; không còn ổ khóa, bài thử, chỗ mua, ô Tạm khóa trong admin. Giá cũ còn trong dữ liệu, app không đọc. docs/02 mục Module khác.
 - [app][web] **Ô chọn xổ xuống theo kiểu app, ô chọn chặng ở Tiến độ hiện trọn tên** (Team academic gửi ảnh): danh sách xám của trình duyệt được thay ở app, admin, Cổng Mentor, web, Quản trị web. docs/10 mục 68, bài kiểm mới `o-chon-test.js`.
