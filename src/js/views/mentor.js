@@ -66,7 +66,7 @@
   /* Máy chủ chưa nhận (đã tự gửi lại 3 lần): trả câu hỏi về ô nhập ở trang Hỏi Mentor, báo rõ là chưa gửi */
   const notSent = (q) => {
     const F = draft(); if (!String(F.text || '').trim()) { F.text = A.mq.noQ(q.text) ? '' : q.text; F.skill = q.skill || ''; F.files = (q.files || []).slice(); F.want = q.want || ''; keep(F); }
-    A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' }); if (A.hoiMentor.khiTra) A.hoiMentor.khiTra();
+    if (!A.mq.net().err) A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' }); if (A.hoiMentor.khiTra) A.hoiMentor.khiTra();
   };
   const sendAsk = (q, trial, done) => { A.mq.ask(Object.assign(q, { trial })); if (trial) A.mq.useFree(); return A.mq.sent().then((ok) => { if (ok) { A.toast(done, 'ok'); return true; } if (trial) A.mq.backFree(); notSent(q); return false; }); };
 

@@ -21,6 +21,16 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 
 Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; ngày Mentor chỉ dùng khi gói app còn hạn, `A.mq.right().cho` = còn ngày mà app hết hạn; `A.MENTOR` hiện trống, gói chấm 10 bài bỏ 29/12/2026) thuộc `luong/ban-khoa.md`.
 
+**Máy chủ kiểm gói Mentor (30/12/2026).** Chỉ kiểm sau khi admin xuất bản Đang bán thật (cài đặt hàng chờ có `ban: 1`); trước đó đội ngũ thử bằng tài khoản mẫu như cũ. Đã bật thì bản admin khác không tự tắt được, chỉ tắt bằng chính công tắc đó. Xếp hàng, hỏi, hỏi tiếp, lấy vé, vào phòng đều phải có tài khoản đăng nhập và gói còn hạn. Máy chủ tự ghi ngày đã dùng, mỗi ngày trừ một lần. Hạn gói app chỉ app kiểm.
+
+| Nơi | Giữ gì |
+|---|---|
+| `scripts/apps-script/mentor.gs` `mqTinh`, `mqQuyen`; `order.gs` `ordMon`, `ordMentor` | Luật ở bản Google Sheet |
+| `next/lib/may-chu/quyen-mentor.ts`, `mentor.ts`, `don.ts` `tenMon` | Cùng luật ở bản Next.js, đọc bằng SQL |
+| `src/js/account.js` `A.mentor` | Con số học viên nhìn thấy, phải bằng máy chủ |
+| `src/js/dong-bo.js` `A.tk.kem`, `mentorq.js` `LOI_GOI` | Gửi kèm tài khoản; chữ báo lỗi `srvGoi`, `srvThu`, `srvTk` sửa ở admin |
+| `scripts/quyen-mentor-ca.js` | Ca mẫu dùng chung cho cả hai máy chủ. **Đổi cách bán Mentor (loại gói mới, mã món mới) thì sửa đủ năm dòng này rồi thêm ca** |
+
 > `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi], nay chỉ chuyển tiếp sang máy chủ web): `docs/luong/afi.md`.
 
 ## Docs và test
@@ -30,4 +40,5 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; ngày Mentor chỉ d�
 - Phía học viên chỉ nói có phòng đang mở hay không, không nói ca trực, giờ trực (anh 24/12/2026).
 - `node scripts/mentor-noi-test.js` (máy chủ chậm, mất mạng, thứ tự khối trên trang, chuông ở nhiều tab và hai máy, mã đăng nhập không mất khi màn vẽ lại, mất mạng không gọi dồn dập, ~2 phút).
 - `node scripts/mentor-e2e.js` (hai phía cùng lúc, khoảng 8 phút; smoke-test tự gọi khi có đổi phần Mentor).
+- `node scripts/quyen-mentor-test.js` (ai được gặp Mentor, trừ ngày thế nào, ~10 giây); bản Next.js chạy cùng ca trong `npm run kiem`.
 - Gọi học viên là "bạn", gọi "Mentor", không "Thầy".

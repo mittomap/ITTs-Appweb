@@ -344,14 +344,16 @@
       if (res.now && res._t0 && (RS.rtt == null || rtt <= RS.rtt * 1.2 + 80 || rx - (RS.rttAt || 0) > 6e5)) { RS.rtt = RS.rtt == null ? rtt : Math.min(rtt, RS.rtt * 1.2 + 80); RS.rttAt = rx; RS.skew = res.now - (res._t0 + rx) / 2; }
       const sk = RS.skew || 0;
       ((res.state || {}).list || []).forEach((e) => { e._rx = rx; if (e.tick) e._tk = e.tick - sk; /* mốc máy chủ cộng e.used lần cuối, quy về đồng hồ máy này: học viên và Mentor đếm từ cùng một mốc */ if (e.ackAt) e.ackAt -= sk; if (e.sGone) e.sGone -= sk; /* lúc máy chủ thấy học viên vắng: quy về đồng hồ máy này (Cổng Mentor tính 30 giây vắng, kể cả sau F5) */ if (e.callAt) { e.callAt -= sk; if (e.status === 'call') { const k = e.id + ':' + (e.calls || 1), p = PINC[k]; if (p != null && (Math.abs(e.callAt - p) < 5000 || (!ADM && e.callAt > p && !dangVao(e)))) e.callAt = p; else PINC[k] = e.callAt; /* học viên: trong một lần gọi đồng hồ chỉ đếm xuống, trừ khi chính máy này đang vào phòng (máy chủ gia hạn) */ } } }); }
-    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; RS.at = Date.now(); RS.at0 = RS.at0 || RS.at; RS.net = true;
+    RS.state = adapt(res.state); if (res.rooms) RS.rooms = res.rooms; if ('zoomReady' in res) RS.zoom = res.zoomReady; if (Array.isArray(res.ready)) RS.ready = res.ready; RS.open = res.open; if ('ban' in res) RS.ban = res.ban; RS.at = Date.now(); RS.at0 = RS.at0 || RS.at; RS.net = true;
     if (!ADM) ls(RKEY, JSON.stringify(Object.assign({ api: api(), rooms: RS.rooms, ready: RS.ready }, RS.state)));
     entCheck();
     subs.forEach((f) => { try { f(); } catch (e) { /* bỏ qua */ } });
   };
+  /* Máy chủ tự kiểm quyền dùng Mentor khi đang bán thật: không còn gói, hết câu hỏi thử, chưa nhận ra tài khoản */
+  const LOI_GOI = { goi: 'srvGoi', thu: 'srvThu', tk: 'srvTk' };
   const send = (act, p) => {
     const u = act === 'ping' ? url() : api(); if (!u) return Promise.resolve(null); /* ping dùng để kiểm tra nên gửi cả khi máy chủ chưa sẵn sàng */
-    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: '1' } : {}) : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: consent() ? meName() : '' }, consent() && (act === 'join' || act === 'ask') ? { cAt: consentGet().at, cv: consentGet().v || 1 } : {}, HERE ? { here: HERE } : {})));
+    const body = new URLSearchParams(Object.assign({ action: 'mentor_' + act }, ADM ? Object.assign({ key: ls(AKEY) }, HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: '1' } : {}) : {}, HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {}) : Object.assign({ uid: uid(), name: consent() ? meName() : '' }, consent() && (act === 'join' || act === 'ask') ? { cAt: consentGet().at, cv: consentGet().v || 1 } : {}, HERE ? { here: HERE } : {}, /^(join|ask|followup|ticket|enter)$/.test(act) && A.tk && A.tk.kem ? A.tk.kem() : {})));
     Object.keys(p || {}).forEach((k) => { const v = p[k]; if (v != null) body.set(k, typeof v === 'object' ? JSON.stringify(v) : String(v)); });
     /* Thứ tự trả lời (anh báo 17/12/2026: bấm Xong lượt, tạm nghỉ mà app lại báo học viên vào phòng): lượt hỏi trạng thái gửi TRƯỚC một thao tác
        (xong lượt, mời, bỏ…) có thể về SAU, mang trạng thái cũ đè lên. Ghi số thứ tự từng lần gửi; trạng thái của lần gửi cũ hơn thao tác cuối thì bỏ qua */
@@ -377,9 +379,9 @@
       if (act === 'ping' && res && res.ok) RS.tok = typeof res.tok === 'string' ? res.tok : ''; /* Cổng Mentor: token dùng thử (máy chủ cũ không trả thì coi như không có) */
       if (res && res.state) apply(res);
       if (res && res.ok === false && res.error === 'key' && PORTAL && A.mq.onLocked) { HB = ''; try { A.mq.onLocked(); } catch (er) { /* bỏ qua */ } return res; } /* Cổng Mentor: tài khoản bị khóa hoặc đổi mã giữa ca, admin.js rời Zoom và đưa về màn đăng nhập */
-      if (res && res.ok === false) { RS.err = res.error; if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state' && body.get('key') !== '') A.toast('Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé', { type: 'err', long: true }); } else RS.err = '';
+      if (res && res.ok === false) { RS.err = res.error; if (!ADM && LOI_GOI[res.error] && A.toast) A.toast(tx(LOI_GOI[res.error]), { type: 'warn', long: true, key: 'mq-goi' }); else if (/\s/.test(res.error || '') && A.toast) A.toast(res.error, { type: 'err', long: true }); else if (res.error === 'late' && A.toast) A.toast(tx('lateNo', { next: nextTxt() }), { type: 'warn', long: true, key: 'mq-late' }); else if (res.error === 'key' && A.toast && act !== 'state' && body.get('key') !== '') A.toast('Mật khẩu máy chủ chưa đúng, bạn nhập lại nhé', { type: 'err', long: true }); } else RS.err = '';
       return res;
-    }).catch(() => { RS.busy--; RS.net = false; RS.lastPoll = Date.now(); return null; }).finally(() => clearTimeout(acT));
+    }).catch(() => { RS.busy--; RS.err = ''; RS.net = false; RS.lastPoll = Date.now(); return null; }).finally(() => clearTimeout(acT));
     return rd || /^(enter|seen|turnnote)$/.test(act) ? pr : A.busyBtn ? A.busyBtn(pr) : pr; /* enter, seen, turnnote: app tự gửi, không phải nút bấm */ /* thao tác của người dùng: nút vừa bấm hiện vòng xoay tới khi máy chủ trả lời */
   };
   /* Nhịp hỏi máy chủ (16/12/2026, giảm độ trễ giữa các trạng thái): đang có lượt thì 1,5 giây/lần, ở trang Hỏi Mentor hoặc Điều hành 4 giây,
@@ -434,10 +436,13 @@
     if (e && e.status === 'call' && A.mq.zoom && A.mq.zoom.on()) { if (Date.now() - entAt > 2500) entSend(); return; }
     if (e && e.status === 'in') { ENT.ok = 1; return; }
     if (e && e.status !== 'skip' && e.status !== 'left') return;
-    if (ENT.session && A.store) { const st = A.store.get(); if (st.mentor && st.mentor.day === today()) { st.mentor.used = Math.max(0, (st.mentor.used || 0) - 1); st.mentor.day = ''; A.store.save(); } }
+    entLost();
+  };
+  const entLost = () => {
+    if (!ENT) return; if (ENT.session && A.store) { const st = A.store.get(); if (st.mentor && st.mentor.day === today()) { st.mentor.used = Math.max(0, (st.mentor.used || 0) - 1); st.mentor.day = ''; A.store.save(); } }
     ENT = null;
   };
-  const entSend = () => { const w = ENT; if (!w) return; entAt = Date.now(); send('enter', { id: w.id, session: w.session ? '1' : '' }).then((res) => { if (res && res.ok) w.ok = 1; }); };
+  const entSend = () => { const w = ENT; if (!w) return; entAt = Date.now(); send('enter', { id: w.id, session: w.session ? '1' : '' }).then((res) => { if (res && res.ok) w.ok = 1; else if (res && LOI_GOI[res.error]) entLost(); /* máy chủ không cho vào vì hết gói: thôi gửi lại, trả ngày vừa trừ */ }); };
   const bonus = () => ((api() ? read() : load()).cred || []).filter((c) => c.me).reduce((t, c) => t + (+c.n || 0), 0);
 
   A.mq = {

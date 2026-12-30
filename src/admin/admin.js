@@ -783,13 +783,14 @@
   const mqTime = (t) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
   const mqFiles = (L) => (L && L.length ? '<br>' + L.map((f) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
   /* Máy chủ chạy thử (Apps Script): mật khẩu máy chủ lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
-  const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'lastMins', 'callSecs', 'breakSecs', 'maxCalls', 'maxQueue', 'autoNext'];
+  const MQ_CFG_KEYS = ['on', 'slots', 'days', 'rooms', 'turnMins', 'lastMins', 'callSecs', 'breakSecs', 'maxCalls', 'maxQueue', 'autoNext', 'freeAsks', 'validMonths'];
   const mqCfgSync = () => {
     if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return; /* Cổng Mentor không gửi cài đặt (việc của quản trị) */
     const C = A.mq.cfg(), o = {}; MQ_CFG_KEYS.forEach((k) => { if (C[k] != null) o[k] = C[k]; });
+    const ban = ((A.CONTENT_PUBLISHED || {}).RULES || {}).selling === true, tat = !ban && localStorage.getItem('itts-mq-tatban') === '1'; if (ban) o.ban = 1; /* đã xuất bản Đang bán thật: máy chủ tự kiểm gói Mentor của từng tài khoản (mentor.gs mqQuyen) */
     const j = JSON.stringify(o), sent = A.mq.api() + j;
-    if (localStorage.getItem('itts-mq-cfgsent') === sent) return;
-    A.mq.send('cfg', { cfg: j }).then((r) => { if (r && r.ok) localStorage.setItem('itts-mq-cfgsent', sent); });
+    if (!tat && localStorage.getItem('itts-mq-cfgsent') === sent) return;
+    A.mq.send('cfg', Object.assign({ cfg: j }, tat ? { tatban: '1' } : {})).then((r) => { if (r && r.ok) { localStorage.setItem('itts-mq-cfgsent', sent); if (tat) localStorage.removeItem('itts-mq-tatban'); } }); /* tatban: vừa tắt Đang bán thật ở máy này và đã xuất bản (mo-ban.js) */
   };
   let mqCredBy = (A.mq && localStorage.getItem(A.mq.BYK)) || '';
   /* Lượt đã gặp (hôm nay và gần đây) + cộng bù: ghi nhận sai sót (Zoom lỗi, mentor vắng, trừ nhầm), cộng lại buổi cho học viên, ghi lý do, người cộng, giờ */

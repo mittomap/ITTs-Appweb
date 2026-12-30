@@ -1841,3 +1841,10 @@ Team academic chọn sau đợt audit 18 chặng.
 - **Đề thi thử ở VSTEP A2→B1 Cấp tốc:** đề có bài luận chỉ đứng sau bài dạy luận; Bài 9 và Bài 12 đổi đề cho nhau. Bài 11 thêm phần Đề hai quan điểm.
 - **Độ dài lựa chọn:** viết dài lựa chọn sai ở 2.039 câu của chặng B1, B2. Cách đo và giới hạn: docs/10 mục 65.
 
+## Máy chủ kiểm gói Mentor (30/12/2026)
+
+Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàng. Nay cả hai máy chủ tự kiểm và tự trừ ngày khi đã xuất bản Đang bán thật. Luật và nơi sửa: `docs/luong/hoi-mentor.md`.
+
+- Đơn gửi kèm tài khoản đang đăng nhập, nên người khác trả tiền hộ vẫn đúng tài khoản. Tên món Mentor nhân viên thấy luôn có số ngày, số tháng.
+- Admin › Tổng quan › Sẵn sàng mở bán có dòng Máy chủ kiểm gói Mentor.
+- Chữ báo lỗi: admin › Mentor › chữ Hỏi Mentor, ba ô `srvGoi`, `srvThu`, `srvTk`.

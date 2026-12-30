@@ -140,6 +140,8 @@
   };
   /* Đang gửi dở mà gọi tiếp: xong lượt này chạy thêm lượt nữa, ai gọi cũng chờ tới lượt cuối */
   const sync = (keep) => { if (busy) { again = true; return busy; } busy = (async () => { try { do { again = false; await run(keep); } while (again); } finally { busy = null; } })(); return busy; };
+  /* Kèm theo câu hỏi, lượt xếp hàng gặp Mentor: máy chủ xem tài khoản này có gói Mentor hay không (mentor.gs mqQuyen). Khách, tài khoản mẫu: không có gì để gửi */
+  A.tk.kem = () => { const u = au.user(); return url() && u && u.sk ? { phone: u.phone, pk: u.osk || u.sk /* đổi mật khẩu lúc mất mạng: máy chủ còn biết dấu cũ */, dev: may(), dv: 1 } : {}; };
   A.tk.sync = sync;
   A.tk.savedAt = () => +meta().luc || 0;
   const dirtyNow = () => h32(pack(au.who)) !== meta().sig;
