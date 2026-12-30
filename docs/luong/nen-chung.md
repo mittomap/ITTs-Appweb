@@ -79,6 +79,20 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | Đơn đăng ký thi `A.EXAM_REG`, danh bạ đơn vị thi `A.EXAM_CENTERS` | `examreg.js` (`dang-ky-thi.md`) |
 | Tour quản trị | `admin-tour.js` |
 
+## Biểu đồ Tiến độ: hình dạng số liệu (đang là số mẫu)
+
+`A.tienDo.bieuDo(mã chặng)` (`src/js/views/pages.js`) trả số cho `next/man/hoc-vien/BieuDo.tsx`; hiện trả `A.TIEN_DO_MAU` ở `src/js/data/tien-do-mau.js`. Có cách tính thật thì chỉ đổi hàm này, trả đúng hình dạng dưới và bỏ `mau` (nhãn "Dữ liệu mẫu" tự ẩn).
+
+| Ô | Kiểu | Nghĩa |
+|---|---|---|
+| `mau` | đúng / sai | Còn là số mẫu |
+| `baiHoc` | `{ xong, dang, chua }` | Số bài đã xong, đang học dở, chưa học; phần trăm màn tự tính |
+| `phutNgay` | `{ mucTieu, ds: [[tên ngày, số phút]] }` | Phút học từng ngày, vạch mục tiêu; `mucTieu` 0 thì không vẽ vạch |
+| `diemTuan` | `[[tên tuần, điểm]]` | Điểm trên 100, tuần cũ trước; màn vẽ 8 tuần gần nhất |
+| `kyNang` | `[[mã, điểm]]` | Mã `core`, `listening`, `reading`, `writing`, `speaking`; điểm trên 100, `null` là chưa có điểm |
+
+Còn chờ chốt: điểm lấy từ bài nào, thang 100 hay thang 10 như các phần dưới của trang.
+
 ## Docs và test
 
 - docs/02 mục 11, 12, 14, 14c, 16 đến 21b, "22. Mở app nhanh"; docs/03 mục 3 đến 5a (build, test, đăng, CI), 7 (URL), 8 (`localStorage`), 8b (đăng nhập demo), 9 (trang trắng), 11, 13 (tour, danh hiệu).
