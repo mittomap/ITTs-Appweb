@@ -11,7 +11,7 @@ export function Be({ mood, s }: { mood: string; s?: number }) {
 }
 export const kieu = (o: Record<string, string | number>) => o as CSSProperties; /* biến CSS --x */
 /* Màu riêng của biểu tượng từng mục, cùng một mục cùng màu ở menu và Trang chủ (A.mauMuc): CSS đọc biến --mi */
-/* Nghĩa trên thẻ lật: "nghĩa · câu dịch ví dụ" thì nghĩa đứng riêng, câu dịch chữ nhỏ bên dưới (docs/10 mục 81) */
+/* Nghĩa trên thẻ lật: "nghĩa · câu dịch ví dụ" thì nghĩa đứng riêng, câu dịch chữ nhỏ bên dưới (docs/10 mục 82) */
 export function NghiaThe({ m }: { m: string }) {
   const i = m.indexOf(' · ');
   return i < 0 ? (

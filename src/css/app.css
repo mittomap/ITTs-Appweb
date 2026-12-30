@@ -1220,7 +1220,7 @@ mark.ev.on{background:#FDE68A;box-shadow:0 0 0 2px #F59E0B}
 :root,[data-bd=dau]{--bf1:#FFEFEC;--bf2:#FFC4BF;--bfk:#A8121F;--bfw:rgba(255,246,245,.82)}
 [data-bd=cam]{--bf1:#FFF4E6;--bf2:#FFDDB8;--bfk:#B8480A;--bfw:rgba(255,248,240,.8)}
 [data-bd=dao]{--bf1:#FFF4F8;--bf2:#FBD6E6;--bfk:#B8336E;--bfw:rgba(255,247,251,.82)}
-/* Thẻ lật (docs/10 mục 81): chưa lật nền xám, chữ mực; lật rồi cả thẻ sang xanh lá và giữ xanh. Mọi bé như nhau */
+/* Thẻ lật (docs/10 mục 82): chưa lật nền xám, chữ mực; lật rồi cả thẻ sang xanh lá và giữ xanh. Mọi bé như nhau */
 .fc.fc-art{--fcV:var(--line);background:var(--soft);border-color:var(--fcV);box-shadow:0 3px 0 var(--fcV);transition:background .25s,border-color .25s,box-shadow .25s}
 .fc.fc-art.on{--fcV:color-mix(in srgb,var(--grn) 34%,var(--grnT));background:var(--grnT)}
 .fc.fc-art b{color:var(--ink);transition:color .25s}

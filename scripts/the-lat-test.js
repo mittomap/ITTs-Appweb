@@ -1,4 +1,4 @@
-/* Thẻ lật từ vựng (Team academic 31/12/2026: "ban đầu màu xám nhấn vào đổi tông xanh"; docs/10 mục 81).
+/* Thẻ lật từ vựng (Team academic 31/12/2026: "ban đầu màu xám nhấn vào đổi tông xanh"; docs/10 mục 82).
    Thẻ có tranh, thẻ chỉ có chữ trong bài học, thẻ lật ở Sổ tay của tôi; ba bé; máy tính, bảng, điện thoại: chưa lật thì xám, lật thì xanh lá,
    bấm lại thì về xám, chữ đọc rõ, lật mà hàng thẻ không cao lên, nghĩa không lộ trước khi lật.
    Chạy: python3 scripts/may-chu.py & node scripts/the-lat-test.js (~30 giây; ANH=/tmp/the-lat chụp từng ca) */

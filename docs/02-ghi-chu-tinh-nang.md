@@ -94,7 +94,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 2. Flashcard và Sổ tay
 - **Mô tả:** Thẻ từ lật xem nghĩa trong bài học; Sổ tay của bài học (Sổ từ vựng, Sổ ngữ pháp) mở dạng ngăn bên phải. Bộ sưu tập từ vựng theo topic, Sổ tay từ cá nhân.
 - **File chính:** `src/js/views/notes.js`, `tools.js`, màn: `next/man/module/TuVung.tsx`, `SoTayTu.tsx`, hình `src/js/data/wordpics.js`, từ `src/js/data/vtopics.js`.
-- **Màu thẻ (31/12/2026):** chưa lật xám, lật rồi cả thẻ xanh lá, mọi bé như nhau (docs/10 mục 81). Bấm lại thì úp xuống về xám, vẫn tính là đã xem. Kiểm: `node scripts/the-lat-test.js`.
+- **Màu thẻ (31/12/2026):** chưa lật xám, lật rồi cả thẻ xanh lá, mọi bé như nhau (docs/10 mục 82). Bấm lại thì úp xuống về xám, vẫn tính là đã xem. Kiểm: `node scripts/the-lat-test.js`.
 - **Dữ liệu:** `S.vocab` (từ đã thuộc), `S.notebook` (Sổ tay), `sessionStorage['itts-vocab']` (bộ lọc).
 - **Giới hạn:** hình là emoji/SVG, chưa có ảnh; chưa có lặp lại ngắt quãng (SRS).
 
@@ -213,6 +213,7 @@ Nguyên tắc: docs/10 mục 39. File chính: `src/js/views/hub.js`; kiểm: `sc
 ### 10. Lộ trình đến ngày thi
 - **Mô tả:** Từ ngày thi, mục tiêu, số phút mỗi ngày và các ngày học trong tuần, chia việc còn lại (bài học, đề luyện theo kỹ năng yếu, thi thử, Luyện nhanh) ra từng ngày. Việc hôm nay chốt lúc mở app trong ngày; việc chưa xong dồn sang ngày sau.
 - **File chính:** `src/js/views/plan.js` (URL `#/lo-trinh`).
+- **Ngày học trong tuần (31/12/2026):** mỗi ngày đang chọn một màu sáng riêng (`DISPLAY.ngayMau`, sửa ở admin › Cỡ hiển thị; `A.mauNgay`). Luật: docs/10 mục 81.
 - **Không có thẻ tiêu đề đầu trang (30/12/2026, anh: "Bỏ tab đầu lộ trình đến ngày"):** chưa đặt ngày thi thì vào là thấy form Lập lộ trình của bạn. Đúng ngày thi, lời chúc nằm trong form này. Cùng đợt bỏ thẻ chỉ lặp tên trang ở Bài thầy giao, Luyện tập, Thi thử (khi không có đề mời làm), Sổ câu sai khi không còn câu cần sửa. Nguyên tắc: docs/10 mục 7.
 - **Dữ liệu:** `S.plan` (`mins`, `wd`, `tasks`, `tick`…), `S.profile.examDate`, mục tiêu theo kỳ thi `S.profile.goals` (đọc qua `A.targetField(kỳ thi)`).
 - **Nhà tiên tri (13/12/2026):** hàng dưới thẻ Việc hôm nay ở Trang chủ, ô tỷ lệ cùng kiểu và thẳng cột với ô đếm ngày thi. Bé đang chọn (theo tên học viên đặt) đoán **tỷ lệ đậu bậc mục tiêu** kèm câu thoại theo mức, mục "Dựa vào gì?" mở ra từng yếu tố (thanh, % đạt, phần trăm tính vào tổng, câu giải thích). `A.passOdds()` trong `plan.js`:
