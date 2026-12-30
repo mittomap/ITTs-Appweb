@@ -86,6 +86,8 @@
       /* Hộp thoại vừa đóng còn đang lùi mục đệm trong lịch sử (dialog.js): đợi xong mới chuyển trang, không thì lệnh lùi hủy lệnh chuyển và học viên kẹt ở trang cũ */
       const di = () => { let ov = false; try { ov = !!(history.state && history.state.ov); } catch (e) { /* bỏ qua */ } if (ov && n++ < 25) return setTimeout(di, 20); if (new URL(u).pathname !== location.pathname) return location.replace(u); A.loc.hash = '#/'; location.reload(); };
       return setTimeout(di, 30); }
+    /* Trang quản trị cũng vậy: đăng xuất từ hộp thoại (còn thay đổi chưa lưu) thì đợi mục đệm lùi xong, không thì tải lại bị hủy, bấm xong vẫn thấy trang cũ */
+    if (!id && window.ITTS_ADMIN) { let n = 0; const cho = () => { let ov = false; try { ov = !!(history.state && history.state.ov); } catch (e) { /* bỏ qua */ } if (ov && n++ < 25) return setTimeout(cho, 20); taiLai(); }; return setTimeout(cho, 30); }
     taiLai(); };
 
   /* Danh sách học viên gửi về (phản ánh, tư vấn, đăng ký thi) nằm theo từng tài khoản; trang quản trị đọc gộp mọi tài khoản trên máy, lưu thì trả về đúng chỗ */

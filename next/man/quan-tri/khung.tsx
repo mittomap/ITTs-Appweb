@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Ruot, trangDang } from './goc';
 import { portalShell } from './mentor-cong';
 import { tabHead } from './trang';
@@ -13,6 +13,11 @@ const soNhap = () => {
   const K = (window as any).ITTS_KHO,
     d = Qt.draftKeys();
   return K ? d.filter((k: string) => !K.laKho(k)).length + K.nhap().filter((x: any) => !x.u.startsWith('tt:')).length : d.length;
+};
+/* Màu riêng của biểu tượng từng mục menu (DISPLAY.navMauQt, docs/10 mục 67); admin.css đọc biến --mi */
+const mau = (ic: string) => {
+  const m = A.mauMucQt(ic);
+  return m ? ({ '--mi': m } as CSSProperties) : undefined;
 };
 /* Khung trang quản trị (menu, thanh trên, thanh Lưu), màn đăng nhập */
 export function nav() {
@@ -51,7 +56,7 @@ export function nav() {
         chSum += ch;
         return (
           <Fragment key={iK}>
-            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} aria-current={on ? 'page' : undefined}>
+            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(s.ic || g.ic)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
               <span>{s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
@@ -66,6 +71,7 @@ export function nav() {
                 href={Qt.secHref('mentorq', 'tin-nhan')}
                 data-tour-at="m-asks"
                 className={chuoi`qtr-ni${Qt.mqMsg() ? ' on' : ''}`}
+                style={mau('chat')}
                 aria-current={Qt.mqMsg() ? 'page' : undefined}
               >
                 {A.icon && A.icon.chat ? <Html h={A.icon.chat(18)} /> : null}
@@ -90,7 +96,7 @@ export function nav() {
     const open = Qt.navOpenG(g);
     return (
       <div key={gi} className={chuoi`qtr-g${open ? ' open' : ''}`}>
-        <button type="button" className="qtr-gh" data-a="navg" data-g={g.g} aria-expanded={open} data-tour-at={chuoi`g-${gi}`}>
+        <button type="button" className="qtr-gh" style={mau(g.ic)} data-a="navg" data-g={g.g} aria-expanded={open} data-tour-at={chuoi`g-${gi}`}>
           <Html h={Qt.IC[g.ic]} />
           <span>{g.g}</span>
           {!open && nrSum ? <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none">{nrSum}</b> : null}

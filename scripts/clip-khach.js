@@ -26,8 +26,8 @@ const CANH = {
   'so-cau-sai': { vai: 'hoc-vien', duong: '#/khoa-hoc/vstep-b1ft/so-cau-sai', an: '.toasts,.tutor-fab,.wb-chip,.ws-f', toi: '.card:has(.ws-card)', toiVi: 70,
     buoc: [['cho', 2.4], ['cham', '[data-mk^=redo]', 1.4], ['cuon', 'main .card.quiz'], ['cho', 0.8], ['cham', '.card.quiz .opt >> nth=2', 1], ['cham', '[data-act=check]', 3.6]] },
   /* Lộ trình đến ngày thi: hôm nay làm gì */
-  'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-hero',
-    buoc: [['cho', 2.2], ['cuon', '.pl-list'], ['cho', 3]] },
+  'lo-trinh': { vai: 'hoc-vien', duong: '#/lo-trinh', vuaSuc: true, an: '.toasts,.tutor-fab,.pl-hero .pl-miss', toi: '.pl-list', anhCho: 0.15 /* mở bằng việc hôm nay, 7 ngày tới (mẫu anh gửi 30/12/2026), rồi mới tới ngày thi */,
+    buoc: [['cho', 3.6], ['cuon', '.pl-hero'], ['cho', 2.4]] },
   /* Nộp bài thi thử, có điểm ngay */
   'thi-thu-diem': { vai: 'hoc-vien', duong: '#/thi-thu', an: '.toasts,.tutor-fab,.mk-note-row', toi: '.mk-res', toiVi: 150,
     chuanBi: ["(()=>{const T=App.MOCKS.find(x=>x.id==='mock-olms-v05'),L=App.mockItems.L(T),R=App.mockItems.R(T),D={fl:{},sec:4,left:[320,410,600,0],pL:{},pR:{},played:{},texts:['',''],tab:0,st:0,self:{W:6,S:6.5},at:null};L.forEach((q,i)=>D.pL[i]=i%6==4?(q.a+1)%4:q.a);R.forEach((q,i)=>D.pR[i]=i%5==3?(q.a+1)%4:q.a);localStorage['itts-mock-'+T.id]=JSON.stringify(D);location.hash=App.url.mock(T.id)})()"],
@@ -66,7 +66,7 @@ async function quay(b, ten, C) {
   const mp4 = path.join(OUT, ten + '.mp4');
   await new Promise((ok, no) => { const f = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', path.join(dir, 'l.txt'), '-vf', 'fps=24,scale=540:960:flags=lanczos,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '30', '-movflags', '+faststart', '-an', mp4]); f.on('close', (c) => (c ? no(new Error('ffmpeg ' + c)) : ok())); });
   /* ảnh chờ: khung ở khoảnh khắc chính (60% thời lượng) */
-  const k = frames[Math.floor(frames.length * 0.82)];
+  const k = frames[Math.floor(frames.length * (C.anhCho || 0.82))];
   await new Promise((ok) => { const f = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', '-', '-vf', 'scale=360:640', '-q:v', '78', path.join(OUT, ten + '.webp')]); f.stdin.end(k.b); f.on('close', ok); });
   fs.rmSync(dir, { recursive: true, force: true });
   console.log(ten, frames.length + ' khung', ((frames[frames.length - 1].t - t0) / 1000).toFixed(1) + 's', Math.round(fs.statSync(mp4).size / 1024) + ' KB');

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 26e6b13925ce733a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 5d0117d7a200cf51 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -170,7 +170,20 @@
   function nutLai() {
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("button", { type: "button", className: "qtr-btn pri", "data-a": "admlai", children: "Đăng nhập lại" });
   }
+  function hoiAi() {
+    const w = Qt.techWho();
+    return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+      "Chưa có mật khẩu máy chủ thì hỏi ",
+      w ? /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("b", { children: w }) : "người quản lý trung tâm",
+      "."
+    ] });
+  }
   function theLai(viec, sai, at) {
+    if (!(A.afi && A.afi.api && A.afi.api()))
+      return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "qtr-card max-w-[560px]", "data-tour-at": at, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h2", { children: "Chưa nối máy chủ" }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("p", { className: "qtr-mute mt-1.5", children: "Bạn điền địa chỉ máy chủ ở mục Hỏi Mentor › Phòng hỏi Mentor rồi mở lại trang này." })
+      ] });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("section", { className: "qtr-card max-w-[560px]", "data-tour-at": at, "data-can-lai": "", children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("h2", { children: [
         "Đăng nhập lại để xem ",
@@ -178,7 +191,8 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("p", { className: "qtr-mute mt-1.5 mb-3", children: [
         lyDoLai(sai),
-        " Đăng nhập lại một lần bằng mật khẩu máy chủ, sau đó mọi mục mở thẳng."
+        " Đăng nhập lại một lần bằng mật khẩu máy chủ, sau đó mọi mục mở thẳng. ",
+        hoiAi()
       ] }),
       nutLai()
     ] });
@@ -1277,7 +1291,7 @@
         "."
       ] }) });
     const N = A.mq.net(), key = localStorage.getItem(A.mq.AKEY) || "";
-    const st = N.net === false ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-red", children: "Không kết nối được máy chủ" }) : N.err === "key" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-red", children: "Sai mật khẩu máy chủ" }) : N.at ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+    const st = N.net === false ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-red", children: "Không kết nối được máy chủ" }) : N.err === "key" ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-red", children: "Cần đăng nhập lại" }) : N.at ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-grn", children: "Đã nối máy chủ" }),
       " ",
       /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "qtr-mute", children: chuoi`cập nhật ${A.mq.hm(N.at)}` })
@@ -1313,7 +1327,7 @@
       ] });
     Qt.zoomTai();
     const Z = Qt.ZCF, ban = Qt.zcfBusy;
-    const the = (mau, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau ? " er-t-" + mau : ""), children: t });
+    const the = (mau2, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau2 ? " er-t-" + mau2 : ""), children: t });
     const nut = (a, t, r, cls = "ghost") => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: chuoi`qtr-btn sm ${cls}`, "data-a": a, "data-room": r ? r.id : void 0, disabled: !!ban, "aria-label": r ? t + " " + r.name : void 0, children: t });
     const hang = (ten, chi, tt, nuts) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
       "li",
@@ -4370,8 +4384,8 @@
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: chuoi`Kết quả tìm “${Qt.q}”` }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "qtr-mute", children: [
           A.ordAdmin && A.ordAdmin.state().need && !Qt.PORTAL ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
-            "Chưa tìm trong đơn chuyển khoản vì máy chủ chưa xác nhận lần đăng nhập này. ",
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("a", { href: Qt.secHref("orders"), children: "Mở Đơn chuyển khoản" }),
+            "Chưa tìm trong đơn chuyển khoản, bạn đang vào bằng mật khẩu dùng chung. ",
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-a": "admlai", children: "Đăng nhập lại" }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("br", {})
           ] }) : null,
           chuoi`${ppl.length ? chuoi`${ppl.length} học viên, đơn; ` : ""}${pages.length ? chuoi`${pages.length} trang, ` : ""}${out.length >= 80 ? "hơn 80" : out.length} kết quả trong nội dung.`
@@ -4404,6 +4418,10 @@
     const K = window.ITTS_KHO, d = Qt.draftKeys();
     return K ? d.filter((k) => !K.laKho(k)).length + K.nhap().filter((x) => !x.u.startsWith("tt:")).length : d.length;
   };
+  var mau = (ic) => {
+    const m = A.mauMucQt(ic);
+    return m ? { "--mi": m } : void 0;
+  };
   function nav() {
     const dk = Qt.dirtyKeys(), drk = Qt.draftKeys();
     return Qt.SECTIONS.filter((g) => !g.hidden).map((g, gi) => {
@@ -4434,7 +4452,7 @@
           nrSum += nr;
           chSum += ch;
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_react7.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, "aria-current": on ? "page" : void 0, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(s.ic || g.ic), "aria-current": on ? "page" : void 0, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[s.ic || g.ic] }),
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.name }),
               ch ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "qtr-dot", title: "Có thay đổi chưa xuất bản" }) : null,
@@ -4446,6 +4464,7 @@
                 href: Qt.secHref("mentorq", "tin-nhan"),
                 "data-tour-at": "m-asks",
                 className: chuoi`qtr-ni${Qt.mqMsg() ? " on" : ""}`,
+                style: mau("chat"),
                 "aria-current": Qt.mqMsg() ? "page" : void 0,
                 children: [
                   A.icon && A.icon.chat ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: A.icon.chat(18) }) : null,
@@ -4461,7 +4480,7 @@
         return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "qtr-g qtr-g0", children: items }, gi);
       const open = Qt.navOpenG(g);
       return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: chuoi`qtr-g${open ? " open" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-gh", "data-a": "navg", "data-g": g.g, "aria-expanded": open, "data-tour-at": chuoi`g-${gi}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-gh", style: mau(g.ic), "data-a": "navg", "data-g": g.g, "aria-expanded": open, "data-tour-at": chuoi`g-${gi}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[g.ic] }),
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: g.g }),
           !open && nrSum ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { className: "min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none", children: nrSum }) : null,
@@ -4556,7 +4575,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: "assets/logo.png", alt: "The Tutors", className: "mp-logo", width: 320, height: 164 }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "eyebrow", children: "Dành cho nhân sự trung tâm" }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h1", { children: "Trang quản trị" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute", children: Qt.admLai ? "Dùng mật khẩu máy chủ để mở cả học viên, đơn chuyển khoản, bài nộp. Đăng nhập một lần, máy này nhớ." : "Đăng nhập tài khoản quản trị để sửa nội dung, giá, Mentor và theo dõi học viên." }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute", children: Qt.admLai ? "Dùng mật khẩu máy chủ để mở cả học viên, đơn chuyển khoản, bài nộp. Đăng nhập một lần, máy này nhớ." : "Đăng nhập để sửa nội dung, giá, Mentor. Muốn xem học viên, đơn, bài nộp thì dùng mật khẩu máy chủ." }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "qtr-f", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Tài khoản" }),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-u", className: "qtr-in", autoComplete: "username", spellCheck: false, value: Qt.admLai ? "admin" : "" })
@@ -4566,7 +4585,8 @@
         pwBox(/* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-p", className: "qtr-in", type: "password", autoComplete: "current-password" }))
       ] }),
       Qt.ADMERR ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "mq-err", role: "alert", children: Qt.ADMERR }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn pri mp-go", type: "submit", children: "Đăng nhập" })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn pri mp-go", type: "submit", children: "Đăng nhập" }),
+      Qt.admLai || Qt.ADMERR ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute mt-3", children: hoiAi() }) : null
     ] }) });
   }
 

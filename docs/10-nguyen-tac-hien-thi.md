@@ -406,13 +406,11 @@ Trang danh mục (khóa học, gói, module...) luôn hiện đủ mục cho ng�
 - **Mỗi lần đổi chỗ bán, soát đủ 3 nhóm**: khách, tài khoản chưa mua, người đã mua (chỉ VSTEP, chỉ APTIS, cả hai, hết hạn). Một chỗ sửa cho khách thường cũng thiếu ở tài khoản chưa mua (vd ổ khóa bài học, kỳ thi mở sẵn ở Luyện tập).
 - **Không bán thứ người mua chưa dùng được; thứ thuộc khóa thì theo hạn khóa** (anh 18/12/2026; riêng module từ 30/12/2026 mở hết, không bán): đề luyện, thi thử là một phần của khóa nên hết hạn thì khóa theo (vẫn giữ và mở lại phần đã làm). Mỗi khi thêm sản phẩm hay quyền mới: hỏi "người mua lúc này có dùng được ngay không", "hết hạn thì cái gì còn, cái gì khóa", rồi soát mọi lối vào (danh sách, link thẳng, Kế hoạch, Luyện nhanh, thẻ ở Trang chủ, giỏ, thanh toán) cho cùng một luật.
 
-## 35. Họa tiết nền: giữ cho sinh động, nhưng không nằm sau chữ, nút (18/12/2026)
-Anh góp ý hai lần: "ái nền hình như làm rối mắt nhỉ" (họa tiết lọt sau chữ, nút ở khung chào trên điện thoại), rồi "nền trơn làm chán quá" khi bỏ hẳn. Anh chọn phương án 2: họa tiết quanh bé.
-- Họa tiết LẶP (lát cam, tim, hạt dâu, chấm, sọc..., kể cả đặt bằng `::before`/`::after`) đặt theo **vùng**, không phủ cả khung: chỉ trải sau vùng hình minh họa / bé (ví dụ khung chào: `.bd-stage`, `.gta-side`), còn cột chữ, tiêu đề, nút chính để nền trơn (chuyển màu nhạt). Vùng thuần trang trí (ảnh bìa khóa `.c-cover`) và sọc báo trạng thái trong thanh dữ liệu (`.wk-bar i.few`, `.mqw-bar i.few`, `.ve-seg.fast .ve-bar`) vẫn được dùng.
-- Mọi thứ nằm trên vùng họa tiết phải có **nền đặc**: bóng thoại, thanh chọn (`.bd-seg` nền `--card`, không trong suốt), link có nền viên, hình bé có quầng nền thẻ phía sau. Thanh chọn nền bán trong suốt sẽ lộ họa tiết, coi là lỗi. Nếu trong vùng họa tiết có khối đặc lớn (thẻ học thử của khách), cho họa tiết mờ hẳn trước khối đó; đừng để họa tiết chỉ còn dải mép chạy quanh khối (thành viền hoa văn). Trên điện thoại cột bé xếp dọc gần kín bóng thoại, thanh chọn: họa tiết chỉ là một cụm nhỏ quanh hình bé (mask hình bầu dục), không trải theo cả cột (lỗi 18/12/2026: dải họa tiết mỏng chạy quanh thanh chọn bé và link "Xem phong cách từng bé").
-- Không trông vào "làm mờ dần (mask) cả khung": khung hẹp, trên điện thoại nội dung phủ kín nên họa tiết vẫn lọt sau chữ. Mask chỉ dùng để mép vùng họa tiết mềm (khoảng 40-70px).
-- Không bỏ hẳn họa tiết chỉ vì rối: nền trơn làm app chán (anh 18/12/2026). Sửa bằng cách dời họa tiết sang vùng không có chữ.
-- `--bdm` (họa tiết từng bé) khai báo trong `src/css/app.css`; web giới thiệu đọc qua `sync-from-app.js`. Áp dụng cả app, admin, Cổng Mentor và web giới thiệu. Khi audit, chụp cả điện thoại (360px), cả khách lẫn học viên.
+## 35. Nền sau bé để trơn, không rải họa tiết (30/12/2026, thay cách làm 18/12)
+Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12) app rải hạt dâu, lát cam, tim quanh bé; nay bỏ hẳn cho cả ba bé, ở app và web giới thiệu. Đừng thêm lại.
+- Khối có bé: nền chuyển màu nhạt theo màu bé, không hình lặp phía sau. Muốn sinh động thì dùng bé, lời bé, ảnh app thật.
+- Còn giữ: chấm, sọc, ô lưới nhạt phân biệt VSTEP, APTIS, TOEIC ở thẻ khóa khi có từ hai kỳ thi (`--exm`), sọc báo trạng thái trong thanh dữ liệu, ảnh bìa khóa. Các hình lặp này đặt ở vùng không có chữ, nút; vật nằm trên phải có nền đặc.
+- Kiểm: `scripts/lop-chung-test.js` báo nếu `--bdm` quay lại `app.css`.
 
 ## 36. Gợi ý, mẹo phải đọc được khi xem lướt (22/12/2026, họp 21/12: "gợi ý quá mờ nhạt")
 - Chữ gợi ý, mẹo dành cho học viên: từ 15px, màu `--ink` hoặc `--ink2`, không dùng `--mute`, không viết hoa cả dòng. Bóng đèn `icon.bulb` màu `--amb`.
@@ -773,6 +771,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
+- **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. Mục con trong nhóm không có biểu tượng. Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
@@ -839,3 +838,25 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Ô bài, nhãn, nút không đè nhau ở mọi tình trạng: mốc ngay sau bài đang học, còn một bài, bài cuối. Thêm tình trạng mới thì thêm ca vào bài kiểm.
 - Điện thoại: chữ và nút trước, con đường bên dưới, bớt chỗ, bỏ thẻ tên phần vì dòng phía trên đã ghi.
 - Kiểm: `scripts/the-chang-test.js`.
+
+## 75. Màn mở đầu của khách: một thẻ tính, một bé to, một khung máy (30/12/2026, anh gửi ảnh mẫu: "Thiết kế lại trang giới thiệu này")
+
+- Trái: tiêu đề hai dòng cân nhau, một câu dẫn, rồi MỘT thẻ "Tính toán lộ trình" chứa cả chỗ chọn (trên) và thẻ trắng kết quả (dưới: số tháng, các chặng, học phí, nút chính). Không để hàng chọn nằm trần trên nền. Link phụ "Tính theo ngày thi" ở đầu thẻ, không chen dưới nút chính.
+- Phải: hàng chọn bé đứng trên cùng, lời bé, bé to ở giữa có bốn biểu tượng việc trong app, khung máy ở mép phải. Bốn biểu tượng dùng biểu tượng và màu của menu (mục 67), chỉ để minh họa, không bấm.
+- Khung máy: viền titan, thanh trạng thái, vạch dưới nằm ngoài clip; màn bên trong luôn là clip app thật. Không vẽ thêm lịch, chuông hay nút app không có. Mọi trang khách dùng chung khung này (`DienThoai` ở `next/man/khach/chung.tsx`); thẻ thu nhỏ giữ khung cũ (mục 55).
+- Chọn từng câu thì tiêu đề, khung máy đứng yên (canh theo mép trên), thẻ chỉ dài xuống dưới. Màn máy tính thấp bỏ câu dẫn từ đầu, không đợi chọn xong mới bỏ.
+- Khách thi gấp: thẻ nói thẳng chưa kịp kèm nút Đổi ngày thi, lời bé cũng nói theo ngày thi, không để "5 tháng" đứng cạnh "2 tháng" mà không giải thích. Có ngày thi mà gói dài hơn lộ trình (3 tháng học, gói 4 tháng) thì ghi lý do ngay dưới các chặng.
+- Clip lộ trình mở bằng việc hôm nay và 7 ngày học tới, đếm ngược ngày thi đến sau.
+- Vừa một khung hình như mục 71. Máy tính: trọn thẻ và khung máy, kể cả lộ trình bốn chặng, chặng cấp tốc tên dài, khách thi gấp có thêm một dòng. Điện thoại: giá và nút chính bám đáy màn khi thẻ còn trong tầm mắt.
+- Lộ trình dài hơn gói dài nhất (12 tháng) thì ghi "Học phí 12 tháng đầu", không để khách tưởng đó là tiền cả lộ trình.
+- Kiểm: `CHI=mo-dau node scripts/mot-khung-test.js` (~10 giây).
+
+## 76. Lịch dài thì vẽ thành đường các nút, chi tiết hiện khi rê chuột (30/12/2026, anh: "thiết kế lại lộ trình với số nút bằng với số ngày và hover vào nút ngày đó sẽ hiển thị chi tiết")
+
+- Gần hai trăm thẻ chữ thì không ai đọc. Một ngày một nút, nhìn là thấy dài bao nhiêu, đang ở đâu, chặng nào tới khi nào; việc của từng ngày chỉ hiện khi rê chuột, chạm, đi bằng phím mũi tên.
+- Số nút đúng bằng số ngày học ghi ở tiêu đề. Khúc chia theo chặng thật, không chia đều 25 ngày cho đẹp.
+- Còn bài chưa kịp xếp thì nói ngay cuối đường, không để tưởng đi hết đường là học đủ. Điện thoại gập khúc cuối thì vẫn ghi ngày thi.
+- "Ngày n" là ngày học thứ n trên app: nối tiếp các ngày đã học thật, nên bỏ một buổi thì số của các ngày sau lùi lại một.
+- Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
+- Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
+- Kiểm: `scripts/duong-ngay-test.js`.
