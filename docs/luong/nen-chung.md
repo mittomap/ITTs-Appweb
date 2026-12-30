@@ -2,7 +2,7 @@
 
 > Luồng của repo [app]. Bảng chọn luồng, file dùng chung, quy ước giữa các luồng: `docs/00-so-do-tri-thuc.md`. Đổi file, hàm chính của luồng thì sửa file này cùng lần đẩy.
 
-Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ tay, build, CI. Việc ở đây ảnh hưởng mọi luồng: làm gọn, đẩy sớm.
+Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build, CI. Việc ở đây ảnh hưởng mọi luồng: làm gọn, đẩy sớm.
 
 ## Bản đồ thư mục
 
@@ -10,23 +10,21 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 |---|---|
 | `src/thu-tu-ma.json` | Thứ tự nạp mã của app (`app`) và trang quản trị (`quanTri`); thêm file JS thì thêm dòng ở đây |
 | `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
-| `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`), `huong-dan/index.html` (`scripts/guidebook/in.js`) |
+| `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`) |
 | `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi. Không đẩy thẳng main sang nhánh đó, không gộp nhánh đó về main |
 | `scripts/tach-artifact.sh` | Tách gói admin quá 32 MiB thành hai nửa cho bản sao đăng artifact (docs/03 mục 5) |
 | `content-data.js` | Nội dung đã xuất bản từ admin (`{}` = dùng nội dung gốc trong code) |
 | `src/css/app.css` | CSS viết tay của app học viên: thành phần dùng chung, kiểu theo ngữ cảnh, chuyển động (`docs/17-tailwind.md`) |
-| Phông chữ (Plus Jakarta Sans) | Đặt ở `src/css/app.css` (`body`, và `*` nới dấu cách); tải ở `scripts/khung.js`, `next/thanh-phan/goi.tsx`, `scripts/guidebook/template.html`. Vì sao không tải nét 400, 600: docs/10 mục 69 |
+| Phông chữ (Plus Jakarta Sans) | Đặt ở `src/css/app.css` (`body`, và `*` nới dấu cách); tải ở `scripts/khung.js`, `next/thanh-phan/goi.tsx`. Vì sao không tải nét 400, 600: docs/10 mục 69 |
 | `src/css/tailwind.css` | Bảng màu, cỡ, mốc màn hình của Tailwind; `next/scripts/goi-css.mjs` đọc, sinh `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` (SINH RA). Kiểm: `scripts/tailwind-test.js` |
 | `src/js/*.js` | Lõi và tính năng dùng chung (bảng Lõi bên dưới + file từng luồng) |
 | `src/js/views/*.js` | Từng trang học viên (bảng Trang bên dưới + file từng luồng) |
 | `src/js/data/*.js` | Nội dung và cài đặt (bảng Dữ liệu bên dưới + file từng luồng) |
 | `src/admin/` | `admin.js` (menu `SECTIONS`, dữ liệu, nút bấm của trang quản trị, Cổng Mentor; phần vẽ ở `next/man/quan-tri/`, gói thành `man-qt.js`; phần Mentor ở `next/man/mentor/dieu-hanh/`, gói thành `mentor-qt.js`), `studio.js` + `studio.css` (trình soạn `#/soan/...`), `import-parse.js` (tách Word/Excel/văn bản), `admin.css`, `guard.js` (chống trang trắng), `flag*.js` |
 | `scripts/` | `build.sh`, `chia-goi.js` (chia gói tải trước, tải sau), `dung-luong.js` (đo dung lượng trang trên GitHub Pages, chặn từ 900 MB), `chu-bai.js` (đổi chữ "Buổi" của OLMS thành "Bài" lúc đóng gói), `trang-goi.js` (dựng `index.html`, `mentor.html`), `man-dau.js` (chụp màn mở đầu của khách → `src/man-dau.json`, SINH RA), `kiem-the-script.js` (build gọi), `goi-test.js` (kiểm chia gói), `toc-do.js` (đo máy yếu, 3G), `logic-test.js` (4 câu hỏi logic, docs/10), `dong-bo-test.js` + `dong-bo-chung.js` (đổi một nơi thì mọi nơi đổi theo, bảng đầu `docs/checklist-dong-bo.md`), `so-do-test.js` + `so-do-hang.js` (bản đồ tri thức có theo kịp code không, file nào thuộc hàng nào của bảng đó), `audit-test.js` (lỗi đã gặp ngày 22/12, giữ để không tái phát), `may-chu-gia.js` (máy chủ giả dùng chung: chạy mọi file .gs thật trong Node), test Playwright (`smoke-test.js`, `url-test.js`, `mentor-e2e.js` (buổi Mentor hai phía, máy chủ giả + Zoom giả, docs/11 mục 5), `rl-test.js`, `pace-test.js`, `sang-test.js` (máy chế độ tối vẫn nền sáng), `muc-tieu-test.js` (mục tiêu lúc mua đi theo vào phần học), `filter-jump-test.js`, `cover*-test.js`, `float-audit.js`), `check-sessions.js`, `para-coverage.js`, `import-content.js`, `adblock-lists.js` + `fixtures/`, `viec-kem-theo.js` (in việc kèm theo theo file vừa đổi) |
-| `scripts/guidebook/` | Dựng Sổ tay bằng ảnh → `huong-dan/` và `src/js/data/guidebook-shots.js` (README riêng trong thư mục) |
-| `scripts/ngay-chup.js` | Chụp Sổ tay, quay clip khách vào Chủ nhật thì cho app thấy ngày thứ Hai, tránh ảnh ngày nghỉ |
+| `scripts/ngay-chup.js` | Quay clip khách vào Chủ nhật thì cho app thấy ngày thứ Hai, tránh ảnh ngày nghỉ |
 | `scripts/apps-script/` | `mentor.gs` (máy chủ chạy thử Hỏi Mentor trên Google Apps Script), `sync.js` (workflow `apps-script.yml` dùng) |
 | `next/` | Bản Next.js + PostgreSQL, dùng chung `src/`; `next/man/`: màn viết bằng React, cả hai bản dùng: `next-postgres.md` |
-| `huong-dan/` | Ảnh Sổ tay, SINH RA (bản in `index.html` dựng lúc build) |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
 | `.github/workflows/` | `tester.yml` (7:00 sáng, `scripts/tester-that.js` đi trên bản thật), `ci.yml` (bộ kiểm chia bốn máy, `scripts/kiem-nhanh.sh` với `PHAN=1/4`..`4/4`, đủ cả bốn mới đạt → đưa `main` kèm html sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng, ghi lỗi vào commit, không gửi mail: `scripts/bao-loi.js`, đọc lỗi `node scripts/bao-loi.js xem`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
@@ -50,7 +48,6 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học. Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
-| `js/guidebook.js` | Sổ tay hướng dẫn bằng ảnh (`#/so-tay`, admin) |
 | `buddy.js`, `bubble.js`, `tutor.js` | Ba bé (`A.BUDDIES`), bong bóng lời bé (`A.BUBBLES`), bé nổi mở trợ lý bé (`tro-ly-be.md`) |
 | `tieng.js` | Tiếng báo đúng, sai khi chấm từng câu: `A.tieng('ok'\|'some'\|'no')`, công tắc `A.tiengSw()`; admin › Quy tắc học (`ansSound`, `ansVol`). Màn mới có chấm từng câu thì gọi hàm này; Thi thử, bài kiểm tra trình độ thì không. Kiểm: `scripts/tieng-test.js` |
 | `doc-chon.js` | Đọc đáp án khi bấm chọn trong màn học: `A.docChon.cau(phần, câu)` trả câu này đọc gì, lúc nào; công tắc `CongTacDoc` (`next/man/nen/chung.tsx`); admin › Quy tắc học (`docChon`...`docAm`), trình soạn khóa (`doc` của phần). Luyện tập, Thi thử không gọi. Kiểm: `scripts/doc-chon-test.js`. Chi tiết docs/02 |
@@ -71,7 +68,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
-| `#/so-tay[/<trang>]` | `guidebook` | `guidebook.js` |
+| `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |
 | `#/dang-ky-thi[/moi\|/<mã>\|/<mã>/sua]` | `examReg*` | React `next/man/thi/`, dữ liệu ở `views/examreg.js`, xem `dang-ky-thi.md` |
 
 ## Dữ liệu
@@ -80,7 +77,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 |---|---|
 | Cài đặt chung: `A.RULES`, `A.DISPLAY`, `A.CONTACT`, `A.CONSULT` (Được tư vấn trước, web cũng dùng), `A.PAYMENT`, `A.HINTS`, `A.MENTOR_ROOM`, `A.COURSE_TITLES`, `A.UI_TEXT`, `A.UI_EDITS`, `A.TOUR` | `settings.js` |
 | Đơn đăng ký thi `A.EXAM_REG`, danh bạ đơn vị thi `A.EXAM_CENTERS` | `examreg.js` (`dang-ky-thi.md`) |
-| Tour quản trị, Sổ tay | `admin-tour.js`, `data/guidebook.js`, `guidebook-shots.js` (SINH RA) |
+| Tour quản trị | `admin-tour.js` |
 
 ## Docs và test
 

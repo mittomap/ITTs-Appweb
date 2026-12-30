@@ -199,12 +199,6 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 - **Ô thời hạn ở cả Trang chủ và Hồ sơ**: cùng một khối dùng chung (A.accountCard / A.accountTable); Trang chủ là chỗ nhắc, Hồ sơ là chỗ quản lý có thêm danh sách đã mua. Giữ cả hai.
 - **Bong bóng lời bé ở góc phải** che một phần nội dung vài giây khi vào trang: tự thu lại sau 7–9 giây và có nút ẩn, giữ nguyên.
 
-## Sổ tay hướng dẫn bằng ảnh (14/12/2026)
-
-- Ảnh chụp từ dữ liệu demo, không tự cập nhật: sau mỗi đợt đổi giao diện hoặc thêm trang sổ tay, chạy lại `node scripts/guidebook/build.js` (xem scripts/guidebook/README.md). Nhân sự thêm trang mới trong admin thì trang đó chưa có ảnh cho tới khi chạy build.
-- Ảnh nằm cùng website (~97 ảnh JPEG). Nếu sau này có máy chủ, có thể chuyển ảnh lên kho ảnh/CDN.
-- Chỗ chỉ trên ảnh (`text:`, `css:`…) là mã kỹ thuật; đổi chữ trên giao diện có thể làm mất số, build và smoke test sẽ báo.
-
 ## Bản Next.js + PostgreSQL (24/12/2026)
 
 Đã viết trong `next/` (docs/luong/next-postgres.md): trang, máy chủ, database 31 bảng, kho bài tập và đề trong database, nâng cấp database theo phiên bản, xuất bản nội dung, nhập từ Google Sheet. Bản thử `admin-next/` trước đây đã hủy 15/12/2026, không liên quan.
