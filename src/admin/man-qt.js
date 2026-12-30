@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu dd9c41ee6a34861d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 6c9038c5fac8504e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1319,7 +1319,7 @@
       ] });
     Qt.zoomTai();
     const Z = Qt.ZCF, ban = Qt.zcfBusy;
-    const the = (mau, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau ? " er-t-" + mau : ""), children: t });
+    const the = (mau2, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau2 ? " er-t-" + mau2 : ""), children: t });
     const nut = (a, t, r, cls = "ghost") => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: chuoi`qtr-btn sm ${cls}`, "data-a": a, "data-room": r ? r.id : void 0, disabled: !!ban, "aria-label": r ? t + " " + r.name : void 0, children: t });
     const hang = (ten, chi, tt, nuts) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
       "li",
@@ -4417,6 +4417,10 @@
     const K = window.ITTS_KHO, d = Qt.draftKeys();
     return K ? d.filter((k) => !K.laKho(k)).length + K.nhap().filter((x) => !x.u.startsWith("tt:")).length : d.length;
   };
+  var mau = (ic) => {
+    const m = A.mauMucQt(ic);
+    return m ? { "--mi": m } : void 0;
+  };
   function nav() {
     const dk = Qt.dirtyKeys(), drk = Qt.draftKeys();
     return Qt.SECTIONS.filter((g) => !g.hidden).map((g, gi) => {
@@ -4447,7 +4451,7 @@
           nrSum += nr;
           chSum += ch;
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_react7.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, "aria-current": on ? "page" : void 0, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(s.ic || g.ic), "aria-current": on ? "page" : void 0, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[s.ic || g.ic] }),
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.name }),
               ch ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "qtr-dot", title: "Có thay đổi chưa xuất bản" }) : null,
@@ -4459,6 +4463,7 @@
                 href: Qt.secHref("mentorq", "tin-nhan"),
                 "data-tour-at": "m-asks",
                 className: chuoi`qtr-ni${Qt.mqMsg() ? " on" : ""}`,
+                style: mau("chat"),
                 "aria-current": Qt.mqMsg() ? "page" : void 0,
                 children: [
                   A.icon && A.icon.chat ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: A.icon.chat(18) }) : null,
@@ -4474,7 +4479,7 @@
         return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "qtr-g qtr-g0", children: items }, gi);
       const open = Qt.navOpenG(g);
       return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: chuoi`qtr-g${open ? " open" : ""}`, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-gh", "data-a": "navg", "data-g": g.g, "aria-expanded": open, "data-tour-at": chuoi`g-${gi}`, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-gh", style: mau(g.ic), "data-a": "navg", "data-g": g.g, "aria-expanded": open, "data-tour-at": chuoi`g-${gi}`, children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[g.ic] }),
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: g.g }),
           !open && nrSum ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { className: "min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none", children: nrSum }) : null,
