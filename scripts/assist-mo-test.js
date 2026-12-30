@@ -1,5 +1,5 @@
 /* Trợ lý bé mở trang rồi báo có đúng sự thật không (anh 28/12/2026: đang đứng ở Bài 4 mà bé nói "chưa mở được trang Bài 4").
-   MỌI nút của MỌI câu trả lời × học viên, chưa mua, khách: bấm lần một phải báo mở được, bấm lần hai phải báo đang ở sẵn. Thêm: đứng giữa bài, link cũ, bài sắp mở, trang bị khóa, trang không có, module tạm khóa, ở lại khi được hỏi thoát bài, mạng chậm, mất mạng.
+   MỌI nút của MỌI câu trả lời × học viên, chưa mua, khách: bấm lần một phải báo mở được, bấm lần hai phải báo đang ở sẵn. Thêm: đứng giữa bài, link cũ, bài sắp mở, trang bị khóa, trang không có, ở lại khi được hỏi thoát bài, mạng chậm, mất mạng.
    python3 scripts/may-chu.py & node scripts/assist-mo-test.js   (~1 phút; --loi: chỉ in lỗi). Mạng chậm, mất mạng chạy trên index.html (bản đóng gói), nên build trước. */
 const { chromium, devices } = require('./chu-thuong.js');
 const BASE = (process.env.BASE || 'http://localhost:8765/').replace(/[^/]*$/, '');
@@ -42,7 +42,7 @@ const canh = async (b) => {
   r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && /Bài 1 /.test(r.say), 'Bài 1 không lẫn với Bài 10', r); await ve('#/khoa-hoc/vstep-b1ft/buoi-10'); r = await bam('#/khoa-hoc/vstep-b1ft/buoi-1'); check(r.ok && !r.here, 'đang ở Bài 10 thì Bài 1 không phải đang ở sẵn', r);
   r = await bam('#/khoa-hoc/toeic-750/buoi-2'); check(!r.ok && r.why === 'khoa' && !/vừa mở/.test(r.say), 'bài sắp mở: nói phần này chưa mở', r);
   r = await bam('#/khoa-hoc/vstep-b1ft/buoi-99'); check(!r.ok && /chưa mở được trang này/.test(r.say), 'trang không có: không nói là đã mở', r);
-  await ve('#/'); r = await bam('#/module/shadowing'); check(r.ok && r.moved && /Module/.test(r.say), 'module tạm khóa: nói đưa sang trang nào', r);
+  await ve('#/'); r = await bam('#/module/shadowing'); check(r.ok && !r.moved && /Shadowing/i.test(r.say), 'module Shadowing: mở thẳng', r);
   r = await bam('#/tu-van'); check(r.ok && !r.moved && /Khóa học/.test(r.say), 'link Tư vấn của khách, đã đăng nhập: báo đã mở trang Khóa học', r); r = await bam('#/tu-van'); check(r.here, 'bấm lại link Tư vấn: đang ở sẵn', r);
   /* Bấm Quay lại lúc trang còn tải: người dùng tự bỏ đi, bé im */
   await ve('#/'); r = await p.evaluate(async () => { const can = App.goiCan, c0 = App.goiCho; App.goiCan = (h) => (/tien-do/.test(h) ? ['thu'] : can(h)); App.goiCho = (k) => (k.includes('thu') ? '<section class="card ss-wait" aria-busy="true"></section>' : c0(k)); const q = bam('#/tien-do'); await cho(500); history.back(); const x = await q; App.goiCan = can; App.goiCho = c0; return x; }); check(r.stay, 'Quay lại lúc đang tải: bé không báo gì', r);

@@ -14,7 +14,9 @@ const luoi = (key: string, path: any[], L: Muc[], style?: string) => (
   </div>
 );
 const Boc = ({ children }: { children: ReactNode }) => <>{children}</>;
-const con = (key: string, path: any[], x: any): Muc[] => Object.keys(x).map((kk) => [kk, x[kk], Qt.fieldLabel(key, path, kk)]);
+/* Giá, số bài thử, dòng giới thiệu lúc mua của module: giữ trong dữ liệu, không còn màn nào dùng (30/12/2026) nên không hiện ô */
+const AN: Record<string, string[]> = { MODULES: ['price', 'trial', 'tips'] };
+const con = (key: string, path: any[], x: any): Muc[] => Object.keys(x).filter((kk) => !(AN[key] || []).includes(kk)).map((kk) => [kk, x[kk], Qt.fieldLabel(key, path, kk)]);
 const donHet = (x: any) => Object.values(x).every(Qt.isScalar);
 
 /* Tên cột của bảng giá: các kỳ thi chung một học phí ghi chung một cột */
@@ -28,7 +30,7 @@ export function form(key: string, path: any[], v: any) {
   const muc: Muc[] = (
     tuple
       ? v.map((x: any, i: number): Muc => [i, x, (lab && lab[i]) || 'Mục ' + (i + 1)])
-      : Object.keys(v).map((k): Muc => [k, v[k], Qt.fieldLabel(key, path, k)])
+      : Object.keys(v).filter((k) => !(AN[key] || []).includes(k)).map((k): Muc => [k, v[k], Qt.fieldLabel(key, path, k)])
   ).filter((e: Muc) => !an.includes(e[0]));
   /* Câu trắc nghiệm: các phương án và ô tròn chọn đáp án đúng nằm chung một thẻ */
   const optE = muc.find((e) => Array.isArray(e[1]) && e[1].every((x: any) => typeof x === 'string') && (e[0] === 'opts' || e[2] === 'Phương án'));

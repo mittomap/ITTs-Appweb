@@ -27,7 +27,6 @@ export type Module = {
   desc: string;
   color: string;
   tint: string;
-  tam?: boolean; /* tạm khóa cả module (admin) */
   menu?: boolean; /* có mục riêng dưới Module khác ở menu trái (admin) */
 };
 export type LuotChep = { acc: number; secs: number; hints: number; at: number };
@@ -638,7 +637,7 @@ export type Man = {
   unmount: () => void;
   re: () => void;
 };
-export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; tam?: string /* mã module đang tạm khóa: có ổ khóa */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
+export type MucMenu = { href: string; ten: string; ngan: string; icon: string; on: boolean; tour?: string; so: number; lop?: string; ma?: string /* mã nhánh: practice, modules */; con?: MucMenu[] /* nhánh mở, gập được */; mo?: boolean; trong?: boolean /* trang đang mở nằm trong nhánh */ };
 export interface AppCu {
   /* Khung app (src/js/app.js) */
   LOGO: string;
@@ -800,17 +799,8 @@ export interface AppCu {
   appActive(): boolean;
   startExam(): string;
   MODULES: Record<MaModule, Module>;
-  MODULE_PRICE: number;
-  MODULE_OFF?: number;
-  modOwned(id: string): boolean;
-  modHetAll(): boolean;
-  modTam(id: string): boolean;
-  modBan(): Module[];
-  modCanBuy(): boolean;
-  modLocked(id: string, i: number): boolean;
-  showModule(id: string): void;
-  lockedLink(id: string): void;
-  modRuleBox(): string;
+  modDs(): Module[]; /* mọi module, đúng thứ tự */
+  modSo(m: Module): string; /* dòng số bài trên thẻ */
   expiryNote(): string;
   PIC_SETS: { id: string; name: string; words: [string, string, string][] }[];
   SHADOW: { id: string; name: string; lv: string; s: string[] }[];
@@ -1075,9 +1065,6 @@ export interface AppCu {
   mentorMode(ma: string): string;
   mentorIdOf(cach: string, n: number): string;
   MENTOR?: { id: string; name: string; sub: string; price: number }[];
-  giftMods(): number;
-  modSub(m: unknown): string;
-  modRuleBox(): string;
   bestMark(): string;
   upLeft(het: number): string;
   campTo(c: ChienDich): string;
@@ -1374,7 +1361,7 @@ export interface AppCu {
   };
   demoOwnAsk?: unknown;
   demoOwn(): string[];
-  demoAdd(): { mods: string[]; mt: string[] };
+  demoAdd(): { mt: string[] };
   demo?: { on(): boolean; seed(): void };
   ordCard?: () => string;
   accountTable(): string;
@@ -1407,8 +1394,20 @@ export interface AppCu {
     website?: string;
     facebook?: string;
     facebook2?: string;
+    hours?: string;
     branches?: string[];
     company?: string;
+  };
+  /* Chữ chân trang trung tâm, bản dự phòng (src/js/data/chan-trang.js) */
+  CHAN_TRANG: {
+    about: string;
+    legal: string;
+    biz: string;
+    colCourses: string;
+    colContact: string;
+    colPolicy: string;
+    exams: { ex: string; slug: string; name: string }[];
+    policies: { slug: string; name: string }[];
   };
   SHOW_ADMIN_LINK?: boolean;
   /* Đăng ký thi */

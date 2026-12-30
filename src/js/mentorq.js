@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 414714b6f2c6ba7b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 5359898b606dfd18 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -261,7 +261,7 @@
     const avSrc = (n) => {
       const cs = getComputedStyle(document.documentElement), bg = cs.getPropertyValue("--redT").trim() || "#FDE8EA", fg = cs.getPropertyValue("--redI").trim() || "#B3121D";
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg}"/><text x="60" y="60" dy=".35em" text-anchor="middle" font-family="Lexend,system-ui,sans-serif" font-size="40" font-weight="600" letter-spacing="1" fill="${fg}">${A.esc(avIni(n))}</text></svg>`
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg}"/><text x="60" y="60" dy=".35em" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="40" font-weight="600" letter-spacing="1" fill="${fg}">${A.esc(avIni(n))}</text></svg>`
       ) + "#mqav";
     };
     const bare = (n) => String(n || "").replace(/\s*\(\d{3,6}\)\s*$/, "").trim();
