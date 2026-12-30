@@ -136,7 +136,7 @@ Vẽ ở đây, dữ liệu và nút bấm ở `src/admin/*.js`. `admin.js` nghe
 | `goc.tsx` | Gốc React, ruột trang (`Ruot`), gỡ dấu tạm trên nút |
 | `khung.tsx`, `trang.tsx`, `chung.tsx` | Menu, thanh trên, đăng nhập; các trang có bố cục riêng; mảnh dùng chung |
 | `o-nhap.tsx`, `form.tsx` | Trang sửa dữ liệu: ô nhập theo kiểu giá trị, bảng, nhóm ô |
-| `don-chuyen-khoan.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
+| `don-chuyen-khoan.tsx`, `hoc-vien.tsx`, `bai-nop.tsx`, `dang-ky-thi.tsx`, `tro-ly.tsx`, `mo-ban.tsx` | Cặp với `orders.js`, `hoc-vien.js`, `homework.js`, `examregs.js`, `assist.js`, `mo-ban.js` |
 | `soan.tsx` + `soan-*.tsx` | Trình soạn bài, cặp với `studio.js`, `toeic.js`, `qt-them.js`, thẻ tài liệu ở `homework.js`: khung (`soan`), ô nhập (`soan-o`), câu hỏi (`soan-cau`, `soan-cau-them`), khóa, đề, video, tài liệu và bài giao |
 | `kho.tsx` | Kho bài tập, phần bài học ở trang Xuất bản, cặp với `src/admin/kho.js` (chỉ hiện ở bản Next) |
 | `mentor-cong.tsx`, `mentor-phong.tsx`, `mentor-admin.tsx` | Cổng Mentor; Điều hành buổi; phân ca, máy chủ, theo dõi buổi |
@@ -214,6 +214,8 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `scripts/olms/chay.sh`; OLMS có bài mới thì ghi thẳng vào database bằng `nap --sau-lay`.
 
 **Database phiên bản 18 (28/12/2026):** `orders.terms_agreed_at`, lúc khách đánh dấu đồng ý điều khoản khi gửi đơn, theo giờ máy chủ (Sheet: trường `dongY` của `order.gs`).
+
+**Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Chưa chạy trên Vercel, tự chạy ở lần đồng bộ tới, xong thì thêm dấu vào `DAU`.
 

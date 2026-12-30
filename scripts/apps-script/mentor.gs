@@ -68,6 +68,7 @@ function mentorRoute(e) {
   if ((/^mentor_ord_(list|paid|off|back|lack|refund)$/.test(act0) || /^mentor_hoi_(list|del|clear|rplist|rpset|rpdel)$/.test(act0)) && !(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return mqOut({ ok: false, error: 'key' }); }
   /* Mở app: đọc tài khoản học viên không cần giữ khóa ghi (tk.gs); trả null khi phải ghi */
   if (act0 === 'mentor_tk_get' && typeof tkQuick === 'function') { try { var tq = tkQuick(p); if (tq) return mqOut(tq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  if (/^mentor_tk_(ds|xem)$/.test(act0) && typeof tkDoc === 'function') { try { return mqOut(tkDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Hỏi thử máy chủ và xem hàng chờ mà không có gì phải ghi: trả lời ngay, không xếp hàng chờ khóa ghi. Trước đây mọi máy đang mở app đều chờ chung một khóa,
      đông người là quá 12 giây, app học viên tưởng mất máy chủ (anh báo 23/12/2026) */
   if (act0 === 'mentor_ping' || act0 === 'mentor_state') { try { var mq0 = act0 === 'mentor_ping' ? mqHandle(p) : mqStateQuick(p); if (mq0) return mqOut(mq0); } catch (err) { /* lỗi lúc đọc nhanh: đi đường thường bên dưới */ } }
@@ -402,17 +403,21 @@ function mqQuyen(p, S, C, owner) {
   return mqQuyenTk(phone, S, C, owner, o);
 }
 function mqQuyenTk(phone, S, C, owner, o) {
-  o = o || tkFind(phone); if (!o) return null;
-  var L = ordMentor(phone), M = o.mt || { d: [], f: 0 }, nay = mqDay(Date.now());
+  o = o || tkFind(phone); if (!o) return null; if (o.khoa) return { e: 'tk' }; /* tạm khóa: lượt đã xếp từ trước cũng không vào được */
+  var L = ordMentor(phone), M = o.mt || { d: [], f: 0 }, nay = mqDay(Date.now()), T = 0;
+  /* Trung tâm đã thu hồi Mentor (tk.gs act cap, thu): mọi thứ có trước mốc T thì bỏ, chỉ tính lại từ sau đó. App: src/js/thu-hoi.js */
+  (o.cap || []).forEach(function (c) { if (c.thu && c.thu.loai === 'mentor') T = Math.max(T, +c.at); });
   (o.cap || []).forEach(function (c) { if (+c.ngay > 0) L.push({ t: 'd', n: +c.ngay, at: +c.at }); });
-  var bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return c.acc ? c.acc === phone : c.owner === owner; }).reduce(function (t, c) { return t + (+c.n || 0); }, 0);
-  var R = mqTinh(L, M.d.length, bu, mqNgaySo(Date.now()), Math.max(1, +C.validMonths || 6)), daTru = M.d.indexOf(nay) >= 0, ok = R.unl || R.left > 0;
-  return { o: o, acc: phone, ok: ok, vao: ok || daTru, tru: !R.unl && !daTru, thu: Math.max(0, (C.freeAsks == null ? 1 : +C.freeAsks || 0) - (+M.f || 0)) };
+  /* Ngày dùng trước mốc T thì bỏ; giờ dùng nằm ở M.g, lượt cũ chưa ghi giờ thì so theo ngày */
+  var D = M.d.filter(function (d) { var g = (M.g || {})[d]; return !T || (g ? g > T : d > mqDay(T)); }), dung = D.length; L = L.filter(function (x) { return +x.at > T; });
+  var bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return +c.at > T && (c.acc ? c.acc === phone : c.owner === owner); }).reduce(function (t, c) { return t + (+c.n || 0); }, 0);
+  var R = mqTinh(L, dung, bu, mqNgaySo(Date.now()), Math.max(1, +C.validMonths || 6)), daTru = D.indexOf(nay) >= 0, ok = R.unl || R.left > 0;
+  return { o: o, acc: phone, T: T /* lúc thu hồi Mentor gần nhất: lượt đã vào phòng trước đó không được vào lại */, ok: ok, vao: ok || daTru, tru: !R.unl && !daTru, thu: Math.max(0, (C.freeAsks == null ? 1 : +C.freeAsks || 0) - (+M.f || 0)) };
 }
 /* Ghi ngày đã dùng (day) hoặc cộng, trả lượt hỏi thử (f) vào dòng tài khoản */
 function mqDung(o, day, f) {
   if (!o) return; var M = o.mt = o.mt || { d: [], f: 0 };
-  if (day && M.d.indexOf(day) < 0) M.d.push(day); if (f) M.f = Math.max(0, (+M.f || 0) + f);
+  if (day) { if (M.d.indexOf(day) < 0) M.d.push(day); (M.g = M.g || {})[day] = Date.now(); } if (f) M.f = Math.max(0, (+M.f || 0) + f);
   tkSave(o, o._data);
 }
 
@@ -552,8 +557,8 @@ function mqHandle(p) {
   } else if (act === 'edit' || act === 'leave' || act === 'enter' || act === 'end' || act === 'move' || act === 'ticket' || act === 'hold') {
     var x = find(S.list, p.id);
     if (!x || x.owner !== owner) res = { ok: false, error: 'not_found' };
-    /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt) thì cho vào lại */
-    else if (C.ban && x.status === 'call' && !(x.acc && x.inAt) && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? mqQuyenTk(x.acc, S, C, owner) : mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !Q.vao)) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
+    /* Đang bán thật: vé và lúc vào phòng phải là lượt của tài khoản có gói. Xem lại quyền mỗi lần vì đơn có thể vừa bị hủy sau lúc xếp hàng. Đã từng vào phòng trong lượt này (inAt), sau lần thu hồi gần nhất, thì cho vào lại */
+    else if (C.ban && x.status === 'call' && /^(ticket|enter)$/.test(act) && ((Q = x.acc ? mqQuyenTk(x.acc, S, C, owner) : mqQuyen(p, S, C, owner)) || { e: 'tk' }) && (!Q || Q.e || !(Q.vao || (x.acc && +x.inAt > Q.T)))) res = { ok: false, error: Q ? Q.e || 'goi' : 'tk' };
     else if (act === 'edit' && (x.status === 'wait' || x.status === 'call')) { x.skill = txt('skill', 60); x.text = txt('text'); x.files = mqFiles(p.files); ch[x.id] = x; }
     else if (act === 'leave' && (x.status === 'wait' || x.status === 'call')) { x.status = 'left'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
     else if (act === 'move') { /* đổi phòng một lần, xếp lại cuối hàng */
@@ -574,7 +579,7 @@ function mqHandle(p) {
     else if (act === 'hold') { if (x.status === 'call') { x.callAt = now; x.ackAt = now; ch[x.id] = x; } }
     else if (act === 'enter') {
       if (x.status !== 'call' && x.status !== 'in') res = { ok: false, error: 'Chưa tới lượt bạn hoặc lượt đã hết.' };
-      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession) { Q = Q || mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); mqDung(Q.o, x.uDay, 0); } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
+      else if (x.status === 'call') { x.status = 'in'; x.inAt = x.inAt || now; x.used = +x.used || 0; x.tick = now; x.run = false; x.sSeen = now; x.sGone = 0; x.zMiss = 0; x.back = 0; if (C.ban) { if (Q) x.acc = Q.acc; if (!x.usedSession || (Q && Q.T > (+x.uAt || +x.inAt)) /* đã thu hồi rồi cấp lại */) { Q = Q || mqQuyenTk(x.acc, S, C, owner); if (Q && Q.tru) { x.usedSession = true; x.uDay = mqDay(now); x.uAt = now; mqDung(Q.o, x.uDay, 0); } } } else x.usedSession = x.usedSession || p.session === '1'; ch[x.id] = x; }
       else if (!C.ban && p.session === '1' && !x.usedSession) { x.usedSession = true; ch[x.id] = x; }
     } else if (act === 'end' && x.status === 'in') { x.status = 'done'; x.endAt = now; x.endWhy = 'self'; ch[x.id] = x; }
   } else if (/^(askedit|askadd|withdraw|followup)$/.test(act)) {

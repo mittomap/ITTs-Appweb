@@ -17,6 +17,7 @@ module.exports = (them = {}) => {
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
     Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(),
       formatDate: (d, tz, f) => { const s = vn(d); if (f === 'u') return String(new Date(s).getUTCDay() || 7); return String(f).replace(/yyyy/g, s.slice(0, 4)).replace(/MM/g, s.slice(5, 7)).replace(/dd/g, s.slice(8, 10)).replace(/HH/g, s.slice(11, 13)).replace(/mm/g, s.slice(14, 16)).replace(/ss/g, s.slice(17, 19)); },
+      base64Decode: (s) => byte(Buffer.from(s, 'base64')), newBlob: (b) => b, ungzip: (b) => ({ getDataAsString: () => require('zlib').gunzipSync(Buffer.from(b.map((x) => x & 255))).toString() }),
       base64EncodeWebSafe: (s) => Buffer.from(s).toString('base64').replace(/\+/g, '-').replace(/\//g, '_'), base64Encode: (s) => Buffer.from(s).toString('base64'),
       computeHmacSha256Signature: (v, k) => byte(crypto.createHmac('sha256', k).update(v).digest()), computeDigest: (a, v) => byte(crypto.createHash('sha256').update(v).digest()) },
     UrlFetchApp: { fetch(u, o) { if (may.goiMang) return may.goiMang(u, o || {}); throw new Error('không gọi mạng'); } } };

@@ -27,6 +27,7 @@ export function nav() {
           nr = Qt.TODO[s.id] ? Qt.TODO[s.id]() + (s.id === 'orders' ? Qt.TODO.refund() : 0) : mn ? mn.w : 0;
         const ch = [
           'orders',
+          'hocvien',
           'moban',
           'baitap',
           'dash',

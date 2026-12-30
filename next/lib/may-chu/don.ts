@@ -1,7 +1,7 @@
 /* Đơn chuyển khoản qua QR (chuyển từ order.gs), action mentor_ord_*. Học viên đọc đơn bằng mã đơn + tok, máy chủ chỉ giữ bản băm của tok.
    orders: đơn và người mua. order_items: từng món. payments: từng lần trả tiền, chuyển khoản là provider bank_transfer (ghiTien giữ cho khớp với đơn).
    payment_events dành cho thông báo của cổng thanh toán, chưa nối cổng nên chưa có chỗ nào ghi.
-   Đơn status granted là khóa trung tâm cấp (tai-khoan.ts ghiCap), 0 đồng, không có payments: mọi lệnh ở file này đều bỏ qua, đếm doanh thu hay số món đã bán cũng phải bỏ ra.
+   Đơn status granted là khóa trung tâm cấp, revoked là lệnh trung tâm thu hồi (tai-khoan.ts ghiCap), 0 đồng, không có payments: mọi lệnh ở file này đều bỏ qua, đếm doanh thu hay số món đã bán cũng phải bỏ ra.
    KHI NỐI CỔNG: đơn được trả qua cổng thì dòng bank_transfer đang chờ phải thành expired. ghiTien hiện coi đơn paid nghĩa là đã nhận chuyển khoản, để nguyên là tính tiền hai lần */
 import { db, giaoDich, type Db } from '../db';
 import { bam, chu, json, laQuanTri, loi, ngayGio, SAI_KHOA, type P, type TraLoi } from './chung';
@@ -11,10 +11,10 @@ const maDon = (v: unknown) => { const s = String(v || '').toUpperCase().replace(
 const maTok = (v: unknown) => (/^[A-Za-z0-9]{24,64}$/.test(String(v || '')) ? String(v) : '');
 export const so = (o: any) => { for (const k of ['total_amount', 'received_amount', 'refunded_amount']) o[k] = Number(o[k]); return o; }; /* pg trả bigint ở dạng chữ */
 /* Tên các món nối lại thành một câu, như app và trang quản trị đang đọc */
-const MUA = "(select left(coalesce(string_agg(i.name, ' + ' order by i.sort_order), ''), 400) from order_items i where i.order_id = o.id) item_summary";
-const lay = async (c: Db, id: string) => { const o = (await c.query(`select o.*, ${MUA} from orders o where code = $1 and status <> 'granted' for update`, [id])).rows[0]; return o && so(o); };
+export const MUA = "(select left(coalesce(string_agg(i.name, ' + ' order by i.sort_order), ''), 400) from order_items i where i.order_id = o.id) item_summary, coalesce((select a.login_phone from accounts a where a.id = o.account_id), '') acc_phone";
+const lay = async (c: Db, id: string) => { const o = (await c.query(`select o.*, ${MUA} from orders o where code = $1 and status not in ('granted', 'revoked') for update`, [id])).rows[0]; return o && so(o); };
 const choHocVien = (o: any) => { const off = o.status === 'off' && o.processed_by !== DOI; return { id: o.code, at: ngayGio(o.created_at), st: o.status, total: o.total_amount, ref: o.transfer_note, doneAt: ngayGio(o.processed_at), got: o.received_amount, short: o.status === 'wait' && o.received_amount > 0 && o.received_amount < o.total_amount ? o.total_amount - o.received_amount : 0, canceled: off, why: off ? o.cancel_reason : '', refunded: off ? o.refunded_amount : 0 }; };
-const choAdmin = (o: any) => ({ id: o.code, at: ngayGio(o.created_at), st: o.status, total: o.total_amount, ref: o.transfer_note, name: o.buyer_name, phone: o.buyer_phone, email: o.buyer_email, what: o.item_summary, doneAt: ngayGio(o.processed_at), by: o.processed_by, said: ngayGio(o.payment_reported_at), dongY: ngayGio(o.terms_agreed_at), more: !!(o.underpaid_at && o.payment_reported_at > o.underpaid_at), got: o.received_amount, why: o.cancel_reason, refunded: o.refunded_amount, refundAt: ngayGio(o.refunded_at), refundBy: o.refunded_by });
+export const choAdmin = (o: any) => ({ id: o.code, acc: o.acc_phone, at: ngayGio(o.created_at), st: o.status, total: o.total_amount, ref: o.transfer_note, name: o.buyer_name, phone: o.buyer_phone, email: o.buyer_email, what: o.item_summary, doneAt: ngayGio(o.processed_at), by: o.processed_by, said: ngayGio(o.payment_reported_at), dongY: ngayGio(o.terms_agreed_at), more: !!(o.underpaid_at && o.payment_reported_at > o.underpaid_at), got: o.received_amount, why: o.cancel_reason, refunded: o.refunded_amount, refundAt: ngayGio(o.refunded_at), refundBy: o.refunded_by });
 const doi = async (c: Db, o: any, m: Record<string, unknown>) => { const k = Object.keys(m); return so({ ...o, ...(await c.query(`update orders set ${k.map((x, i) => `${x} = $${i + 2}`).join(', ')} where id = $1 returning *`, [o.id, ...k.map((x) => m[x])])).rows[0] }); };
 
 /* Món app gửi lên: [{ k, id, cid, name, exam, months, n, price }]. Thiếu (app bản cũ), sai dạng, hay cộng lại ít hơn số tiền của đơn thì ghi một món theo câu chữ what */
@@ -47,7 +47,7 @@ export async function don(p: P): Promise<TraLoi> {
   if (/^(list|paid|off|back|lack|refund)$/.test(act)) {
     if (!laQuanTri(p.key)) return SAI_KHOA;
     /* Đơn chờ tiền luôn có đủ; đơn đã xong thì nằm trong 300 đơn mới nhất */
-    if (act === 'list') return { ok: true, list: (await db.query(`select o.*, ${MUA} from orders o where status = 'wait' or id in (select id from orders where status <> 'granted' order by created_at desc limit 300) order by created_at desc`)).rows.map(so).map(choAdmin) };
+    if (act === 'list') return { ok: true, list: (await db.query(`select o.*, ${MUA} from orders o where status = 'wait' or id in (select id from orders where status not in ('granted', 'revoked') order by created_at desc limit 300) order by created_at desc`)).rows.map(so).map(choAdmin) };
     return giaoDich('', (c) => quanTri(c, act, p));
   }
   const id = maDon(p.id), tok = maTok(p.tok); if (!id || !tok) return loi('id');
