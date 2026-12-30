@@ -41,7 +41,8 @@ Vì sao có bước này: tối 22/12/2026 anh mở màn chọn lộ trình, th�
 2. **Người chấm mù:** chụp bằng `ANH=/tmp/bc CHICHUP=1 node scripts/bo-cuc.js`, đưa Fable **chỉ ảnh**, không code, không tên tính năng, không nói màn vừa sửa. Mỗi màn trả lời trong 3 giây đầu: đây là trang gì, mắt rơi vào đâu trước, phải bấm gì. Rồi chấm hai điểm riêng trên 10: **rõ việc** và **ấn tượng**, xếp từ tệ nhất.
 3. **So với chủ ý:** người làm viết trước một dòng "màn này muốn người ta thấy gì đầu tiên". Khác câu người chấm trả lời là lỗi, dù mọi nút đều chạy.
 4. **Ngưỡng:** màn học viên, khách, web dưới 6 điểm ở một trong hai thì chưa được báo đạt. Admin và Cổng Mentor chỉ chấm rõ việc.
-5. Phần nào giao cho thread khác thì vẫn chụp và chấm, rồi gửi lỗi cho thread đó. Không ghi "ngoài phạm vi".
+5. **Khung và khuôn** (docs/10 mục 66, anh 30/12/2026): `node scripts/can-doi-test.js` bắt khối lệch trục, nhãn xa nút, thẻ rỗng ruột, trộn canh lề. Người chấm nhìn thêm hai điều máy không thấy: khối cùng cấp có cùng khuôn không, ý viết chung có đúng với từng lựa chọn không.
+6. Phần nào giao cho thread khác thì vẫn chụp và chấm, rồi gửi lỗi cho thread đó. Không ghi "ngoài phạm vi".
 
 ## 5. Sổ vận hành: mỗi lời hứa phải có người làm
 
