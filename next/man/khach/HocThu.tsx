@@ -14,7 +14,7 @@ const HET = 'itts-gx-mall';
 function O({ anh, ten, phu, href }: { anh: string; ten: string; phu: string; href: string }) {
   return (
     <a className="gx-ti flex flex-col gap-1 text-ink no-underline max-759:grid max-759:grid-cols-[1fr] max-759:px-4 max-759:py-3.5 max-759:rounded-16 max-759:bg-soft2 [&_small]:text-mute [&_small]:text-14" href={href}>
-      <div className="gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
+      <div className="gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
         <div className="gx-dev ph">
           <img src={U('gxImg_' + anh.replace(/-/g, '_'), `assets/gioi-thieu/${anh}.webp`)} alt="" loading="lazy" decoding="async" />
         </div>
