@@ -2,28 +2,23 @@ import { useEffect, useRef, useState } from 'react';
 import { A } from './app';
 import { Html } from './html';
 
-/* Khối Mentor và Giáo viên. Dữ liệu A.TUTOR, A.MENTOR_UNITS (data/ban.js), cách chọn, tính giá, khung: A.k1* ở goal-calc.js, web giới thiệu và cửa sổ Mua thêm dùng chung.
-   Học phí: đủ Mentor theo ngày, tháng, buổi và Giáo viên. theoBuoi (Tư vấn): chỉ phần theo buổi, vì Mentor theo ngày, tháng đã có ở câu Bạn muốn thêm gì không.
-   daKiemTra: vừa làm bài kiểm tra trình độ (chỗ của gói thử, đang tắt) */
-export function KhoiNguoiDay({ ex, daKiemTra, theoBuoi }: { ex: string; daKiemTra?: boolean; theoBuoi?: boolean }) {
+/* Thẻ giá của một người dạy (chi: mentor hay gv) ở trang Học cùng Mentor, Giáo viên 1-1. Dữ liệu A.TUTOR, A.MENTOR_UNITS (data/ban.js), cách chọn, tính giá, khung: A.k1* ở goal-calc.js,
+   web giới thiệu và cửa sổ Mua thêm dùng chung. Tên trang đã nói người dạy nên thẻ không ghi lại tiêu đề, không có ô chọn Mentor hay Giáo viên */
+export function KhoiNguoiDay({ ex, chi }: { ex: string; chi: 'mentor' | 'gv' }) {
   const goc = useRef<HTMLElement>(null),
     [S, datS] = useState(() => ({ cua: ex, S: A.k1Coi(ex) })),
-    cua = ex;
-  /* Đổi kỳ thi ở form phía trên: khối này đổi theo, giữ mục đang xem */
-  const nay = S.cua === cua ? S.S : A.k1Coi(ex),
-    co = A.k1On(A.TUTOR, ex),
-    o = A.k1O(Object.assign({ h: 'h2', nut: 'btn b-r', kham: daKiemTra ? A.k1ThuO('kiem-tra', ex) : '' }, theoBuoi ? { cach: ['buoi'] } : {}));
-  const moi = useRef({ S: nay, o, cua });
+    nay = Object.assign({}, S.cua === ex ? S.S : A.k1Coi(ex), { ai: chi }),
+    o = A.k1O({ h: '', chi, nut: 'btn b-r' }),
+    moi = useRef({ S: nay, o, ex });
   useEffect(() => {
-    moi.current = { S: nay, o, cua };
+    moi.current = { S: nay, o, ex };
   });
   useEffect(
-    () => (goc.current ? A.k1Nghe(goc.current, () => moi.current, (m) => datS({ cua: moi.current.cua, S: A.k1Giu(m) })) : undefined),
-    [co],
+    () => (goc.current ? A.k1Nghe(goc.current, () => moi.current, (m) => datS({ cua: moi.current.ex, S: A.k1Giu(m) })) : undefined),
+    [],
   );
-  if (!co) return null;
   return (
-    <section ref={goc} className="k1 k1-the mt-4.5 p-5.5 rounded-18 bg-card border border-line max-900:p-4" data-tour-at="mentor-giao-vien">
+    <section ref={goc} className="k1 k1-the p-5.5 rounded-18 bg-card border border-line max-900:p-4" data-nguoi={chi}>
       <Html h={A.k1Html(A.TUTOR, nay, o)} />
     </section>
   );

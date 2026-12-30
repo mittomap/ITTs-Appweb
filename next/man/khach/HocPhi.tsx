@@ -2,9 +2,9 @@ import { useMemo, useState } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiNguoiDay } from '../nen/kem1';
 import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
 import { so } from '../tu-van/chung';
+import { DanHaiTrang } from './NguoiDay';
 import { DaChon, HocPhiThang, K, LuoiChang, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
 
 /* Học phí của khách (#/khoa-hoc). Anh 23/12/2026: "chưa qua tư vấn lộ trình mà vào luôn chỗ học phí, nhìn như kiểu ko biết giá này là sao, tại sao mua luôn".
@@ -245,7 +245,7 @@ function HocPhi() {
           })}
         </LuoiChang>
       </section>
-      <KhoiNguoiDay ex={ex} />
+      <DanHaiTrang ex={ex} />
       <section className="gx-sec">
         <p className="muted">
           {U('gHaveAcc', 'Đã có tài khoản?') + ' '}

@@ -42,7 +42,7 @@ export function DanNguoiDay({ R, viSao }: { R: KetQua; viSao?: string }) {
   return (
     <p className="tv-dan">
       {(viSao || X.danTx) + ' '}
-      <button type="button" className="b-link" data-tvday="" onClick={moNguoiDay}>
+      <button type="button" className="b-link" data-tvday="" onClick={() => moNguoiDay()}>
         {X.danBtn}
       </button>
     </p>
