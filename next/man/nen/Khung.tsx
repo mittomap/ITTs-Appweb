@@ -48,7 +48,7 @@ function Nhanh({ x }: { x: MucMenu }) {
       {x.mo ? (
         <div className="nav-con" id={'nav-con-' + x.ma} role="group" aria-label={x.ten}>
           {x.con!.map((c) => (
-            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'} style={c.icon ? ({ '--mi': c.mau } as CSSProperties) : undefined}>
+            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'} style={c.mau ? ({ '--mi': c.mau } as CSSProperties) : undefined}>
               {c.icon ? <Icon ve={c.icon} s={17} /> : null}
               <span>{c.ten}</span>
             </a>
