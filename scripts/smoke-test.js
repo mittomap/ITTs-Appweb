@@ -27,7 +27,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       if (vp.width > 1000) check(!skew.length, `${vp.width}px ${r}: nút đáy thẻ cùng hàng thẳng nhau${skew.length ? ': ' + skew.join(' ; ') : ''}`);
       /* Khối đầu trang gọn (docs/10 mục 7): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 160px trên điện thoại,
          và những trang chính dưới đây phải dùng nó (không tự làm khối đầu trang kiểu riêng, to, có nhãn lặp tên trang) */
-      const PH_PAGES = ['#/luyen-tap', '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
+      const PH_PAGES = [/* Luyện tập không có khối đầu trang (anh 30/12/2026) */ '#/thi-thu', '#/module', '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
       const phMax = vp.width > 1000 ? 110 : 160; /* điện thoại: có nút chính thì nút xuống hàng riêng */
       if (PH_PAGES.includes(r)) { const hz = await p.locator('#view > * .hz:visible, #view > .hz:visible').count(); check(ph.length + (ph.length ? 0 : hz) === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph hoặc khối mở đầu .hz), có ${ph.length} .ph, ${hz} .hz`); };
@@ -405,14 +405,14 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     await p.close();
   }
   /* Luyện tập + Tiến độ (16/12/2026): bảng Điểm mạnh, yếu theo dạng câu ở trang Tiến độ (lỗi cũ: chữ, % đè nhau, tràn khỏi thẻ ở Luyện tập);
-     Luyện tập chỉ còn Bài Mentor giao, Luyện nhanh và một dòng gợi ý, thanh lọc kỹ năng nằm ngay trên danh sách đề; bấm lọc thì trang đứng yên (anh dặn không tự cuộn).
+     Luyện tập chỉ còn Bài Mentor giao (nếu có), không thẻ mở đầu (anh 30/12/2026), thanh lọc kỹ năng nằm ngay trên danh sách đề; bấm lọc thì trang đứng yên (anh dặn không tự cuộn).
      Mọi cỡ màn: không phần tử nào tràn khỏi thẻ, 3 cột của một dòng dạng câu không đè nhau, dạng chưa đủ câu không hiện % */
   for (const vp of [{ width: 1440, height: 900 }, { width: 1170, height: 800 }, { width: 1000, height: 800 }, { width: 390, height: 844 }]) {
     const p = await b.newPage({ viewport: vp }); await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' }));
     await p.goto(BASE + '#/'); await p.evaluate(() => localStorage.setItem('itts-tour-off', '1')); await p.reload(); await p.waitForTimeout(600);
     await p.evaluate(() => { const S = window.App.store.get(); S.qlog = { detail: [1, 1, 1, 1, 1, 1, 0], main: [1], infer: [1], purpose: [1], vocab: [1, 1], conv: [1, 1, 0, 1, 0], ann: [1, 1, 1, 1, 1] }; S.mhw = { k1: { t: 'infer', n: 10, due: '2026-12-19', msg: 'Lời dặn kiểm tra khá dài để xem có tràn khỏi thẻ hay không khi màn hẹp', by: 'Mentor', at: Date.now() } }; window.App.store.save(); });
     const over = () => p.evaluate(() => { const bad = [];
-      document.querySelectorAll('.pr-top .card, .weak').forEach((card) => { const R = card.getBoundingClientRect(); card.querySelectorAll('*').forEach((n) => { const q = n.getBoundingClientRect(); if (q.width && (q.right > R.right + 1 || q.left < R.left - 1)) bad.push('tràn ' + (n.className || n.tagName)); }); });
+      document.querySelectorAll('.mhw, .weak').forEach((card) => { const R = card.getBoundingClientRect(); card.querySelectorAll('*').forEach((n) => { const q = n.getBoundingClientRect(); if (q.width && (q.right > R.right + 1 || q.left < R.left - 1)) bad.push('tràn ' + (n.className || n.tagName)); }); });
       document.querySelectorAll('.wk-row').forEach((row) => { const k = [...row.children].map((x) => x.getBoundingClientRect()); for (let i = 0; i < k.length - 1; i++) if (k[i].right > k[i + 1].left + 1) bad.push('đè ' + row.textContent.slice(0, 20)); if (row.classList.contains('few') && /%/.test(row.querySelector('b').textContent)) bad.push('chưa đủ câu mà có %: ' + row.textContent.slice(0, 20)); });
       return bad; });
     await p.goto('about:blank'); await p.goto(BASE + '#/tien-do'); await p.waitForTimeout(700);
@@ -424,7 +424,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       Object.values(rows).forEach((r) => { const b = r.map((c) => c.querySelector('.tc-acts .btn')).filter(Boolean); if (Math.max(...r.map((c) => R(c).height)) - Math.min(...r.map((c) => R(c).height)) > 1) o.push('thẻ cùng hàng cao thấp khác nhau'); if (b.length && Math.max(...b.map((x) => R(x).bottom)) - Math.min(...b.map((x) => R(x).bottom)) > 2) o.push('nút không thẳng hàng'); });
       return C.length ? o : ['không có thẻ đề']; });
     check(!tcBad.length, `${vp.width}px Luyện tập: thẻ đề cân đối (${tcBad.slice(0, 3).join('; ')})`);
-    const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('.pr-top .weak, .pr-top + .weak'), hw: !!document.querySelector('.pr-top .mhw'), next: !!(f && f.parentElement.classList.contains('pr-filters') && f.parentElement.nextElementSibling && f.parentElement.nextElementSibling.matches('.grp-flow, .g-auto') && (!f.previousElementSibling || f.previousElementSibling.matches('.filters, .pr-how'))) }; });
+    const b2 = await over(), lt = await p.evaluate(() => { const f = document.getElementById('pr-filter'); return { noWeak: !document.querySelector('#view .weak, #view .hz'), hw: !!document.querySelector('#view .mhw'), next: !!(f && f.parentElement.classList.contains('pr-filters') && f.parentElement.nextElementSibling && f.parentElement.nextElementSibling.matches('.grp-flow, .g-auto') && (!f.previousElementSibling || f.previousElementSibling.matches('.filters, .pr-how'))) }; });
     const y0 = await p.evaluate(() => scrollY); await p.evaluate(() => document.querySelector('#pr-filter [data-filter="listening"]').click()); await p.waitForTimeout(1200);
     const after = await p.evaluate((y0) => ({ still: Math.abs(scrollY - y0) < 2, nghe: [...document.querySelectorAll('.grp-flow .test-card, .ltd .test-card')].length > 0 && document.querySelector('#pr-filter [data-filter="listening"]').getAttribute('aria-pressed') === 'true' }), y0);
     /* Theo khóa đã mua (16/12/2026): mua mỗi VSTEP thì không có hàng chọn kỳ thi; mua cả hai thì bấm APTIS, bấm Viết thanh lọc không dịch chỗ */

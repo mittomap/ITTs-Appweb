@@ -56,7 +56,6 @@
     'ask-mentor-self': { name: 'Cuối bài học: nút Hỏi Mentor về bài này' },
     'ws-head': { name: 'Sổ câu sai: đầu trang' },
     'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },
-    daily: { name: 'Luyện tập: Luyện nhanh 5 phút' },
     weak: { name: 'Tiến độ: điểm mạnh, yếu theo dạng câu (chuyển từ Luyện tập sang 16/12/2026)' },
     timer: { name: 'Luyện tập: ô Bấm giờ trên thẻ đề' },
     kho: { name: 'Luyện tập, Thi thử: hàng tab theo kỳ thi (chỉ có khi mở được từ hai kỳ thi)' },

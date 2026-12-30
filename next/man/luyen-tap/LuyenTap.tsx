@@ -34,9 +34,9 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     trong = trich ? caKy.filter((x) => !x._ol) : caKy /* đề soạn tay */,
     tam = A.deTam(ky),
     khach = !!(A.auth && A.auth.guest);
-  /* Khối trên cùng (Bài Mentor giao, Luyện nhanh) lấy câu VSTEP nên chỉ hiện ở VSTEP; kỳ thi khác thì mời đúng đề của kỳ thi đó (23/12/2026).
-     Hàng tab kho đề đứng trên cùng, không nhảy khi sang kho khác */
-  const tren = ky === 'VSTEP',
+  /* Hàng tab kho đề đứng trên cùng, dưới là Bài Mentor giao (nếu có) rồi tới danh sách bài ngay. VSTEP, APTIS không có thẻ mở đầu
+     (anh 30/12/2026: "bỏ thẻ tiêu đề"); chỉ TOEIC còn thẻ mời một đề nên làm trước */
+  const theDau = ky === 'TOEIC',
     baiGiao = <Html h={A.mhwCard()} />,
     chonKy = <TabKho loai="p" ky={ky} thieu={thieu} />;
   if (!caKy.length)
@@ -44,7 +44,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       <>
         <DauTrang ten={`Luyện tập ${ky}`} />
         {chonKy}
-        {tren ? <Html h={A.practiceTop(ky)} /> : baiGiao}
+        {baiGiao}
         <Html h={A.testEmpty(ky, 'luyện tập')} />
       </>
     );
@@ -155,8 +155,8 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       />
     );
   };
-  /* Kỳ thi khác VSTEP: mời đúng một đề nên làm trước (đang làm dở, không thì đề đầu chưa làm của mục tiêu) */
-  const lam = (trich ? A.dangLuyen(ky, true).flatMap((d) => d.ds) : G.flatMap((g) => g.list)).filter((x) => A.guestCan('p', x.id)) /* đề trích: mời đề mini */,
+  /* TOEIC: mời đúng một đề nên làm trước (đang làm dở, không thì đề đầu chưa làm của mục tiêu) */
+  const lam = theDau ? G.flatMap((g) => g.list).filter((x) => A.guestCan('p', x.id)) : [],
     moi = lam.find(dang) || lam.find((x) => !A.testDone('p', x.id)) || lam[0];
   const nut = (k: string, ten: string) => (
     <button
@@ -174,27 +174,21 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
   return (
     <>
       {chonKy}
-      {tren ? (
-        <Html h={A.practiceTop(ky)} />
-      ) : (
-        <>
-          {baiGiao}
-          {moi ? (
-            <MoDau
-              mood="hi"
-              tren={t(dang(moi) ? 'hzTestGo' : 'hzTestK')}
-              ten={moi.title}
-              phu={[A.skMeta(moi.kn || moi.skill).name, t(moi.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: moi.mins })].join(' · ')}
-              nut={
-                <button className="btn b-r" data-start={moi.id} onClick={() => vao(moi)}>
-                  {t(dang(moi) ? 'mixGo' : 'hzStart') + ' '}
-                  <Icon ve="next" s={18} />
-                </button>
-              }
-            />
-          ) : null}
-        </>
-      )}
+      {baiGiao}
+      {moi ? (
+        <MoDau
+          mood="hi"
+          tren={t(dang(moi) ? 'hzTestGo' : 'hzTestK')}
+          ten={moi.title}
+          phu={[A.skMeta(moi.kn || moi.skill).name, t(moi.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: moi.mins })].join(' · ')}
+          nut={
+            <button className="btn b-r" data-start={moi.id} onClick={() => vao(moi)}>
+              {t(dang(moi) ? 'mixGo' : 'hzStart') + ' '}
+              <Icon ve="next" s={18} />
+            </button>
+          }
+        />
+      ) : null}
       {tam ? <TamKhoa ky={ky} /> : <Html h={A.testNote(ky)} />}
       {trich ? <TheoDang key={ky} ky={ky} batGio={(ma) => gio[ma] === 1} datGio={datMotGio} /> : null}
       {trich && trong.length ? <h2 className="sec-h">{t('ltKhac')}</h2> : null}
