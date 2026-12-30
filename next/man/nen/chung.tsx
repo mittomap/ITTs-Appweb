@@ -70,7 +70,7 @@ export function TenTrangKhach({ ten, ve = ['#/module', 'Học thử'] }: { ten: 
     </div>
   );
 }
-/* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, vòng %...; nut: nút chính và nút phụ; hinh: thay bé (bậc thang); noi: lời bé; rong: phần chạy hết bề ngang khối */
+/* Khối mở đầu có bé lớn (A.hz). khongBe: thẻ gọn (thẻ mục tiêu ở trang Khóa học) thì không kèm bé (anh 31/12/2026), nút chính sang bên phải. giua: đường bài học, vòng %...; nut: nút chính và nút phụ; hinh: thay bé (bậc thang); noi: lời bé; rong: phần chạy hết bề ngang khối */
 export function MoDau({
   mood = 'happy',
   tren,
@@ -84,6 +84,7 @@ export function MoDau({
   cls,
   tour,
   tourBe,
+  khongBe,
 }: {
   mood?: string;
   tren?: ReactNode;
@@ -97,9 +98,11 @@ export function MoDau({
   cls?: string;
   tour?: string;
   tourBe?: string;
+  khongBe?: boolean;
 }) {
+  const trong = khongBe && !hinh && !noi; /* không có gì bên phải: bỏ hẳn cột đó */
   return (
-    <section className={'hz' + (cls ? ' ' + cls : '')} data-tour-at={tour}>
+    <section className={'hz' + (cls ? ' ' + cls : '') + (trong ? ' hz-kb' : '')} data-tour-at={tour}>
       <div className="hz-tx pr-0 pl-9 py-8 flex flex-col justify-center items-start gap-3 min-w-0 max-640:px-4.5 max-640:py-5 max-640:gap-2.5">
         {tren ? <div className="hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI max-640:pr-22 max-640:text-14">{typeof tren === 'string' ? <span>{tren}</span> : tren}</div> : null}
         <h2 className="hz-t [&_small]:[font-size:.62em] [&_small]:font-bold [&_small]:text-ink2">{ten}</h2>
@@ -107,10 +110,10 @@ export function MoDau({
         {giua}
         {nut ? <div className="hz-a flex flex-wrap items-center gap-3 mt-1.5 max-640:w-full max-640:gap-2">{nut}</div> : null}
       </div>
-      <div className="hz-be" data-tour-at={tourBe}>
+      {trong ? null : <div className="hz-be" data-tour-at={tourBe}>
         {noi ? <p className="hz-say relative self-center max-w-52.5 -mr-2.5 ml-0 mt-0 mb-15 px-4 py-3 rounded-18 [border-bottom-right-radius:4px] bg-card text-15 leading-[1.45] max-1100:hidden">{noi}</p> : null}
         {hinh || <Be mood={mood} s={180} />}
-      </div>
+      </div>}
       {rong}
     </section>
   );
