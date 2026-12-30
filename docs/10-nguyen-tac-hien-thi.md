@@ -144,7 +144,7 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
 - **Chưa có video:**
   - Ảnh tròn lớn ở giữa, dưới là tên và một dòng trạng thái.
   - Đáy khung có thanh nhỏ ghi tên phòng.
-  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì dùng ảnh Mentor.
+  - Ảnh tròn là chữ cái tên học viên, có huy hiệu bé nhỏ ở góc. Phòng trống thì bé làm ảnh tròn. Chưa vào phòng thì chỉ có tên và dòng trạng thái canh giữa khung, không có hình; lúc đang mở phòng thì vòng chữ viết tắt tên Mentor. Không dùng hình nhân vật Mentor trang trí ở bất cứ đâu (anh bỏ 30/12/2026).
 - **Đang kết nối hoặc đang gọi:**
   - Có vòng sóng lan quanh ảnh (`mqZr`) và ba chấm.
   - Lúc trống hoặc đã vào phòng thì đứng yên, không có hiệu ứng chờ, để khỏi trông như bị treo.
@@ -184,7 +184,7 @@ Anh mở Quản trị web ở tab thường không thấy nút Đăng nhập, tr
 
 ## 16. Nhãn cạnh ảnh nổi: chừa chỗ bằng độ rộng, không bằng đệm (16/12/2026)
 
-- Lỗi gặp: thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
+- Lỗi gặp (ảnh này đã bỏ 30/12/2026, quy tắc vẫn giữ): thẻ phòng ở Hỏi Mentor có ảnh Mentor nổi góc phải; nhãn "Đang gặp học viên khác · còn 4 phút" bị đặt thêm đệm phải 104px ngay trong viên nhãn, chữ không xuống dòng nên bị cắt thành "còn 4 phú" (cả máy tính lẫn điện thoại).
 - Quy tắc: muốn nhãn (`.tag`) tránh ảnh hay nút nổi thì giới hạn `max-width` của nhãn, cho chữ xuống dòng (`white-space:normal`). Không cộng đệm chừa chỗ vào chính viên nhãn: đệm chỉ dùng cho khối chứa (dòng tên, đoạn chữ).
 - Đã rà: các nhãn trong thẻ phòng (đang trống, đang gọi, đang gặp, tạm nghỉ, đến lượt bạn), trang Hỏi Mentor (1280px và 390px) và Cổng Mentor (Tổng quan, Điều hành buổi, Học viên đã gặp, Báo sự cố, 1280px) bằng lượt kiểm tự động "chữ tràn khỏi khung": không còn chỗ nào tràn. Admin và Cổng Mentor không có nhãn nào đặt cạnh ảnh nổi. Các chữ cố ý cắt bằng dấu "…" (tên học viên dài ở Điều hành buổi) giữ nguyên.
 

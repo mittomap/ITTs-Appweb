@@ -166,8 +166,7 @@ function ThePhong({
           ? ['t-amb', T(x.me ? 'rCallMe' : 'rCall')]
           : ['t-red', x.me ? T('rBusyMe') : T('rBusy', { n: Math.max(1, Math.ceil((x.inAt! + Q.turnMs() - Date.now()) / 6e4)) })];
   return (
-    <article className={'mq-rc' + (open ? ' on' : '') + (r.img ? ' has-pic' : '')}>
-      {r.img ? <img className={'mq-rc-pic' + (open ? '' : ' off')} src={r.img} alt="" loading="lazy" aria-hidden="true" /> : null}
+    <article className={'mq-rc' + (open ? ' on' : '')}>
       <div className="mq-rc-top flex items-center gap-3 min-w-0">
         <span className={'mq-rc-av relative w-12 h-12 flex-none rounded-[50%] grid place-items-center font-bold text-16 bg-soft text-ink2' + (L ? ' live' : '')} aria-hidden="true">
           {L ? chuCai(L.by) : soPhong(r)}

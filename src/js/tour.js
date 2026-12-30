@@ -102,7 +102,7 @@
     return ids; };
   const hintGet = (id) => (Array.isArray(A.HINTS) ? A.HINTS : []).find((h) => h && h.id === id && h.on !== false && h.text);
   A.examHow = (T) => { const hs = A.examHowIds(T).map(hintGet).filter(Boolean); if (!hs.length) return '';
-    const e = A.esc, be = (x) => String(x).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam');
+    const e = A.esc, be = (x) => String(x).replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Dâu');
     return `<div class="mk-how flex flex-col gap-2 w-full [&>summary]:cursor-pointer [&>summary]:font-semibold [&>summary]:min-h-7"><div class="eyebrow">Cách làm từng dạng câu</div><ul class="mk-ul">${hs.map((h) => `<li><b>${e(h.name)}:</b> ${e(be(h.text))}</li>`).join('')}</ul></div>`; };
   A.TOUR_MOODS = { hi: 'Chào', ok: 'Vui', think: 'Suy nghĩ', combo: 'Hào hứng', win: 'Chiến thắng', sad: 'Lo lắng' };
   if (window.ITTS_PV) return;
@@ -167,7 +167,7 @@
   };
   /* Phần tử nằm trong khung cố định (thanh trên, menu, thanh dưới, bé góc phải) thì không cần cuộn */
   const pinned = (el) => { for (let e = el; e && e !== document.body; e = e.parentElement) { const p = getComputedStyle(e).position; if (p === 'fixed' || p === 'sticky') return true; } return false; };
-  const fill = (s) => String(s || '').replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Cam').replace(/\{pct\}/g, (A.rule ? A.rule('unlockPct') : (A.RULES || {}).unlockPct) || 90);
+  const fill = (s) => String(s || '').replace(/\{be\}/g, A.bName ? A.bName() : 'Bé Dâu').replace(/\{pct\}/g, (A.rule ? A.rule('unlockPct') : (A.RULES || {}).unlockPct) || 90);
   const steps = (pg) => (Array.isArray(DATA()) ? DATA() : []).filter((s) => s && s.on !== false && (s.title || s.text) && (s.page || HOME) === pg);
   const free = (at) => at === 'center' || at === 'pick'; /* bước giữa màn hình, không chỉ vào đâu */
   const usable = (L) => L.filter((s) => free(s.at) || tgt(s).length);
