@@ -43,6 +43,7 @@ node scripts/logic-test.js                               # khi đụng điều h
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/khung-de-test.js                            # khi đụng khung màn làm đề Thi thử, Luyện tập (khung-de.tsx, kd- ở app.css: cột trái, bảng nghe, bảng nói, chân thẻ; docs/10 mục 70) (~40 giây); smoke-test tự gọi
+node scripts/nghe-do-test.js                             # khi đụng lượt nghe ở Thi thử (nghe-do.ts, phat ở mayVstep.ts, mayNhieuPhan.ts, A.tts.play): tải lại trang, mất mạng thì nghe tiếp, không thêm lượt (~20 giây); smoke-test tự gọi
 node scripts/ghim-test.js                                # khi đụng thanh phần thi, số câu ở Thi thử, Luyện tập (thanh-ghim.tsx, --ghim, thanh đầu bài) (~1 phút); smoke-test tự gọi
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
