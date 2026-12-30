@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b418b98345dd77f2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 9c8c17fbde3bab46 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1239,6 +1239,7 @@
     };
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "card pad stack", id: "pl-set", children: [
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { style: { fontSize: 18 }, children: dau ? "Lập lộ trình của bạn" : "Cài đặt lộ trình" }),
+      dau && A.examDays() === 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "form", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "field", children: [
           /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("label", { htmlFor: "pl-date", children: "Ngày thi" + (A.studyExams().length > 1 && T.exam ? " " + T.exam : "") }),
@@ -1273,13 +1274,7 @@
     const days = A.examDays();
     if (days == null || days <= 0)
       return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(import_jsx_runtime9.Fragment, { children: [
-        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(
-          DauTrang,
-          {
-            ten: "Lộ trình đến ngày thi",
-            phu: days === 0 ? "Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé." : "Bạn chọn ngày thi, app sẽ chia sẵn việc cần làm mỗi ngày. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau."
-          }
-        ),
+        days != null && days < 0 ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(HoiKetQuaThi, {}) : null,
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CaiDat, { dau: true }, "dau")
       ] });
     const q = L3.tongQuan(), n = q.T.filter(L3.xong).length, xong2 = n === q.T.length;
@@ -2144,20 +2139,43 @@
     const i = A.sesAt(b), p = i >= 0 ? b.parts[i] : null;
     return { i: S.findIndex((x) => x.id === b.id), nhan: t5(k), ten: p && (p.title || p.name) || b.title };
   };
+  var kyMo = (D) => {
+    const K2 = A.testExams(D), m = A.pickExam();
+    return K2.includes(m) ? m : K2[0] || "VSTEP";
+  };
   function DungThu() {
-    const H = A.heroCta(), owns = A.COURSES.some((c) => c.owned), b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null, conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1, coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
+    const H = A.heroCta(), owns = A.COURSES.some((c) => c.owned), b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null, kyP = kyMo(A.PRACTICE), kyM = kyMo(A.MOCKS), soP = A.tryCount(kyP).p, soM = A.tryCount(kyM).m, conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1, coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
     const L4 = [];
-    if (b1) L4.push(["book", A.didSes(b1.id) ? "fHomeE" : "fHomeE0", "Học lại Bài 1", A.url.lesson(b1.id)]);
-    L4.push(["test", owns ? "fHomeAExp" : "fHomeA", "Đề luyện tập dùng thử", "#/luyen-tap"]);
-    L4.push(["timer", owns ? "fHomeBExp" : "fHomeB", "Đề thi thử dùng thử", "#/thi-thu"]);
-    if (!owns && !coMentor && conCau) L4.push(["mentor", "fHomeD", "Hỏi Mentor {n} câu miễn phí", "#/hoi-mentor"]);
-    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "card pad f-open", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h2", { children: owns ? t5("fHomeTExp") : chu("fHomeT", "Dùng thử miễn phí") }),
-      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]", children: L4.map((x) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("a", { className: "gt-s", href: x[3], children: [
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "gt-s-ic", style: mauMuc(x[0]), children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { ve: x[0], s: 20 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: chu(x[1], x[2]).replace("{n}", String(conCau)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { ve: "next", s: 16 })
-      ] }, x[3])) })
+    if (b1) {
+      const k = A.didSes(b1.id) ? "fHomeE" : "fHomeE0";
+      L4.push({ ve: "book", k, s: k + "S", g: k + "G", href: A.url.lesson(b1.id), n: 1 });
+    }
+    if (soP) L4.push({ ve: "test", k: owns ? "fHomeAExp" : "fHomeA", s: "fHomeAS", g: "fHomeAG", href: A.url.kho(kyP), n: soP, ky: kyP });
+    if (soM) L4.push({ ve: "timer", k: owns ? "fHomeBExp" : "fHomeB", s: "fHomeBS", g: "fHomeBG", href: A.url.khoThi(kyM), n: soM, ky: kyM });
+    if (!owns && !coMentor && conCau) L4.push({ ve: "mentor", k: "fHomeD", s: "fHomeDS", g: "fHomeDG", href: "#/hoi-mentor", n: conCau });
+    if (!L4.length) return null;
+    const viet = (k, x) => t5(k, { n: x.n, ky: x.ky || "", chang: H.c ? A.courseName(H.c) : "" });
+    return /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("section", { className: "stack f-open", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "sec-h", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("h2", { children: t5(owns ? "fHomeTExp" : "fHomeT") }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("div", { className: "f-open-g grid [grid-auto-flow:column] [grid-auto-columns:minmax(0,1fr)] gap-4 max-860:[grid-auto-flow:row] max-860:gap-3", children: L4.map((x) => /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(
+        "a",
+        {
+          className: "card f-open-the flex flex-col p-5 rounded-20 text-ink no-underline [transition:box-shadow_.18s] can-hover:hover:[box-shadow:0_14px_30px_-18px_rgba(18,21,28,.35)] can-hover:[&:hover_.f-open-mt]:bg-ac can-hover:[&:hover_.f-open-mt]:text-white max-860:px-4 max-860:pt-3.5 max-860:pb-2.5",
+          href: x.href,
+          children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "flex flex-col gap-3.5 max-860:flex-row max-860:items-center max-860:gap-3", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "gt-s-ic size-13 rounded-14 max-860:size-11 max-860:rounded-12", style: mauMuc(x.ve), children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { ve: x.ve, s: 26 }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { className: "text-18 leading-[1.35] max-860:text-17", children: viet(x.k, x) })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "mt-2 mb-4 text-15 leading-[1.55] text-mute max-860:mb-2.5", children: viet(x.s, x) }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("span", { className: "flex items-center justify-between gap-3 mt-auto pt-3.5 [border-top:1px_solid_var(--line)] text-15 font-bold text-acI max-860:pt-2", children: [
+              viet(x.g, x),
+              /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "f-open-mt grid place-items-center flex-none size-9 max-860:size-8 rounded-full bg-acT [transition:background_.18s,color_.18s]", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(Icon, { ve: "toi", s: 17 }) })
+            ] })
+          ]
+        },
+        x.href
+      )) })
     ] });
   }
   function ModuleThem() {
@@ -4705,7 +4723,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]", children: DS.map((x) => (
         /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { className: "gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4", href: x.href, "data-gtex0": x.ky, onClick: x.ky ? () => A.setGuestExam(x.ky) : void 0, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DienThoai, { c: x.c, nho: true }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DienThoai, { c: x.c, nho: true }) }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: U(x.k + "T", x.ten) }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: U(x.k + "S", x.phu) })
@@ -4723,8 +4741,7 @@
   ];
   function AiSoanBai() {
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "gx-team gx-bleed", "aria-labelledby": "gx-team-h", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "gx-in", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "gx-team-h", className: "gx-h2", children: U("gxTeamH", "Ai soạn bài trong app") }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("p", { className: "mx-0 mt-1 mb-4.5 text-mute text-15", children: U("gxTeamS", "Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn.") }),
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "gx-team-h", className: "gx-h2 mb-4.5", children: U("gxTeamS", "Bài học, đề luyện do đội ngũ IELTS The Tutors biên soạn") }),
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(4,minmax(0,1fr))] gap-4 max-1100:grid-cols-[repeat(2,minmax(0,1fr))] max-600:grid-cols-[1fr] max-600:gap-2.5", children: GV.map(([anh, ten, vai, diem], i) => /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figure", { className: "gx-tm m-0 flex gap-3.5 items-center bg-card rounded-20 p-3.5 [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&_figcaption]:flex [&_figcaption]:flex-col [&_figcaption]:gap-0.75 [&_figcaption]:min-w-0 [&_b]:text-15 [&_b]:leading-[1.3] max-600:[&_img]:w-15 max-600:[&_img]:h-15", children: [
         /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("img", { src: `assets/gioi-thieu/gv/gv-${anh}.webp`, alt: "", loading: "lazy", width: "96", height: "96" }),
         /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figcaption", { children: [
@@ -5289,7 +5306,7 @@
   var HET = "itts-gx-mall";
   function O({ anh, ten, phu, href }) {
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("a", { className: "gx-ti flex flex-col gap-1 text-ink no-underline max-759:grid max-759:grid-cols-[1fr] max-759:px-4 max-759:py-3.5 max-759:rounded-16 max-759:bg-soft2 [&_small]:text-mute [&_small]:text-14", href, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-thb [--thB:#EFEAE5] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-dev ph", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: U("gxImg_" + anh.replace(/-/g, "_"), `assets/gioi-thieu/${anh}.webp`), alt: "", loading: "lazy", decoding: "async" }) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "gx-dev ph", children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("img", { src: U("gxImg_" + anh.replace(/-/g, "_"), `assets/gioi-thieu/${anh}.webp`), alt: "", loading: "lazy", decoding: "async" }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: ten }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("small", { children: phu })
     ] });

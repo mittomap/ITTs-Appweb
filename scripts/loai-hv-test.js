@@ -51,6 +51,11 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     const home = await xem('#/'), hoc = dung === 'hoc', moi = dung === 'moi', het = dung === 'het';
     co(hoc || !home.plan, `Trang chủ ${hoc ? '' : 'không '}mời đặt lộ trình đến ngày thi`); if (hoc) co(home.plan === 1, 'Trang chủ có đúng một thẻ lộ trình');
     co(/Học thử miễn phí|Bạn vẫn làm được/.test(home.t) === !hoc, 'khối học thử chỉ hiện khi chưa có khóa còn hạn');
+    /* Thẻ học thử (docs/10 mục 80): đủ tên, mô tả, chân thẻ; số đề đúng số đang mở của kỳ thi mà trang đó mở ra */
+    if (!hoc) { const the = await p.$$eval('.f-open-the', (L) => L.map((a) => ({ h: a.getAttribute('href'), t: a.innerText.replace(/\u00a0/g, ' '), dong: a.innerText.split('\n').filter((x) => x.trim()).length, cao: a.offsetHeight }))), mo = (await p.evaluate(() => { const A = App, f = (D, k) => { const K = A.testExams(D), m = A.pickExam(), ky = K.includes(m) ? m : K[0]; return [ky, A.tryCount(ky)[k] + ' đề ' + ky]; }, [a, x] = f(A.PRACTICE, 'p'), [b, y] = f(A.MOCKS, 'm'); return { ['#/luyen-tap/kho-de-' + a.toLowerCase()]: x, ['#/thi-thu/kho-de-' + b.toLowerCase()]: y }; }));
+      const can = Object.keys(mo).filter((h) => !/^0 /.test(mo[h])); /* kỳ thi đang tạm khóa đề: không mời làm thử */ co(the.length === can.length + (het || !(W.st && W.st.mentor) ? 1 : 0) && the.every((x) => x.dong === 3 && !/[{}]|undefined/.test(x.t)), `${the.length} thẻ học thử, mỗi thẻ đủ tên, mô tả, chữ ở chân thẻ`);
+      co(Object.keys(mo).every((h) => (can.includes(h) ? the.some((x) => x.h === h && x.t.includes(mo[h])) : !the.some((x) => x.h === h))), `thẻ ghi đúng số đề đang mở: ${Object.values(mo).join(', ')}`);
+      if (W.w > 860) co(new Set(the.map((x) => x.cao)).size === 1, 'các thẻ học thử cao bằng nhau'); }
     co((home.mod === 1) === !hoc, 'module gọn một khối khi chưa có khóa còn hạn'); co(hoc || !/300\.000đ/.test(home.t), 'không bày giá module khi chưa có khóa còn hạn');
     co(home.renew.some((x) => /^(Mua thêm|Thêm gói)$/.test(x)) === hoc, 'nút Mua thêm chỉ có khi còn khóa'); if (het) co(home.renew.length === 1 && /Gia hạn/.test(home.renew[0]), 'Trang chủ một nút Gia hạn: ' + home.renew.join(' | '));
     if (moi) co(/Chọn lộ trình/.test(home.t) === !W.don && !home.renew.length, W.don ? 'đơn đang chờ thì mời học thử, không mời mua lần nữa' : 'nút chính là Chọn lộ trình, không có Gia hạn');
@@ -77,6 +82,8 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     for (const h of await p.evaluate(() => [['shadowing', App.SHADOW], ['cau-mau', App.PHRASES], ['nhin-tranh', App.PIC_SETS], ['tu-vung', App.VTOPICS], ['nghe-chep', App.CHEP]].map(([g, L]) => '#/module/' + g + '/' + L.at(-1).id))) { const v = await xem(h); co(v.at === h && !CAM.test(v.t.replace(/đánh giá/gi, '')), 'vào được bài cuối ' + h.split('/')[2]); }
     const kh = await xem('#/khoa-hoc'); if (/TOEIC còn/.test(who)) co(/Mục tiêu TOEIC/.test(kh.t) && kh.t.indexOf('Mục tiêu TOEIC') < kh.t.indexOf('Đã hết hạn học'), 'trang Khóa học: khóa còn hạn đứng trước khóa đã hết');
     await xem('#/hoi-mentor');
+    /* Không thẻ đầu trang chỉ lặp tên trang (anh 30/12/2026: "Bỏ tab đầu lộ trình đến ngày"; docs/10 mục 7): thẻ .ph phải có nút hay lựa chọn */
+    for (const h of ['#/lo-trinh', '#/bai-giao', '#/thi-thu', '#/luyen-tap', '#/luyen-tap/so-cau-sai', '#/thi-thu/so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/dang-ky-thi', '#/tien-do', '#/ho-so']) { const v = await xem(h), du = await p.evaluate(() => [...document.querySelectorAll('#view .ph')].filter((e) => !e.querySelector('.btn, button, a, select, input')).map((e) => e.innerText.slice(0, 60))); co(v.t.trim().length > 20 && !du.length, `${h}: không thẻ chỉ lặp tên trang ${du}`); }
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;
   };
   const DS = Object.keys(WHO).filter((k) => !ONLY || k.includes(ONLY)); /* chạy 4 loại một lúc */
