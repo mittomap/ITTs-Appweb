@@ -48,7 +48,7 @@ const TH = new Map(); let man = 0, hong = 0;
     if (!k) { await p.click('[data-gxself]'); await p.waitForTimeout(300); if (!dt) await soiThe('Học phí, tự chọn số tháng', '.gx-feeg2>.gx-card'); }
     { const r = await do1('.gx-feeg2 .gx-mo'); if (!r || r.gia.length !== 1) bao('Học phí', 'giá phải ghi đúng một lần, đang có: ' + (r ? r.gia.join(', ') : 'không thấy thanh số tháng')); }
     const nhom = ['ai:mentor', 'cach:day', 'cach:month', 'cach:buoi', 'ai:gv']; for (const n of nhom) { const o = await p.$(`.k1-the [data-k1="${n}"]`); if (!o) { bao('Mentor và Giáo viên', 'không thấy ô ' + n); continue; } await o.click(); await p.waitForTimeout(150); if (n !== 'ai:mentor') await soiThe('Mentor và Giáo viên, ' + n, dt ? '.k1-the .k1-k' : '.k1-the'); }
-    if (k) { await di('tu-van'); if (!dt /* điện thoại: chờ thread Tư vấn bỏ khối chọn Mentor trong thẻ (30/12/2026) rồi đo nốt */) await soiThe('Tư vấn, thẻ Học phí', '.gx-buyc'); }
+    if (k) { await di('tu-van'); await soiThe('Tư vấn, khung kết quả', '.tv-khung'); }
     await p.context().close(); };
   const nhanSu = async (ai, tr, co) => { const p = await mo(co); await p.goto(O + tr); await p.evaluate(() => { sessionStorage.setItem('itts-login', 'admin'); localStorage.setItem('itts-mp-key', 'mentor-12345'); ['itts-tour-off', 'itts-admin-tour-off'].forEach((k) => localStorage.setItem(k, '1')); });
     await p.goto('about:blank'); await p.goto(O + tr); await p.waitForFunction(() => document.querySelectorAll('nav a[href^="#/"]').length > 3, null, { timeout: 10000 }).catch(() => {}); await p.waitForTimeout(300);
