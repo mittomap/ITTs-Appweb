@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 8c3dd6550f06cfdf */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu d786cfe38d64666d */
 *,
 ::before,
 ::after {
@@ -2508,9 +2508,6 @@
 }
 .\[box-shadow\:0_2px_8px_rgba\(0\,0\,0\,\.3\)\] {
   box-shadow: 0 2px 8px rgba(0, 0, 0, .3);
-}
-.\[box-shadow\:0_3px_0_var\(--line\)\] {
-  box-shadow: 0 3px 0 var(--line);
 }
 .\[box-shadow\:0_6px_16px_-10px_rgba\(0\,0\,0\,\.35\)\] {
   box-shadow: 0 6px 16px -10px rgba(0, 0, 0, .35);
