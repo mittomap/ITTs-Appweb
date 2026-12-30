@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 8a4d6eba74817bf6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 3864c476eea92a6d */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -6722,7 +6722,10 @@
           tam,
           cls: "mock-card",
           tour: "mock-card",
-          hinh: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("span", { className: "ico mk-no", children: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(import_chung32.Icon, { ve: "timer", s: 18 }) }),
+          hinh: (
+            /* Logo The Tutors thay biểu tượng đồng hồ (anh 30/12/2026) */
+            /* @__PURE__ */ (0, import_jsx_runtime31.jsx)("img", { src: "assets/favicon.png", width: "32", height: "32", alt: "", className: "mk-logo flex-none block w-8 h-8" })
+          ),
           loai: import_app33.A.testKinds(phan(T2).map((x) => x.k)),
           dang: o2 >= 0,
           tt: o2 >= 0 ? t5("tcGoing") : import_app33.A.testBest(b),

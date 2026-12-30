@@ -2178,7 +2178,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .ph-sub.ph-note{font-size:13.5px;margin-top:2px}
 .btn.b-q{color:var(--mute);font-weight:500}
 /* Thẻ đề (người duyệt 16/12): mỗi thẻ một điểm màu là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút để viền (chỉ đề đang làm dở dùng nút màu nhấn) */
-.mock-card .mk-no{background:var(--soft2);color:var(--ink2)}
 /* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
 @keyframes mqGlow{0%,100%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 0 0 rgba(30,158,87,0)}50%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 10px 3px rgba(30,158,87,.28)}}
 .mq-rc.on{animation:mqGlow 3.2s ease-in-out infinite}
