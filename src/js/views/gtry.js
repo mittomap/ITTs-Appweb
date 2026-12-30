@@ -22,7 +22,6 @@
     phrase: () => { const p = ((A.PHRASES || [])[0] || { p: [['I am writing to enquire about the course.', '']] }).p[0]; return { en: p[0], vi: p[1] }; }
   };
 
-  const ART = { vocab: 'cards', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
   /* Hình của một từ: địa chỉ ảnh (từ OLMS) hoặc emoji */
   const hinh = (x) => (/^(https?:|assets\/)/.test(x) ? `<img src="${esc(A.anhNho(x, 256))}" alt="" onerror="this.remove()">` : x);
   const box = (id, inner) => `<div class="gt-box" data-gtm="${id}">${inner}</div>`;
@@ -66,7 +65,7 @@
   A.gModCard = (M, opt) => {
     const o = opt || {}, tr = A.modSo(M);
     const done = A.gTried()[M.id];
-    return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="flex gap-2.5 items-center [&_h3]:text-16 [&_h3]:m-0"><span class="w-9.5 h-9.5 rounded-11 grid place-items-center bg-[color-mix(in_srgb,var(--mc)_14%,var(--card))] text-[color:var(--mc)] flex-none">${icon[ART[M.id] || 'cards'](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
+    return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="flex gap-2.5 items-center [&_h3]:text-16 [&_h3]:m-0"><span class="w-9.5 h-9.5 rounded-11 grid place-items-center bg-[color-mix(in_srgb,var(--mc)_14%,var(--card))] text-[color:var(--mc)] flex-none">${icon[A.modHinh(M.id)](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
       ${o.noDesc ? '' : `<p class="text-[13.5px] m-0 muted">${esc(String(M.desc || '').replace(/^([\s\S]*?\.)\s[\s\S]*$/, '$1'))}</p>`}
       ${A.gTryMini(M.id, o)}
       <div class="mt-auto flex items-center justify-between gap-2"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a></div></article>`;
@@ -81,7 +80,7 @@
     return `<section class="stack" id="g-mods" aria-labelledby="g-mods-h"><div class="sec-h"><h2 id="g-mods-h">${esc(title)}</h2><span class="muted" style="font-size:14px">${esc(sub)}</span></div><div class="gm-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5 items-stretch max-700:flex max-700:items-start max-700:overflow-x-auto max-700:[scroll-snap-type:x_mandatory] max-700:gap-3 max-700:pb-1.5 max-700:-mx-4 max-700:px-4">${L.map((M) => A.gModCard(M)).join('')}</div><div data-gt-nudge>${nudge()}</div></section>`;
   };
   /* Hàng module gọn ở Trang chủ của người chưa mua, đã hết hạn: tên và số bài, không ô làm thử (anh 23/12/2026: "nó hiển thị rất nhiều thứ") */
-  A.gModsRow = (L, title) => `<section class="card pad f-open gm-row"><div class="sec-h"><h2>${esc(title)}</h2><a class="muted" style="font-size:14px" href="${A.url.more()}">${esc(T('gmRowAll', 'Xem tất cả'))}</a></div><div class="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">${L.map((M) => `<a class="gt-s" href="${M.href}"><span class="gt-s-ic" style="background:${M.tint};color:${M.color}">${icon[ART[M.id] || 'cards'](20)}</span><span><b>${esc(M.name)}</b><small>${esc(A.modSo(M))}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
+  A.gModsRow = (L, title) => `<section class="card pad f-open gm-row"><div class="sec-h"><h2>${esc(title)}</h2><a class="muted" style="font-size:14px" href="${A.url.more()}">${esc(T('gmRowAll', 'Xem tất cả'))}</a></div><div class="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">${L.map((M) => `<a class="gt-s" href="${M.href}"><span class="gt-s-ic" style="background:${M.tint};color:${M.color}">${icon[A.modHinh(M.id)](20)}</span><span><b>${esc(M.name)}</b><small>${esc(A.modSo(M))}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
   /* Đã thử thì cập nhật ngay nhãn trên thẻ và lời mời, không vẽ lại trang (không mất phần đang làm) */
   document.addEventListener('gtry', () => {
     const tr = A.gTried();

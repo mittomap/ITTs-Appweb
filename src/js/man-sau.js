@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 4ef706a7df3d0b3e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 9a2ad00e1107b231 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -125,22 +125,19 @@
       ] })
     ] });
   }
-  var HINH = {
-    vocab: ["cards", "Hình · nghĩa · câu ví dụ"],
-    dict: ["headphones", "Nghe · gõ · so đáp án"],
-    type: ["keyboard", "60 từ/phút"],
-    shadow: ["mic", "Nghe · nói theo · nghe lại"],
-    phrase: ["quote", "I look forward to…"],
-    pic: ["image", "apple · dog · bicycle"]
+  var NHAN = {
+    vocab: "Hình · nghĩa · câu ví dụ",
+    dict: "Nghe · gõ · so đáp án",
+    type: "60 từ/phút",
+    shadow: "Nghe · nói theo · nghe lại",
+    phrase: "I look forward to…",
+    pic: "apple · dog · bicycle"
   };
   function ModuleKhac() {
     (0, import_man.useDuLieu)();
     return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_chung.MoDau, { mood: "hi", tren: "Module khác", ten: import_app.A.uiTx("modPageT"), phu: (0, import_app.chu)("modPageSub", "Bạn chọn một module rồi vào học luôn.") }),
-      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4", children: import_app.A.modDs().map((M) => {
-        const [hinh, nhan] = HINH[M.id] || ["grid", ""];
-        return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(The, { id: M.id, hinh, nhan }, M.id);
-      }) })
+      /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4", children: import_app.A.modDs().map((M) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(The, { id: M.id, hinh: import_app.A.modHinh(M.id), nhan: NHAN[M.id] || "" }, M.id)) })
     ] });
   }
   (0, import_man.dangKy)("more", () => ({ title: "Module khác", edit: () => "#/module", than: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModuleKhac, {}) }));
