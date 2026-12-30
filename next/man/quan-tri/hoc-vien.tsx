@@ -11,7 +11,7 @@ const tach = (what: string, mentor: boolean) =>
   (what || '')
     .split('; ')
     .filter((x) => x && /^Mentor/.test(x) === mentor)
-    .map((x) => (mentor ? x.replace(/^Mentor đến/, 'Gói tháng đến').replace(/^Mentor /, '') : x));
+    .map((x) => (mentor ? x.replace(/^Mentor đến/, 'Mentor theo tháng đến') : x));
 const Dong = ({ ds, trong }: { ds: string[]; trong: string }) => (ds.length ? <>{ds.map((x) => <div key={x}>{x}</div>)}</> : <span className="qtr-mute">{trong}</span>);
 const Tag = ({ m, t }: { m: string; t: string }) => <span className={'tag ' + m}>{t}</span>;
 
