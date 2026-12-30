@@ -92,9 +92,8 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
         cls="mock-card"
         tour="mock-card"
         hinh={
-          <span className="ico mk-no">
-            <Icon ve="timer" s={18} />
-          </span>
+          /* Logo The Tutors thay biểu tượng đồng hồ (anh 30/12/2026) */
+          <img src="assets/favicon.png" width="32" height="32" alt="" className="mk-logo flex-none block w-8 h-8" />
         }
         loai={A.testKinds(phan(T).map((x) => x.k))}
         dang={o >= 0}

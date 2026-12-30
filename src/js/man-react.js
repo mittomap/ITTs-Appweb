@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 31d863838562b884 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 5d391a0bf0707225 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -571,7 +571,7 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.icon ? { "--mi": c.mau } : void 0, children: [
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.mau ? { "--mi": c.mau } : void 0, children: [
         c.icon ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: c.icon, s: 17 }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten })
       ] }, c.href)) }) : null

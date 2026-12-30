@@ -2178,7 +2178,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .ph-sub.ph-note{font-size:13.5px;margin-top:2px}
 .btn.b-q{color:var(--mute);font-weight:500}
 /* Thẻ đề (người duyệt 16/12): mỗi thẻ một điểm màu là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút để viền (chỉ đề đang làm dở dùng nút màu nhấn) */
-.mock-card .mk-no{background:var(--soft2);color:var(--ink2)}
 /* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
 @keyframes mqGlow{0%,100%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 0 0 rgba(30,158,87,0)}50%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 10px 3px rgba(30,158,87,.28)}}
 .mq-rc.on{animation:mqGlow 3.2s ease-in-out infinite}
@@ -2833,7 +2832,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
   .topbar.g-top .crumb .ib,.topbar.g-top .crumb nav>a,.topbar.g-top .crumb nav>span{display:none}
   .topbar.g-top .crumb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media (min-width:760px) and (max-width:859px){.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}} /* hẹp: menu canh giữa khoảng còn lại, không bị nút giỏ đè */
+@media (min-width:760px) and (max-width:859px){.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}.topbar.g-top .g-tn{padding:0 7px;font-size:14.5px}} /* hẹp: menu canh giữa khoảng còn lại, không bị nút giỏ đè */
 .g-tn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2);text-decoration:none;white-space:nowrap}
 .g-tn svg{display:none}.g-ngan{display:none}
 .g-tn[aria-current=page]{background:var(--redT);color:var(--redI)}

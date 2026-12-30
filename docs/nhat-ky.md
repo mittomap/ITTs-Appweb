@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app] **Biểu tượng cho VSTEP, APTIS (và TOEIC) ở menu trái**, mỗi kỳ thi một hình, một màu (Team academic yêu cầu). docs/10 mục 67.
 - [app] **Thẻ chặng ở Trang chủ làm lại theo hình mẫu**: con đường uốn từ bài đang học tới đích, mốc là bài kiểm tra có thật, có %; vá lỗi học hết chặng bị mời học lại từ Bài 1 ở tốc độ khác. docs/02 mục cuối, docs/10 mục 74.
 - [app] **Làm lại màn đầu trang khách theo mẫu anh gửi**: thẻ Tính toán lộ trình gom chỗ chọn, số tháng, học phí; bé to; khung điện thoại mới dùng chung mọi trang khách; có dòng giải thích khi ngày thi làm số tháng của gói khác lộ trình. docs/10 mục 75, kiểm `CHI=mo-dau mot-khung-test.js`.
 - [app] **Ẩn nút bé ở góc khi đã đăng nhập** (anh yêu cầu): bé chỉ hiện khi có lời cần nhắn (sai liền, xong bài, khóa sắp hết hạn, lâu chưa học) rồi tự ẩn; hỏi bé ở Trợ giúp › Hỏi bé. Khách giữ như cũ. docs/10 mục 73, bài kiểm mới `be-an-test.js`.
