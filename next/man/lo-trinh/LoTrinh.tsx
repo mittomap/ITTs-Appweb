@@ -3,6 +3,7 @@ import { A, type NgayHoc, type NhapLoTrinh } from '../nen/app';
 import { Be, DauTrang, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
+import { DuongNgay } from './DuongNgay';
 import { HangViec, HoiKetQuaThi, LoViec } from './manh';
 
 /* Lộ trình đến ngày thi: đếm ngày, việc hôm nay, 7 ngày tới, cài đặt. Phần tính (chia việc, kịp hay chưa, gợi ý số phút): A.loTrinh ở src/js/views/plan.js */
@@ -237,8 +238,7 @@ function LoTrinh() {
     );
   const q = L.tongQuan(),
     n = q.T.filter(L.xong).length,
-    xong = n === q.T.length,
-    sau = q.ngay.slice(7);
+    xong = n === q.T.length;
   return (
     <>
       <section className="pl-hero grid grid-cols-[auto_minmax(0,1fr)] gap-5.5 items-center max-640:grid-cols-[1fr] max-640:gap-3.5 card pad">
@@ -321,16 +321,9 @@ function LoTrinh() {
         <div className="sec-h">
           <h2>7 ngày học tới</h2>
         </div>
-        {q.ngay.length ? <Tuan ds={q.ngay.slice(0, 7)} /> : <p className="muted">Không còn ngày học nào trước ngày thi.</p>}
+        {q.ngay.length ? <Tuan ds={q.ngay.slice(0, 7)} /> : <p className="muted">{t(q.nghiNay ? 'ndHet' : 'ndHetNay')}</p>}
       </section>
-      {sau.length ? (
-        <details className="card pad pl-all [&_summary]:cursor-pointer">
-          <summary>
-            <b>{`Xem toàn bộ lộ trình (${q.ngay.length} ngày học)`}</b>
-          </summary>
-          <Tuan ds={sau} />
-        </details>
-      ) : null}
+      <DuongNgay q={q} />
       <CaiDat key="sua" dau={false} />
     </>
   );
