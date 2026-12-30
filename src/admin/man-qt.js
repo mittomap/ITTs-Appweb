@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 204647f0454632b6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 4edb0ce1e6c00a11 */
 "use strict";
 (() => {
   var __create = Object.create;

@@ -3073,7 +3073,8 @@ a.ws-chip{text-decoration:none}
 @media (max-width:1023px){body:has(.tutor-fab:not(.an-be)) .gl-mini{margin-right:60px}} /* bé nổi ở góc phải: thanh kết quả chừa chỗ, không bị che chữ Xem gợi ý */
 @media (min-width:760px) and (max-width:1099px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
 /* 760 tới 859px mà có cả nút giỏ, trợ giúp, đăng nhập: thu chữ, logo, bỏ hình ở nút Đăng nhập để năm mục không đè logo (anh 30/12/2026) */
-@media (min-width:760px) and (max-width:859px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tn{padding-inline:7px;font-size:14px}.topbar.g-top .brand-logo img{height:42px;margin-block:0}.g-top .chip-login svg{display:none}}
+@media (min-width:760px) and (max-width:859px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tn{padding-inline:7px;font-size:14px}.topbar.g-top .brand-logo img{height:42px;margin-block:0}.g-top .chip-login svg{display:none}.g-top .g-tnav .g-tn{padding-inline:6px}.g-top .stats{gap:5px}.g-top .stats>:is(.chip-help,.chip-fb,.chip-cart){padding-inline:8px}}
+@media (min-width:1100px){.topbar.g-top:has(.chip-cart){grid-template-columns:auto minmax(0,1fr) auto}} /* mở bán lại, có thêm nút giỏ: menu canh giữa khoảng còn lại, không bị bốn nút bên phải đè */
 @media (min-width:901px){.exam .dinh-tren{--tru:100px}.mk-read .dinh-tren,.rl-exam .dinh-tren{--tru:184px}.mock .exam .dinh-tren.dinh-tren{--tru:calc(var(--rl-top,60px) + var(--ghim,0px) + 32px)}.exam .dinh-tren,.exam .dinh-tren .passage{max-height:min(calc(100vh * var(--vf, 1) - var(--tru)),var(--cao,9999px))}} /* --cao: cuon.js, phần màn còn thấy khi cột chưa dính */
 /* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
 @media (max-width:900px){.gx-resl .gx-after{grid-template-columns:1fr;order:2}.gx-resg>.gx-buyc{order:1}}
@@ -3502,6 +3503,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .q-body .dlg{width:auto;max-height:none;text-align:left;box-shadow:none;padding:14px 18px;border-radius:14px;background:var(--soft2);animation:none;display:grid;gap:10px;font-size:16px}.q-body .dlg>*{margin:0;text-align:left}
 /* ô số câu trong bài là hình tròn, khác ô vuông của hàng hoạt động ở trên */
 .card.quiz .rl-navw .mk-q{border-radius:999px}
+@media (max-width:420px){.g-top.has-crumb .chip-fb{display:none}} /* trang có đường dẫn trên điện thoại: nhường chỗ cho tên trang, fanpage vẫn có ở chân trang */
 /* Vòng chấm 2: điện thoại, trang có đường dẫn (Thanh toán...) mà khách còn nút Đăng nhập: tiêu đề bị cắt "Thanh…". Nút chỉ còn hình người, chữ vẫn đọc được bằng trình đọc màn hình */
 @media (max-width:420px){.g-top.has-crumb .chip-login span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 /* Vòng chấm 2: vòng xoay trong ô xanh "đang chờ xác nhận" bị ép thành hình bầu dục trên điện thoại khi chữ dài */

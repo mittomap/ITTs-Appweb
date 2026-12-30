@@ -168,12 +168,23 @@ function NutGio() {
 }
 /* Nút Quản trị đứng ngay trước nút Hồ sơ (khách: trước nút Đăng nhập), anh 28/12/2026 */
 const NutQuanTri = () => <Html h={A.adminToggle ? A.adminToggle() : ''} />;
+/* Khách: nút theo dõi fanpage cạnh Đăng nhập (anh 31/12/2026). Thanh trên chật nên chỉ có hình Facebook, nhẹ hơn nút Đăng nhập. Link: A.CONTACT; trống cả hai ô thì không có nút */
+function NutFanpage() {
+  const link = [A.CONTACT.facebook2, A.CONTACT.facebook].find((u) => /^https?:\/\//.test(u || '')),
+    ten = U('followFb', 'Theo dõi fanpage');
+  return link ? (
+    <a className="chip-stat chip-btn chip-fb no-underline px-2.25 py-0" href={link} target="_blank" rel="noopener" title={ten} aria-label={ten}>
+      <Icon ve="fb" s={20} />
+    </a>
+  ) : null;
+}
 /* Cụm nút bên phải thanh trên. Sự kiện bấm nghe chung ở document (login.js, hub.js, streak.js) */
 function CumNut() {
   const chung = (
     <>
       <NutGio />
       {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
+      {A.auth?.guest ? <NutFanpage /> : null}
       <NutQuanTri />
     </>
   );
