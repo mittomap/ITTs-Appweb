@@ -96,7 +96,7 @@ node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng, S
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
 node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
-./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần)
+./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
 node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)

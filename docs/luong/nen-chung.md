@@ -27,7 +27,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 | `next/` | Bản Next.js + PostgreSQL, dùng chung `src/`; `next/man/`: màn viết bằng React, cả hai bản dùng: `next-postgres.md` |
 | `huong-dan/` | Ảnh Sổ tay, SINH RA (bản in `index.html` dựng lúc build) |
 | `assets/` | Logo, favicon; `mentor/` = âm thanh phòng Mentor (chuông, câu gọi, báo tới lượt) + ảnh Mentor mẫu `mentor-1.png`, `mentor-2.png` |
-| `.github/workflows/` | `tester.yml` (7:00 sáng, `scripts/tester-that.js` đi trên bản thật), `ci.yml` (smoke test → đưa `main` kèm html sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng, ghi lỗi vào commit, không gửi mail: `scripts/bao-loi.js`, đọc lỗi `node scripts/bao-loi.js xem`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
+| `.github/workflows/` | `tester.yml` (7:00 sáng, `scripts/tester-that.js` đi trên bản thật), `ci.yml` (bộ kiểm chia bốn máy, `scripts/kiem-nhanh.sh` với `PHAN=1/4`..`4/4`, đủ cả bốn mới đạt → đưa `main` kèm html sang nhánh Pages `claude/project-thread-hwxu91`; xếp hàng, ghi lỗi vào commit, không gửi mail: `scripts/bao-loi.js`, đọc lỗi `node scripts/bao-loi.js xem`, docs/03 mục 5a), `apps-script.yml` (đẩy `mentor.gs` + file nhận form của repo web lên Apps Script), `olms.yml` (4:17 sáng lấy nội dung mới từ OLMS, `scripts/olms/chay.sh`, docs/06) |
 
 ## Lõi `src/js/`
 

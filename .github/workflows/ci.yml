@@ -64,15 +64,23 @@ jobs:
           TEN: Bản đồ tri thức
           LOI: ${{ steps.k.outputs.loi }}
 
-  kiem-tra-app:
-    name: Smoke test app
+  # Chia bốn máy, mỗi máy một phần (30/12/2026): một máy chạy hết từng quá 90 phút, bị cắt giữa chừng nên bài đạt cũng thành hỏng
+  kiem-app:
+    name: Smoke test app (phần ${{ matrix.phan }}/4)
     needs: xep-hang
     if: needs.xep-hang.outputs.bo != '1'
     continue-on-error: true   # kết quả thật: outputs.dat, việc Báo kết quả đọc
     runs-on: ubuntu-latest
-    timeout-minutes: 150   # hạn của step phải ngắn hơn: việc quá giờ bị coi là hủy, có mail
-    outputs:
-      dat: ${{ steps.dat.outputs.dat }}
+    timeout-minutes: 120   # hạn của step phải ngắn hơn: việc quá giờ bị coi là hủy, có mail
+    strategy:
+      fail-fast: false
+      matrix:
+        phan: [1, 2, 3, 4]
+    outputs:   # mỗi phần ghi một ô riêng, chung một ô thì phần đạt che mất phần hỏng
+      dat1: ${{ steps.dat.outputs.dat1 }}
+      dat2: ${{ steps.dat.outputs.dat2 }}
+      dat3: ${{ steps.dat.outputs.dat3 }}
+      dat4: ${{ steps.dat.outputs.dat4 }}
     steps:
       - uses: actions/checkout@v4
 
@@ -96,7 +104,7 @@ jobs:
         run: git clone --quiet --depth 1 https://github.com/mittomap/itts-app-web-info ../itts-app-web-info || true
 
       - name: Chạy smoke test trên bản đóng gói
-        timeout-minutes: 120
+        timeout-minutes: 95
         run: |
           set -o pipefail   # thiếu dòng này thì "| tee" nuốt mất lỗi
           node scripts/khung.js   # trang html không nằm trong git
@@ -105,12 +113,30 @@ jobs:
           # Máy GitHub chậm, có bài kiểm lỡ nhịp: hỏng thì chạy lại một lần. Qua ở lần hai thì ghi cảnh báo kèm tên bài
           hai() { "$@" 2>&1 | tee /tmp/lan1.txt && return 0; echo "Hỏng lần 1, chạy lại"; "$@" || return 1
             echo "::warning::Lần 1 hỏng, chạy lại thì đạt: $(grep -E '^ *FAIL' /tmp/lan1.txt | head -3 | cut -c1-160 | tr '\n' ';')"; }
-          # Song song 3 bài một lúc, chỉ chạy lại bài hỏng. Chạy lần lượt từng mất 41 phút, sát hạn 45 (24/12/2026)
-          timeout 90m env LAI=1 ./scripts/kiem-nhanh.sh
-          hai node scripts/afi-test.js
+          # Mỗi máy 2 bài một lúc (3 bài thì máy đuối, hay lỡ nhịp), chỉ chạy lại bài hỏng
+          timeout 85m env LAI=1 SONG=2 PHAN=${{ matrix.phan }}/4 ./scripts/kiem-nhanh.sh
+          if [ "${{ matrix.phan }}" = 4 ]; then hai node scripts/afi-test.js; fi
 
       - id: dat
-        run: echo "dat=1" >> "$GITHUB_OUTPUT"
+        run: echo "dat${{ matrix.phan }}=1" >> "$GITHUB_OUTPUT"
+
+  # Gộp bốn phần: đủ cả bốn mới là đạt
+  kiem-tra-app:
+    name: Smoke test app
+    needs: [xep-hang, kiem-app]
+    if: needs.xep-hang.outputs.bo != '1'
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      dat: ${{ steps.dat.outputs.dat }}
+    steps:
+      - id: dat
+        env:
+          D: ${{ needs.kiem-app.outputs.dat1 }}${{ needs.kiem-app.outputs.dat2 }}${{ needs.kiem-app.outputs.dat3 }}${{ needs.kiem-app.outputs.dat4 }}
+        run: |
+          echo "Số phần đạt: ${#D}/4"
+          if [ "$D" = 1111 ]; then echo "dat=1" >> "$GITHUB_OUTPUT"; fi
 
   # Bộ kiểm hai phía buổi Mentor: học viên + Mentor cùng lúc, máy chủ giả chạy mentor.gs thật, Zoom giả (docs/11). Không gọi máy chủ thật
   kiem-tra-mentor:
