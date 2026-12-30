@@ -61,7 +61,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
