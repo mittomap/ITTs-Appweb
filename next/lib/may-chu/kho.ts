@@ -252,7 +252,9 @@ export async function napNguon(M: Muc, o: { moc?: Record<string, string>; blob?:
     for (let i = doi_.length; i--; ) { const { u, data } = doi_[i]; if (u.startsWith('tt:') && !data.some((id: string) => `${u.slice(3)}:${id}` in co || sap.has(`${u.slice(3)}:${id}`))) doi_.splice(i, 1); }
     const bo: string[] = [], boGiu: string[] = [];
     if (o.bo && !dau) Object.keys(co).forEach((u) => { if (u in M || !o.bo!.test(u)) return; if (tay.has(u) || nhap.has(u)) boGiu.push(u); else { bo.push(u); doi_.push({ u, data: null }); } });
-    const kq = { id: 0, dau, bo, boGiu, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
+    /* Mục từ mã nguồn mà mã nguồn không còn, chưa khai ở DE_BO: học viên sẽ thấy bài thừa, nhật ký triển khai phải kể ra */
+    const thua = dau || o.moc ? [] : Object.keys(co).filter((u) => !u.startsWith('tt:') && !(u in M) && !tay.has(u) && !nhap.has(u) && !bo.includes(u));
+    const kq = { id: 0, dau, bo, boGiu, thua, doi: doi_.map((x) => x.u), giu, giong, tong: Object.keys(M).length }; if (o.thu) return kq;
     if (dau && (await c.query('select 1 from content_versions where data::jsonb ?| $1 limit 1', [[...KHOA_KHO]])).rows.length) throw new Error('Database đang có bản xuất bản cũ chứa bài học. Tải bản sao lưu trong admin, nhập lại sau khi nạp, rồi xóa các bản đó trước khi chạy tiếp');
     /* Bản trong admin giống hệt bản trong file (vd dùng lại bản cũ): coi như bản của file, lần sau file đổi thì nhận tiếp */
     if (nhan.length) for (const [b, k] of [['courses', "'khoa:' || t.code"], ['lessons', "'bai:' || (select code from courses where id = t.course_id) || ':' || t.code"], ...TEN_KY.map((e) => [bangDe(e), "t.test_type || ':' || t.code"])]) await c.query(`update ${b} t set updated_by = $2 where ${k} = any($1)`, [nhan, NGUON]);

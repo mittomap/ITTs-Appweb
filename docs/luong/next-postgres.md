@@ -196,7 +196,7 @@ Lệnh `npm run bai -- ...` (cần `URL_DATABASE`):
 
 - Bài, đề, khóa có `updated_by = 'nguon'` là chưa ai sửa trong admin: file đổi thì nhận bản mới. Tên khác là có người sửa: giữ bản trong admin.
 - Đề demo VSTEP, APTIS đã thay bằng đề OLMS (28/12/2026): lệnh `bai.mjs nap` dọn đúng các mã trong `DE_BO` (`don-vi.ts`, cùng danh sách `A.deCu` ở `content.js`). Đề đã sửa trong admin hoặc đang có nháp thì để lại, nhật ký triển khai liệt kê. TOEIC và kết quả học viên (`learning_records`) không đụng.
-- Bài đổi mã, đổi khóa hay bỏ khỏi mã nguồn cũng dọn qua `DE_BO` (30/12/2026: VSTEP sang tốc độ Nhanh, 16 bài nháp APTIS B1 cấp tốc). Trước lần đồng bộ: nạp bản đang chạy vào một database trống, nạp tiếp bản mới, rồi `npm run bai -- so` phải khớp từng mục; dòng "chỉ có trong database" là mã cũ chưa khai.
+- Bài đổi mã, đổi khóa hay bỏ khỏi mã nguồn cũng dọn qua `DE_BO` (30/12/2026: VSTEP sang tốc độ Nhanh, 16 bài nháp APTIS B1 cấp tốc). Trước lần đồng bộ: nạp bản đang chạy vào một database trống, nạp tiếp bản mới, rồi `npm run bai -- so` phải khớp từng mục; dòng "chỉ có trong database" là mã cũ chưa khai. Database thật có thể còn mã cũ từ lần nạp trước mà bản tập dượt không có: đọc nhật ký triển khai, có dòng "CHÚ Ý: … mục chỉ còn trong database" thì khai thêm rồi triển khai lại.
 - Mục đã xóa, thứ tự đã xếp lại trong admin: nhận bằng `content_changes`. Vì vậy lúc dọn bớt bản cũ (`CAT` ở `noi-dung.ts`) phải giữ lại lần xóa, lần xếp gần nhất của từng mục. File 016 ghi bù lần xóa cho mục đã mất mà lịch sử không còn.
 - Khóa đã xóa trong admin thì bài mới của khóa đó trong file cũng không vào kho.
 - Bản trong admin giống hệt file (vd vừa dùng lại bản cũ) thì tính là bản của file, lần sau file đổi sẽ nhận tiếp.

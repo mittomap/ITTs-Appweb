@@ -4,7 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
-- [app] **Đồng bộ lên app.thetutors.edu.vn** (Team academic yêu cầu): database tự chuyển bài VSTEP sang mã khóa mới, thêm bài mới, dọn 103 mục cũ. docs/04 mục 14a, 14g.
+- [app] **Đồng bộ lên app.thetutors.edu.vn** (Team academic yêu cầu): database tự chuyển bài VSTEP sang mã khóa mới, thêm bài mới, dọn 103 mục cũ, cùng 88 bài APTIS sót từ các lần nạp trước (làm APTIS Bình thường hiện 60 bài thay vì 36). docs/04 mục 14a, 14g.
 - [app] **Làm các đề xuất sau audit 18 chặng** (Team academic chọn): APTIS đủ 3, 4, 5 giờ mỗi bài; bài should, must, have to ở APTIS A1→A2; nhãn Học trước ở 6 khóa Cấp tốc; khoảng 290 bài mẫu Nói viết dài đủ giờ thi; cân độ dài lựa chọn 2.039 câu; đổi chỗ đề thi thử ở VSTEP A2→B1 Cấp tốc; thu lại một file nghe; vẽ hình cho 6 bộ thẻ. docs/02 mục cuối, docs/06, docs/10 mục 65.
 - [app] **Bộ kiểm trên GitHub hết bị cắt vì quá 90 phút**: 75 bài kiểm chia cho bốn máy chạy cùng lúc, đủ cả bốn mới tính là đạt; bài dài được tối đa 35 phút (trước 20, `smoke-test.js`, `mot-cau-test.js` bị cắt oan); lần đầu hỏng thì in lý do. Chi tiết: `scripts/kiem-nhanh.sh`, `ci.yml`. `mot-cau-test.js` quét ba khóa một lúc, từ 24 phút còn khoảng 11. Bảy bài chưa có kết quả đêm 29/12 chạy lại riêng đều đạt.
 - [app] **VSTEP Bình thường đủ bài cả ba chặng, 108 bài** (Team academic yêu cầu): `sessions-vstep-{a2,b1,b2}.js`, 508 file nghe mới ở `assets/vstep/`, 87 file tạo bằng Voice1 cho A2→B1, mọi thẻ từ có hình, mọi câu nghe có lời thoại. Người đang học dở tốc độ Nhanh giữ nguyên chương trình. Tiến độ hiện chặng chưa học theo đúng tốc độ của lộ trình (`motTocDo` ở pages.js); bản nháp admin cất trước ngày này vẫn thấy bài mới (`content.js`). docs/06 mục VSTEP, tốc độ Bình thường.

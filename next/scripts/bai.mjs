@@ -43,6 +43,7 @@ try {
     const { M } = docFile(), moc = co('--sau-lay') ? JSON.parse(readFileSync(MOC, 'utf8')) : undefined, r = await T.napNguon(M, { blob: blob(), moc, bo: T.DE_BO });
     console.log(r.dau ? `Đã đưa vào database: ${dem(M)}.` : `Cập nhật ${r.doi.length} mục, ${r.giong} mục giống sẵn, giữ ${r.giu.length} mục đã sửa hoặc đã xóa trong admin.`); if (!r.dau) inL(r.doi); if (r.giu.length) { console.log('Khác bản trong mã nguồn, giữ theo admin:'); inL(r.giu); }
     if (r.bo.length) console.log(`Dọn ${r.bo.length} mục cũ đã bỏ khỏi mã nguồn (đề demo, bài đổi chỗ).`); if (r.boGiu.length) { console.log('Mục cũ đã sửa trong admin, để lại:'); inL(r.boGiu, 200); }
+    if (r.thua.length) { console.log(`✗ CHÚ Ý: ${r.thua.length} mục chỉ còn trong database, mã nguồn đã bỏ. Học viên vẫn thấy. Khai mã cũ vào DE_BO (lib/may-chu/don-vi.ts) rồi nạp lại:`); inL(r.thua, 200); }
   } else if (viec === 'so') {
     const { M } = docFile(), B = await docDb(), L = soSanh(M, B); console.log('File    :', dem(M)); console.log('Database:', dem(B));
     if (L.length) { console.log(`✗ ${L.length} mục lệch:`); inL(L, 40); process.exitCode = 1; } else console.log(`✓ Khớp từng ký tự cả ${Object.keys(M).length} mục.`);
