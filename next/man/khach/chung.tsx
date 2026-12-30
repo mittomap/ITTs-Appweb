@@ -11,7 +11,7 @@ import { MayTuVan } from '../tu-van/may';
    U: chữ sửa trong admin › Chữ trên app (gf*, gx*, gt*), câu ở đây là dự phòng khi ô trống */
 export const K = () => A.khach!;
 export const U = (k: string, d: string, v?: Record<string, unknown>) =>
-  A.dien((A.UI_TEXT || {})[k] || d, v);
+  A.dien(A.uiRaw(k) || d, v);
 export type TrangThai = ReturnType<typeof K>['nay'] extends () => infer T ? T : never;
 /* tên bé có màu của bé */
 export const TenBe = () => <Html h={A.buddyName ? A.buddyName() : 'Bé Cam'} />;
@@ -42,9 +42,9 @@ export const toiTuVan = (buoc: string) => {
   K().datBuoc(buoc);
   A.loc.hash = '#/tu-van';
 };
-export const NutZalo = ({ cls = 'btn b-o', chu, bam }: { cls?: string; chu: string; bam?: () => void }) => (
+export const NutZalo = ({ cls = 'btn b-r', chu, bam }: { cls?: string; chu: string; bam?: () => void }) => (
   <button type="button" className={cls} data-gfzalo="" onClick={bam || (() => A.zaloAsk(K().tomTat(K().nay())))}>
-    <Icon ve="zalo" s={16} />
+    <Icon ve={cls.includes('b-link') ? 'zalo' : 'chat'} s={16} />
     {' ' + chu}
   </button>
 );
@@ -238,7 +238,14 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
     const XB = K().nay(),
       RB = XB.ex === ex && XB.goal && XB.now ? K().tinhCaThem(XB, m) : null,
       cid = (RB && RB.ok && RB.courses.length && RB.courses[0].id) || A.pathOf(ex)[0];
-    if (cid) A.checkout(Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }, MK ? { mentor: MK.id } : {}));
+    const gio = Object.assign({}, R && !R.cls && coMucThem(R) && RB && RB.ok ? RB.cart : {}, { items: [{ cid, plan: 'mo:' + m }] }, MK ? { mentor: MK.id } : {});
+    if (!A.muaOn()) {
+      /* tạm tắt mua: nhắn tư vấn viên kèm gói đang chọn và những câu khách đã trả lời ở phần tư vấn */
+      const T = XB.ex === ex && XB.goal ? K().tomTat(XB) : null,
+        goi = String((A.UI_TEXT || {}).zsMo || '').split('{')[0]; /* câu "mình đang xem gói..." đã nằm trong lời đăng ký */
+      return A.muaHoi(gio, T ? [T.ask, ...(T.lines || []).filter((x) => !goi || !x.startsWith(goi))] : []);
+    }
+    if (cid) A.checkout(gio);
   };
   const nut = (b: -1 | 1, dau: string, ten: string, tat: boolean) => (
     <button type="button" className="gx-pm w-10 h-10 rounded-12 border-[1.5px] border-line bg-card text-ink [font:600_20px/1_inherit] cursor-pointer disabled:opacity-40 disabled:cursor-default" data-gxmo={b} aria-label={ten} disabled={tat} onClick={() => dat(ST[ST.indexOf(m) + b] || m)}>
@@ -331,6 +338,11 @@ export function HocPhiThang({ ex, gm, N, nhan, dam, gon, R: R0 }: { ex: string; 
         ) : null}
       </div>
       <button type="button" className={`btn ${dam ? 'b-r gx-solid' : 'b-o'} gx-buy mt-2`} data-gxbuy={m} onClick={mua}>
+        {A.muaOn() ? null : (
+          <>
+            <Icon ve="chat" s={18} />{' '}
+          </>
+        )}
         {MK ? U('gxBuyKem', 'Mua {thang} tháng kèm Mentor', { thang: m }) : U('gxBuy', 'Mua {thang} tháng', { thang: m })}
       </button>
       <p className="gx-sm mt-2">{A.packNote(ex)}</p>

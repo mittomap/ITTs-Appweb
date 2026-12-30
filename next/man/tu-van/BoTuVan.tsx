@@ -461,9 +461,15 @@ function DuongTuan({ R }: { R: KetQua }) {
     </>
   );
 }
+const IcLienHe = () =>
+  A.muaOn() ? null : (
+    <>
+      <Icon ve="chat" s={18} />{' '}
+    </>
+  );
 function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nhan: () => void }) {
   const KN = A.goalState!.khuyen(M.S),
-    muaTx = R.cls ? 'Đăng ký lớp' : (R.plan || {}).months ? A.uiTx('gxBuy', { thang: R.plan!.months! }) : 'Mua gói này',
+    muaTx = !A.muaOn() ? A.uiTx('tvBtn') : R.cls ? 'Đăng ký lớp' : (R.plan || {}).months ? A.uiTx('gxBuy', { thang: R.plan!.months! }) : 'Mua gói này',
     muaDuoc = !!(R.cls || R.cart.items.length || R.cart.mentor);
   if (R.done)
     return (
@@ -484,6 +490,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           <div className="gl-acts flex flex-wrap gap-2.5 mt-3">
             {muaDuoc ? (
               <button type="button" className="btn b-r" data-gbuy="" onClick={() => M.mua()}>
+                <IcLienHe />
                 {muaTx}
               </button>
             ) : null}
@@ -504,7 +511,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
     L = A.goalLeft(R) /* người đã mua: thời gian còn lại so với lộ trình này. Đủ hạn thì nút chính là nhận lộ trình, thiếu thì gia hạn, vẫn cho học luôn */,
     LT = A.goalLeftTx,
     cuaMinh = !!L && L.st !== 'khac',
-    muaL = !L ? muaTx : L.st === 'khac' ? LT('buy', { kythi: R.exam }) : L.st === 'du' ? LT('extra') : LT('renew', { thang: P.months || L.thang });
+    muaL = !L || !A.muaOn() ? muaTx : L.st === 'khac' ? LT('buy', { kythi: R.exam }) : L.st === 'du' ? LT('extra') : LT('renew', { thang: P.months || L.thang });
   const nutNhan = (cls: string, k: string) => (
     <button type="button" className={'btn ' + cls} data-gaccept="" onClick={nhan}>
       {LT(k)}
@@ -518,6 +525,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
       </button>
     ) : (
       <button type="button" className={'btn ' + cls} data-gbuy="" onClick={() => M.mua()}>
+        <IcLienHe />
         {muaL}
       </button>
     );
@@ -605,12 +613,13 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
               Vào học
             </a>
           )}
-          {A.consultOn() ? (
+          {/* tạm tắt mua: nút chính đã là Liên hệ tư vấn viên, không bày hai nút cùng việc */}
+          {A.consultOn() && (A.muaOn() || don || !muaDuoc) ? (
             <button type="button" className="btn b-o" data-gconsult="" onClick={() => M.hoiTuVan()}>
               {A.consultZalo() ? (
                 <>
-                  <Icon ve="zalo" s={16} />
-                  {' ' + (A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn')}
+                  <Icon ve={A.muaOn() ? 'zalo' : 'chat'} s={16} />
+                  {' ' + (A.muaOn() ? A.consultCfg().zaloBtn || 'Nhắn Zalo tư vấn' : A.uiTx('tvBtn'))}
                 </>
               ) : (
                 A.consultCfg().title || 'Hỏi tư vấn trước'

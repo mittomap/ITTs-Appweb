@@ -9,7 +9,7 @@
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-demoget]'); if (!b) return; e.preventDefault(); e.stopPropagation(); const box = b.closest('.dlg, .card, form') || document;
     A.busyBtn(A.demoGet[b.dataset.demoget]().then((v) => { const i = box.querySelector(b.dataset.demoin); if (!i || !v) return; i.value = v; i.dispatchEvent(new Event('input', { bubbles: true })); const go = i.form && i.form.querySelector('button[type=submit], button:not([type])'); if (go) go.focus({ preventScroll: true }); }), b); }, true);
   if (window.ITTS_ADMIN) return;
-  const T = (k, d) => { const v = (A.UI_TEXT || {})[k]; return v != null && v !== '' ? String(v) : d || ''; };
+  const T = (k, d) => { const v = A.uiRaw(k); return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
   /* '' là đã vào (trang tự tải lại); khác '' là câu báo lỗi */
   const tkGo = async (mode, phone, pw, N, truoc) => {
