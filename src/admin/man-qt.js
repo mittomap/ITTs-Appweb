@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a763498b8d6dbb05 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 3182b92f0faa6a03 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -6965,6 +6965,10 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       ),
       /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { id: "st-pmore", className: "pt-1", hidden: true, children: [
         list(pp.concat("tips"), "Mẹo của phần", { area: true, add: "Thêm mẹo" }),
+        sel(pp.concat("truoc"), "Nhãn cho người ít thời gian", [
+          ["", "Không gắn"],
+          ["1", "Học trước"]
+        ]),
         sel(pp.concat("doc"), "Đọc đáp án khi học viên bấm chọn", [
           ["", "Tự động theo loại phần"],
           ["co", "Luôn bật ở phần này"],

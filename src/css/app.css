@@ -524,6 +524,7 @@ button.ses-h:hover{background:var(--soft2)}
 .pt-grammar{--pc:#A14A06;--pb:#FFF0D6}
 .pt-practice,.pt-choose,.pt-arrange,.pt-listen,.pt-speak{--pc:#0F766E;--pb:#DBF4EF}
 .pt-them{--pc:#475569;--pb:#EDF1F6}
+.pt-truoc{--pc:#B4232B;--pb:#FDE8E8}
 .pt-exam{--pc:#fff;--pb:#253041}
 
 .prog-card .tag.up{background:var(--soft);color:var(--ink2)}

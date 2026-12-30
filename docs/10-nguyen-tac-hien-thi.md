@@ -708,3 +708,9 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 - Bài giảng có file nghe thì vẫn là màn riêng, và cột trái có nút nghe lại (trừ khi câu nói đã có nút nghe câu hỏi của nó).
 - **Chữ trong bài không gọi "hoạt động 2"** ở phần có bài giảng nằm chung màn: số đã đổi. Gọi bằng việc: "bài nói 3 phút", "câu cuối của phần này".
 - Tắt: admin › Quy tắc học, ô Bài giảng nằm cạnh câu viết, câu nói (`RULES.kemGiang`). Kiểm: `scripts/kem-giang-test.js`.
+
+## 65. Lựa chọn của câu trắc nghiệm dài gần bằng nhau (30/12/2026, Team academic chọn sau audit)
+
+- Đáp án đúng không được nổi lên vì dài. Soạn câu mới thì ít nhất một lựa chọn sai dài bằng hoặc hơn đáp án đúng, thêm chi tiết cụ thể, không thêm chữ rỗng.
+- Lựa chọn sai viết dài ra vẫn phải sai rõ theo bài đọc, bài nghe, và không trùng ý với đáp án.
+- "Dài hơn hẳn" tính là dài hơn lựa chọn dài thứ nhì từ 20% và từ 5 ký tự. Câu trả lời một, hai từ ở trình độ A1 thì không ép.

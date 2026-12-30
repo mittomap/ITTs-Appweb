@@ -112,7 +112,9 @@
   };
   /* Buổi chưa học được, buổi đang soạn viết bằng React: next/man/bai-hoc/ChuaMo.tsx */
   A.sesFree = (id) => { const st = store.get(); return !!st.unlockAll || !!(id && A._demoSid === id) || !!(id && (st.openSes || {})[id]) || A.sesForAll(id); };
-  A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).done || A.sessionStats(S[i - 1]).pct >= A.pass() - 1e-9; }; /* buổi trước đã học xong thì buổi này mở, kể cả chưa đạt mốc: không vừa ghi "Đã học xong" vừa nhắc học xong buổi đó, và Trang chủ không kẹt ở buổi cũ */
+  /* Nhãn Học trước (truoc: 1, khóa Cấp tốc): người ít thời gian đi thẳng qua các phần này. Phần có nhãn mở khi mọi phần có nhãn đứng trước đã đạt; đạt hết thì bài sau mở */
+  A.truocMo = (s, pi) => { const N = s.parts.length, l = (store.get().lessons || {})[s.id] || {}, dat = (i) => A.resPts((l.parts || {})[i]) / s.parts[i].pages.length >= A.pass() - 1e-9; if (pi < N && !s.parts[pi].truoc) return false; let co = 0; for (let i = 0; i < pi; i++) if (s.parts[i].truoc) { co++; if (!dat(i)) return false; } return pi < N || co > 0; };
+  A.sessionUnlocked = (i, S) => { S = S || A.VSTEP_SESSIONS; return !!store.get().unlockAll || i === 0 || !S[i - 1] || A.sesFree(S[i] && S[i].id) || A.sessionStats(S[i - 1]).done || A.sessionStats(S[i - 1]).pct >= A.pass() - 1e-9 || A.truocMo(S[i - 1], S[i - 1].parts.length); }; /* buổi trước đã học xong thì buổi này mở, kể cả chưa đạt mốc: không vừa ghi "Đã học xong" vừa nhắc học xong buổi đó, và Trang chủ không kẹt ở buổi cũ */
   /* Lời nhắc khi mở trước (admin › Quy tắc học, sửa trực tiếp được): {s} = buổi/phần định mở, {prev} = buổi/phần nên học trước, {pct} = mốc gợi ý, {be} = tên bé đang chọn */
   A.skipText = (k, v) => String(A.rule(k) || '').replace(/\{(s|prev|pct|be)\}/g, (_, x) => (x === 'pct' ? A.passPct() : x === 'be' ? (A.bName ? A.bName() : 'Bé') : v[x] || ''));
   /* Hỏi nhẹ trước khi mở: trả về true (mở mục này), 'all' (mở toàn bộ) hoặc false (học theo gợi ý) */
@@ -278,8 +280,9 @@
   /* Khóa có tổng số giờ thiết kế riêng (hours, vd APTIS A1 → A2 bình thường 36 bài × 3 giờ) thì chia đều cho số bài, như sesH ở goal-calc.js */
   A.HBM = (c) => { const x = c && typeof c === 'object' ? c : c && A.findCourse(c); return (x && +x.hours > 0 && +x.sessions > 0 ? +x.hours / +x.sessions : +(A.GOAL || {}).hoursPerSession || 2) * 60; };
   const pSum = (s) => { const M = (s.parts || []).map((p) => +p.mins || 0); return M.length && M.every((m) => m > 0) ? M.reduce((a, b) => a + b, 0) : 0; }, SCL = {};
-  A.partScale = (cid) => { const c = SCL[cid], now = Date.now(); if (c && now - c.at < 500) return c.k; const L = A.sessionsOf(cid).map(pSum).filter(Boolean), t = L.reduce((a, b) => a + b, 0), k = t ? L.length * A.HBM(cid) / t : 1; SCL[cid] = { at: now, k }; return k; };
-  A.partMins = (s) => { if (!pSum(s)) return null; const k = A.partScale(A.courseOfSession(s.id)); return s.parts.map((p) => p.mins * k); };
+  A.partScale = (cid) => { const c = SCL[cid], now = Date.now(); if (c && now - c.at < 500) return c.k; const H = A.HBM(cid), L = A.sessionsOf(cid).map(pSum).filter(Boolean), t = L.reduce((a, b) => a + b, 0), k = t ? L.length * H / t : 1; SCL[cid] = { at: now, k, du: t > 0 && Math.min(...L) >= H * .98 }; return k; };
+  /* Khóa mà bài nào cũng đủ khung (APTIS, VSTEP Nhanh: 180, 240, 300 phút) thì từng bài tính đúng bằng khung; bài OLMS dài hơn khung co lại, không kéo bài khác ngắn theo */
+  A.partMins = (s) => { const t = pSum(s); if (!t) return null; const cid = A.courseOfSession(s.id), k0 = A.partScale(cid), k = SCL[cid].du ? A.HBM(cid) / t : k0; return s.parts.map((p) => p.mins * k); };
   A.sesOwnMins = (s) => { const M = A.partMins(s); return M ? Math.max(5, Math.round(M.reduce((a, b) => a + b, 0) / 5) * 5) : A.HBM(A.courseOfSession(s.id)); };
   A.sesMins = (c) => { const x = c && typeof c === 'object' ? c : A.findCourse(c); return Math.max((x && +x.mins) || 0, A.HBM(x)); };
   /* Số phần của mỗi buổi, lấy từ bài thật (câu giới thiệu ở trang chặng) */

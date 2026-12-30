@@ -118,6 +118,10 @@ File nghe, hình phát thẳng từ địa chỉ OLMS: OLMS đổi địa chỉ 
 
 **Phần luyện thêm của VSTEP Nhanh (30/12/2026):** Team academic chốt 4 giờ tự học mỗi bài cho cả 3 chặng (`vstep-a2ft`, `vstep-b1ft`, `vstep-b2ft`, 81 bài). Phần chính vẫn là bài trên OLMS; phần `them: 1` lấy từ bài chặng Bình thường cùng trình độ, Đề 40 đến 45 (B1), Đề 30 đến 39 (B2) và phần Ôn câu sai từ các bài trước. Mỗi bài 240 phút. Audio thêm nằm ở `assets/vstep/nhanh-luyen-them/`. Lịch cập nhật từ OLMS (`scripts/olms/cap-nhat.js`) chỉ so và thay phần chính, giữ nguyên phần luyện thêm; `nguon-test.js` cũng bỏ qua phần này khi so nhãn nguồn.
 
+**Phần luyện thêm của APTIS (30/12/2026):** Team academic chốt mỗi bài đủ 3 giờ (Bình thường), 4 giờ (Nhanh), 5 giờ (Cấp tốc), cả 3 chặng. Phần `them: 1` ghép từ bài cùng chặng ở tốc độ khác, đúng phần ngữ pháp, từ vựng, kỹ năng đã học tới bài đó, cộng phần Ôn câu sai. Tổng `mins` mỗi bài bằng khung; bài OLMS dài hơn khung thì giữ. Khóa Cấp tốc có thêm `truoc: 1` cho phần nên học trước. Kiểm: `scripts/luyen-them-test.js`.
+
+**Sửa bài Nhanh lấy từ OLMS:** mọi chỗ sửa ở phần chính nằm trong `scripts/olms/sua-audit.json` (khóa là băm của câu trước khi sửa), lịch kéo OLMS mỗi sáng tự áp lại. Phần `them: 1` thì sửa thẳng trong `sessions-*ft.js`.
+
 ### Hình thẻ từ (flashcard) của bài tự soạn
 
 - **Bộ thẻ nào cũng phải có hình** (người dùng yêu cầu 29/12/2026, theo kiểu hình khóa VSTEP, APTIS B1, B2). Hình nằm ở ô thứ tư của thẻ (`w[3]`, sửa được trong trình soạn). Cả bộ đủ hình thì hình mới hiện.

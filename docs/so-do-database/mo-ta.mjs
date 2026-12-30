@@ -253,6 +253,7 @@ name | chữ | Tên ngắn
 title | chữ | Tiêu đề
 mins | số | Số phút
 tips | chữ[] | Mẹo của phần
+truoc | số | 1 là phần nên học trước khi ít thời gian (khóa Cấp tốc)
 them | số | 1 là phần luyện thêm, không bắt buộc, không tính vào mốc mở bài sau
 doc | chữ | Đọc đáp án khi bấm chọn: co luôn bật, khong luôn tắt, không có là tự động theo tên phần
 pages | số | Luôn là 0. Chỗ của các câu, nội dung nằm ở questions` },

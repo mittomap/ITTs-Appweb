@@ -47,7 +47,7 @@ function pageErr(pg, listen) {
     if (o.length > 4) e.push('tối đa 4 phương án (A–D)');
     if (o.some(blank)) e.push('có phương án để trống');
     if (!(Number.isInteger(pg.a) && pg.a >= 0 && pg.a < o.length)) e.push('đáp án ngoài phạm vi');
-    if (new Set(o.map((x) => String(x).trim().toLowerCase())).size !== o.length) e.push('có phương án trùng nhau');
+    if (new Set(o.map((x) => String(x).trim()[/viết HOA/.test(pg.p || '') ? 'normalize' : 'toLowerCase']())).size !== o.length) e.push('có phương án trùng nhau');
     if (blank(pg.ex)) e.push('thiếu giải thích');
   };
   if (!['cards', 'match', 'mc', 'dialogue', 'theory', 'type', 'order', 'speak', 'write'].includes(K)) return ['dạng hoạt động lạ: ' + K];
