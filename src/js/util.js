@@ -237,6 +237,8 @@ window.App = window.App || {};
   /* Màu biểu tượng một mục menu theo tên icon (DISPLAY.navMau, sửa ở admin › Cỡ hiển thị). Mục chỉ có ở menu khách, bảng Thêm thì mượn màu của mục không đứng cùng chỗ. Không có màu: trả '' và icon theo màu chữ */
   const MUON = { pen: 'home', check: 'home', help: 'guide', sparkle: 'home', play: 'timer', wallet: 'chart', cap: 'reg', chat: 'reg', phone: 'flag' };
   A.mauMuc = (ic) => { const m = ((A.DISPLAY || {}).navMau || {})[MUON[ic] || ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
+  /* Ba màu ô đang chọn ở form tư vấn (DISPLAY.tvMau); thiếu hay sai mã màu thì dùng màu trong app.css */
+  A.applyTvMau = () => { const M = (A.DISPLAY || {}).tvMau || {}, st = document.documentElement.style; [['--tvM', M.mucTieu], ['--tvD', M.trinhDo], ['--tvG', M.thoiGian], ['--tvL', M.loTrinh]].forEach(([k, v]) => { if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v || '')) st.setProperty(k, v); else st.removeProperty(k); }); };
   /* Menu trang quản trị, Cổng Mentor (DISPLAY.navMauQt) */
   A.mauMucQt = (ic) => { const m = ((A.DISPLAY || {}).navMauQt || {})[ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Hình của từng kỳ thi ở menu trái; màu: DISPLAY.navMau.vstep, aptis, toeic. Kỳ thi thêm sau dùng hình chung */
@@ -355,6 +357,7 @@ window.App = window.App || {};
     redo: (s = 18) => svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', s),
     circle: (s = 18) => svg('<circle cx="12" cy="12" r="8"/>', s),
     x: (s = 18) => svg('<path d="M18 6L6 18M6 6l12 12"/>', s),
+    map: (s = 18) => svg('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>', s),
     info: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', s),
     alert: (s = 18) => svg('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', s),
     xCircle: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>', s),
