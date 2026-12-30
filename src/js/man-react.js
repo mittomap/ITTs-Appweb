@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d1d2a06040f78b96 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu cffd653f28b10bed */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4945,7 +4945,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "text-15 leading-[1.5] text-ink2 max-w-[600px] m-0", children: U("gxFeeS", "Trả một lần, hết hạn không tự trừ tiền.") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-feeg grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr] gx-feeg2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-card max-900:flex max-900:flex-col", children: [
             XS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-3", children: [
               /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: U("gExamQ", "Bạn thi gì?") }),
               /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
@@ -4968,7 +4968,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: A.money(P1.price) }),
                 " " + U("moOne", "cho 1 tháng")
               ] }) : null,
-              tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(HocPhiGom, { ex }),
+              tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "max-900:order-1 max-900:mt-4 max-900:pt-4 max-900:[border-top:1px_solid_var(--line)]", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(HocPhiGom, { ex }) }),
               cuaBan,
               /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: (tu ? "" : "mt-3 pt-3 [border-top:1px_solid_var(--line)] ") + "gx-ask1 flex flex-col gap-2.5 [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2", children: [
                 daTuVan || !tuVan || tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { children: [

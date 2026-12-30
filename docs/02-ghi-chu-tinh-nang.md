@@ -1917,6 +1917,7 @@ Anh yêu cầu đưa Phòng Mentor lên vị trí đầu, các phần còn lại
 - Mục chọn thêm Mentor: chưa tích thì chưa hiện thanh số ngày.
 - Thẻ Mentor và Giáo viên 1-1: câu giới thiệu đứng cùng hàng tiêu đề, số buổi nên học đứng cạnh tên chủ đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
 - Đo: `node scripts/can-doi-test.js the-gia`. Luật: docs/10 mục 66 luật 9.
+- Điện thoại (dưới 900px): chưa tư vấn thì "Học phí gồm" xuống cuối thẻ, sau các nút (`HocPhi.tsx`); đang có thanh số tháng thì giá và nút chính bám đáy màn, trên thanh menu, cùng khối `.tv-mua` với kết quả Tư vấn (`.gx-feeg2 .tv-mua` ở `app.css`). `can-doi-test.js the-gia` đo cả máy 390x664 và 360x580.
 
 ## Tư vấn lộ trình vừa một khung hình (30/12/2026)
 

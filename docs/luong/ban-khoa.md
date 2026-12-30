@@ -108,7 +108,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 8 | Giỏ hàng `#/gio-hang` (trống: khách thấy Tư vấn lộ trình, Xem học phí) | `next/man/mua/GioHang.tsx` | bán theo tháng không thêm vào giỏ (đi qua trang chọn lộ trình) |
 | 9 | Trang Khóa học, thẻ mục tiêu (khối Tư vấn đạt mục tiêu mới trên cùng) | `next/man/khoa-hoc/the.tsx` `TheMucTieu` (Gia hạn thêm tháng → Mua thêm) | không còn thẻ gợi ý Trọn bộ |
 | 10 | Trang một khóa | `next/man/khoa-hoc/MotKhoa.tsx` `heroKhoa` (giá, `cdGoal`, `cdMonthBtn`) | "Từ X mỗi tháng", lối sang Tư vấn đạt mục tiêu |
-| 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, thanh tháng, một dòng Tổng cộng, nút; Học phí gồm nằm dưới thẻ; nút Zalo phụ là `btn b-zalo` (docs/10 mục 47, 66 luật 9: thẻ giá nằm trọn một màn, đo bằng `can-doi-test.js the-gia`) |
+| 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, thanh tháng, một dòng Tổng cộng, nút; Học phí gồm nằm dưới thẻ; điện thoại: Học phí gồm ở cuối thẻ, giá và nút chính bám đáy màn; nút Zalo phụ là `btn b-zalo` (docs/10 mục 47, 66 luật 9: thẻ giá nằm trọn một màn, đo bằng `can-doi-test.js the-gia`) |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
 | 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`; thẻ `TheNangCap` ở `next/man/khoa-hoc/the.tsx` | tắt (null) |
 | 15 | Mentor mua ở trang riêng | `next/man/hoi-mentor/The.tsx` | không nhắc Trọn bộ |
