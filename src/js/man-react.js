@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e1290825984234ee */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7613b90c7d179dfe */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2140,8 +2140,8 @@
       const k = A.didSes(b1.id) ? "fHomeE" : "fHomeE0";
       L4.push({ ve: "book", k, s: k + "S", g: k + "G", href: A.url.lesson(b1.id), n: 1 });
     }
-    if (soP) L4.push({ ve: "test", k: owns ? "fHomeAExp" : "fHomeA", s: "fHomeAS", g: "fHomeAG", href: "#/luyen-tap/kho-de-" + kyP.toLowerCase(), n: soP, ky: kyP });
-    if (soM) L4.push({ ve: "timer", k: owns ? "fHomeBExp" : "fHomeB", s: "fHomeBS", g: "fHomeBG", href: "#/thi-thu/kho-de-" + kyM.toLowerCase(), n: soM, ky: kyM });
+    if (soP) L4.push({ ve: "test", k: owns ? "fHomeAExp" : "fHomeA", s: "fHomeAS", g: "fHomeAG", href: A.url.kho(kyP), n: soP, ky: kyP });
+    if (soM) L4.push({ ve: "timer", k: owns ? "fHomeBExp" : "fHomeB", s: "fHomeBS", g: "fHomeBG", href: A.url.khoThi(kyM), n: soM, ky: kyM });
     if (!owns && !coMentor && conCau) L4.push({ ve: "mentor", k: "fHomeD", s: "fHomeDS", g: "fHomeDG", href: "#/hoi-mentor", n: conCau });
     if (!L4.length) return null;
     const viet = (k, x) => t5(k, { n: x.n, ky: x.ky || "", chang: H.c ? A.courseName(H.c) : "" });
