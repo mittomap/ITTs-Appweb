@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu f0138d7a83e52966 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 410570c0bedaed29 */
 *,
 ::before,
 ::after {
@@ -420,9 +420,6 @@
 }
 .h-\[var\(--tl\)\] {
   height: var(--tl);
-}
-.h-auto {
-  height: auto;
 }
 .max-h-\[40vh\] {
   max-height: 40vh;
@@ -1160,9 +1157,6 @@
 .border-\[\#FBCFE8\] {
   border-color: #FBCFE8;
 }
-.border-\[\#FDE3CC\] {
-  border-color: #FDE3CC;
-}
 .border-\[color-mix\(in_srgb\,var\(--bc\)_30\%\,transparent\)\] {
     border-color: color-mix(in srgb, var(--bc) 30%, transparent);
 }
@@ -1192,9 +1186,6 @@
 }
 .bg-\[\#FFF4D6\] {
   background-color: #FFF4D6;
-}
-.bg-\[\#FFF7F0\] {
-  background-color: #FFF7F0;
 }
 .bg-\[color-mix\(in_srgb\,var\(--ac\)_9\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--ac) 9%, var(--card));
@@ -1872,9 +1863,6 @@
 }
 .text-\[\#B45309\] {
   color: #B45309;
-}
-.text-\[\#C2410C\] {
-  color: #C2410C;
 }
 .text-\[color-mix\(in_srgb\,var\(--bc\)_75\%\,\#000\)\] {
     color: color-mix(in srgb, var(--bc) 75%, #000);

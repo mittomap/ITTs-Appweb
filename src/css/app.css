@@ -1009,25 +1009,25 @@ html.by-ptr :focus-visible:not(input,textarea,select,[contenteditable]){outline:
 /* Lịch chuỗi ngày học */
 .chip-btn{font:inherit;font-weight:700;cursor:pointer;transition:background .15s}
 .chip-btn:hover{background:var(--acT)}
-.dlg-streak{width:min(400px,100%);text-align:left;align-items:stretch;gap:10px;padding:20px;background:linear-gradient(180deg,#FFF4EA,var(--card) 30%)}
+.dlg-streak{width:min(400px,100%);text-align:left;align-items:stretch;gap:10px;padding:20px;background:linear-gradient(180deg,var(--redT),var(--card) 30%)}
 .dlg-streak h2{font-size:18px}
 .stk-head h3{margin:0 0 2px;font-size:17px;color:var(--ink)}
 .stk-stats div{display:flex;align-items:center;justify-content:center;gap:5px;padding:8px 4px;line-height:1.2}
-.stk-stats div+div{border-left:1px solid #FDE3CC}
-.stk-stats b{font-size:17px;color:#C2410C}
-.stk-stats small{font-size:12px;color:var(--ink2)}
+.stk-stats div+div{border-left:1px solid rgba(255,255,255,.35)}
+.stk-stats b{font-size:17px}
+.stk-stats small{font-size:12px;color:#fff}
 .stk-cal{border:1px solid var(--line);border-radius:16px;padding:8px 10px 10px;background:var(--card)}
 .stk-nav b{font-size:14.5px;color:var(--ink)}
 .stk-nav span{display:flex;gap:6px}
 .stk-nav button{width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:17px;line-height:1;cursor:pointer;color:var(--ink)}
-.stk-nav button:hover:not(:disabled){background:#FFF4EA}
+.stk-nav button:hover:not(:disabled){background:var(--redT)}
 .stk-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .stk-grid em{font-style:normal;font-size:12px;font-weight:700;color:var(--ink2);text-align:center;padding:2px 0}
 .stk-d{height:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;font-size:12.5px;color:var(--ink)}
 .stk-d i{font-style:normal}
-.stk-d.on{background:#FFF1E4}
-.stk-d.on i{color:#C2410C;font-weight:800;font-size:12px;line-height:1.1}
-.stk-d.today{box-shadow:inset 0 0 0 2px #FB923C;font-weight:800}
+.stk-d.on{background:var(--redT)}
+.stk-d.on i{color:var(--redI);font-weight:800;font-size:12px;line-height:1.1}
+.stk-d.today{box-shadow:inset 0 0 0 2px var(--red);font-weight:800}
 .stk-d.fut{color:var(--faint)}
 .stk-shield small{display:block;font-size:12px;color:var(--ink2);line-height:1.3}
 .dlg{max-height:calc(calc(100dvh * var(--vf, 1)) - 32px);overscroll-behavior:contain}
