@@ -200,7 +200,7 @@ export const zoom = (() => {
     return (
       'data:image/svg+xml;charset=utf-8,' +
       encodeURIComponent(
-        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg}"/><text x="60" y="60" dy=".35em" text-anchor="middle" font-family="Lexend,system-ui,sans-serif" font-size="40" font-weight="600" letter-spacing="1" fill="${fg}">${A.esc(avIni(n))}</text></svg>`,
+        `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="${bg}"/><text x="60" y="60" dy=".35em" text-anchor="middle" font-family="Plus Jakarta Sans,system-ui,sans-serif" font-size="40" font-weight="600" letter-spacing="1" fill="${fg}">${A.esc(avIni(n))}</text></svg>`,
       ) +
       '#mqav'
     );

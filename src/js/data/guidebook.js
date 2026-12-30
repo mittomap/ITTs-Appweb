@@ -211,12 +211,9 @@
         ], 'Trước khi bắt đầu, bạn đeo tai nghe, chuẩn bị giấy nháp và cho phép dùng micro. Trong lúc thi không có nút Hỏi Mentor. Sau khi nộp bài, bạn hỏi được từng câu ở màn xem lại.', '#/thi-thu/de-2'),
 
       P(H, 'Module khác', 'module', 'Trang Module khác',
-        'Module là phần học thêm ngoài khóa chính. Bạn dùng thử miễn phí được vài bài của mỗi module. Bạn mua một lần để mở toàn bộ và dùng khi có khóa học còn hạn. Nếu chưa có khóa còn hạn, bạn đăng ký module cùng với khóa.', [
-          I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Nếu module đang tạm khóa, bạn gia hạn một khóa bất kỳ là dùng lại được.', 'text:Bạn dùng module được trong bao lâu?'),
-          I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
-          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Nghe chép chính tả'),
-          I('Module tạm khóa', 'Thẻ có hình ổ khóa và nhãn Tạm khóa là module đang được cập nhật nội dung, chưa vào học và chưa mua được.', 'css:.mod-tam'),
-          I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
+        'Module là phần học thêm ngoài khóa chính. Mọi module đều mở, bạn chọn một module rồi vào học luôn.', [
+          I('Thẻ module', 'Mỗi thẻ nói module học gì và có bao nhiêu bài.', 'box:Bộ sưu tập từ vựng'),
+          I('Vào học', 'Bấm để mở danh sách bài của module.', 'text:Vào học')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',
         'Từ vựng được chia theo topic và xếp theo trình độ từ A1 tới C2, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các bài học và từ bạn tự thêm để ôn lại.', [
@@ -237,20 +234,17 @@
           I('Gợi ý từng từ', 'Hiện số từ của câu. Bấm vào một ô để xem từ đó. Từ đã mở thì không tính là tự nghe được.', '2|css:[data-hint]'),
           I('Các câu', 'Màu cho biết câu nào đúng, câu nào sai. Bấm số để tới câu đó.', '2|css:.nc-so')
         ], 'Điểm tính theo lần kiểm tra đầu của mỗi câu. Bài làm dở được lưu lại, lần sau vào là làm tiếp đúng câu đó.', '#/module/nghe-chep'),
-      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
-      Object.assign(P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh',
+      P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh',
         'Bạn nhìn câu mẫu rồi chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
-          I('Dùng thử', 'Số bài miễn phí và nút mở cả module.', 'css:.mod-trial .btn'),
-          I('Một bài', 'Câu mẫu và bài học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:go abroad')
-        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'), { on: false }),
-      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
-      Object.assign(P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
+          I('Một bài', 'Câu mẫu và bài học có câu đó.', 'box:go abroad')
+        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
+      P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
           I('Nhìn tranh gõ từ', 'Mỗi bài có 8 từ cùng chủ đề. Bạn gõ xong thì bấm Enter, nếu chưa nhớ ra thì bấm Gợi ý để mở từng chữ.', '1|box:Đồ ăn'),
           I('Shadowing', 'Bạn nghe câu mẫu, ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ lưu tạm trên máy của bạn.', '2|box:Giới thiệu bản thân'),
           I('Câu mẫu Writing', 'Các câu mẫu cho thư và bài luận, kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu.', '3|box:Mở thư')
-        ], '', '#/module/nhin-tranh'), { on: false }),
+        ], '', '#/module/nhin-tranh'),
 
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
         'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
@@ -285,7 +279,7 @@
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai, bật tắt Đọc khi chọn và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
-        ], 'Thời hạn được tính từ ngày mua. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Thời hạn được tính từ ngày mua.', '#/ho-so'),
       P(H, 'Hồ sơ và khóa học', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một bài, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
@@ -413,16 +407,16 @@
           I('Thêm, xếp lại khóa', 'Mở bảng các khóa để thêm khóa mới hoặc đổi thứ tự.', 'text:Thêm hoặc xếp lại khóa'),
           I('Trang riêng của khóa', 'Trang của khóa có bốn thẻ là Bài học, Trang giới thiệu, Đề của khóa và Thông tin. Giá gói tháng được đặt ở Bán hàng › Trang chọn lộ trình.', '')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
-      P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung và giá một module',
-        'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử của một module.', [
-          I('Các module', 'Mỗi module có một thẻ, ghi giá, số bài dùng thử và số bài đang có. Bạn bấm vào để mở trang riêng của module.', 'mod-list'),
-          I('Trang riêng của module', 'Các thẻ đầu là nội dung của module. Thẻ Thông tin & giá có tên, mô tả, giá và số bài dùng thử.', '')
-        ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
+      P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung một module',
+        'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi tên, mô tả của một module.', [
+          I('Các module', 'Mỗi module có một thẻ, ghi số bài đang có. Bạn bấm vào để mở trang riêng của module.', 'mod-list'),
+          I('Trang riêng của module', 'Các thẻ đầu là nội dung của module. Thẻ Thông tin có tên, mô tả và công tắc Hiện ở menu trái.', '')
+        ], 'Học viên vào học được mọi module, không mua riêng.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'Giá của từng số tháng nằm trong một bảng ở Bán hàng › Trang chọn lộ trình. Bạn gõ số mới vào ô là được.', [
           I('Giá gói app', 'Mỗi dòng một số tháng, mỗi cột một học phí. VSTEP và APTIS chung một cột; nhóm này sửa ở ô Kỳ thi chung một học phí.', 'css:tr:has([data-p=\'GOAL:["mTable","VSTEP",0]\'])'),
-          I('Giá Mentor, module', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá của từng module được sửa ở trang của module đó.', '')
+          I('Giá Mentor', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
         'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [

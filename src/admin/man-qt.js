@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 556c8267673c6e63 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a37624a39168de64 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -214,12 +214,13 @@
   var import_jsx_runtime3 = __toESM(require_jsx_runtime());
   var luoi = (key, path, L, style) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "qtr-grid", style: style ? css(style) : void 0, children: L.map(([k, x, l]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Boc, { children: field(key, path.concat(k), k, x, l) }, k)) });
   var Boc = ({ children }) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_jsx_runtime3.Fragment, { children });
-  var con = (key, path, x) => Object.keys(x).map((kk) => [kk, x[kk], Qt.fieldLabel(key, path, kk)]);
+  var AN = { MODULES: ["price", "trial", "tips"] };
+  var con = (key, path, x) => Object.keys(x).filter((kk) => !(AN[key] || []).includes(kk)).map((kk) => [kk, x[kk], Qt.fieldLabel(key, path, kk)]);
   var donHet = (x) => Object.values(x).every(Qt.isScalar);
   var cungGoi = (e) => A.goalPack ? A.goalPack(Qt.W.GOAL, e).join(", ") : e;
   function form(key, path, v) {
     const tuple = Array.isArray(v), lab = tuple ? Qt.tupleLabels(key, path) : null, goc2 = !path.length, an = Qt.MOVED[key + (goc2 ? "" : "." + path.join("."))] || [];
-    const muc = (tuple ? v.map((x, i) => [i, x, lab && lab[i] || "Mục " + (i + 1)]) : Object.keys(v).map((k) => [k, v[k], Qt.fieldLabel(key, path, k)])).filter((e) => !an.includes(e[0]));
+    const muc = (tuple ? v.map((x, i) => [i, x, lab && lab[i] || "Mục " + (i + 1)]) : Object.keys(v).filter((k) => !(AN[key] || []).includes(k)).map((k) => [k, v[k], Qt.fieldLabel(key, path, k)])).filter((e) => !an.includes(e[0]));
     const optE = muc.find((e) => Array.isArray(e[1]) && e[1].every((x) => typeof x === "string") && (e[0] === "opts" || e[2] === "Phương án"));
     const ansE = optE && muc.find((e) => typeof e[1] === "number" && (e[0] === "a" || e[2] === "Đáp án đúng"));
     let don = [], khoi = [];
@@ -997,20 +998,6 @@
         field("RULES", ["demoAll"], "demoAll", (Qt.W.RULES || {}).demoAll, Qt.fieldLabel("RULES", [], "demoAll")),
         field("RULES", ["demoNames"], "demoNames", (Qt.W.RULES || {}).demoNames, Qt.fieldLabel("RULES", [], "demoNames"))
       ] })
-    ] }) : sec.id === "pricing" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "qtr-card flush", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-ch", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Giá bán từng module" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("p", { className: "qtr-help", children: "Đây là giá đang bán của từng module. Module nào để trống thì dùng giá mặc định bên dưới. Bạn bấm Sửa để đổi giá và số bài dùng thử." }),
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("ul", { className: "qtr-ul in", children: Qt.modIds().map((mid, iK) => {
-        const m = (Qt.W.MODULES || {})[mid] || {};
-        return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: Qt.modName(mid) }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "qtr-mute", children: m.price ? A.money(m.price) : "Giá mặc định" }),
-          /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: "qtr-btn ghost sm", href: Qt.enc("MODULES", [mid]), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.IC.edit }),
-            " Sửa"
-          ] })
-        ] }, iK);
-      }) })
     ] }) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_jsx_runtime4.Fragment, { children: [
       Qt.dauThe ? null : /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("nav", { className: "qtr-crumb", children: [
@@ -3351,31 +3338,23 @@
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "qtr-ph", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Module" }),
-        descHtml(Qt.SEC.modhub.desc + " Mức giảm khi mua từ 2 module và giá cả bộ được sửa ở Bán hàng › Bảng giá › Module.")
+        descHtml(Qt.SEC.modhub.desc)
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "qtr-mods", "data-tour-at": "mod-list", children: Qt.modIds().map((id, iK) => {
         const m = M[id] || {}, t = Qt.MOD_TABS[id] || [];
         return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("a", { className: "qtr-card qtr-link qtr-mod h-full", href: Qt.modTabs(id)[0][1], children: [
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("h3", { children: [
-              m.name || id,
-              " ",
-              m.tam ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "tag t-gray", children: "Tạm khóa" }) : null
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { children: m.name || id }),
             /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "qtr-mute", children: [
               String(m.desc || "").slice(0, 110),
               String(m.desc || "").length > 110 ? "…" : ""
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("p", { className: "flex flex-wrap gap-y-1 gap-x-3 mx-0 mt-2 mb-0 text-13 text-mute [&_span:empty]:hidden", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: m.price != null ? A.money ? A.money(m.price) : m.price : "" }),
-              /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: chuoi`Dùng thử ${m.trial != null ? m.trial : 0} ${m.unit || "bài"}` }),
-              t.map(([l, s], iK2) => cnt(s) ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: chuoi`${l}: ${cnt(s)}` }, iK2) : null)
-            ] })
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "flex flex-wrap gap-y-1 gap-x-3 mx-0 mt-2 mb-0 text-13 text-mute [&_span:empty]:hidden", children: t.map(([l, s], iK2) => cnt(s) ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { children: chuoi`${l}: ${cnt(s)}` }, iK2) : null) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: Qt.IC.chev })
         ] }, iK);
       }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-help", children: "Bạn tự sửa được nội dung, giá và số bài dùng thử ở trang của từng module. Khi cần thêm module mới, bạn nhờ người phụ trách kỹ thuật." })
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-help", children: "Bạn tự sửa được nội dung, tên và mô tả ở trang của từng module. Học viên vào học được mọi module. Khi cần thêm module mới, bạn nhờ người phụ trách kỹ thuật." })
     ] });
   }
   function coursesHub() {
