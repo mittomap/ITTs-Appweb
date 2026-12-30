@@ -35,14 +35,14 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 |---|---|
 | `duong-dan.js` | **Địa chỉ không dấu #**, nạp trước mọi file: `A.loc.hash` (đọc, chuyển trang), `A.loc.replace`, `A.loc.link`; link cũ có # tự đổi. Trang tĩnh: `scripts/trang-tinh.js`, tiêu đề chia sẻ và tên miền: `src/dia-chi.json`; test `link-test.js` (docs/03 mục 7) |
 | `ngat-dong.js` | Xuống dòng đúng chỗ cho mọi chữ (docs/10 mục 62): số với đơn vị, A2 → B1, hai chữ cuối đi cùng nhau; `A.ngat.bo(chữ)` để so chữ đọc từ trang. Web chép nguyên file. Test `ngat-dong-test.js`, máy đo `ngat-dong-do.js`; bài kiểm khác đọc chữ qua `chu-thuong.js` |
-| `o-chon.js` | Danh sách xổ xuống của mọi thẻ `<select>` (docs/10 mục 67); màn mới không phải khai báo gì. Kiểu ở phần `o-chon` cuối `app.css`. Web chép cả hai khi đồng bộ. Test `o-chon-test.js` |
+| `o-chon.js` | Danh sách xổ xuống của mọi thẻ `<select>` (docs/10 mục 68); màn mới không phải khai báo gì. Kiểu ở phần `o-chon` cuối `app.css`. Web chép cả hai khi đồng bộ. Test `o-chon-test.js` |
 | `scripts/can-doi-do.js`, `can-doi-test.js` | Thước đo bố cục (docs/10 mục 66), web chép nguyên `can-doi-do.js`; màn mẫu kém và mẫu gọn ở `test/mau/bo-cuc.js`. Không đo hộp thoại, điện thoại |
 | `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, tối đa 3 thiết bị (lỗi `dev`), thẻ nhắc `A.tkNote`. Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
 | `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 3 mục `GNAV` (Tư vấn lộ trình, Trải nghiệm, Học phí; chữ `gNav*`), ẩn menu trái; tắt Trang chọn lộ trình (`A.GOAL.on = false`) thì bỏ mục Tư vấn, Trang chủ khách là trang Học thử; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) | Trang chủ khách `#/` = màn mở đầu; tư vấn `#/tu-van` (GNAV mục 1).
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`; không có nút bấm vào thử, không ghi tài khoản thử, 29/12/2026), khách làm thử (`A.guestCan`) |
-| `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Khung vẽ bằng React: `next/man/nen/Khung.tsx` |
+| `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Màu biểu tượng từng mục: `A.mauMuc` (`util.js`), `DISPLAY.navMau`. Khung vẽ bằng React: `next/man/nen/Khung.tsx` |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
 | `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, khối mở đầu lớn (màn React dùng `MoDau` ở `next/man/nen/chung.tsx`; docs/10 mục 50), linh vật, đọc to |
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học. Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra) |
@@ -63,7 +63,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, Sổ t
 
 | URL | Hàm | File |
 |---|---|---|
-| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js` |
+| `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
 | Thanh dưới "Thêm", bảng dấu hỏi, ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |

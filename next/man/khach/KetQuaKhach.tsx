@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { KhoiKem1 } from '../nen/kem1';
+import { KhoiNguoiDay } from '../nen/kem1';
 import { veLai } from '../nen/man';
 import { G, KhaNangDat, KhuyenChonGoi, TheTocDo, coTheTocDo } from '../tu-van/chung';
 import { MayTuVan } from '../tu-van/may';
@@ -208,7 +208,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
           )}
         </div>
       </div>
-      {R.cls ? null : <KhoiKem1 ex={R.exam} dau={R.goal} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
+      {R.cls ? null : <KhoiNguoiDay theoBuoi ex={R.exam} daKiemTra={X.S.nowMode === 'test' && !!X.S.tested} />}
       <p className="flex gap-4.5 flex-wrap justify-center text-14 m-0">
         <button
           type="button"

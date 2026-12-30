@@ -1076,7 +1076,7 @@ export function moPrice() {
   return (
     <section className="qtr-card">
       <div className="qtr-ch">
-        <h2>{Qt.same([P, G.mTable, G.mCombo], [(Qt.base('GOAL') || {}).mPrice, (Qt.base('GOAL') || {}).mTable, (Qt.base('GOAL') || {}).mCombo]) ? 'Giá đang bán: theo tháng' : 'Giá theo tháng'}</h2>
+        <h2>{Qt.same([P, G.mTable], [(Qt.base('GOAL') || {}).mPrice, (Qt.base('GOAL') || {}).mTable]) ? 'Giá đang bán: theo tháng' : 'Giá theo tháng'}</h2>
         <a className="qtr-btn pri" href={Qt.enc('GOAL', [])}>
           Sửa giá theo tháng
         </a>
