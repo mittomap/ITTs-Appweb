@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 0c01b80ae3022d78 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu baf08167d09608c2 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -571,7 +571,7 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.icon ? { "--mi": c.mau } : void 0, children: [
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", style: c.mau ? { "--mi": c.mau } : void 0, children: [
         c.icon ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: c.icon, s: 17 }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: c.ten })
       ] }, c.href)) }) : null
@@ -798,7 +798,7 @@
   var e = A.esc;
   var MAU = ["var(--ac)", "var(--blu)", "#0F766E"];
   var MAU_KHAC = { de: "var(--pur)", on: "var(--pur)", thi: "var(--orgI)" };
-  var khung = (n, o, nay) => `<small>${e(t("ndNgay", { n }) + " · " + L.ngan(o.d))}${nay ? `<span class="rd-tt">${e(t("ndNay"))}</span>` : ""}</small>` + (o.L.length ? `<ul class="nd-v">${o.L.map((v) => `<li class="${L.xong(v) && nay ? "ok" : ""}">${e(v.title)}</li>`).join("")}</ul>` : `<b>${e(t(o.phut ? "ndNhanh" : "ndTrong"))}</b>`) + (o.phut ? `<p>${A.icon.clock(13)} ${e(L.gio(o.phut))}</p>` : "");
+  var khung = (n, o, nay) => `<small>${e(t("ndNgay", { n }) + " · " + L.ngan(o.d))}${nay ? `<span class="rd-tt">${e(t("ndNay"))}</span>` : ""}</small>` + (o.L.length ? `<ul class="nd-v">${o.L.map((v) => `<li class="${L.xong(v) && nay ? "ok" : ""}">${e(v.title)}</li>`).join("")}</ul>` : `<b>${e(t(o.phut ? "ndNhanh" : "ndTrong"))}</b>`) + (o.phut ? `<p>${A.icon.clock(13)} ${e(L.gio(o.phut))}</p>` : "") + (nay && o.L.some((v) => !L.xong(v)) ? `<p class="nd-bam">${e(t("ndBam"))}</p>` : "");
   function Duong({ ds, W, mau, ten }) {
     const cach = W < 12 ? 4 : 3, hien = (i) => {
       const x = ds[i];
@@ -841,12 +841,12 @@
     const hep = rong < 600, W = hep ? Math.max(6, Math.floor((rong - 28) / 37)) : rong >= 1150 ? 25 : rong >= 900 ? 20 : rong >= 700 ? 15 : 12, homNay = L.dayDu(L.parse(A.today())), chang2 = khuc.filter((k) => k.chang).map((k) => k.ma), ngayThang = (d) => L.dayDu(d).slice(0, 5);
     let dau = true;
     const nut = (n, o, co, ten) => {
-      const nay = L.dayDu(o.d) === homNay, viec = o.L.find((v) => !L.xong(v)), het = nay && !viec, thi = o.L.some((v) => v.kind === "mock"), to = nay || co || n % 5 === 0, chung = {
+      const nay = L.dayDu(o.d) === homNay, viec = o.L.find((v) => !L.xong(v)), het = nay && o.L.length > 0 && !viec, to = nay || co || n % 5 === 0, chung = {
         "data-rdh": khung(n, o, nay),
         tabIndex: dau ? 0 : -1,
         "aria-label": `${t("ndNgay", { n })} · ${L.ngan(o.d)}${nay ? " · " + t("ndNay") : ""}`,
         "aria-current": nay ? "step" : void 0
-      }, ruot = het ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "check", s: 16 }) : co ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "flag", s: 16 }) : thi && !to ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "timer", s: 14 }) : n;
+      }, ruot = het ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "check", s: 16 }) : co ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "flag", s: 16 }) : n;
       dau = false;
       return {
         to,
@@ -912,6 +912,10 @@
               nhan: t("ndDichN"),
               uu: 3
             });
+          const thieu = cuoi && q.sesOver && !q.hoiChang ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "nd-thieu flex gap-2 items-start mt-3 mb-0 px-3 py-2.5 rounded-12 bg-ambT text-amb text-14", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "bulb", s: 15 }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("ndThieu", { bai: q.quaTai }) })
+          ] }) : null;
           return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
             hep ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "nd-t", style: { color: mau }, children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { type: "button", className: "nd-mo", "aria-expanded": hien, onClick: () => datMo((m) => ({ ...m, [k.ma + i]: !hien })), children: [
               /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { children: [
@@ -923,7 +927,12 @@
               ten,
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { children: phu })
             ] }),
-            hien ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Duong, { ds, W, mau, ten }) : null
+            hien ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Duong, { ds, W, mau, ten }) : null,
+            cuoi && !hien ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("p", { className: "nd-cuoi flex items-center gap-2 mt-4 mb-0 text-15 font-bold", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Icon, { ve: "flag", s: 18 }),
+              t("ndDich") + " " + L.dayDu(q.exam)
+            ] }) : null,
+            thieu
           ] }, k.ma + i);
         }) : null
       ] })
@@ -1299,7 +1308,7 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("section", { className: "stack", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "sec-h", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h2", { children: "7 ngày học tới" }) }),
-        q.ngay.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Tuan, { ds: q.ngay.slice(0, 7) }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "muted", children: "Không còn ngày học nào trước ngày thi." })
+        q.ngay.length ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Tuan, { ds: q.ngay.slice(0, 7) }) : /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "muted", children: t2(q.nghiNay ? "ndHet" : "ndHetNay") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(DuongNgay, { q }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(CaiDat, { dau: false }, "sua")
@@ -5068,13 +5077,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { href: "#/khoa-hoc", children: U("gxSkipFee", "Xem học phí") })
           ] }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LoTrinhDan, { X: X2 }),
-          X2.testing ? null : /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)("figure", { className: "gx-pclip mx-0 mt-4 mb-0 max-900:hidden [&_figcaption]:text-13 [&_figcaption]:text-mute [&_figcaption]:mt-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(SanKhau, { c: "lo-trinh", co: 64 }),
-            /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("figcaption", { children: U("gxTvCap", "Trả lời xong, lộ trình của bạn nằm trong app như thế này.") })
-          ] })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(LoTrinhDan, { X: X2 }) })
       ] })
     ] });
   }
