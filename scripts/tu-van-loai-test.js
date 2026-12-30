@@ -1,7 +1,7 @@
 /* TƯ VẤN THEO TỪNG LOẠI NGƯỜI DÙNG (anh 28/12/2026: "logic của học viên đang học, khách mới sau đăng nhập và trước đăng nhập, hội đồng có tính ko"):
    mỗi loại mở đúng màn tư vấn của mình với dữ liệu tài khoản thật (gói, bài đã học, đơn chờ), soát tốc độ chọn sẵn, thời gian học, số tháng nên đăng ký hay gia hạn, câu so với hạn còn lại.
    Phần quét mọi tổ hợp câu trả lời: goi-y-goi-test.js. Chạy: python3 scripts/may-chu.py & node scripts/tu-van-loai-test.js [loại]   (~40 giây). BANG=1: in bảng từng loại, app khuyên gì. ANH=/tmp/thu-muc: chụp ảnh */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5, ONLY = process.argv[2], ANH = process.env.ANH, BANG = process.env.BANG;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago, m) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: m || 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));

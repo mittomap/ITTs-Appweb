@@ -102,22 +102,23 @@
      Lưu trên máy (itts-demo-own); admin, dùng thử giữ như cũ: đủ mọi kỳ thi (RULES.demoAll), tắt demoAll thì chỉ VSTEP */
   const EXS = ['VSTEP', 'APTIS', 'TOEIC'], OWNK = 'itts-demo-own';
   A.demoOwnSaved = () => { try { const v = JSON.parse(lg(OWNK)); return Array.isArray(v) ? EXS.filter((x) => v.includes(x)) : null; } catch (e) { return null; } };
-  A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v ? (A.goalPack && all.length > 1 ? [...new Set([].concat(...v.map((x) => A.goalPack(A.GOAL, x))))] : v) : all).filter((x) => ((A.EXAMS || {})[x] || {}).on !== false); };
+  A.demoOwn = () => { if (!sample) return []; const all = A.rule && A.rule('demoAll') === false ? ['VSTEP'] : EXS.slice(), v = who === 'demo' ? A.demoOwnSaved() : null; return (v ? (A.goalPack && all.length > 1 ? [...new Set([].concat(...v.map((x) => A.goalPack(A.GOAL, x))))] : v) : all).filter((x) => !(A.examOff && A.examOff(x))); };
   A.demoWait = () => who === 'demo' && sg(DT) === 'hoi' && !window.ITTS_ADMIN; /* đăng nhập demo rồi mà chưa chọn khóa */
   A.demoWaitEnd = () => sset(DT, 'xong');
   A.demoOwnSet = (L) => ls(OWNK, JSON.stringify(EXS.filter((x) => (L || []).includes(x))));
-  /* Thứ mua kèm của tài khoản demo (anh 24/12/2026), cột hai của khung chọn: mt = cách mua Mentor (day, week, month), mods = mã module. Lưu ở itts-demo-add, tách khỏi khóa.
-     Admin, dùng thử, demo chưa chọn lần nào: bộ mẫu cũ đi cùng VSTEP (Mentor 5 ngày + 1 tháng, module từ vựng). Module chỉ bán kèm khóa nên chưa có khóa thì bỏ module */
+  /* Thứ mua kèm của tài khoản demo (anh 24/12/2026), cột hai của khung chọn: mt = cách mua Mentor (day, week, month). Lưu ở itts-demo-add, tách khỏi khóa.
+     Admin, dùng thử, demo chưa chọn lần nào: bộ mẫu cũ đi cùng VSTEP (Mentor 5 ngày + 1 tháng) */
   const ADDK = 'itts-demo-add', MTS = ['day', 'week', 'month'];
-  A.demoAdd = () => { if (!sample) return { mt: [], mods: [] }; const own = A.demoOwn(); let v = null; if (who === 'demo') try { v = JSON.parse(lg(ADDK)); } catch (e) { v = null; }
-    if (!v || !Array.isArray(v.mt) || !Array.isArray(v.mods)) v = own.includes('VSTEP') ? { mt: ['day', 'month'], mods: ['vocab'] } : { mt: [], mods: [] };
-    return { mt: MTS.filter((x) => v.mt.includes(x)), mods: own.length ? v.mods.slice().sort() : [] }; };
-  A.demoAddSet = (o) => ls(ADDK, JSON.stringify({ mt: MTS.filter((x) => ((o || {}).mt || []).includes(x)), mods: ((o || {}).mods || []).slice() }));
+  A.demoAdd = () => { if (!sample) return { mt: [] }; const own = A.demoOwn(); let v = null; if (who === 'demo') try { v = JSON.parse(lg(ADDK)); } catch (e) { v = null; }
+    if (!v || !Array.isArray(v.mt) ) v = { mt: own.includes('VSTEP') ? ['day', 'month'] : [] };
+    return { mt: MTS.filter((x) => v.mt.includes(x)) }; };
+  A.demoAddSet = (o) => ls(ADDK, JSON.stringify({ mt: MTS.filter((x) => ((o || {}).mt || []).includes(x)) }));
   A.auth = {
     who, key,
     guest: !who && !window.ITTS_ADMIN,
     sample, /* demo, admin: dữ liệu học viên mẫu */
     isAdmin: who === 'admin',
+    nhuHv: sg('itts-nhu-hv') === '1', /* máy chụp ảnh: phiên quản trị nhưng thấy như học viên (data/toeic.js A.xemDu) */
     user: () => find(who),
     /* Đăng nhập: tên đăng nhập (demo, admin) hoặc số điện thoại của tài khoản đã tạo trên máy này */
     login(u, p, opt) {

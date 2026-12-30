@@ -1,7 +1,7 @@
 /* Ba nhóm bán (anh duyệt 30/12/2026): App theo tháng; Mentor theo ngày, tháng (cần có gói app) và Mentor 1-1 theo buổi; Giáo viên 1-1 theo buổi, một giá. Soi giá, người dạy, tin Zalo, khối ở Học phí, cửa sổ Mua thêm, bản nháp admin kiểu cũ.
      python3 scripts/may-chu.py &  node scripts/kem1-test.js      (~30 giây; smoke-test tự gọi). ANH=/tmp/kem1: chụp từng ca cho người duyệt.
    Đáp án viết tay ở đây, không lấy từ data/ban.js: đổi giá, đổi mục thì sửa cả hai. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), ANH = process.env.ANH, DAY = 864e5;
 if (ANH) fs.mkdirSync(ANH, { recursive: true });
 let sai = 0, dung = 0; const ok = (v, t, x) => { if (v) dung++; else { sai++; console.log('LỖI  ' + t + (x !== undefined ? '  ' + JSON.stringify(x).slice(0, 400) : '')); } };
@@ -54,7 +54,7 @@ const CAP = (e) => (e === 'TOEIC' ? 'TOEIC' : 'VSTEP và APTIS'); /* một cấp
   /* 3. Học viên: cửa sổ Mua thêm, tab Mentor và tab Giáo viên 1-1 */
   const NG = { 'app còn 5 tháng': [{ L: goi(VA, 20), ex: 'VSTEP', goals: { VSTEP: { v: 'B1', by: 'ask' } } }, 5], 'app sắp hết (dưới một tháng)': [{ L: goi(VA, 165), ex: 'APTIS', goals: { APTIS: { v: 'B2', by: 'ask' } } }, 0], 'app đã hết hạn': [{ L: goi(VA, 260), ex: 'VSTEP' }, -1], TOEIC: [{ L: goi(TO, 20), ex: 'TOEIC' }, 5], 'chưa mua gì': [{ L: [] }, -1] };
   await Promise.all(Object.keys(NG).map(async (ai) => { for (const dt of [0, 1]) { const [W, cap] = NG[ai], p = await mo(W, dt), T = (dt ? 'dt ' : 'mt ') + ai, ten = ai.replace(/[^\wÀ-ỹ]+/g, '-') + (dt ? '-dt' : '-mt'); await p.evaluate(() => { App.showShop('mentor'); }); await p.waitForTimeout(400);
-    const tab = await p.$$eval('.shop-tabs button', (L) => L.map((x) => x.innerText.trim().replace(/\s+/g, ' '))); ok(tab.join() === 'Gói app,Mentor,Giáo viên 1-1,Module', T + ': bốn tab, không có tab Học 1 kèm 1', tab);
+    const tab = await p.$$eval('.shop-tabs button', (L) => L.map((x) => x.innerText.trim().replace(/\s+/g, ' '))); ok(tab.join() === 'Gói app,Mentor,Giáo viên 1-1', T + ': ba tab, không có tab Học 1 kèm 1', tab);
     const c = await p.evaluate(() => App.mentorCap()), M = await p.$$eval('[data-mmode]', (L) => L.map((x) => x.dataset.mmode)); ok(c === cap, T + ': số tháng Mentor mua thêm được', c); ok(M.includes('buoi') && M.includes('month') === (cap !== 0), T + ': cách mua', M);
     if (cap < 0) ok(!!(await xem(p)), T + ': chưa có app thì mở sẵn cách mua không cần app (theo buổi)'); await p.click('[data-mmode=day]'); await p.waitForTimeout(200); const day = await p.innerText('#shop-body'); if (cap < 0) ok(/cần có gói app|gia hạn app trước/i.test(day) && !/120\.000đ/.test(day), T + ': chưa có app thì mời lấy gói app trước', day); else ok(/120\.000đ/.test(day) && /Cách gặp Mentor/.test(day), T + ': mua được Mentor theo ngày', day); await chup(p, 'mua-mentor-' + ten, '.dlg');
     await p.click('[data-mmode=buoi]'); await p.waitForTimeout(250); let k = await xem(p); ok(k && /000đ/.test(k.gia) && !/gói app/.test(k.chu), T + ': Mentor 1-1 mua được, không đòi gói app', k); ok(!(await tran(p, '.k1')), T + ': không tràn khung'); await chup(p, 'mua-mentor-1-1-' + ten, '.dlg');

@@ -82,7 +82,7 @@
         'Mỗi kỳ thi có một trang khóa, gồm mọi chặng. Dưới mỗi chặng có 3 tốc độ học, mỗi tốc độ là một chương trình riêng. Bạn bấm vào tốc độ nào thì thấy bài của tốc độ đó, muốn chuyển sang thì bấm Học theo tốc độ này.', [
           I('Chặng đang học', 'Đầu trang ghi chặng bạn đang học, số bài đã xong và nút vào bài tiếp theo.', 'course-go'),
           I('Các chặng', 'Bấm tên một chặng để mở danh sách bài, bấm lần nữa để thu gọn. Chặng chưa tới bạn vẫn mở xem trước được. Trong chặng có nút Thông tin chặng nói rõ chặng dành cho ai, học xong làm được gì.', 'stages'),
-          I('Cấu trúc đề, Thang điểm', 'Có ở khóa VSTEP và TOEIC. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
+          I('Cấu trúc đề, Thang điểm', 'Một số khóa có thêm thẻ này. Thẻ Cấu trúc đề, Thang điểm nói đề thi gồm những phần nào, chấm điểm ra sao.', 'course-tabs'),
           I('Sổ câu sai của chặng', 'Mọi câu bạn làm sai trong chặng đều nằm ở đây. Số đỏ là số câu còn sai.', 'wrongbook'),
           I('Bài đã đạt', 'Dấu tích xanh nghĩa là bạn đã đạt mốc. Khi muốn làm lại, bạn bấm Ôn lại.', 'css:.sess-row:has(.sess.passed)'),
           I('Bài đang học', 'Vòng phần trăm cho biết bạn đã làm được bao nhiêu. Bạn bấm Học tiếp để vào bài.', 'css:.sess-row:has(.sess.doing)'),
@@ -105,7 +105,7 @@
           I('Bỏ qua', 'Bạn làm câu khác trước cũng được. Khi quay lại, app nhớ chỗ bạn đang xem dở.', 'css:.foot .btn')
         ], 'Kết quả được tính theo lần trả lời đầu. Câu hỏi trong đoạn giảng lại chỉ để luyện thêm. Khi bạn xem lại video để ôn, kết quả cũ vẫn được giữ.', '#/khoa-hoc/toeic-450/buoi-1/phan-2'),
       P(H, 'Khóa học và bài học', 'hoc-mot-buoi', 'Học một bài: từng phần, từng câu',
-        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Bài học TOEIC gồm video tương tác và bài luyện. Mỗi màn có một câu, làm xong bạn bấm Tiếp tục. Bài đọc có nhiều câu thì bài vẫn ở cạnh từng câu. Các câu nghe chung một đoạn nằm chung một màn, bạn làm hết rồi bấm Kiểm tra một lần.', [
+        'Bài học VSTEP, APTIS được chia thành nhiều phần ngắn như ôn bài trước, từ vựng, ngữ pháp, 4 kỹ năng, luyện dạng đề và bài về nhà. Mỗi màn có một câu, làm xong bạn bấm Tiếp tục. Bài đọc có nhiều câu thì bài vẫn ở cạnh từng câu. Các câu nghe chung một đoạn nằm chung một màn, bạn làm hết rồi bấm Kiểm tra một lần.', [
           I('Danh sách bài học và phần', 'Đây là các bài và phần của chặng đang học. Bạn bấm vào chặng hoặc tốc độ khác để xem bài. Chấm màu cho biết phần nào đang làm, đúng, đúng một phần, sai hay chưa làm.', 'lesson-nav'),
           I('Tiến trình phần', 'Mỗi ô là một câu (trên điện thoại, bấm số như 2/6 để mở các ô). Màu xanh là đúng, vàng là đúng một phần, hồng là sai. Với phần dài, bạn bấm … để xem các số khác.', 'lesson-prog'),
           I('Combo', 'Bạn đúng liền 3 câu thì được combo. Câu có nhiều ý thì được điểm từng ý.', 'css:.qtop'),
@@ -157,7 +157,7 @@
 
       P(H, 'Luyện tập', 'luyen-tap', 'Trang Luyện tập',
         'Bạn luyện riêng từng dạng bài, hoặc làm đề mini đủ các dạng của một kỹ năng. Phần Đọc và Nghe được chấm ngay theo thang 10, phần Viết và Nói có bài mẫu để bạn tự chấm. Khi có khóa còn hạn, bạn làm được mọi đề của kỳ thi đó. Khi chưa có khóa, bạn làm thử được vài đề.', [
-          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Luyện tập, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Trên máy tính, menu bên trái có nhánh Luyện tập, bấm mũi tên để mở hoặc gập. Nếu bạn chỉ học một kỳ thi thì trang mở thẳng đề của kỳ thi đó, không có hàng này.', 'kho'),
           I('Theo dạng, Đề mini', 'Theo dạng là luyện riêng một dạng bài. Đề mini là một kỹ năng đủ các dạng nhưng ngắn hơn đề thật.', 'css:.ltd-dau .sh-seg'),
           I('Lọc theo kỹ năng', 'Bạn chọn Nghe, Đọc, Viết hoặc Nói.', 'css:#pr-filter .filters'),
           I('Luyện nhanh 5 phút', 'App chọn 5 câu theo dạng bạn còn yếu, rất hợp để giữ chuỗi vào ngày bận. Dòng Nên luyện thêm bên dưới cho biết dạng câu yếu nhất, bạn bấm vào là luyện được ngay. Bảng điểm mạnh, yếu đầy đủ nằm ở trang Tiến độ.', 'daily'),
@@ -196,7 +196,7 @@
 
       P(H, 'Thi thử', 'thi-thu', 'Trang Thi thử',
         'Đề thi thử có đủ 4 kỹ năng như bài thi thật. Mỗi kỹ năng có đồng hồ riêng, bài nghe chỉ phát một lần và phần đã nộp thì không sửa lại được. Khi có khóa còn hạn, bạn làm được mọi đề thi thử của kỳ thi đó.', [
-          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Nếu bạn chỉ có khóa TOEIC thì trang mở thẳng đề TOEIC, không có hàng này.', 'kho'),
+          I('Chọn kỳ thi', 'Mỗi kỳ thi có một tab riêng, bấm để đổi. Hàng này đứng yên khi bạn trượt trang. Nếu bạn chỉ học một kỳ thi thì trang mở thẳng đề của kỳ thi đó, không có hàng này.', 'kho'),
           I('Cấu trúc đề', 'Thời gian, số phần, số câu và nội dung từng kỹ năng của kỳ thi.', 'css:table'),
           I('Thẻ đề', 'Trình độ, thời lượng, chủ đề, các kỹ năng của đề và điểm cao nhất bạn đạt.', 'mock-card'),
           I('Vào thi', 'Mở trang chuẩn bị của đề.', 'text:Vào thi'),
@@ -211,12 +211,9 @@
         ], 'Trước khi bắt đầu, bạn đeo tai nghe, chuẩn bị giấy nháp và cho phép dùng micro. Trong lúc thi không có nút Hỏi Mentor. Sau khi nộp bài, bạn hỏi được từng câu ở màn xem lại.', '#/thi-thu/de-2'),
 
       P(H, 'Module khác', 'module', 'Trang Module khác',
-        'Module là phần học thêm ngoài khóa chính. Bạn dùng thử miễn phí được vài bài của mỗi module. Bạn mua một lần để mở toàn bộ và dùng khi có khóa học còn hạn. Nếu chưa có khóa còn hạn, bạn đăng ký module cùng với khóa.', [
-          I('Thời hạn', 'Module dùng được khi bạn còn ít nhất một khóa còn hạn. Nếu module đang tạm khóa, bạn gia hạn một khóa bất kỳ là dùng lại được.', 'text:Bạn dùng module được trong bao lâu?'),
-          I('Module đã sở hữu', 'Nhãn Đã sở hữu và nút Vào học.', 'box:Bộ sưu tập từ vựng'),
-          I('Module dùng thử', 'Nhãn Dùng thử cho biết số bài miễn phí. Bấm để học thử. Lúc mua, bạn bấm nút chữ i cuối mỗi module để xem module đó học gì.', 'box:Nghe chép chính tả'),
-          I('Module tạm khóa', 'Thẻ có hình ổ khóa và nhãn Tạm khóa là module đang được cập nhật nội dung, chưa vào học và chưa mua được.', 'css:.mod-tam'),
-          I('Giá', 'Giá mua một lần. Mua từ 2 module được giảm thêm.', 'text:/ module')
+        'Module là phần học thêm ngoài khóa chính. Mọi module đều mở, bạn chọn một module rồi vào học luôn.', [
+          I('Thẻ module', 'Mỗi thẻ nói module học gì và có bao nhiêu bài.', 'box:Bộ sưu tập từ vựng'),
+          I('Vào học', 'Bấm để mở danh sách bài của module.', 'text:Vào học')
         ], '', '#/module'),
       P(H, 'Module khác', 'tu-vung', 'Bộ sưu tập từ vựng và Sổ tay của tôi',
         'Từ vựng được chia theo topic và xếp theo trình độ từ A1 tới C2, có hình, phiên âm, nghĩa tiếng Anh, tiếng Việt và ví dụ. Sổ tay của tôi có từ trong các bài học và từ bạn tự thêm để ôn lại.', [
@@ -237,20 +234,17 @@
           I('Gợi ý từng từ', 'Hiện số từ của câu. Bấm vào một ô để xem từ đó. Từ đã mở thì không tính là tự nghe được.', '2|css:[data-hint]'),
           I('Các câu', 'Màu cho biết câu nào đúng, câu nào sai. Bấm số để tới câu đó.', '2|css:.nc-so')
         ], 'Điểm tính theo lần kiểm tra đầu của mỗi câu. Bài làm dở được lưu lại, lần sau vào là làm tiếp đúng câu đó.', '#/module/nghe-chep'),
-      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
-      Object.assign(P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh',
+      P(H, 'Module khác', 'luyen-go', 'Luyện gõ nhanh',
         'Bạn nhìn câu mẫu rồi chép lại để gõ nhanh hơn, nhớ chính tả và mẫu câu.', [
           I('Mức bài', 'Câu ngắn, Đoạn văn, Bài viết.', 'css:.filters'),
-          I('Dùng thử', 'Số bài miễn phí và nút mở cả module.', 'css:.mod-trial .btn'),
-          I('Một bài', 'Câu mẫu và bài học có câu đó. Bài khóa có nhãn Mua để mở.', 'box:go abroad')
-        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'), { on: false }),
-      /* module đang tạm khóa (28/12/2026): mở lại module thì bật trang này trong admin, mục Sổ tay bằng ảnh */
-      Object.assign(P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
+          I('Một bài', 'Câu mẫu và bài học có câu đó.', 'box:go abroad')
+        ], 'Chữ gõ đúng có màu xanh, chữ sai có màu vàng. Đồng hồ chạy khi bạn bắt đầu gõ.', '#/module/luyen-go'),
+      P(H, 'Module khác', 'nhin-tranh', 'Nhìn tranh gõ từ, Shadowing, Câu mẫu Writing',
         'Ba module luyện kỹ năng ngắn, mỗi bài vài phút.', [
           I('Nhìn tranh gõ từ', 'Mỗi bài có 8 từ cùng chủ đề. Bạn gõ xong thì bấm Enter, nếu chưa nhớ ra thì bấm Gợi ý để mở từng chữ.', '1|box:Đồ ăn'),
           I('Shadowing', 'Bạn nghe câu mẫu, ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ lưu tạm trên máy của bạn.', '2|box:Giới thiệu bản thân'),
           I('Câu mẫu Writing', 'Các câu mẫu cho thư và bài luận, kèm nghĩa và cách dùng. Học xong, bạn làm bài ghép câu.', '3|box:Mở thư')
-        ], '', '#/module/nhin-tranh'), { on: false }),
+        ], '', '#/module/nhin-tranh'),
 
       P(H, 'Lộ trình và tiến độ', 'lo-trinh', 'Lộ trình đến ngày thi',
         'Bạn đặt ngày thi và số phút học mỗi ngày, app sẽ xếp các bài còn lại, đề luyện và đề thi thử vào từng ngày.', [
@@ -285,7 +279,7 @@
           I('Cài đặt và hỗ trợ', 'Gồm danh hiệu, bé đồng hành, giao diện, bật tắt tiếng báo đúng sai, bật tắt Đọc khi chọn và liên hệ trung tâm. Bạn bấm từng dòng để mở.', 'text:Cài đặt và hỗ trợ'),
           I('Thời hạn', 'Mỗi khóa, gói Mentor còn bao nhiêu ngày.', 'text:Tài khoản của bạn'),
           I('Gia hạn', 'Thời hạn mới được cộng tiếp vào thời hạn cũ, gia hạn sớm không mất ngày nào.', 'text:Gia hạn')
-        ], 'Thời hạn được tính từ ngày mua. Module mua một lần, không phải mua lại, và mở được khi bạn còn ít nhất một khóa còn hạn.', '#/ho-so'),
+        ], 'Thời hạn được tính từ ngày mua.', '#/ho-so'),
       P(H, 'Hồ sơ và khóa học', 'danh-hieu', 'Danh hiệu',
         'Khi học xong một bài, xong khóa hay đạt điểm thi thử, bạn nhận được danh hiệu. Bạn chọn một danh hiệu để đeo cạnh tên.', [
           I('Danh hiệu đang đeo', 'Hiện cạnh tên bạn ở Hồ sơ và Trang chủ.', 'titles-wear'),
@@ -301,7 +295,7 @@
         ], 'Bạn dùng một số điện thoại để nhắn tư vấn viên và để tạo tài khoản, khóa học được mở vào đúng số đó.', '#/thanh-toan'), { mua: 0 }),
       Object.assign(P(H, 'Hồ sơ và khóa học', 'thanh-toan', 'Mua khóa và thanh toán',
         'Bạn xem gói tháng, nhập mã giới thiệu nếu có rồi chọn cách thanh toán. Khi chuyển khoản, bạn quét mã QR đã điền sẵn số tiền và nội dung. Khóa học tự mở sau khi trung tâm xác nhận đã nhận tiền.', [
-          I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn. TOEIC mua riêng.', 'text:Gói VSTEP và APTIS'),
+          I('Gói tháng', 'Một học phí học được mọi đầu ra của VSTEP và APTIS trong số tháng đã chọn.', 'text:Gói VSTEP và APTIS'),
           I('Người mua', 'Đây là thông tin tài khoản dùng cho đơn. Bạn bấm Sửa nếu cần đổi.', 'text:Người mua'),
           I('Mã giới thiệu', 'Nhập mã rồi bấm Áp dụng, tổng tiền giảm ngay.', 'text:Mã giới thiệu'),
           I('Cách thanh toán', 'Chuyển khoản bằng mã QR. Khi trung tâm chưa mở nhận tiền trên app, nút cuối trang là Nhắn tư vấn viên để đặt mua.'),
@@ -413,16 +407,16 @@
           I('Thêm, xếp lại khóa', 'Mở bảng các khóa để thêm khóa mới hoặc đổi thứ tự.', 'text:Thêm hoặc xếp lại khóa'),
           I('Trang riêng của khóa', 'Trang của khóa có bốn thẻ là Bài học, Trang giới thiệu, Đề của khóa và Thông tin. Giá gói tháng được đặt ở Bán hàng › Trang chọn lộ trình.', '')
         ], 'Lưu xong mở app để xem trước rồi mới xuất bản.', '#/khoa-hoc'),
-      P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung và giá một module',
-        'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử của một module.', [
-          I('Các module', 'Mỗi module có một thẻ, ghi giá, số bài dùng thử và số bài đang có. Bạn bấm vào để mở trang riêng của module.', 'mod-list'),
-          I('Trang riêng của module', 'Các thẻ đầu là nội dung của module. Thẻ Thông tin & giá có tên, mô tả, giá và số bài dùng thử.', '')
-        ], 'Giảm khi mua từ 2 module và giá cả bộ sửa ở Bán hàng › Bảng giá › thẻ Module.', '#/module'),
+      P(Q, 'Soạn nội dung', 'sua-module', 'Sửa nội dung một module',
+        'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi tên, mô tả của một module.', [
+          I('Các module', 'Mỗi module có một thẻ, ghi số bài đang có. Bạn bấm vào để mở trang riêng của module.', 'mod-list'),
+          I('Trang riêng của module', 'Các thẻ đầu là nội dung của module. Thẻ Thông tin có tên, mô tả và công tắc Hiện ở menu trái.', '')
+        ], 'Học viên vào học được mọi module, không mua riêng.', '#/module'),
 
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'Giá của từng số tháng nằm trong một bảng ở Bán hàng › Trang chọn lộ trình. Bạn gõ số mới vào ô là được.', [
           I('Giá gói app', 'Mỗi dòng một số tháng, mỗi cột một học phí. VSTEP và APTIS chung một cột; nhóm này sửa ở ô Kỳ thi chung một học phí.', 'css:tr:has([data-p=\'GOAL:["mTable","VSTEP",0]\'])'),
-          I('Giá Mentor, module', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor và thẻ Module. Giá của từng module được sửa ở trang của module đó.', '')
+          I('Giá Mentor', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
         'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [

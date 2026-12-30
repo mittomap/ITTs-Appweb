@@ -89,7 +89,7 @@
       const open = MIX0.filter((d) => d.free === '1' && has.has(d.exam) && !mx.some((t) => exT(t) === d.exam && 'free' in t)).map((d) => d.id);
       return (open.length ? v.map((t) => (t && open.includes(t.id) ? Object.assign({}, t, { free: '1' }) : t)) : v).concat(clone(MIX0.filter((t) => !has.has(t.exam)))); }
     /* 22/12/2026: kỳ thi, giá theo kỳ thi thêm sau (TOEIC): bản đã lưu thiếu thì lấy bản gốc, giữ mọi giá trị đã sửa */
-    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (isO(v[e]) && v[e].on == null) v[e].on = true; }); return v; }
+    if ((k === 'EXAMS' || k === 'PATHS' || k === 'LEVEL_COLORS') && isO(v) && isO(FILLP[k])) { v = Object.assign(clone(FILLP[k]), clone(v)); if (k === 'EXAMS') Object.keys(v).forEach((e) => { if (!isO(v[e])) return; const d = isO(FILLP.EXAMS[e]) ? FILLP.EXAMS[e] : {}; if (v[e].on == null) v[e].on = d.on !== false; if (d.dot && v[e].dot !== d.dot) { v[e].on = d.on; v[e].dot = d.dot; } /* bản lưu từ trước ngày ẩn TOEIC (30/12/2026) còn ghi đang hiện: theo mặc định mới một lần, sau đó admin gạt thế nào thì theo thế ấy */ }); return v; }
     /* 22/12/2026: anh chốt chuyển khoản QR; bản đã lưu trước đó (chưa có qrLive) còn bật ví chưa nối cổng thì tắt */
     if (k === 'PAYMENT' && isO(v) && v.qrLive === undefined && Array.isArray(v.methods)) v = Object.assign(clone(v), { methods: v.methods.map((m) => (m && ['momo', 'zalopay', 'vnpay'].includes(m.id) ? Object.assign({}, m, { on: false }) : m)) });
     if (k === 'COURSE_MAP' && isO(v) && v.examOrder === 'VSTEP, APTIS') v = Object.assign(clone(v), { examOrder: def.examOrder });
@@ -152,9 +152,11 @@
     if (k === 'UPSELL' || k === 'EARLY' || k === 'AFI' || k === 'HOMEWORK' || k === 'CONSULT' || k === 'GOAL' || k === 'MENTOR_ROOM' || k === 'DISPLAY' || k === 'UI_TEXT' || k === 'COURSE_MAP' || k === 'PAYMENT') Object.keys(def).forEach((r) => { if (v[r] == null) v[r] = def[r]; });
     /* 24/12/2026: dòng giải thích trong popup nút chữ i của từng module; bản đã lưu trước đó chưa có thì lấy mặc định */
     if (k === 'MODULES' && isO(v) && isO(def)) Object.keys(def).forEach((r) => { if (!isO(v[r])) return; if (v[r].tips == null && isA(def[r].tips)) v[r].tips = clone(def[r].tips);
-      /* 28/12/2026: thêm công tắc Tạm khóa; Nghe chép, Bộ sưu tập từ vựng đổi sang nội dung OLMS nên câu giới thiệu cũ (bản lưu chưa có công tắc) lấy bản mới */
+      /* Bản lưu trước 28/12/2026 (chưa có công tắc Tạm khóa): câu giới thiệu Nghe chép, Bộ sưu tập từ vựng là của nội dung demo cũ, lấy bản mới. Công tắc đó bỏ từ 30/12/2026; bản trước 28/12 thì cả ô menu cũng chưa có */
+      if (v[r].tam == null && v[r].menu == null && (r === 'vocab' || r === 'dict')) { v[r].desc = def[r].desc; v[r].tips = clone(def[r].tips); }
+      const mauCu = { vocab: '#C2410C', type: '#1D4ED8', dict: '#9333EA', pic: '#0F766E', shadow: '#BE185D', phrase: '#4338CA' }[r]; if (mauCu && String(v[r].color).toUpperCase() === mauCu) { v[r].color = def[r].color; v[r].tint = def[r].tint; } /* 30/12/2026: màu module không trùng màu menu; màu tự chọn trong admin thì giữ */
       if (v[r].menu == null) v[r].menu = !!def[r].menu; /* 29/12/2026: mục con ở menu trái */
-      if (v[r].tam == null) { v[r].tam = !!def[r].tam; if (r === 'vocab' || r === 'dict') { v[r].desc = def[r].desc; v[r].tips = clone(def[r].tips); } } });
+      delete v[r].tam; });
     /* 28/12/2026: bộ topic tự soạn cũ (demo) đã bỏ: bản lưu còn giữ nguyên bộ đó thì lấy bộ OLMS */
     if (k === 'VTOPICS' && isA(v) && v.length && !v.some((t) => t && t.src === 'olms') && v.some((t) => t && t.id === 'job')) return clone(A.VTOPICS || []);
     /* Trợ lý bé: câu, chữ, cách hỏi thêm sau thì tự có trong bản đã lưu (câu gốc không muốn dùng thì tắt, không xóa) */

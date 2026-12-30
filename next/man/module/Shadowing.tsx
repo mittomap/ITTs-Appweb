@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
-import { CuoiBai, DauTrang, Icon, KhungModule, LocDoKho, NhanKhoa, TocDoDoc } from '../nen/chung';
+import { CuoiBai, DauTrang, Icon, LocDoKho, TocDoDoc } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 
 /* Shadowing: nghe câu mẫu, ghi âm nói theo, nghe lại. Bài: A.SHADOW; số câu "Giống rồi" cao nhất: store.shadowBest. Bản ghi chỉ ở trên máy, rời câu là xóa */
@@ -25,28 +25,21 @@ function DanhSach() {
         ten="Nghe, nói theo, nghe lại"
         phu="Mỗi bài có 5 câu mẫu cho phần Nói. Bạn ghi âm nói theo rồi nghe lại để so sánh. Bản ghi âm chỉ ở trên máy của bạn."
       />
-      <KhungModule
-        id="shadow"
-        thu={`${A.MODULES.shadow.trial} bài đầu`}
-        moi={`miễn phí. Mở khóa cả ${A.SHADOW.length} bài với giá ${A.money(A.MODULES.shadow.price)}.`}
-      />
       <LocDoKho ds={A.SHADOW} muc={(x) => x.lv} dang={loc} doi={setLoc} />
       <div className="luoi g-other">
         {A.SHADOW.map((x, i) => {
           if (!A.diffOk(loc, x.lv)) return null;
-          const khoa = A.modLocked('shadow', i),
-            b = diem()[x.id];
+          const b = diem()[x.id];
           return (
             <button
               key={x.id}
-              className={'card sh-set' + (khoa ? ' locked' : '')}
-              {...(khoa ? { 'data-buymod': 'shadow' } : { 'data-go': `${GOC}/${x.id}`, onClick: () => di(`${GOC}/${x.id}`) })}
+              className="card sh-set"
+              data-go={`${GOC}/${x.id}`}
+              onClick={() => di(`${GOC}/${x.id}`)}
             >
               <span className="row">
                 <span className="tag t-gray">{A.diff(x.lv).name}</span>
-                {khoa ? (
-                  <NhanKhoa />
-                ) : b != null ? (
+                {b != null ? (
                   <span className="tag t-grn">
                     <Icon ve="check" s={12} />
                     {` ${b}/5 giống mẫu`}
@@ -173,8 +166,7 @@ function LamBai({ so }: { so: number }) {
   };
   const ve = () => di(GOC); /* đang ghi thì app hỏi trước khi rời; rời thật mới dừng (lúc gỡ màn) */
   const baiSau = () => {
-    if (A.modLocked('shadow', so + 1)) A.showModule('shadow');
-    else di(`${GOC}/${A.SHADOW[so + 1].id}`);
+    di(`${GOC}/${A.SHADOW[so + 1].id}`);
   };
 
   if (cau >= bai.s.length) {
@@ -289,11 +281,7 @@ function LamBai({ so }: { so: number }) {
 }
 
 dangKy('shadow', (id) => {
-  let so = id ? A.SHADOW.findIndex((x) => x.id === id) : -1;
+  const so = id ? A.SHADOW.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
-  if (id && A.modLocked('shadow', so)) {
-    A.lockedLink('shadow');
-    so = -1;
-  }
   return { title: 'Shadowing', crumb: ['#/module', 'Module khác'], edit: () => '#/shadowing', than: so < 0 ? <DanhSach /> : <LamBai so={so} /> };
 });

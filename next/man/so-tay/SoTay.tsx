@@ -13,7 +13,11 @@ function SoTay({ trang }: { trang?: string }) {
     page: trang,
     q: A.gbQ || '',
     href: A.gbHref,
-    open: (p) => p.open || '',
+    open: (p) => {
+      const o = p.open || '',
+        k = /^#\/khoa-hoc\/([\w-]+)/.exec(o); /* bài mẫu của kỳ thi đang ẩn: mở trang Khóa học */
+      return k && !A.findCourse(k[1]!) && A.examList().every((e) => e.toLowerCase() !== k[1]) ? '#/khoa-hoc' : o;
+    },
     print: (b) => 'huong-dan/index.html#' + b,
   });
   return <div style={{ display: 'contents' }} dangerouslySetInnerHTML={{ __html: h }} />;

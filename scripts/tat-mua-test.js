@@ -1,7 +1,7 @@
 /* Tạm tắt mua trên app (A.PAYMENT.buyOn = false, docs/02 mục "Tạm tắt mua trên app"): không màn nào còn nút mua, giỏ hàng, mã QR; mọi đường mua về Liên hệ tư vấn viên.
    Chạy: python3 scripts/may-chu.py & node scripts/tat-mua-test.js   (~40 giây; smoke-test.js tự gọi). Không gọi máy chủ thật.
    ANH=/tmp/thu-muc: chụp từng màn. Bài kiểm luồng mua khi bật: các bài dùng muaThu() ở chu-thuong.js. */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/', DAY = 864e5, ANH = process.env.ANH, ONLY = process.argv[2];
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'], TO = ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'];
 const goi = (ids, ago) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
@@ -23,7 +23,7 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     p.on('pageerror', (e) => errs.push(e.message)); await p.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort()); await p.goto(B);
     await p.evaluate(([W]) => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); if (W.khach) { sessionStorage.setItem('itts-login', ''); return; } const id = 'u1', L = W.L; sessionStorage.setItem('itts-login', id);
       localStorage.setItem('itts-accounts', JSON.stringify([{ id, name: 'Lan', phone: '0900000001', pw: 'x' }]));
-      localStorage.setItem('itts-app-v1~u' + id, JSON.stringify(Object.assign({ ownedCourses: L.map((i) => i.cid), course: (L[0] || {}).cid || 'vstep-b1', profile: { name: 'Lan', focus: W.theo ? { ex: W.theo, at: Date.now() - 6e4 } : undefined }, account: { v2: 1, v3: 1, items: L } }, W.gio ? { coDraft: { items: [{ cid: 'vstep-b1', plan: 'mo:2' }], route: '#/thanh-toan/vstep-b1', mentor: '', qty: 1, mods: ['vocab'], at: Date.now() } } : {}, W.st || {})));
+      localStorage.setItem('itts-app-v1~u' + id, JSON.stringify(Object.assign({ ownedCourses: L.map((i) => i.cid), course: (L[0] || {}).cid || 'vstep-b1', profile: { name: 'Lan', focus: W.theo ? { ex: W.theo, at: Date.now() - 6e4 } : undefined }, account: { v2: 1, v3: 1, items: L } }, W.gio ? { coDraft: { items: [{ cid: 'vstep-b1', plan: 'mo:2' }], route: '#/thanh-toan/vstep-b1', mentor: '', qty: 1, at: Date.now() } } : {}, W.st || {})));
       if (W.don) { const o = JSON.stringify([{ oid: 'DH1', tok: 't', at: Date.now(), said: Date.now(), total: 199000, lines: [] }]); localStorage.setItem('itts-ord-wait', o); localStorage.setItem('itts-ord-wait~u' + id, o); } }, [W]);
     await p.goto('about:blank'); await p.goto(B); await p.waitForTimeout(500);
     co(await p.evaluate(() => App.muaOn() === false && App.payLive() === false), 'công tắc đang tắt');
@@ -39,9 +39,9 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
       for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(150); }
     }
     /* Khung liên hệ: mở từ một gói cụ thể, tin nhắn có tên gói */
-    for (const [ten, g, dung] of [['gói app 2 tháng', { items: [{ cid: 'vstep-b1', plan: 'mo:2' }], mods: ['vocab'] }, /2 tháng.*từ vựng/s], ['module', { mods: ['vocab'] }, /module Bộ sưu tập từ vựng/], ['chưa chọn gói', undefined, /đăng ký học trên app/]]) {
+    for (const [ten, g, dung] of [['gói app 2 tháng', { items: [{ cid: 'vstep-b1', plan: 'mo:2' }], mentor: '', qty: 1 }, /2 tháng/s], ['chưa chọn gói', undefined, /đăng ký học trên app/]]) {
       await p.evaluate((x) => { App.muaHoi(x); }, g); await p.waitForTimeout(400); const t = await p.evaluate(() => { const d = [...document.querySelectorAll('.dlg-back, .dlg')].pop(); return d ? d.innerText + ' ' + [...d.querySelectorAll('textarea')].map((e) => e.value).join(' ') : ''; });
-      co(/Zalo/.test(t) && (who === 'chỉ có module' || dung.test(t)) /* đã có module Từ vựng thì tin không xin mua lại */ && !/undefined|NaN|\{\w+\}|\[object/.test(t), `khung liên hệ, ${ten}: ${t.replace(/\s+/g, ' ').slice(0, 170)}`); await chup('_khung-' + ten); 
+      co(/Zalo/.test(t) && dung.test(t) && !/module/i.test(t) && !/undefined|NaN|\{\w+\}|\[object/.test(t), `khung liên hệ, ${ten}: ${t.replace(/\s+/g, ' ').slice(0, 170)}`); await chup('_khung-' + ten); 
       for (let i = 0; i < 3 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(150); }
     }
     co(!errs.length, 'không lỗi JS ' + errs.slice(0, 2).join(' | ')); await c.close(); return out;

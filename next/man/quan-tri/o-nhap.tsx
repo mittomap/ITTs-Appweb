@@ -709,7 +709,8 @@ export function table(key?: any, path?: any, arr?: any, opt: any = {}) {
 }
 
 export function mapView(key?: any, path?: any, obj?: any) {
-  const ks = Object.keys(obj),
+  /* dot: số máy dùng để bản lưu cũ không tự mở lại kỳ thi đang ẩn, không phải ô để nhập */
+  const ks = Object.keys(obj).filter((k) => !(key === 'EXAMS' && k === 'dot')),
     vals = Object.values(obj),
     fixed = Qt.fixedKeys(key, path),
     ap = JSON.stringify(path);
@@ -1107,30 +1108,6 @@ export function multiPage(sec?: any) {
           {field('RULES', ['demoAll'], 'demoAll', (Qt.W.RULES || {}).demoAll, Qt.fieldLabel('RULES', [], 'demoAll'))}
           {field('RULES', ['demoNames'], 'demoNames', (Qt.W.RULES || {}).demoNames, Qt.fieldLabel('RULES', [], 'demoNames'))}
         </div>
-      </section>
-    ) : sec.id === 'pricing' ? (
-      <section className="qtr-card flush">
-        <div className="qtr-ch">
-          <h2>Giá bán từng module</h2>
-        </div>
-        <p className="qtr-help">
-          Đây là giá đang bán của từng module. Module nào để trống thì dùng giá mặc định bên dưới. Bạn bấm Sửa để đổi giá và số bài dùng thử.
-        </p>
-        <ul className="qtr-ul in">
-          {Qt.modIds().map((mid: any, iK: number) => {
-            const m = (Qt.W.MODULES || {})[mid] || {};
-            return (
-              <li key={iK}>
-                <span>{Qt.modName(mid)}</span>
-                <span className="qtr-mute">{m.price ? A.money(m.price) : 'Giá mặc định'}</span>
-                <a className="qtr-btn ghost sm" href={Qt.enc('MODULES', [mid])}>
-                  <Html h={Qt.IC.edit} />
-                  {' Sửa'}
-                </a>
-              </li>
-            );
-          })}
-        </ul>
       </section>
     ) : null;
   return (

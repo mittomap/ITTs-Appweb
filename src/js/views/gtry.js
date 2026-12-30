@@ -22,7 +22,6 @@
     phrase: () => { const p = ((A.PHRASES || [])[0] || { p: [['I am writing to enquire about the course.', '']] }).p[0]; return { en: p[0], vi: p[1] }; }
   };
 
-  const ART = { vocab: 'cards', type: 'keyboard', dict: 'headphones', pic: 'image', shadow: 'mic', phrase: 'quote' };
   /* Hình của một từ: địa chỉ ảnh (từ OLMS) hoặc emoji */
   const hinh = (x) => (/^(https?:|assets\/)/.test(x) ? `<img src="${esc(A.anhNho(x, 256))}" alt="" onerror="this.remove()">` : x);
   const box = (id, inner) => `<div class="gt-box" data-gtm="${id}">${inner}</div>`;
@@ -62,14 +61,14 @@
     return '';
   };
 
-  /* Thẻ module có khung thử: tên, một câu nói module làm gì, nhãn số bài thử, khung thử, chân thẻ (mở bài đầy đủ, giá) */
+  /* Thẻ module có khung thử: tên, một câu nói module làm gì, số bài, khung thử, nút vào module (mở hết, không bán riêng, 30/12/2026) */
   A.gModCard = (M, opt) => {
-    const o = opt || {}, tr = T('gModTrial', 'Dùng thử {n} {don} miễn phí', { n: M.trial, don: (M.unit || 'bài') + ' đầu' + (M.id === 'type' ? ' mỗi mức' : '') });
+    const o = opt || {}, tr = A.modSo(M);
     const done = A.gTried()[M.id];
-    return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="flex gap-2.5 items-center [&_h3]:text-16 [&_h3]:m-0"><span class="w-9.5 h-9.5 rounded-11 grid place-items-center bg-[color-mix(in_srgb,var(--mc)_14%,var(--card))] text-[color:var(--mc)] flex-none">${icon[ART[M.id] || 'cards'](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
+    return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="flex gap-2.5 items-center [&_h3]:text-16 [&_h3]:m-0"><span class="w-9.5 h-9.5 rounded-11 grid place-items-center bg-[color-mix(in_srgb,var(--mc)_14%,var(--card))] text-[color:var(--mc)] flex-none">${icon[A.modHinh(M.id)](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
       ${o.noDesc ? '' : `<p class="text-[13.5px] m-0 muted">${esc(String(M.desc || '').replace(/^([\s\S]*?\.)\s[\s\S]*$/, '$1'))}</p>`}
       ${A.gTryMini(M.id, o)}
-      <div class="mt-auto flex items-center justify-between gap-2"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a><button type="button" class="b-link gm-buy [font-family:inherit] [line-height:inherit] [font-style:inherit] text-[13.5px] font-semibold text-mute [border:0] [background:none] px-0 py-1.5 cursor-pointer" data-buymod="${M.id}">${esc(A.modCanBuy && A.modCanBuy() ? T('gtBuy', 'Mua {gia}', { gia: A.money(M.price) }) : T('gtBuyWith', 'Mua kèm khóa · {gia}', { gia: A.money(M.price) }))}</button></div></article>`;
+      <div class="mt-auto flex items-center justify-between gap-2"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a></div></article>`;
   };
 
   /* Khối "Thử ngay 6 module": tiêu đề, lời mời tạo tài khoản khi khách đã thử từ 2 module (lấy ý phương án C, anh chọn 18/12/2026), lưới thẻ.
@@ -77,11 +76,11 @@
   A.gTryN = () => Object.keys(A.gTried()).filter((k) => A.MODULES && A.MODULES[k]).length;
   const nudge = () => { const n = A.gTryN(); return A.auth && A.auth.guest && n >= 2 ? `<p class="flex items-center gap-2.5 flex-wrap m-0 px-3.5 py-2.5 rounded-12 bg-[color-mix(in_srgb,var(--grn)_9%,var(--card))] text-14 [&>svg]:text-grn [&>svg]:flex-none [&_span]:flex-1 [&_span]:min-w-50">${icon.check(15)}<span>${esc(T('gtNudge', 'Bạn đã thử {n} module. Bạn tạo tài khoản miễn phí để lưu lại phần đã làm nhé.', { n }))}</span><button type="button" class="btn btn-sm b-o" data-login="" data-login-tab="signup">${esc(T('gtT2btn', 'Tạo tài khoản miễn phí'))}</button></p>` : ''; };
   A.gModsSection = (L, title, sub) => {
-    L = L || A.modBan(); if (!L.length) return '';
+    L = L || A.modDs(); if (!L.length) return '';
     return `<section class="stack" id="g-mods" aria-labelledby="g-mods-h"><div class="sec-h"><h2 id="g-mods-h">${esc(title)}</h2><span class="muted" style="font-size:14px">${esc(sub)}</span></div><div class="gm-grid grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] gap-3.5 items-stretch max-700:flex max-700:items-start max-700:overflow-x-auto max-700:[scroll-snap-type:x_mandatory] max-700:gap-3 max-700:pb-1.5 max-700:-mx-4 max-700:px-4">${L.map((M) => A.gModCard(M)).join('')}</div><div data-gt-nudge>${nudge()}</div></section>`;
   };
-  /* Hàng module gọn ở Trang chủ của người chưa mua, đã hết hạn: tên và phần dùng thử, không giá, không ô làm thử (anh 23/12/2026: "nó hiển thị rất nhiều thứ"); giá xem ở trang Module */
-  A.gModsRow = (L, title) => `<section class="card pad f-open gm-row"><div class="sec-h"><h2>${esc(title)}</h2><a class="muted" style="font-size:14px" href="${A.url.more()}">${esc(T('gmRowAll', 'Xem tất cả'))}</a></div><div class="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">${L.map((M) => `<a class="gt-s" href="${M.href}"><span class="gt-s-ic" style="background:${M.tint};color:${M.color}">${icon[ART[M.id] || 'cards'](20)}</span><span><b>${esc(M.name)}</b><small>${esc(T('gmRowTry', 'Thử {n} {don}', { n: A.modTryN ? A.modTryN(M) : M.trial, don: M.unit || 'bài' }))}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
+  /* Hàng module gọn ở Trang chủ của người chưa mua, đã hết hạn: tên và số bài, không ô làm thử (anh 23/12/2026: "nó hiển thị rất nhiều thứ") */
+  A.gModsRow = (L, title) => `<section class="card pad f-open gm-row"><div class="sec-h"><h2>${esc(title)}</h2><a class="muted" style="font-size:14px" href="${A.url.more()}">${esc(T('gmRowAll', 'Xem tất cả'))}</a></div><div class="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">${L.map((M) => `<a class="gt-s" href="${M.href}"><span class="gt-s-ic" style="background:${M.tint};color:${M.color}">${icon[A.modHinh(M.id)](20)}</span><span><b>${esc(M.name)}</b><small>${esc(A.modSo(M))}</small></span>${icon.next(16)}</a>`).join('')}</div></section>`;
   /* Đã thử thì cập nhật ngay nhãn trên thẻ và lời mời, không vẽ lại trang (không mất phần đang làm) */
   document.addEventListener('gtry', () => {
     const tr = A.gTried();
@@ -102,7 +101,7 @@
       const f = bx.querySelector('.gt-flip'), L = D.vocab();
       if (k === 'flip') { const v = f.querySelector('.gt-vi'); v.hidden = !v.hidden; b.textContent = v.hidden ? T('gtFlip', 'Xem nghĩa') : T('gtHide', 'Ẩn nghĩa'); mark('vocab'); return; }
       const i = (+f.dataset.i + 1) % L.length, w = L[i]; f.dataset.i = i; mark('vocab');
-      if (!i) { const r = bx.querySelector('.gt-res'); if (r) r.textContent = T('gtVocEnd', 'Bạn đã xem hết {n} từ học thử. Bạn vào module để học tiếp các topic dùng thử nhé.', { n: L.length }); }
+      if (!i) { const r = bx.querySelector('.gt-res'); if (r) r.textContent = T('gtVocEnd', 'Bạn đã xem hết {n} từ học thử. Bạn vào module để học tiếp nhé.', { n: L.length }); }
       f.querySelector('.gt-fw').innerHTML = `<span class="gt-em" aria-hidden="true">${hinh(w.em)}</span><div><b class="text-18">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi mx-0 mt-1 mb-0 text-[13.5px]" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}`;
       f.querySelector('[data-gt="flip"]').textContent = T('gtFlip', 'Xem nghĩa'); f.querySelector('.gt-cnt').textContent = (i + 1) + '/' + L.length; return;
     }

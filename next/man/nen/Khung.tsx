@@ -3,7 +3,7 @@ import { flushSync } from 'react-dom';
 import type { CSSProperties, MouseEvent } from 'react';
 import { A, chu as U, type Man, type MucMenu } from './app';
 import { ChanTrang } from './ChanTrang';
-import { Icon } from './chung';
+import { Icon, mauMuc } from './chung';
 import { Html } from './html';
 
 /* Khung app: menu trái, thanh trên, thanh tab, vùng nội dung #view (màn toàn trang: #full). app.js (bộ định tuyến) gọi A.khung mỗi lần đổi trang và mỗi lần
@@ -24,8 +24,6 @@ const SoBai = ({ n }: { n: number }) =>
       {n}
     </i>
   ) : null;
-/* Màu riêng của biểu tượng từng mục (A.mauMuc): CSS đọc biến --mi */
-const mau = (icon: string) => { const m = A.mauMuc(icon); return m ? ({ '--mi': m } as CSSProperties) : undefined; };
 /* Nhánh Luyện tập, Module khác ở menu trái: bấm hàng cha để mở, gập (data-navkho: app.js), hàng con mở từng kho, từng module */
 function Nhanh({ x }: { x: MucMenu }) {
   return (
@@ -38,7 +36,7 @@ function Nhanh({ x }: { x: MucMenu }) {
         aria-expanded={x.mo}
         aria-controls={x.mo ? 'nav-con-' + x.ma : undefined}
         aria-current={x.on ? 'true' : 'false'}
-        style={mau(x.icon)}
+        style={mauMuc(x.icon)}
       >
         <Icon ve={x.icon} s={20} />
         <span>{x.ten}</span>
@@ -50,9 +48,9 @@ function Nhanh({ x }: { x: MucMenu }) {
       {x.mo ? (
         <div className="nav-con" id={'nav-con-' + x.ma} role="group" aria-label={x.ten}>
           {x.con!.map((c) => (
-            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'} data-navtam={c.tam || undefined}>
+            <a key={c.href} className="nav-a nav-kho" href={c.href} aria-label={c.ngan} aria-current={c.on ? 'page' : 'false'} style={c.icon ? ({ '--mi': c.mau } as CSSProperties) : undefined}>
+              {c.icon ? <Icon ve={c.icon} s={17} /> : null}
               <span>{c.ten}</span>
-              {c.tam ? <Icon ve="lock" s={14} /> : null}
             </a>
           ))}
         </div>
@@ -67,7 +65,7 @@ function Menu({ L, lop }: { L: MucMenu[]; lop: 'nav-a' | 'tab' | 'g-tn' }) {
         x.con ? (
           <Nhanh key={x.ten} x={x} />
         ) : (
-          <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'} style={mau(x.icon)}>
+          <a key={x.ten + (x.lop || '')} className={lop + (x.lop ? ' ' + x.lop : '')} href={x.href} data-tour-at={x.tour} aria-label={x.ten} aria-current={x.on ? 'page' : 'false'} style={mauMuc(x.icon)}>
             <Icon ve={x.icon} s={lop === 'nav-a' ? 20 : 22} />
             <span>{lop === 'nav-a' ? x.ten : x.ngan}</span>
             <SoBai n={x.so} />

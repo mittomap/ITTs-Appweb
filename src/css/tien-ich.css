@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 7007efd6c99731b8 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu aa99aa9626b2421b */
 *,
 ::before,
 ::after {
@@ -84,9 +84,6 @@
 }
 .left-0 {
   left: 0px;
-}
-.left-2\.5 {
-  left: calc(4px * 2.5);
 }
 .left-3\.5 {
   left: calc(4px * 3.5);
@@ -1175,14 +1172,8 @@
 .border-\[\#FDE3CC\] {
   border-color: #FDE3CC;
 }
-.border-\[color-mix\(in_srgb\,var\(--amb\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--amb) 30%, transparent);
-}
 .border-\[color-mix\(in_srgb\,var\(--bc\)_30\%\,transparent\)\] {
     border-color: color-mix(in srgb, var(--bc) 30%, transparent);
-}
-.border-\[color-mix\(in_srgb\,var\(--red\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--red) 30%, transparent);
 }
 .border-card {
   border-color: var(--card);
@@ -1204,9 +1195,6 @@
 }
 .bg-\[\#EEF6FF\] {
   background-color: #EEF6FF;
-}
-.bg-\[\#F3F8FF\] {
-  background-color: #F3F8FF;
 }
 .bg-\[\#FDF2F8\] {
   background-color: #FDF2F8;
@@ -1285,9 +1273,6 @@
 }
 .bg-\[rgba\(255\,255\,255\,\.12\)\] {
   background-color: rgba(255, 255, 255, .12);
-}
-.bg-\[rgba\(255\,255\,255\,\.92\)\] {
-  background-color: rgba(255, 255, 255, .92);
 }
 .bg-ac {
   background-color: var(--ac);
@@ -3366,9 +3351,6 @@
 .\[\&_b\]\:text-ink b {
   color: var(--ink);
 }
-.\[\&_b\]\:text-redI b {
-  color: var(--redI);
-}
 .\[\&_b\]\:\[font-variant-numeric\:tabular-nums\] b {
   font-variant-numeric: tabular-nums;
 }
@@ -3621,9 +3603,6 @@
 }
 .\[\&_h3\]\:text-\[color\:var\(--bc\)\] h3 {
   color: var(--bc);
-}
-.\[\&_h3\]\:text-mute h3 {
-  color: var(--mute);
 }
 @media (max-width: 759px) {
   .max-759\:\[\&_h3\]\:text-16 h3 {
@@ -3979,9 +3958,6 @@
 }
 .\[\&_small\]\:mr-1 small {
   margin-right: 4px;
-}
-.\[\&_small\]\:ml-1 small {
-  margin-left: 4px;
 }
 .\[\&_small\]\:block small {
   display: block;
@@ -4376,18 +4352,6 @@
   .max-759\:\[\&_thead\]\:block thead {
     display: block;
   }
-}
-.\[\&_ul\]\:mx-0 ul {
-  margin-inline: 0px;
-}
-.\[\&_ul\]\:mt-1 ul {
-  margin-top: 4px;
-}
-.\[\&_ul\]\:mb-0 ul {
-  margin-bottom: 0px;
-}
-.\[\&_ul\]\:pl-4\.5 ul {
-  padding-left: calc(4px * 4.5);
 }
 .\[\&\.off\]\:items-center.off {
   align-items: center;

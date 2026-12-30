@@ -46,10 +46,10 @@ function HocThu() {
     lo = ex.toLowerCase(),
     /* đề Tổng hợp làm thử của kỳ thi này */
     mix = A.PRACTICE.find((t) => t && t.skill === 'mixed' && A.guestCan('p', t.id) && A.testExam('p', t.id) === ex),
-    MD = A.modBan();
+    MD = A.modDs();
   const module = A.gModsSection(
     het ? MD : MD.slice(0, 3),
-    U('gModsTry', 'Thử ngay module luyện thêm'),
+    U('gModsTry', 'Module luyện thêm'),
     U('gxModsS', 'Bạn làm thử ngay trong thẻ, chưa cần tài khoản.'),
   );
   return (

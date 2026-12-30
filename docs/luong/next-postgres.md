@@ -75,6 +75,7 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 Trước đó mọi trang học viên chung một `pages/[[...duong]].tsx`. Nay mỗi địa chỉ một `page.tsx`, không dùng `ITTS_GOC`, `document.write()`; hai thứ đó chỉ còn ở bản GitHub Pages (`scripts/trang-tinh.js`).
 
 - **Thêm trang:** khai ở `scripts/trang-tinh.js` như cũ (bản tĩnh và tiêu đề đọc từ đó), rồi thêm `next/app/(hoc-vien)/<trang>/page.tsx`. Quên thì `npm run kiem-trang` báo lệch thẻ đầu trang. Đề, khóa mới của nhóm có sẵn thì không phải thêm gì.
+- **`npm run kiem-trang` cần database đã nạp bài** (`npm run bai -- nap`). GitHub chạy bài này trên `so_do_test` (đủ bài, cổng 3101), không dùng `itts_test` vì các bài kiểm trước đó để lại database không có bài, trang quản trị mở ra trống mà tưởng lỗi (30/12/2026).
 - **Next lo trang mở đầu, app lo chuyển trang bên trong** (`src/js/duong-dan.js`), vì phần này dùng chung với bản GitHub Pages và chạy được khi mất mạng. `goi.tsx` không cho Next ghi `history` và để trống `event.state` khi Quay lại: mã của app đọc `history.state`, **không đọc `e.state`**. Đoạn này dựa vào cách chạy bên trong của Next nên `next` ghim đúng phiên bản; nâng cấp thì chạy `npm run kiem-trang` trước.
 - **Mã của Next hỏng thì app vẫn mở:** quá 8 giây chưa có React của Next, hoặc file `/_next` lỗi, thì nạp `react-g` (React dự phòng).
 - **Không chen `<div>` vào đầu `<body>`** lúc app khởi động: Next nhận nhầm là phần của nó rồi dựng lại cả trang. Cần chen thì dùng thẻ khác (`aside`, như dải "Đang xem bản nháp") hoặc thêm vào cuối. Tiện ích trình duyệt chen vào thì `GIU_APP` trong `goi.tsx` đặt lại đúng khung app đang chạy.
@@ -94,7 +95,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/app.ts` | Kiểu của `window.App`: công thức, dữ liệu, tài khoản vẫn ở `src/js`, màn chỉ gọi |
 | `man/nen/man.tsx` | `dangKy(tên, ...)` nối vào `A.views`; `useDuLieu` (vẽ lại khi dữ liệu chung đổi), `useChan` (hỏi trước khi rời bài dở), `useNghe` (nghe bấm, rời ô nhập trên cả màn, cho mảnh còn là chuỗi HTML), `useGiuCho` (bấm lọc mà trang không nhảy), `ChanLoi` (màn vẽ hỏng thì hiện `UI_TEXT.manLoi` và nút Thử lại) |
 | `man/nen/html.tsx` | `<Html h={...}>`: mảnh chung còn trả chuỗi HTML (icon, bé, chia trang) thành phần tử React |
-| `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé, khung dùng thử module... |
+| `man/nen/chung.tsx` | Mảnh dùng chung: đầu trang, lời bé... |
 | `man/nen/ChanTrang.tsx` | Chân trang của trung tâm ở mọi trang khách, `Khung.tsx` gắn. Chữ lấy từ web `assets/data/chan-trang.json`, dự phòng `src/js/data/chan-trang.js`; docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `chan-trang-test.js` |
 | `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |

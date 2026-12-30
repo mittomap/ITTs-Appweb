@@ -51,3 +51,5 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 **Việc hay gặp** (`VIEC` trong `admin.js`): nhóm đầu của khối Đi nhanh tới ở Tổng quan, cũng là từ khóa của ô tìm. Thêm việc mới thì thêm một dòng ở đó. **Hỏi lại khi giá lệch hơn 30%:** `giaLech`, chạy trong `save()`.
 
 **Lịch sử thay đổi:** bản trước mỗi lần lưu nằm ở `itts-admin-snap` (localStorage, chỉ trên máy đó, tối đa 12 bản); nút Quay về bản trước là `backTo` trong `admin.js`.
+
+**Ẩn, mở một kỳ thi:** Thông tin kỳ thi › công tắc ở dòng của kỳ thi. Tắt thì khách, học viên, tài khoản demo không thấy, trang quản trị vẫn soạn được như thường (`A.xemDu`, `A.examOff` ở `data/toeic.js`). `dot` là số máy dùng, không hiện thành ô. TOEIC đang tắt: docs/luong/hoc-toeic.md mục Ẩn, mở lại.
