@@ -1912,4 +1912,4 @@ Anh: "hãy fit cho nó padding và kích cỡ nó khớp tỉ lệ 100% của m�
 - **Điện thoại:** form trong tài khoản hỏi từng câu, câu đã trả lời nằm trên thanh chip để bấm sửa; trả lời đủ thì sang kết quả, giá và nút đứng ở đáy màn hình.
 - **Bỏ phần chọn Mentor, Giáo viên khỏi Tư vấn.** Còn một câu và nút Xem Mentor và Giáo viên 1-1: khách tới khối đó ở Học phí, người đã đăng nhập mở Mua thêm › Mentor. Giá ở Tư vấn chỉ là giá app. Lớp Cấp tốc (khi bật) vẫn chọn được trong thẻ Tốc độ.
 - **Chữ sửa trong admin:** Trang chọn lộ trình › Chữ (`tabKn`, `tabTd`, `tabGia`, `tabCt`, `danTx`, `danBtn`, `pickLate`), Chữ giao diện (`gfNextQ`).
-- **Kiểm:** `node scripts/mot-khung-test.js` (307 màn, 5 cỡ), smoke-test tự gọi.
+- **Kiểm:** `node scripts/mot-khung-test.js` (324 màn, 5 cỡ), smoke-test tự gọi.

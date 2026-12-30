@@ -4235,3 +4235,4 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-width:360px){.mk-steps.mk-steps{flex-wrap:nowrap;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}.mk-steps .mk-step{padding-inline:6px}.mk-step>svg{display:none}.kd-the .rl-tabs{padding:2px 10px 4px}.kd-nghe.audio{padding:6px 10px}.kd-chan{padding-block:6px 8px}.kd-chan .btn{font-size:14px;padding-inline:4px}.kd-chan .kd-lui{width:40px}}
 @media (max-height:520px){.kd-chan{position:static}.audio.kd-nghe{padding:4px 12px}.kd-nghe .kd-be{display:none}.lesson .kd-nghe.kd-nghe .play{width:44px;height:44px;min-height:44px}} /* điện thoại xoay ngang: nhường chỗ cho câu hỏi */
 .tv-tien.gx-mop{text-align:left}.tv-tien.gx-mop small{text-align:left}
+.gx-mo .tv-mua .btn svg{flex:none}@media (max-width:480px){.gx-mo .tv-mua .btn svg{display:none}}

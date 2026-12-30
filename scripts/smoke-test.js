@@ -618,11 +618,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     { const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message)); await p.goto(BASE + '#/'); await p.waitForTimeout(800); /* tab mới: không vướng mục lịch sử của popup Zalo */
     const xl = await p.$('.gx-open [data-gxgoi]'); check(!!xl && /Xem gói gợi ý/.test(await xl.textContent()), `${vp.width}px khách mở lại app: vào màn mở đầu, thẻ giữ lựa chọn cũ, có nút Xem gói gợi ý`); await p.click('.gx-open [data-gxgoi]').catch(() => {}); await p.waitForTimeout(300);
     if (await p.$('.gx-res')) {
-      await p.click('.gx-steps button[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
+      await p.click('.gx-pick[data-gxstep="when"]'); await p.waitForTimeout(300); await p.click('[data-gf="when"][aria-checked="true"]'); await p.waitForTimeout(300);
       check(!!(await p.$('.gx-res')), `${vp.width}px khách: từ kết quả sửa câu 3 thì về thẳng kết quả, không bắt bấm lại các câu sau (vòng chấm 2)`);
       await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="when"][aria-checked="true"]')) && /#\/tu-van$/.test(await p.evaluate(() => App.loc.hash)), `${vp.width}px khách: Back trình duyệt lùi một câu, không thoát trang, vẫn đánh dấu lựa chọn cũ`);
       await p.goBack(); await p.waitForTimeout(300); check(!!(await p.$('.gx-res')), `${vp.width}px khách: Back lần nữa về màn kết quả`);
-      await p.click('.gx-steps button[data-gxstep="goal"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="goal"][aria-checked="true"]')), `${vp.width}px khách: bấm vạch tiến độ về câu 2, đáp án cũ còn hiện`);
+      await p.click('.gx-pick[data-gxstep="goal"]'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="goal"][aria-checked="true"]')), `${vp.width}px khách: bấm lựa chọn ở đầu kết quả về câu 2, đáp án cũ còn hiện`);
       await p.click('[data-gf="goal"][aria-checked="true"]'); await p.waitForTimeout(300); check(!!(await p.$('.gx-res')), `${vp.width}px khách: sửa câu 2 khi đã trả lời đủ thì về thẳng kết quả (vòng chấm 2)`);
       await p.click('[data-gxstep="exam"].gx-pick'); await p.waitForTimeout(300); check(!!(await p.$('[data-gf="exam"]')), `${vp.width}px khách: bấm thẻ đã chọn (kỳ thi) về đúng câu đó`);
       await p.click('[data-gf="exam"][data-gv="VSTEP"]'); await p.waitForTimeout(300); if (!(await p.$('[data-gf="goal"][data-gv="B1"]'))) { await p.click('.gx-steps button[data-gxstep="goal"], [data-gxstep="goal"].gx-pick'); await p.waitForTimeout(300); } await p.click('[data-gf="goal"][data-gv="B1"]'); await p.waitForTimeout(300);
