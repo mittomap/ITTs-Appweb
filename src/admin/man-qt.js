@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 7be109113c2fce1a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 387bbdf38faa3767 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -306,7 +306,7 @@
       const on = x.map(Number);
       return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "qtr-card", "data-tour-at": "mq-days", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("h3", { children: "Ngày trực trong tuần" }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "flex flex-wrap gap-2", role: "group", "aria-label": "Ngày trực trong tuần", children: [1, 2, 3, 4, 5, 6, 0].map((n) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "inline-flex items-center gap-1.5 px-3 py-1.75 border border-line rounded-full cursor-pointer font-semibold [&_input]:[accent-color:var(--ac,#c8102e)]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "flex flex-wrap gap-2", role: "group", "aria-label": "Ngày trực trong tuần", children: [1, 2, 3, 4, 5, 6, 0].map((n) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("label", { className: "inline-flex items-center gap-1.5 px-3 py-1.75 border border-line rounded-full cursor-pointer font-semibold [&_input]:[accent-color:#16181D]", style: on.includes(n) ? A.mauNgay(n) : void 0, children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(O, { type: "checkbox", "data-mqday": n, checked: on.includes(n) }),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: n ? "Thứ " + (n + 1) : "Chủ nhật" })
         ] }, n)) }),
