@@ -18,7 +18,7 @@ export const bam = (v: any) => bamChu(JSON.stringify(v));
 
 /* goc: mục đang có, để mở dấu gọn của bản nháp ({ _g: mã bài } = bài không sửa, '=' = cả khóa không sửa; content.js, A.draftPack) */
 /* Đề demo VSTEP, APTIS đã thay bằng đề OLMS (28/12/2026). File bỏ đề thì database không tự bỏ, nên lúc nạp từ file phải dọn đúng các mã này (napNguon ở kho.ts). Cùng danh sách với A.deCu trong src/js/content.js. TOEIC không có ở đây */
-export const DE_BO = /^(de|thi):(mock-[1-5]|mock-aptis-(a2|b1|b2|b1-2)|(reading|listening)-[1-8]|writing-[1-8]|speaking-[1-5]|(reading|listening)-olms-b[12]-[1-8]|(vp-a2|ap-(a2|b1|b2))-(core|reading|listening|writing|speaking)-\d|mix-(vstep|aptis)-(a2|b1|b2)-\d)$/;
+export const DE_BO = /^(de|thi):(mock-[1-5]|mock-aptis-(a2|b1|b2|b1-2)|(reading|listening)-[1-8]|writing-[1-8]|speaking-[1-5]|(reading|listening)-olms-b[12]-[1-8]|(vp-a2|ap-(a2|b1|b2))-(core|reading|listening|writing|speaking)-\d|mix-(vstep|aptis)-(a2|b1|b2)-\d)$|^bai:(vstep-a2:va2-\d+|vstep-b1:v\d+|vstep-b2:vb2-\d+|aptis-b1ct:abf-\d+)$/; /* bai: 29/12/2026 bài VSTEP lấy từ OLMS chuyển sang vstep-a2ft, b1ft, b2ft (chỗ cũ nay là 36 bài mã -tc-), 16 bài nháp aptis-b1ct thay bằng ab1-ct- */
 export function tach(K: Partial<Kho>, goc?: Muc): Muc {
   const M: Muc = {}, them = (u: string, v: any) => { if (u in M) throw new Error('Trùng mã: ' + u); M[u] = v; };
   const ma = (x: any, o: string) => { if (!isO(x) || typeof x.id !== 'string' || !x.id || /[:/]/.test(x.id)) throw new Error('Mục không có mã đúng: ' + o); return x.id as string; };
