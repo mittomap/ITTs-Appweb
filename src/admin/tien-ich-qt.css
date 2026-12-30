@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 64e4773fd0fa5300 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu b07b339e0134a2db */
 *,
 ::before,
 ::after {
@@ -64,9 +64,6 @@
 .top-\[calc\(100\%_\+_8px\)\] {
   top: calc(100% + 8px);
 }
-.top-\[calc\(var\(--mqbh\,88px\)_\+_8px\)\] {
-  top: calc(var(--mqbh,88px) + 8px);
-}
 .top-\[calc\(var\(--rl-top\,60px\)_\+_var\(--ghim\,0px\)_\+_4px\)\] {
   top: calc(var(--rl-top,60px) + var(--ghim,0px) + 4px);
 }
@@ -126,9 +123,6 @@
 }
 .z-6 {
   z-index: 6;
-}
-.z-15 {
-  z-index: 15;
 }
 .z-20 {
   z-index: 20;
@@ -2781,9 +2775,6 @@
 @media (max-width: 900px) {
   .max-900\:static {
     position: static;
-  }
-  .max-900\:top-2 {
-    top: calc(4px * 2);
   }
   .max-900\:mx-auto {
     margin-inline: auto;

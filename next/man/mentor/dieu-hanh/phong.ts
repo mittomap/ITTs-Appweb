@@ -20,7 +20,7 @@ export const mqZkSync = (roomId: string, cur: any) => {
 };
 export const mqGoneWarn = 30000; /* vắng bao lâu (tính từ lúc đã rời phòng) thì bật thẻ cảnh báo: bằng khoảng app học viên tự vào lại sau F5 */
 export const mqNm = (s: any) => String(s || '').replace(/\s*\(\d{3,8}\)\s*$/, ''); /* tên hiển thị trong Zoom kèm mã lượt "(8641)": chữ báo Mentor bỏ mã */
-/* Trang Điều hành buổi. Chưa vào ca: một màn gọn với nút Vào trực (app tự vào phòng trống theo thứ tự). Đang trực: thanh trên (phòng, đồng hồ lượt, kết nối, nút lượt), hàng chờ bên trái, Zoom ở giữa, hồ sơ học viên bên phải */
+/* Trang Điều hành buổi. Chưa vào ca: một màn gọn với nút Vào trực (app tự vào phòng trống theo thứ tự). Đang trực: Zoom ở đầu, dưới là thanh điều khiển (phòng, đồng hồ lượt, kết nối, nút lượt), dòng báo, Hàng chờ, ghi chú; hồ sơ học viên bên phải */
 /* Mở phòng Zoom vai chủ trì ngay trong trang (bấm Mở phòng Zoom, hoặc tự mở sau khi Vào trực) */
 export function mqZOpen(auto?: boolean) {
   const room = S.mqHostRoom,

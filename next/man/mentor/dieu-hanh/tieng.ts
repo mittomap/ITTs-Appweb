@@ -162,7 +162,7 @@ export function batDau() {
     A.mq.tabSet('phong', S.mqZ.st ? 'm' : '');
   }, 1000);
   setInterval(() => {
-    if (!S.mqRing || !document.querySelector<any>('.mqc-ring')) {
+    if (!S.mqRing || !document.querySelector<any>('.mqc-bar')) {
       if (S.mqRing) S.mqRingOff = Date.now();
       S.mqRing = null;
       return;
