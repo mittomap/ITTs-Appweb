@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 994a8380fb02bf8a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 7a43fe02e7a251a2 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -908,6 +908,10 @@
         " Xem thử tour ở trang…"
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-acts2", children: Object.entries(A.TOUR_PAGES || {}).map(([pg, P], iK) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "qtr-btn ghost sm", target: "_blank", rel: "noopener", href: PV + "?tour=" + pg + P.go(), children: P.name.replace(/ \(.*\)/, "") }, iK)) })
+    ] }) : !path.length && key === "MENTOR_TOUR" && !(Qt.W.DISPLAY || {}).mentorTour ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("p", { className: "qtr-mute", children: [
+      "Hướng dẫn trong Cổng Mentor đang tạm tắt, Mentor không thấy các bước này. Muốn mở lại, bạn vào ",
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { href: "#/co-hien-thi", children: "Cỡ hiển thị" }),
+      " và bật mục hướng dẫn của Cổng Mentor."
     ] }) : !path.length && key === "MENTOR_TOUR" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("details", { className: "qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer", children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("summary", { className: "qtr-btn ghost sm", children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.IC.ext }),
