@@ -18,7 +18,6 @@
   const goTask = () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/0';
 
   document.addEventListener('submit', (e) => { const m = e.target.dataset && e.target.dataset.hwaform; if (!m) return; e.preventDefault(); const b = e.target.querySelector('button.pri');
-    if (m === 'key') { localStorage.setItem(KEY(), e.target.querySelector('input').value.trim()); X.err = ''; X.list = null; X.busy = false; A.busyBtn(load(true), b); return; }
     const x = X.list.find((y) => y.id === X.cur), D = X.d; if (!x) return; X.fe = '';
     const sc = String(D.sc).trim().replace(',', '.'); if (sc === '' ? !D.again : !(+sc >= 0 && +sc <= D.max)) { X.fe = sc === '' ? 'Nhập điểm, hoặc bật "Cho học viên sửa và nộp lại".' : 'Điểm phải từ 0 đến ' + H.num(D.max) + '.'; return redraw(); }
     if (D.again && !String(D.note || '').trim()) { X.fe = 'Viết nhận xét để học viên biết cần sửa gì.'; return redraw(); }
