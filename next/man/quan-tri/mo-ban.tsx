@@ -132,20 +132,6 @@ export function page() {
           ))}
         </details>
       </section>
-      <section className="qtr-card">
-        <div className="mt-top">
-          <b>Nhãn OLMS và Demo</b>
-          <label className="qtr-sw">
-            <O type="checkbox" data-mb="ng" checked={!!Mo.ng()} />
-            <i />
-            <span>{Mo.ng() ? 'Đang bật' : 'Đang tắt'}</span>
-          </label>
-        </div>
-        <p className="qtr-help">
-          Để đội mình kiểm nội dung. Nhãn OLMS là bài app đã so và giống OLMS. Nhãn Demo là bài tự soạn, bài chưa giống OLMS, hoặc bài bạn đã sửa tay trong
-          trang quản trị. App tự ẩn nhãn khi bạn bật Đang bán thật.
-        </p>
-      </section>
       <section className="qtr-card flush">
         <div className="qtr-ch">
           <h2>Phải xong trước khi bán</h2>

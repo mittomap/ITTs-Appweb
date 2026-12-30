@@ -61,7 +61,7 @@
     'vstep-b1ct': {
       name: 'VSTEP chặng A2-B1 cấp tốc – 12 bài', from: 'A1+/A2', to: 'B1',
       who: 'Trình độ A1+ đến A2, làm Đề 50 ở Bài 1 đạt từ 3.0; cần chứng chỉ B1 sớm để tốt nghiệp, xét tuyển hoặc công việc. Nếu dưới 3.0, bạn nên học chặng A1-A2 trước.',
-      focus: ['Tuần 1 dựng khung: thi đầu vào Đề 50, luận nêu ý kiến, Nói Part 1', 'Tuần 2 đủ 4 kỹ năng: thư Task 1, Nghe Part 1–2, luận 2 dạng', 'Tuần 3 chiến thuật và thi thử lần 1', 'Tuần 4 nước rút: chữa lỗi Viết, luyện Nói đủ 3 phần, thi thử lần 2', 'Viết, Nói: viết, ghi âm rồi tự chấm theo tiêu chí và bài mẫu'],
+      focus: ['Bài 1–3, dựng khung: thi đầu vào Đề 50, luận nêu ý kiến, Nói Part 1', 'Bài 4–6, đủ 4 kỹ năng: thư Task 1, Nghe Part 1–2, luận 2 dạng', 'Bài 7–9, chiến thuật và thi thử lần 1', 'Bài 10–12, nước rút: chữa lỗi Viết, luyện Nói đủ 3 phần, thi thử lần 2', 'Viết, Nói: viết, ghi âm rồi tự chấm theo tiêu chí và bài mẫu'],
       can: ['Viết thư Task 1 và luận 4 đoạn 3 dạng theo khung', 'Nói đủ 3 phần theo khung', 'Nghe theo từ khóa, tránh bẫy', 'Đọc đúng chiến thuật, phân bổ 60 phút, không bỏ trống câu', 'Trung bình 4 kỹ năng từ 4.0'],
       booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
       checks: [['Bài 1', 'Thi đầu vào Đề 50'], ['Bài 9', 'Thi thử Đề 01 đủ 4 kỹ năng'], ['Bài 12', 'Thi thử Đề 02 đủ 4 kỹ năng']],
@@ -71,7 +71,7 @@
     'vstep-b2ct': {
       name: 'VSTEP chặng B1-B2 cấp tốc – 15 bài', from: 'B1', to: 'B2',
       who: 'Đã có nền B1 khá: làm Đề 49 ở Bài 1 đạt trung bình từ 5.0, không kỹ năng nào dưới 4.0, hoặc điểm thi VSTEP từ 5.0. Cần chứng chỉ B2 sớm để tốt nghiệp, học sau đại học hoặc công việc. Nếu đầu vào mới 4.0–4.5, bạn nên học tốc độ bình thường hoặc nhanh. Nếu dưới 4.0, bạn nên học chặng A2-B1.',
-      focus: ['Tuần 1 định vị và khung Viết: thi đầu vào Đề 49, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2', 'Tuần 2 câu bậc 4 Nghe, Đọc: paraphrase, câu chi tiết, ý chính; luận thảo luận, ưu nhược điểm; ý định, thái độ ở Nghe Part 2–3', 'Tuần 3 lập luận: thư trang trọng, bán trang trọng; Đọc suy luận, thái độ tác giả; Nói Part 3 và câu hỏi phản biện', 'Tuần 4 thi thử và chữa theo lỗi: thi thử lần 1; luận vấn đề – giải pháp, nguyên nhân – kết quả; câu bậc 5, quản lý thời gian', 'Tuần 5 nước rút: ngữ pháp, từ vựng nâng điểm Viết, Nói; thi thử Nói, Viết; thi thử lần 2', 'Viết, Nói: viết, ghi âm rồi tự chấm theo tiêu chí và bài mẫu'],
+      focus: ['Bài 1–3, định vị và khung Viết: thi đầu vào Đề 49, đặt mục tiêu, luận nêu ý kiến bản B2, Nói Part 1–2', 'Bài 4–6, câu bậc 4 Nghe, Đọc: paraphrase, câu chi tiết, ý chính; luận thảo luận, ưu nhược điểm; ý định, thái độ ở Nghe Part 2–3', 'Bài 7–9, lập luận: thư trang trọng, bán trang trọng; Đọc suy luận, thái độ tác giả; Nói Part 3 và câu hỏi phản biện', 'Bài 10–12, thi thử và chữa theo lỗi: thi thử lần 1; luận vấn đề – giải pháp, nguyên nhân – kết quả; câu bậc 5, quản lý thời gian', 'Bài 13–15, nước rút: ngữ pháp, từ vựng nâng điểm Viết, Nói; thi thử Nói, Viết; thi thử lần 2', 'Viết, Nói: viết, ghi âm rồi tự chấm theo tiêu chí và bài mẫu'],
       can: ['Viết bài luận 250–300 từ cho 5 dạng đề, luận điểm rõ, thân bài có giải thích và ví dụ, câu phức và từ nối đa dạng', 'Viết thư trang trọng, bán trang trọng đúng giọng văn', 'Nói Part 1 có lý do, ví dụ, so sánh; Part 2 chọn và bác bỏ phương án; Part 3 phát triển chủ đề và trả lời phản biện', 'Làm chắc câu bậc 3 và lấy thêm câu bậc 4 (paraphrase, suy luận, thái độ, ý định) ở Nghe Part 2–3 và Đọc bài 2–3'],
       booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
       checks: [['Bài 1', 'Thi đầu vào Đề 49'], ['Bài 10', 'Thi thử Đề 46 đủ 4 kỹ năng'], ['Bài 14', 'Thi thử Nói, Viết Đề 48'], ['Bài 15', 'Thi thử Đề 47 đủ 4 kỹ năng']],
@@ -80,7 +80,7 @@
     'vstep-a2ct': {
       name: 'VSTEP chặng A1-A2 cấp tốc – 12 bài', from: 'A1', to: 'A2',
       who: 'Bạn đã học tiếng Anh nhưng nền A1–A2 còn hổng và cần lên chặng B1 sớm. Nếu mới bắt đầu, bạn nên học Pre-VSTEP tốc độ bình thường.',
-      focus: ['Tuần 1: thi đầu vào Đề 01, thì hiện tại, số, giờ, khả năng', 'Tuần 2: đại từ, sở thích, quá khứ đơn, nhà cửa, đồ ăn; Đề 02 và Đề 03', 'Tuần 3: so sánh, kế hoạch, trải nghiệm; Đề 04, thi thử Đề 05 và chữa trọn đề', 'Tuần 4: Nghe, Đọc, Viết, Nói chuyên sâu với Đề 06 và Đề 07; Mini Test cuối chặng'],
+      focus: ['Bài 1–3: thi đầu vào Đề 01, thì hiện tại, số, giờ, khả năng', 'Bài 4–6: đại từ, sở thích, quá khứ đơn, nhà cửa, đồ ăn; Đề 02 và Đề 03', 'Bài 7–9: so sánh, kế hoạch, trải nghiệm; Đề 04, thi thử Đề 05 và chữa trọn đề', 'Bài 10–12: Nghe, Đọc, Viết, Nói chuyên sâu với Đề 06 và Đề 07; Mini Test cuối chặng'],
       can: ['Dùng đúng ngữ pháp A1–A2 trong câu nói, câu viết', 'Nghe và điền đúng số, giờ, giá, địa điểm', 'Đọc hiểu biển báo, thông báo, đoạn văn ngắn', 'Viết câu từ cụm từ cho sẵn, tin nhắn, thư ngắn', 'Nói đủ 4 phần của đề VSTEP.2'],
       booksHead: 'Bài học soạn theo', books: 'Tài liệu VSTEP của The Tutors, đề luyện do trung tâm tự soạn. Bài đã có sẵn trong app, bạn không cần mua sách.',
       checks: [['Bài 1', 'Thi đầu vào Đề 01'], ['Bài 9', 'Thi thử Đề 05 đủ 4 kỹ năng'], ['Bài 12', 'Mini Test cuối chặng']],

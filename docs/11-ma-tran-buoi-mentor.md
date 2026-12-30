@@ -1,6 +1,6 @@
 # Ma trận trạng thái buổi Mentor (hai phía)
 
-> Nguồn chung cho mọi chữ, màu, chấm, nút, đồng hồ, thông báo của buổi Mentor qua Zoom: **Cổng Mentor › Điều hành buổi** (`src/admin/admin.js`, phần `mentorq`) và **app học viên › Hỏi Mentor** (`src/js/views/mentor.js`, `src/js/mentorq.js`), máy chủ `scripts/apps-script/mentor.gs`.
+> Nguồn chung cho mọi chữ, màu, chấm, nút, đồng hồ, thông báo của buổi Mentor qua Zoom: **Cổng Mentor › Điều hành buổi** (`next/man/mentor/dieu-hanh/`) và **app học viên › Hỏi Mentor** (`next/man/mentor/`, `next/man/hoi-mentor/`), máy chủ `scripts/apps-script/mentor.gs`.
 > Anh yêu cầu 17/12/2026: một bảng trạng thái duy nhất, mọi chỗ đọc từ đó, F5 bên nào cũng dựng lại đúng. Đổi hành vi nào thì sửa bảng này trong cùng lần đẩy. Bảng "trạng thái × sự kiện" của thông báo: docs/10 mục 24.
 
 ## 1. Nguồn trạng thái (ai quyết định cái gì)
@@ -103,3 +103,14 @@ Mỗi bước so **chữ thanh lượt, đồng hồ (lệch ≤ 3 giây), chấ
 | – | Lỗi JavaScript | không có ở hai trang |
 
 Chưa mô phỏng được (kiểm tay với Zoom thật, docs/04): học viên dùng app Zoom trên điện thoại (tên không khớp mã lượt), tên nút camera của bản Zoom SDK đang dùng, mạng chậm thật của Apps Script (máy chủ giả trả lời sau 120 ms).
+
+## Quyền vào phòng do máy chủ kiểm (30/12/2026, khi đã bật Đang bán thật)
+
+| Tình huống | Học viên thấy | Máy chủ làm |
+|---|---|---|
+| Chưa mua gói, bấm Xếp hàng | Tài khoản này chưa có gói Mentor hoặc đã dùng hết ngày | Không cho vào hàng chờ |
+| Gói theo ngày, vào phòng lần đầu trong ngày | Vào phòng, còn lại bớt một ngày | Tự ghi ngày đã dùng |
+| Vào lại, xếp hàng lại trong cùng ngày | Vào bình thường | Không trừ thêm |
+| Một tài khoản mở hai máy cùng xếp hàng | Hai máy cùng một chỗ | Mỗi tài khoản một chỗ |
+| Đơn bị mở lại sau lúc xếp hàng | Báo chưa có gói | Không cấp vé Zoom |
+| Hỏi thử miễn phí hết lượt | Bạn đã dùng hết câu hỏi thử | Đếm theo tài khoản, đổi máy vẫn đếm |

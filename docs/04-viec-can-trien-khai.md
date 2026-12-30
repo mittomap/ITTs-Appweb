@@ -24,7 +24,7 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 4 | Chốt giá | admin › Bán hàng › Bảng giá (giá 1 tháng mỗi kỳ thi, mức giảm mỗi tháng thêm, mức giảm tối đa, Early bird). |
 | 5 | Giáo viên soát đề do AI soạn | 4 đề Tổng hợp TOEIC, đề thi thử TOEIC số 1, 9 bài TOEIC bé giảng (cả giọng đọc trong video). |
 | 5b | Khóa bớt bài học mẫu TOEIC | 9 bài TOEIC đang đặt `free: '1'` (ai cũng học được) để anh xem. Trước khi bán: trang soạn bài, ô Ai được học, chỉ để Bài 1 mở. |
-| 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. |
+| 6 | Mở admin › Tổng quan › **Sẵn sàng mở bán**, làm hết dòng đỏ rồi bật Đang bán thật | Từ lúc bật, trang quản trị app đăng nhập bằng **mật khẩu máy chủ** (`MENTOR_KEY`), `admin / 12345` hết dùng. Máy bật phải có sẵn mật khẩu đúng. Xuất bản xong, mở lại trang này và xem dòng **Máy chủ kiểm gói Mentor** đã đạt: từ lúc đó tài khoản không có gói thì không xếp hàng gặp Mentor được, kể cả tài khoản mẫu của đội ngũ (cần thử thì cấp ngày Mentor ở Đơn chuyển khoản). |
 | 6b | Chặn dò mật khẩu, hạn của mật khẩu tạm trên bản Next.js | Chờ phương án của anh (28/12/2026). |
 | 7 | Phân người: ai xem đơn chuyển khoản, ai giữ Zalo, khung giờ nào | App chưa nhắn tin khi có đơn mới (docs/14 mục 5). Có giờ rồi thì ghi vào chữ "trong giờ làm việc" ở trang chuyển khoản (`coWait`). |
 | 8 | Quyết cách báo đơn mới tới điện thoại nhân viên | Đề xuất: bot Telegram gọi từ `order.gs`, không tốn tiền. Cần anh tạo bot và đồng ý. |
@@ -37,10 +37,8 @@ App chưa mở bán (22/12/2026). Việc nào chỉ cần làm trước khi bán
 | 8d | Vận hành Học 1 kèm 1 (29/12/2026) | App, web chỉ giới thiệu, báo giá, soạn tin Zalo. Tư vấn viên phải: nhận tiền, xếp lịch, ghi số buổi đã học vào Google Sheet của trung tâm, tra Sheet để mỗi người chỉ mua gói thử một lần. Cần có file Sheet mẫu và người phụ trách trước khi mở bán. |
 | 8d2 | **Chính sách đã đăng mà app còn làm tay** (28/12/2026) | Đã có: tối đa 3 thiết bị, ô đồng ý, hợp đồng, nút Đổi, bảo lưu, dừng gói. Còn: (1) hai máy trong 3 thiết bị học cùng lúc chưa chặn, mới là quy định; (2) bảo lưu, đổi gói, tặng thêm khi chưa đạt mục tiêu: nhân viên làm bằng Cấp khóa, chưa có nút tạm dừng hay thu hồi gói; (3) tạm khóa tài khoản vi phạm: chưa có nút; (4) nhắc trước khi gói từ 3 tháng hết hạn 7 ngày làm việc: app hiện Sắp hết hạn, chưa gửi tin tự động. |
 | 8d3 | ĐÃ LÀM 28/12/2026: không bán riêng Mentor | Chưa có gói app còn hạn thì chỉ mua được App kèm Mentor; Mentor mua thêm không dài hơn gói app; buổi còn dư khi app hết hạn thì gia hạn app là dùng tiếp. Hôm nay chỉ chặn ở giao diện: máy chủ nhận đơn (`order.gs`, bản PostgreSQL) chưa kiểm lại, phải thêm trước khi mở bán. Mentor đang lưu theo tài khoản, chưa tách theo cấp: mua Mentor lúc học TOEIC thì hỏi được cả VSTEP, APTIS. Muốn tách thì `S.mentor` cần thêm trường cấp. |
-| 8h | ĐÃ LÀM 23/12/2026: cấp ngày Mentor cho người học 1-1 | Admin › Đơn chuyển khoản › Cấp khóa, ngày Mentor. Từ 28/12/2026 gói 1 kèm 1 không kèm ngày Mentor, chỗ cấp giữ để đền bù, học bổng. |
 | 8f | **Mở lại cho Google hiện web** (cùng ngày công khai web, sau khi xong dòng 8c) | Web giới thiệu đang chặn Google tới lúc mở bán (anh chốt 23/12/2026). Quản trị web › Cài đặt › Liên kết và form › Hiện trên Google: bật, rồi Xuất bản. Sau đó gửi lại sitemap (GitHub repo web › Actions › workflow Google, việc `gui-sitemap`), vào Search Console xin lập chỉ mục bốn trang chính. Google hiện lại sau vài ngày tới vài tuần, nên bật sớm nếu cần khách tìm thấy ngay. |
 | 8g | **Mở lại cho Google hiện app** (cùng lúc với 8f) | App đang chặn Google (23/12/2026; anh nhắc lại 28/12/2026 khi app lên `app.thetutors.edu.vn`). Vào trang quản trị ở **app.thetutors.edu.vn** › Tổng quan › Sẵn sàng mở bán › Hiện trên Google: bật, rồi Xuất bản. Không phải build lại. Kiểm: mở `/robots.txt` thấy dòng `Sitemap:`, `/hoc-thu/` không còn `noindex`. Sau đó thêm `app.thetutors.edu.vn` vào Google Search Console, gửi `sitemap.xml`. Lúc bật Đang bán thật, admin hỏi mở luôn; bấm Để sau thì Tổng quan còn thẻ nhắc. Hiện chỉ 14 trang khách mở được lên Google: docs/luong/lien-ket-web.md. |
-| 8h | **Ẩn nhãn OLMS, Demo** | Nhãn để đội mình kiểm nội dung (24/12/2026). Bật Đang bán thật thì app tự ẩn; muốn ẩn sớm hơn thì tắt ở admin › Sẵn sàng mở bán, rồi xuất bản. |
 | 9 | Tắt token dùng thử của Cổng Mentor | Admin › Mentor › Tài khoản. |
 | 10 | Triển khai lại Apps Script có `order.gs` mới | Vòng chấm 1 (22/12/2026) thêm hành động `said` (học viên báo đã chuyển). Chưa triển khai thì admin › Đơn chuyển khoản ghi mọi đơn là "Mới mở mã QR". Cách triển khai: docs/03 mục Đơn chuyển khoản QR. |
 | 11 | Ghi giờ xác nhận đơn thật | Thẻ đơn chờ đang nói "thường trong ngày làm việc" (UI_TEXT `ordWaitSub`, `coSaid`). Chốt khung giờ nhân viên (dòng 7) rồi sửa câu này trong admin cho đúng. |
@@ -70,13 +68,13 @@ Anh dặn 28/12/2026: "nhớ lưu lại chỗ này để khi có đủ khung ch�
 |---|---|---|---|---|---|
 | VSTEP | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
-| VSTEP | A1 lên A2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | A1 lên A2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | VSTEP | A2 lên B1 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | A2 lên B1 | Nhanh | Đủ 27 bài | 27 | 108 |
-| VSTEP | A2 lên B1 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | A2 lên B1 | Cấp tốc | Đủ 12 bài | 12 | 60 |
 | VSTEP | B1 lên B2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | VSTEP | B1 lên B2 | Nhanh | Đủ 30 bài | 30 | 120 |
-| VSTEP | B1 lên B2 | Cấp tốc | Chưa có chương trình | 16 (tạm) | 32 (tạm) |
+| VSTEP | B1 lên B2 | Cấp tốc | Đủ 15 bài | 15 | 75 |
 | APTIS | A1 lên A2 | Bình thường | Đủ 36 bài | 36 | 108 |
 | APTIS | A1 lên A2 | Nhanh | Đủ 24 bài | 24 | 96 |
 | APTIS | A1 lên A2 | Cấp tốc | Đủ 12 bài | 12 | 60 |
@@ -262,7 +260,7 @@ Còn phải làm:
 - Rớt kết nối: bản chạy thử dựa vào nhịp trang (Mentor 40 giây, học viên báo `here`). Bản chính thức nên dùng webhook Zoom (participant_joined/left) làm nguồn chính, nhịp trang làm dự phòng.
 - Thẻ Hôm nay ở Điều hành buổi (16/12/2026) lấy các lượt đã xong trong ngày của phòng đang trực từ `list` + `hist` mà máy chủ trả về. Bản chính thức: máy chủ trả đủ lượt trong ngày của chính Mentor đó (kể cả khi đổi phòng giữa ca), và cho Mentor sửa ghi chú lượt cũ có kiểm quyền (chỉ người đã gặp hoặc quản trị).
 
-- **Ẩn ô gợi ý ứng dụng của Zoom (17/12/2026):** nhận theo câu chữ (tiếng Việt, tiếng Anh). Zoom đổi câu ở bản SDK mới thì sửa `TIP_RX` trong `src/js/mentorq.js`.
+- **Ẩn ô gợi ý ứng dụng của Zoom (17/12/2026):** nhận theo câu chữ (tiếng Việt, tiếng Anh). Zoom đổi câu ở bản SDK mới thì sửa `TIP_RX` trong `next/man/mentor/zoom.ts`.
 - **Cài đặt Mentor đã lưu:** `callSecs` đổi mặc định 30 giây; nếu admin › Cài đặt Mentor đã lưu số khác thì số đã lưu vẫn được dùng.
 
 - **Video nổi góc màn khi cuộn (17/12/2026):** mới kiểm bằng Zoom giả lập. Khi có Zoom thật, thử trong lúc khung đang nổi: bảng Người tham gia › Thừa nhận, Trò chuyện, Cài đặt của Zoom có bị thu nhỏ hay bị cắt không (khung nổi dùng `transform:scale` + `overflow:hidden`); nếu bị, tự cho khung về chỗ cũ khi mở bảng. Nút trên thanh công cụ Zoom trong khung nổi nhỏ, trên điện thoại nên bấm khung để về rồi mới thao tác.

@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { A, chu, type Topic } from '../nen/app';
-import { AnhKho, DauTrang, Icon, KhungModule, NhanKho, TocDoDoc } from '../nen/chung';
+import { AnhKho, DauTrang, Icon, KhungModule, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -93,7 +93,6 @@ function DanhSach() {
               </div>
               <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
                 <h3>{t.name}</h3>
-                <NhanKho k="VTOPICS" x={t} />
                 <div className="flex items-center gap-3 mt-auto pt-3.5 text-14 text-mute font-semibold">
                   <span className="flex-1 h-1.5 rounded-full bg-redT overflow-hidden [&_i]:block [&_i]:h-full [&_i]:bg-red [&_i]:rounded-full">
                     <i style={{ width: Math.round((n / N) * 100) + '%' }} />
@@ -150,7 +149,6 @@ function MotTopic({ t }: { t: Topic }) {
         ten={
           <>
             {t.name + ' '}
-            <NhanKho k="VTOPICS" x={t} />
           </>
         }
         phu={`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}${t.words.length} từ · Đã lưu ${n}/${t.words.length} vào sổ tay`}

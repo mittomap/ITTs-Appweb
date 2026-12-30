@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { Html } from '../nen/html';
 import { A, Chon, chuoi, Muc, rong } from './nen';
 import { pageForm, qtFields } from './soan-cau';
 import { head } from './soan-khoa';
@@ -239,12 +238,6 @@ export function practiceMain() {
                     {t.title || t.id}
                     <small>
                       {chuoi`${t.blocks ? chuoi`${t.blocks.length} phần` : t.qs ? chuoi`${t.qs.length} câu` : t.stages ? chuoi`${t.stages.length} phần` : 'Bài viết'} · ${t.blocks ? 'khoảng ' : ''}${t.mins || 0} phút`}
-                      {A.nguonDe ? (
-                        <>
-                          {' '}
-                          <Html h={A.nguonDe(t.id)} />
-                        </>
-                      ) : null}
                     </small>
                   </span>
                   {e ? <i className="st-e">{e}</i> : null}
@@ -350,12 +343,6 @@ export function mockMain() {
                       {T.title || T.id}
                       <small>
                         {T.secs ? chuoi`${(T.level || 'A2') + ' · ' + T.secs.length} kỹ năng` : chuoi`4 kỹ năng · ${St.mockCount(T)} câu trắc nghiệm`}
-                        {A.nguonDe ? (
-                          <>
-                            {' '}
-                            <Html h={A.nguonDe(T.id)} />
-                          </>
-                        ) : null}
                       </small>
                     </span>
                     {e ? <i className="st-e">{e}</i> : null}

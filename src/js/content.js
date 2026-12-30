@@ -43,10 +43,6 @@
   const BGOC = window.ITTS_ADMIN ? A.CONTENT_DEFAULTS : { VSTEP_SESSIONS: A.VSTEP_SESSIONS, COURSE_SESSIONS: Object.assign({}, A.COURSE_SESSIONS), VTOPICS: A.VTOPICS, CHEP: A.CHEP, MOCKS: A.MOCKS };
   const goiL = (L, B) => { if (!isA(L) || !isA(B)) return L; const M = {}; B.forEach((s) => { M[s.id] = JSON.stringify(s); }); const r = L.map((s) => (isO(s) && M[s.id] && M[s.id] === JSON.stringify(s) ? { _g: s.id } : s)); return r.length === B.length && r.every((s, i) => s._g && s._g === B[i].id) ? '=' : r; };
   const moL = (L, B) => { if (L === '=') return B; if (!isA(L) || !L.some((s) => isO(s) && s._g)) return L; const r = L.map((s) => (isO(s) && s._g ? (B || []).find((b) => b.id === s._g) : s)).filter(Boolean); if (B && B.__stub) { Object.defineProperty(r, '__stub', { value: true }); Object.defineProperty(r, '__goi', { value: L }); } return r; };
-  /* Buổi này đã sửa trong admin (bản xuất bản hoặc bản nháp) so với nội dung gốc: nhãn OLMS / Demo (nguon.js) dựa vào đây */
-  A.baiSuaTay = (cid, s) => { const G = BGOC || {}, B = cid === (A.MAIN_COURSE || 'vstep-b1ft') ? G.VSTEP_SESSIONS : (G.COURSE_SESSIONS || {})[cid], g = (B || []).find((b) => b.id === s.id); return g !== s && (!g || JSON.stringify(g) !== JSON.stringify(s)); };
-  /* Topic, bài chép này còn giống bản OLMS (chưa sửa trong admin) */
-  A.khoGoc = (k, x) => { const g = ((BGOC || {})[k] || []).find((b) => b.id === x.id); return !!g && (g === x || JSON.stringify(g) === JSON.stringify(x)); };
   const quaBuoi = (f) => (d) => { if (!isO(d)) return d; const o = Object.assign({}, d), G = BGOC || {};
     if ('VSTEP_SESSIONS' in o) o.VSTEP_SESSIONS = f(o.VSTEP_SESSIONS, G.VSTEP_SESSIONS);
     GON.forEach((k) => { if (k in o) o[k] = f(o[k], G[k]); }); /* topic, bài chép, đề thi thử: cũng chỉ cất mục đã sửa */
@@ -108,6 +104,9 @@
     if (/^(COURSES|COURSE_INFO|SYLLABUS)$/.test(k) && v && POL) { const CT = ['vstep-b1ct', 'vstep-b2ct'];
       if (k === 'COURSES' && isA(v)) v = v.map((c) => { const d = c && CT.includes(c.id) && c.speed == null && POL.find((y) => y && y.id === c.id); if (!d) return c; const o = Object.assign({}, c, { speed: d.speed, hours: d.hours }); if (+c.mins === 120 || c.mins == null) o.mins = d.mins; ['way', 'short'].forEach((r) => { if (/giáo viên/i.test(c[r] || '')) o[r] = d[r]; }); return o; });
       else if (isO(v)) CT.forEach((id) => { const x = v[id]; if (x && POL[id] && (k === 'COURSE_INFO' ? x.booksHead === 'Tài liệu trung tâm + OLMS' : /thi Nói thử 1-1 với giáo viên|Thi Nói thử 1-1 và chữa Viết cá nhân/.test(JSON.stringify(x)))) v = Object.assign({}, v, { [id]: clone(POL[id]) }); }); }
+    /* 30/12/2026: VSTEP Cấp tốc thôi nói theo tuần (vênh với ô Thời lượng tính theo giờ học mỗi ngày). Bản đã lưu còn câu cũ thì đổi, chữ tự viết thì giữ */
+    if (k === 'COURSES' && isA(v)) v = v.map((c) => (c && /^vstep-(a2|b1|b2)ct$/.test(c.id) && /, học 3 bài mỗi tuần thì xong trong \d tuần/.test(c.short || '') ? Object.assign({}, c, { short: c.short.replace(/, học 3 bài mỗi tuần thì xong trong \d tuần/, '') }) : c));
+    if (k === 'COURSE_INFO' && isO(v) && POL) ['vstep-a2ct', 'vstep-b1ct', 'vstep-b2ct'].forEach((id) => { const x = v[id]; if (x && isA(x.focus) && POL[id] && /^Tuần 1( |:)/.test(x.focus[0] || '')) v = Object.assign({}, v, { [id]: Object.assign({}, x, { focus: clone(POL[id].focus) }) }); });
     /* 30/12/2026: VSTEP Nhanh lên 4 giờ một bài. Bản đã lưu còn 120 phút và chưa có ô hours thì lấy số mới; số đã tự nhập thì giữ */
     if (k === 'COURSES' && isA(v) && isA(POL)) v = v.map((c) => { const d = c && /^vstep-(a2|b1|b2)ft$/.test(c.id) && +c.mins === 120 && c.hours == null && POL.find((y) => y && y.id === c.id); return d ? Object.assign({}, c, { mins: d.mins, hours: d.hours }) : c; });
     if (k === 'GOAL' && isO(v) && isA(v.classes) && (+mv || 0) < 2) v = Object.assign({}, v, { classes: v.classes.filter((x) => !(x && ((x.cid === 'vstep-b1ct' && +x.fee === 2990000) || (x.cid === 'vstep-b2ct' && +x.fee === 3490000)))) });

@@ -335,7 +335,7 @@
   /* Chặng chưa học: đúng chương trình mà lộ trình đã chọn (A.goalLegs), không có thì cùng tốc độ với chỗ đang học. Người theo Nhanh không bị hiện chặng sau ở Bình thường (30/12/2026) */
   const cungNhip = (g) => { const cua = (x) => A.gocChang(x) === g, leg = A.goalLegs(g.exam).L.find(cua); if (leg) return leg.id; const m = A.findCourse(A.myCourse()), x = m && m.exam === g.exam && m.altOf && A.COURSES.find((x) => x.owned && x.altOf && cua(x) && A.speedOf(x) === A.speedOf(m) && A.courseHasLessons(x)); return x ? x.id : ''; };
   const motTocDo = (c) => { const v0 = A.startOf ? A.startOf(c.exam) : '', v = (A.startThay && A.startThay(v0)) || v0, g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : (A.startThay && A.startThay(g.id)) /* chặng gốc chưa có bài: mục của tốc độ đang học được */ || cungNhip(g) || (A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id); return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
-  const kyTD = () => { const K = A.xepKy(A.examList()); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam)); }; /* kỳ thi còn hạn trước */
+  const kyTD = () => { const K = A.xepKy(A.examList()), hang = (c) => (A.pathOf(c.exam) || []).indexOf(c.altOf || c.id); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam) || hang(a) - hang(b)); }; /* kỳ thi còn hạn trước, trong kỳ thi thì từ chặng thấp lên */
   /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
   A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl };
 })(window.App);

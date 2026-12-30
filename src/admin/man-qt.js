@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 9f7bce42abca84ce */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ea4957f4645383d0 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5341,17 +5341,6 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
           ] }, x.k))
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "qtr-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "mt-top", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("b", { children: "Nhãn OLMS và Demo" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("label", { className: "qtr-sw", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(O, { type: "checkbox", "data-mb": "ng", checked: !!Mo.ng() }),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("i", {}),
-            /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("span", { children: Mo.ng() ? "Đang bật" : "Đang tắt" })
-          ] })
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("p", { className: "qtr-help", children: "Để đội mình kiểm nội dung. Nhãn OLMS là bài app đã so và giống OLMS. Nhãn Demo là bài tự soạn, bài chưa giống OLMS, hoặc bài bạn đã sửa tay trong trang quản trị. App tự ẩn nhãn khi bạn bật Đang bán thật." })
-      ] }),
       /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("section", { className: "qtr-card flush", children: [
         /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "qtr-ch", children: [
           /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("h2", { children: "Phải xong trước khi bán" }),
@@ -5382,11 +5371,10 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
 
   // man/quan-tri/soan.tsx
   var import_react15 = __toESM(require_react());
-  var import_html18 = __toESM(require_html());
+  var import_html16 = __toESM(require_html());
 
   // man/quan-tri/soan-de.tsx
   var import_react14 = __toESM(require_react());
-  var import_html17 = __toESM(require_html());
 
   // man/quan-tri/soan-cau.tsx
   var import_react13 = __toESM(require_react());
@@ -6545,9 +6533,6 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     return out;
   }
 
-  // man/quan-tri/soan-khoa.tsx
-  var import_html16 = __toESM(require_html());
-
   // man/quan-tri/soan-bai.tsx
   var import_jsx_runtime19 = __toESM(require_jsx_runtime());
   var rid = () => Math.random().toString(36).slice(2, 9);
@@ -6768,13 +6753,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
                     /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { children: has ? ss[i].no : row2[0] }),
                     /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("span", { children: [
                       (has ? ss[i].title : row2[1]) || "Bài mới",
-                      /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("small", { children: [
-                        has ? chuoi`${ss[i].parts.reduce((t, p) => t + p.pages.length, 0)} hoạt động` : "Chưa có nội dung",
-                        has && A.nguonBai ? /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)(import_jsx_runtime20.Fragment, { children: [
-                          " ",
-                          /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html16.Html, { h: A.nguonBai(r.cid, ss[i]) })
-                        ] }) : null
-                      ] })
+                      /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("small", { children: has ? chuoi`${ss[i].parts.reduce((t, p) => t + p.pages.length, 0)} hoạt động` : "Chưa có nội dung" })
                     ] }),
                     e ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("i", { className: "st-e", children: e }) : null
                   ]
@@ -7208,13 +7187,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: t.level || "" }),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { children: [
                   t.title || t.id,
-                  /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { children: [
-                    chuoi`${t.blocks ? chuoi`${t.blocks.length} phần` : t.qs ? chuoi`${t.qs.length} câu` : t.stages ? chuoi`${t.stages.length} phần` : "Bài viết"} · ${t.blocks ? "khoảng " : ""}${t.mins || 0} phút`,
-                    A.nguonDe ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
-                      " ",
-                      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_html17.Html, { h: A.nguonDe(t.id) })
-                    ] }) : null
-                  ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: chuoi`${t.blocks ? chuoi`${t.blocks.length} phần` : t.qs ? chuoi`${t.qs.length} câu` : t.stages ? chuoi`${t.stages.length} phần` : "Bài viết"} · ${t.blocks ? "khoảng " : ""}${t.mins || 0} phút` })
                 ] }),
                 e ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("i", { className: "st-e", children: e }) : null
               ] }, iK);
@@ -7301,13 +7274,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("b", { children: T2.no || i + 1 }),
                 /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("span", { children: [
                   T2.title || T2.id,
-                  /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("small", { children: [
-                    T2.secs ? chuoi`${(T2.level || "A2") + " · " + T2.secs.length} kỹ năng` : chuoi`4 kỹ năng · ${St.mockCount(T2)} câu trắc nghiệm`,
-                    A.nguonDe ? /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)(import_jsx_runtime21.Fragment, { children: [
-                      " ",
-                      /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_html17.Html, { h: A.nguonDe(T2.id) })
-                    ] }) : null
-                  ] })
+                  /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("small", { children: T2.secs ? chuoi`${(T2.level || "A2") + " · " + T2.secs.length} kỹ năng` : chuoi`4 kỹ năng · ${St.mockCount(T2)} câu trắc nghiệm` })
                 ] }),
                 e ? /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("i", { className: "st-e", children: e }) : null
               ] }, iK);
@@ -8224,7 +8191,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
         " Xem trước"
       ] }) : null,
       /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("a", { className: "st-btn pri", "data-tour-at": "st-publish", href: "#/xuat-ban", children: "Xuất bản" }),
-      A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_html18.Html, { h: A.admTourBtn(true) }) : null
+      A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_html16.Html, { h: A.admTourBtn(true) }) : null
     ] });
   }
   function XemTruoc() {
@@ -8330,7 +8297,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
                   }
                 )
               ] }) : null,
-              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Mieng, { ten: "ghim", ve: () => A.rpPin ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_html18.Html, { h: A.rpPin() }) : null }),
+              /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(Mieng, { ten: "ghim", ve: () => A.rpPin ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(import_html16.Html, { h: A.rpPin() }) : null }),
               r.area === "khoa-hoc" ? courseMain() : r.area === "luyen-tap" ? practiceMain() : mockMain()
             ] }, A.loc.hash) }),
             xem ? /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_react15.Fragment, { children: [

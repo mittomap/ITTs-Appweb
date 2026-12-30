@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 9f7bce42abca84ce */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu ea4957f4645383d0 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -262,7 +262,6 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16", children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("h3", { children: t8.name }),
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.NhanKho, { k: "VTOPICS", x: t8 }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "flex items-center gap-3 mt-auto pt-3.5 text-14 text-mute font-semibold", children: [
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "flex-1 h-1.5 rounded-full bg-redT overflow-hidden [&_i]:block [&_i]:h-full [&_i]:bg-red [&_i]:rounded-full", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("i", { style: { width: Math.round(n / N * 100) + "%" } }) }),
               /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { children: `${n}/${N}` })
@@ -302,10 +301,7 @@
         import_chung2.DauTrang,
         {
           dau: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.AnhKho, { u: t8.img, w: 256, cls: "vt-hd" }),
-          ten: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
-            t8.name + " ",
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.NhanKho, { k: "VTOPICS", x: t8 })
-          ] }),
+          ten: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_jsx_runtime2.Fragment, { children: t8.name + " " }),
           phu: `${t8.level ? "Trình độ " + t8.level + " · " : ""}${t8.words.length} từ · Đã lưu ${n}/${t8.words.length} vào sổ tay`,
           ben: /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.TocDoDoc, {}),
@@ -1106,13 +1102,10 @@
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { children: x.title }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("small", { children: tenLoai(x) }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "nc-foot", children: [
-          xong ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: t("ncDo", { a: xong, b: n }) }) : dang ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: (0, import_app5.chu)("ncDang", "Đang làm") }) : b ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "tag t-grn", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.Icon, { ve: "check", s: 12 }),
-            t("ncBest", { n: b.acc })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-gray", children: `${n} câu` }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.NhanKho, { k: "CHEP", x })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "nc-foot", children: xong ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: t("ncDo", { a: xong, b: n }) }) : dang ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-amb", children: (0, import_app5.chu)("ncDang", "Đang làm") }) : b ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("span", { className: "tag t-grn", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.Icon, { ve: "check", s: 12 }),
+          t("ncBest", { n: b.acc })
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "tag t-gray", children: `${n} câu` }) })
       ] })
     ] });
   }
@@ -1249,10 +1242,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("section", { className: "card pad nc-main", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "row nc-top", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "eyebrow", children: [
-              tenLoai(x) + " ",
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_chung5.NhanKho, { k: "CHEP", x })
-            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "eyebrow", children: tenLoai(x) + " " }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h2", { className: "nc-t", children: x.title })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
@@ -3610,8 +3600,6 @@
           ta ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("p", { title: ta, children: ta }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "tc-facts flex flex-wrap mt-auto pt-2.5 text-13 font-semibold text-ink2 [&_span:has(+.tag)]:mr-2", children: [
             so2.filter(Boolean).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { children: x }, i)),
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html14.Html, { h: import_app18.A.nguonDe ? import_app18.A.nguonDe(id) : "" }),
-            " ",
             xem2 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("a", { className: "ml-auto text-ink underline [text-underline-offset:3px]", href: xem2, children: import_app18.A.uiTx("tcView") }) : null
           ] }),
           khoa && tam ? /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("p", { className: "g-lock-l flex items-center gap-1.5 mx-0 mt-auto mb-0 pt-2 text-[13.5px] font-semibold text-mute [&_svg]:flex-none", children: [
@@ -9492,7 +9480,7 @@
           tour: "mq-main",
           mood: "think",
           ten: T("hanTitle", { n: R.left }),
-          phu: import_app46.A.units().length ? T("hanText", { han: import_app46.A.MENTOR_VALID }) : T("hanText0"),
+          phu: import_app46.A.units().length ? T(R.thang ? "hanTextM" : "hanText", { han: import_app46.A.MENTOR_VALID }) : T("hanText0"),
           nut: import_app46.A.units().length ? /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("button", { className: "btn b-r", "data-shop": "app", children: T("hanBtn") }) : /* @__PURE__ */ (0, import_jsx_runtime40.jsx)("a", { className: "btn b-r", href: "#/chon-lo-trinh", children: T("hanBtn0") })
         }
       );
@@ -9898,7 +9886,7 @@
     ), luat = (k) => String(import_app48.A.rule(k) || "").replace(/\{khoa\}/g, ten).replace(/\{kythi\}/g, c ? c.exam : "").replace(/\{ngay\}/g, goi && goi.end ? import_app48.A.fmtDate(goi.end) : "").replace(/\{n\}/g, String(Math.max(0, import_app48.A.rule("trialSes"))));
     return /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(The4, { ten: luat(het ? "lockExpTitle" : khac ? "lockPartTitle" : "lockNoneTitle"), phu: luat(het ? "lockExpText" : khac ? "lockPartText" : "lockNoneText"), children: [
       het ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("button", { className: "btn b-r", "data-checkout": goi && goi.cid || khoa, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung52.IcMua, { s: 18, zalo: false }),
+        /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung52.IcMua, { s: 18, hoi: false }),
         " " + luat("lockExpBtn")
       ] }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("a", { className: "btn b-r", href: import_app48.A.url.goal(c && c.exam), children: luat("lockNoneBtn") }),
       /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(VeChang, { khoa })
@@ -12636,8 +12624,7 @@
             day ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(import_jsx_runtime49.Fragment, { children: [
               " ",
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("em", { className: "now-pill", children: "Đang học" })
-            ] }) : null,
-            import_app56.A.nguonBai ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html34.Html, { h: " " + import_app56.A.nguonBai(M.CID, s) }) : null
+            ] }) : null
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "t", children: s.title }),
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "m", children: s.parts.length + " phần" + (M.khoa.mins ? "" : ` · ${s.mins} phút`) }),
@@ -12657,7 +12644,7 @@
     return r ? t7("ownStage", { chang: r }) + (x ? " " + x : "") : import_app56.A.courseName(c);
   };
   function DongChang({ M, c, trong }) {
-    const { CID } = M, nay = c.id === import_app56.A.gocChang(M.khoa).id, mo2 = nay ? M.moNay : M.moChang.has(c.id), khach2 = !!(import_app56.A.auth && import_app56.A.auth.guest), O4 = import_app56.A.tocDoCua(c, CID), hocDuoc = (x) => !!x && (x.id === CID || import_app56.A.courseHasLessons(x) && import_app56.A.courseAccess(x.id) === "on"), dangHoc = !khach2 && import_app56.A.examCur ? import_app56.A.examCur(c.exam) : null, theoId = dangHoc ? dangHoc.id : void 0, co = O4.map((o2) => o2.c).filter(hocDuoc), theo = (nay ? M.khoa : co.slice().sort((a, b) => import_app56.A.courseDoneN(b) - import_app56.A.courseDoneN(a))[0]) || c, xem2 = co.find((x) => x.id === M.xemTocDo[c.id]) || theo, day = xem2.id === CID, phu = [mo2 || !theo.altOf ? "" : import_app56.A.tenTocDo(import_app56.A.speedOf(theo)), nay && !mo2 ? t7("ckAt", { n: M.S.no }) : import_app56.A.courseDoneTx(theo)].filter(Boolean).join(" · "), bai = mo2 && !day ? import_app56.A.sessionsOf(xem2.id) : [];
+    const { CID } = M, nay = c.id === import_app56.A.gocChang(M.khoa).id, mo2 = nay ? M.moNay : M.moChang.has(c.id), khach2 = !!(import_app56.A.auth && import_app56.A.auth.guest), O4 = import_app56.A.tocDoCua(c, CID), hocDuoc = (x) => !!x && (x.id === CID || import_app56.A.courseHasLessons(x) && import_app56.A.courseAccess(x.id) === "on"), dangHoc = !khach2 && import_app56.A.examCur ? import_app56.A.examCur(c.exam) : null, theoId = dangHoc ? dangHoc.id : void 0, co = O4.map((o2) => o2.c).filter(hocDuoc), theo = (nay ? M.khoa : co.slice().sort((a, b) => import_app56.A.courseDoneN(b) - import_app56.A.courseDoneN(a))[0]) || c, xem2 = co.find((x) => x.id === M.xemTocDo[c.id]) || theo, day = xem2.id === CID, phu = [mo2 || !theo.altOf ? "" : import_app56.A.tenTocDo(import_app56.A.speedOf(theo)), nay && !mo2 ? t7("ckAt", { n: M.S.no }) : import_app56.A.courseDoneTx(mo2 ? xem2 : theo)].filter(Boolean).join(" · "), bai = mo2 && !day ? import_app56.A.sessionsOf(xem2.id) : [];
     return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("section", { className: "stg" + (mo2 ? " mo" : "") + (nay ? " on" : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
         "button",
@@ -12671,10 +12658,7 @@
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html34.Html, { h: import_app56.A.oChang(theo, nay) }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { className: "flex-1 min-w-0", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("b", { children: [
-                tenChang(c),
-                import_app56.A.nguonChang ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html34.Html, { h: " " + import_app56.A.nguonChang(theo) }) : null
-              ] }),
+              /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("b", { children: tenChang(c) }),
               /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("small", { children: phu })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { className: "chev", children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(MuiXuong, { s: 16 }) })
@@ -12701,10 +12685,7 @@
           const xong = import_app56.A.sessionStats(s).done;
           return import_app56.A.sessionUnlocked(i, bai) ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("a", { className: xong ? "xong" : "", href: import_app56.A.url.lesson(s.id), children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("i", { children: xong ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_chung59.Icon, { ve: "check", s: 15 }) : s.no }),
-            /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("span", { children: [
-              s.title,
-              import_app56.A.nguonBai ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html34.Html, { h: " " + import_app56.A.nguonBai(xem2.id, s) }) : null
-            ] })
+            /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: s.title })
           ] }, s.id) : /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("button", { type: "button", className: "cho", "data-stgs": `${xem2.id}:${i}`, onClick: () => M.sangChang(xem2, i, tenChang(xem2)), children: [
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("i", { children: s.no }),
             /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: s.title }),
@@ -13157,7 +13138,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("h3", { className: "afi-t", children: tx("claimTitle", chuTrongMau(g)) }),
       L.length ? /* @__PURE__ */ (0, import_jsx_runtime51.jsxs)(import_jsx_runtime51.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime51.jsx)(ConTra, { L }),
-        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("button", { className: "btn b-r", "data-afi": "pay", onClick: M.thanhToan, children: tx("payBtn") })
+        /* @__PURE__ */ (0, import_jsx_runtime51.jsx)("button", { className: "btn b-r", "data-afi": "pay", onClick: M.thanhToan, children: import_app59.A.muaOn() ? tx("payBtn") : import_app59.A.uiTx("tvBtn") })
       ] }) : null
     ] });
   }

@@ -814,7 +814,6 @@ export interface AppCu {
   CHEP: BaiNghe[];
   khoSo(k: 'VTOPICS' | 'CHEP'): number;
   anhNho(u: string, w: number): string;
-  nguonKho?: (k: 'VTOPICS' | 'CHEP', x: Topic | BaiNghe) => string;
   vtopic(id: string): Topic | undefined;
   vocabList(): ChuTu[];
   copyTexts(): BaiChep[];
@@ -860,8 +859,6 @@ export interface AppCu {
   guestMore(n: number, dv: string, attr?: string, ky?: string, trong?: boolean): string;
   guestLockLine(mua: number, ky: string): string;
   notesBtns?: (s: Bai, cls: string) => string;
-  nguonBai?: (khoa: string, s: Bai) => string;
-  nguonChang?: (c: KhoaHoc) => string;
   hw?: {
     onNav?: () => void; /* kết quả chấm về: mục lục màn học vẽ lại mục cuối bài */
     name(s: Bai): string;
@@ -1297,7 +1294,6 @@ export interface AppCu {
   testDone(loai: string, id: string): boolean;
   testKinds(k: string[]): string;
   testBest(d: number): string;
-  nguonDe?: (id: string) => string;
   practiceDraft(T: DeLuyen): { n: number; tot: number } | null;
   mixState(T: DeLuyen): { n: number; tot: number; on: boolean };
   mixPart(T: DeLuyen, i: number): DeLuyen;

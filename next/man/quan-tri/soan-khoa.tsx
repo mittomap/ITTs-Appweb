@@ -1,4 +1,3 @@
-import { Html } from '../nen/html';
 import { A, chuoi, O } from './nen';
 import { taiLieu } from './soan-bai';
 import { pageForm } from './soan-cau';
@@ -226,12 +225,6 @@ export function courseMain() {
                     {(has ? ss[i].title : row[1]) || 'Bài mới'}
                     <small>
                       {has ? chuoi`${ss[i].parts.reduce((t?: any, p?: any) => t + p.pages.length, 0)} hoạt động` : 'Chưa có nội dung'}
-                      {has && A.nguonBai ? (
-                        <>
-                          {' '}
-                          <Html h={A.nguonBai(r.cid, ss[i])} />
-                        </>
-                      ) : null}
                     </small>
                   </span>
                   {e ? <i className="st-e">{e}</i> : null}

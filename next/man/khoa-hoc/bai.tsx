@@ -11,19 +11,8 @@ const phutCoDinh = (c?: KhoaHoc) => !!(c && +(c.mins || 0)); /* khóa ghi cố �
 /* i: thứ tự trong S; moKhoa: bấm bài chưa tới lượt */
 export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKhoa: (i: number) => void }) {
   const cid = A.courseOfSession(s.id),
-    c = A.findCourse(cid),
-    nguon = A.nguonBai ? A.nguonBai(cid, s) : ''; /* nhãn OLMS / Demo cho đội kiểm nội dung (nguon.js) */
-  const so = (
-    <>
-      {'Bài ' + s.no}
-      {nguon ? (
-        <>
-          {' '}
-          <Html h={nguon} />
-        </>
-      ) : null}
-    </>
-  );
+    c = A.findCourse(cid);
+  const so = 'Bài ' + s.no;
   /* Bài chưa mở theo gói (khách, tài khoản chưa mua, khóa hết hạn): ổ khóa chung (login.js), bấm là sang đơn mua khóa */
   if (!A.sessionOpen(cid, s.id))
     return (
@@ -82,10 +71,9 @@ export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKh
       </span>
       <div className="tx">
         <span className="k">
-          {nguon ? so : null}
-          {(nguon ? '' : 'Bài ' + s.no) + (phutCoDinh(c) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`) + ' · ' + (s.parts.length ? s.parts.length + ' phần' : st.total + ' hoạt động')}
+          {so + (phutCoDinh(c) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`) + ' · ' + (s.parts.length ? s.parts.length + ' phần' : st.total + ' hoạt động')}
         </span>
-        {keTiep ? <span className="tag t-red sess-now ml-2 self-start">{t('sesNext')}</span> : null}
+        {keTiep ? <span className="tag t-red sess-now self-start">{t('sesNext')}</span> : null}
         <b>{s.title}</b>
         <small>
           {(s.focus || []).map((f, k) => (
