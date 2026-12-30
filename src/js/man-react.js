@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d1d2a06040f78b96 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7262860c68fd837c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2074,7 +2074,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-paces mt-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { id: "gl-pt", children: gon3 ? X2.paceT1 : X2.paceT }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { role: "radiogroup", "aria-labelledby": "gl-pt", className: HE.cot.can ? "" : "mot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_70px_76px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_64px_70px] max-389:gap-x-1.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_66px_86px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_60px_84px] max-389:gap-x-1.5 max-389:pl-2.5 max-389:pr-2.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", {}),
           HE.cot.can ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: HE.cot.can }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: HE.cot.lau })
@@ -4945,7 +4945,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "text-15 leading-[1.5] text-ink2 max-w-[600px] m-0", children: U("gxFeeS", "Trả một lần, hết hạn không tự trừ tiền.") })
         ] }) }),
         /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-feeg grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr] gx-feeg2", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-card", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-card max-900:flex max-900:flex-col", children: [
             XS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-3", children: [
               /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: U("gExamQ", "Bạn thi gì?") }),
               /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(
@@ -4968,7 +4968,7 @@
                 /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("b", { children: A.money(P1.price) }),
                 " " + U("moOne", "cho 1 tháng")
               ] }) : null,
-              tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(HocPhiGom, { ex }),
+              tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("div", { className: "max-900:order-1 max-900:mt-4 max-900:pt-4 max-900:[border-top:1px_solid_var(--line)]", children: /* @__PURE__ */ (0, import_jsx_runtime25.jsx)(HocPhiGom, { ex }) }),
               cuaBan,
               /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: (tu ? "" : "mt-3 pt-3 [border-top:1px_solid_var(--line)] ") + "gx-ask1 flex flex-col gap-2.5 [&>p]:m-0 [&>p]:text-[14.5px] [&>p]:text-ink2", children: [
                 daTuVan || !tuVan || tu ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("p", { children: [

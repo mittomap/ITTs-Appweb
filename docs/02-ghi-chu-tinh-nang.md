@@ -1655,7 +1655,7 @@ Anh dặn: khung tư vấn giúp khách chọn số tháng và phần mua thêm 
 - **Không có Học thử** ở tư vấn, giỏ hàng, thanh toán của khách. Nút chính luôn là "Mua N tháng", Zalo là nút nhẹ. Người đang có gói đủ dùng thì nút chính là "Học theo lộ trình này".
 - **Coi như mọi chặng đã đủ ba tốc độ.** Tốc độ chưa có chương trình thật tính bằng số tạm: `GOAL.paceTam` (Nhanh 67%, Cấp tốc 44% số bài bản Bình thường), hàm `A.goalTam`. Khi chưa bán, tư vấn không hiện chữ báo chưa đủ bài. Danh sách phải đắp vào: docs/04 mục "Khung chương trình còn thiếu".
 - **Chưa trả lời đủ câu thì không có cột kết quả** (30/12/2026, bỏ thẻ "Lộ trình của bạn hiện ở đây"): form rộng cả khung, câu hỏi chia hai cột (`.gl-cho` ở app, `.planner.cho` ở web), cuối form nhắc còn thiếu câu nào (`waitNow`, `waitGoal`, `waitBoth`; web `askNow`). Đủ rồi thì form về bên trái, kết quả hiện bên phải. Điện thoại: chỉ có form.
-- **Bảng ba tốc độ** (`A.goalHead`, `so`): mỗi tốc độ cần học mấy giờ mỗi ngày (cột Ít nhất mỗi ngày) và học đúng số giờ đang chọn thì bao lâu xong (cột Xong sau), theo số giờ tối thiểu của tốc độ đó. Khách chọn tốc độ nào cũng được.
+- **Bảng ba tốc độ** (`A.goalHead`, `so`): mỗi tốc độ cần học mấy giờ mỗi ngày (cột Ít nhất mỗi ngày) và học đúng số giờ đang chọn thì bao lâu xong (cột "Học 1 giờ 30, xong sau", chữ `cotLauH`). Cả ba hàng cùng tính theo số giờ đang chọn, ghi ở đầu cột, nên đổi tốc độ mà giữ nguyên số giờ thì số của từng hàng không đổi (30/12/2026). Khách chọn tốc độ nào cũng được.
 - **App khuyên tốc độ kỹ nhất mà vừa giờ học.** Chỉ Cấp tốc mới vừa nhưng còn trên 8 tuần (`advRushWeeks`) và thêm tới 30 phút mỗi ngày là theo được bản kỹ hơn thì khuyên bản kỹ hơn (`kyHon`).
 - **Đang học dở:** trừ bài, đề đã làm. Học từ 33% trở lên (`GOAL.dkNhieu`) thì giữ tốc độ đang học, dưới mức đó thì được khuyên bản kỹ hơn nếu còn đủ thời gian.
 - **Giờ học không đủ tới ngày thi:** học đủ số giờ cần mỗi ngày (tới 4 giờ 30, `GOAL.mHpdMax`), hoặc giữ giờ học và đăng ký học 1-1 để giáo viên chọn lọc lại chương trình, hoặc dời ngày thi.
@@ -1917,6 +1917,7 @@ Anh yêu cầu đưa Phòng Mentor lên vị trí đầu, các phần còn lại
 - Mục chọn thêm Mentor: chưa tích thì chưa hiện thanh số ngày.
 - Thẻ Mentor và Giáo viên 1-1: câu giới thiệu đứng cùng hàng tiêu đề, số buổi nên học đứng cạnh tên chủ đề, các ô chủ đề thấp hơn. Web dùng cùng cách bày.
 - Đo: `node scripts/can-doi-test.js the-gia`. Luật: docs/10 mục 66 luật 9.
+- Điện thoại (dưới 900px): chưa tư vấn thì "Học phí gồm" xuống cuối thẻ, sau các nút (`HocPhi.tsx`); đang có thanh số tháng thì giá và nút chính bám đáy màn, trên thanh menu, cùng khối `.tv-mua` với kết quả Tư vấn (`.gx-feeg2 .tv-mua` ở `app.css`). `can-doi-test.js the-gia` đo cả máy 390x664 và 360x580.
 
 ## Tư vấn lộ trình vừa một khung hình (30/12/2026)
 
