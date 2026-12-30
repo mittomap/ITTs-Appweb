@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 0f5b7e5b7c098cbe */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu 92bb5190e44df810 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -165,7 +165,7 @@
     (0, import_man2.useDuLieu)();
     const [loc2, setLoc] = (0, import_react.useState)(locNho), [tim2, setTim] = (0, import_react.useState)(timNho), giu = (0, import_man2.useGiuCho)(), luu = new Set(import_app2.A.VTOPICS.flatMap((x) => x.words.map((w) => w[0])).filter((w) => so()[w])).size, q = tim2.trim().toLowerCase(), khop = (t8) => t8.name.toLowerCase().includes(q) || t8.words.some((w) => w[0].toLowerCase().startsWith(q) || q.length > 1 && w[5].toLowerCase().includes(q)), ds = import_app2.A.VTOPICS.map((t8, i) => ({ t: t8, i })).filter(({ t: t8 }) => (loc2 === "all" || t8.level === loc2) && (!q || khop(t8)));
     if (q) ds.sort((a, b) => Number(b.t.name.toLowerCase().includes(q)) - Number(a.t.name.toLowerCase().includes(q)));
-    const P = import_app2.A.pager("vtopics", ds, { per: 12, key: loc2 + q });
+    const luoi = (0, import_man2.useLuoi)(), P = import_app2.A.pager("vtopics", ds, { per: luoi.per, key: loc2 + q, don: "pgkChuDe" });
     return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "stack vt", children: [
       /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
         import_chung2.DauTrang,
@@ -198,7 +198,7 @@
           }
         )
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3", "data-pgl": "vtopics", children: P.rows.map(({ t: t8 }) => {
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3", "data-pgl": "vtopics", ref: luoi.ref, children: P.rows.map(({ t: t8 }) => {
         const n = t8.words.filter((w) => so()[w[0]]).length, N = t8.words.length;
         return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("a", { className: "vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]", href: "#/module/tu-vung/" + t8.id, children: [
           /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "relative aspect-[400/190] overflow-hidden bg-soft", children: [
@@ -465,7 +465,7 @@
   }
   function DanhSach2({ L, khoa, danhDau }) {
     (0, import_man3.useDuLieu)();
-    const P = import_app3.A.pager("vocab", L, { per: import_app3.A.pagerPer() * 2, key: khoa }), T2 = thuoc();
+    const P = import_app3.A.pager("vocab", L, { per: import_app3.A.pagerPer() * 2, key: khoa, don: "pgkTu" }), T2 = thuoc();
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "card p-0 overflow-hidden", "data-pgl": "vocab", children: P.rows.map((v) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "v-row flex items-center gap-3.5 px-4.5 py-3 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] max-640:px-3.5 max-640:py-3 max-640:gap-2.5" + (T2[v.w] ? " known" : ""), children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "v-say", "data-say": v.w, "aria-label": "Nghe " + v.w, onClick: () => import_app3.A.tts.play(v.w), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "ear", s: 18 }) }),
@@ -944,7 +944,7 @@
   ];
   var tenLoai = (x) => x.nhom === "talk" ? (0, import_app5.chu)("ncTalk", "Giao tiếp") + (x.canh ? " · " + x.canh : "") : (0, import_app5.chu)("ncStory", "Câu chuyện");
   function DanhSach4() {
-    const ve3 = (0, import_man5.useDuLieu)(), giu = (0, import_man5.useGiuCho)(), q = tim.trim().toLowerCase(), L = import_app5.A.CHEP.filter((x) => (loc === "all" || x.nhom === loc) && (!q || (x.title + " " + x.canh).toLowerCase().includes(q))), P = import_app5.A.pager("chep", L, { per: 12, key: loc + q }), H2 = Object.entries(o("copyHist")).filter(([k]) => import_app5.A.CHEP.some((x) => "dict:" + x.id === k)), luot2 = H2.flatMap(([, h]) => h);
+    const ve3 = (0, import_man5.useDuLieu)(), giu = (0, import_man5.useGiuCho)(), q = tim.trim().toLowerCase(), L = import_app5.A.CHEP.filter((x) => (loc === "all" || x.nhom === loc) && (!q || (x.title + " " + x.canh).toLowerCase().includes(q))), luoi = (0, import_man5.useLuoi)(), P = import_app5.A.pager("chep", L, { per: luoi.per, key: loc + q, don: "pgkBai" }), H2 = Object.entries(o("copyHist")).filter(([k]) => import_app5.A.CHEP.some((x) => "dict:" + x.id === k)), luot2 = H2.flatMap(([, h]) => h);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
         import_chung5.DauTrang,
@@ -995,7 +995,7 @@
           }
         )
       ] }),
-      L.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3 nc-grid", "data-pgl": "chep", children: P.rows.map((x) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheBai2, { x }, x.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { className: "card pad empty", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "muted", children: t("ncNone", { q: tim.trim() }) }) }),
+      L.length ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3 nc-grid", "data-pgl": "chep", ref: luoi.ref, children: P.rows.map((x) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheBai2, { x }, x.id)) }) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("section", { className: "card pad empty", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("p", { className: "muted", children: t("ncNone", { q: tim.trim() }) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(import_html4.Html, { h: P.html })
     ] });
   }
@@ -2049,7 +2049,7 @@
     ] });
   }
   function LichSu({ ds }) {
-    const PT = import_app10.A.pager("tests", ds);
+    const PT = import_app10.A.pager("tests", ds, { don: "pgkLuot" });
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "card pad stack pg-sec gap-3", children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("div", { className: "row", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h3", { className: "pg-h3", children: "Lịch sử luyện tập & thi thử" }) }),
       ds.length ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
@@ -6541,7 +6541,7 @@
     if (f.src !== "all" && !des.some((s) => s[0] === f.src)) f.src = "all";
     const trongDe = all.filter((r) => f.src === "all" || r.src === f.src), con = trongDe.filter((r) => r.st === "open"), pool = f.st === "done" ? trongDe.filter((r) => r.st !== "open") : con, sks = [...new Set(pool.map((r) => r.sk).filter((x) => !!x))];
     if (f.sk !== "all" && !sks.includes(f.sk)) f.sk = "all";
-    const hien = pool.filter((r) => f.sk === "all" || r.sk === f.sk), loc2 = [f.ex, f.src, f.st, f.sk].join("|"), PW = import_app32.A.pager("wb-" + b, hien, { key: loc2 });
+    const hien = pool.filter((r) => f.sk === "all" || r.sk === f.sk), loc2 = [f.ex, f.src, f.st, f.sk].join("|"), PW = import_app32.A.pager("wb-" + b, hien, { key: loc2, don: "pgkCau" });
     const dat = (o2) => {
       const moi2 = { ...f, ...o2 };
       sessionStorage.setItem("itts-wb-" + b, JSON.stringify(moi2));
@@ -9677,9 +9677,7 @@
     const tong = gap.reduce((t8, e) => t8 + (+(e.used || 0) || 0), 0), trang2 = import_app45.A.pager("mq-hist", ds, {
       per: Math.max(3, C().histPer || 5),
       key: loc2,
-      prev: T("hPrev"),
-      next: T("hNext"),
-      pageT: T("hPage")
+      don: "pgkMuc"
     });
     let cu = "";
     return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("section", { className: "stack", "data-tour-at": "mq-asks", children: [

@@ -404,7 +404,7 @@ function SoCauSaiDe({ b }: { b: So }) {
   if (f.sk !== 'all' && !sks.includes(f.sk)) f.sk = 'all';
   const hien = pool.filter((r) => f.sk === 'all' || r.sk === f.sk),
     loc = [f.ex, f.src, f.st, f.sk].join('|'),
-    PW = A.pager('wb-' + b, hien, { key: loc });
+    PW = A.pager('wb-' + b, hien, { key: loc, don: 'pgkCau' });
 
   const dat = (o: Partial<Loc>) => {
     const moi = { ...f, ...o };

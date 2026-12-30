@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 0f5b7e5b7c098cbe */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 92bb5190e44df810 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -279,6 +279,7 @@
     useChan: () => useChan,
     useDuLieu: () => useDuLieu,
     useGiuCho: () => useGiuCho,
+    useLuoi: () => useLuoi,
     useNghe: () => useNghe,
     veLai: () => veLai
   });
@@ -380,6 +381,18 @@
   }
   function useGiuCho() {
     return (0, import_react3.useCallback)((nut, doi2) => A.giuCho(nut, () => (0, import_react_dom.flushSync)(doi2)), []);
+  }
+  function useLuoi() {
+    const ref = (0, import_react3.useRef)(null), [cot, datCot] = (0, import_react3.useState)(4);
+    const dem = () => {
+      if (ref.current) datCot(getComputedStyle(ref.current).gridTemplateColumns.split(" ").length);
+    };
+    (0, import_react3.useLayoutEffect)(dem);
+    (0, import_react3.useLayoutEffect)(() => {
+      addEventListener("resize", dem);
+      return () => removeEventListener("resize", dem);
+    }, []);
+    return { ref, per: cot * Math.ceil(A.pagerLuoi() / cot) };
   }
   var veLai = (nut) => A.giuCho(nut, () => A.rerenderView());
   var di = (khoa) => {

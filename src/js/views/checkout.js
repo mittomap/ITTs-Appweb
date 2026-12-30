@@ -477,9 +477,9 @@
     { const M = A.mentor(), U = M.unl, mau = (x, end, ten, gia) => rows.push({ at: x.at, what: ten || x.name, pkg: '', paid: gia == null ? +x.price || 0 : gia, code: '', end, wait: '', st: state(end, 7), id: '', sample: true });
       M.buys.filter((x) => x.demo).forEach((x) => mau(x, A.mentorEnd(x.at, A.MENTOR_VALID))); if (U && U.demo) { const hai = U.tuan && U.months ? U.tuan : 0 /* tuần và tháng: hai lần mua nối tiếp */; mau(U, hai ? A.mentorEnd(U.at, 1) : M.uEnd, hai ? A.mentorPk('mm:1').name : '', hai ? U.price - hai : null); if (hai) mau(U, M.uEnd, A.mentorPk('mw:1').name, hai); } }
     rows.sort((p, q) => q.at - p.at);
-    /* Chia trang theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
+    /* Xem thêm theo đơn (đơn nhiều mục là một nhóm dòng gộp ô ngày mua), không cắt đôi một đơn */
     const G = []; rows.forEach((r) => { if (r.span || !r.id || !G.length) G.push([r]); else G[G.length - 1].push(r); });
-    const PO = A.pager('orders', G, { rangeT: (A.UI_TEXT || {}).pgRangeOrders || 'Đơn {a}–{b} trong {n}' }), shownRows = PO.rows.flat();
+    const PO = A.pager('orders', G, { don: 'pgkDon' }), shownRows = PO.rows.flat();
     /* Chưa mua gì: thẻ Tài khoản phía trên đã nói và có nút Chọn lộ trình, ở đây chỉ còn chỗ nhập mã */
     if (!rows.length) return A.afi && A.afi.cfg().on !== false ? `<section class="card pad row" id="lich-su-mua"><h2 style="font-size:18px">${esc(A.uiTx('ohCodeT'))}</h2><a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a></section>` : '';
     return `<section class="card pad stack" id="lich-su-mua"><div class="row"><h2 style="font-size:18px">Lịch sử mua</h2><span class="row" style="gap:8px">${A.afi && A.afi.cfg().on !== false ? `<a class="btn btn-sm b-o" href="${A.url.afi()}">${esc(A.afi.tx('profLink'))}</a>` : ''}${A.hien('muaThem') ? `<a class="btn btn-sm b-o" href="${A.url.goal ? A.url.goal(A.startExam()) : A.url.courses()}">Chọn lộ trình</a>` : '' /* hết hạn, chưa mua: thẻ Tài khoản phía trên đã có nút */}</span></div>
