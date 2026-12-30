@@ -8,11 +8,11 @@ Mã nguồn demo cho **app học tiếng Anh The Tutors** (slogan: *You deserve 
 
 ## Chạy thử
 
-Mở `index.html` (bản đóng gói, tải nhanh) hoặc `dev.html` (nạp từng file nguồn, tiện sửa lỗi) bằng trình duyệt, hoặc chạy một máy chủ tĩnh. Sau khi sửa code trong `src/`, chạy `./scripts/build.sh` (cần Node) để đóng gói lại vào `dist/app-<V>.js` / `dist/app-<V>.css` (tên file mang số phiên bản để không dính bộ nhớ đệm) và tạo số phiên bản mới. Khi mở app, nếu `version.json` trên máy chủ mới hơn trang đang chạy thì app tự tải lại một lần:
+Trang html không nằm trong git: vừa kéo về thì chạy `node scripts/khung.js` để dựng, rồi mở `index.html` (bản đóng gói, tải nhanh) hoặc `dev.html` (nạp từng file nguồn, tiện sửa lỗi) qua máy chủ bên dưới. Sau khi sửa code trong `src/`, chạy `./scripts/build.sh` (cần Node) để đóng gói lại vào `dist/app-<V>.js` / `dist/app-<V>.css` (tên file mang số phiên bản để không dính bộ nhớ đệm) và tạo số phiên bản mới. Khi mở app, nếu `version.json` trên máy chủ mới hơn trang đang chạy thì app tự tải lại một lần:
 
 ```bash
-python3 -m http.server 8000
-# mở http://localhost:8000
+python3 scripts/may-chu.py
+# mở http://localhost:8765
 ```
 
 Có thể đăng lên GitHub Pages (Settings › Pages › Deploy from branch) để chia sẻ bản demo.
@@ -66,8 +66,8 @@ Theo handout "Buổi 1 - All about you": mỗi buổi có 5 phần **Vocabulary 
 ## Cấu trúc mã
 
 ```
-index.html               Bản đóng gói, nạp dist/hv-<V>.js + dist/app-<V>.css, phần còn lại tải sau từ dist/hoc, sau, de, bai-<khóa> (docs/03 mục 3) (sinh bởi scripts/build.sh)
-dev.html                 Khung trang nạp từng file nguồn trong src/
+index.html               SINH RA (scripts/khung.js), không vào git. Bản đóng gói, nạp dist/hv-<V>.js + dist/app-<V>.css, phần còn lại tải sau từ dist/hoc, sau, de, bai-<khóa> (docs/03 mục 3) (sinh bởi scripts/build.sh)
+dev.html                 SINH RA (scripts/khung.js). Khung trang nạp từng file nguồn trong src/
 src/css/app.css          CSS viết tay của thành phần dùng chung (màu #E11D2A / #1E9E57, font Lexend)
 src/css/tailwind.css     Màu, cỡ, mốc màn hình của Tailwind; lớp ghi thẳng trong mã giao diện (docs/17-tailwind.md)
 src/js/util.js           Tiện ích, icon, linh vật, đọc to

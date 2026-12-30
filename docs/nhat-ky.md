@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 30/12/2026
 
+- [app][web] **Rà bản đồ tri thức và liên kết trong docs** (Team academic yêu cầu): sửa các chỗ còn tả kiểu cũ (kiến trúc hai bản, html không còn trong git, VSTEP Cấp tốc đã đủ bài, database phiên bản 18 đã chạy thật, Mentor theo tuần đã tắt); `so-do-test.js` hai repo bắt thêm link chết và "docs/NN mục X" trỏ tới mục không còn.
 - [app] Menu trái: bỏ mục Tất cả module, bấm Module khác là vào trang Module và mở các mục con. docs/02.
 - [app] **Đồng bộ lên app.thetutors.edu.vn** (Team academic yêu cầu): database tự chuyển bài VSTEP sang mã khóa mới, thêm bài mới, dọn 103 mục cũ, cùng 88 bài APTIS sót từ các lần nạp trước (làm APTIS Bình thường hiện 60 bài thay vì 36). docs/04 mục 14a, 14g.
 - [app] **Làm các đề xuất sau audit 18 chặng** (Team academic chọn): APTIS đủ 3, 4, 5 giờ mỗi bài; bài should, must, have to ở APTIS A1→A2; nhãn Học trước ở 6 khóa Cấp tốc; khoảng 290 bài mẫu Nói viết dài đủ giờ thi; cân độ dài lựa chọn 2.039 câu; đổi chỗ đề thi thử ở VSTEP A2→B1 Cấp tốc; thu lại một file nghe; vẽ hình cho 6 bộ thẻ. docs/02 mục cuối, docs/06, docs/10 mục 65.

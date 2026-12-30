@@ -1,6 +1,9 @@
 # Biên bản bàn giao
 
 **Ngày lập:** 11/12/2026
+
+> Bản ghi tại ngày lập, giữ để đối chiếu. Mục 3 đến 7 KHÔNG tả app hiện nay (đã có máy chủ, đăng nhập, database, nội dung thật). Hiện trạng: [00](00-so-do-tri-thuc.md), [luong/next-postgres.md](luong/next-postgres.md).
+
 **Dự án:** Web app học tiếng Anh The Tutors (ITTs), slogan *You deserve better*
 **Repo:** https://github.com/mittomap/ITTs-Appweb
 
