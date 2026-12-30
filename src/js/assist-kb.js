@@ -11,15 +11,14 @@
   });
   const monthly = (ex) => Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => Object.assign({ n: i + 1 }, A.goalMonthPrice(A.GOAL, i + 1, ex)));
   const slots = () => A.mentorHours() || 'đang tạm nghỉ';
-  /* Mentor: mua thêm theo ngày, theo tháng (A.MENTOR_UNITS); App kèm Mentor (GOAL.mCombo). Số lấy từ bảng giá, không viết tay */
-  const mentorTx = () => { const X = goi(A.examList()), n1 = (k, n) => { const p = A.mentorPk(A.mentorIdOf(k, n)); return p ? M(p.price) : ''; }, L = A.mentorModes().map((m) => { const mx = A.unitMax(A.MENTOR_UNITS[m[0]]); return `• Mua thêm theo ${m[2]}: ${[1, 3, mx].filter((n, i, a) => n <= mx && a.indexOf(n) === i).map((n) => `${n} ${m[2]} ${n1(m[0], n)}`).join(', ')}`; });
-    X.forEach((e) => { const mk = A.comboMarks(A.GOAL, e); if (mk.length) L.push(`• App ${A.packName(e)} kèm Mentor: ${mk.map((m) => `${m} tháng ${M(A.comboPrice(A.GOAL, e, m))}`).join(', ')}`); });
+  /* Mentor: theo ngày, theo tháng (A.MENTOR_UNITS). Số lấy từ bảng giá, không viết tay */
+  const mentorTx = () => { const n1 = (k, n) => { const p = A.mentorPk(A.mentorIdOf(k, n)); return p ? M(p.price) : ''; }, L = A.mentorModes().map((m) => { const mx = A.unitMax(A.MENTOR_UNITS[m[0]]); return `• Mentor theo ${m[2]}: ${[1, 3, mx].filter((n, i, a) => n <= mx && a.indexOf(n) === i).map((n) => `${n} ${m[2]} ${n1(m[0], n)}`).join(', ')}`; });
     return L.join('\n'); };
   const mtGia = (k) => { const p = A.mentorPk(A.mentorIdOf(k, 1)); return M(p ? p.price : 0); };
-  /* Học 1 kèm 1 (A.TUTOR, A.k1* ở goal-calc.js): các gói đang bán, giá từ mức thấp nhất */
-  const hoc11 = (X) => { const T = A.TUTOR || {}, Y = X.filter((e) => A.k1On(T, e)); if (!Y.length) return 'App hiện chưa mở lớp 1 kèm 1. Bạn nhắn tư vấn viên để được báo khi có lớp nha.';
-    const L = []; Y.forEach((e) => A.k1Goi(T, e, 'B1').forEach((g) => { if (!L.some((z) => z.id === g.id)) L.push({ id: g.id, t: `• ${g.name}: từ ${M(A.k1Chon(T, { ex: e, lv: 'B1', goi: g.id }).gia)}` }); }));
-    return `Có. Bạn học riêng với Mentor hoặc Giáo viên, không cần có gói app. Mỗi buổi ${T.mins} phút.\n${L.map((z) => z.t).join('\n')}\nGiá trên tính cho mục tiêu B1. Mục tiêu B2 học với Giáo viên, giá cao hơn. Bạn xem đủ các gói ở phần Học 1 kèm 1, hoặc nhắn tư vấn viên.`; };
+  /* Mentor 1-1, Giáo viên 1-1 theo buổi (A.TUTOR): giá từng mốc buổi lấy từ bảng giá */
+  const hoc11 = (X) => { const T = A.TUTOR || {}, Y = X.filter((e) => A.k1On(T, e)); if (!Y.length) return 'App hiện chưa mở lớp học riêng. Bạn nhắn tư vấn viên để được báo khi có lớp nha.';
+    const N = (T.text || {}), L = [['mentor', N.mentor], ['gv', N.gv]].map(([ai, ten]) => { const H = (T.gia || []).filter((r) => +r[ai] > 0); return H.length ? `• ${ten}: ${H.map((r) => `${r.buoi} buổi ${M(+r[ai])}`).join(', ')}` : ''; }).filter(Boolean);
+    return `Có. Bạn học riêng với Mentor hoặc Giáo viên, mỗi buổi ${T.mins} phút, không cần có gói app. Học càng nhiều buổi, giá mỗi buổi càng thấp.\n${L.join('\n')}\nBuổi học dùng để chữa bài Viết, bài Nói, thi thử Nói, lấy lại gốc... Bạn nhắn tư vấn viên để đặt lịch nha.`; };
   /* Mỗi gói một kỳ thi đại diện (GOAL.mPacks: VSTEP và APTIS chung một học phí); câu gói gồm gì */
   const goi = (X) => X.filter((e, i) => X.findIndex((y) => A.packSame(y, e)) === i);
   const goiGom = (X) => goi(X).map((e) => 'Gói ' + A.packName(e) + ' học được mọi đầu ra' + (A.packOf(e).length > 1 ? ' của cả ' + A.packOf(e).length + ' kỳ thi' : '') + '.').join(' ');

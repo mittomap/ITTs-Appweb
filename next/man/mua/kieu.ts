@@ -94,6 +94,7 @@ export type MayDon = {
     fromCart?: boolean;
     gon?: boolean;
     mmode?: string;
+    mentorEx?: string;
     mqn?: Record<string, number>;
     oid: string;
     tok?: string;

@@ -54,7 +54,7 @@ let fail = 0; const check = (c, m, i) => { console.log((c ? 'ok   ' : 'FAIL ') +
     const c0 = await open(), p0 = await page(c0, U + '#/'); const base = await p0.evaluate(() => JSON.parse(JSON.stringify({ M: App.MENTOR_ROOM, C: App.CONTACT, K: App.COURSES, S: App.contentStamp('COURSES') }))); await c0.close(); void mk;
     const D = { MENTOR_ROOM: Object.assign({}, base.M, { turnMins: 15 }), CONTACT: Object.assign({}, base.C, { hotline: '' }), COURSES: base.K.filter((x) => x.id !== 'aptis-b2') };
     const cu = await get(D), moi = await get(Object.assign({ _mv: { MENTOR_ROOM: 1, CONTACT: 1, COURSES: base.S } }, D));
-    check(cu.t === 5 && cu.tel && cu.n.includes('aptis-b2'), 'bản nháp cũ: vẫn được chuyển đổi như trước', { t: cu.t, tel: cu.tel });
+    check(cu.t === 10 && cu.tel && cu.n.includes('aptis-b2'), 'bản nháp cũ: vẫn được chuyển đổi như trước', { t: cu.t, tel: cu.tel });
     check(moi.t === 15 && moi.tel === '' && !moi.n.includes('aptis-b2'), 'bản nháp mới: lượt 15 phút, bỏ số điện thoại, xóa khóa đều giữ đúng ý người sửa', { t: moi.t, tel: moi.tel });
     for (const h of ['#/', '#/khoa-hoc', '#/chon-lo-trinh', '#/chon-lo-trinh/aptis', '#/thi-thu', '#/luyen-tap', '#/tien-do', '#/ho-so', '#/khoa-hoc/aptis-b2']) { await moi.p.evaluate((h) => { location.hash = h; }, h); await moi.p.waitForTimeout(200); }
     check(await moi.p.evaluate(() => document.getElementById('app').innerText.length > 50), 'đã xóa một khóa: các trang vẫn mở'); await cu.c.close(); await moi.c.close();

@@ -155,7 +155,7 @@ export function BoCau({ M, si, P }: P1 & { P: PhanDe }) {
   return (
     <>
       {!M.daNop && L.some(coNghe) ? (
-        <div className="card pad flex items-center justify-between gap-y-2.5 gap-x-4 flex-wrap px-4.5 py-3 min-h-15.5 sticky top-[var(--ts-top,76px)] z-3 max-700:static max-700:px-3.5 max-700:py-2.5" id="ts-auto">
+        <div className="card pad flex items-center justify-between gap-y-2.5 gap-x-4 flex-wrap px-4.5 py-3 min-h-15.5 sticky top-[calc(var(--rl-top,60px)_+_var(--ghim,0px)_+_4px)] z-3 max-700:static [@media(max-height:760px)]:static max-700:px-3.5 max-700:py-2.5" id="ts-auto">
           <label className="flex items-center gap-2.5 text-15 cursor-pointer [&_input]:w-5 [&_input]:h-5 [&_input]:[accent-color:var(--red)] [&_input]:flex-none">
             <input type="checkbox" data-tsauto="" checked={!M.au.off} onChange={(e) => M.tuPhat(e.target.checked)} /> <span>{A.uiTx('tsAuto')}</span>
           </label>

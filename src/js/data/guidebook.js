@@ -25,7 +25,7 @@
           I('Lộ trình ngay ở màn đầu', 'Màn đầu có thẻ Lộ trình của bạn. Bạn chọn kỳ thi, mức cần đạt và mức đang có, bên dưới hiện các chặng, thời gian học và học phí. Giờ học mỗi ngày bạn đổi được ngay tại đó. Bé đồng hành đọc lộ trình cho bạn và mời học thử Bài 1. Muốn tính theo ngày thi, bạn bấm Tính theo ngày thi của bạn.', 'css:.gx-oroute'),
           I('Mỗi màn một câu', 'Bạn trả lời vài câu về kỳ thi, mức cần đạt, thời gian cần có chứng chỉ, trình độ hiện tại và giờ học mỗi ngày. Chưa chắc trình độ thì bạn làm bài kiểm tra ngắn ngay tại đó. Câu đã trả lời hiện thành nút nhỏ phía trên, bạn bấm vào để sửa. Trên máy tính, lộ trình hiện dần ở cột bên phải.', 'css:.gx-qcol'),
           I('Chưa chắc trình độ? Làm bài 10 câu', 'Ở câu hỏi về trình độ, bạn bấm Làm bài 10 câu và làm ngay tại đó. Đề được lấy ngẫu nhiên, không trùng đề bạn đã làm. Khi bạn làm xong, app tự điền trình độ ước lượng.', '2|css:.gx-test'),
-          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor rồi bấm nút chính bên dưới. Khối Học 1 kèm 1 nằm ngay bên dưới.', '3|css:.gx-res'),
+          I('Lộ trình của bạn', 'Màn kết quả cho biết chương trình có bao nhiêu bài, khoảng bao nhiêu giờ và bạn học xong lúc nào. App chọn sẵn tốc độ và số tháng hợp với bạn. Bạn đổi tốc độ, kéo thanh trượt để đổi số tháng, chọn thêm Mentor rồi bấm nút chính bên dưới. Khối Mentor và Giáo viên 1-1 nằm ngay bên dưới.', '3|css:.gx-res'),
           I('Học thử', 'Mục Học thử bắt đầu bằng một câu hỏi thật trong bài học. Phía dưới có Bài 1 của từng chặng, đề luyện, đề thi thử và các module để bạn làm thử.', '4|css:.gx-thero'),
           I('Xem app của một bạn đang học', 'Ở Học thử, bạn bấm Xem thử để dùng app như một học viên mẫu đang học: Trang chủ, sổ câu sai, kết quả thi thử, Hỏi Mentor. Thanh trên cùng ghi Bạn đang dùng thử. Bấm Thoát là về lại, phần bạn làm lúc dùng thử không được giữ.', '4|css:.gx-thu'),
           I('Đăng nhập', 'Nút này ở trên cùng bên phải. Nếu đã có tài khoản, bạn đăng nhập bằng số điện thoại và mật khẩu. Sau khi đăng nhập, lộ trình bạn đã tìm hiện ở đầu Trang chủ.', 'css:.chip-login'),
@@ -416,7 +416,6 @@
       P(Q, 'Bán hàng', 'doi-gia', 'Đổi giá gói học',
         'Giá của từng số tháng nằm trong một bảng ở Bán hàng › Trang chọn lộ trình. Bạn gõ số mới vào ô là được.', [
           I('Giá gói app', 'Mỗi dòng một số tháng, mỗi cột một học phí. VSTEP và APTIS chung một cột; nhóm này sửa ở ô Kỳ thi chung một học phí.', 'css:tr:has([data-p=\'GOAL:["mTable","VSTEP",0]\'])'),
-          I('Giá App kèm Mentor', 'Bảng nằm ngay dưới bảng giá gói app. Giá trọn gói app và Mentor cùng số tháng. Mốc nào để 0 thì app không bán mốc đó.', ''),
           I('Giá Mentor', 'Bạn sửa ở Bán hàng › Bảng giá, thẻ Mentor.', '')
         ], 'Sau khi lưu, mở app xem trang thanh toán rồi xuất bản.', '#/chon-lo-trinh'),
       P(Q, 'Bán hàng', 'ma-gioi-thieu', 'Tạo mã giới thiệu',
@@ -486,7 +485,7 @@
         'Khi đổi giờ trực, ngày trực, số câu hỏi thử, hạn dùng ngày Mentor hoặc bất kỳ chữ nào học viên thấy ở Hỏi Mentor.', [
           I('Các ô cài đặt', 'Chữ trên nút Hỏi Mentor câu này (qBtn), gợi ý trong ô hỏi nhanh (qPh), lời mời mua gói (qBuy), số câu hỏi thử cho người chưa có gói trả phí, tính cả Hỏi thêm (freeAsks), hạn dùng ngày Mentor tính theo tháng (validMonths), thời lượng lượt, số giây chờ, số lần gọi.', 'mq-cfg'),
           I('Ngày trực', 'Tích các ngày có Mentor trực, bỏ tích hết là trực mọi ngày.', 'mq-days'),
-          I('Nhận lượt cuối', 'Với ô lastMins, khi gần hết giờ trực, app chỉ nhận thêm người nếu còn đủ số phút này để gặp (mặc định là 5 phút). Người tới sau được mời quay lại giờ kế tiếp hoặc nhắn câu hỏi. Ô histPer là số mục mỗi trang trong lịch sử của học viên.', 'mq-text'),
+          I('Nhận lượt cuối', 'Với ô lastMins, khi gần hết giờ trực, app chỉ nhận thêm người nếu còn đủ số phút này để gặp (mặc định là 10 phút). Người tới sau được mời quay lại giờ kế tiếp hoặc nhắn câu hỏi. Ô histPer là số mục mỗi trang trong lịch sử của học viên.', 'mq-text'),
           I('Chữ trên trang Hỏi Mentor', 'Bạn bấm để mở. Mỗi dòng có nhãn cho biết chữ hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền.', 'mq-text')
         ], 'Sửa xong bấm Lưu rồi Xuất bản như nội dung khác. Đang ở app, bật Sửa trực tiếp tại giao diện rồi bấm Sửa trên hộp hỏi cũng mở đúng mục này.', '#/khung-gio-mentor'),
       P(Q, 'Học viên và kỳ thi', 'cau-nen-sua', 'Tìm câu nên sửa',

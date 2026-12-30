@@ -526,8 +526,10 @@ export interface Rl {
   passage(o: { key: string; title?: string; paras: string[]; html?: unknown }): string;
   html(doan: string[], dau: DanhDau[]): unknown;
   asked(doan: string[], hoi: string[]): string[];
-  nav(o: object[], x: { sticky?: boolean; hint?: string; extra?: string }): string;
+  nav(o: object[], x: { hint?: string; extra?: string }): string;
   say(o: { right: number; total: number; u?: string; skip: number; weak?: string; where?: string }): string;
+  soi(ep?: boolean): void;
+  dauPhan(): boolean;
   jump(khung: Element | null, i: number | string): void;
   moBai(khung: Element | null, y: number): void;
   paras(doan: string[], q: TimDoan): number[] | null;
@@ -639,6 +641,7 @@ export interface AppCu {
   LOGO: string;
   datTieuDe(t: string): void; /* tiêu đề thẻ trình duyệt; khách vào từ Google thì giữ tiêu đề RULES.seo */
   khung: (o: HTMLElement, v: Man, hash: string, moi: boolean) => void;
+  mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
   tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
   adminToggle?: () => string;
@@ -1013,7 +1016,7 @@ export interface AppCu {
   moFit(thang: number, N: NhuCauThang | null): string;
   moTier(): string;
   moSug(N: NhuCauThang | null): number;
-  moMarks(moc: number[], dv?: string, het?: boolean): [number, string][];
+  moMarks(moc: number[], dv?: string): [number, string][];
   moEnd(thang: number, tu?: number): Date;
   moHet(R: unknown, thang: number, mau: string, mauTruoc: string): string;
   endLine(ky: string, thang: number, macDinh: string): string;
@@ -1081,26 +1084,23 @@ export interface AppCu {
   zaloAsk(o: { topic?: string; ask?: string; lines?: string[] }): void;
   mentorModes(): [string, string, string][];
   mentorPk(ma: string): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
-  /** Mentor mua cùng gói app: cùng số tháng, giá App kèm Mentor. doi: số tháng gói app phải đổi sang, 0 = giữ nguyên */
-  mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; was: number; n: number; doi: number; tam?: unknown } | undefined;
+  /** Mentor mua cùng gói app: cùng số tháng với gói app */
+  mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
   /** Số tháng Mentor mua thêm nhiều nhất theo hạn app: -1 không có gói app còn hạn, 0 còn dưới một tháng */
-  mentorCap(): number;
-  comboMarks(G: unknown, ky: string): number[];
-  comboPrice(G: unknown, ky: string, thang: number): number;
+  mentorCap(ky?: string): number;
+  mentorConLai(ky?: string): number;
   mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;
-  /** Học 1 kèm 1 (goal-calc.js, ban.js): S { ex, lv, goi, ai, n } */
+  /** Mentor và Giáo viên (goal-calc.js, ban.js): S { ex, lv, ai, cach, goi, n, q } */
   k1On(T: unknown, ky: string): boolean;
-  k1Coi(ky: string, dau?: string): Record<string, unknown>;
-  k1Bam(S: Record<string, unknown>, v: string): Record<string, unknown>;
+  k1Coi(ky: string): Record<string, unknown>;
+  k1Giu(S: Record<string, unknown>): Record<string, unknown>;
+  k1Nghe(goc: Element, lay: () => { S: Record<string, unknown>; o: unknown }, dat: (S: Record<string, unknown>) => void): () => void;
   k1Html(T: unknown, S: Record<string, unknown>, o: unknown): string;
   k1O(o: Record<string, unknown>): unknown;
-  k1Hoi(S: Record<string, unknown>): void;
-  k1Cuon(goc: Element | null, v: string): void;
-  k1ThuO(cho: string, ky: string, dau?: string): string;
+  k1ThuO(cho: string, ky: string): string;
   k1Nut(goi: string, chu: string): string;
-  k1Nho: Record<string, unknown>;
   TUTOR?: unknown;
   curBtn(khoa: string): string;
   setFocus(ky: string): void;

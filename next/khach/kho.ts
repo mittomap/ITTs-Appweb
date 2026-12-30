@@ -43,12 +43,19 @@ function ghiMay(M: Muc) {
 
 const nap = (src: string, chinh = false) => new Promise<void>((ok, no) => { const s = document.createElement('script'); s.src = src; s.async = !chinh; if (chinh) s.dataset.chinh = '1'; s.onload = () => ok(); s.onerror = () => no(new Error(src)); document.body.appendChild(s); });
 async function taiNhap(): Promise<Nhap[] | null> { const L: Nhap[] = []; for (let sau = ''; ;) { const r = await goi('nhap', { sau }); if (!r.ok) { bao(r.error === 'key' ? 'khoa' : 'loi', r.error); return null; } L.push(...r.list); if (!r.con) return L; sau = L[L.length - 1].u; } }
+/* Phiên quản trị của tab này, đọc như src/js/auth.js (chạy trước mã app nên chưa có App.auth) */
+const daVao = () => { let w = sessionStorage.getItem('itts-login'); if (w == null) { w = LS.getItem('itts-login-last'); if (w === 'demo') w = null; } return w == null ? navigator.webdriver && !/\.edu\.vn$/.test(location.hostname) : w === 'admin'; };
 async function mo(ma: string[]) {
   W.ITTS_CHO = true; /* guard.js: đang tải, chưa phải trang hỏng */
   const cho = document.querySelector('#admin p');
   try {
     await nap('/content-data.js?t=' + Date.now());
-    const B = W.ITTS_BAI, G = (B && B.goi) || {}, nhap = khoa() ? taiNhap() : Promise.resolve((bao('khoa'), null));
+    const B = W.ITTS_BAI, G = (B && B.goi) || {}, vao = daVao(), nhap = !vao ? null : khoa() ? taiNhap() : Promise.resolve((bao('khoa'), null));
+    /* Chưa đăng nhập: hiện ô đăng nhập ngay, người gõ vào ô mới tải ngầm bài vào bộ nhớ trình duyệt (khách lạ mở trang thì không tải). Đăng nhập xong auth.js tải lại trang, lúc đó mới mở đủ bài; ở màn này không ghi gì vào nháp */
+    if (!vao) {
+      K.doi = () => {}; /* không đặt ITTS_BAI_DU: mã app dùng khung bài như bên học viên */ for (const f of ma) await nap(f, true); W.ITTS_CHO = false;
+      document.getElementById('admin')!.addEventListener('input', () => Object.keys(G).forEach((t) => { const l = document.createElement('link'); l.rel = 'prefetch'; l.as = 'script'; l.href = `/bai/goc-${t}-${G[t]}.js`; document.head.appendChild(l); }), { once: true }); return;
+    }
     W.ITTS_BAI_DU = {}; await Promise.all(Object.keys(G).map((t) => nap(`/bai/goc-${t}-${G[t]}.js`).catch(() => nap(`/bai/goc-${t}-${G[t]}.js?l=1`))));
     const D = W.ITTS_BAI_DU, C: any = {}; Object.keys(D).forEach((c) => { if (c !== 'de' && c !== CHINH) C[c] = D[c]; });
     if (B) SONG = tach({ COURSES: B.COURSES, COURSE_INFO: B.COURSE_INFO, SYLLABUS: B.SYLLABUS, VSTEP_SESSIONS: D[CHINH] || [], COURSE_SESSIONS: C, PRACTICE: (D.de || {}).PRACTICE || [], MOCKS: (D.de || {}).MOCKS || [] });
