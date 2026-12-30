@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b451e2937aa96080 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu bd720f6fd7481aaa */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4931,13 +4931,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { href: "#/khoa-hoc", children: U("gxSkipFee", "Xem học phí") })
           ] }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LoTrinhDan, { X: X2 }),
-          X2.testing ? null : /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("figure", { className: "gx-pclip mx-0 mt-4 mb-0 max-900:hidden [&_figcaption]:text-13 [&_figcaption]:text-mute [&_figcaption]:mt-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(SanKhau, { c: "lo-trinh", co: 64 }),
-            /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("figcaption", { children: U("gxTvCap", "Trả lời xong, lộ trình của bạn nằm trong app như thế này.") })
-          ] })
-        ] })
+        /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("aside", { className: "gx-pcol sticky top-[var(--dinh,84px)] max-900:hidden", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(LoTrinhDan, { X: X2 }) })
       ] })
     ] });
   }
