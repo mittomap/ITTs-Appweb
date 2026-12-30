@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a61e280edab103fb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 72f79955292d16b5 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -673,14 +673,19 @@
     ] });
   }
   var NutQuanTri = () => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" });
+  function NutFanpage() {
+    const link = [A.CONTACT.facebook2, A.CONTACT.facebook].find((u) => /^https?:\/\//.test(u || "")), ten = chu("followFb", "Theo dõi fanpage");
+    return link ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "chip-stat chip-btn chip-fb no-underline px-2.25 py-0", href: link, target: "_blank", rel: "noopener", title: ten, "aria-label": ten, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "fb", s: 20 }) }) : null;
+  }
   function CumNut() {
-    var _a;
+    var _a, _b;
     const chung = /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutGio, {}),
       A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.tourBtn() }) : null,
+      ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutFanpage, {}) : null,
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutQuanTri, {})
     ] });
-    return ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
+    return ((_b = A.auth) == null ? void 0 : _b.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       chung,
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "chip-stat chip-btn chip-login cursor-pointer [&_span]:whitespace-nowrap", "data-login": "", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "user", s: 18 }),

@@ -842,6 +842,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     heroNone: 'Bạn học thử miễn phí được bài đầu. Nếu muốn, bạn trả lời vài câu để app gợi ý lộ trình theo mục tiêu của mình', heroNoneBtn: 'Học thử Bài {n}', heroPlan: 'Học thử miễn phí, chặng đầu {chang} trong lộ trình {kythi} {dau} của bạn', heroTry: 'Bạn đang học thử chặng {kythi} {chang}', heroPend: 'Trong lúc chờ mở khóa, bạn học thử bài đầu của chặng {chang} nhé', heroPendDone: 'Bạn đã học thử xong. Trung tâm xác nhận đơn là app mở các bài tiếp theo', heroNoneSide: 'Học thử miễn phí',
     heroTrialDone: 'Bạn đã học thử xong. Để học tiếp, bạn cho app biết mục tiêu và ngày thi, app sẽ gợi ý lộ trình', heroNoCourse: 'Bạn chọn mức cần đạt, app gợi ý chặng và số tháng cần học', heroPickBtn: 'Chọn lộ trình',
     /* Đăng nhập (bản demo, src/js/auth.js, login.js; anh 18/12/2026). loginWhy_*: dòng giải thích theo lý do mở hộp */
+    followFb: 'Theo dõi fanpage', /* khách: nút hình Facebook cạnh Đăng nhập, chữ hiện khi rê chuột và cho trình đọc màn hình */
     loginTitle: 'Đăng nhập', loginTab: 'Đăng nhập', signupTab: 'Tạo tài khoản', signupTitle: 'Tạo tài khoản', loginBtn: 'Đăng nhập', signupBtn: 'Tạo tài khoản',
     loginLead: 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn vẫn được giữ.', loginWhy_mentor: 'Bạn đăng nhập để gửi câu hỏi cho Mentor. Số câu hỏi miễn phí được tính theo tài khoản.',

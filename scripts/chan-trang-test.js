@@ -18,6 +18,12 @@ let sai = 0; const ok = (d, m, c) => { if (!d) sai++; console.log((d ? '  ✓ ' 
     ok(r && !r.cs.length && r.tel && r.zalo && r.mst && !r.che.length && r.tran <= 0 && r.mep <= 4 && r.kin && !r.an, `${ten}, khách: /${u}`, r); };
   const khong = (ten) => async (p, u) => ok(!(await p.$('.ct-foot')), `${ten}: /${u} không có chân trang`);
   await Promise.all([xem({ width: 1440, height: 900 }, '', KHACH, khach('máy tính')), xem({ width: 390, height: 844 }, '', KHACH, khach('điện thoại')), xem({ width: 1024, height: 768 }, '', KHACH.slice(0, 5), khach('màn 1024')), xem({ width: 800, height: 1100 }, '', KHACH.slice(0, 5), khach('máy tính bảng')), xem({ width: 1440, height: 900 }, 'demo', ['', 'khoa-hoc/', 'luyen-tap/'], khong('đã đăng nhập'))]);
+  /* Nút theo dõi fanpage cạnh Đăng nhập (Khung.tsx NutFanpage, anh 31/12/2026): đúng link, sát Đăng nhập, không mục nào ở thanh trên đè nhau */
+  await Promise.all([320, 390, 760, 860, 1100, 1440].map((w) => xem({ width: w, height: 800 }, '', [''], async (p) => {
+    const r = await p.evaluate(() => { const f = document.querySelector('.topbar .chip-fb'), q = [...document.querySelectorAll('.topbar .brand-logo img, .topbar .g-tn, .topbar .stats>*')].map((x) => x.getBoundingClientRect()).filter((x) => x.width > 1).sort((a, c) => a.left - c.left);
+      return f && { link: f.href === App.CONTACT.facebook2 && f.target === '_blank' && !!f.getAttribute('aria-label'), canh: f.nextElementSibling && f.nextElementSibling.matches('.chip-login'), de: q.some((x, i) => i && x.left < q[i - 1].right), tran: document.documentElement.scrollWidth - innerWidth }; });
+    ok(r && r.link && r.canh && !r.de && r.tran <= 0, `màn ${w}: nút fanpage cạnh Đăng nhập, thanh trên không đè nhau`, r); })));
+  await xem({ width: 1440, height: 900 }, 'demo', [''], async (p) => ok(!(await p.$('.chip-fb')), 'đã đăng nhập: không có nút fanpage trên thanh đầu trang'));
   await b.close();
   const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'chan-trang-chep.js'), '--xem'], { encoding: 'utf8' }); ok(!r.status, r.stdout.trim());
   console.log(sai ? `✗ ${sai} lỗi` : '✓ Chân trang: đạt'); process.exit(sai ? 1 : 0);
