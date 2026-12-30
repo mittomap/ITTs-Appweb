@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 536cbb2b5ce6273d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu e2b5ab4e21d45e6c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -5263,7 +5263,7 @@
     ] });
   }
   function ThemMentor({ M, D, bam }) {
-    const S = M.S, [mo] = (0, import_react17.useState)(!S.items.length || !!S.mentor), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon = nay && dang === mk && !khoa ? nay.id : "", khac = dang && dang !== mk && !combo, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
+    const S = M.S, [mo] = (0, import_react17.useState)(!S.items.length || !!S.mentor), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(S.mentorEx), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon = nay && dang === mk && !khoa ? nay.id : "", khac = dang && dang !== mk && !combo, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("details", { className: "co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]", open: mo || void 0, children: [
       /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("summary", { children: [
         S.items.length ? "Thêm Mentor" : "Mentor",
@@ -5272,8 +5272,8 @@
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "stack", style: { marginTop: 10 }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("p", { className: "muted", style: T14, children: [
-          "Mentor trả lời câu hỏi, chữa bài Viết và Nói cho bạn. " + A.uiTx("coMentTurn", {
-            n: +(A.MENTOR_ROOM || {}).turnMins || 5
+          A.uiTx("coMentGi") + " " + A.uiTx("coMentTurn", {
+            n: +(A.MENTOR_ROOM || {}).turnMins || 10
           }),
           " ",
           /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Html, { h: A.addonTipBtn ? A.addonTipBtn("") : "" })
@@ -5324,7 +5324,7 @@
           ) }) : null
         ] }),
         tran > 0 && mk === "month" ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap", { n: tran }) }) : null,
-        !app && tran === 0 ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap0") }) : null
+        !app && tran === 0 ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap0", { n: A.mentorConLai(S.mentorEx) }) }) : null
       ] })
     ] });
   }
@@ -5372,12 +5372,12 @@
       ] });
     if (S.gon && D.lines.length && !L3.length && !S.mods.length && S.mentor)
       return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "stack co-gon", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "row", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "min-w-0", children: [
             /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { style: T18, children: D.lines.map((x) => x.name).join(", ") }),
             /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", style: T14, children: D.lines.map((x) => x.sub || "").filter(Boolean).join(" · ") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { children: A.money(D.total) })
+          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("b", { className: "flex-none whitespace-nowrap", children: A.money(D.total) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { type: "button", className: "btn btn-sm b-o", "data-gonx": "", onClick: (e) => bam(() => M.boGon(), e.currentTarget), children: A.uiTx("coGonDoi") }) })
       ] });

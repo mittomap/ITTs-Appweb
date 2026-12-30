@@ -1094,7 +1094,8 @@ export interface AppCu {
   /** Mentor mua cùng gói app: cùng số tháng với gói app */
   mentorKem(ky: string, thang: number): { id: string; name: string; sub: string; price: number; n: number; tam?: unknown } | undefined;
   /** Số tháng Mentor mua thêm nhiều nhất theo hạn app: -1 không có gói app còn hạn, 0 còn dưới một tháng */
-  mentorCap(): number;
+  mentorCap(ky?: string): number;
+  mentorConLai(ky?: string): number;
   mentorThanh(cach: string, tran?: number): { moc: number[]; chu(v: number): string; nhan: string; vach: [number, string][] } | null;
   tamMark(m: unknown): string;
   addonTipBtn?: (ky: string) => string;

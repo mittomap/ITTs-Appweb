@@ -13,8 +13,13 @@
   A.mentorIdOf = (k, n) => KEY[k] + ':' + n;
   /* Mã gói cũ (trước 23/12/2026) trong đơn nháp, liên kết đã gửi: đổi sang mã mới */
   A.mentorId = (id, qty) => ({ mt1: 'md:' + Math.max(1, +qty || 1), mt5: 'md:5', mw1: 'mw:1', mw2: 'mw:2', mu1: 'mm:1', mu3: 'mm:3' }[id] || id || '');
+  /* Mentor bán theo cấp (gói app VSTEP và APTIS, gói app TOEIC): đơn Mentor thuộc cấp nào. ky trống thì lấy cấp có gói app còn hạn dài nhất */
+  A.mentorKy = (ky) => { if (ky) return ky; const L = A.account().active.map((x) => [x.wait ? Infinity : +x.end || 0, (A.findCourse(x.cid) || {}).exam]).filter((x) => x[1]).sort((a, b) => b[0] - a[0]); return (L[0] || [0, ''])[1] || ((A.targetField && A.targetField()) || {}).exam || 'VSTEP'; };
+  /* Gói app của cấp đó còn mấy ngày */
+  A.mentorConLai = (ky) => Math.max(0, ...A.account().active.filter((x) => A.packOf(A.mentorKy(ky)).includes((A.findCourse(x.cid) || {}).exam)).map((x) => +x.left || 0));
+  A.mentorCapTen = (ky) => A.packOf(A.mentorKy(ky)).join(' và ');
   /* Mentor theo ngày, tháng cần có gói app còn hạn (anh chốt 30/12/2026). A.mentorCap(): số tháng Mentor mua thêm nhiều nhất để không dài hơn gói app đang có (đã có Mentor còn hạn thì nối tiếp sau hạn đó). -1: không có gói app còn hạn; 0: app còn dưới một tháng, chỉ mua được theo ngày */
-  A.mentorCap = () => { if (!A.appActive()) return -1; const a = A.account(), mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.active.map((x) => +x.end || 0)); if (a.active.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
+  A.mentorCap = (ky) => { if (!A.appActive()) return -1; const cap = A.packOf(A.mentorKy(ky)), a = A.account().active.filter((x) => cap.includes((A.findCourse(x.cid) || {}).exam)); if (!a.length) return -1; const mx = A.unitMax(unit('month') || {}), end = Math.max(0, ...a.map((x) => +x.end || 0)); if (a.some((x) => x.wait)) return mx; const M = A.mentor(), from = new Date(Math.max(new Date().setHours(0, 0, 0, 0), M.unl && M.uLeft > 0 ? +M.uEnd : 0)); let m = 0; while (m < mx && +A.mentorEnd(+from, m + 1) <= end) m++; return m; };
   /* Mentor theo tháng mua cùng gói app n tháng: đi đúng số tháng của gói app, giá Mentor cộng thẳng vào giá app (anh 30/12/2026: bỏ gói App kèm Mentor) */
   A.mentorKem = (exam, n) => { const P = A.mentorPk('mm:' + n); return P ? Object.assign({}, P, { sub: U('mtKemSub', 'Cùng thời hạn với gói app. Ngày nào cũng gọi video hỏi bài được.') }) : undefined; };
   /* Một gói Mentor theo mã "md:3" (3 ngày), "mw:2" (2 tuần), "mm:1" (1 tháng) */
@@ -65,7 +70,7 @@
   A.k1Coi = (ex) => { const N = A.k1Nho; return Object.assign({ ai: '', cach: '', goi: '', n: 0, q: 0 }, N, { ex }); };
   A.k1Giu = (S) => { A.k1Nho = { ai: S.ai, cach: S.cach, goi: S.goi, n: S.n, q: S.q }; return S; };
   /* Thanh trượt chung của app; kéo thì cả dòng chữ lẫn tổng tiền đổi theo (A.k1Keo) */
-  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
+  A.k1O = (o) => { const O = Object.assign({ icon: A.icon.zalo(18) + ' ', dau: A.tamMark(A.TUTOR), han: A.MENTOR_VALID, phong: A.MENTOR_ROOM, csH: A.uiTx('refundUrl') }, o); O.thanh = (moc, n, chu, nhan, vach) => { A.glFmt.k1n = chu; return `<div class="sh-mo k1-sl">${A.glSlider('k1n', moc, n, chu, nhan, vach, null)}</div>`; }; return O; };
   A.k1Hoi = (S, o) => { const T = A.TUTOR || {}, C = S.thu || S.g || S.ten ? S : A.k1Xong(T, S, o); if (!C || !A.zaloGo) return; const [ask, dong] = A.k1Tin(T, C); A.zaloGo(C.ten || (T.text || {})[C.ai] || T.title, [dong], '', { ask }); };
   /* Dòng gói thử ở một chỗ (đang tắt). Không hợp mục tiêu, kỳ thi thì trống */
   A.k1ThuO = (at, ex) => { const T = A.TUTOR || {}; return A.k1ThuHtml(T, A.k1Thu(T, at, ex), ex, { icon: A.icon.zalo(16) + ' ' }); };

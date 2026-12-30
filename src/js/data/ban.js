@@ -8,17 +8,17 @@
      {n} số lượng, {hanMentor} hạn dùng ngày Mentor (tháng) */
   A.MENTOR_UNITS = {
     day: { on: true, tam: false, table: [120000, 230000, 320000, 425000, 530000, 570000, 665000, 760000, 790000], stars: '3, 6, 9', price: 120000, step: 2, maxOff: 20, max: 9, name: 'Mentor {n} ngày', sub: 'Hôm nào vào phòng mới trừ một ngày, hôm đó gọi video mấy lượt cũng được. Dùng trong {hanMentor} tháng.',
-      co: ['Gọi video hỏi bài {kythi} với Mentor', 'Giải thích câu sai, ngữ pháp, từ vựng', 'Chữa đoạn viết, câu nói ngắn'], khong: ['Chấm chữa trọn bài Viết, bài Nói', 'Thi thử Nói', 'Buổi học hẹn riêng {phut} phút'] },
+      co: ['Gọi video hỏi bài {kythi} với Mentor', 'Giải thích câu sai, ngữ pháp, từ vựng', '[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn'], khong: ['[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói', '[VSTEP, APTIS] Thi thử Nói', 'Buổi học hẹn riêng {phut} phút'] },
     week: { on: false, tam: false, price: 240000, step: 12, maxOff: 24, max: 3, name: 'Mentor {n} tuần', sub: 'Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.' },
     month: { on: true, tam: false, table: [490000, 950000, 1260000, 1680000, 2100000, 2250000, 2625000, 3000000, 3150000, 3500000, 3850000, 3990000], stars: '3, 6, 9, 12', price: 490000, step: 3, maxOff: 33, max: 12, name: 'Mentor {n} tháng', sub: 'Ngày nào cũng gọi video hỏi bài, chữa bài ngắn được. Tính từ ngày mua.',
-      co: ['Gọi video hỏi bài {kythi} với Mentor', 'Giải thích câu sai, ngữ pháp, từ vựng', 'Chữa đoạn viết, câu nói ngắn'], khong: ['Chấm chữa trọn bài Viết, bài Nói', 'Thi thử Nói', 'Buổi học hẹn riêng {phut} phút'] }
+      co: ['Gọi video hỏi bài {kythi} với Mentor', 'Giải thích câu sai, ngữ pháp, từ vựng', '[VSTEP, APTIS] Chữa đoạn viết, câu nói ngắn'], khong: ['[VSTEP, APTIS] Chấm chữa trọn bài Viết, bài Nói', '[VSTEP, APTIS] Thi thử Nói', 'Buổi học hẹn riêng {phut} phút'] }
   };
   /* Mentor và Giáo viên theo buổi (anh chốt 30/12/2026: bán ba nhóm App, Mentor, Giáo viên; không còn mục Học 1 kèm 1 riêng). Không cần có gói app. Mỗi buổi {phut} phút, một người dạy một học viên. Chưa thanh toán trong app: nút là nhắn tư vấn viên, buổi đã học ghi ở bảng của trung tâm.
      Tên gọi (anh chốt 30/12/2026 13:23): "Mentor 1-1" chỉ dùng cho mua theo buổi (text.mentor); theo ngày, theo tháng gọi là Mentor (text.nhomMentor).
      Hàm tính, khung hiện: A.k1* ở goal-calc.js (web chép nguyên file). Chỗ hiện: khối Mentor và Giáo viên ở Học phí, khối theo buổi ở Tư vấn, cửa sổ Mua thêm tab Mentor (Theo buổi) và tab Giáo viên, web.
      gia: các mốc của thanh số buổi, một hàng một mốc, tổng tiền của mốc đó; ô 0 = không bán. Số buổi nằm giữa hai mốc tính theo giá mỗi buổi của mốc đã qua. Mốc trên 1 buổi có dấu ★ (mốc giảm sâu). gv: Giáo viên, một giá cho mọi mục tiêu (anh chốt 30/12/2026). max: mua nhiều nhất mấy buổi.
      goi: các mục dùng buổi học được; mentor, gv = mục tiêu người đó nhận dạy ('B1', 'B1, B2', trống = không nhận); buoi = nên học mấy buổi (một số, hoặc hai số cách nhau dấu phẩy); exams trống = mọi kỳ thi.
-     need, tips, co, khong: dòng mở đầu bằng [APTIS] hay [VSTEP, TOEIC] chỉ hiện với kỳ thi đó; need nhiều câu thì ngăn bằng dấu |, câu có tên kỳ thi được ưu tiên.
+     need, tips, co, khong (cả ở MENTOR_UNITS): dòng mở đầu bằng [APTIS] hay [VSTEP, TOEIC] chỉ hiện với kỳ thi đó; need nhiều câu thì ngăn bằng dấu |, câu có tên kỳ thi được ưu tiên.
      co, khong: hai cột Bao gồm, Không bao gồm của từng người dạy; mục người kia mới dạy thì app tự ghi vào cột Không bao gồm (text.khac).
      gap: khối Cách gặp Mentor ở Mentor theo ngày, theo tháng; {gio} giờ trực, {luot} số phút mỗi lượt lấy từ MENTOR_ROOM (admin › Hỏi Mentor), đổi ở đó thì app và web đổi theo.
      thu: gói thử giá thấp, đang tắt hết vì chỉ bán ba nhóm; ai = mentor hoặc gv; at = kiem-tra (sau bài kiểm tra trình độ), bai-noi (sau bài Nói), cau-sai (Sổ câu sai).
@@ -62,7 +62,7 @@
     ],
     text: {
       nhom: 'Mentor hay Giáo viên', nhomMentor: 'Mentor', mentor: 'Mentor 1-1', gv: 'Giáo viên 1-1', cach: 'Cách mua Mentor', cach_day: 'Theo ngày', cach_month: 'Theo tháng', cach_buoi: 'Theo buổi', ngay: 'ngày', thang: 'tháng', dv: 'buổi',
-      ky: 'Kỳ thi', can: 'Bạn quan tâm phần nào?', canS: 'Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm một mục để xem buổi học làm gì.', so: 'Số {dv}', nen: 'Mục này nên học khoảng {n} buổi.', nen2: 'Mục này nên học từ {n} đến {m} buổi.',
+      ky: 'Kỳ thi', can: 'Bạn quan tâm phần nào?', canS: 'Mua rồi thì hỏi phần nào của {kythi} cũng được. Bấm vào để xem buổi học làm gì.', hoanB: 'Dừng giữa chừng thì được hoàn phần còn lại, buổi đã học tính theo giá 1 buổi.', hoanCs: 'Xem chính sách hoàn học phí', so: 'Số {dv}', nen: 'Mục này nên học khoảng {n} buổi.', nen2: 'Mục này nên học từ {n} đến {m} buổi.',
       moi: '{n} buổi, {gia} mỗi buổi', tong: 'Tổng cộng', co: 'Bao gồm', khong: 'Không bao gồm', gapT: 'Cách gặp Mentor', gapCs: 'Xem chính sách Mentor', khac: '{ds} ({ai})',
       motLan: 'Mỗi người mua một lần.', thuS: '{n} buổi, mỗi buổi {phut} phút.', thuS1: 'Một buổi {phut} phút.'
     }

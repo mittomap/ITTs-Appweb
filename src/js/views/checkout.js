@@ -222,10 +222,10 @@
     });
     /* Mentor theo ngày, tháng cần có gói app (anh 30/12/2026): đơn phải có gói app, hoặc tài khoản đang có gói app còn hạn. Mua cùng gói app thì Mentor theo tháng đi đúng số tháng của gói app; mua thêm thì không dài hơn hạn app */
     const goiApp = L.find((x) => x.k === 'app' && x.months > 0), coApp = !!goiApp || A.appActive();
-    const MP0 = coApp ? A.mentorPk(A.mentorId(S.mentor, S.qty)) : undefined, kem = MP0 && MP0.unit === 'month' && goiApp ? A.mentorKem((A.findCourse(goiApp.cid) || {}).exam, goiApp.months) : null, tran = MP0 && MP0.unit === 'month' && !goiApp ? A.mentorCap() : 0;
+    const MP0 = coApp ? A.mentorPk(A.mentorId(S.mentor, S.qty)) : undefined, kem = MP0 && MP0.unit === 'month' && goiApp ? A.mentorKem((A.findCourse(goiApp.cid) || {}).exam, goiApp.months) : null, tran = MP0 && MP0.unit === 'month' && !goiApp ? A.mentorCap(S.mentorEx) : 0, mTen = MP0 ? A.mentorCapTen(goiApp ? (A.findCourse(goiApp.cid) || {}).exam : S.mentorEx) : ''; /* Mentor của cấp nào: ghi rõ ở đơn */
     const MP = !MP0 || MP0.unit !== 'month' ? MP0 : goiApp ? kem : tran > 0 ? A.mentorPk('mm:' + Math.min(tran, MP0.n)) : undefined, MM = MP && MP.unit !== 'day' ? MP : null, MS = MP && MP.unit === 'day' ? MP : null;
-    if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: MM.name, sub: MM.sub, price: MM.price, full: 0, tam: MM.tam, months: MM.months, days: MM.days });
-    if (MS) L.push({ k: 'mentorS', id: MS.id, name: MS.name, sub: MS.sub, price: MS.price, tam: MS.tam, n: MS.n });
+    if (MM && !combo) L.push({ k: 'mentorM', id: MM.id, name: MM.name, sub: mTen + '. ' + MM.sub, price: MM.price, full: 0, tam: MM.tam, months: MM.months, days: MM.days });
+    if (MS) L.push({ k: 'mentorS', id: MS.id, name: MS.name, sub: mTen + '. ' + MS.sub, price: MS.price, tam: MS.tam, n: MS.n });
     /* Module: module quà tặng của Trọn bộ (A.giftMods) giá 0đ trước; phần còn lại giảm theo số lượng, hoặc giá cả bộ module (A.MODULE_ALL) nếu mua đủ */
     const mods = (S.mods || []).filter((id) => A.MODULES[id] && !A.modTam(id) && !A.modOwned(id)), gifts = Math.min(mods.length, A.giftMods ? A.giftMods() : 0);
     mods.forEach((id, i) => L.push({ k: 'mod', id, name: 'Module ' + A.MODULES[id].name, sub: i < gifts ? 'Quà tặng của Trọn bộ' : A.uiTx('modKeep'), price: i < gifts ? 0 : A.MODULES[id].price, full: i < gifts ? A.MODULES[id].price : 0, gift: i < gifts }));
@@ -268,7 +268,7 @@
     if (S.mentor && !S.items.length && !A.appActive() && A.modHostCourse()) { const cid = A.modHostCourse(), m = A.mentorPk(A.mentorId(S.mentor, S.qty)); S.items = [{ cid, plan: m && m.unit === 'month' ? 'mo:' + m.n : P0(cid) }]; S.gon = 0; }
     const khop = (theo) => { S.mentor = A.mentorId(S.mentor, S.qty); S.qty = 1; const m = A.mentorPk(S.mentor); if (S.mentor && !m) S.mentor = ''; if (!m || m.unit !== 'month') return;
       const it = S.items.find((x) => /^mo:/.test(x.plan)); if (it) { const k = A.mentorKem((A.findCourse(it.cid) || {}).exam, theo || +it.plan.slice(3)); if (k) { it.plan = 'mo:' + k.n; S.mentor = k.id; } return; }
-      if (!S.items.length) { const c = A.mentorCap(); S.mentor = c > 0 ? 'mm:' + Math.min(c, m.n) : ''; } };
+      if (!S.items.length) { const c = A.mentorCap(S.mentorEx); S.mentor = c > 0 ? 'mm:' + Math.min(c, m.n) : ''; } };
     khop();
     /* Module chỉ dùng khi có khóa còn hạn: chưa có thì đơn có module luôn kèm một khóa (gia hạn khóa vừa hết hạn, hoặc khóa của kỳ thi đang chọn) */
     if ((S.mods || []).length && !S.items.length && !A.appActive() && A.modHostCourse()) S.items = [{ cid: A.modHostCourse(), plan: P0(A.modHostCourse()) }];

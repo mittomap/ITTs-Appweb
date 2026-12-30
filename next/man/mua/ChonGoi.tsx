@@ -207,7 +207,7 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
     combo = D.lines.some((x) => x.mentorMonths),
     mid = A.mentorId(S.mentor, S.qty),
     app = D.lines.find((x) => x.k === 'app' && (x.months || 0) > 0),
-    tran = app ? 0 : A.mentorCap() /* mua thêm: Mentor không dài hơn hạn app đang có */,
+    tran = app ? 0 : A.mentorCap(S.mentorEx) /* mua thêm: Mentor không dài hơn hạn app đang có */,
     DS = A.mentorModes().filter((m) => m[0] !== 'month' || app || tran > 0),
     dang = mid ? A.mentorMode(mid) : '',
     mk = DS.some((m) => m[0] === S.mmode) ? S.mmode! : dang || (DS[0] || [''])[0],
@@ -224,9 +224,9 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
       </summary>
       <div className="stack" style={{ marginTop: 10 }}>
         <p className="muted" style={T14}>
-          {'Mentor trả lời câu hỏi, chữa bài Viết và Nói cho bạn. ' +
+          {A.uiTx('coMentGi') + ' ' +
             A.uiTx('coMentTurn', {
-              n: +((A.MENTOR_ROOM as { turnMins?: number }) || {}).turnMins! || 5,
+              n: +((A.MENTOR_ROOM as { turnMins?: number }) || {}).turnMins! || 10,
             })}{' '}
           <Html h={A.addonTipBtn ? A.addonTipBtn('') : ''} />
         </p>
@@ -286,7 +286,7 @@ function ThemMentor({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
           ) : null}
         </div>
         {tran > 0 && mk === 'month' ? <p className="sh-note">{A.uiTx('mtCap', { n: tran })}</p> : null}
-        {!app && tran === 0 ? <p className="sh-note">{A.uiTx('mtCap0')}</p> : null}
+        {!app && tran === 0 ? <p className="sh-note">{A.uiTx('mtCap0', { n: A.mentorConLai(S.mentorEx) })}</p> : null}
       </div>
     </details>
   );
@@ -359,8 +359,8 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
   if (S.gon && D.lines.length && !L.length && !S.mods.length && S.mentor)
     return (
       <section className="stack co-gon">
-        <div className="row">
-          <div>
+        <div className="flex items-start justify-between gap-4">
+          <div className="min-w-0">
             <h2 style={T18}>{D.lines.map((x) => x.name).join(', ')}</h2>
             <p className="muted" style={T14}>
               {D.lines
@@ -369,7 +369,7 @@ export function ChonGoi({ M, D, bam }: { M: MayDon; D: Don; bam: Bam }) {
                 .join(' · ')}
             </p>
           </div>
-          <b>{A.money(D.total)}</b>
+          <b className="flex-none whitespace-nowrap">{A.money(D.total)}</b>
         </div>
         <p>
           <button type="button" className="btn btn-sm b-o" data-gonx="" onClick={(e) => bam(() => M.boGon(), e.currentTarget)}>
