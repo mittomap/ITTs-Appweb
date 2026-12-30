@@ -1210,7 +1210,7 @@ export const ND_THEM = {
     ['{tên}', null, 'Bậc hoặc mức điểm, rồi mã màu']
   ],
   TOPIC_ART: [
-    ['{tên}', null, 'Chủ đề, rồi hình và hai màu nền']
+    ['{tên}', null, 'Chủ đề, rồi hình; hai màu nền của bản cũ không còn dùng']
   ],
   EXAM_REG: [
     ['exams[].tests', 'chữ[]', 'Các bài thi chọn được. Trống thì đơn không hỏi']

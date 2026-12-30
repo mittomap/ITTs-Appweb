@@ -166,7 +166,7 @@
       { id: 'MODULES', hidden: true, name: 'Thông tin module', desc: 'Tên, mô tả và màu của từng module.', cols: ['unit', 'desc'], one: 'module' },
       { id: 'VTOPICS', hidden: true, ic: 'vocab', name: 'Topic từ vựng', desc: 'Các topic trong module Bộ sưu tập từ vựng, gồm ảnh bìa, trình độ và danh sách từ. Nội dung lấy từ OLMS mỗi sáng: topic bạn sửa ở đây thì giữ bản sửa.', cols: ['id', 'name', 'level'], one: 'topic' },
       { id: 'VOCAB_TOPICS', hidden: true, ic: 'vocab', name: 'Từ cho Sổ tay', desc: 'Từ vựng theo chủ đề trong Sổ tay và bài chép.', one: 'chủ đề' },
-      { id: 'flash', hidden: true, ic: 'vocab', name: 'Hình flashcard', desc: 'Hình cho từng từ trên flashcard. Nếu từ chưa có hình riêng, app dùng hình và màu của chủ đề.', keys: ['WORD_PIC', 'TOPIC_ART', 'POS'] },
+      { id: 'flash', hidden: true, ic: 'vocab', name: 'Hình flashcard', desc: 'Hình cho từng từ trên flashcard. Nếu từ chưa có hình riêng, app dùng hình của chủ đề. Màu thẻ giống nhau ở mọi từ: xám khi chưa lật, xanh lá khi đã lật.', keys: ['WORD_PIC', 'TOPIC_ART', 'POS'] },
       { id: 'PIC_SETS', hidden: true, name: 'Nhìn tranh: bộ hình và từ', desc: 'Các bộ hình và từ của module Nhìn tranh gõ từ vựng.', cols: ['id', 'name'], one: 'bộ từ' },
       { id: 'SHADOW', hidden: true, name: 'Shadowing: bài nói', desc: 'Các bài nói theo câu mẫu.', cols: ['id', 'name', 'lv'], one: 'bài' },
       { id: 'PHRASES', hidden: true, name: 'Câu mẫu Writing: nhóm câu', desc: 'Nhóm câu mẫu và bài ghép câu.', cols: ['id', 'name', 'use'], one: 'nhóm câu' },
@@ -237,7 +237,7 @@
   /* ---------------- Nhãn tiếng Việt ---------------- */
   const KEY_NAME = {
     COURSE_SESSIONS: 'Nội dung bài học các khóa khác', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình khóa theo kỳ thi', COURSE_MAP: 'Thứ tự kỳ thi', VSTEP_FORMAT: 'Cấu trúc đề VSTEP', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', LEVEL_COLORS: 'Màu theo trình độ',
-    WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình & màu chủ đề', POS: 'Từ loại (viết tắt)',
+    WORD_PIC: 'Hình riêng theo từ', TOPIC_ART: 'Hình chủ đề', POS: 'Từ loại (viết tắt)',
     MENTOR: 'Gói lẻ của Mentor', MENTOR_UNITS: 'Mentor theo ngày, tuần, tháng', TUTOR: 'Mentor 1-1, Giáo viên 1-1', CAMPS: 'Chiến dịch ưu đãi',
     MAIN_COURSE: 'Khóa chính của tài khoản mẫu', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC',
     /* Mục menu gộp mang tên chung (Bảng giá, Danh hiệu, Tour hướng dẫn): khóa dữ liệu giữ tên riêng */
@@ -247,7 +247,7 @@
   KEYS.forEach((k) => { if (!KEY_NAME[k] && SEC[k]) KEY_NAME[k] = SEC[k].name; });
   const KEY_HELP = {
     MAIN_COURSE: 'Khóa người xem thử thấy đầu tiên khi vào tài khoản mẫu.', WORD_PIC: 'Từ (viết thường) → emoji hiện trên flashcard.',
-    TOPIC_ART: 'Tên chủ đề hoặc “Bài học n” → hình đại diện và 2 màu nền.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.',
+    TOPIC_ART: 'Tên chủ đề hoặc “Bài học n” → hình đại diện. Hai ô màu nền của bản cũ không còn dùng.', LEVEL_COLORS: 'Trình độ → màu huy hiệu.',
     VSTEP_LEVELS: 'Cột Thang điểm là mốc chấm thật: kết quả thi thử và luyện tập xếp bậc theo số nhỏ nhất ghi ở đây (vd. “6.0 – 8.0” là từ 6.0 trở lên đạt B2).',
     VSTEP_FORMAT: 'Cột Thời gian của Nghe, Đọc, Viết, Nói cũng là giờ làm bài thật của đề thi thử VSTEP (lấy số phút đầu tiên, vd. “~40 phút” là 40 phút).',
     DIFFS: 'Chỉ đổi tên hiển thị. Mã d1, d2, d3 là mã hệ thống, giữ nguyên.'
@@ -395,7 +395,7 @@
     ['CHEP.*.s.*', ['Câu tiếng Anh', 'File nghe (đường dẫn)', 'Bản dịch', 'Từ mới (từ: nghĩa; từ: nghĩa)']],
     ['PIC_SETS.*.words.*', ['Hình', 'Từ', 'Nghĩa']],
     ['VOCAB_TOPICS.*', ['Chủ đề', 'Danh sách từ']], ['VOCAB_TOPICS.*.1.*', ['Từ', 'Nghĩa', 'Câu ví dụ']],
-    ['TOPIC_ART.*', ['Hình', 'Màu nền 1', 'Màu nền 2']],
+    ['TOPIC_ART.*', ['Hình', 'Màu nền 1 (không còn dùng)', 'Màu nền 2 (không còn dùng)']],
     ['PRACTICE.*.passage.vocab.*', ['Từ', 'Nghĩa']], ['PRACTICE.*.blocks.*.passage.vocab.*', ['Từ', 'Nghĩa']],
     ['PHRASES.*.p.*', ['Câu mẫu', 'Nghĩa', 'Sắc thái']],
     ['DIFFS.*', ['Mã hệ thống', 'Tên hiển thị']]
