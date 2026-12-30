@@ -16,7 +16,7 @@ const pat = (h) => h.replace(/\?.*/, '').replace(/(buoi|phan|de)-\d+/g, '$1-N').
 /* Chỗ đã cân nhắc và để nguyên: ghi lý do */
 const BO_QUA = [
   { ten: '.sh-seg.bd-seg' } /* chọn bé: đổi màu cả app, cố ý để nhỏ, không phải việc chính của màn */,
-  { ten: '.sh-seg', chu: /^B1 \| B2$/ } /* Mục tiêu ở khối Mentor và Giáo viên 1-1: bước lọc trước ô Bạn cần gì; giá nằm trong thẻ gói, bấm gói thì màn tự cuộn tới thẻ (A.k1Cuon) */
+  { ten: 'gl-r-k1n' } /* thanh Số buổi nằm trong thẻ giá bên phải của khối Mentor và Giáo viên 1-1: giá đổi ngay dưới thanh, cùng thẻ (anh duyệt 30/12/2026); cột trái là mối quan tâm, không đổi theo */
 ];
 
 /* Chạy trong trang: đánh số các bộ lựa chọn đang thấy */
