@@ -14,7 +14,7 @@
   const redraw = () => { if (on()) U().rerender(); };
   const send = (act, p) => { const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'noapi' });
     return fetch(u, { method: 'POST', body: new URLSearchParams(Object.assign({ action: 'mentor_tk_' + act, key: key() }, p)) }).then((r) => r.json()).then((r) => (r && typeof r === 'object' ? r : { ok: false, error: 'net' })).catch(() => ({ ok: false, error: 'net' })); };
-  const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ chưa đúng.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).' : e === 'action' ? 'Máy chủ chưa cập nhật phần này, bạn thử lại sau ít phút.' : e === 'nhan' ? 'App của học viên đã nhận rồi nên không rút lại được. Bạn dùng Thu hồi nhé.' : e === 'none' ? 'Chưa có tài khoản nào với số này.' : e === 'bad' ? 'Máy chủ không nhận. Bạn xem lại số đã nhập rồi thử lại.' : 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại.');
+  const errText = (e) => (e === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).' : e === 'action' ? 'Máy chủ chưa cập nhật phần này, bạn thử lại sau ít phút.' : e === 'nhan' ? 'App của học viên đã nhận rồi nên không rút lại được. Bạn dùng Thu hồi nhé.' : e === 'none' ? 'Chưa có tài khoản nào với số này.' : e === 'bad' ? 'Máy chủ không nhận. Bạn xem lại số đã nhập rồi thử lại.' : 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại.');
   const LOC = [['tat', 'Tất cả'], ['co', 'Đang có gói'], ['het', 'Đã hết hạn'], ['chua', 'Chưa có gói'], ['cu', 'Chưa rõ hạn'], ['khoa', 'Đang tạm khóa']];
 
   /* ---------- Danh sách ---------- */
@@ -115,7 +115,6 @@
 
   let hen = 0;
   document.addEventListener('input', (e) => { if (!(e.target.dataset && 'hvq' in e.target.dataset)) return; X.q = e.target.value; clearTimeout(hen); hen = setTimeout(() => tai(), 350); });
-  document.addEventListener('submit', (e) => { if (e.target.dataset && e.target.dataset.odaform === 'key') { X.err = X.hvErr = ''; X.ds = X.hv = null; X.hvBusy = false; } }, true); /* orders.js lưu mật khẩu rồi vẽ lại trang */
   document.addEventListener('click', (e) => { const b = e.target.closest && (e.target.closest('[data-hv]') || (!String(getSelection()) && e.target.closest('[data-hvr]'))); if (!b) return; if (b.dataset.hvr) return mo(b.dataset.hvr); /* bấm đâu trong hàng cũng mở; đang bôi đen chép số thì thôi */ const k = b.dataset.hv;
     if (k === 'mo') { e.preventDefault(); mo(b.dataset.p); }
     else if (k === 'loc') { X.loc = b.dataset.v; redraw(); tai(); }

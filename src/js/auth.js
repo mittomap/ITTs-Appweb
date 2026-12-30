@@ -86,6 +86,8 @@
       /* Hộp thoại vừa đóng còn đang lùi mục đệm trong lịch sử (dialog.js): đợi xong mới chuyển trang, không thì lệnh lùi hủy lệnh chuyển và học viên kẹt ở trang cũ */
       const di = () => { let ov = false; try { ov = !!(history.state && history.state.ov); } catch (e) { /* bỏ qua */ } if (ov && n++ < 25) return setTimeout(di, 20); if (new URL(u).pathname !== location.pathname) return location.replace(u); A.loc.hash = '#/'; location.reload(); };
       return setTimeout(di, 30); }
+    /* Trang quản trị cũng vậy: đăng xuất từ hộp thoại (còn thay đổi chưa lưu) thì đợi mục đệm lùi xong, không thì tải lại bị hủy, bấm xong vẫn thấy trang cũ */
+    if (!id && window.ITTS_ADMIN) { let n = 0; const cho = () => { let ov = false; try { ov = !!(history.state && history.state.ov); } catch (e) { /* bỏ qua */ } if (ov && n++ < 25) return setTimeout(cho, 20); taiLai(); }; return setTimeout(cho, 30); }
     taiLai(); };
 
   /* Danh sách học viên gửi về (phản ánh, tư vấn, đăng ký thi) nằm theo từng tài khoản; trang quản trị đọc gộp mọi tài khoản trên máy, lưu thì trả về đúng chỗ */
@@ -127,7 +129,9 @@
       if (id === 'demo' && A.selling && A.selling()) return 'Tài khoản mẫu đã tắt. Bạn bấm Tạo tài khoản nhé.';
       /* Đang bán thật: mật khẩu quản trị là mật khẩu máy chủ (admin.js hỏi máy chủ rồi gọi enterAdmin), mật khẩu mẫu ai cũng biết nên không mở được gì */
       if (id === 'admin' && this.adminSafe()) return opt && opt.adminOnly ? 'Mật khẩu chưa đúng.' : 'Tài khoản này chỉ dùng ở trang quản trị.';
-      if (BUILTIN[id] && !BUILTIN[id].trial) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.'; go(id); return ''; }
+      if (BUILTIN[id] && !BUILTIN[id].trial) { if (pw !== PASS) return 'Mật khẩu chưa đúng.'; if (opt && opt.adminOnly && id !== 'admin') return 'Trang quản trị cần tài khoản quản trị.';
+        /* mật khẩu dùng chung ai cũng biết: vào từ cửa nào cũng gỡ mật khẩu máy chủ người trước để lại trên máy, không thì mở được dữ liệu học viên */
+        if (id === 'admin') { lr('itts-mq-key'); lr('itts-mq-cfgsent'); } go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
       if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';

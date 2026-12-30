@@ -1,6 +1,6 @@
 import { useLayoutEffect, useReducer, useRef, type ReactNode } from 'react';
 import { A, chu } from '../nen/app';
-import { Icon, kieu, TocDoDoc } from '../nen/chung';
+import { Icon, NghiaThe, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { PhuongAn } from '../nen/lam-bai';
 import { DongHo, KhungCau, useNhip } from '../nen/may';
@@ -193,8 +193,7 @@ function TheTu({ M, q }: O) {
           return (
             <button
               key={i}
-              className={'fc flex flex-col items-start text-left rounded-14 border-2 border-line [box-shadow:0_3px_0_var(--line)] bg-card min-h-26 px-3.5 py-3 gap-1 max-600:min-h-0 max-600:p-2.5 fc-art' + (pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu') + (mo ? ' on' : '')}
-              style={kieu({ '--fc1': art.c1, '--fc2': art.c2 })}
+              className={'fc flex flex-col items-start text-left rounded-14 border-2 min-h-26 px-3.5 py-3 gap-1 max-600:min-h-0 max-600:p-2.5 fc-art' + (pic ? ' fc-img' : duHinh ? '' : ' fc-topic fc-chu') + (mo ? ' on' : '')}
               data-pic={art.pic}
               data-flip={i}
               aria-pressed={mo}
@@ -215,7 +214,14 @@ function TheTu({ M, q }: O) {
                 </small>
               ) : null}
               {w[2] ? <ViDu cau={w[2]} tu={w[0]} /> : null}
-              <span>{mo ? w[1] : 'Xem nghĩa'}</span>
+              <span className="fc-nghia">
+                <u>{mo ? <NghiaThe m={w[1]} /> : 'Xem nghĩa'}</u>
+                {mo ? null : (
+                  <u className="cho" aria-hidden="true">
+                    <NghiaThe m={w[1]} />
+                  </u>
+                )}
+              </span>
             </button>
           );
         })}

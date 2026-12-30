@@ -239,6 +239,9 @@ window.App = window.App || {};
   A.mauMuc = (ic) => { const m = ((A.DISPLAY || {}).navMau || {})[MUON[ic] || ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Ba màu ô đang chọn ở form tư vấn (DISPLAY.tvMau); thiếu hay sai mã màu thì dùng màu trong app.css */
   A.applyTvMau = () => { const M = (A.DISPLAY || {}).tvMau || {}, st = document.documentElement.style; [['--tvM', M.mucTieu], ['--tvD', M.trinhDo], ['--tvG', M.thoiGian], ['--tvL', M.loTrinh]].forEach(([k, v]) => { if (/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v || '')) st.setProperty(k, v); else st.removeProperty(k); }); };
+  /* Ngày trong tuần đang chọn: mỗi ngày một màu sáng (DISPLAY.ngayMau, sửa ở admin › Cỡ hiển thị). d: 0 là Chủ nhật. Chữ tối hay trắng tùy màu nào đọc rõ hơn. Thiếu hay sai mã màu: undefined, ô theo màu đỏ chung */
+  A.mauNgay = (d) => { const m = ((A.DISPLAY || {}).ngayMau || {})[d ? 't' + (d + 1) : 'cn']; if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '')) return undefined;
+    const h = m.length === 4 ? m.replace(/[0-9a-f]/gi, '$&$&') : m, [r, g, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((x) => (x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return { backgroundColor: m, color: 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.19 ? '#16181D' : '#fff' }; };
   /* Menu trang quản trị, Cổng Mentor (DISPLAY.navMauQt) */
   A.mauMucQt = (ic) => { const m = ((A.DISPLAY || {}).navMauQt || {})[ic]; return /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(m || '') ? m : ''; };
   /* Hình của từng kỳ thi ở menu trái; màu: DISPLAY.navMau.vstep, aptis, toeic. Kỳ thi thêm sau dùng hình chung */

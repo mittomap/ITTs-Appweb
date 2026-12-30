@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { pwBox, qtrBusy } from './chung';
+import { qtrBusy, theLai } from './chung';
 import { form } from './form';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, OVan, qua } from './nen';
@@ -21,28 +21,7 @@ export function okTag(r?: any) {
   ) : null;
 }
 
-export function keyCard(at?: string) {
-  return (
-    <section className="qtr-card" data-tour-at={at} style={css('max-width:560px')}>
-      <h2>Nhập mật khẩu máy chủ để xem đăng ký thi</h2>
-      <p className="qtr-mute">
-        <Html h={Thi.U().keyHint} />
-      </p>
-      <form data-eraform="key" className="qtr-ra">
-        <label className="vh" htmlFor="era-key">
-          Mật khẩu máy chủ
-        </label>
-        {pwBox(<O id="era-key" className="qtr-in" type="password" autoComplete="off" placeholder="Mật khẩu máy chủ" />, 'max-width:280px')}
-        <button className="qtr-btn pri">Mở</button>
-      </form>
-      {Thi.X.err === 'key' ? (
-        <p className="mq-err" role="alert">
-          {Thi.errText('key')}
-        </p>
-      ) : null}
-    </section>
-  );
-}
+export const keyCard = (at?: string) => theLai('đăng ký thi', Thi.X.err === 'key', at);
 
 export function page(id?: any) {
   if (id) return one(id);
@@ -213,7 +192,7 @@ export function page(id?: any) {
                 {Thi.X.q
                   ? 'Không tìm thấy ai. Bạn thử số điện thoại, hoặc bấm Tất cả.'
                   : need
-                    ? 'Bạn nhập mật khẩu ở trên thì thấy đăng ký học viên gửi.'
+                    ? 'Bạn đăng nhập lại ở trên thì thấy đăng ký học viên gửi.'
                     : L.length
                       ? 'Không có đăng ký nào ở mục này.'
                       : 'Chưa có đăng ký nào. Học viên gửi ở trang Đăng ký thi trong app thì hiện ở đây.'}

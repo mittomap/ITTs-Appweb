@@ -1,5 +1,5 @@
 import { Html } from '../nen/html';
-import { crumbHtml, keyForm, qtrBusy } from './chung';
+import { crumbHtml, qtrBusy, theLai } from './chung';
 import { A, chuoi, css, O, Qt, qua } from './nen';
 
 /* Trang Học viên (admin › Học viên). CHỈ GIAO DIỆN: dữ liệu, phép tính, nút bấm ở src/admin/hoc-vien.js (nút mang data-hv="tên việc").
@@ -15,23 +15,9 @@ const tach = (what: string, mentor: boolean) =>
 const Dong = ({ ds, trong }: { ds: string[]; trong: string }) => (ds.length ? <>{ds.map((x) => <div key={x}>{x}</div>)}</> : <span className="qtr-mute">{trong}</span>);
 const Tag = ({ m, t }: { m: string; t: string }) => <span className={'tag ' + m}>{t}</span>;
 
-/* Chưa nhập mật khẩu, lỗi mạng, đang tải: dùng chung hai màn */
+/* Máy chủ chưa xác nhận đăng nhập, lỗi mạng, đang tải: dùng chung hai màn */
 function cho(err: string, xong: boolean) {
-  if (!Hv.key() || err === 'key')
-    return (
-      <section className="qtr-card max-w-[560px]">
-        <h2>Nhập mật khẩu máy chủ để xem học viên</h2>
-        <p className="qtr-mute mt-1.5 mb-3">
-          <Html h={Hv.U().keyHint} />
-        </p>
-        {keyForm()}
-        {err === 'key' ? (
-          <p className="mq-err" role="alert">
-            {Hv.errText('key')}
-          </p>
-        ) : null}
-      </section>
-    );
+  if (!Hv.key() || err === 'key') return theLai('học viên', err === 'key');
   if (err)
     return (
       <section className="qtr-card">
