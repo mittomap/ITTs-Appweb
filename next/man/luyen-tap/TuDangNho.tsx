@@ -25,7 +25,7 @@ export function TuDangNho({ T }: { T: DeLuyen }) {
         {V.map(([w, nghia]) => (
           <span key={w} className={'pv' + (so[w] ? ' on' : '')}>
             <button className="pv-say" data-pvsay={w} aria-label={'Nghe ' + w} onClick={() => A.tts.play(w)}>
-              <Icon ve="ear" s={14} />
+              <Icon ve="headphones" s={14} />
             </button>
             <b>{w}</b>
             <small>{nghia}</small>

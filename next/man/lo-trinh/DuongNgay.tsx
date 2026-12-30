@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { A, type NgayHoc, type TongQuanLoTrinh } from '../nen/app';
-import { Icon, kieu } from '../nen/chung';
+import { Icon, kieu, LogoDich } from '../nen/chung';
 
 /* Toàn bộ lộ trình là một con đường, mỗi ngày học đúng một nút (anh gửi mẫu 30/12/2026, docs/10 mục 76).
    Chia khúc theo chặng thật của học viên: A.loTrinh khuc() ở src/js/views/plan.js. Rê chuột, chạm, đi bằng phím mũi tên thì hiện khung chi tiết của ngày: src/js/duong-buoi.js (data-rdh) */
@@ -171,7 +171,7 @@ export function DuongNgay({ q }: { q: TongQuanLoTrinh }) {
                   cls: 'dich',
                   o: (
                     <span data-rdh={`<small>${e(t('ndDich'))}</small><b>${e(L.dayDu(q.exam))}</b>`} role="img" aria-label={t('ndDich') + ' ' + L.dayDu(q.exam)}>
-                      <Icon ve="flag" s={18} />
+                      <LogoDich s={24} />
                     </span>
                   ),
                   nhan: t('ndDichN'),
@@ -205,7 +205,7 @@ export function DuongNgay({ q }: { q: TongQuanLoTrinh }) {
                   {hien ? <Duong ds={ds} W={W} mau={mau} ten={ten} /> : null}
                   {cuoi && !hien ? (
                     <p className="nd-cuoi flex items-center gap-2 mt-4 mb-0 text-15 font-bold">
-                      <Icon ve="flag" s={18} />
+                      <LogoDich s={24} />
                       {t('ndDich') + ' ' + L.dayDu(q.exam)}
                     </p>
                   ) : null}

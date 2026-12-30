@@ -46,6 +46,18 @@ export function DauTrang({
     </section>
   );
 }
+/* Khách mở trang con trên máy tính: thanh trên cùng là menu khách, không có tên trang, nên trang tự ghi một dòng tên kèm nút quay lại (không phải thẻ). Điện thoại và người đã đăng nhập thấy tên ở thanh trên */
+export function TenTrangKhach({ ten, ve = ['#/module', 'Học thử'] }: { ten: string; ve?: [string, string] }) {
+  if (!A.auth?.guest) return null;
+  return (
+    <div className="ten-khach flex items-center gap-3 max-759:hidden">
+      <a className="ib" href={ve[0]} aria-label={'Quay lại ' + ve[1]}>
+        <Icon ve="back" />
+      </a>
+      <b className="text-22 leading-[1.3]">{ten}</b>
+    </div>
+  );
+}
 /* Khối mở đầu có bé lớn (A.hz). giua: đường bài học, vòng %...; nut: nút chính và nút phụ; hinh: thay bé (bậc thang); noi: lời bé; rong: phần chạy hết bề ngang khối */
 export function MoDau({
   mood = 'happy',
@@ -217,4 +229,9 @@ export function CongTacDoc({ xong }: { xong?: () => void }) {
       </span>
     </button>
   );
+}
+
+/** Đích của mọi con đường (Trang chủ, Lộ trình, Khóa học, Tiến độ): logo trung tâm. Lá cờ chỉ dành cho mốc giữa đường. `nen`: lót nền trắng khi đứng trên nền đậm */
+export function LogoDich({ s, nen }: { s: number; nen?: boolean }) {
+  return <img src="assets/favicon.png" width={s} height={s} alt="" className={'block flex-none' + (nen ? ' rounded-full bg-white p-px' : '')} />;
 }
