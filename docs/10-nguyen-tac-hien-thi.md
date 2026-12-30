@@ -818,3 +818,11 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - Dải chuyển mục nền nhạt chữ đỏ (`.sh-seg`, `.filters`, menu trái) giữ như cũ.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
+
+## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
+
+- Người đang học không cần một nút nổi trên mọi trang. Bé chỉ ra khi có lời đáng nói: việc vừa xảy ra, hạn khóa, lâu chưa học. Lời chào, lời tán gẫu không phải lý do để hiện.
+- Nói xong bé tự ẩn hẳn; đang rê chuột vào thì chờ đọc xong; lời nhắc hạn khóa, lâu chưa học nán lại 3 giây khi người học bấm hay cuộn. Bấm × chỉ đóng lời đó. Đang làm bài thì chỉ nói chuyện của bài, không bao giờ đứng một mình không lời. Bé ghé qua không làm trang nhảy, không chừa chỗ sẵn.
+- Ẩn một nút thì lối thay thế phải thấy ngay: Hỏi bé đứng đầu hộp Trợ giúp, nút Trợ giúp có trên thanh trên của mọi trang và trong bài học.
+- Khách chưa đăng nhập vẫn thấy bé, vì bé là trợ lý tư vấn (mục 34).
+- Kiểm: `node scripts/be-an-test.js`.
