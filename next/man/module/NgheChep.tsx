@@ -177,7 +177,7 @@ function TheBai({ x }: { x: BaiNghe }) {
       <div className="relative aspect-[400/190] overflow-hidden bg-soft">
         <AnhKho u={x.img} w={640} cls="vt-cover" />
       </div>
-      <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
+      <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16 [&_h3]:[text-wrap:balance]">
         <h3>{x.title}</h3>
         <small>{tenLoai(x)}</small>
         <div className="nc-foot">

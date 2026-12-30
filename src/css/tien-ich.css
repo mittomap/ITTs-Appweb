@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 66c15beae0de0cfd */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu e1536e6191bde3cd */
 *,
 ::before,
 ::after {
@@ -3798,6 +3798,9 @@
 .\[\&_h3\]\:leading-\[1\.3\] h3 {
   --tw-leading: 1.3;
   line-height: 1.3;
+}
+.\[\&_h3\]\:\[text-wrap\:balance\] h3 {
+  text-wrap: balance;
 }
 .\[\&_h3\]\:text-\[color\:var\(--bc\)\] h3 {
   color: var(--bc);
