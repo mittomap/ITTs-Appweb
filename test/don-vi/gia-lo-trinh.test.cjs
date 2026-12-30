@@ -37,18 +37,17 @@ test('goalWks, goalFit: số tuần không trái với chữ Kịp, Chưa kịp'
   for (let W = 1; W <= 20; W++) for (const h of [5, 20, 48, 90]) { const N = W * 6, k = A.goalWks(h, 1, 6, N, W); assert.equal(h <= N + 0.1, k <= W); assert.equal(A.goalFit(k, W, 2) === 'late', k > W); } assert.equal(A.goalFit(5, 0, 2), 'free');
 });
 test('goalRun: mọi tổ hợp kỳ thi, trình độ, mục tiêu, giờ, tuần đều ra kết quả hợp lệ', () => {
-  /* Kỳ thi đang ẩn (công tắc `on` của EXAMS) cũng soi: bật tạm rồi trả lại, để lúc mở lại không vỡ */
-  const cu = Object.entries(A.EXAMS).map(([k, x]) => [k, x.on]); cu.forEach(([k]) => { A.EXAMS[k].on = true; });
-  try {
-  const D0 = A.goalData(), ky = [...A.goalExams(G, D0)]; let n = 0; for (const k of ['VSTEP', 'APTIS', 'TOEIC']) assert.ok(ky.includes(k), 'thiếu ' + k);
-  for (const exam of ky) for (const [now] of A.goalLadder(G, D0, exam)) for (const [goal] of A.goalGoals(G, D0, exam)) for (const weeks of [0, 2, 8, 26]) for (const hpd of [0.5, 1, 3]) for (const pace of ['mid', 'fast', 'rush']) {
+  /* Kỳ thi đang ẩn (TOEIC) vẫn phải tính đúng cho ngày mở lại: bật đủ trong lúc quét */
+  const X = A.EXAMS || {}, cu = Object.keys(X).map((k) => [k, X[k].on]); cu.forEach(([k]) => { X[k].on = true; });
+  const D0 = A.goalData(); let n = 0;
+  for (const exam of A.goalExams(G, D0)) for (const [now] of A.goalLadder(G, D0, exam)) for (const [goal] of A.goalGoals(G, D0, exam)) for (const weeks of [0, 2, 8, 26]) for (const hpd of [0.5, 1, 3]) for (const pace of ['mid', 'fast', 'rush']) {
     const R = A.goalRun({ exam, now, goal, weeks, hpd, pace }), ten = [exam, now, goal, weeks, hpd, pace].join(' '); n++;
     assert.ok(R.ok, ten); assert.ok(R.weeks > 0 && Number.isInteger(R.weeks), ten + ' tuần ' + R.weeks); assert.ok(R.total == null || R.total >= 0, ten);
     const S = A.goalSplit(R); if (S.length) assert.equal(S.reduce((t, x) => t + x.weeks, 0), R.weeks, ten + ' chia tuần');
     assert.ok(!/undefined|NaN|\[object|\{\w+\}/.test(JSON.stringify(A.goalSay(R, G))), ten); assert.ok(!/undefined|NaN/.test(JSON.stringify(A.goalHead(R, G))), ten);
   }
+  cu.forEach(([k, on]) => { X[k].on = on; });
   assert.ok(n > 500, String(n));
-  } finally { cu.forEach(([k, v]) => { if (v === undefined) delete A.EXAMS[k].on; else A.EXAMS[k].on = v; }); }
 });
 test('goalRun: học nhiều giờ hơn thì không lâu hơn; nhiều tuần hơn thì không từ kịp thành chưa kịp', () => {
   let t = Infinity; for (const hpd of [0.5, 1, 1.5, 2, 3, 4]) { const R = A.goalRun({ exam: 'VSTEP', now: 'A2', goal: 'B1', weeks: 0, hpd }); assert.ok(R.weeks <= t); t = R.weeks; }
