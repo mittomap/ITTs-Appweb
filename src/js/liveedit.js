@@ -108,7 +108,9 @@
     if (hl) {
       sp.delete('hl'); history.replaceState(null, '', location.pathname + (sp.toString() ? '?' + sp : '') + A.loc.hash);
       if (!document.getElementById('itts-link-css')) { const css = document.createElement('style'); css.id = 'itts-link-css'; css.textContent = '.itts-pv-hl{outline:3px solid #2563EB!important;outline-offset:3px;border-radius:6px;background-color:rgba(37,99,235,.08)!important}'; document.head.appendChild(css); }
-      let k = 0; const tick = () => { if (A.leFind(hl) || ++k > 12) return A.leShow(hl); setTimeout(tick, 250); }; setTimeout(tick, 400);
+      let k = 0; /* máy chậm: màn chờ có chữ rồi mới thay bằng màn thật, chỗ tô mất theo thì tô lại (tối đa 10 giây) */
+      const giu = (n) => { if (!n) return; setTimeout(() => { if (!document.querySelector('.itts-pv-hl')) A.leShow(hl, true); giu(n - 1); }, 500); };
+      const tick = () => { if (A.leFind(hl) || ++k > 40) { if (A.leShow(hl)) giu(8); return; } setTimeout(tick, 250); }; setTimeout(tick, 400);
     }
   }
 
