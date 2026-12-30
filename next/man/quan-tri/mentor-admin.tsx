@@ -303,7 +303,13 @@ export function mqServer() {
 
 /* Phòng và tài khoản Zoom: tình trạng do máy chủ hỏi Zoom, đổi ngay tại đây (zoom-cau-hinh.ts). Chỉ trang quản trị */
 export function mqZoomCard() {
-  if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === 'key') return null;
+  if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === 'key')
+    return (
+      <section className="qtr-card" data-tour-at="mq-zoom">
+        <h2 className="m-0">Phòng và tài khoản Zoom</h2>
+        <p className="qtr-mute mt-1.5">Nhập mật khẩu máy chủ ở ô phía trên để xem và đổi phòng, đổi tài khoản Zoom.</p>
+      </section>
+    );
   Qt.zoomTai();
   const Z = Qt.ZCF,
     ban = Qt.zcfBusy;

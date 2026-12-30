@@ -7,7 +7,7 @@ Bản chạy thử dùng Google Apps Script gắn vào chính Google Sheet nhậ
 
 ## Đổi phòng, đổi tài khoản Zoom trong admin
 
-Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Chưa thấy thẻ này thì nhập mật khẩu máy chủ ở ô phía trên.
+Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Lần đầu trên máy này thì nhập mật khẩu máy chủ ở ô phía trên trước.
 
 **Đổi hoặc nối một phòng:** bấm **Đổi phòng** (hoặc **Nối phòng**), dán cả lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã, link. Bấm **Lưu phòng**. Máy chủ hỏi Zoom trước, sai thì báo ngay và giữ phòng cũ.
 

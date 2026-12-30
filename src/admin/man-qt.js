@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu de4671042f638921 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ea1d437939e91c87 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1308,7 +1308,11 @@
     ] });
   }
   function mqZoomCard() {
-    if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === "key") return null;
+    if (!A.mq.api() || !localStorage.getItem(A.mq.AKEY) || A.mq.net().err === "key")
+      return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("section", { className: "qtr-card", "data-tour-at": "mq-zoom", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h2", { className: "m-0", children: "Phòng và tài khoản Zoom" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute mt-1.5", children: "Nhập mật khẩu máy chủ ở ô phía trên để xem và đổi phòng, đổi tài khoản Zoom." })
+      ] });
     Qt.zoomTai();
     const Z = Qt.ZCF, ban = Qt.zcfBusy;
     const the = (mau, t) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag" + (mau ? " er-t-" + mau : ""), children: t });
