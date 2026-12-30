@@ -3,9 +3,9 @@ import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, veLai } from '../nen/man';
-import { so } from '../tu-van/chung';
 import { DanHaiTrang } from './NguoiDay';
-import { DaChon, HocPhiThang, K, LuoiChang, OChang, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
+import { BieuDoChang } from './BieuDoChang';
+import { DaChon, HocPhiThang, K, SanKhau, ThanhKyThi, U, chonKy, toiTuVan } from './chung';
 
 /* Học phí của khách (#/khoa-hoc). Anh 23/12/2026: "chưa qua tư vấn lộ trình mà vào luôn chỗ học phí, nhìn như kiểu ko biết giá này là sao, tại sao mua luôn".
    Thẻ có 2 trạng thái theo kỳ thi đang xem:
@@ -86,7 +86,6 @@ function HocPhi() {
       .map((c) => c!),
     NE = A.gfPlanNeed(ex),
     gm = A.moSug(NE),
-    hpd = +(A.goalState!.get().hpd || 0) || 1.5,
     X = K().nay(),
     hop = K().changHop(ex),
     daTuVan = !!(X.ex === ex && X.goal && X.now) /* đã đủ câu trả lời để có lộ trình của kỳ thi đang xem */,
@@ -215,35 +214,22 @@ function HocPhi() {
           <h2 id="gx-legs-h" className="gx-h2">
             {U('gCcTitleMo', 'Các chặng {kythi}', { kythi: ex })}
           </h2>
-          <span className="muted">{U('gCcWkNote', 'Thời gian tính khi học {gio} giờ mỗi ngày', { gio: so(hpd) })}</span>
         </div>
-        <LuoiChang duong={duong}>
-          {duong.map((c, i) => {
-            const hopVoi = (A.COURSE_INFO[c.id] || {}).fit,
-              dai = U('gCcDurMo', '{buoi} bài · khoảng {tuan}', { buoi: '\u0001', tuan: A.lauTx(A.goalLegWeeks(c.id, hpd), 'con') })
-                .replace('\u0001 bài', A.sesTx(c))
-                .replace('\u0001', String(c.sessions));
-            return (
-              <OChang
-                key={c.id}
-                c={c}
-                i={i}
-                hop={hop.includes(c.id)}
-                nho={
-                  <>
-                    <small>{dai.charAt(0).toUpperCase() + dai.slice(1)}</small>
-                    {hopVoi ? <small>{U('gxFitFor', 'Hợp với: {v}', { v: hopVoi })}</small> : null}
-                  </>
-                }
-                chan={
-                  <>
-                    <a className="btn gx-lnut nhe" href={A.url.course(c.id)}>{U('gCcMoreMo', 'Xem chi tiết chặng')}</a>
-                  </>
-                }
-              />
-            );
-          })}
-        </LuoiChang>
+        <BieuDoChang
+          duong={duong}
+          hop={hop}
+          the={(c) => {
+            const hopVoi = (A.COURSE_INFO[c.id] || {}).fit;
+            return {
+              ruot: hopVoi ? <span className="text-15 leading-[1.45] text-ink2">{U('gxFitFor', 'Hợp với: {v}', { v: hopVoi })}</span> : null,
+              chan: (
+                <a className="btn gx-lnut nhe" href={A.url.course(c.id)}>
+                  {U('gCcMoreMo', 'Xem chi tiết chặng')}
+                </a>
+              ),
+            };
+          }}
+        />
       </section>
       <DanHaiTrang ex={ex} />
       <section className="gx-sec">

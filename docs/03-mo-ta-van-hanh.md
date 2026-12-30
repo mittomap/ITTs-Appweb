@@ -167,6 +167,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `mot-khung-test.js` | Tư vấn lộ trình (khách, tài khoản, từng câu, từng thẻ) vừa một khung hình ở 5 cỡ máy tính, điện thoại; giá và nút chính luôn thấy, chữ không quá nhỏ (docs/10 mục 71). `ANH=thư mục` chụp từng màn |
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
+| `bieu-do-chang-test.js` | Biểu đồ chặng ở Học thử, Học phí của khách: 6 ca có đáp án viết sẵn (số bài, thời gian, thẻ trong lộ trình), 5 cỡ màn, thêm TOEIC lúc mở |
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
@@ -389,10 +390,10 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Đổi chữ trên trang Hỏi Mentor, hộp Hỏi Mentor câu này, hộp báo đến lượt, ô kiểm tra mic/camera: Mentor › Khung giờ & phòng › Chữ trên trang Hỏi Mentor (bấm để mở, mỗi dòng có nhãn nói chữ đó hiện ở đâu; giữ nguyên `{n}`, `{time}`, `{room}`... vì app tự điền). Chữ trên nút hỏi trong bài: `qBtn`; gợi ý trong ô hỏi nhanh: `qPh`; lời mời mua gói trong hộp hỏi: `qBuy`; số câu hỏi thử cho người chưa có gói trả phí (tính cả Hỏi thêm): `freeAsks`; hạn dùng buổi Mentor: `validMonths` (tháng). Hoặc bật Sửa trực tiếp tại giao diện rồi bấm "Sửa" trên hộp hỏi.
 - Bản demo chưa có máy chủ: hàng chờ chỉ chung giữa app và admin mở trên cùng một trình duyệt. Luật và việc nối máy chủ, Zoom: [07 Đặc tả Mentor Zoom](07-dac-ta-mentor-zoom.md).
 
-### Chia trang danh sách dài (A.pager, 17/12/2026)
+### Danh sách dài: Xem thêm, chia trang (A.pager, 17/12/2026, đổi 30/12/2026)
 
-- Trạng thái trang nằm trong bộ nhớ trang (không lưu `localStorage`): tải lại là về trang 1; app học viên đổi route thì `A.pagerReset()`; admin giữ trang khi mở một mục rồi quay lại bảng.
-- Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; id duy nhất trên trang.
+- Trạng thái trang nằm trong bộ nhớ trang (không lưu `localStorage`): tải lại là về đầu. App học viên: nút Xem thêm nối tiếp bên dưới (`A.pagerThem`); đổi route thì `A.pagerDoi(tu, den, lui)` cất số mục đã mở, quay lại thì trả đúng như cũ. Quản trị, Cổng Mentor: Trước, Sau; admin giữ trang khi mở một mục rồi quay lại bảng.
+- Nút mang `data-pgr="id|trang"` (không dùng `data-pg`, tên đó của nút chạy tour admin). Bắt ở `src/js/app.js` (click chung) và listener click đầu tiên của `src/admin/admin.js`. Danh sách mới: gọi `A.pager`, đặt `data-pgl="id"` lên vỏ, chèn `.html` dưới danh sách; lưới thẻ lấy `per` từ `useLuoi` (`next/man/nen/man.tsx`) để luôn tròn hàng; id duy nhất trên trang.
 - Khi có máy chủ: danh sách dữ liệu thật (lượt gặp, tin nhắn, phản ánh, đơn) nên lấy theo trang từ máy chủ; xem docs/04.
 
 ### Kết quả phần bài học khi làm lại (A.bestRes, 17/12/2026)

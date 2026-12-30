@@ -2832,7 +2832,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
   .topbar.g-top .crumb .ib,.topbar.g-top .crumb nav>a,.topbar.g-top .crumb nav>span{display:none}
   .topbar.g-top .crumb{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
-@media (min-width:760px) and (max-width:859px){.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}.topbar.g-top .g-tn{padding:0 7px;font-size:14.5px}} /* hẹp: menu canh giữa khoảng còn lại, không bị nút giỏ đè */
+@media (min-width:760px) and (max-width:1099px){.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}} /* hẹp: menu canh giữa khoảng còn lại, không bị nút giỏ đè */
 .g-tn{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink2);text-decoration:none;white-space:nowrap}
 .g-tn svg{display:none}.g-ngan{display:none}
 .g-tn[aria-current=page]{background:var(--redT);color:var(--redI)}
@@ -2886,17 +2886,11 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 /* Trải nghiệm */
 .gx-bleed:first-child{margin-top:-8px}
 .gx-stage{background:var(--card);border-radius:22px;box-shadow:0 30px 60px -28px rgba(60,30,12,.45),0 2px 6px rgba(60,30,12,.06);padding:clamp(18px,2.4vw,26px)}
-.gx-legc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
-@media (min-width:620px){.gx-legc.cot{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (min-width:1000px){.gx-legc.cot{grid-template-columns:repeat(var(--cot),minmax(0,1fr));grid-template-rows:repeat(var(--hang),auto);grid-auto-flow:column}}
-/* --lt nền thẻ, --ld màu nút: chung.tsx MAU_CHANG */
-.gx-lc{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:20px;background:var(--lt,var(--soft2));color:var(--ink);text-decoration:none}
-.gx-lc small{color:var(--ink2);font-size:14px;line-height:1.45}
+/* Biểu đồ chặng: next/man/khach/BieuDoChang.tsx. --lt nền thẻ, --ld màu nút (nen/mau-chang.ts) */
 .gx-lnh{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:99px;background:var(--card);color:var(--ld,var(--ink));font-size:13px;font-weight:600;line-height:1.35}
 .gx-lnh.dam{background:var(--ld,var(--ink));color:#fff}
 .btn.gx-lnut{background:var(--ld,var(--ac));color:#fff;border:0}.btn.gx-lnut.nhe{background:var(--card);color:var(--ld,var(--ink))}
 @media (hover:hover){a.gx-lc:hover .gx-lnut,a.gx-lnut:hover{filter:brightness(1.12)}.btn.gx-lnut.nhe:hover{filter:none;background:color-mix(in srgb,var(--card) 70%,transparent)}}
-@media (max-width:619px){.gx-legc{gap:12px}.gx-lc{padding:16px}}
 /* Học thử, Xem thử ở phần khách luôn đỏ chữ trắng, kể cả khi khách chọn bé khác (anh 30/12/2026) */
 .btn.b-r.gx-solid.gx-do{background:var(--redI);box-shadow:0 4px 0 #7F0E17}
 /* Đăng nhập trên thanh đầu trang khách: đỏ chữ trắng như nút Học thử, bé nào cũng vậy (anh 30/12/2026) */
@@ -3058,7 +3052,9 @@ a.ws-chip{text-decoration:none}
 @media (min-width:760px){.shell:not(:has(.g-top)) .gx-bleed{margin-inline:0;border-radius:20px}} /* có menu trái: dải tràn viền không chui dưới menu */
 @media (min-width:640px) and (max-width:860px) and (max-height:520px){.exam-bar{padding-block:6px}.exam-bar .mk-steps{order:0;width:auto;flex:0 1 auto;margin-left:auto}.exam-bar .rp-btn.bar span{display:none}} /* điện thoại xoay ngang: thanh đầu bài thi một hàng */
 @media (max-width:1023px){body:has(.tutor-fab:not(.an-be)) .gl-mini{margin-right:60px}} /* bé nổi ở góc phải: thanh kết quả chừa chỗ, không bị che chữ Xem gợi ý */
-@media (min-width:760px) and (max-width:1023px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
+@media (min-width:760px) and (max-width:1099px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
+/* 760 tới 859px mà có cả nút giỏ, trợ giúp, đăng nhập: thu chữ, logo, bỏ hình ở nút Đăng nhập để năm mục không đè logo (anh 30/12/2026) */
+@media (min-width:760px) and (max-width:859px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tn{padding-inline:7px;font-size:14px}.topbar.g-top .brand-logo img{height:42px;margin-block:0}.g-top .chip-login svg{display:none}}
 @media (min-width:901px){.exam .dinh-tren{--tru:100px}.mk-read .dinh-tren,.rl-exam .dinh-tren{--tru:184px}.mock .exam .dinh-tren.dinh-tren{--tru:calc(var(--rl-top,60px) + var(--ghim,0px) + 32px)}.exam .dinh-tren,.exam .dinh-tren .passage{max-height:min(calc(100vh * var(--vf, 1) - var(--tru)),var(--cao,9999px))}} /* --cao: cuon.js, phần màn còn thấy khi cột chưa dính */
 /* Màn hẹp: lộ trình → nút Học thử + học phí → 2 lối tiếp (nút chính không bị đẩy xuống dưới) */
 @media (max-width:900px){.gx-resl .gx-after{grid-template-columns:1fr;order:2}.gx-resg>.gx-buyc{order:1}}

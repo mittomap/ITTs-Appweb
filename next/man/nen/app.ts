@@ -39,6 +39,7 @@ export type KhoaHoc = {
   targetName: string;
   band: string;
   sessions: number;
+  hours?: number; /* tổng giờ cả chặng */
   mins?: number;
   altOf?: string; /* bản học nhanh của chặng nào */
   draft?: boolean;
@@ -774,8 +775,9 @@ export interface AppCu {
   words(t: string): number;
   money(n: number): string;
   fmtDate(d: number | Date): string;
-  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string; prev?: string; next?: string; pageT?: string }): { rows: T[]; html: string };
+  pager<T>(id: string, ds: T[], o?: { per?: number; key?: string; don?: string }): { rows: T[]; html: string };
   pagerPer(): number;
+  pagerLuoi(): number;
   DIFFS: [string, string][];
   diff(lv?: string): { key: string; name: string };
   diffOk(dangLoc: string, lv: string): boolean;

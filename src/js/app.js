@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798652542';
+  A.LOGO = 'assets/logo.png?v=1798652859';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -166,7 +166,6 @@
     const hash = canon();
     const msg = !A._skipGuard && hash !== shown ? guardMsg() : null;
     A._skipGuard = false;
-    if (!msg && hash !== shown && A.pagerReset) A.pagerReset(); /* sang trang khác: danh sách chia trang mở lại từ trang 1 */
     if (msg) {
       history.pushState(null, '', shown);
       A.dialog({ title: 'Thoát khỏi bài đang làm?', html: `<p class="muted">${A.esc(msg)}</p>`, art: A.cam ? A.cam('think', 72) : '', ok: 'Thoát', cancel: 'Ở lại làm tiếp', cls: 'dlg-sm' })
@@ -175,7 +174,11 @@
     }
     /* Nhớ vị trí cuộn của trang đang rời; nếu là quay lại trang trước thì trả về đúng chỗ cũ */
     scrollMem[shown] = scrollY;
+    /* Mở một mục, sang vài mục kế rồi trở ra danh sách đã bấm Xem thêm: cũng là quay lại, không bắt bấm lại từ đầu */
+    const cu = hash !== shown && A.pagerMo(hash) ? trail.lastIndexOf(hash) : -1;
+    if (cu >= 0 && cu < trail.length - 1 && trail.slice(cu + 1).every((h) => h.startsWith(hash.replace(/\/$/, '') + '/'))) trail.splice(cu + 2);
     const isBack = trail.length > 1 && trail[trail.length - 2] === hash;
+    if (hash !== shown) A.pagerDoi(shown, hash, isBack);
     if (isBack) trail.pop(); else if (trail[trail.length - 1] !== hash) trail.push(hash);
     if (trail.length > 50) trail.splice(0, trail.length - 50);
     shown = hash;
@@ -274,7 +277,7 @@
 
   document.addEventListener('click', (e) => {
     const b = e.target.closest('button'); if (!b || b.disabled || !cur) return;
-    if (b.dataset.pgr != null) { const id = A.pagerGo(b), dir = b.dataset.pgd; rerender(null); /* nút còn nguyên trong trang, neo theo nút thì lệch với pagerTop */ A.pagerTop(id, dir); } /* thanh chia trang dùng chung (A.pager, util.js) */
+    if (b.dataset.pgr != null) A.pagerThem(b, () => rerender(null)); /* nút Xem thêm dùng chung (A.pager, util.js) */
   });
   window.addEventListener('hashchange', render);
   window.addEventListener('pagehide', () => { if (A.tts) A.tts.stop(); });

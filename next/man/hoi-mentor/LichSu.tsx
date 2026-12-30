@@ -8,7 +8,7 @@ import type { CauHoi, DuLieu, Luot } from './kieu';
 import type { MayMentor } from './may';
 import { TuMentor } from './TrongPhong';
 
-/* Lịch sử: câu hỏi qua tin nhắn, các lượt đã gặp Mentor (ngày, Mentor, số phút, bài giao, ghi chú), ngày được cộng bù. Nhóm theo ngày, chia trang */
+/* Lịch sử: câu hỏi qua tin nhắn, các lượt đã gặp Mentor (ngày, Mentor, số phút, bài giao, ghi chú), ngày được cộng bù. Nhóm theo ngày, dài thì bấm Xem thêm */
 export type Loc = 'all' | 'turn' | 'ask';
 const Dong = ({ cls, dau, nho, children }: { cls?: string; dau: ReactNode; nho: string; children?: ReactNode }) => (
   <li className={'mq-h flex flex-col items-start gap-1 px-0 py-2.5 [border-bottom:1px_solid_var(--line)] last:[border-bottom:0] [&_p]:whitespace-pre-line [&_p]:text-15' + (cls || '')}>
@@ -168,9 +168,7 @@ export function LichSu({ m, d, loc, doiLoc }: { m: MayMentor; d: DuLieu; loc: Lo
     trang = A.pager('mq-hist', ds, {
       per: Math.max(3, C().histPer || 5),
       key: loc,
-      prev: T('hPrev'),
-      next: T('hNext'),
-      pageT: T('hPage'),
+      don: 'pgkMuc',
     });
   let cu = '';
   return (
