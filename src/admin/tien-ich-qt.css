@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 1c35d795e9e0f8de */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 9cf4c680b7d7debb */
 *,
 ::before,
 ::after {
@@ -105,9 +105,6 @@
 }
 .left-2 {
   left: calc(4px * 2);
-}
-.left-2\.5 {
-  left: calc(4px * 2.5);
 }
 .left-3\.5 {
   left: calc(4px * 3.5);
@@ -1415,14 +1412,8 @@
 .border-\[\#FDE3CC\] {
   border-color: #FDE3CC;
 }
-.border-\[color-mix\(in_srgb\,var\(--amb\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--amb) 30%, transparent);
-}
 .border-\[color-mix\(in_srgb\,var\(--bc\)_30\%\,transparent\)\] {
     border-color: color-mix(in srgb, var(--bc) 30%, transparent);
-}
-.border-\[color-mix\(in_srgb\,var\(--red\)_30\%\,transparent\)\] {
-    border-color: color-mix(in srgb, var(--red) 30%, transparent);
 }
 .border-card {
   border-color: var(--card);
@@ -1453,9 +1444,6 @@
 }
 .bg-\[\#EEF6FF\] {
   background-color: #EEF6FF;
-}
-.bg-\[\#F3F8FF\] {
-  background-color: #F3F8FF;
 }
 .bg-\[\#FDF2F8\] {
   background-color: #FDF2F8;
@@ -1555,9 +1543,6 @@
 }
 .bg-\[rgba\(255\,255\,255\,\.12\)\] {
   background-color: rgba(255, 255, 255, .12);
-}
-.bg-\[rgba\(255\,255\,255\,\.92\)\] {
-  background-color: rgba(255, 255, 255, .92);
 }
 .bg-ac {
   background-color: var(--ac);
@@ -3902,9 +3887,6 @@
 .\[\&_b\]\:text-ink b {
   color: var(--ink);
 }
-.\[\&_b\]\:text-redI b {
-  color: var(--redI);
-}
 .\[\&_b\]\:\[font-variant-numeric\:tabular-nums\] b {
   font-variant-numeric: tabular-nums;
 }
@@ -4705,9 +4687,6 @@
 .\[\&_small\]\:mr-1 small {
   margin-right: 4px;
 }
-.\[\&_small\]\:ml-1 small {
-  margin-left: 4px;
-}
 .\[\&_small\]\:block small {
   display: block;
 }
@@ -5176,9 +5155,6 @@
 }
 .\[\&_ul\]\:mb-0 ul {
   margin-bottom: 0px;
-}
-.\[\&_ul\]\:pl-4\.5 ul {
-  padding-left: calc(4px * 4.5);
 }
 .\[\&_ul\]\:pl-5 ul {
   padding-left: calc(4px * 5);

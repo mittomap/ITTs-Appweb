@@ -51,7 +51,7 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     const home = await xem('#/'), hoc = dung === 'hoc', moi = dung === 'moi', het = dung === 'het';
     co(hoc || !home.plan, `Trang chủ ${hoc ? '' : 'không '}mời đặt lộ trình đến ngày thi`); if (hoc) co(home.plan === 1, 'Trang chủ có đúng một thẻ lộ trình');
     co(/Học thử miễn phí|Bạn vẫn làm được/.test(home.t) === !hoc, 'khối học thử chỉ hiện khi chưa có khóa còn hạn');
-    const du6 = Object.keys((W.st || {}).modules || {}).length === MODS.length; co((home.mod === 1) === (!hoc && !du6), 'module gọn một khối khi chưa có khóa còn hạn'); co(hoc || !/300\.000đ/.test(home.t), 'không bày giá module khi chưa có khóa còn hạn');
+    co((home.mod === 1) === !hoc, 'module gọn một khối khi chưa có khóa còn hạn'); co(hoc || !/300\.000đ/.test(home.t), 'không bày giá module khi chưa có khóa còn hạn');
     co(home.renew.includes('Mua thêm') === hoc, 'nút Mua thêm chỉ có khi còn khóa'); if (het) co(home.renew.length === 1 && /Gia hạn/.test(home.renew[0]), 'Trang chủ một nút Gia hạn: ' + home.renew.join(' | '));
     if (moi) co(/Chọn lộ trình/.test(home.t) === !W.don && !home.renew.length, W.don ? 'đơn đang chờ thì mời học thử, không mời mua lần nữa' : 'nút chính là Chọn lộ trình, không có Gia hạn');
     if (/Mentor|module/.test(who) && moi) co((home.t.match(/Chọn lộ trình/g) || []).length === 1 && !/gia hạn/i.test(home.t), 'một nút Chọn lộ trình, không nhắc gia hạn khi chưa từng mua khóa');
@@ -70,13 +70,11 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     if (moi) { const ht = await xem('#/hoc-thu'); co(ht.at === '#/' || ht.at === '', 'địa chỉ Học thử của khách đưa về Trang chủ'); }
     co(!/^Tài khoản của bạn\s*\n+\s*(Bạn có mã|Lịch sử|Đăng ký|Cài đặt)/m.test(ho.t), 'Hồ sơ không có thẻ Tài khoản trống');
     const mo = await xem('#/module'); if (moi) co(!/các khóa đã hết hạn/.test(mo.t) && !mo.renew.length, 'trang Module không nói hết hạn với người chưa từng mua khóa');
-    /* Mua kèm (cột hai của khung chọn demo cũng bấm ra các ca này): thứ đang có thì thấy ở Hồ sơ, không mời mua lại; chưa có thì không nói là có */
-    const cM = Object.keys((W.st || {}).modules || {}).length, BAN = await p.evaluate(() => App.modBan().map((m) => m.id)), cB = BAN.filter((k) => ((W.st || {}).modules || {})[k]).length, cT = !!(W.st || {}).mentor;
-    co(/mentor theo (ngày|tuần|tháng)/.test(ho.low) === cT, 'Hồ sơ có thẻ Mentor đúng khi có Mentor'); co((ho.low.match(/đã sở hữu (\d+)/) || [])[1] === (cM ? String(cM) : undefined), `Hồ sơ ghi đúng số module (${cM})`);
-    co((mo.t.match(/^Đã mua$/gm) || []).length + (mo.t.match(/^Tạm khóa/gm) || []).length >= cB && (mo.t.match(/^Mua$/gm) || []).length === BAN.length - cB, `trang Module: ${BAN.length - cB} nút Mua cho module đang bán mà chưa có`);
-    co((mo.t.match(/^Tạm khóa$/gm) || []).length >= MODS.length - BAN.length && (mo.t.match(/Bạn đã mua\. Module đang cập nhật/g) || []).length === cM - cB, 'module đang tạm khóa: có nhãn, người đã mua thấy lời báo không phải mua lại');
-    co(new RegExp(`đã có đủ ${BAN.length} module`).test(mo.t) === (cB === BAN.length) && (cB < BAN.length || !/giảm 10%|một module/.test(mo.t)), 'đủ module thì không nhắc giá, mức giảm'); if (cB === BAN.length && hoc) co(!/Module luyện thêm/.test(home.t), 'đủ module thì Trang chủ không mời mua module');
-    if (!hoc && !cB) { const so = (t, x) => (t.replace(/\n/g, ' ').match(new RegExp('Nghe chép chính tả ' + x + ' (\\d+)')) || [])[1]; const a = so(home.t, 'Thử'), b2 = so(mo.t, 'Dùng thử'); co(a && a === b2, `số bài thử module ở Trang chủ và trang Module như nhau (${a}, ${b2})`); }
+    /* Module mở hết cho mọi người, không bán riêng, không khóa (anh 30/12/2026); đơn module cũ không còn hiện thành quyền ở Hồ sơ. Mentor đang có thì thấy ở Hồ sơ */
+    const cT = !!(W.st || {}).mentor; co(/mentor theo (ngày|tuần|tháng)/.test(ho.low) === cT, 'Hồ sơ có thẻ Mentor đúng khi có Mentor'); co(!/module/.test(ho.low.replace(/module khác/g, '')), 'Hồ sơ không còn dòng quyền module');
+    const CAM = /Mua để mở|Mua module|Tạm khóa|Dùng thử|Đã mua|đã sở hữu|mua kèm|giá/i; co(!CAM.test(mo.t) && (mo.t.match(/^Vào học$/gm) || []).length === MODS.length, 'trang Module: 6 thẻ Vào học, không khóa, không giá');
+    co(!/Mua kèm khóa|mỗi module giá|Thử \d+ (bài|topic|nhóm)/i.test(home.t), 'Trang chủ không mời mua module');
+    for (const h of await p.evaluate(() => [['shadowing', App.SHADOW], ['cau-mau', App.PHRASES], ['nhin-tranh', App.PIC_SETS], ['tu-vung', App.VTOPICS], ['nghe-chep', App.CHEP]].map(([g, L]) => '#/module/' + g + '/' + L.at(-1).id))) { const v = await xem(h); co(v.at === h && !CAM.test(v.t.replace(/đánh giá/gi, '')), 'vào được bài cuối ' + h.split('/')[2]); }
     const kh = await xem('#/khoa-hoc'); if (/TOEIC còn/.test(who)) co(/Mục tiêu TOEIC/.test(kh.t) && kh.t.indexOf('Mục tiêu TOEIC') < kh.t.indexOf('Đã hết hạn học'), 'trang Khóa học: khóa còn hạn đứng trước khóa đã hết');
     await xem('#/hoi-mentor');
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;

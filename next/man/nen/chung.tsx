@@ -173,59 +173,7 @@ export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: st
   );
 }
 
-/* ---------- Module mua thêm ---------- */
-/* Bấm phần tử có data-buymod: views/modules.js mở hộp mua */
-export const NhanKhoa = () => (
-  <span className="tag t-gray mod-lock inline-flex items-center gap-1">
-    <Icon ve="lock" s={12} />
-    {' Mua để mở'}
-  </span>
-);
 const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc');
-/* Khung đầu trang module: đang dùng thử, hoặc đã mua mà không còn khóa nào còn hạn. thu: số bài thử; moi: câu mời mở khóa */
-export function KhungModule({ id, thu, moi }: { id: MaModule; thu: string; moi: string }) {
-  useDuLieu();
-  if (!A.modOwned(id)) {
-    const mua = A.modCanBuy();
-    return (
-      <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink">
-        <Icon ve="lock" s={16} />
-        <span>
-          {'Bạn đang dùng thử '}
-          <b>{thu}</b>
-          {` ${moi}` + (mua ? '' : ' ' + chu('modTrialWith', 'Module chỉ dùng được khi bạn có khóa học còn hạn.'))}
-        </span>
-        <button className="btn btn-sm b-o text-redI border-[color-mix(in_srgb,var(--red)_30%,transparent)]" data-buymod={id}>
-          <Icon ve="cart" s={16} />
-          {' ' + (mua ? 'Mua module' : chu('modBuyWith', 'Mua kèm khóa'))}
-        </button>
-      </div>
-    );
-  }
-  if (A.appActive()) return null;
-  if (!A.account().items.length)
-    return (
-      <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp">
-        <Icon ve="lock" s={16} />
-        <span>{chu('modNoCourse', 'Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.')}</span>
-        <a className="btn btn-sm b-r" href={linkKhoa()}>
-          {chu('heroPickBtn', 'Chọn lộ trình')}
-        </a>
-      </div>
-    );
-  return (
-    <div className="mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp">
-      <Icon ve="lock" s={16} />
-      <span>
-        Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày <b>{A.fmtDate(A.account().end)}</b>), nên hiện bạn chỉ mở được bài
-        dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module.
-      </span>
-      <button className="btn btn-sm b-r" data-renew="">
-        Gia hạn khóa học
-      </button>
-    </div>
-  );
-}
 /* Thẻ kết quả cuối một bài */
 export function CuoiBai({ dung, moc, ten, giua, children }: { dung: number; moc: [string, string]; ten: string; giua?: ReactNode; children: ReactNode }) {
   return (

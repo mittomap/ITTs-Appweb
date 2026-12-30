@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { A, chu, type Topic } from '../nen/app';
-import { AnhKho, DauTrang, Icon, KhungModule, TocDoDoc } from '../nen/chung';
+import { AnhKho, DauTrang, Icon, TocDoDoc } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -48,11 +48,6 @@ function DanhSach() {
           </a>
         }
       />
-      <KhungModule
-        id="vocab"
-        thu={`${A.MODULES.vocab.trial} topic đầu`}
-        moi={`miễn phí. Mở khóa cả ${A.VTOPICS.length} topic với giá ${A.money(A.MODULES.vocab.price)}. Sổ tay của tôi luôn dùng miễn phí.`}
-      />
       <div className="row v-tools gap-3 items-center">
         <div className="filters" role="group" aria-label="Trình độ">
           {['all', ...CAP].map((k) => {
@@ -75,21 +70,14 @@ function DanhSach() {
         />
       </div>
       <div className="vt-grid grid grid-cols-[repeat(auto-fill,minmax(240px,1fr))] gap-5 max-759:grid-cols-[repeat(auto-fill,minmax(160px,1fr))] max-759:gap-3" data-pgl="vtopics">
-        {P.rows.map(({ t, i }) => {
+        {P.rows.map(({ t }) => {
           const n = t.words.filter((w) => so()[w[0]!]).length,
-            N = t.words.length,
-            khoa = A.modLocked('vocab', i);
+            N = t.words.length;
           return (
-            <a key={t.id} className={'vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]' + (khoa ? ' locked' : '')} href={'#/module/tu-vung/' + t.id} data-buymod={khoa ? 'vocab' : undefined}>
+            <a key={t.id} className="vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]" href={'#/module/tu-vung/' + t.id}>
               <div className="relative aspect-[400/190] overflow-hidden bg-soft">
                 <AnhKho u={t.img} w={640} cls="vt-cover" />
                 {t.level ? <span className="vt-lvl absolute top-2.5 right-2.5 w-11 h-11 rounded-[50%] grid place-items-center font-extrabold text-15 text-redI max-759:w-9 max-759:h-9 max-759:text-13 max-759:top-2 max-759:right-2 bg-[color-mix(in_srgb,var(--card)_94%,transparent)] [border:0] [box-shadow:0_1px_4px_rgba(15,23,42,.18)]">{t.level}</span> : null}
-                {khoa ? (
-                  <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.25 px-2.5 py-1 rounded-full bg-[rgba(255,255,255,.92)] text-ink text-12 font-bold">
-                    <Icon ve="lock" s={14} />
-                    {' Mua để mở'}
-                  </span>
-                ) : null}
               </div>
               <div className="vt-body flex flex-col gap-1 px-4.5 pt-4 pb-4.5 flex-1 max-759:p-3 [&_h3]:text-19 [&_h3]:leading-[1.3] max-759:[&_h3]:text-16">
                 <h3>{t.name}</h3>
@@ -249,12 +237,8 @@ function MotTopic({ t }: { t: Topic }) {
 }
 
 dangKy('vocab', (id) => {
-  let t = id ? A.vtopic(id) : undefined;
+  const t = id ? A.vtopic(id) : undefined;
   if (id && !t) return null;
-  if (t && A.modLocked('vocab', A.VTOPICS.indexOf(t))) {
-    A.lockedLink('vocab');
-    t = undefined;
-  }
   return t
     ? { title: t.name, crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/bo-tu-vung', than: <MotTopic t={t} /> }
     : { title: 'Bộ sưu tập từ vựng', crumb: ['#/module', 'Module khác'], edit: () => '#/bo-tu-vung', than: <DanhSach /> };

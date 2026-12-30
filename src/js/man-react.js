@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 1a988014059c9fbf */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 05541ea95d343c07 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -90,11 +90,9 @@
     DauTrang: () => DauTrang,
     Icon: () => Icon,
     KetQuaCau: () => KetQuaCau,
-    KhungModule: () => KhungModule,
     LocDoKho: () => LocDoKho,
     LoiBe: () => LoiBe,
     MoDau: () => MoDau,
-    NhanKhoa: () => NhanKhoa,
     TenBe: () => TenBe,
     TocDoDoc: () => TocDoDoc,
     kieu: () => kieu2,
@@ -419,45 +417,7 @@
       u
     );
   }
-  var NhanKhoa = () => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "tag t-gray mod-lock inline-flex items-center gap-1", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 12 }),
-    " Mua để mở"
-  ] });
   var linkKhoa = () => A.url.goal ? A.url.goal(A.startExam()) : "#/khoa-hoc";
-  function KhungModule({ id, thu, moi }) {
-    useDuLieu();
-    if (!A.modOwned(id)) {
-      const mua = A.modCanBuy();
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-          "Bạn đang dùng thử ",
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: thu }),
-          ` ${moi}` + (mua ? "" : " " + chu("modTrialWith", "Module chỉ dùng được khi bạn có khóa học còn hạn."))
-        ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("button", { className: "btn btn-sm b-o text-redI border-[color-mix(in_srgb,var(--red)_30%,transparent)]", "data-buymod": id, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "cart", s: 16 }),
-          " " + (mua ? "Mua module" : chu("modBuyWith", "Mua kèm khóa"))
-        ] })
-      ] });
-    }
-    if (A.appActive()) return null;
-    if (!A.account().items.length)
-      return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { children: chu("modNoCourse", "Module này là của bạn. Bạn cần có một khóa còn hạn để mở hết bài, hiện bạn làm được các bài dùng thử.") }),
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("a", { className: "btn btn-sm b-r", href: linkKhoa(), children: chu("heroPickBtn", "Chọn lộ trình") })
-      ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "mod-trial flex items-center gap-2.5 flex-wrap px-3.5 py-3 rounded-14 bg-ambT border border-[color-mix(in_srgb,var(--amb)_30%,transparent)] text-14 text-ink exp", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Icon, { ve: "lock", s: 16 }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { children: [
-        "Module này vẫn là của bạn, nhưng tất cả khóa học đã hết hạn (khóa cuối hết hạn ngày ",
-        /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: A.fmtDate(A.account().end) }),
-        "), nên hiện bạn chỉ mở được bài dùng thử. Bạn gia hạn một khóa bất kỳ là dùng lại được, không cần mua lại module."
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "btn btn-sm b-r", "data-renew": "", children: "Gia hạn khóa học" })
-    ] });
-  }
   function CuoiBai({ dung, moc, ten, giua, children }) {
     return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("section", { className: "card pad flex flex-col items-center gap-3 text-center", children: [
       /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Be, { mood: moc[0], s: 96 }),
@@ -516,10 +476,7 @@
           ]
         }
       ),
-      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", "data-navtam": c.tam || void 0, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: c.ten }),
-        c.tam ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Icon, { ve: "lock", s: 14 }) : null
-      ] }, c.href)) }) : null
+      x.mo ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "nav-con", id: "nav-con-" + x.ma, role: "group", "aria-label": x.ten, children: x.con.map((c) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("a", { className: "nav-a nav-kho", href: c.href, "aria-label": c.ngan, "aria-current": c.on ? "page" : "false", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { children: c.ten }) }, c.href)) }) : null
     ] });
   }
   function Menu({ L: L3, lop }) {
@@ -1353,7 +1310,7 @@
     ] }),
     /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("i", { style: { width: pc + "%" } }) })
   ] });
-  function NhanKhoa2({ c, het }) {
+  function NhanKhoa({ c, het }) {
     if (het) return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { className: "tag t-red", children: chu("mapExp", "Đã hết hạn") });
     const co = A.courseHasLessons(c);
     return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("span", { className: "tag " + (co ? "t-grn" : "t-gray"), children: [
@@ -1371,7 +1328,7 @@
           ten,
           nhip ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("span", { style: { whiteSpace: "nowrap" }, children: nhip }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NhanKhoa2, { c, het })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NhanKhoa, { c, het })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { children: c.short }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("p", { className: "c-band", children: (c.targetName.includes(c.target || "") ? "" : c.targetName + " · ") + c.band }),
@@ -1397,7 +1354,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Html, { h: A.courseCover(c) }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "c-head", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("h3", { children: A.courseName(c) }),
-        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NhanKhoa2, { c, het })
+        /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(NhanKhoa, { c, het })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { className: "c-info", children: [
         /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)("div", { children: [
@@ -1724,8 +1681,7 @@
     ] });
   }
   function ModuleThem() {
-    const L3 = A.modBan().filter((M) => !A.modOwned(M.id)), ac = A.account(), ten = chu("mineMods", "Module luyện thêm"), gia2 = A.money(A.MODULE_PRICE || 0);
-    const phu = !ac.endWait && ac.left > 0 && ac.left <= 30 ? t3("mineModsHan", { gia: gia2, ngay: A.fmtDate(ac.end) }) : chu("mineModsSub", "Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.").replace("{gia}", gia2);
+    const L3 = A.modDs(), ten = chu("mineMods", "Module luyện thêm"), phu = chu("mineModsSub", "Bạn làm thử ngay tại đây, hoặc mở module để học đủ bài.");
     if (!L3.length) return null;
     if (!A.hien("moduleThu")) return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Html, { h: A.gModsRow(L3, ten) });
     const D = L3.slice(0, 3);
@@ -4665,7 +4621,7 @@
       }
     });
     const tuVan = A.goalState.on();
-    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modBan();
+    const XS = A.tuVan.kyThi(), ex = chonKy(XS), duong = A.pathOf(ex).map((id) => A.findCourse(A.startThay(id) || id)).filter((c) => !!c && A.courseHasLessons(c)).map((c) => c), hop = K().changHop(ex), L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)), TC = A.tryCount(ex), lo = ex.toLowerCase(), mix = A.PRACTICE.find((t7) => t7 && t7.skill === "mixed" && A.guestCan("p", t7.id) && A.testExam("p", t7.id) === ex), MD = A.modDs();
     const module = A.gModsSection(
       het ? MD : MD.slice(0, 3),
       U("gModsTry", "Thử ngay module luyện thêm"),
@@ -5347,35 +5303,6 @@
       ] })
     ] });
   }
-  function Module({ M, bam }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("h2", { style: T18, children: "Module" }),
-        /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "muted", style: T14, children: (A.giftMods() ? `Bạn có ${A.giftMods()} module quà tặng: module đầu tiên giá 0đ. ` : "") + `Khi mua từ 2 module, bạn được giảm ${Math.round((A.MODULE_OFF || 0) * 100)}% tổng.` + (A.appActive() ? "" : " " + chu("coModWith", "Bạn cần có khóa học còn hạn để dùng module, nên module được mua cùng khóa ở trên.")) })
-      ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "sh-list", children: A.modBan().map((m) => {
-        const co = A.modOwned(m.id), t7 = A.uiTx("modTipBtn", { ten: m.name });
-        return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "sh-optw relative", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(
-            O2,
-            {
-              vuong: true,
-              ten: "co-mod",
-              id: m.id,
-              name: m.name,
-              sub: co ? "Bạn đã sở hữu" : /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Html, { h: A.modSub(m) }),
-              gia: co ? "Đã có" : A.money(m.price),
-              tat: co,
-              on: M.S.mods.includes(m.id),
-              chon: (on, nut) => bam(() => M.module(m.id, on), nut)
-            }
-          ),
-          /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("button", { type: "button", className: "tip-i", "data-modtip": m.id, "aria-haspopup": "dialog", "aria-label": t7, title: t7, children: /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Icon, { ve: "info", s: 20 }) })
-        ] }, m.id);
-      }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Html, { h: A.modRuleBox() })
-    ] });
-  }
   function ChonGoi({ M, D, bam }) {
     const S = M.S, L3 = S.items;
     let khoa = null;
@@ -5389,7 +5316,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("div", { className: "flex flex-col gap-2.5", children: L3.map((m) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(DongKhoa, { m, o: "co", ds: L3, doi: (goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut), bo: (nut) => bam(() => M.boKhoa(m.cid), nut) }, m.cid)) }),
         /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(HoanTien, {})
       ] });
-    if (S.gon && D.lines.length && !L3.length && !S.mods.length && S.mentor)
+    if (S.gon && D.lines.length && !L3.length && S.mentor)
       return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("section", { className: "stack co-gon", children: [
         /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { className: "row", children: [
           /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)("div", { children: [
@@ -5403,7 +5330,6 @@
     return /* @__PURE__ */ (0, import_jsx_runtime26.jsxs)(import_jsx_runtime26.Fragment, { children: [
       khoa,
       /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(ThemMentor, { M, D, bam }),
-      M.showMods ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)(Module, { M, bam }) : null,
       M.errs.cart ? /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("p", { className: "er-err", children: M.errs.cart }) : null
     ] });
   }
@@ -5764,22 +5690,18 @@
     /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { children })
   ] });
   function QuaTang({ o }) {
-    const qua = o.lines.find((x) => x.giftMentor), mod = A.giftMods(), cho2 = A.mentor().pend;
-    if (!qua && !o.lines.some((x) => x.giftModule || x.mentorMonths)) return null;
+    const qua = o.lines.find((x) => x.giftMentor), cho2 = A.mentor().pend;
+    if (!qua && !o.lines.some((x) => x.mentorMonths)) return null;
     return /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { className: "mup-ok flex-wrap gap-2.5 justify-between", children: [
       /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)(Icon, { ve: "sparkle", s: 16 }),
         " ",
         [
           qua ? `Quà tặng: ${qua.giftMentor} ngày Mentor định hướng (đã cộng vào số ngày Mentor)` : "",
-          mod ? mod + " module tự chọn, chọn lúc nào cũng được" : "",
           cho2 ? `Mentor ${cho2} tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần` : ""
         ].filter(Boolean).join(". ") + "."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("span", { className: "row", style: { gap: 8 }, children: [
-        mod ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn btn-sm b-o", "data-shop": "module", children: "Chọn module" }) : null,
-        cho2 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null
-      ] })
+      /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "row", style: { gap: 8 }, children: cho2 ? /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null })
     ] });
   }
   function BienNhan({ o }) {

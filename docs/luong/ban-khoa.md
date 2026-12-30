@@ -41,9 +41,9 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | `#/khoa-hoc` | `A.views.courses` (tab Đã sở hữu + Theo mục tiêu, danh sách gọn `HangKhoa`; sơ đồ lộ trình A/D/E đã bỏ 22/12/2026), thẻ `TheKhoa`, chi tiết `ChiTietChang`, giá trên thẻ `A.planPrice` | React `next/man/khoa-hoc/KhoaHoc.tsx`, `the.tsx`; giá `views/pages.js` |
 | Phần chưa đăng nhập (thiết kế lại 22/12/2026, hướng Tư vấn từng bước; màn mở đầu `openView` có bé và thẻ Lộ trình của bạn tính ngay, docs/10 mục 46; hình ảnh "sân khấu sản phẩm" docs/10 mục 49; ảnh thu nhỏ trong khung điện thoại docs/10 mục 55, chụp bằng `scripts/anh-khach.js`): Tư vấn lộ trình 5 câu mỗi màn một câu (tốc độ học chọn ở kết quả bằng 3 thẻ, `next/man/tu-van/`) + bài kiểm tra 10 câu tại chỗ, kết quả, Trải nghiệm `#/hoc-thu`, Học phí `#/khoa-hoc`, thẻ lộ trình sau đăng nhập, Zalo kèm tóm tắt `A.zaloAsk` | React `next/man/khach/`; phần tính `src/js/views/guest.js` (`A.views.guestFind`, `A.views.tryHub`, `A.views.guestFee`, `A.gfStartTest`; Dùng thử như học viên: thanh dùng thử ở `next/man/nen/Khung.tsx`, màn bài đang khóa `next/man/bai-hoc/ChuaMo.tsx`, tài khoản `thu` trong `src/js/auth.js`, mốc bài học trong `A.sessionOpen` pages.js), khung khách `.g-top`/`GNAV` + điều hướng khách trong `src/js/app.js`, ảnh app thật `assets/gioi-thieu/`, clip app thật `A.stageOf` (cảnh cận quay từ app bằng `scripts/clip-khach.js`, nằm ở `assets/gioi-thieu/vd/`; bé nói theo cảnh `SAY`/`gxSay_*`), CSS `gx-` cuối `app.css`, chữ `gf* gx* gt* gNav* zs*` | docs/02 mục "Phần chưa đăng nhập"; ảnh 3 hướng `/mnt/project-files/khach-thiet-ke-lai/` |
 | Trang chủ khách | `A.guestExam`, `A.trialCourse`; câu trả lời chung với trang chọn lộ trình: `A.goalState` (`views/goal.js`) | React `next/man/khach/TrangKhach.tsx`; phần tính `views/guest.js` |
-| Khung thử module ngay trên Trang chủ (khách, tài khoản chưa mua) | `A.gTryMini`, `A.gModCard`, `A.gModsSection` | `views/gtry.js` |
+| Khung làm thử module (Học thử của khách, Trang chủ người đang học) | `A.gTryMini`, `A.gModCard`, `A.gModsSection` | `views/gtry.js` |
 | `#/gio-hang`, `#/thanh-toan[/<mã>]`, `#/thanh-toan/don-hang/<mã>` | `cart`, `checkout`, `order` | React `next/man/mua/`; tính tiền, đơn hàng `views/checkout.js` |
-| Hộp Mua thêm, gia hạn, module | `A.showShop`, `A.showRenew`, `A.showModule` | `account.js`: bốn tab Gói app, Mentor, 1 kèm 1, Module; mở thẳng một gói 1 kèm 1 bằng `A.showShop('kem1', mã gói)` hoặc nút `data-k1mo` |
+| Hộp Mua thêm, gia hạn | `A.showShop`, `A.showRenew` | `account.js`: ba tab Gói app, Mentor, 1 kèm 1; mở thẳng một gói 1 kèm 1 bằng `A.showShop('kem1', mã gói)` hoặc nút `data-k1mo` |
 | Tính tiền đơn hàng, mã giới thiệu | `A.orderCalc`, `A.findPromo` | `views/checkout.js` |
 
 ## Dữ liệu
@@ -53,7 +53,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | `A.GOAL`: câu hỏi, thang trình độ, đầu ra, cách tính giờ, 3 tốc độ học (`paceOptions`, `paceNeed`; docs/02 mục 23/12/2026), lớp + học phí Cấp tốc, khả năng đạt, addon, bài kiểm tra đầu vào (admin › Bán hàng › Trang chọn lộ trình) | `data/goal.js` |
 | `A.COURSES`, `A.MAIN_COURSE` (= `vstep-b1ft`, chặng A2 lên B1 tốc độ Nhanh), `VSTEP_FORMAT`, `APTIS_FORMAT` | `courses.js` |
 | Lộ trình bài học `A.SYLLABUS`, lộ trình khóa `A.PATHS`, thứ tự kỳ thi `A.COURSE_MAP.examOrder` (`A.examList()`); khóa đi nhanh = trường `altOf`, cách học `way`, ảnh nhỏ `thumb` / `A.courseThumb` ở courses.js | `roadmap.js`, `syllabus-aptis.js` |
-| Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js`; module: `src/js/views/modules.js` |
+| Gói, giá, Early bird, mã giới thiệu, Mentor | KHÔNG ở `data/`: `src/js/account.js` |
 | **Chính sách khóa học** (tên khóa, bài học, thời lượng, học liệu, đầu vào, đầu ra, kiểm tra, điều kiện lên khóa, giá, thời hạn, Mentor): nguồn chuẩn, mọi nơi hiện, bản cũ / bản mới, bảng đối chiếu với Sheet sale | `docs/chinh-sach-khoa-hoc.md` |
 
 | File | Việc |
@@ -61,7 +61,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | `account.js` | Khóa đã mua, thời hạn, `A.APP_PLANS` (gói Khóa lẻ / Trọn bộ, giá), `A.EARLY` (Early bird; bán theo tháng: `moPct` % giảm gói tháng), `A.PROMOS` (mã giới thiệu), `A.UPSELL`, `A.MENTOR` (chỉ còn gói chấm bài) |
 | `data/ban.js`, `ban.js` | `A.MENTOR_UNITS` (giá theo ngày `day`, theo tháng `month`: `table` ghi giá từng số lượng, ô trống mới tính theo `price`, `step`, `maxOff`; `week` đã tắt, gói cũ vẫn dùng tới hết hạn; `tam` = giá tạm), `A.TUTOR` (học 1 kèm 1: `gia` bảng giá theo số buổi, `goi` 8 gói, `thu` 4 gói thử), `A.CAMPS` (chiến dịch); tìm gói Mentor theo mã `md:3` (3 ngày), `mm:1` (1 tháng), `mw:2` (tuần, gói cũ): `A.mentorPk`, mã cũ `mt5`, `mu3`... tự đổi (`A.mentorId`) |
 
-Module: `A.MODULES`, `A.MODULE_PRICE` ở `views/modules.js`. Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
+Module không bán, không tặng từ 30/12/2026 (mở hết cho mọi người). Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
 **Cấp khóa, ngày Mentor ngoài app (học 1-1):** `src/admin/orders.js` (`capCard`, `capDi`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` thu lại), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
 
@@ -89,10 +89,9 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 1 | Trang chọn lộ trình `#/chon-lo-trinh`, tab Tư vấn đạt mục tiêu | `next/man/tu-van/BoTuVan.tsx` (planBox, addons, gl-total, nút mua / tư vấn) | thanh trượt số tháng `ThanhKeo` / `A.glSlider('months')`, giá có Early bird |
 | 2 | Tính gói, giá | `goal-calc.js` `plansFor`, `A.goalMonthPrice`; `account.js` `A.monthPlan` | mo:1..mMax; Early bird qua `A.earlyBundle` | Bài kiểm tra trình độ: chọn đề `A.goalTestSets`, xếp bậc `A.goalTestLevel`, chung cho hai màn của app và popup trên web (22/12/2026). Web chuyển khách sang app kèm câu đã trả lời: `?ky=&dau=&nen=&tuan=&gio=` (cuối `guest.js`) |
 | 3 | Popup Mua thêm, tab Gói app | `account.js` `A.showShop` → `moPick` | thanh trượt `A.glSlider('shm')` 1..mMax + giá mỗi tháng, câu `A.moFit` (vừa / thiếu / dư so với lộ trình); không % tiết kiệm (docs/10 mục 46) |
-| 4 | Popup Mua thêm, tab Mentor, Module | `account.js` `A.showShop` (`A.mentorSeg`, `A.mentorSlider`, `A.MENTOR`, `A.MODULES`) | Mentor chọn cách mua rồi kéo số lượng; không nhắc Trọn bộ / Khóa lẻ |
+| 4 | Popup Mua thêm, tab Mentor | `account.js` `A.showShop` (`A.mentorSeg`, `A.mentorSlider`, `A.MENTOR`) | Mentor chọn cách mua rồi kéo số lượng; không nhắc Trọn bộ / Khóa lẻ |
 | 4a | Câu Bạn muốn thêm gì không (Tư vấn đạt mục tiêu) và ô Bạn có muốn thêm người kèm trên web | `next/man/tu-van/BoTuVan.tsx`, `goal-calc.js` (`mode`, `per`, `qty`), web `assets/js/site.js` | cùng gói, tên, giá với popup Mua thêm tab Mentor; gói mới thì thêm vào `GOAL.addons` |
 | 4b | Nút chữ i giải thích gói mua thêm: câu Bạn muốn thêm gì không, Mua thêm tab Mentor, Thanh toán mục Mentor và chấm bài, web form Tư vấn lộ trình | `dialog.js` `A.addonTips`, `A.addonTipBtn(kỳ thi)`, `A.showAddonTips`; chữ `GOAL.addons[].tips / tipT`, `GOAL.text.tip*`; giờ Mentor `A.mentorHours` (`account.js`) | đổi quyền lợi gói Mentor, gói chấm bài thì sửa `tips`; web lấy theo khi đồng bộ |
-| 4b2 | Nút chữ i cuối từng module: Mua thêm tab Module (kèm dòng Cả bộ), Thanh toán mục Module | `dialog.js` `A.modTipRow`, `A.showModTip`, `A.modSub`; chữ `A.MODULES[].desc / tips` (`modules.js`, `modules2.js`), `UI_TEXT.modTip*`; số bài `A.modTotal` | dòng dưới tên là mô tả ngắn, không lặp quy tắc dùng ở cả sáu dòng; đổi cách học của module thì sửa `tips`; thêm chỗ bán module mới thì bọc dòng bằng `A.modTipRow` |
 | 4c | Dòng chiến dịch dưới mọi thanh số tháng, dải báo, giá gạch | `ban.js` `A.campLine`, `A.campBanner`, `A.campWas` | giá gạch là giá thường thật của đúng số tháng, có ngày kết thúc; đang chọn số tháng mà mốc dài hơn thấp tiền hơn thì có nút Chọn mốc |
 | 4d | Số tháng app gợi ý khi có chiến dịch | `goal-calc.js` `R.sugMonths` (gợi ý mua), `R.needMonths` (lộ trình cần), `ban.js` `A.moSug` | mốc dài hơn mà rẻ hơn thì đặt sẵn mốc đó và nói lý do (`campNeed`) ở form, màn khách, Mua thêm, Thanh toán, web; học viên vẫn kéo được số tháng khác; ngày thường hai số bằng nhau |
 | 4e | Lộ trình sát mốc tháng (9 tuần → 2 tháng) | `goal-calc.js` `A.moNeedDays`, `A.moTight`, `R.needMin`; `account.js` `A.moFit`; `goal-left.js` | số ngày thật, bớt nhiều nhất `GOAL.moRestCut` ngày nghỉ, một câu vì sao đủ; kiểm `sat-thang-test.js` |
@@ -108,7 +107,7 @@ Lập 22/12/2026 sau lần sót popup Mua thêm còn nút 1/3/6/12 tháng. Đổ
 | 11 | Trang chủ khách, Học phí | `next/man/khach/TrangKhach.tsx`, `HocPhi.tsx` | chưa tư vấn: giá 1 tháng, học phí gồm gì, nút chính Tư vấn lộ trình, thanh trượt mở bằng Tự chọn số tháng; đã tư vấn: lựa chọn, lý do, nút Mua (docs/10 mục 47) |
 | 13 | Dải Early bird | `account.js` `A.earlyBanner`, `A.early` | chữ `EARLY.textMo`, nút mở trang chọn lộ trình |
 | 14 | Gợi ý nâng cấp | `account.js` `A.upsellFor`; thẻ `TheNangCap` ở `next/man/khoa-hoc/the.tsx` | tắt (null) |
-| 15 | Mentor, Module mua ở trang riêng | `next/man/hoi-mentor/The.tsx`, `next/man/module/ModuleKhac.tsx` | không nhắc Trọn bộ |
+| 15 | Mentor mua ở trang riêng | `next/man/hoi-mentor/The.tsx` | không nhắc Trọn bộ |
 | 16 | Tài trợ thành viên | `next/man/tai-tro/`, `afi.js` (gói `mo:N`); dòng "voucher không áp dụng" và dòng nhắc chọn khóa (`A.afiNote`, `A.afiPickNote`) ở `goal.js`, `pages.js`, `checkout.js` | theo gói tháng; kỳ thi ngoài voucher giữ nguyên học phí |
 | 17 | Admin | `src/admin/admin.js` nhóm Trang chọn lộ trình › Bán theo tháng, Early bird, Được tư vấn trước, Đơn chuyển khoản | ô mới đủ nhãn |
 | 18 | Tour, Sổ tay | `settings.js` `A.TOUR` (courses), `data/guidebook.js` (khoa-hoc, thanh-toan) | chữ theo tên mới |

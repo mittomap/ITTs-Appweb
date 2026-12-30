@@ -239,7 +239,7 @@ Ghi chú:
 6. Thay file `content-data.js` ở gốc repo, commit, đẩy theo mục 5 (và đăng lại artifact). Mọi học viên nhận nội dung mới.
 7. Bấm **Đánh dấu đã xuất bản** để bản nháp khớp bản đã đăng.
 
-**Đổi giá gói học (từ 22/12/2026, bán theo tháng): sửa MỘT chỗ.** Vào admin app › **Bán hàng › Trang chọn lộ trình › Bán theo tháng**: Giá 1 tháng từng kỳ thi, Mỗi tháng thêm giảm, Giảm tối đa, rồi xuất bản. **Bán hàng › Bảng giá** chỉ còn dùng cho giá Mentor, module; các gói Khóa lẻ, Trọn bộ ở đó chỉ để đọc đơn cũ hoặc khi tắt Bán theo tháng. Mọi chỗ khác tự theo, không phải sửa tay:
+**Đổi giá gói học (từ 22/12/2026, bán theo tháng): sửa MỘT chỗ.** Vào admin app › **Bán hàng › Trang chọn lộ trình › Bán theo tháng**: Giá 1 tháng từng kỳ thi, Mỗi tháng thêm giảm, Giảm tối đa, rồi xuất bản. **Bán hàng › Bảng giá** chỉ còn dùng cho giá Mentor; các gói Khóa lẻ, Trọn bộ ở đó chỉ để đọc đơn cũ hoặc khi tắt Bán theo tháng. Mọi chỗ khác tự theo, không phải sửa tay:
 - App: trang Khóa học, tư vấn, thanh toán, gia hạn, hộp Mua thêm (tắt Bán theo tháng thì thêm thẻ Trọn bộ, thẻ nâng cấp). Dòng phụ dưới tên gói dùng số tự tính (`A.priceSub` trong `src/js/account.js`: `{gia}` `{moiThang}` `{tietKiem}` `{goc}` `{giam}` `{thang}` `{tangMentor}` `{tangModule}` `{thangMentor}` `{hanMentor}`). Dòng phụ đã lưu còn số viết tay của bản gốc cũ thì tự đổi sang mẫu (`content.js`).
 - Web giới thiệu: đọc bảng giá của app đã build (bot `itts-dong-bo` mỗi ngày, Early bird đọc ngay). Mọi chữ có giá, số tháng, quà tặng dùng biến (`{leFrom}` giá từ một khóa, `{le6}` `{le12}` `{full}` `{fullm}`, `{thangLe}` `{thangLeDai}` `{thangFull}` `{thangMentor}`, `{quaMentor}` `{quaModule}`, `{perMonth}`), gồm cả tiêu đề, mô tả SEO, ảnh/tiêu đề chia sẻ, landing. Quà về 0 thì dòng "Tặng 0 ..." tự ẩn, câu "và 0 module" tự bỏ.
 - Còn phải tự kiểm tra sau khi đổi: tên gói (vd "Khóa lẻ 6 tháng", "+ Mentor 3 tháng") sửa cùng hàng trong Bảng giá; ảnh chia sẻ đã dựng (`assets/img/og-*.jpg` ở repo web) dựng lại ở lần build web kế tiếp. Lệ phí thi (Đăng ký thi) là giá của nơi thi, không thuộc bảng giá.
@@ -284,7 +284,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
-| `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module (module tạm khóa thì về `#/module`) |
+| `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module (mở cho mọi người) |
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh`, `#/ho-so/danh-hieu` | Hồ sơ, Bạn đồng hành, Bộ sưu tập danh hiệu |
 | `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
@@ -318,7 +318,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `plan` | Lộ trình đến ngày thi |
 | `pace` | Đo tốc độ học: `s` mẫu đo, `nudge` lần nhắc gần nhất (`pace.js`) |
 | `vocab`, `notebook` | Từ đã thuộc, Sổ tay |
-| `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Module đã mua và kết quả |
+| `modules`, `copyBest`, `copyHist`, `picBest`, `shadowBest`, `phraseBest` | Kết quả các module (`modules` là quyền của lần bán trước, không còn dùng) |
 | `account`, `mentor`, `mentorFree` | Thời hạn, gói đã mua (dữ liệu mẫu), Mentor, số câu hỏi Mentor dùng thử đã gửi |
 | `orders`, `cart`, `ownedCourses`, `buyer`, `gradePacks` | Giỏ hàng; đơn mua qua trang thanh toán (lịch sử mua, biên nhận), khóa đã mua, thông tin người mua lần trước, lượt chấm bài đã mua. `sessionStorage itts-checkout`: giỏ đang thanh toán |
 | `buddy`, `buddyNames`, `tutorMsgs`, `profile.bdTheme` | Bạn đồng hành; `bdTheme` = `brand` thì giữ màu đỏ chuẩn, còn lại màu nhấn theo bé (`html[data-bd][data-bdt]`, biến `--bac*` do `A.applyBuddyTheme` tính từ `BUDDIES.*.accent`) |
@@ -409,7 +409,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Dữ liệu học viên (`itts-app-v1`, `itts-mock-*`, `itts-exam-*`, sổ câu sai, câu hỏi Mentor, tour đã xem...: biểu thức `USER` trong auth.js) được tách bằng hậu tố: khách `<khóa>~khach`, tài khoản tự tạo `<khóa>~u<mã>`; `demo`, `admin` dùng khóa gốc (dữ liệu mẫu như trước). Cách làm: auth.js vá `localStorage.getItem/setItem/removeItem` cho các khóa đó, nên code cũ không phải sửa. **Thêm khóa localStorage mới cho dữ liệu riêng học viên thì thêm vào `USER`.** Bản thật bỏ lớp vá này (docs/04).
 - `A.rule('demoAccount')` chỉ đúng với `demo`, `admin`: tài khoản tự tạo, khách không nhận dữ liệu mẫu (khóa đã mua, đơn, câu hỏi mẫu).
 - Đăng xuất (23/12/2026, anh báo bấm xong không thấy gì): `auth.js` `go('')` đưa về trang chủ khách `#/` thay vì tải lại trang đang đứng (Hồ sơ chỉ còn thẻ mời đăng nhập), cờ `sessionStorage 'itts-bye'` để `login.js` báo một dòng `UI_TEXT.logoutDone`. Trang quản trị, Cổng Mentor, Quản trị web vẫn về khung đăng nhập của chúng.
-- Tài khoản `demo` chọn kỳ thi đang sở hữu (23/12/2026): khung bắt buộc sau mỗi lần đăng nhập, dòng Đổi trong Hồ sơ; lưu `localStorage 'itts-demo-own'` (mảng kỳ thi, chung cho mọi tab trên máy), Mentor và module chọn kèm ở `'itts-demo-add'`, dấu phiên `sessionStorage 'itts-demo-tab'` (`hoi` = chưa chọn, `xong`; thiếu dấu này thì phiên demo không còn giá trị), giờ rời trang `itts-demo-out` (quay lại sau hơn 3 giây, tức mở lại tab đã đóng hoặc đi trang khác rồi về, thì phải đăng nhập lại). `itts-login-last` không bao giờ ghi `demo`. Trình duyệt tự động (Playwright) đặt thẳng `itts-login = demo` thì không cần dấu. Muốn xem lại từ đầu: xóa `itts-demo-own` thì lần sau mặc định đủ ba kỳ thi. Chi tiết: docs/02 mục Tài khoản mẫu.
+- Tài khoản `demo` chọn kỳ thi đang sở hữu (23/12/2026): khung bắt buộc sau mỗi lần đăng nhập, dòng Đổi trong Hồ sơ; lưu `localStorage 'itts-demo-own'` (mảng kỳ thi, chung cho mọi tab trên máy), Mentor chọn kèm ở `'itts-demo-add'`, dấu phiên `sessionStorage 'itts-demo-tab'` (`hoi` = chưa chọn, `xong`; thiếu dấu này thì phiên demo không còn giá trị), giờ rời trang `itts-demo-out` (quay lại sau hơn 3 giây, tức mở lại tab đã đóng hoặc đi trang khác rồi về, thì phải đăng nhập lại). `itts-login-last` không bao giờ ghi `demo`. Trình duyệt tự động (Playwright) đặt thẳng `itts-login = demo` thì không cần dấu. Muốn xem lại từ đầu: xóa `itts-demo-own` thì lần sau mặc định đủ ba kỳ thi. Chi tiết: docs/02 mục Tài khoản mẫu.
 - Trang quản trị (`window.ITTS_ADMIN`) không tách dữ liệu; cổng Mentor giữ đăng nhập mã riêng.
 - **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ, script chụp ảnh Sổ tay và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
 

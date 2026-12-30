@@ -24,9 +24,9 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React); mục con ở menu trái: `tachMod` trong `app.js`, ô `MODULES.<mã>.menu` |
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
 | `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
-| `#/module/luyen-go[/<bài>]` (tạm khóa) | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` (tạm khóa) | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.MODULE_PRICE`) |
-| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` (tạm khóa: `MODULES.<mã>.tam`, `A.modBan`) | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
+| `#/module/luyen-go[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho mọi người, không khóa, không bán (30/12/2026) |
+| `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng
 

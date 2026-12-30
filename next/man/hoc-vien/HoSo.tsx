@@ -102,12 +102,10 @@ function DauHoSo({ sua, doi }: { sua: boolean; doi: () => void }) {
 /* Tài khoản mẫu: đang đóng vai người có khóa, có gói nào */
 function KhoaMau() {
   const O = A.demoOwn(),
-    D = A.demoAdd(),
-    n = D.mods.filter((x) => x in A.MODULES && !A.modTam(x)).length;
+    D = A.demoAdd();
   const dang = [O.length ? O.join(', ') : A.uiTx('demoOwnNone', {})]
     .concat(
       D.mt.length ? A.uiTx('demoAddMt', {}) + ' ' + D.mt.map((k) => A.uiTx('demoAdd_' + k, {})).join(', ') : [],
-      n ? A.uiTx('demoAddN', { n }) : [],
     )
     .join(' · ');
   return (
