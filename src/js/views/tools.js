@@ -33,6 +33,8 @@
   /* Màn Sổ tay từ vựng, Luyện gõ nhanh, Nghe chép: next/man/module/SoTayTu.tsx, LuyenGo.tsx (React) */
 
   /* ---------- Tập viết: chép theo mẫu ---------- */
+  /* Bài mẫu viết phần lớn bằng tiếng Việt (vd bài tự sửa lỗi) thì không đưa vào Luyện gõ */
+  const laTiengViet = (t) => { const w = String(t).split(/\s+/), v = w.filter((x) => /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(x)).length; return v > 3 && v / w.length > 0.1; };
   A.copyTexts = () => {
     const out = [];
     A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: v.sno ? 'Bài ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
@@ -40,6 +42,7 @@
       if (q.kind === 'speak' && q.sample) out.push({ id: s.id + 'sp' + gi, lv: 'para', title: 'Đoạn nói mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
       if (q.kind === 'write' && q.sample) out.push({ id: s.id + 'wr' + gi, lv: 'essay', title: 'Bài viết mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
     })));
+    for (let i = out.length - 1; i >= 0; i--) if (laTiengViet(out[i].text)) out.splice(i, 1);
     (A.COPY_EXTRA || []).forEach((x, i) => out.push({ id: 'x' + i, lv: x.lv, title: x.title, sub: 'Mẫu câu VSTEP', text: x.text }));
     /* Một buổi có nhiều đoạn nói, bài viết ở các phần khác nhau thì mã trùng nhau (bấm bài sau lại mở bài trước): bài trùng thêm đuôi, bài đầu giữ mã cũ để kết quả đã lưu còn đúng */
     const dem = {}; out.forEach((x) => { const n = dem[x.id] = (dem[x.id] || 0) + 1; if (n > 1) x.id += '-' + n; });

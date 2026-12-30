@@ -86,17 +86,14 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/so-tay': 'guidebook', '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798625442';
+  A.LOGO = 'assets/logo.png?v=1798625717';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
   document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; const k = n.dataset.navkho;
-    /* Module khác: mở nhánh từ trang khác thì vào luôn trang Module (thẻ, giá); nhánh tự mở ở đó. Đang ở trang module thì chỉ mở, gập */
+    /* Module khác: mở nhánh từ trang khác thì vào luôn trang Module (mọi module); nhánh tự mở ở đó. Đang ở trang module thì chỉ mở, gập */
     if (k === 'modules' && !/^#\/module/.test(A.loc.hash) && !nhanhMo(k, A.loc.hash)) { try { localStorage.removeItem(NHANH[k]); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.loc.hash = '#/module'; return; }
     try { localStorage.setItem(NHANH[k], nhanhMo(k, A.loc.hash) ? '0' : '1'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
-  /* Mục con của module tạm khóa: bấm ở trang khác thì về trang Module kèm lời báo (render); đang ở trang Module thì chỉ báo, không thêm lịch sử */
-  document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navtam]'); if (!n || A.loc.hash !== '#/module') return; e.preventDefault(); A.modTamNote(n.dataset.navtam); });
-  const MENU_MOD = ['vocab', 'dict', 'type', 'shadow', 'phrase', 'pic']; /* thứ tự mục con của Module khác */
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */
@@ -106,9 +103,9 @@
        Mặc định mở, nhớ lần bấm gần nhất. Chỉ một kỳ thi thì vẫn là mục Luyện tập. Menu thu còn biểu tượng (dưới 1024px) và thanh dưới điện thoại không đủ chỗ: giữ một mục Luyện tập, đổi kho ở hàng tab (nav-gon, nav-cay: app.css) */
     const tachKho = (x) => { const KY = A.testExams(A.PRACTICE || []); if (KY.length < 2) return null; const muon = (/^#\/luyen-tap\/kho-de-([\w-]+)$/.exec(hash) || [0, A.pickExam()])[1].toUpperCase(), dang = KY.includes(muon) ? muon : KY[0];
       return KY.map((e) => ({ href: A.url.kho(e), ten: e, ngan: A.uiTx('prKho', { kythi: e }), icon: '', on: x.on && e === dang, so: 0 })); };
-    /* Module khác cũng là một nhánh (anh 29/12/2026): từng module bật ô Hiện ở menu trái (A.MODULES[].menu). Module tạm khóa có ổ khóa; đang ở trang Module hay module không có mục riêng thì sáng hàng Module khác */
-    const tachMod = (x) => { const la = (M) => hash === M.href || hash.startsWith(M.href + '/'), ds = MENU_MOD.map((k) => (A.MODULES || {})[k]).filter((M) => M && M.menu); if (!ds.length) return null;
-      return ds.map((M) => { const tam = !!M.tam && !(A.adminMode && A.adminMode()); return { href: M.href, ten: M.name, ngan: M.name + (tam ? ', ' + A.uiTx('modTam') : ''), icon: '', on: la(M), so: 0, tam: tam ? M.id : '' }; }); };
+    /* Module khác cũng là một nhánh (anh 29/12/2026): từng module bật ô Hiện ở menu trái (A.MODULES[].menu). Đang ở trang Module hay module không có mục riêng thì sáng hàng Module khác */
+    const tachMod = (x) => { const la = (M) => hash === M.href || hash.startsWith(M.href + '/'), ds = (A.modDs ? A.modDs() : []).filter((M) => M.menu); if (!ds.length) return null;
+      return ds.map((M) => ({ href: M.href, ten: M.name, ngan: M.name, icon: '', on: la(M), so: 0 })); };
     const tach = () => L.flatMap((x) => { const k = x.tour, con = k === 'practice' ? tachKho(x) : k === 'modules' ? tachMod(x) : null; if (!con) return [x]; const mo = nhanhMo(k, hash);
       return [Object.assign({}, x, { lop: 'nav-gon' }), { href: '', ma: k, ten: k === 'practice' ? A.uiTx('navKho') : x.ten, ngan: x.ngan, icon: x.icon, on: x.on && (!mo || !con.some((c) => c.on)), trong: x.on, tour: k, so: x.so, mo, con }]; });
     return { trai: G0 ? L : tach(), duoi: G0 ? L : L.filter((x) => !/^#\/(lo-trinh|tien-do|ho-so|so-tay|module|dang-ky-thi)$/.test(x.href) && (x.href !== '#/hoi-mentor' || mOn)), them: /^#\/(tien-do|ho-so|so-tay|module|dang-ky-thi|bai-giao|lo-trinh|danh-hieu)/.test(hash) || (!mOn && /^#\/hoi-mentor/.test(hash)) };
@@ -117,7 +114,7 @@
   function khungCho(v, hash) {
     const M = A.menuCua(hash), brand = `<a class="brand" href="#/" aria-label="The Tutors – You deserve better, về trang chủ"><span class="brand-logo flex items-center justify-center w-full rounded-14 bg-transparent [box-shadow:none] px-1.5 py-1 [&_img]:block [&_img]:w-full [&_img]:max-w-45 [&_img]:h-auto"><img class="lg-light" src="${A.LOGO}" alt="The Tutors – You deserve better" width="160" height="82"></span></a>`;
     const mau = (x) => { const m = A.mauMuc(x.icon); return m ? ` style="--mi:${m}"` : ''; };
-    const nhanh = (x) => `<div class="nav-cay" data-nhanh="${x.ma}"><button type="button" class="nav-a nav-cha${x.trong ? ' trong' : ''}" data-navkho="${x.ma}" aria-expanded="${x.mo}" aria-current="${x.on ? 'true' : 'false'}"${mau(x)}>${icon[x.icon](20)}<span>${A.esc(x.ten)}</span><i class="chev">${icon.down(16)}</i></button>${x.mo ? `<div class="nav-con">${x.con.map((c) => `<a class="nav-a nav-kho" href="${c.href}" aria-label="${A.esc(c.ngan)}" aria-current="${c.on ? 'page' : 'false'}"><span>${A.esc(c.ten)}</span>${c.tam ? icon.lock(14) : ''}</a>`).join('')}</div>` : ''}</div>`;
+    const nhanh = (x) => `<div class="nav-cay" data-nhanh="${x.ma}"><button type="button" class="nav-a nav-cha${x.trong ? ' trong' : ''}" data-navkho="${x.ma}" aria-expanded="${x.mo}" aria-current="${x.on ? 'true' : 'false'}"${mau(x)}>${icon[x.icon](20)}<span>${A.esc(x.ten)}</span><i class="chev">${icon.down(16)}</i></button>${x.mo ? `<div class="nav-con">${x.con.map((c) => `<a class="nav-a nav-kho" href="${c.href}" aria-label="${A.esc(c.ngan)}" aria-current="${c.on ? 'page' : 'false'}"><span>${A.esc(c.ten)}</span></a>`).join('')}</div>` : ''}</div>`;
     const muc = (L, cls) => L.map((x) => x.con ? nhanh(x) : `<a class="${cls}${x.lop ? ' ' + x.lop : ''}" href="${x.href}" aria-label="${A.esc(x.ten)}" aria-current="${x.on ? 'page' : 'false'}"${mau(x)}>${icon[x.icon](cls === 'nav-a' ? 20 : 22)}<span>${A.esc(cls === 'nav-a' ? x.ten : x.ngan)}</span></a>`).join('');
     return `<div class="shell"><aside class="side" aria-label="Điều hướng chính">${brand}<nav class="stack" style="gap:4px">${muc(M.trai, 'nav-a')}</nav></aside><div class="page"><header class="topbar [&_h1]:text-20 max-759:[&_h1]:hidden${v.bare ? ' b-top' : G0 ? ' g-top' : ''}">${brand}${G0 && !v.bare ? `<nav class="g-tnav flex gap-1 mr-auto ml-[clamp(8px,2vw,28px)] max-759:hidden" aria-label="Điều hướng khách">${muc(M.duoi, 'g-tn')}</nav>` : ''}<h1>${A.esc(v.title)}</h1><div class="stats">${G0 && !v.bare ? `<button type="button" class="chip-stat chip-btn chip-login cursor-pointer text-ink [&_span]:whitespace-nowrap" data-login="">${icon.user(18)}<span>${A.esc((A.UI_TEXT || {}).loginTitle || 'Đăng nhập')}</span></button>` : `<span class="chip-stat" style="visibility:hidden" aria-hidden="true">${icon.user(18)}</span>`}</div></header>
       <main class="content" id="view">${v.html()}</main></div><nav class="tabbar hidden max-759:flex max-759:fixed max-759:left-0 max-759:right-0 max-759:bottom-0 max-759:z-10 max-759:bg-card max-759:[border-top:1px_solid_var(--line)] max-759:px-1.5 max-759:pt-1.5 max-759:pb-[calc(6px_+_env(safe-area-inset-bottom))] [&_a]:relative max-759:[&_a]:min-w-0 max-759:[&_a]:leading-[1.2] max-759:[&_a]:text-center max-759:[&_a]:text-[10.5px]" aria-label="Điều hướng chính">${muc(M.duoi, 'tab')}${G0 ? '' : `<button type="button" class="tab" data-hub="more" aria-haspopup="dialog" aria-current="${M.them ? 'page' : 'false'}">${icon.more(22)}<span>${A.esc(A.uiTx('hbMore'))}</span></button>`}</nav></div>`;
@@ -185,7 +182,6 @@
     if (A.tts) A.tts.stop(); /* rời màn hình nào thì tắt tiếng đang đọc */
     let v = null, ri = -1;
     const wall = G0 && GUEST_WALL.find((x) => x[0].test(hash)); /* khách mở trang cần tài khoản: chỉ có thẻ mời đăng nhập, khỏi tải gói của trang đó */
-    const tam = A.modTamO && A.modTamO(hash); if (tam && !(A.adminMode && A.adminMode())) { A.loc.replace('#/module'); A.modTamNote(tam); return; } /* module đang tạm khóa: link cũ, dấu trang vẫn tới được trang Module */
     const w8 = cho(hash, wall ? ['react'] : null); if (w8) v = w8;
     /* Khách mở trang đầu: màn có sẵn trong index.html đang hiện thì giữ nguyên, gói React tới mới vẽ đè (không nháy màn chờ). Tải lỗi thì hiện nút Thử lại như trang khác */
     if (w8 && window.__bamNghe && !cur && w8.dang && /^#\/?(\?|$)/.test(hash)) { app.dataset.cho = '1'; return; }

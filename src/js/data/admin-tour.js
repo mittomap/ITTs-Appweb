@@ -107,7 +107,7 @@
     S('course', 'course-soan', 'Soạn bài học', 'Nút này mở trình soạn của đúng khóa đang xem. Bạn chọn bài, chọn phần rồi sửa từng câu, và xem trước như học viên ngay bên cạnh.', 'think'),
 
     /* Module */
-    S('modhub', 'mod-list', 'Các module', 'Mỗi module có một thẻ. Bạn bấm vào để sửa nội dung, còn tên, mô tả, giá và số bài dùng thử nằm ở thẻ Thông tin & giá. Mức giảm khi mua từ 2 module được sửa ở Bán hàng › Bảng giá › Module.', 'hi'),
+    S('modhub', 'mod-list', 'Các module', 'Mỗi module có một thẻ. Bạn bấm vào để sửa nội dung, còn tên và mô tả nằm ở thẻ Thông tin.', 'hi'),
 
     /* Tour, mẹo, hướng dẫn quản trị */
     S('tourcfg', 'ed-row', 'Các bước hướng dẫn', 'Mỗi dòng là một bước, gồm trang, chỗ chỉ vào, tiêu đề và lời. Bạn tắt Đang dùng để ẩn bước, bấm mũi tên để đổi thứ tự. Lời nên dài 1–2 câu.', 'hi'),
@@ -184,10 +184,10 @@
       'Mở app trên máy này, bấm bánh răng Quản trị ở thanh trên cùng rồi bật Sửa trực tiếp tại giao diện.', 'Mọi trang có nút Chọn chỗ để sửa: bấm vào bất kỳ chữ hay ảnh nào. Chữ lấy từ nội dung soạn thì ngăn soạn mở đúng ô đó; chữ của giao diện (menu, nút, nhãn) thì sửa ngay tại chỗ, lưu vào Trải nghiệm học viên › Chữ trên app › thẻ Đã sửa trực tiếp trên app.', 'Trang có mục soạn riêng còn có nút Sửa trang này: mở ngăn soạn bên phải, đúng mục đang xem.', 'Sửa đến đâu trang học viên đổi đến đó; bấm chữ trên trang để nhảy tới đúng ô, bấm vào ô thì trang tô sáng chỗ đó. Ngược lại, trong trang quản trị bấm vào một ô rồi bấm Xem trên app để mở đúng chỗ đó trên app.', 'Ở trang có tour, nút Thêm bước tour cho chỉ vào một chỗ để thêm bước hướng dẫn học viên.', 'Thay đổi vào bản nháp; vẫn phải xuất bản trong trang quản trị.'], '', ''),
     G('Soạn nội dung', 'Sửa thông tin khóa, giới thiệu khóa', 'Khi đổi tên khóa, ảnh bìa, mô tả, phần dành cho ai, học xong làm được gì.', [
       'Mở Nội dung học › Khóa học, bấm khóa cần sửa.', 'Thẻ Trang giới thiệu: dành cho ai, trọng tâm, học xong làm được gì. Thẻ Thông tin: tên, mục tiêu, số bài, ảnh bìa.', 'Bấm Lưu thay đổi ở thanh dưới.', 'Mở app để xem trước.'], '#/khoa-hoc', 'courses'),
-    G('Soạn nội dung', 'Sửa nội dung và giá một module', 'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi giá, số bài dùng thử.', [
-      'Mở Nội dung học › Module, bấm module cần sửa.', 'Các thẻ đầu là nội dung của module (vd. Bộ sưu tập từ vựng có Topic, Từ cho Sổ tay, Hình flashcard).', 'Thẻ Thông tin & giá: tên, mô tả, giá, số bài dùng thử, công tắc Tạm khóa, công tắc Hiện ở menu trái.', 'Giảm khi mua từ 2 module, giá cả bộ: Bán hàng › Bảng giá › thẻ Module.', 'Lưu, xem trước, xuất bản.'], '#/module', 'modhub'),
+    G('Soạn nội dung', 'Sửa nội dung một module', 'Khi thêm topic, bài chép, bài nói, câu mẫu, hoặc đổi tên, mô tả.', [
+      'Mở Nội dung học › Module, bấm module cần sửa.', 'Các thẻ đầu là nội dung của module (vd. Bộ sưu tập từ vựng có Topic, Từ cho Sổ tay, Hình flashcard).', 'Thẻ Thông tin: tên, mô tả, công tắc Hiện ở menu trái.', 'Lưu, xem trước, xuất bản.'], '#/module', 'modhub'),
     G('Bán hàng', 'Đổi giá gói học', 'Khi trung tâm đổi bảng giá.', [
-      'Mở Bán hàng › Trang chọn lộ trình › nhóm Bảng giá theo tháng.', 'Gõ giá mới vào ô của số tháng cần đổi.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor và thẻ Mentor 1-1, Giáo viên 1-1; mức giảm khi mua nhiều module ở thẻ Module; giá từng module ở trang của module đó.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
+      'Mở Bán hàng › Trang chọn lộ trình › nhóm Bảng giá theo tháng.', 'Gõ giá mới vào ô của số tháng cần đổi.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor và thẻ Mentor 1-1, Giáo viên 1-1.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
     G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [

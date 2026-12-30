@@ -1,6 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 import { A, chu, type Bai, type KhoaHoc } from '../nen/app';
-import { CauBe, Icon, MoDau } from '../nen/chung';
+import { CauBe, Icon, mauMuc, MoDau } from '../nen/chung';
 import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
@@ -145,7 +145,7 @@ function DungThu() {
       <div className="f-open-g grid [grid-auto-flow:column] [grid-auto-columns:1fr] gap-2.5 max-860:[grid-auto-flow:row] max-860:grid-cols-[1fr_1fr]">
         {L.map((x) => (
           <a key={x[3]} className="gt-s" href={x[3]}>
-            <span className="gt-s-ic">
+            <span className="gt-s-ic" style={mauMuc(x[0])}>
               <Icon ve={x[0]} s={20} />
             </span>
             <span>
@@ -159,16 +159,11 @@ function DungThu() {
   );
 }
 
-/* Module chưa mua. Thẻ có ô làm thử ngay (gtry.js tự sửa thẳng trong thẻ): React chỉ đặt HTML một lần, vẽ lại trang không làm mất phần đang làm thử */
+/* Module luyện thêm (mở hết cho mọi người, 30/12/2026). Thẻ có ô làm thử ngay (gtry.js tự sửa thẳng trong thẻ): React chỉ đặt HTML một lần, vẽ lại trang không làm mất phần đang làm thử */
 function ModuleThem() {
-  const L = A.modBan().filter((M) => !A.modOwned(M.id)),
-    ac = A.account(),
+  const L = A.modDs(),
     ten = chu('mineMods', 'Module luyện thêm'),
-    gia = A.money(A.MODULE_PRICE || 0);
-  const phu =
-    !ac.endWait && ac.left > 0 && ac.left <= 30
-      ? t('mineModsHan', { gia, ngay: A.fmtDate(ac.end) })
-      : chu('mineModsSub', 'Bạn thử được ngay tại đây. Mỗi module giá {gia}, dùng được khi bạn có khóa học còn hạn.').replace('{gia}', gia);
+    phu = chu('mineModsSub', 'Bạn làm thử ngay tại đây, hoặc mở module để học đủ bài.');
   if (!L.length) return null;
   if (!A.hien('moduleThu')) return <Html h={A.gModsRow(L, ten)} />;
   const D = L.slice(0, 3);

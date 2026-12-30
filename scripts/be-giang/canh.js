@@ -2,9 +2,9 @@
    Hình bé lấy thẳng từ app (window.BE = { body, part, face } do dung.js đọc ở src/js/buddy.js); ở đây chỉ thêm tay, chân, miệng cử động, chớp mắt. */
 /* eslint-env browser */
 (function () {
-  const W = 1280, H = 720, c = document.createElement('canvas'), g = c.getContext('2d'), INK = '#1F2430';
+  const W = 1280, H = 720, c = document.createElement('canvas'), g = Object.assign(c.getContext('2d'), { wordSpacing: '.07em' }), INK = '#1F2430';
   c.width = W; c.height = H; document.body.appendChild(c);
-  const D = window.DU, F = "Lexend, 'Noto Color Emoji', sans-serif", TAU = Math.PI * 2;
+  const D = window.DU, F = "Plus Jakarta Sans, 'Noto Color Emoji', sans-serif", TAU = Math.PI * 2;
   const kep = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x)), em = (x) => { x = kep(x); return x * x * (3 - 2 * x); };
   const nay = (x) => { x = kep(x); return x >= 1 ? 1 : 1 - Math.pow(1 - x, 3) * Math.cos(x * 7); }; /* bật ra rồi nảy nhẹ */
   const ngau = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -100,7 +100,7 @@
   /* ---------- Phông nền ---------- */
   const BX = 44, BY = 40, BW = 836, BH = 500; /* bảng */
   const NEN = {};
-  const giu = (ten, f) => { if (!NEN[ten]) { const o = document.createElement('canvas'); o.width = W; o.height = H; const cu = g; o.g = o.getContext('2d'); window.__g = o.g; f(o.g); NEN[ten] = o; void cu; } g.drawImage(NEN[ten], 0, 0); };
+  const giu = (ten, f) => { if (!NEN[ten]) { const o = document.createElement('canvas'); o.width = W; o.height = H; const cu = g; o.g = o.getContext('2d'); o.g.wordSpacing = '.07em'; window.__g = o.g; f(o.g); NEN[ten] = o; void cu; } g.drawImage(NEN[ten], 0, 0); };
   const hcn = (q, x, y, w, h, r, m) => { q.fillStyle = m; q.beginPath(); q.roundRect(x, y, w, h, r); q.fill(); };
   function lop() {
     const M = { cam: ['#FFF3E6', '#FFE2C7', '#F7C99B'], dao: ['#FFF1F3', '#FFDDE4', '#F5B9C6'], dau: ['#FFF1EF', '#FFDAD5', '#F2B3AC'] }[D.gv];
@@ -118,7 +118,7 @@
     'văn phòng': (q) => { hcn(q, 0, 0, W, H, 0, '#E8F1FB'); hcn(q, 0, 560, W, 160, 0, '#C9D8EA'); hcn(q, 0, 554, W, 8, 0, '#fff'); [90, 860].forEach((x) => { hcn(q, x, 70, 320, 200, 16, '#fff'); hcn(q, x + 12, 82, 296, 176, 10, '#BFE3FF'); [[40, 90], [96, 130], [150, 70], [214, 110]].forEach(([a, h], i) => hcn(q, x + 12 + a, 258 - h, 46, h, 4, i % 2 ? '#9CC7EC' : '#8AB8E2')); hcn(q, x + 156, 82, 8, 176, 0, '#fff'); });
       hcn(q, 470, 470, 340, 22, 8, '#A9744A'); hcn(q, 492, 490, 16, 118, 4, '#8F5F3A'); hcn(q, 772, 490, 16, 118, 4, '#8F5F3A'); hcn(q, 560, 372, 130, 88, 10, '#3B4557'); hcn(q, 568, 380, 114, 72, 6, '#8FD0FF'); hcn(q, 612, 458, 26, 14, 2, '#3B4557'); hcn(q, 712, 446, 26, 26, 6, '#fff'); hcn(q, 500, 452, 48, 8, 2, '#fff'); hcn(q, 504, 444, 44, 8, 2, '#FFD8A8'); hcn(q, 496, 436, 48, 8, 2, '#fff'); },
     'quầy': (q) => { hcn(q, 0, 0, W, H, 0, '#FFF4E3'); hcn(q, 0, 560, W, 160, 0, '#E9CFA9'); hcn(q, 0, 554, W, 8, 0, '#fff'); [80, 250].forEach((y, r) => { hcn(q, 380, y + 96, 520, 14, 6, '#B97C48'); for (let i = 0; i < 8; i++) hcn(q, 396 + i * 62, y + 96 - (44 + ((i * 7 + r * 3) % 4) * 10), 44, 44 + ((i * 7 + r * 3) % 4) * 10, 6, ['#FF9F68', '#7CC6A4', '#8AB8E2', '#F2C14E'][(i + r) % 4]); }); hcn(q, 440, 452, 400, 26, 10, '#A9744A'); hcn(q, 460, 476, 360, 138, 6, '#C98F5E'); hcn(q, 590, 398, 100, 56, 8, '#3B4557'); hcn(q, 598, 406, 84, 34, 4, '#BFF0D0'); },
-    'nhà ga': (q) => { hcn(q, 0, 0, W, H, 0, '#EAF3EF'); hcn(q, 0, 560, W, 160, 0, '#B9C9C2'); hcn(q, 0, 560, W, 12, 0, '#F2C14E'); hcn(q, 360, 60, 560, 150, 16, '#24303F'); q.font = "600 30px Lexend"; [['08:15', 'Hue', '3'], ['08:40', 'Da Nang', '?'], ['09:05', 'Ha Noi', '1']].forEach((r, i) => { q.fillStyle = '#FFD43B'; q.fillText(r[0], 396, 106 + i * 42); q.fillStyle = '#fff'; q.fillText(r[1], 540, 106 + i * 42); q.fillText(r[2], 860, 106 + i * 42); }); hcn(q, 0, 300, W, 214, 0, '#5C7FA3'); for (let i = 0; i < 8; i++) hcn(q, 40 + i * 160, 336, 110, 84, 14, '#D7ECFF'); hcn(q, 0, 452, W, 12, 0, '#fff'); }
+    'nhà ga': (q) => { hcn(q, 0, 0, W, H, 0, '#EAF3EF'); hcn(q, 0, 560, W, 160, 0, '#B9C9C2'); hcn(q, 0, 560, W, 12, 0, '#F2C14E'); hcn(q, 360, 60, 560, 150, 16, '#24303F'); q.font = "600 30px Plus Jakarta Sans"; [['08:15', 'Hue', '3'], ['08:40', 'Da Nang', '?'], ['09:05', 'Ha Noi', '1']].forEach((r, i) => { q.fillStyle = '#FFD43B'; q.fillText(r[0], 396, 106 + i * 42); q.fillStyle = '#fff'; q.fillText(r[1], 540, 106 + i * 42); q.fillText(r[2], 860, 106 + i * 42); }); hcn(q, 0, 300, W, 214, 0, '#5C7FA3'); for (let i = 0; i < 8; i++) hcn(q, 40 + i * 160, 336, 110, 84, 14, '#D7ECFF'); hcn(q, 0, 452, W, 12, 0, '#fff'); }
   };
 
   /* Tranh trong A.art, vẽ sẵn một lần */

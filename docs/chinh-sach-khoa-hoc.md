@@ -13,7 +13,7 @@
 | **Giá bán theo tháng (đang dùng từ 22/12/2026)**: giá 1 tháng, giảm mỗi tháng thêm | `A.GOAL.mPrice`, `mStep`, `mMaxOff` (`data/goal.js`); admin app › Bán hàng › Trang chọn lộ trình | App: Chọn lộ trình, trang khóa, Mua thêm, thanh toán |
 | **Một học phí gồm kỳ thi nào** (từ 23/12/2026: VSTEP và APTIS, mọi đầu ra; TOEIC mua riêng) | `A.GOAL.mPacks`; admin app › Trang chọn lộ trình › Kỳ thi chung một học phí | Mọi nơi bán gói tháng, trợ lý bé, web |
 | **Mentor theo ngày, tháng; Mentor 1-1, Giáo viên 1-1 theo buổi (30/12/2026); Chiến dịch ưu đãi** (bảng giá 28/12/2026) | `A.MENTOR_UNITS`, `A.TUTOR`, `A.CAMPS` (`data/ban.js`); admin app › Bán hàng | App: Tư vấn, Mua thêm, thanh toán, Học phí khách; web: Học phí, form tư vấn |
-| Cách bán cũ (đơn cũ, khi tắt Bán theo tháng) và giá Mentor, module: Khóa lẻ / Trọn bộ, quà, Mentor, module | `A.APP_PLANS`, `A.MENTOR` (`src/js/account.js`), `MODULE_*`; admin app › Bán hàng › Bảng giá | App: Bảng giá, popup mua, giỏ, thanh toán, nâng cấp; web: Học phí, form chọn gói, FAQ, ảnh chia sẻ; fanpage nếu bài nhắc giá |
+| Cách bán cũ (đơn cũ, khi tắt Bán theo tháng) và giá Mentor: Khóa lẻ / Trọn bộ, quà, Mentor | `A.APP_PLANS`, `A.MENTOR` (`src/js/account.js`); admin app › Bán hàng › Bảng giá | App: Bảng giá, popup mua, giỏ, thanh toán, nâng cấp; web: Học phí, form chọn gói, FAQ, ảnh chia sẻ; fanpage nếu bài nhắc giá |
 | Chữ riêng của web về khóa (dòng mục tiêu, mô tả thẻ khóa, FAQ, SEO) | repo web `src/noi-dung.json` (`exams.VSTEP.courses`, `exams.*.faq`, `seo*`); Quản trị web | web |
 | Bài fanpage nhắc khóa, bài học, giá | Facebook (bài hẹn giờ) | fanpage; kiểm bằng repo web `node scripts/kiem-tra-fanpage.js` |
 

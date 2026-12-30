@@ -80,7 +80,7 @@ Ba bé Cam, Đào, Dâu giảng thay cho video kênh khác. Miệng khớp tiế
 | Tài liệu PDF | `node scripts/be-giang/tai-lieu.js` |
 | Phần Nghe của đề | `python3 scripts/be-giang/de-nghe.py` |
 
-- **Giọng, bản quyền:** bài giảng dùng Supertonic 3 (chạy trong máy qua sherpa-onnx, giấy phép OpenRAIL-M cho dùng thương mại), một giọng đọc được cả tiếng Việt lẫn tiếng Anh; phần Nghe của đề dùng Kokoro v1.0 (Apache 2.0). Tải mô hình từ GitHub Releases của `k2-fsa/sherpa-onnx` (mục `tts-models`, `asr-models`) và `thewh1teagle/kokoro-onnx`, đặt vào thư mục `$GIONG`; phông Lexend ở `$LEXEND`.
+- **Giọng, bản quyền:** bài giảng dùng Supertonic 3 (chạy trong máy qua sherpa-onnx, giấy phép OpenRAIL-M cho dùng thương mại), một giọng đọc được cả tiếng Việt lẫn tiếng Anh; phần Nghe của đề dùng Kokoro v1.0 (Apache 2.0). Tải mô hình từ GitHub Releases của `k2-fsa/sherpa-onnx` (mục `tts-models`, `asr-models`) và `thewh1teagle/kokoro-onnx`, đặt vào thư mục `$GIONG`; phông Plus Jakarta Sans ở `$LEXEND`.
 - **Tự kiểm giọng:** `doc.py` đọc mỗi câu tới 5 lần, cho máy nghe lại và giữ bản khớp chữ nhất, in câu nào còn thấp. Máy chỉ bắt được đọc sai, thiếu chữ; độ tự nhiên vẫn nên có người nghe.
 - Câu tiếng Anh đặt trong `[[ ]]`. Tránh từ lẻ một âm tiết đứng riêng ("hay", "an"), giọng đọc dễ lệch.
 - Trên bảng mỗi lúc một ý; chữ tự chọn cỡ to nhất còn vừa, tranh tự chọn cỡ, chữ dài thì xuống dưới tranh. Nhiều chữ quá thì script báo lỗi, tách sang bảng khác.
