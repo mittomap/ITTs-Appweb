@@ -6,6 +6,10 @@ const file = arg('--file') || path.join(__dirname, 'fixtures/assist-cau-hoi.json
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); let err = 0; p.on('pageerror', (e) => { err++; console.log('LỖI TRANG', e.message); });
   await p.goto((process.env.URL || 'http://localhost:8765') + '/dev.html'); await p.waitForFunction(() => window.App && App.assistReply);
+  /* Bản lưu trước 30/12/2026 (còn Sổ tay bằng ảnh): cách hỏi tự thêm phải theo sang câu hd-..., nút trỏ Sổ tay phải gỡ */
+  const cu = await p.evaluate(() => { const A = window.App, v = JSON.parse(JSON.stringify(A.ASSIST)); v.faq = v.faq.filter((f) => !/^hd-/.test(f.id)); v.faq.find((f) => f.id === 'huong-dan').go = 'so-tay'; v.guide = { 'luyen-tap': 'chỗ ôn kỹ năng lẻ' }; v.more = Object.assign({}, v.more, { 'hd-tien-do': 'coi bảng thành tích' }); v.btn.huongDan = 'x';
+    const r = A.contentFill('ASSIST', v, undefined, 1), k = (id) => (r.faq.find((f) => f.id === id) || {}).k || '', sai = []; if (!/chỗ ôn kỹ năng lẻ/.test(k('hd-luyen-tap'))) sai.push('mất cách hỏi ở guide'); if (!/coi bảng thành tích/.test(k('hd-tien-do'))) sai.push('mất cách hỏi ở more'); if (r.guide || r.btn.huongDan || r.more['hd-tien-do'] || r.faq.some((f) => /(^|[ ,])so-tay/.test(f.go || ''))) sai.push('còn dữ liệu Sổ tay'); return sai; });
+  if (cu.length) { err++; console.log('LỖI bản lưu cũ: ' + cu.join('; ')); }
   const Q = S.slice(f0, f1), R = await p.evaluate((L) => L.map((q) => App.assistReply(q)), Q.map((x) => x.q)); await b.close();
   const n = { dung: 0, goiy: 0, chuyen: 0, sai: 0, trong: 0, ngoai: 0, chan: 0, chonNgoai: 0 }, out = [];
   Q.forEach((x, i) => { const r = R[i], ok = (id) => (x.ok || []).includes(id), inn = x.loai === 'trong';
