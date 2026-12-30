@@ -3403,7 +3403,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gl-res .gl-buy .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 4px 0 var(--acD);min-height:50px;padding:12px 26px;font-size:16.5px}
 /* Chưa đủ câu trả lời thì không có cột kết quả (anh 30/12/2026): form rộng cả khung, câu 1 tới 3 bên trái, câu 4, 5 bên phải; đủ rồi về form trái, kết quả phải */
 .gl-qs .gl-con{margin:4px 0 14px}
-@media (min-width:1024px){.gl-qs.gl-cho{position:static;columns:2;column-gap:48px}.gl-cho .gl-q{break-inside:avoid}.gl-cho .gl-q:nth-child(3),.gl-cho .gl-q:nth-child(5){border:0}.gl-cho .gl-q:nth-child(4){break-before:column}}
+@media (min-width:1024px){.gl-qs.gl-cho{position:static;columns:2;column-gap:48px}.gl-cho .gl-q{break-inside:avoid}.gl-cho .gl-q:nth-child(3),.gl-cho .gl-q:nth-child(5){border:0}.gl-cho .gl-q:nth-child(4){break-before:column}.gl-cho .gl-con{column-span:all;margin:0;padding:12px 0 14px;border-top:1px solid var(--line)}}
 .gl-q .gl-optrow{margin-top:10px}
 /* Trang chưa có dữ liệu: bày việc làm được thay cho khoảng trống */
 .hz-sk .hz-n .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}

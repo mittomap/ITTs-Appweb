@@ -11,13 +11,13 @@ const check = (ok, name, info) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' :
   const open = async (who, cids, extra) => {
     const c = await b.newContext({ viewport: { width: 1280, height: 850 } }), p = await c.newPage(); await p.route(/script\.google/, (r) => r.abort()); /* máy chủ Google chậm thì trang không báo nạp xong */
     p.on('pageerror', (e) => check(false, 'lỗi trang', e.message));
-    await p.goto(URL0); /* trang nạp lần đầu để có localStorage, rồi đặt học viên giả */
+    await p.goto(URL0); await p.waitForFunction(() => window.App && window.App.store); /* trang nạp lần đầu để có localStorage, rồi đặt học viên giả */
     await p.evaluate(([who, items, extra]) => {
       localStorage.clear(); sessionStorage.setItem('itts-login', who);
       if (who) { localStorage.setItem('itts-accounts', JSON.stringify([{ id: who, name: 'Lan', phone: '0900000001', pass: '12345' }])); localStorage.setItem('itts-app-v1~u' + who, JSON.stringify(Object.assign({ ownedCourses: items.map((x) => x.cid), account: { v2: 1, v3: 1, items } }, extra))); }
     }, [who, cids.map(item), extra || {}]);
-    await p.reload();
-    p.to = async (h) => { await p.goto(URL0 + '#/tro-giup'); await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(350); };
+    await p.reload(); await p.waitForFunction(() => window.App && window.App.store);
+    p.to = async (h) => { await p.goto(URL0 + '#/tro-giup'); await p.waitForFunction(() => window.App && window.App.store); await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(350); };
     p.st = () => p.evaluate(() => ({ cur: App.targetField().exam, val: App.targetField().val, V: App.targetField('VSTEP').val, A: App.targetField('APTIS').val, T: App.targetField('TOEIC').val, odds: App.passOdds().tg, mins: (App.planMins ? App.planMins() : null), grp: App.testGroups(App.PRACTICE.filter((t) => App.examOf(t) === 'VSTEP'), 'VSTEP').map((g) => g.id).join() }));
     p.tap = async (q, v) => { await p.click(`[data-gq="${q}"][data-gv="${v}"]`); await p.waitForTimeout(150); };
     p.hpd = async (h) => { await p.click(`[data-gq="hpd"][data-gv="${h}"]`); await p.waitForTimeout(150); };
@@ -60,6 +60,6 @@ const check = (ok, name, info) => { if (!ok) bad++; console.log(`${ok ? 'ok  ' :
       await p.fill('#co-name', 'Lan Test'); await p.fill('#co-phone', '0900000001'); await p.fill('#co-email', 'lan@example.com'); await require('./tra-tien-gia')(p);
       const xong = await p.evaluate(() => (document.body.innerText.match(/dùng đến (\d\d\/\d\d\/\d{4})/) || [])[1]), tk = await p.evaluate(() => App.fmtDate(App.account().items.find((x) => x.bundle === 'VSTEP').end)); check(don && don === xong && don === tk, 'mua thêm từ khóa nhịp nhanh cũ: đơn, màn hoàn tất, tài khoản cùng một hạn', { don, xong, tk }); },
   ];
-  await Promise.all(jobs.map((f) => f().catch((e) => check(false, 'kịch bản dừng', e.message))));
+  const chay = async () => { while (jobs.length) await jobs.shift()().catch((e) => check(false, 'kịch bản dừng', e.message)); }; await Promise.all([chay(), chay(), chay(), chay()]); /* 4 việc một lúc: mở cả 12 trang cùng lúc thì máy yếu quá giờ */
   await b.close(); console.log(bad ? bad + ' failed' : 'all passed'); process.exit(bad ? 1 : 0);
 })();

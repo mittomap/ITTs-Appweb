@@ -32,4 +32,6 @@ class H(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(b)
     def log_message(self, *a):
         pass
-http.server.ThreadingHTTPServer(('', int(sys.argv[1]) if len(sys.argv) > 1 else 8765), H).serve_forever()
+class S(http.server.ThreadingHTTPServer):
+    request_queue_size = 256 # mặc định 5: nhiều trang mở cùng lúc thì rớt kết nối, bài kiểm báo quá giờ oan
+S(('', int(sys.argv[1]) if len(sys.argv) > 1 else 8765), H).serve_forever()
