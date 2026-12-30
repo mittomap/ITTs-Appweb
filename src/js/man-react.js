@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu cffd653f28b10bed */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7262860c68fd837c */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2074,7 +2074,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "gl-paces mt-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("h3", { id: "gl-pt", children: gon3 ? X2.paceT1 : X2.paceT }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { role: "radiogroup", "aria-labelledby": "gl-pt", className: HE.cot.can ? "" : "mot", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_70px_76px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_64px_70px] max-389:gap-x-1.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]", "aria-hidden": "true", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("p", { className: "gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_66px_86px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_60px_84px] max-389:gap-x-1.5 max-389:pl-2.5 max-389:pr-2.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]", "aria-hidden": "true", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", {}),
           HE.cot.can ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: HE.cot.can }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { children: HE.cot.lau })

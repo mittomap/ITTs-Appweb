@@ -324,7 +324,7 @@ export function TheTocDo({ S: tl, R, gan, chon, dat }: { S: S; R: KetQua; gan: '
     <div className="gl-paces mt-5">
       <h3 id="gl-pt">{gon ? X.paceT1 : X.paceT}</h3>
       <div role="radiogroup" aria-labelledby="gl-pt" className={HE.cot.can ? '' : 'mot'}>
-        <p className="gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_70px_76px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_64px_70px] max-389:gap-x-1.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]" aria-hidden="true">
+        <p className="gl-pcot grid grid-cols-[20px_minmax(0,1fr)_84px_92px] gap-x-3 items-center m-0 px-4 py-0 text-13 leading-[1.35] text-mute max-480:grid-cols-[20px_minmax(0,1fr)_66px_86px] max-480:gap-x-2 max-480:pl-3 max-480:pr-3 max-389:grid-cols-[18px_minmax(0,1fr)_60px_84px] max-389:gap-x-1.5 max-389:pl-2.5 max-389:pr-2.5 [&_span]:text-right [&_span:first-child]:[grid-column:1/3]" aria-hidden="true">
           <span />
           {HE.cot.can ? <span>{HE.cot.can}</span> : null}
           <span>{HE.cot.lau}</span>

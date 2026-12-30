@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d1176eea0bf9d74c */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu ca7c544f6c25d4ec */
 *,
 ::before,
 ::after {
@@ -3018,8 +3018,8 @@
   .max-480\:flex-\[1_1_calc\(100\%_-_48px\)\] {
     flex: 1 1 calc(100% - 48px);
   }
-  .max-480\:grid-cols-\[20px_minmax\(0\,1fr\)_70px_76px\] {
-    grid-template-columns: 20px minmax(0, 1fr) 70px 76px;
+  .max-480\:grid-cols-\[20px_minmax\(0\,1fr\)_66px_86px\] {
+    grid-template-columns: 20px minmax(0, 1fr) 66px 86px;
   }
   .max-480\:grid-cols-\[110px_minmax\(0\,1fr\)_44px\] {
     grid-template-columns: 110px minmax(0, 1fr) 44px;
@@ -3049,11 +3049,17 @@
   }
 }
 @media (max-width: 389px) {
-  .max-389\:grid-cols-\[18px_minmax\(0\,1fr\)_64px_70px\] {
-    grid-template-columns: 18px minmax(0, 1fr) 64px 70px;
+  .max-389\:grid-cols-\[18px_minmax\(0\,1fr\)_60px_84px\] {
+    grid-template-columns: 18px minmax(0, 1fr) 60px 84px;
   }
   .max-389\:gap-x-1\.5 {
     column-gap: calc(4px * 1.5);
+  }
+  .max-389\:pr-2\.5 {
+    padding-right: calc(4px * 2.5);
+  }
+  .max-389\:pl-2\.5 {
+    padding-left: calc(4px * 2.5);
   }
   .max-389\:text-\[13\.5px\] {
     font-size: 13.5px;
