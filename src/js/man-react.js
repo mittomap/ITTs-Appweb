@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7262860c68fd837c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 804b3356bd4e7578 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -885,7 +885,6 @@
       veLai(nut);
     };
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px] pl-ask", "data-tour-at": "today", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Be, { mood: r === "ok" ? "win" : r ? "hi" : "think", s: 64 }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: A.uiTx(r === "ok" ? "exOkT" : r ? "exNoT" : "exAskT") }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "muted", children: A.uiTx(r === "ok" ? "exOkS" : r ? "exNoS" : "exAskS") })
@@ -905,18 +904,14 @@
     if (!A.hien("lotrinh") && !(days != null && days < 0 && A.loaiHV() === "het")) return null;
     if (days != null && days < 0) return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(HoiKetQuaThi, {});
     if (days === 0)
-      return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]", "data-tour-at": "today", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Be, { mood: "happy", s: 64 }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "eyebrow", children: "Hôm nay thi" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Chúc bạn thi thật tốt!" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "muted", children: "Bạn nhớ ăn sáng, mang giấy tờ tùy thân và đến sớm 30 phút nhé. Bạn đã chuẩn bị rồi, tự tin lên!" })
-        ] })
-      ] });
+      return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("section", { className: "card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]", "data-tour-at": "today", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "eyebrow", children: "Hôm nay thi" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: "Chúc bạn thi thật tốt!" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "muted", children: "Bạn nhớ ăn sáng, mang giấy tờ tùy thân và đến sớm 30 phút nhé. Bạn đã chuẩn bị rồi, tự tin lên!" })
+      ] }) });
     if (days == null) {
       const han = L.hanTuVan();
       return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("section", { className: "card pad pl-cta flex items-center gap-4.5 flex-wrap [&>div]:flex-[1_1_280px]", "data-tour-at": "today", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(Be, { mood: "hi", s: 64 }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { children: [
           han ? null : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "eyebrow", children: "Lộ trình đến ngày thi" }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { children: han ? A.uiTx("plAskT", { ngay: L.dayDu(L.parse(han)) }) : "Đặt ngày thi để có lộ trình học riêng" }),
@@ -1833,7 +1828,7 @@
       hoi ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(HocTiep, { days }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.afiPickNote ? A.afiPickNote() : "" }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: owns && A.account().active.length ? A.expiryNote() : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.tkNote ? A.tkNote() : "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.tkNote ? A.tkNote(true) : "" }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: owns || !A.hasAccount() ? "" : A.accountCard() }),
       A.hien("thu") ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(DungThu, {}) : null,
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Html, { h: A.earlyBanner() }),
