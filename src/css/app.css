@@ -311,6 +311,7 @@ button.ses-h:hover{background:var(--soft2)}
 .tc-st{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;line-height:1;padding:6px 9px;border-radius:999px;white-space:nowrap}
 .tc-st.ok{background:var(--grnT);color:var(--grnI)}
 .tc-st.on{background:var(--ambT);color:#8A4B00}
+.tc-st.goi{background:var(--acT);color:var(--acI)}
 .test-card h3{font-size:17px;line-height:1.35;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .test-card>p:not(.g-lock-l),.test-card.g-locked>p:not(.g-lock-l){font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tc-facts span+span:not(.tag)::before{content:'·';margin:0 6px;color:var(--mute)}
 .test-card h3,.test-card p{overflow-wrap:anywhere}
@@ -318,6 +319,9 @@ button.ses-h:hover{background:var(--soft2)}
 .test-card .tc-acts,.test-card .g-lock-l{margin-top:12px;padding-top:0;min-height:40px}
 .tc-acts .btn{flex:1;min-width:0;min-height:40px}
 .test-card .b-o{box-shadow:none}
+/* Nút trên thẻ đề (Vào thi, Làm bài, Làm tiếp, Làm lại): rê chuột, đi tới bằng bàn phím thì nền màu nhấn, chữ trắng (anh 31/12/2026). Điện thoại chỉ đổi trong lúc chạm */
+@media (hover:hover){.test-card .tc-acts .btn:hover:not(:disabled){background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:none}}
+.test-card .tc-acts .btn:focus-visible,.test-card .tc-acts .btn:active:not(:disabled){background:var(--ac);border-color:var(--ac);color:#fff}
 .grp-flow .sec-h{flex-wrap:nowrap}.grp-flow .sec-h h2{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}.grp-flow .sec-h .muted{flex:none;max-width:70%}.grp-flow .sec-h .muted{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} /* tiêu đề nhóm một dòng để thẻ các nhóm cạnh nhau bằng đầu */
 .exam-bar{position:sticky;top:0;z-index:6;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;background:var(--card);border-bottom:1px solid var(--line);flex-wrap:wrap}
 .exam-bar .timer{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
@@ -636,7 +640,7 @@ button.ses-h:hover{background:var(--soft2)}
 /* nút vào khóa: nhẹ, gọn, nằm bên phải */
 .course-card .c-go{width:auto;align-self:flex-end;padding:9px 16px;font-size:14px;min-height:0}
 .course-card .c-go.b-r{background:var(--acT);color:var(--acI);box-shadow:none;border:1px solid color-mix(in srgb,var(--ac) 25%,transparent)}
-.course-card:hover .c-go.b-r{background:var(--ac);color:#fff}
+@media (hover:hover){.course-card:hover .c-go.b-r{background:var(--ac);color:#fff}}
 .course-card .c-go.b-o{box-shadow:none}
 /* từ vựng */
 .v-search{font:inherit;font-size:14px;padding:9px 14px;border:1.5px solid var(--line2);border-radius:12px;min-width:220px;background:var(--card);color:var(--ink);text-overflow:ellipsis}
@@ -719,7 +723,7 @@ button.ses-h:hover{background:var(--soft2)}
 .cp-res .cp-acts{flex-basis:100%;justify-content:flex-end}
 .price b,.price.big b{color:var(--ink)}
 .pr-old em{color:var(--grnI)}
-.cp-acts .b-r{background:var(--acT);color:var(--acI);box-shadow:none;border:1px solid color-mix(in srgb,var(--ac) 25%,transparent)}.cp-acts .b-r:hover{background:var(--ac);color:#fff}.l-hd b{font-size:17px;white-space:nowrap}
+.cp-acts .b-r{background:var(--acT);color:var(--acI);box-shadow:none;border:1px solid color-mix(in srgb,var(--ac) 25%,transparent)}@media (hover:hover){.cp-acts .b-r:hover{background:var(--ac);color:#fff}}.l-hd b{font-size:17px;white-space:nowrap}
 /* ô trang gọn hơn, co giãn khi nhiều trang */
 .prog-card .sq-wrap{flex:1;display:flex;flex-direction:column;align-items:flex-end;gap:6px;min-width:0}
 .prog-card .squares{gap:5px;flex-wrap:nowrap;justify-content:flex-end}
@@ -822,11 +826,11 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .mk-follow ul{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px}
 /* Nút đỏ trong màn làm bài: kiểu nhẹ (nền hồng, chữ đỏ), rê chuột mới đậm */
 .exam .btn.b-r,.mock .btn.b-r,.rec .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
-.exam .btn.b-r:hover,.mock .btn.b-r:hover,.rec .btn.b-r:hover{background:var(--ac);color:#fff}
+@media (hover:hover){.exam .btn.b-r:hover,.mock .btn.b-r:hover,.rec .btn.b-r:hover{background:var(--ac);color:#fff}}
 
 /* ===== Audit 10/12: nút đỏ nhẹ toàn app, tương phản, tràn chữ ===== */
 .btn.b-r{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
-.btn.b-r:hover:not(:disabled){background:var(--ac);color:#fff}
+@media (hover:hover){.btn.b-r:hover:not(:disabled){background:var(--ac);color:#fff}}
 
 .audio .play{background:var(--acT);color:var(--acI);box-shadow:0 3px 0 color-mix(in srgb,var(--ac) 22%,transparent);border:1px solid color-mix(in srgb,var(--ac) 28%,transparent)}
 .audio .play.on,.audio .play:hover:not(:disabled){background:var(--ac);color:#fff}
@@ -2102,7 +2106,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-rc.on:hover{border-color:var(--line2);box-shadow:0 4px 14px rgba(18,21,28,.07)}
 .mq-rc:not(.on){background:var(--soft2)}
 .mq-rc-top .tag{margin-left:auto;flex:none;font-size:12px;padding:3px 10px}
-.mq-rc-av.live{background:var(--redT);color:var(--redI)}
+.mq-rc-av.live{background:var(--acT);color:var(--acI)}
 .mq-rc-av.live::after{content:"";position:absolute;right:1px;bottom:1px;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid var(--card)}
 .mq-rc-id b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mq-rc-id small{font-size:13px;color:var(--mute)}
@@ -2112,7 +2116,7 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .mq-mw-tip{display:flex;gap:10px;align-items:flex-start;margin:0;padding:10px 12px;border-radius:10px;background:var(--soft2);font-weight:500}
 /* Lời dặn chờ lượt: nháy viền đỏ 4 lần (chậm, khoảng 6 giây) rồi thôi; ngoại lệ anh chọn cho lời nhắc cần làm theo, không dùng để phân biệt trạng thái (docs/10 mục 28) */
 @media (prefers-reduced-motion:no-preference){.mq-mw-tip{animation:mqTipBlink 1.5s ease-in-out 4}}
-@keyframes mqTipBlink{0%,100%{box-shadow:inset 0 0 0 2px transparent}50%{box-shadow:inset 0 0 0 2px var(--red)}}
+@keyframes mqTipBlink{0%,100%{box-shadow:inset 0 0 0 2px transparent}50%{box-shadow:inset 0 0 0 2px var(--ac)}}
 .mq-rc-m div{background:var(--soft2);border-radius:10px;padding:8px 10px;min-width:0}
 .mq-rc-m dd{margin:2px 0 0;font-size:15px;font-weight:700}
 .mq-live-f{font-size:13px;margin:0;display:flex;align-items:center;gap:6px}
@@ -4281,3 +4285,13 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .lt-the{--lt:var(--tvL)}.lt-ic{color:var(--tvL)}.lt-nhan{background:color-mix(in srgb,var(--tvL) 11%,var(--card));color:color-mix(in srgb,var(--tvL) 86%,#000)}.lt-ghi{color:color-mix(in srgb,var(--tvL) 48%,#000)}
 .lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
 .lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
+/* Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi mẫu; docs/10 mục 83): chỉ trong trang này, đổi biến màu nhấn nên nút, nhãn, tab, ô đang chọn cùng đổi */
+.mq-xanh{--ac:#1D4ED8;--acD:#1E40AF;--acT:#DEE9FF;--acI:#1E3A8A}
+.mq-xanh .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:none}
+.mq-xanh .btn.b-r:hover:not(:disabled){background:var(--acD)}
+.mq-xanh .mq-head,.mq-xanh .hz{background:linear-gradient(100deg,#E3EEFF,#F1F7FF);border:1px solid #D6E4FB}
+.mq-xanh .mq-pk{border-top-color:#CFDFF8!important}
+.mq-xanh .mq-chip{background:var(--acT);color:var(--acI)}
+.mq-xanh .mq-off>summary{color:var(--acI)}
+.mq-xanh .mq-z-stage,.mq-xanh .mq-zheld{--bac:var(--ac)}
+.mq-xanh .mq-rc-id b{color:var(--ink)}

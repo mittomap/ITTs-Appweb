@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { A, type DeLuyen } from '../nen/app';
-import { Be, Icon, MoDau } from '../nen/chung';
+import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { TheoDang, quenTheoDang } from './TheoDang';
@@ -34,10 +34,9 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     trong = trich ? caKy.filter((x) => !x._ol) : caKy /* đề soạn tay */,
     tam = A.deTam(ky),
     khach = !!(A.auth && A.auth.guest);
-  /* Hàng tab kho đề đứng trên cùng, dưới là Bài Mentor giao (nếu có) rồi tới danh sách bài ngay. VSTEP, APTIS không có thẻ mở đầu
-     (anh 30/12/2026: "bỏ thẻ tiêu đề"); chỉ TOEIC còn thẻ mời một đề nên làm trước */
-  const theDau = ky === 'TOEIC',
-    baiGiao = <Html h={A.mhwCard()} />,
+  /* Hàng tab kho đề đứng trên cùng, dưới là Bài Mentor giao (nếu có) rồi tới danh sách bài ngay. Không kỳ thi nào có thẻ mở đầu
+     (anh 30/12/2026: "bỏ thẻ tiêu đề") */
+  const baiGiao = <Html h={A.mhwCard()} />,
     chonKy = <TabKho loai="p" ky={ky} thieu={thieu} />;
   if (!caKy.length)
     return (
@@ -66,6 +65,9 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     localStorage.setItem(BG, JSON.stringify(M));
     datGio(M);
   };
+  /* Kho chỉ có đề soạn tay (TOEIC): không dở đề nào thì đề đầu chưa làm mang nhãn Nên làm trước; kho theo dạng thì mỗi thẻ đã tự chọn bài kế tiếp */
+  const lam = trich ? [] : G.flatMap((g) => g.list).filter((x) => A.guestCan('p', x.id)),
+    nen = lam.length < 2 || lam.some(dang) ? undefined : lam.find((x) => !A.testDone('p', x.id));
   const the = (x: DeLuyen) => {
     const m = A.skMeta(x.skill),
       b = diemCao(x.id),
@@ -88,6 +90,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
         }
         loai={mx ? A.testKinds([...new Set(x.blocks!.map((y) => y.skill))]) : m.name}
         dang={on}
+        goi={x === nen}
         tt={
           on
             ? n && !n.tot
@@ -154,9 +157,6 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       />
     );
   };
-  /* TOEIC: mời đúng một đề nên làm trước (đang làm dở, không thì đề đầu chưa làm của mục tiêu) */
-  const lam = theDau ? G.flatMap((g) => g.list).filter((x) => A.guestCan('p', x.id)) : [],
-    moi = lam.find(dang) || lam.find((x) => !A.testDone('p', x.id)) || lam[0];
   const nut = (k: string, ten: string) => (
     <button
       key={k}
@@ -174,20 +174,6 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     <>
       {chonKy}
       {baiGiao}
-      {moi ? (
-        <MoDau
-          mood="hi"
-          tren={t(dang(moi) ? 'hzTestGo' : 'hzTestK')}
-          ten={moi.title}
-          phu={[A.skMeta(moi.kn || moi.skill).name, t(moi.skill === 'mixed' ? 'tcAbout' : 'tcMins', { phut: moi.mins })].join(' · ')}
-          nut={
-            <button className="btn b-r" data-start={moi.id} onClick={() => vao(moi)}>
-              {t(dang(moi) ? 'mixGo' : 'hzStart') + ' '}
-              <Icon ve="next" s={18} />
-            </button>
-          }
-        />
-      ) : null}
       {tam ? <TamKhoa ky={ky} /> : <Html h={A.testNote(ky)} />}
       {trich ? <TheoDang key={ky} ky={ky} batGio={(ma) => gio[ma] === 1} datGio={datMotGio} /> : null}
       {trich && trong.length ? <h2 className="sec-h">{t('ltKhac')}</h2> : null}
