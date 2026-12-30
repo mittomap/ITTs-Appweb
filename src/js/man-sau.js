@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu b1c943a631c2fe60 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · dấu c134dc33f6ae0bf9 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2190,7 +2190,7 @@
             hero ? null : /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("button", { className: "card kpi kpi-btn", "data-streak": "", children: [
               /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("small", { children: [
                 "Chuỗi ngày học ",
-                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "inline-flex [vertical-align:-2px]", style: { color: "var(--org)" }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_chung10.Icon, { ve: "flame", s: 14 }) })
+                /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "inline-flex [vertical-align:-2px]", style: { color: "var(--red)" }, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_chung10.Icon, { ve: "flame", s: 14 }) })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("b", { children: import_app10.A.store.streak() + " ngày" }),
               /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("small", { children: "Bấm để xem lịch" })

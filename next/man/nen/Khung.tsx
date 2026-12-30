@@ -180,7 +180,7 @@ function CumNut() {
     <>
       <button
         type="button"
-        className="chip-stat chip-btn chip-streak text-[#C2410C]"
+        className="chip-stat chip-btn chip-streak text-red"
         data-streak=""
         data-tour-at="stats"
         title="Xem lịch chuỗi ngày học"

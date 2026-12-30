@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 3456fd05a40e4f96 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu c8d56592f34bb943 */
 *,
 ::before,
 ::after {
@@ -504,9 +504,6 @@
 }
 .h-\[var\(--tl\)\] {
   height: var(--tl);
-}
-.h-auto {
-  height: auto;
 }
 .h-full {
   height: 100%;
@@ -1427,9 +1424,6 @@
 .border-\[\#FBCFE8\] {
   border-color: #FBCFE8;
 }
-.border-\[\#FDE3CC\] {
-  border-color: #FDE3CC;
-}
 .border-\[color-mix\(in_srgb\,var\(--bc\)_30\%\,transparent\)\] {
     border-color: color-mix(in srgb, var(--bc) 30%, transparent);
 }
@@ -1474,9 +1468,6 @@
 }
 .bg-\[\#FFF7E6\] {
   background-color: #FFF7E6;
-}
-.bg-\[\#FFF7F0\] {
-  background-color: #FFF7F0;
 }
 .bg-\[\#FFF8EA\] {
   background-color: #FFF8EA;
@@ -2211,9 +2202,6 @@
 }
 .text-\[\#C9CCD6\] {
   color: #C9CCD6;
-}
-.text-\[\#C2410C\] {
-  color: #C2410C;
 }
 .text-\[\#E9EAF0\] {
   color: #E9EAF0;

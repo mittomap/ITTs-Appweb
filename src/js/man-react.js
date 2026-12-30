@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b1c943a631c2fe60 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu c134dc33f6ae0bf9 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -662,7 +662,7 @@
         "button",
         {
           type: "button",
-          className: "chip-stat chip-btn chip-streak text-[#C2410C]",
+          className: "chip-stat chip-btn chip-streak text-red",
           "data-streak": "",
           "data-tour-at": "stats",
           title: "Xem lịch chuỗi ngày học",
