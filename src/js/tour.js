@@ -1,6 +1,6 @@
 /* Tour hướng dẫn dùng app và mẹo lần đầu.
    - Tour chính (Trang chủ, 4 bước): tự chạy một lần cho mỗi tài khoản. Tour ngắn của từng trang (Khóa học, buổi học, Luyện tập, Thi thử):
-     chỉ mở khi học viên bấm. Nút dấu hỏi trên thanh trên cùng (A.tourBtn) mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
+     chỉ mở khi học viên bấm. Nút Liên hệ trung tâm trên thanh trên cùng (A.tourBtn) › Xem hướng dẫn mở lại tour của trang đang xem (trang không có tour riêng: tour chính).
    - Mẹo lần đầu (A.hintSay, A.hintBtn): lần đầu gặp một dạng câu hỏi hoặc loại phần học, bé nói cách làm ngay trên câu đó.
    - Nội dung từng bước ở A.TOUR (src/js/data/settings.js), sửa được trong trang quản trị: Hướng dẫn học viên › Tour học viên.
    - Mỗi bước chỉ vào một chỗ (A.TOUR_AT). Chỗ không hiện trên màn hình đang dùng thì bỏ qua bước đó.
@@ -33,8 +33,8 @@
     cart: { name: 'Thanh trên: giỏ hàng' },
     profile: { name: 'Thanh trên: Hồ sơ' },
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },
-    tutor: { name: 'Góc dưới: bé (đã đăng nhập thì bé ẩn, bước tự bỏ qua; dùng chỗ Trợ giúp ở thanh trên)', side: 'left' },
-    help: { name: 'Thanh trên: nút Trợ giúp (hỏi bé, xem hướng dẫn, liên hệ)' },
+    tutor: { name: 'Góc dưới: bé (đã đăng nhập thì bé ẩn, bước tự bỏ qua; dùng chỗ Liên hệ trung tâm ở thanh trên)', side: 'left' },
+    help: { name: 'Thanh trên: nút Liên hệ trung tâm (Zalo, hotline, hỏi bé, xem hướng dẫn)' },
     'kh-list': { name: 'Khóa học: hàng Khóa học của bạn (bấm vào trang khóa)' },
     ctabs: { name: 'Khóa học: khối Tư vấn đạt mục tiêu mới (trên cùng, khi đã có khóa)' },
     goalplan: { name: 'Khóa học: nút Bắt đầu tư vấn / bộ Tư vấn đạt mục tiêu (chọn lộ trình từ đầu ra, ngày thi)' },
@@ -121,7 +121,9 @@
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
   A.admTourBtn = (st) => TAT() ? '' : `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
-  A.tourBtn = () => `<button type="button" class="chip-stat chip-btn chip-help text-ink px-2.5 py-0" data-hub="help" data-tour-at="help" title="${A.esc(A.uiTx('hbHelpT'))}" aria-label="${A.esc(A.uiTx('hbHelpT'))}" aria-haspopup="dialog">${A.icon && A.icon.help ? A.icon.help(18) : HELP}</button>`;
+  /* Nút Liên hệ trung tâm (Team academic 31/12/2026, thay nút dấu hỏi). Khách và màn hẹp ghi chữ ngắn: menu khách đã chiếm giữa thanh. Trong bài học màn hẹp: chữ nhỏ dưới biểu tượng như nút Sổ tay (.l-top .chip-help ở app.css) */
+  A.tourBtn = () => { const t = A.esc(A.uiTx('hbHelpT')), n = A.esc(A.uiTx('hbHelpN')), G = !!(A.auth && A.auth.guest), h = t + ': ' + A.esc(A.uiTx('hbHelpS'));
+    return `<button type="button" class="chip-stat chip-btn chip-help text-ink flex-none" data-hub="help" data-tour-at="help" title="${h}" aria-label="${h}" aria-haspopup="dialog">${A.icon.phone(18)}${G ? '' : `<span class="lh-d whitespace-nowrap max-1099:hidden">${t}</span>`}<span class="lh-n whitespace-nowrap${G ? '' : ' min-1100:hidden'}">${n}</span></button>`; };
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = () => innerWidth < 640;
@@ -129,7 +131,7 @@
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const isHome = () => PAGES()[HOME].re.test(A.loc.hash || '#/');
   const pageNow = () => { const h = A.loc.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
-  A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Trợ giúp ghi tên nút theo đó) */
+  A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Liên hệ trung tâm ghi tên nút theo đó) */
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
      pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
      Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
@@ -308,7 +310,7 @@
 
   /* how: 'done' xem hết, 'closed' học viên đóng (Bỏ qua, ×, Esc), 'cut' bị cắt ngang (chuyển trang bằng nút quay lại...).
      Xem hết hoặc đóng: ghi đã xem cùng mọi bước của trang (kể cả bước bị bỏ qua vì không hiện trên màn hình này).
-     Đóng tour chính khi chưa qua nửa: coi như không muốn xem tour, các trang khác không tự chạy tour nữa (vẫn mở được bằng nút dấu hỏi).
+     Đóng tour chính khi chưa qua nửa: coi như không muốn xem tour, các trang khác không tự chạy tour nữa (vẫn mở được ở nút Liên hệ trung tâm › Xem hướng dẫn).
      Bị cắt ngang: chưa ghi đã xem, lần sau vào trang chạy lại, tối đa 2 lần tự chạy. */
   function finish(how) {
     if (!root) return;
@@ -329,7 +331,7 @@
     r.classList.remove('in'); r.classList.add('out');
     setTimeout(() => r.remove(), reduce() ? 0 : 260);
     if (prevFocus && prevFocus.isConnected) try { prevFocus.focus({ preventScroll: true }); } catch (e) { /* bỏ qua */ }
-    if (done && curPage === HOME) A.toast('Xong rồi! Bấm nút dấu hỏi trên cùng để xem lại hướng dẫn');
+    if (done && curPage === HOME) A.toast('Xong rồi! Muốn xem lại, bạn bấm nút Liên hệ trên cùng rồi chọn Xem hướng dẫn');
   }
 
   function onClick(e) {
@@ -393,7 +395,7 @@
   const plan = (pg) => {
     if (TAT()) return null;
     const o = stGet(), P = o.pages[pg] || {};
-    /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở bằng nút dấu hỏi */
+    /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở ở nút Liên hệ trung tâm › Xem hướng dẫn */
     /* Trang quản trị, Cổng Mentor (23/12/2026: một buổi làm việc bật 9 tour, chặn đúng nút đang bấm): cũng chỉ Tổng quan tự chạy; trang khác có chấm ở nút Hướng dẫn (admTourBtn) */
     if (ADM && pg !== HOME) return null;
     if (!ADM) return pg !== HOME || P.done || (P.tries || 0) >= 2 || !usable(steps(pg)).length ? null : 'all';
@@ -413,7 +415,7 @@
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     /* Đơn đang chờ xác nhận hoặc vừa mua (2 ngày) mà chưa học bài nào: để học viên lo xong đơn, vào học rồi tour mới chạy */
     if (!ADM && !MP && !force && A.tourWait && A.tourWait()) return;
-    /* Chưa học bài nào thì không phủ Trang chủ (vòng chấm 5): học viên vừa đăng nhập hay quay lại hôm sau phải thấy ngay nút học. Làm xong vài câu rồi tour mới tự chạy một lần; muốn xem sớm thì bấm nút dấu hỏi */
+    /* Chưa học bài nào thì không phủ Trang chủ (vòng chấm 5): học viên vừa đăng nhập hay quay lại hôm sau phải thấy ngay nút học. Làm xong vài câu rồi tour mới tự chạy một lần; muốn xem sớm thì mở ở nút Liên hệ trung tâm */
     if (!ADM && !MP && !force && !daHoc()) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     const t0 = Date.now();

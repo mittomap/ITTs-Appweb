@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu a5acacba0cfe8e3e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 76a186bb4fe35fd6 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2740,7 +2740,6 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(Muc, { id: "giao-dien", ve: "gear", ten: "pfLook", children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(MauNhan, {}),
-            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html7.Html, { h: import_app12.A.tiengSw() }),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_chung12.CongTacDoc, {})
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(LienHe, {}),
@@ -11137,7 +11136,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "flex-1 min-w-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime45.jsxs)("div", { className: "eyebrow flex items-center gap-2 text-ac", children: [
             /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("i", { className: "w-2 h-2 rounded-full bg-ac flex-none", "aria-hidden": "true" }),
-            T("eyebrow")
+            /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("span", { children: T("eyebrow") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("h2", { style: { fontSize: 24 }, children: T("title") }),
           /* @__PURE__ */ (0, import_jsx_runtime45.jsx)("p", { className: "muted" + (mo2 ? " mq-gon" : ""), children: C().intro || "" }),
@@ -14169,7 +14168,6 @@
         ] }),
         ky ? CH.map((c) => /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(DongChang, { M, c, trong }, c.id)) : trong,
         /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("div", { className: "flex flex-col gap-3 px-4 py-3.5 [border-top:1px_solid_var(--line)]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_html33.Html, { h: import_app61.A.tiengSw() }),
           /* @__PURE__ */ (0, import_jsx_runtime53.jsx)(import_chung64.CongTacDoc, { xong: M.veBai }),
           khach2 ? null : /* @__PURE__ */ (0, import_jsx_runtime53.jsxs)("button", { className: "switch", role: "switch", "data-act": "unlockall", "aria-checked": moHet, title: "Mở khóa toàn bộ các bài và phần", onClick: M.batMoHet, children: [
             /* @__PURE__ */ (0, import_jsx_runtime53.jsx)("span", { className: "sw-l", children: "Mở khóa toàn bộ" }),

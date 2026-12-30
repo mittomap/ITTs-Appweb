@@ -1,4 +1,4 @@
-/* Tiếng báo đúng, sai (src/js/tieng.js): mọi chỗ chấm từng câu đều kêu, tắt được, Thi thử thì im. Cần máy chủ 8765 (scripts/may-chu.py). ~30 giây */
+/* Tiếng báo đúng, sai (src/js/tieng.js): mọi chỗ chấm từng câu đều kêu, luôn bật, Thi thử thì im. Cần máy chủ 8765 (scripts/may-chu.py). ~30 giây */
 const { chromium } = require('./chu-thuong.js').hienThu();
 const BASE = process.env.BASE || 'http://localhost:8765/'; let fails = 0;
 const ok = (c, t, x) => { console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x === undefined ? '' : ' ' + JSON.stringify(x))); if (!c) fails++; };
@@ -28,13 +28,12 @@ const ok = (c, t, x) => { console.log((c ? 'ok   ' : 'FAIL ') + t + (c || x === 
   const T = await p.evaluate(() => { const t = App.PRACTICE.find((x) => x.skill === 'reading' && (x.qs || []).length); return t ? App.url.exam(t.id, true) : ''; });
   if (T) await kho('Luyện tập không bấm giờ', T, '[data-pchk="0"]', '.opt >> nth=0', '[data-pchk="0"]');
   await kho('Luyện nhanh', '#/luyen-tap/luyen-nhanh', '#dr-root', '[data-pk]', '[data-act=check]');
-  /* Học viên tắt tiếng */
+  /* Luôn bật, không còn công tắc (31/12/2026); người từng tắt (profile.mute) cũng có tiếng lại */
   await p.evaluate(() => { window.onbeforeunload = null; }); await p.goto(BASE + 'index.html?lai=1'); await p.waitForFunction(() => window.App && App.store && App.tieng); /* mở lại: lượt Luyện nhanh dở có hộp hỏi trước khi rời */
-  await go('#/khoa-hoc/toeic-450/buoi-2/phan-1', '[data-tieng]'); await p.evaluate(() => document.querySelector('[data-tieng]').click());
-  const m = await p.evaluate(() => [App.store.get().profile.mute, App.tieng('ok'), document.querySelector('[data-tieng]').getAttribute('aria-checked')]); ok(m[0] === true && m[1] === false && m[2] === 'false', 'tắt công tắc thì im', m);
-  await go('#/ho-so', '[data-tieng]', 'attached'); ok(await p.evaluate(() => document.querySelector('[data-tieng]').getAttribute('aria-checked')) === 'false', 'Hồ sơ hiện đúng trạng thái đã tắt');
-  await p.evaluate(() => document.querySelector('[data-tieng]').click()); ok((await p.evaluate(() => App.tieng('no'))) === true, 'bật lại thì kêu');
-  ok(await p.evaluate(() => { const o = App.RULES.ansSound; App.RULES.ansSound = false; const r = App.tieng('ok') === false && App.tiengSw() === ''; App.RULES.ansSound = o; return r; }), 'admin tắt thì cả app im, không còn công tắc');
+  await p.evaluate(() => { App.store.get().profile.mute = true; App.store.save(); });
+  for (const h of ['#/khoa-hoc/toeic-450/buoi-2/phan-1', '#/ho-so']) { await p.evaluate((h) => { App.loc.hash = h; }, h); await p.waitForTimeout(900); ok(await p.evaluate(() => !document.querySelector('[data-tieng]') && !/Tiếng báo đúng/.test(document.body.textContent)), h + ': không còn công tắc tiếng'); }
+  ok((await p.evaluate(() => App.tieng('no'))) === true, 'người từng tắt vẫn có tiếng');
+  ok(await p.evaluate(() => { const o = App.RULES.ansSound; App.RULES.ansSound = false; const r = App.tieng('ok') === false; App.RULES.ansSound = o; return r; }), 'admin tắt thì cả app im');
   /* Mã: màn nào chấm từng câu cũng gọi A.tieng; Thi thử thì không */
   const fs = require('fs'), R = (f) => fs.readFileSync(__dirname + '/../src/js/views/' + f + '.js', 'utf8');
   ['tvideo', 'gtry'].forEach((f) => ok(/A\.tieng\(/.test(R(f)), f + '.js có báo tiếng'));

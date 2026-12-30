@@ -1376,7 +1376,6 @@ export interface AppCu {
   buddyCards(): string;
   buddyName(): string;
   applyBuddyTheme(): void;
-  tiengSw(): string;
   docChon: {
     chung(): boolean;
     bat(): boolean;

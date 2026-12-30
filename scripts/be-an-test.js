@@ -1,4 +1,4 @@
-/* Bé nổi khi đã đăng nhập (tutor.js, docs/10 mục 73): bé ẩn ở mọi trang, chỉ hiện khi có lời cần nhắn rồi ẩn lại; hỏi bé từ Trợ giúp. Khách giữ như cũ.
+/* Bé nổi khi đã đăng nhập (tutor.js, docs/10 mục 73): bé ẩn ở mọi trang, chỉ hiện khi có lời cần nhắn rồi ẩn lại; hỏi bé từ Liên hệ trung tâm. Khách giữ như cũ.
    Chạy: python3 scripts/may-chu.py & node scripts/be-an-test.js  (~30 giây; smoke-test.js tự gọi). ANH=/tmp/thu-muc: chụp từng ca */
 const { chromium } = require('./chu-thuong.js'), fs = require('fs');
 const B = (process.env.BASE || 'http://localhost:8765/index.html').replace(/[^/]*$/, ''), ANH = process.env.ANH; let fail = 0;
@@ -26,7 +26,7 @@ const AI = { 'đang học': { con: 90, nghi: 0 }, 'sắp hết hạn': { con: 3,
     viec.push(() => ca(w, 'đang học', async ({ p, thay, di, chup }, T) => {
       await p.waitForTimeout(2200); ok(!(await thay()).be, T('mở app không tự chào'), await thay());
       const hien = []; for (const h of TRANG) { await di(h); const r = await thay(); if (r.be || r.cao !== '0px') hien.push([h, r]); if (h === '#/thi-thu') await chup('dang-hoc-thi-thu'); } ok(!hien.length, T(`${TRANG.length} trang không có nút bé, không chừa chỗ`), hien);
-      await p.evaluate(() => { document.querySelector('.topbar [data-hub=help]').click(); }); await p.waitForSelector('.dlg-hub'); ok(await p.evaluate(() => document.querySelector('.dlg-hub .hb-row').dataset.dlg === 'be'), T('Hỏi bé đứng đầu hộp Trợ giúp')); await p.waitForTimeout(300); await chup('tro-giup');
+      await p.evaluate(() => { document.querySelector('.topbar [data-hub=help]').click(); }); await p.waitForSelector('.dlg-hub'); ok(await p.evaluate(() => { const L = [...document.querySelectorAll('.dlg-hub .hb-row')], n = document.querySelector('.topbar .chip-help'); return L[0].dataset.dlg === 'zalo' && /^tel:/.test(L[1].getAttribute('href')) && L.some((x) => x.dataset.dlg === 'be') && L.some((x) => x.dataset.dlg === 'tour') && /^Liên hệ/.test(n.innerText.trim()); }), T('nút trên cùng ghi Liên hệ, hộp mở ra có Zalo, hotline đứng đầu, đủ Hỏi bé, Xem hướng dẫn')); await p.waitForTimeout(300); await chup('tro-giup');
       await p.click('.dlg-hub [data-dlg=be]'); await p.waitForSelector('.as-box'); await p.click('.as-ic[data-as=x]'); await p.waitForTimeout(300); ok(!(await thay()).be, T('đóng khung chat thì bé không ở lại'));
       const bar = () => p.evaluate(() => [...document.querySelectorAll('.tabbar a, .tabbar button')].map((x) => Math.round(x.getBoundingClientRect().left)).join()), x0 = await bar();
       await p.evaluate(() => App.buddyEvent('wrongStreak', {})); await p.waitForTimeout(500); let r = await thay(); ok(r.be && r.loi, T('sai liền thì bé hiện kèm lời nhắn'), r); ok(await bar() === x0, T('bé ghé qua không xê dịch thanh dưới')); await chup('loi-nhan');
