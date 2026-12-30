@@ -18,7 +18,7 @@
 | Việc nói tới | Mở |
 |---|---|
 | Bài học, câu hỏi, sổ câu sai, lộ trình đến ngày thi, module, nội dung khóa **VSTEP, APTIS**; **Thi thử** (đề lấy từ OLMS), **Luyện tập** (tách từ đề thi thử, theo dạng, đề mini) | `docs/luong/hoc-vstep-aptis.md` |
-| **TOEIC**, video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
+| **TOEIC** (đang ẩn với học viên từ 30/12/2026, quản trị vẫn thấy; bật lại: mục Ẩn, mở lại), video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
 | Trang Khóa học, tư vấn theo đầu ra, **lời khuyên chọn gói, số tháng, tốc độ học**, % khả năng đạt, kiểm tra đầu vào, **bảng giá theo tháng, Mentor, Giáo viên 1-1**, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
 | **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |

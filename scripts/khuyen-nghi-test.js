@@ -1,7 +1,7 @@
 /* KHUYẾN NGHỊ TỐC ĐỘ (anh 23/12/2026: "phần khuyến nghị chọn khóa phải tính cho cẩn thận"): quét MỌI tổ hợp kỳ thi × mức đang có × mức cần đạt × ngày thi (chưa có, 1 tới 52 tuần) × giờ mỗi ngày × tốc độ đang chọn.
    Tự tính lại từ số buổi, số đề, lịch lớp, không đọc lại kết quả trung gian của goalCalc. Có repo web đặt cạnh thì chạy cùng tổ hợp bằng dữ liệu của web và so từng câu. Rồi bấm thử màn thật (khách, học viên).
    Chạy: ./scripts/build.sh; python3 scripts/may-chu.py & node scripts/khuyen-nghi-test.js   (~30 giây; ảnh: ANH=/thu/muc) */
-const { chromium } = require('./chu-thuong.js'), fs = require('fs'), path = require('path');
+const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), path = require('path');
 const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/, ''), ANH = process.env.ANH, WEB = path.join(__dirname, '../../itts-app-web-info/index.html');
 let bad = 0; const check = (ok, t, x) => { if (!ok) { bad++; console.log('LỖI  ' + t + (x !== undefined ? ' · ' + JSON.stringify(x).slice(0, 500) : '')); } else console.log('ok   ' + t); };
 const quet = (p, web) => p.evaluate((W0) => {
@@ -46,8 +46,8 @@ const quet = (p, web) => p.evaluate((W0) => {
     for (const vp of [{ width: 1366, height: 860 }, { width: 390, height: 844 }]) {
       const p = await mo(vp, true), t = 'khách ' + vp.width + ': ', shot = (n) => (ANH ? p.screenshot({ path: `${ANH}/kn-${vp.width}-${n}.png` }) : null);
       if (vp.width > 500) { const A1 = await quet(p); check(!A1.err.length, 'quét ' + A1.n + ' tổ hợp trên app ' + JSON.stringify(A1.dem), A1.err); check(['mid', 'fast', 'rush', 'quá gần'].every((k) => A1.dem[k]), 'mọi kiểu kết quả đều có ca');
-        if (fs.existsSync(WEB)) { const m = fs.readFileSync(WEB, 'utf8').match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/), P = JSON.parse(m[1]), W1 = await quet(p, { G: P.G, D: P.D }), lech = Object.keys(A1.out).filter((k) => A1.out[k] !== W1.out[k]);
-          check(!W1.err.length && W1.n === A1.n && !lech.length, 'web: ' + W1.n + ' tổ hợp ra đúng từng câu như app', [W1.err, lech.length, lech[0], A1.out[lech[0]], W1.out[lech[0]]]);
+        if (fs.existsSync(WEB)) { const m = fs.readFileSync(WEB, 'utf8').match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/), P = JSON.parse(m[1]), W1 = await quet(p, { G: P.G, D: P.D }), OFF = JSON.parse(fs.readFileSync(path.join(WEB, '../src/app-data.json'), 'utf8')).examsOff || [], lech = Object.keys(A1.out).filter((k) => !OFF.some((e) => k.replace('#', '').startsWith(e)) /* kỳ thi web đang ẩn thì không so */ && A1.out[k] !== W1.out[k]);
+          check(!W1.err.length && (OFF.length || W1.n === A1.n) && !lech.length, 'web: ' + W1.n + ' tổ hợp ra đúng từng câu như app', [W1.err, lech.length, lech[0], A1.out[lech[0]], W1.out[lech[0]]]);
           check(fs.readFileSync(path.join(__dirname, '../src/js/goal-calc.js'), 'utf8') === fs.readFileSync(path.join(WEB, '../assets/js/goal-calc.js'), 'utf8'), 'web dùng đúng file tính của app (goal-calc.js)'); } }
       const dat = (o) => p.evaluate((x) => { App.goalState.set(Object.assign({ exam: 'VSTEP', goal: 'B1', now: 'A2', nowMode: 'self', whenMode: 'range', pace: 'mid', gf: { goal: 1, when: 1, now: 1, hpd: 1 } }, x)); sessionStorage.setItem('itts-gf-step', 'res'); App.loc.hash = '#/khoa-hoc'; App.loc.hash = '#/tu-van'; }, o).then(() => p.waitForTimeout(500));
       const chu = () => p.innerText('.gx-route');

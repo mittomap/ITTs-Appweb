@@ -16,7 +16,7 @@
   const ST = {}; A.REG_STATUS.forEach((s) => { ST[s.id] = s; });
   const MAIN = A.REG_STATUS.filter((s) => !s.side).map((s) => s.id), OPEN = ['received', 'finding', 'agree', 'fix'];
   A.REG_PURPOSES = ['Chuẩn đầu ra tốt nghiệp', 'Xét tuyển, miễn học tiếng Anh', 'Tuyển dụng, thi công chức, viên chức', 'Học thạc sĩ, tiến sĩ', 'Nâng hạng, bổ nhiệm', 'Du học, làm việc nước ngoài', 'Khác'];
-  const CFG = () => A.EXAM_REG || {}, exams = () => (CFG().exams || []).filter((x) => x && x.on !== false && (((A.EXAMS || {})[x.exam] || {}).on !== false)), exCfg = (x) => (CFG().exams || []).find((e) => e.exam === x) || {};
+  const CFG = () => A.EXAM_REG || {}, exams = () => (CFG().exams || []).filter((x) => x && x.on !== false && !A.examOff(x.exam)), exCfg = (x) => (CFG().exams || []).find((e) => e.exam === x) || {};
   const LB = (k) => (CFG().labels || {})[k] || k;
 
   /* ---------- Lưu trên máy ---------- */
