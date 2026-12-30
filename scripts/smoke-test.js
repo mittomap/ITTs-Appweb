@@ -485,6 +485,11 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     const go = p.locator('[data-a="mqgo"]'); if (await go.count()) { await go.first().click(); await p.waitForTimeout(1500); }
     check(await go.count() > 0 || await p.locator('#mq-zslot, .mqh-zslot').count() > 0, `${vp.width}px Cổng Mentor › Điều hành buổi: có nút Vào trực hoặc khung video`);
     check(!(await p.locator('img[src*="assets/mentor/"]').count()) && !(await p.evaluate(() => window.App.MENTOR_ROOM.rooms.some((r) => /assets\/mentor/.test(r.img || '')))), `${vp.width}px Cổng Mentor: không còn hình nhân vật Mentor (anh bỏ 30/12/2026)`);
+    { /* Cổng Mentor: hướng dẫn đang tạm tắt (anh 30/12/2026, DISPLAY.mentorTour): không nút, không tự bật, kể cả link ?tour=; bật công tắc thì có lại */
+      const q = await b.newPage({ viewport: vp }); await q.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' })); await q.addInitScript(() => localStorage.setItem('itts-mp-key', 'mentor-12345')); await q.goto(ORIGIN + 'mentor.html?tour=main#/trang-chinh'); await q.waitForTimeout(2200);
+      const tat = await q.evaluate(async () => { const A = window.App, n = () => document.querySelectorAll('.qtr-top [data-tour-open], .tour, .tour-pop').length, a = n(); await A.tour('main'); const vao = !!document.querySelector('.qtr-top'), b = n(); A.DISPLAY.mentorTour = true; const nut = !!A.admTourBtn(); A.tour('main'); return { vao, a, b, nut }; });
+      await q.waitForTimeout(500); const mo = await q.locator('[data-tour="next"]').count();
+      check(tat.vao && !tat.a && !tat.b, `${vp.width}px Cổng Mentor: hướng dẫn đang tắt thì không hiện nút, hộp hướng dẫn ${JSON.stringify(tat)}`); check(tat.nut && mo > 0, `${vp.width}px Cổng Mentor: bật lại công tắc thì hướng dẫn chạy được`); await q.close(); }
     const hosted = await p.evaluate(() => window.App.mqDemoHost && window.App.mqDemoHost()); await p.waitForTimeout(600);
     await p.addStyleTag({ content: '.mqs-main::after{content:"";display:block;height:1800px}' });
     const top0 = await p.evaluate(() => !!document.querySelector('.mq-dock'));
