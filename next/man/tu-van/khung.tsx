@@ -41,7 +41,7 @@ export function DanNguoiDay({ R, viSao }: { R: KetQua; viSao?: string }) {
   const X = G().text || {};
   return (
     <p className="tv-dan">
-      {(viSao || X.danTx) + ' '}
+      <span className="tv-dl">{(viSao || X.danTx) + ' '}</span>
       <button type="button" className="b-link" data-tvday="" onClick={() => moNguoiDay()}>
         {X.danBtn}
       </button>
