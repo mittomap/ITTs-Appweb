@@ -5,7 +5,7 @@ import { Html } from '../nen/html';
 import { TheDangNhap } from '../nen/TheChan';
 import { dangKy, useChan, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
 import { CachDung } from './CachDung';
-import { C, Q, T } from './chung';
+import { C, dienThoai, HinhMentor, Q, T } from './chung';
 import { guiLaiGhiChu } from './ghi-chu';
 import { LichSu, type Loc } from './LichSu';
 import { MayMentor } from './may';
@@ -54,18 +54,23 @@ function DauTrangMentor({ mo }: { mo: boolean }) {
   return (
     <section className="card pad stack mq-head" data-tour-at="mq-status">
       <div className="v-head flex items-center gap-4.5">
-        <div>
-          <div className="eyebrow">{T('eyebrow')}</div>
+        <div className="flex-1 min-w-0">
+          <div className="eyebrow flex items-center gap-2 text-ac">
+            <i className="w-2 h-2 rounded-full bg-ac flex-none" aria-hidden="true" />
+            {T('eyebrow')}
+          </div>
           <h2 style={{ fontSize: 24 }}>{T('title')}</h2>
           <p className={'muted' + (mo ? ' mq-gon' : '')}>{C().intro || ''}</p>
           {A.xemVideo ? <Html h={A.xemVideo('hoi-mentor', 'vdMentor')} /> : null}
         </div>
+        <HinhMentor className={'w-50 flex-none max-640:w-26' + (mo ? ' max-640:hidden' : '')} />
       </div>
       {A.mentorLimits && M && (M.total || M.unl || M.pend) ? (
         <div className="mq-pk [border-top:1px_solid_var(--line)] pt-2.5 flex flex-wrap items-center gap-y-1.5 gap-x-2.5 text-13" data-tour-at="mq-pk">
-          <span className="text-faint font-semibold">{T('pkTitle')}</span>
+          <span className="text-ink2 font-semibold">{T('pkTitle')}</span>
           <Html h={A.mentorLimits()} />
-          <button className="ml-auto [background:none] [border:0] px-0 py-0.5 text-[color:var(--red,#d81f26)] font-semibold cursor-pointer hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]" data-shop="mentor">
+          <button className="ml-auto [background:none] [border:0] px-0 py-0.5 text-ac font-semibold cursor-pointer inline-flex items-center gap-1.5 hover:underline [transition:transform_.1s_ease-out,background-color_.12s,box-shadow_.1s,filter_.12s] active:[transform:scale(.95)]" data-shop="mentor">
+            <Icon ve="plus" s={16} />
             {A.muaOn() ? T('pkBuy') : A.uiTx('limBuy')}
           </button>
         </div>
@@ -130,6 +135,7 @@ function HoiMentor() {
   const [m] = useState(() => new MayMentor()),
     [loc, datLoc] = useState<Loc>('all'),
     giuCho = useGiuCho(),
+    [moSan] = useState(() => !dienThoai()) /* máy tính bày sẵn các phòng, điện thoại thu lại; giữ nguyên trị để vẽ lại không ép mở, đóng */,
     bao = useRef(''),
     d = Q.read(),
     e = Q.mine(d);
@@ -183,8 +189,8 @@ function HoiMentor() {
             <Icon ve="clock" s={16} /> <span>{T('netOld')}</span>
           </div>
         ) : null}
-        {phongSau && !mo ? (
-          <details className="mq-off [&[open]>summary]:mb-2.5">
+        {C().on === false ? null : phongSau && !mo ? (
+          <details className="mq-off [&[open]>summary]:mb-2.5" open={moSan}>
             <summary>{T('roomsShow')}</summary>
             {phong}
           </details>
@@ -204,7 +210,7 @@ function HoiMentor() {
         });
     };
   return (
-    <>
+    <div className="mq-xanh flex flex-col gap-5 min-w-0">
       {boDau ? null : <DauTrangMentor mo={mo} />}
       {khach ? (
         <>
@@ -230,7 +236,7 @@ function HoiMentor() {
           <BanMau m={m} />
         </>
       )}
-    </>
+    </div>
   );
 }
 dangKy('mentor', () => ({ title: T('title'), edit: () => '#/khung-gio-mentor', than: <HoiMentor /> }));

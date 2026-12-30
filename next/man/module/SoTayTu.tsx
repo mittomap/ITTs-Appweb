@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { A, type ChuTu } from '../nen/app';
-import { AnhKho, Be, Icon, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
+import { AnhKho, Be, Icon, NghiaThe, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 
@@ -228,7 +228,6 @@ function TheLat({
     <div className="flex flex-col items-center gap-4">
       <button
         className={'vflash relative w-[min(520px,100%)] h-65 [border:0] p-0 [background:none] [perspective:1000px] cursor-pointer [font:inherit] [&_b]:text-30 [&_b]:text-ink [&_small]:text-14 [&_small]:text-mute [&_em]:text-13 [&_em]:text-mute' + (lat ? ' on' : '') + (hinh.own ? '' : ' fc-topic')}
-        style={kieu({ '--fc1': hinh.c1, '--fc2': hinh.c2 })}
         data-pic={hinh.pic}
         data-flip=""
         aria-label="Lật thẻ"
@@ -252,7 +251,9 @@ function TheLat({
           <em>Bấm để xem nghĩa</em>
         </span>
         <span className="f-back">
-          <b>{v.m}</b>
+          <b>
+            <NghiaThe m={v.m} />
+          </b>
           {v.ex ? <small>{v.ex}</small> : null}
         </span>
       </button>

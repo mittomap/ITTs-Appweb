@@ -16,6 +16,7 @@ export function TheDe({
   hinh,
   loai,
   dang,
+  goi,
   tt,
   ten,
   ta,
@@ -32,6 +33,7 @@ export function TheDe({
   hinh: ReactNode;
   loai: string;
   dang: boolean;
+  goi?: boolean; /* đề nên làm trước: nhãn nhỏ thay chỗ trạng thái khi thẻ chưa có trạng thái nào */
   tt: string;
   ten: string;
   ta?: string;
@@ -48,7 +50,7 @@ export function TheDe({
       <div className="tc-top flex items-center gap-2 min-h-8">
         {hinh}
         <span className="text-13 font-semibold text-ink2 [min-width:min-content]">{loai}</span>
-        {tt ? <span className={'tc-st ' + (dang ? 'on' : 'ok')}>{tt}</span> : null}
+        {tt ? <span className={'tc-st ' + (dang ? 'on' : 'ok')}>{tt}</span> : goi ? <span className="tc-st goi">{A.uiTx('hzTestK')}</span> : null}
       </div>
       <h3 title={ten}>{ten}</h3>
       {ta ? <p title={ta}>{ta}</p> : null}

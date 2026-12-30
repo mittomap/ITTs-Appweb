@@ -1,4 +1,4 @@
-/* Biểu đồ đầu trang Tiến độ (next/man/hoc-vien/BieuDo.tsx, docs/10 mục 81): chấm, cột nằm đúng trị số trên trục; phần trăm cộng lại đủ 100;
+/* Biểu đồ đầu trang Tiến độ (next/man/hoc-vien/BieuDo.tsx, docs/10 mục 84): chấm, cột nằm đúng trị số trên trục; phần trăm cộng lại đủ 100;
    nhãn không đè trục, không đè nhau, không tràn thẻ; còn số mẫu thì có nhãn "Dữ liệu mẫu"; Core chỉ hiện với người học APTIS; người chưa học gì không thấy số mẫu.
    Chạy: python3 scripts/may-chu.py & node scripts/bieu-do-tien-do-test.js   (~20 giây; ANH=/thư/mục để chụp từng ca; smoke-test.js tự gọi) */
 const { chromium } = require('./chu-thuong.js');

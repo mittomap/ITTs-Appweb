@@ -7,7 +7,7 @@ Bản chạy thử dùng Google Apps Script gắn vào chính Google Sheet nhậ
 
 ## Đổi phòng, đổi tài khoản Zoom trong admin
 
-Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Lần đầu trên máy này thì nhập mật khẩu máy chủ ở ô phía trên trước.
+Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Trang quản trị phải đăng nhập bằng mật khẩu máy chủ; chưa thì bấm Đăng nhập lại ở thẻ phía trên.
 
 **Đổi hoặc nối một phòng:** bấm **Đổi phòng** (hoặc **Nối phòng**), dán cả lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã, link. Bấm **Lưu phòng**. Máy chủ hỏi Zoom trước, sai thì báo ngay và giữ phòng cũ.
 
@@ -53,7 +53,7 @@ Chỉ `MENTOR_KEY` là phải đặt ở đây. Khóa Zoom và phòng nhập tro
 |---|---|
 | `ZOOM_SDK_KEY` | Client ID ở bước 1 |
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
-| `MENTOR_KEY` | Mật khẩu máy chủ anh tự đặt, ít nhất 8 ký tự. quản trị nhập 1 lần ở admin › Mentor › thẻ Đang trực |
+| `MENTOR_KEY` | Mật khẩu máy chủ anh tự đặt, ít nhất 8 ký tự. quản trị dùng để đăng nhập trang quản trị (tài khoản admin) |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
 | `ROOM_p2` | Như trên, cho Phòng 2. Không cần dán tay: nối trong admin (mục đầu trang) |
 
@@ -91,7 +91,7 @@ Lưu ý:
 
 1. Mở admin app › Mentor › **Khung giờ & phòng**.
 2. Ô **Máy chủ chạy thử** đã điền sẵn link `/exec` của Sheet đăng ký (từ 15/12/2026), không cần dán. App chỉ dùng máy chủ khi máy chủ trả lời như máy chủ Hỏi Mentor (đã có mentor.gs và đã triển khai Phiên bản mới); chưa thì app vẫn chạy như bản demo và không gửi gì lên, nên điền sẵn trước không làm hỏng phần đăng ký. Mã phòng trong app là p1 (Phòng 1), p2 (Phòng 2), khớp với `ROOM_p1`, `ROOM_p2`. Muốn ép chạy bản demo thì gõ `demo` vào ô này. Mới đặt `ROOM_p1` thì học viên chỉ thấy Phòng 1; phòng nào chưa có `ROOM_...` sẽ tự ẩn, thêm vào Script Properties là hiện lại (không cần triển khai lại). Tên phòng hiện trong app là tên đặt trong admin (Phòng 1, Phòng 2); tên Mentor do Mentor nhập khi bắt đầu ca. Học viên đứng đầu hàng chỉ được mời vào phòng khi Mentor bấm **Mời người kế tiếp** ở Cổng Mentor › Điều hành buổi, hoặc bật **Tự mời người kế tiếp** (`autoNext`) ở Mentor › Khung giờ & phòng rồi mở lại trang Điều hành buổi để gửi cài đặt lên máy chủ.
-3. Mở **Điều hành buổi**, nhập **mật khẩu máy chủ** (MENTOR_KEY), bấm **Lưu mật khẩu**. Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
+3. Mở **Điều hành buổi**, đăng nhập trang quản trị bằng **mật khẩu máy chủ** (MENTOR_KEY). Thấy nhãn "Đã nối máy chủ" và "Zoom sẵn sàng" là xong. Cài đặt khung giờ, phòng và thời lượng lượt sẽ tự gửi lên máy chủ.
 
 ## Bước 7 (tuỳ chọn). Mentor điều hành ngay trong trang, không cần app Zoom
 
@@ -182,7 +182,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Admin báo "Không kết nối được máy chủ" | Link /exec sai, hoặc bản triển khai chưa để **Bất kỳ ai** truy cập |
-| Admin báo "Sai mật khẩu máy chủ" | Mật khẩu nhập ở admin khác `MENTOR_KEY` |
+| Màn đăng nhập admin báo "Mật khẩu máy chủ chưa đúng" | Mật khẩu vừa gõ khác `MENTOR_KEY` |
 | "Máy chủ chưa có khóa Zoom" | Nhập khóa app Meeting SDK ở admin › Mentor › Đang trực › Đổi tài khoản Zoom |
 | Thẻ Zoom ghi "Zoom chưa nhận khóa" | Bấm Vào trực ở Cổng Mentor để thử. Phòng mở được thì không sao; không mở được thì chép lại khóa |
 | Báo "Đang có Mentor trực" khi đổi | Đợi Mentor kết thúc ca, hoặc bấm Mời ra ở bảng phòng, rồi đổi |

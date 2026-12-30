@@ -592,21 +592,6 @@ export function bam(a: string, b: any) {
       return;
     }
   }
-  if (a === 'mqkey') {
-    const v = (K.root.querySelector<any>('#mq-key') || {}).value || '';
-    if (v.length < 8) {
-      A.toast('Mật khẩu máy chủ cần ít nhất 8 ký tự');
-      return;
-    }
-    localStorage.setItem(A.mq.AKEY, v);
-    localStorage.removeItem('itts-mq-cfgsent');
-    A.mq.send('admin').then((r: any) => {
-      A.toast(r && r.ok ? 'Đã lưu, máy chủ nhận mật khẩu' : 'Máy chủ chưa nhận mật khẩu này, kiểm tra lại MENTOR_KEY');
-      mqCfgSync();
-      K.rerender();
-    });
-    return;
-  }
   if (a === 'mqping') {
     A.mq.send('ping').then((r: any) => {
       A.toast(

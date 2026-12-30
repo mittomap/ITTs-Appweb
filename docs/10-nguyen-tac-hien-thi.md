@@ -57,8 +57,8 @@ Ghi ngày 16/12/2026 theo yêu cầu của anh (khối đầu trang Luyện tậ
 - **1 tiêu đề, tối đa 1 dòng mô tả** (trên máy tính). Điện thoại được xuống 2–3 dòng. **Không ép gọn máy móc:** thông tin học viên cần biết trước khi bấm (luật thi như bài nghe chỉ phát 1 lần, cách bật bấm giờ) được giữ, thêm 1 dòng ghi chú `.ph-note` nếu cần. Trang trống thì nói rõ vì sao và làm gì tiếp (ví dụ Đăng ký thi chưa có hồ sơ giải thích các bước).
 - **Không có nhãn nhỏ lặp tên trang** (tên trang đã ở thanh trên cùng và menu). Nhãn nhỏ chỉ dùng khi thêm thông tin mới, ví dụ "Khóa VSTEP B1" ở Sổ câu sai, "Module · Shadowing" ở trang module con.
 - **Hướng dẫn phụ không dồn vào đầu trang:** đặt ở đúng chỗ dùng (nhãn và chú thích của nút, mẹo lần đầu, tour, trợ lý bé). Ví dụ cách bật bấm giờ ở Luyện tập nằm ở ô Bộ đếm trên từng thẻ đề, mẹo lần đầu và bước tour "Có bấm giờ hay không".
-- **Không kèm hình bé** (anh 30/12/2026, bỏ lần lượt ở Lộ trình, Bộ sưu tập từ vựng rồi mọi trang): góc màn đã có bé nổi. Bên trái chỉ đặt thứ có nghĩa: vòng %, ảnh chủ đề. Khối mở đầu lớn `.hz` vẫn có bé; thẻ mục tiêu ở trang Khóa học (`.hz` thu gọn) thì không (anh 31/12/2026, `MoDau khongBe`): cao theo chữ, nút sang bên phải. `cao-the-test.js` kiểm. Trang Luyện tập (VSTEP, APTIS) không dùng khối này (anh 30/12/2026): danh sách bài lên ngay dưới hàng tab, không dựng lại thẻ mời khác. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
-- **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Thi thử, Đăng ký thi dùng `.ph`.
+- **Không kèm hình bé** (anh 30/12/2026, bỏ lần lượt ở Lộ trình, Bộ sưu tập từ vựng rồi mọi trang): góc màn đã có bé nổi. Bên trái chỉ đặt thứ có nghĩa: vòng %, ảnh chủ đề. Khối mở đầu lớn `.hz` vẫn có bé; thẻ mục tiêu ở trang Khóa học (`.hz` thu gọn) thì không (anh 31/12/2026, `MoDau khongBe`): cao theo chữ, nút sang bên phải. `cao-the-test.js` kiểm. Trang Luyện tập, Thi thử, mọi kỳ thi, không dùng khối này (anh 30 và 31/12/2026): danh sách đề lên ngay dưới hàng tab, không dựng lại thẻ mời khác. Đề đang làm dở đứng đầu danh sách, có nút Làm tiếp; không dở đề nào thì đề đầu chưa làm mang nhãn nhỏ "Nên làm trước" ở góc thẻ (`.tc-st.goi`), chỉ khi có từ hai đề để chọn. Nút chính của trang (nếu có) nằm bên phải, điện thoại thì xuống hàng riêng.
+- **Chiều cao tối đa:** 110px trên máy tính (1280), 160px trên điện thoại (390, khi có nút chính thì nút xuống hàng riêng). `scripts/smoke-test.js` kiểm mọi trang có `.ph`, và bắt buộc Đăng ký thi dùng `.ph`.
 - **Thẻ chỉ ghi lại tên trang và một dòng mô tả thì bỏ hẳn, ở mọi trang** (anh 30/12/2026, trang Lộ trình: "Bỏ tab đầu lộ trình đến ngày"). Tên trang đã ở thanh trên cùng; vào là thấy ngay thứ cần bấm. Đã bỏ ở Lộ trình (chưa đặt ngày thi), Bài thầy giao, Luyện tập, Thi thử, Module khác. Thẻ chỉ được đứng đầu trang khi có **số liệu, nút hay lựa chọn**; hết nút thì thẻ cũng ẩn.
 - **Lời có ích thật trong thẻ bị bỏ** (ví dụ lời chúc đúng ngày thi) thì chuyển vào khối đầu tiên bên dưới, không dựng thẻ khác.
 - **Đang dùng `.ph`:** Đăng ký thi (nút gửi đăng ký mới), Sổ câu sai của khóa, Luyện tập, Thi thử (nút làm lại, chỉ khi còn câu cần sửa). Bài kiểm: `loai-hv-test.js` (thẻ `.ph` không có nút là lỗi).
@@ -90,6 +90,7 @@ Ghi ngày 16/12/2026 theo góp ý của anh: ở màn làm câu Đọc, nút "Xe
 Ghi ngày 16/12/2026 theo góp ý của anh: thẻ đề ở Luyện tập lên xuống không đều (mô tả dài ngắn khác nhau, nhãn độ khó gãy 2 dòng, nhãn Cao nhất lúc có lúc không).
 - Các thẻ cùng hàng cao bằng nhau (lưới để `stretch`).
 - **Thẻ đề (22/12/2026, anh: "thiết kế thiếu cân đối quá")** dùng chung một thành phần `TheDe` (`next/man/luyen-tap/the-de.tsx`) cho Luyện tập, Tổng hợp, Thi thử, từ trên xuống: biểu tượng nhỏ + loại đề (bên phải chỉ có trạng thái: Đang làm 2/5, Cao nhất 8.0; chưa làm thì không ghi gì); tiêu đề tối đa 2 dòng; mô tả tối đa 3 dòng (điện thoại hiện đủ), nên viết dưới 65 ký tự; một dòng số liệu chữ thường (thời lượng · số phần · độ khó); một nút rộng hết thẻ. Không lặp trên thẻ điều tiêu đề hay tên nhóm đã nói, không rải nhiều nhãn. Thẻ đề Thi thử dùng logo The Tutors (`assets/favicon.png`, 32px, không ô nền) thay biểu tượng đồng hồ (anh 30/12/2026), mọi kỳ thi; thẻ Luyện tập giữ biểu tượng kỹ năng (kỹ năng Nghe và mọi nút Nghe là tai nghe `headphones`, không dùng hình lỗ tai, anh 31/12/2026).
+- **Nút trên thẻ đề** (Vào thi, Làm bài, Làm tiếp, Làm lại; anh 31/12/2026): lúc thường nền trắng, rê chuột hoặc đi tới bằng bàn phím thì nền màu nhấn (Bé Dâu: đỏ), chữ trắng. Kiểu rê chuột luôn bọc trong `@media (hover:hover)`, kẻo điện thoại chạm xong bị kẹt màu; lúc chạm thì dùng `:active`.
 - Nhãn không gãy chữ (`white-space: nowrap`; nhãn độ khó "Trung bình ≈ B2" nằm 1 dòng).
 - Phần đáy thẻ (nhãn, giá, nút) dồn xuống đáy bằng `margin-top: auto`, nên nhãn và nút thẳng hàng giữa các thẻ.
 - Thẻ cùng loại có cùng cấu trúc. Thứ lúc có lúc không (điểm, trạng thái) đặt vào chỗ trống sẵn có của một hàng luôn hiện, không thành hàng riêng.
@@ -825,9 +826,9 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
 
-- Hàng nút chọn (`.seg`: số phút, ngày học ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
+- Hàng nút chọn (`.seg`: số phút ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
-- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77).
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81).
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
@@ -907,7 +908,31 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Hàng Module bên dưới giữ kiểu ô nhỏ: sáu mục, chỉ để tìm nhanh. Ô Hỏi Mentor của người hết hạn cũng giữ kiểu ô việc cần làm, vì chữ của nó đổi theo tình trạng (Mentor đã trả lời, phòng đang mở).
 - Kiểm: `scripts/loai-hv-test.js`.
 
-## 81. Biểu đồ ở Tiến độ (31/12/2026, Team academic gửi hình mẫu: "Thiết kế giao diện tiến độ như hình")
+## 81. Ngày trong tuần đang chọn: mỗi ngày một màu sáng (31/12/2026, anh: "active các ngày học trong tuần là các màu khác nhau (dùng các mã màu sáng)")
+
+- Bảy ngày, bảy màu sáng khác hẳn nhau; ngày chưa chọn vẫn nền trắng. Chữ trên ô màu sáng là chữ tối, không dùng chữ trắng (khó đọc).
+- Ngoại lệ của mục 72, chỉ cho hàng chọn ngày trong tuần: Lộ trình và "Ngày trực trong tuần" ở admin. Hàng Thời gian học mỗi ngày vẫn đỏ.
+- Màu để một chỗ: `DISPLAY.ngayMau`, sửa ở admin › Cỡ hiển thị; `A.mauNgay` (`util.js`) đọc và tự chọn màu chữ. Hàng chọn ngày mới thì gọi hàm này, không gõ mã màu riêng.
+- Kiểm: `scripts/mau-menu-test.js` (đủ bảy màu khác nhau, chữ đọc rõ, bỏ chọn thì trắng lại).
+
+## 82. Thẻ lật từ vựng: xám là chưa lật, xanh lá là đã lật (31/12/2026, Team academic: "ban đầu màu xám nhấn vào đổi tông xanh")
+
+- Màu chỉ nói một điều: thẻ đã lật hay chưa. Chưa lật: cả thẻ nền xám nhạt, chữ mực. Lật rồi: cả thẻ sang xanh lá nhạt, từ và nghĩa màu xanh đậm. Lướt mắt là biết còn thẻ nào chưa xem.
+- Không đổi màu thẻ theo bé, theo chủ đề. Mọi thẻ lật dùng chung: thẻ trong bài học (`.fc`), thẻ lớn ở Sổ tay của tôi (`.vflash`), thẻ học thử trên web (`.gm-card`).
+- Ô "Xem nghĩa" nền trắng, rộng hết thẻ, sát đáy, cao bằng nhau ở mọi thẻ. Nghĩa hiện đúng trong ô đó, chỗ đã giữ sẵn nên lật thẻ không làm hàng cao lên.
+- Nghĩa ghi kèm câu dịch ("nghĩa · câu dịch") thì nghĩa đứng riêng, đậm; câu dịch chữ nhỏ bên dưới. Không để hai thứ thành một khối đậm. Dùng `NghiaThe` ở `next/man/nen/chung.tsx`.
+- Khung tranh nền trắng rộng hết thẻ, tranh nằm giữa.
+- Kiểm: `scripts/the-lat-test.js`.
+
+## 83. Trang Hỏi Mentor tông xanh dương (31/12/2026, anh gửi hình mẫu: "Thiết kế giao diện mentor theo hình này")
+
+- **Ngoại lệ của nút đỏ, màu theo bé (mục 72), chỉ trong trang Hỏi Mentor của học viên.** Lớp `.mq-xanh` bọc cả trang, đổi biến `--ac`, `--acD`, `--acT`, `--acI`, nên nút chính, tab, ô đang chọn, chấm số cùng xanh. Không dùng lớp này ở trang khác; hộp thoại, menu trái, Cổng Mentor giữ màu chung.
+- Thêm khối vào trang này thì dùng `text-ac`, `bg-acT`, `text-acI`; không viết `--red`, `redT` cho phần nhấn. Đỏ chỉ còn cho lỗi và nút Rời phòng. Xanh lá là phòng đang mở, vàng là phòng đang gặp học viên khác.
+- Hình minh họa ở khối đầu trang và khối mời mua là hình anh gửi (`assets/mentor/hoi-mentor.webp`, đổi ở admin, chữ `heroImg`). Thẻ từng phòng vẫn không có hình nhân vật: số phòng 01, 02, có Mentor trực thì chữ viết tắt tên.
+- Đến lượt thì khối có nút Vào phòng Mentor đứng trên cùng trang, vì chỉ có 30 giây.
+- Đang có phòng mở thì điện thoại bỏ hình để phòng Mentor lên cao. Ngoài giờ: máy tính bày sẵn các phòng, điện thoại thu lại một dòng bấm mở.
+
+## 84. Biểu đồ ở Tiến độ (31/12/2026, Team academic gửi hình mẫu: "Thiết kế giao diện tiến độ như hình")
 
 - Hai khối đầu trang: Thống kê & Biểu đồ tiến độ (vòng bài học, cột phút học theo ngày, đường điểm theo tuần) và Kỹ năng của bạn (hàng ô điểm, đường nối các kỹ năng). Phần cũ của trang giữ nguyên, xếp bên dưới.
 - **Chấm, cột phải nằm đúng trị số trên trục.** Phần trăm làm tròn mà cộng lại vẫn đủ 100. Hai biểu đồ điểm cùng một đơn vị: điểm trên 100.

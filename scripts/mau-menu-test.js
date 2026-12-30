@@ -66,5 +66,13 @@ const tuongPhan = (a, b) => { const [x, y] = [sang(a), sang(b)].sort((m, n) => n
     ok(nhom.every(Boolean) && new Set(nhom).size === 3 && m('goal') === m('exam') && (!tr || m('when') === m('hpd')), `${t}: đúng ba màu theo ba nhóm câu ${JSON.stringify(Object.fromEntries(Object.entries(M).map(([k, v]) => [k, v[0]])))}`);
     ok((!!nut || w < 760) && !nhom.includes(nut), `${t}: không trùng màu nút chính`); ok(Object.values(M).every((x) => tuongPhan(x[1], x[0]) >= 4.5), `${t}: chữ trong ô đang chọn đọc rõ`);
   }));
+  /* Lộ trình: mỗi ngày trong tuần đang chọn một màu sáng (docs/10 mục 81) */
+  if (!GOC.includes('8766')) await Promise.all([1440, 390].map(async (w) => {
+    const p = await mo(w, 900, '', 1), t = `Ngày học trong tuần ${w}px`; await p.evaluate(() => { location.hash = '#/lo-trinh'; }); await p.waitForSelector('[data-dwd]'); await p.waitForTimeout(500);
+    for (const x of await p.$$('[data-dwd][aria-pressed=false]')) { await x.evaluate((e) => e.click()); await p.waitForTimeout(200); }
+    const doc7 = () => p.$$eval('[data-dwd]', (L) => L.map((e) => [e.dataset.dwd, getComputedStyle(e).backgroundColor, getComputedStyle(e).color, e.getAttribute('aria-pressed')])); await p.waitForTimeout(400); const L = await doc7(); if (ANH) await (await p.$('#pl-set')).screenshot({ path: `${ANH}/ngay-${w}.png` });
+    ok(L.length === 7 && L.every((x) => x[3] === 'true') && !L.some((x, i) => L.slice(i + 1).some((y) => xa(x[1], y[1]) < .06)), `${t}: bảy ngày bảy màu khác hẳn nhau`); ok(L.every((x) => tuongPhan(x[2], x[1]) >= 7 && sang(x[1]) > .35), `${t}: màu sáng, chữ đọc rõ`);
+    await p.$eval('[data-dwd="3"]', (e) => e.click()); await p.waitForTimeout(500); const S = await doc7(); ok(S[2][3] === 'false' && !L.some((x) => x[1] === S[2][1]), `${t}: bỏ chọn thì ô trắng lại`); if (ANH) await (await p.$('#pl-set')).screenshot({ path: `${ANH}/ngay-bo-${w}.png` });
+    const do1 = await p.$eval('[data-dmins][aria-pressed=true]', (e) => getComputedStyle(e).backgroundColor); ok(xa(do1, 'rgb(200,16,46)') < .08, `${t}: Thời gian học mỗi ngày vẫn đỏ`); }));
   await b.close(); console.log(sai ? `${sai} lỗi` : 'Đạt'); process.exit(sai ? 1 : 0);
 })().catch((e) => { console.error(e); process.exit(1); });

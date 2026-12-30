@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Icon } from '../nen/chung';
 
-/* Hai khối biểu đồ đầu trang Tiến độ, theo hình Team academic gửi 30/12/2026 (docs/10 mục 81).
+/* Hai khối biểu đồ đầu trang Tiến độ, theo hình Team academic gửi 30/12/2026 (docs/10 mục 84).
    Số lấy từ A.tienDo.bieuDo(mã chặng), hình dạng ở src/js/data/tien-do-mau.js. Màn không tự đặt số nào.
    Đường, vùng tô vẽ bằng SVG co giãn theo khung; chữ, chấm, nhãn là HTML đặt theo % nên không méo khi khung đổi rộng. */
 type Diem = [number, number]; /* x, y theo % của khung, y tính từ trên xuống */
