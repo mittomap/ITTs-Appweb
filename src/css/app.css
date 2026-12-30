@@ -2178,7 +2178,6 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 .ph-sub.ph-note{font-size:13.5px;margin-top:2px}
 .btn.b-q{color:var(--mute);font-weight:500}
 /* Thẻ đề (người duyệt 16/12): mỗi thẻ một điểm màu là biểu tượng kỹ năng; nhãn kỹ năng, cấp độ, số đề để xám; nút để viền (chỉ đề đang làm dở dùng nút màu nhấn) */
-.mock-card .mk-no{background:var(--soft2);color:var(--ink2)}
 /* Phòng có Mentor đang trực: hiệu ứng "đang trực tuyến" nhẹ và chậm thay cho viền màu (anh không thích viền màu, 16/12/2026). Vầng sáng xanh quanh thẻ thở chậm và chấm xanh ở ảnh chữ cái tỏa sóng (dùng lại mqpulse); chỉ 2 hiệu ứng, không thêm. Phòng chưa có Mentor không có hiệu ứng. Máy bật giảm chuyển động thì tắt hết (quy tắc chung đầu file) */
 @keyframes mqGlow{0%,100%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 0 0 rgba(30,158,87,0)}50%{box-shadow:0 1px 2px rgba(18,21,28,.04),0 0 10px 3px rgba(30,158,87,.28)}}
 .mq-rc.on{animation:mqGlow 3.2s ease-in-out infinite}
@@ -3147,7 +3146,6 @@ a.ws-chip{text-decoration:none}
 .gx-stbe .gx-obub.gx-pop{animation:gxPop2 .35s ease-out}
 @keyframes gxPop2{from{transform:translateY(6px) scale(.97);opacity:.3}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.gx-stbe .gx-obub.gx-pop{animation:none}}.gx-ostage .gx-ocap{text-align:right}
-.gx-pclip .gx-stg .gx-dev.ph{width:210px}.gx-pclip .gx-stbe .gx-obub{font-size:14px}
 /* Khung thumb màn app (anh, 23/12/2026: "thiếu khung nên nhìn luộm thuộm, tiêu điểm ảnh chưa chuẩn"): nền ấm + khung điện thoại .gx-dev.ph, phần chính nằm trọn trên cao, đuôi mờ dần vào nền, không cụt giữa dòng (docs/10 mục 55) */
 .gx-thb .gx-dev.ph{background:#1B1D22;width:100%;max-width:264px;height:100%;overflow:hidden;margin:0 auto;padding:6px;border-radius:26px 26px 0 0;-webkit-mask-image:linear-gradient(#000 72%,transparent 97%);mask-image:linear-gradient(#000 72%,transparent 97%);box-shadow:0 14px 28px -14px rgba(40,20,0,.4)}
 .gx-thb .gx-dev.ph video,.gx-thb .gx-dev.ph img{display:block;width:100%;height:auto;border-radius:20px;object-fit:cover;object-position:top}
@@ -4213,3 +4211,4 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-height:520px){.kd-chan{position:static}.audio.kd-nghe{padding:4px 12px}.kd-nghe .kd-be{display:none}.lesson .kd-nghe.kd-nghe .play{width:44px;height:44px;min-height:44px}} /* điện thoại xoay ngang: nhường chỗ cho câu hỏi */
 .tv-tien.gx-mop{text-align:left}.tv-tien.gx-mop small{text-align:left}
 .gx-mo .tv-mua .btn svg{flex:none}@media (max-width:480px){.gx-mo .tv-mua .btn svg{display:none}}
+/* Tư vấn từng câu: cột phải chỉ còn thẻ lộ trình (anh bỏ khung điện thoại, bé 30/12/2026 cho nhẹ máy), hàng chặng thưa ra cho cân với câu hỏi */.gx-pcol .gx-legs li{padding:20px 0;font-size:17px}.gx-pcol .gx-legs{margin-bottom:18px}.gx-pcol .gx-pv>.muted{margin:0}
