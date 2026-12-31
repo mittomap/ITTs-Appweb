@@ -884,7 +884,7 @@
     }
     /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026, bản demo: src/js/auth.js, admin / 12345). Phiên theo từng tab */
     const oCua = (A.auth && !A.auth.isAdmin) || (!(q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q') && A.cuaQt.dung(h.startsWith('e/') ? '' : h.slice(2).split('/')[0]));
-    if (oCua) { ruotCu = null; A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector('#adm-p'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
+    if (oCua) { ruotCu = null; A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector(A.auth.isAdmin ? '#adm-p' : '#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
     if (/^#\/([se]\/|khoa-hoc\/\d+\/|module\/~|dieu-hanh-mentor|toc-do-hoc)/.test(A.loc.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     const parts = h.slice(2).split('/'), tim = q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q';
     if (!tim) {
