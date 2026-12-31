@@ -265,7 +265,7 @@
     if (!st.account.v3) { st.account.v3 = 1; st.account.items.forEach((x, i) => { if (i < 2 && /^Khóa VSTEP B[12]$/.test(x.name) && !x.ext) x.demo = 1; }); store.save(); }
     /* Khóa của tài khoản mẫu theo kỳ thi đang sở hữu (A.demoOwn, auth.js; anh 23/12/2026): tài khoản demo tự chọn trong popup / Hồ sơ, admin đủ mọi kỳ thi (RULES.demoAll).
        VSTEP giữ 2 khóa mẫu B1 (sắp hết hạn), B2 (còn dài) = demo: 1; mỗi chặng khác của lộ trình = demo: 2, mua cách đây vài tuần. Kỳ thi không sở hữu hoặc admin đang tắt thì gỡ */
-    const own = demo && A.demoOwn ? A.demoOwn() : [], all = A.rule('demoAll') !== false, exOf = (x) => (A.findCourse(x.cid || CID[x.name]) || {}).exam;
+    const own = demo && A.demoOwn ? A.demoOwn() : [], all = A.auth.trial || A.rule('demoAll') !== false, exOf = (x) => (A.findCourse(x.cid || CID[x.name]) || {}).exam;
     const has = (id) => st.account.items.some((x) => x.cid === id || CID[x.name] === id);
     let ch = 0;
     const drop = st.account.items.filter((x) => x.demo && !own.includes(exOf(x)));

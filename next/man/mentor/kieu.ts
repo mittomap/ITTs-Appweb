@@ -216,7 +216,7 @@ export type AppMentor = Omit<AppCu, Bo> & {
   rule?: (k: string) => unknown;
   GOAL?: { paceOptions?: string[][] };
   QTYPES?: Record<string, { name?: string }>;
-  auth?: { guest?: boolean; trial?: boolean };
+  auth?: { guest?: boolean; trial?: boolean; tryAi?: string };
   tk?: { kem?: () => Record<string, string | number> | null };
   store?: { streak?: any; get(): any; save(): void; lesson(id: string): any };
   mentor?: () => { unl?: string; uLeft: number; left: number; paidLeft: number; gLeft: number; pend: number; nextExp?: number };

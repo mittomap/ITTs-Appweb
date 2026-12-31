@@ -1,6 +1,6 @@
 import { createRoot, type Root } from 'react-dom/client';
 import { flushSync } from 'react-dom';
-import type { CSSProperties, MouseEvent } from 'react';
+import { useEffect, useState, type CSSProperties, type MouseEvent } from 'react';
 import { A, chu as U, type Man, type MucMenu } from './app';
 import { ChanTrang } from './ChanTrang';
 import { Icon, mauMuc } from './chung';
@@ -123,36 +123,40 @@ function TheHoc() {
     </a>
   );
 }
-/* Đang dùng thử như học viên: thanh ở đầu mọi trang, ba chỗ nên xem và lối thoát (A.tryStops, views/guest.js) */
-function ThanhDungThu({ hash }: { hash: string }) {
-  const L = A.tryStops(),
-    nay = L.find((x) => x.re.test(hash));
+/* Bản học thử: một dải ở đầu mọi màn, kể cả màn làm bài (điện thoại một dòng). Nút hướng dẫn mở tour học thử, đang xem dở thì xem tiếp (tour.js A.thuTour) */
+function ThanhHocThu() {
+  const [, ve] = useState(0);
+  useEffect(() => {
+    const f = () => ve((n) => n + 1);
+    window.addEventListener('thu-tour', f);
+    return () => window.removeEventListener('thu-tour', f);
+  }, []);
+  const t = A.thuTour ? A.thuTour.tt() : '';
   return (
-    <div className="try-bar bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-2 flex flex-col gap-1.5 text-14 max-759:px-3 max-759:py-2 max-759:gap-1.5" role="region" aria-label={U('tryBarT', 'Bạn đang dùng thử')}>
-      <div className="flex items-center gap-2.5 flex-wrap [&_p]:m-0 [&_p]:flex-[1_1_260px] [&_p]:leading-[1.4] max-759:[&_p]:flex-[1_1_auto]">
-        <span className="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#D0182F)] flex-none" aria-hidden="true" />
-        <p>
-          <b>{U('tryBarT', 'Bạn đang dùng thử')}</b>{' '}
-          <span className="try-s">{U('tryBarS', 'với dữ liệu của một học viên mẫu. Phần bạn làm ở đây không được lưu.')}</span>
-        </p>
-        <button type="button" className="btn btn-sm b-o max-759:hidden" data-login="save" data-login-tab="signup">
-          {U('trySignup', 'Tạo tài khoản')}
+    <div
+      className="try-bar flex items-center gap-2.5 bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-1.5 text-14 max-759:flex-wrap max-759:gap-1.5 max-759:px-3"
+      role="region"
+      aria-label={U('tryBarT', 'Bản học thử')}
+    >
+      <p className="m-0 mr-auto min-w-0 leading-[1.35] max-759:grow max-759:basis-[60%]">
+        <b className="whitespace-nowrap">{U('tryBarT', 'Bản học thử')}</b>
+        <span className="text-ink2 max-899:hidden">{' · ' + U('tryBarS', 'Dữ liệu của một học viên mẫu, bài bạn làm ở đây không được lưu.')}</span>
+      </p>
+      <button type="button" className="btn btn-sm b-o flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1" data-thuchon="">
+        {U('tryThem', 'Phần mua thêm')}
+      </button>
+      {t ? (
+        <button type="button" className={'btn btn-sm flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1 ' + (t === 'do' ? 'b-r' : 'b-o')} data-thutour="">
+          {t === 'do' ? U('tryTourTiep', 'Xem tiếp hướng dẫn') : U('tryTourLai', 'Xem hướng dẫn')}
         </button>
-        <button type="button" className="btn btn-sm b-link max-759:hidden" data-tryend="">
-          <Icon ve="x" s={14} />
-          {' ' + U('tryExit', 'Thoát dùng thử')}
-        </button>
-      </div>
-      <div className="try-r2 flex items-center gap-1.5 flex-wrap max-759:flex-nowrap max-759:overflow-x-auto max-759:[scrollbar-width:none]">
-        <span className="text-ink2 text-13 max-759:hidden">{U('tryStops', 'Nên xem:')}</span>
-        {L.map((x, i) => (
-          <a key={x.href} className={'try-c' + (x === nay ? ' on' : '')} href={x.href} aria-current={x === nay ? 'page' : undefined}>
-            <i>{i + 1}</i>
-            {x.ten}
-          </a>
-        ))}
-        {nay ? <span className="text-ink2 text-13 max-759:hidden">{nay.loi}</span> : null}
-      </div>
+      ) : null}
+      <button type="button" className="btn btn-sm b-o flex-none whitespace-nowrap max-759:hidden" data-login="save" data-login-tab="signup">
+        {U('trySignup', 'Tạo tài khoản')}
+      </button>
+      <button type="button" className="btn btn-sm b-link flex-none whitespace-nowrap max-759:px-1.5" data-tryend="">
+        <Icon ve="x" s={14} />
+        {' ' + U('tryExit', 'Thoát')}
+      </button>
     </div>
   );
 }
@@ -260,7 +264,7 @@ function Khung({ v, hash, lan }: { v: Man; hash: string; lan: number }) {
         <TheHoc />
       </aside>
       <div className="page">
-        {A.auth?.trial ? <ThanhDungThu hash={hash} /> : null}
+        {A.auth?.trial ? <ThanhHocThu /> : null}
         <ThanhTren v={v} L={khach && !gon ? M.duoi : null} gon={gon} />
         {v.cho ? (
           <main key={lan} className="content" id="view" dangerouslySetInnerHTML={{ __html: v.html!() }} />
@@ -291,7 +295,12 @@ A.khung = (o, v, hash, moi) => {
   }
   if (moi) lan++;
   const g = goc;
-  flushSync(() => g.render(v.full ? <div key={lan} id="full" data-re="" /> : <Khung v={v} hash={hash} lan={lan} />));
+  flushSync(() => g.render(v.full ? (
+    <>
+      {A.auth?.trial ? <ThanhHocThu /> : null}
+      <div key={lan} id="full" data-re="" />
+    </>
+  ) : <Khung v={v} hash={hash} lan={lan} />));
   /* Menu trái dài hơn màn: cuộn riêng menu cho mục đang mở nằm trọn trong khung, trang đứng yên */
   const s = moi ? o.querySelector<HTMLElement>('.side') : null,
     d = s && s.scrollHeight > s.clientHeight + 1 ? [...s.querySelectorAll<HTMLElement>('[aria-current=page],[aria-current=true]')].find((x) => x.offsetHeight) : null;

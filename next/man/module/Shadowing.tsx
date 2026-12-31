@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
 import { CuoiBai, Icon, LocDoKho, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Shadowing: nghe câu mẫu, ghi âm nói theo, nghe lại. Bài: A.SHADOW; số câu "Giống rồi" cao nhất: store.shadowBest. Bản ghi chỉ ở trên máy, rời câu là xóa */
 const GOC = '#/module/shadowing';
@@ -278,6 +279,8 @@ function LamBai({ so }: { so: number }) {
 }
 
 dangKy('shadow', (id) => {
+  const khoa = khoaModule('shadow');
+  if (khoa) return khoa;
   const so = id ? A.SHADOW.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
   return { title: 'Shadowing', crumb: ['#/module', 'Module khác'], edit: () => '#/shadowing', than: so < 0 ? <DanhSach /> : <LamBai so={so} /> };

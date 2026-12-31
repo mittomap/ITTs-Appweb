@@ -50,7 +50,7 @@ export function CachDung() {
           </li>
         ))}
       </ol>
-      {Q.consent() ? (
+      {Q.consent() && !A.auth?.trial ? (
         <p className="muted mx-0 mt-3 mb-0 text-13 flex gap-2.5 items-center flex-wrap">
           {T('cWhen', { d: A.fmtDate(Q.consentGet().at) })}{' '}
           <button

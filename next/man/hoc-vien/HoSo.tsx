@@ -81,44 +81,54 @@ function DauHoSo({ sua, doi }: { sua: boolean; doi: () => void }) {
         <p className="muted pf-goal">{t.set ? `Mục tiêu ${t.exam} ${t.val}` : A.uiTx('noGoal')}</p>
         {u ? (
           <p className="muted pf-acct">
-            {`${chu('acctTitle', 'Tài khoản')}: ${u.phone || u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu')}`}
+            {A.auth!.trial
+              ? A.uiTx('tryAcc', {}) || 'Học viên mẫu của bản học thử'
+              : `${chu('acctTitle', 'Tài khoản')}: ${u.phone || u.id + (u.id === 'admin' ? ' · quản trị' : ' · học viên mẫu')}`}
           </p>
         ) : null}
         <Html h={A.titles ? A.titles.chip() : ''} />
       </div>
       <div className="pf-acts flex items-center gap-2 max-759:flex-[1_0_100%]">
-        <button className="btn b-o btn-sm" data-act="pfedit" aria-expanded={sua} onClick={doi}>
-          <Icon ve={sua ? 'check' : 'pen'} s={16} />
-          {' ' + (sua ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}
-        </button>
+        {A.auth!.trial ? (
+          <button type="button" className="btn b-o btn-sm" data-login="save" data-login-tab="signup">
+            {A.uiTx('trySignup', {})}
+          </button>
+        ) : (
+          <button className="btn b-o btn-sm" data-act="pfedit" aria-expanded={sua} onClick={doi}>
+            <Icon ve={sua ? 'check' : 'pen'} s={16} />
+            {' ' + (sua ? A.uiTx('profEditDone', {}) || 'Xong' : A.uiTx('profEditBtn', {}) || 'Cập nhật thông tin')}
+          </button>
+        )}
         {u ? (
           <button className="btn b-link btn-sm" data-logout="">
-            {chu('logoutBtn', 'Đăng xuất')}
+            {A.auth!.trial ? A.uiTx('tryExitL', {}) || 'Thoát học thử' : chu('logoutBtn', 'Đăng xuất')}
           </button>
         ) : null}
       </div>
     </section>
   );
 }
-/* Tài khoản mẫu: đang đóng vai người có khóa, có gói nào */
-function KhoaMau() {
-  const O = A.demoOwn(),
-    D = A.demoAdd();
-  const dang = [O.length ? O.join(', ') : A.uiTx('demoOwnNone', {})]
-    .concat(
-      D.mt.length ? A.uiTx('demoAddMt', {}) + ' ' + D.mt.map((k) => A.uiTx('demoAdd_' + k, {})).join(', ') : [],
-    )
-    .join(' · ');
+/* Bản học thử: học viên mẫu đang có gì, đổi ở màn chọn (hoc-thu-chon.js) */
+function DangCo() {
+  const k = A.auth!.tryKem!,
+    L = [A.uiTx('tryCh_' + A.auth!.tryAi, {})].concat(
+      A.mentorModes()
+        .filter((m) => k.mt.includes(m[0]))
+        .map((m) => A.uiTx('tryChMentor', {}) + ' ' + A.lowF(m[1])),
+      A.modDs()
+        .filter((M) => k.mod.includes(M.id))
+        .map((M) => M.name),
+    );
   return (
-    <button type="button" className="hb-row pf-own" data-demoown="">
+    <button type="button" className="hb-row" data-thuchon="">
       <span className="hw-ic" aria-hidden="true">
         <Icon ve="book" s={18} />
       </span>
       <span className="hb-tx">
-        <b>{A.uiTx('demoOwnRow', {})}</b>
-        <small>{dang}</small>
+        <b>{A.uiTx('tryCo', {})}</b>
+        <small>{L.join(' · ')}</small>
       </span>
-      <span className="btn b-o btn-sm">{A.uiTx('demoOwnEdit', {})}</span>
+      <span className="btn b-o btn-sm ml-auto flex-none">{A.uiTx('tryDoi', {})}</span>
     </button>
   );
 }
@@ -326,13 +336,13 @@ function HoSo() {
   return (
     <>
       <DauHoSo sua={sua} doi={() => datSua(!sua)} />
+      {A.auth?.trial ? <DangCo /> : null}
       <Html h={A.tkNote ? A.tkNote() : ''} />
-      {A.auth && A.auth.who === 'demo' && A.demoOwnAsk ? <KhoaMau /> : null}
       <Html h={A.ordCard ? A.ordCard() : ''} />
       {sua ? <FormThongTin key={lan /* vừa xóa dữ liệu: nạp lại các ô */} /> : null}
       <Html h={A.accountTable()} />
       <Html h={A.orderHistory ? A.orderHistory() : ''} />
-      <Html h={A.examRegCard ? A.examRegCard() : ''} />
+      <Html h={A.examRegCard && !A.auth?.trial ? A.examRegCard() : ''} />
       <section className="card pad stack">
         <div>
           <h2 style={tieuDe}>{A.uiTx('pfMore')}</h2>
@@ -354,7 +364,7 @@ function HoSo() {
               <Icon ve="next" s={16} />
             </button>
           ) : null}
-          {A.account().items.length ? (
+          {A.account().items.length && !A.auth?.trial ? (
             <button type="button" className="hb-row" data-doigoi="">
               <span className="hw-ic" aria-hidden="true">
                 <Icon ve="redo" s={18} />
@@ -400,12 +410,14 @@ function HoSo() {
             <CongTacDoc />
           </Muc>
           <LienHe />
-          <DuLieuCuaBan
-            xong={() => {
-              datLan(lan + 1);
-              A.rerenderView();
-            }}
-          />
+          {A.auth?.trial ? null : (
+            <DuLieuCuaBan
+              xong={() => {
+                datLan(lan + 1);
+                A.rerenderView();
+              }}
+            />
+          )}
         </div>
       </section>
       {A.SHOW_ADMIN_LINK ? (

@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Trang chủ | `/` | Mọi người | Khách thấy màn mở đầu, học viên thấy bài đang học |
 | Tư vấn lộ trình | `/tu-van/` | Khách chưa đăng nhập | Trả lời vài câu để biết nên học gì, bao lâu. Đã đăng nhập thì chuyển sang trang Khóa học |
-| Học thử miễn phí | `/hoc-thu/` | Khách chưa đăng nhập | Làm thử bài học, đề luyện, thi thử. Đã đăng nhập thì chuyển về Trang chủ |
+| Học thử miễn phí | `/hoc-thu/` | Khách chưa đăng nhập | Vào thẳng app của học viên mẫu để xem thử. Đã đăng nhập thì chuyển về Trang chủ |
 | Khóa học và học phí | `/khoa-hoc/` | Mọi người | Khách thấy trang Học phí, học viên thấy các khóa của mình |
 | Chọn lộ trình theo mục tiêu | `/chon-lo-trinh/` | Mọi người | Chọn mục tiêu, trình độ, ngày thi để app tính lộ trình |
 | Chọn lộ trình từng kỳ thi | `/chon-lo-trinh/[khoa]/` | Mọi người | Chọn lộ trình cho một kỳ thi |
@@ -91,12 +91,12 @@ Trang khóa đang có: `vstep`, `aptis`, `vstep-a2`, `vstep-a2ft`, `vstep-b1`, `
 | Việc cần xử lý | Đơn chuyển khoản `/admin/orders/`<br>Yêu cầu tư vấn `/admin/consults/`<br>Bài học viên nộp (Bài nộp, Chữ & thang điểm) `/admin/baitap/`<br>Phản ánh của học viên `/admin/reports/`<br>Đăng ký thi `/admin/examregs/`<br>Sự cố Mentor báo `/admin/mtiss/`<br>Câu học viên hay vấp `/admin/pace/` |
 | Nội dung học | Khóa học `/admin/courses/`<br>Luyện tập `/admin/soan/luyen-tap/`<br>Thi thử `/admin/soan/thi-thu/`<br>Kho bài tập `/admin/kho/`<br>Module `/admin/modhub/`<br>Dạng câu hỏi `/admin/QTYPES/` |
 | Kỳ thi | Thông tin kỳ thi `/admin/examinfo/`<br>Đơn đăng ký thi `/admin/EXAM_REG/`<br>Đơn vị tổ chức thi `/admin/EXAM_CENTERS/` |
-| Bán hàng | Bảng giá (Gói khóa học, Mentor, Mentor 1-1, Giáo viên 1-1) `/admin/APP_PLANS/`<br>Chiến dịch ưu đãi `/admin/CAMPS/`<br>Early bird `/admin/EARLY/`<br>Mã giới thiệu `/admin/PROMOS/`<br>Tài trợ thành viên (Câu lạc bộ, phòng, Trưởng nhóm, Đợt tài trợ, Mã đã phát, Mã giới thiệu, Cài đặt, Chữ trên trang) `/admin/taitro/`<br>Trang chọn lộ trình `/admin/GOAL/`<br>Hỏi tư vấn trước `/admin/CONSULT/`<br>Thanh toán `/admin/PAYMENT/` |
+| Bán hàng | Bảng giá (Gói khóa học, Mentor, Mentor 1-1, Giáo viên 1-1, Module) `/admin/APP_PLANS/`<br>Chiến dịch ưu đãi `/admin/CAMPS/`<br>Early bird `/admin/EARLY/`<br>Mã giới thiệu `/admin/PROMOS/`<br>Tài trợ thành viên (Câu lạc bộ, phòng, Trưởng nhóm, Đợt tài trợ, Mã đã phát, Mã giới thiệu, Cài đặt, Chữ trên trang) `/admin/taitro/`<br>Trang chọn lộ trình `/admin/GOAL/`<br>Hỏi tư vấn trước `/admin/CONSULT/`<br>Thanh toán `/admin/PAYMENT/` |
 | Mentor | Mentor (Đang trực, Tài khoản, Khung giờ & phòng) `/admin/mentorq/` |
 | Trải nghiệm học viên | Thư viện kiến thức trợ lý (Câu trả lời, Chưa trả lời được, Chữ & gợi ý) `/admin/assist/`<br>Bạn đồng hành `/admin/BUDDIES/`<br>Lời nhắn theo ngữ cảnh `/admin/BUBBLES/`<br>Danh hiệu (Sưu tầm, Cuối phần) `/admin/COURSE_TITLES/`<br>Chữ trên app (Theo trang, Đã sửa trực tiếp trên app) `/admin/uitext/` |
 | Hướng dẫn học viên | Tour học viên (Học viên, Cổng Mentor, Trang quản trị) `/admin/TOUR/`<br>Mẹo lần đầu `/admin/HINTS/` |
 | Hướng dẫn nhân sự | Hướng dẫn sử dụng (Các việc, Sửa sổ tay công việc) `/admin/guide/`<br>Tour quản trị & Mentor (Trang quản trị, Cổng Mentor) `/admin/ADMIN_TOUR/` |
-| Cài đặt | Thông tin trung tâm `/admin/CONTACT/`<br>Quy tắc học `/admin/RULES/`<br>Tài khoản mẫu `/admin/demo/`<br>Cỡ hiển thị `/admin/DISPLAY/`<br>Đo lường quảng cáo `/admin/doluong/`<br>Xuất bản & sao lưu `/admin/publish/`<br>Lịch sử thay đổi `/admin/history/` |
+| Cài đặt | Thông tin trung tâm `/admin/CONTACT/`<br>Quy tắc học `/admin/RULES/`<br>Bản học thử `/admin/demo/`<br>Cỡ hiển thị `/admin/DISPLAY/`<br>Đo lường quảng cáo `/admin/doluong/`<br>Xuất bản & sao lưu `/admin/publish/`<br>Lịch sử thay đổi `/admin/history/` |
 
 ## Cổng Mentor `/mentor/` (Mentor có mã đăng nhập)
 
