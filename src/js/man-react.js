@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 49686296ba5e4b22 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 7cdd70251d118a95 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -5338,7 +5338,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "flex flex-col gap-2.5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "gx-eb", children: U("gxTryEb", "Học thử miễn phí, chưa cần tài khoản") }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h1", { className: "gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5", children: U("gxTryH", "Thử app như một học viên thật") }),
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0", children: U("gxTryS", "Vào app của một học viên mẫu để xem đủ các màn, hoặc học ngay Bài 1. Chưa cần tài khoản.") }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] max-900:max-w-none m-0", children: U("gxTryS", "Vào app của một học viên mẫu để xem đủ các màn, hoặc học ngay Bài 1. Chưa cần tài khoản.") }),
           XS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)] gx-fex0", children: [
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("b", { children: U("gExamQ", "Bạn thi gì?") }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
