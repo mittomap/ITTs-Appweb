@@ -15,9 +15,9 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     p.on('request', (r) => { if (r.method() !== 'GET' || /[?&]action=|\/api\//.test(r.url())) p.goi.push(r.method() + ' ' + r.url().slice(0, 120)); });
     await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
     await p.addInitScript((a) => { if (!sessionStorage.getItem('kk')) { sessionStorage.setItem('kk', '1'); sessionStorage.setItem('itts-login', a); } }, ai || '');
-    await p.goto(O + '#/hoc-thu'); await p.waitForFunction(() => window.App && App.auth && document.querySelector('#view > *')); return p; };
+    await p.goto(O + '?thu=1#/hoc-thu'); await san(p); return p; }; /* ?thu=1: tự vào như người thật, app chỉ bỏ qua bước này với trình duyệt máy điều khiển */
   const san = async (p) => { await p.waitForFunction(() => window.App && App.auth && App.auth.trial && document.querySelector('#view > *, #full > *') && App.store.get().tests); await p.waitForTimeout(500); };
-  const vao = async (p, hv, kem) => { await p.click('[data-trystart]'); await p.waitForSelector('.dlg-do'); await p.click(`[data-chai="${hv}"]`); if (kem) await kem();
+  const vao = async (p, hv, kem) => { if (hv === 'vstep' && !kem) return; await p.click('.try-bar [data-thuchon]'); await p.waitForSelector('.dlg-do'); await p.click(`[data-chai="${hv}"]`); if (kem) await kem();
     await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await san(p); };
   const di = async (p, h) => { await p.evaluate((x) => { App.loc.hash = '#/' + x; }, h); await p.waitForTimeout(450); return p.evaluate(() => (document.querySelector('#app') || document.body).innerText.replace(/\u00a0/g, ' ')); }; /* app tự thay dấu cách không ngắt để chữ khỏi rớt lẻ */
   const L = [];
@@ -52,10 +52,11 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
   L.push(async () => { const p = await mo('mt');
     await p.evaluate(() => { const A = App, g = A.GOAL.G || A.GOAL; Object.keys(g.mTable).forEach((k) => { g.mTable[k] = g.mTable[k].map((x) => x + 7300); }); A.MENTOR_UNITS.day.table[0] = 123400; A.MENTOR_UNITS.month.on = false; A.TUTOR.gia[0].gv = 345600; A.MODULES.vocab.gia = 98700; });
     const gia = await p.evaluate(() => { const A = App; return [A.goalMonthPrice(A.GOAL, 1, 'VSTEP').price, 123400, 345600, 98700].map((x) => A.money(x)); });
-    await p.click('[data-trystart]'); await p.waitForSelector('.dlg-do'); const t = await p.evaluate(() => document.querySelector('.dlg-do').innerText.replace(/\u00a0/g, ' '));
+    check(await p.evaluate(() => App.auth.trial && App.auth.tryAi === 'vstep' && App.loc.hash === '#/'), 'mở link Học thử chưa vào thẳng app mẫu');
+    await p.click('.try-bar [data-thuchon]'); await p.waitForSelector('.dlg-do'); const t = await p.evaluate(() => document.querySelector('.dlg-do').innerText.replace(/\u00a0/g, ' '));
     gia.forEach((g) => check(t.includes(g), 'màn chọn không theo Bảng giá: ' + g, t)); check(!/Theo tháng/.test(t), 'màn chọn còn gói Mentor đã tắt bán'); check(await p.$$eval('[data-chmod]', (x) => x.length) === 6, 'màn chọn thiếu module');
     await p.click('[data-chai="moi"]'); check(await p.$$eval('[data-chmod],[data-chmt]', (x) => x.every((y) => y.disabled)), 'chưa mua gói app mà chọn được phần mua thêm');
-    await p.reload(); await p.waitForFunction(() => window.App && App.auth && document.querySelector('[data-trystart]'));
+    await p.reload(); await san(p);
     await vao(p, 'aptis', async () => { await p.click('[data-chmod="dict"]'); await p.click('[data-chmod="shadow"]'); });
     await di(p, 'module/nghe-chep'); check(await p.$('[data-khoamod="dict"]'), 'module không chọn mà vẫn mở'); if (ANH) await p.screenshot({ path: `${ANH}/khoa-module-mt.png` });
     await di(p, 'module/shadowing'); check(!(await p.$('[data-khoamod]')), 'module đã chọn mà bị khóa');
@@ -80,9 +81,9 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     await Promise.all([p.waitForNavigation(), p.click('.tour [data-tour="tv"]')]); await p.waitForFunction(() => window.App && App.auth && App.auth.guest); check(await p.evaluate(() => /tu-van/.test(App.loc.hash)), T + 'Tư vấn lộ trình không tới màn tư vấn'); await p.context().close(); }));
 
   /* 4. An toàn */
-  L.push(async () => { const p = await mo('mt'); await p.evaluate(() => { App.loc.hash = '#/'; }); await p.waitForTimeout(400); await p.evaluate(() => App.loginDlg('')); await p.waitForSelector('#lg-u'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await p.press('#lg-p', 'Enter');
+  L.push(async () => { const p = await mo('mt'); await Promise.all([p.waitForNavigation(), p.click('[data-tryend]')]); await p.waitForFunction(() => window.App && App.auth && App.auth.guest && document.querySelector('#view > *')); check(await p.evaluate(() => App.loc.hash === '#/'), 'Thoát không về trang chủ khách'); await p.evaluate(() => App.loginDlg('')); await p.waitForSelector('#lg-u'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await p.press('#lg-p', 'Enter');
     await p.waitForSelector('[data-lg="demo"]', { timeout: 8000 }).catch(() => {}); check(await p.$('[data-lg="demo"]') && await p.evaluate(() => App.auth.guest), 'hộp đăng nhập chưa từ chối demo'); if (ANH) await p.screenshot({ path: `${ANH}/dang-nhap-mt.png` });
-    await p.click('[data-lg="demo"]').catch(() => {}); await p.waitForTimeout(500); check(await p.evaluate(() => /hoc-thu/.test(App.loc.hash)), 'nút không tới trang Học thử'); await p.context().close(); });
+    await p.click('[data-lg="demo"]').catch(() => {}); await san(p); check(await p.evaluate(() => App.auth.trial), 'nút không vào bản học thử'); await p.context().close(); });
   L.push(async () => { const p = await mo('mt', 'admin'); await vao(p, 'vstep'); await Promise.all([p.waitForNavigation(), p.click('[data-tryend]')]); await p.waitForFunction(() => window.App && App.auth); check(await p.evaluate(() => App.auth.isAdmin), 'quản trị thoát học thử thì mất phiên'); await p.context().close(); });
   L.push(async () => { const p = await mo('mt'); await Promise.all([p.waitForNavigation(), p.evaluate(() => { App.auth.signup({ name: 'Trần Văn Thử', phone: '0900000999', pass: 'abcde' }); })]); await p.waitForFunction(() => window.App && App.auth && !App.auth.guest);
     check(await p.evaluate(() => { App.auth.tryStart('vstep'); return !App.auth.trial && sessionStorage.getItem('itts-login') !== 'thu'; }), 'học viên thật bị đưa vào học thử'); check(!(await p.$('.try-bar')), 'học viên thật thấy thanh học thử'); await p.context().close(); });

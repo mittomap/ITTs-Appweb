@@ -1,7 +1,7 @@
-/* Màn chọn lúc vào bản học thử (anh 31/12/2026: "màn chọn đó cho người ta biết, là mấy cái đó phải mua").
+/* Màn chọn của bản học thử, mở từ nút Phần mua thêm trên thanh học thử; lúc vào thì vào thẳng, phần có sẵn là mặc định ở auth.js kemThu (anh 31/12/2026 15:39) (anh 31/12/2026: "màn chọn đó cho người ta biết, là mấy cái đó phải mua").
    Trái: học viên mẫu đang học gì. Phải: phần mua thêm, gồm Mentor và từng module; không chọn thì trong app hiện như chưa mua.
    KHÔNG chép tay thứ bán hay giá (anh 31/12/2026: "chỗ đó phải có liên kết"): gói app đọc A.GOAL, Mentor đọc A.mentorModes, A.mentorPk, theo buổi đọc A.TUTOR, module đọc A.modGia, tất cả sửa ở admin › Bán hàng › Bảng giá. Thứ admin tắt bán thì mất khỏi màn này; chưa có giá thì chỉ ghi là phần mua thêm.
-   Mở bằng nút [data-trystart="<hồ sơ>"] (trang Học thử, trang chủ khách) và [data-thuchon] (Hồ sơ, module chưa mua trong bản học thử).
+   [data-trystart="<hồ sơ>"] vào thẳng app mẫu. Màn chọn mở bằng [data-thuchon] (thanh học thử, Hồ sơ, module chưa mua trong bản học thử).
    Lựa chọn nằm ở A.auth.tryAi, A.auth.tryKem (auth.js, chỉ trong thẻ trình duyệt). Chữ: admin › Chữ trên app, nhóm Bản học thử */
 (function (A) {
   if (window.ITTS_ADMIN) return;
@@ -44,6 +44,7 @@
   document.addEventListener('click', (e) => {
     const b = e.target.closest && e.target.closest('[data-trystart],[data-thuchon],[data-thumod]'); if (!b) return; e.preventDefault(); e.stopPropagation();
     if (b.dataset.thumod) { const k = A.auth.tryKem; return A.auth.tryKemSet({ mt: k.mt, mod: k.mod.concat(b.dataset.thumod) }); } /* module chưa mua: mở luôn để xem thử */
-    A.thuChon(b.dataset.trystart);
+    if ('trystart' in b.dataset && !A.auth.trial) { if (A.tryCan && A.tryCan()) A.auth.tryStart(b.dataset.trystart || A.tryHv(), '#/'); return; }
+    A.thuChon();
   }, true);
 })(window.App);

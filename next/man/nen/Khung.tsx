@@ -134,7 +134,7 @@ function ThanhHocThu() {
   const t = A.thuTour ? A.thuTour.tt() : '';
   return (
     <div
-      className="try-bar flex items-center gap-2.5 bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-1.5 text-14 max-759:gap-1.5 max-759:px-3"
+      className="try-bar flex items-center gap-2.5 bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-1.5 text-14 max-759:flex-wrap max-759:gap-1.5 max-759:px-3"
       role="region"
       aria-label={U('tryBarT', 'Bản học thử')}
     >
@@ -142,8 +142,11 @@ function ThanhHocThu() {
         <b className="whitespace-nowrap">{U('tryBarT', 'Bản học thử')}</b>
         <span className="text-ink2 max-899:hidden">{' · ' + U('tryBarS', 'Dữ liệu của một học viên mẫu, bài bạn làm ở đây không được lưu.')}</span>
       </p>
+      <button type="button" className="btn btn-sm b-o flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1" data-thuchon="">
+        {U('tryThem', 'Phần mua thêm')}
+      </button>
       {t ? (
-        <button type="button" className={'btn btn-sm flex-none whitespace-nowrap max-759:px-2.5 ' + (t === 'do' ? 'b-r' : 'b-o')} data-thutour="">
+        <button type="button" className={'btn btn-sm flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1 ' + (t === 'do' ? 'b-r' : 'b-o')} data-thutour="">
           {t === 'do' ? U('tryTourTiep', 'Xem tiếp hướng dẫn') : U('tryTourLai', 'Xem hướng dẫn')}
         </button>
       ) : null}

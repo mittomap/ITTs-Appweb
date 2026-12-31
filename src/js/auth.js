@@ -127,7 +127,7 @@
     return (v ? (A.goalPack && all.length > 1 ? [...new Set([].concat(...v.map((x) => A.goalPack(A.GOAL, x))))] : v) : all).filter((x) => !(A.examOff && A.examOff(x))); };
   A.demoOwnSet = (l) => ls(OWNK, JSON.stringify(EXS.filter((x) => (l || []).includes(x))));
   /* Mentor của tài khoản mẫu: day = 5 ngày, week = 1 tuần, month = 1 tháng */
-  const KEM = 'itts-thu-kem', kemThu = (() => { let v = null; try { v = JSON.parse(sg(KEM)); } catch (e) { /* hỏng thì theo mặc định */ } return v && Array.isArray(v.mod) ? { mt: MTS.filter((x) => (v.mt || []).includes(x)), mod: v.mod.map(String) } : { mt: ['month'], mod: ['vocab', 'dict'] }; })(); /* phần mua thêm chọn lúc vào học thử (hoc-thu-chon.js); mặc định có hai module để thấy cả module đã mua lẫn chưa mua */
+  const KEM = 'itts-thu-kem', kemThu = (() => { let v = null; try { v = JSON.parse(sg(KEM)); } catch (e) { /* hỏng thì theo mặc định */ } return v && Array.isArray(v.mod) ? { mt: MTS.filter((x) => (v.mt || []).includes(x)), mod: v.mod.map(String) } : { mt: ['month'], mod: ['vocab', 'dict'] }; })(); /* phần mua thêm chọn ở màn Phần mua thêm (hoc-thu-chon.js); mặc định có hai module để thấy cả module đã mua lẫn chưa mua */
   A.demoAdd = () => { if (!sample) return { mt: [] }; if (THU) return { mt: ai === 'moi' ? [] : kemThu.mt }; const v = who === 'demo' ? doc(ADDK) : null;
     return { mt: v && Array.isArray(v.mt) ? MTS.filter((x) => v.mt.includes(x)) : A.demoOwn().includes('VSTEP') ? ['day', 'month'] : [] }; };
   A.auth = {
@@ -211,7 +211,7 @@
     trial: THU, tryAi: ai, tryAis: AIS, tryKem: ai === 'moi' ? { mt: [], mod: [] } : kemThu,
     tryKemSet(k) { sset(KEM, JSON.stringify(k)); location.reload(); },
     tryStart(x, to, kem) { if (who && who !== 'admin' && who !== 'demo' && !THU) return; if (!THU) { sset('itts-thu-truoc', who); sset('itts-thu-cu', JSON.stringify(Object.keys(SS))); } tryClean(); r0.call(SS, 'itts-thu-tour'); roi = true; sset(AI, AIS.includes(x) ? x : 'vstep'); if (kem) sset(KEM, JSON.stringify(kem)); sset(SK, 'thu'); location.hash = to || '#/'; lenDau(); },
-    tryEnd(to) { tryClean(); /* bỏ cả ghi nhớ của tab sinh ra trong lúc học thử (bộ lọc, ô đang mở...), giữ những gì có từ trước */ try { const cu = JSON.parse(sg('itts-thu-cu') || '[]'); Object.keys(SS).filter((k) => /^itts-/.test(k) && !cu.includes(k) && !['itts-thu-truoc', 'itts-thu-left', SK].includes(k)).forEach((k) => r0.call(SS, k)); } catch (e) { /* bỏ qua */ } roi = true; const ve = sg('itts-thu-truoc') || ''; ['itts-thu-truoc', AI, KEM, 'itts-thu-cu'].forEach((k) => r0.call(SS, k)); sset(SK, ve); location.hash = to || '#/hoc-thu'; lenDau(); }
+    tryEnd(to) { tryClean(); /* bỏ cả ghi nhớ của tab sinh ra trong lúc học thử (bộ lọc, ô đang mở...), giữ những gì có từ trước */ try { const cu = JSON.parse(sg('itts-thu-cu') || '[]'); Object.keys(SS).filter((k) => /^itts-/.test(k) && !cu.includes(k) && !['itts-thu-truoc', 'itts-thu-left', SK].includes(k)).forEach((k) => r0.call(SS, k)); } catch (e) { /* bỏ qua */ } roi = true; const ve = sg('itts-thu-truoc') || ''; ['itts-thu-truoc', AI, KEM, 'itts-thu-cu'].forEach((k) => r0.call(SS, k)); sset(SK, ve); location.hash = to || '#/'; lenDau(); }
   };
   /* Đang bán thật mà phiên quản trị trên máy này vào bằng mật khẩu mẫu, hoặc quá 30 ngày: đăng nhập lại */
   if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (A.auth.adminSafe() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));

@@ -12,7 +12,7 @@
 |---|---|---|---|
 | Trang chủ | `/` | Mọi người | Khách thấy màn mở đầu, học viên thấy bài đang học |
 | Tư vấn lộ trình | `/tu-van/` | Khách chưa đăng nhập | Trả lời vài câu để biết nên học gì, bao lâu. Đã đăng nhập thì chuyển sang trang Khóa học |
-| Học thử miễn phí | `/hoc-thu/` | Khách chưa đăng nhập | Làm thử bài học, đề luyện, thi thử. Đã đăng nhập thì chuyển về Trang chủ |
+| Học thử miễn phí | `/hoc-thu/` | Khách chưa đăng nhập | Vào thẳng app của học viên mẫu để xem thử. Đã đăng nhập thì chuyển về Trang chủ |
 | Khóa học và học phí | `/khoa-hoc/` | Mọi người | Khách thấy trang Học phí, học viên thấy các khóa của mình |
 | Chọn lộ trình theo mục tiêu | `/chon-lo-trinh/` | Mọi người | Chọn mục tiêu, trình độ, ngày thi để app tính lộ trình |
 | Chọn lộ trình từng kỳ thi | `/chon-lo-trinh/[khoa]/` | Mọi người | Chọn lộ trình cho một kỳ thi |

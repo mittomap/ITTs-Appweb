@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 2284be0a8e1c7846 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu ca796599d09bd0c7 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -664,7 +664,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
       "div",
       {
-        className: "try-bar flex items-center gap-2.5 bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-1.5 text-14 max-759:gap-1.5 max-759:px-3",
+        className: "try-bar flex items-center gap-2.5 bg-[color-mix(in_srgb,var(--bac,#D0182F)_10%,var(--card))] px-[clamp(12px,2vw,24px)] py-1.5 text-14 max-759:flex-wrap max-759:gap-1.5 max-759:px-3",
         role: "region",
         "aria-label": chu("tryBarT", "Bản học thử"),
         children: [
@@ -672,7 +672,8 @@
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { className: "whitespace-nowrap", children: chu("tryBarT", "Bản học thử") }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-ink2 max-899:hidden", children: " · " + chu("tryBarS", "Dữ liệu của một học viên mẫu, bài bạn làm ở đây không được lưu.") })
           ] }),
-          t9 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-sm flex-none whitespace-nowrap max-759:px-2.5 " + (t9 === "do" ? "b-r" : "b-o"), "data-thutour": "", children: t9 === "do" ? chu("tryTourTiep", "Xem tiếp hướng dẫn") : chu("tryTourLai", "Xem hướng dẫn") }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-sm b-o flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1", "data-thuchon": "", children: chu("tryThem", "Phần mua thêm") }),
+          t9 ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-sm flex-none whitespace-nowrap max-759:order-3 max-759:basis-[calc(50%-3px)] max-759:shrink max-759:grow max-759:px-1 " + (t9 === "do" ? "b-r" : "b-o"), "data-thutour": "", children: t9 === "do" ? chu("tryTourTiep", "Xem tiếp hướng dẫn") : chu("tryTourLai", "Xem hướng dẫn") }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("button", { type: "button", className: "btn btn-sm b-o flex-none whitespace-nowrap max-759:hidden", "data-login": "save", "data-login-tab": "signup", children: chu("trySignup", "Tạo tài khoản") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("button", { type: "button", className: "btn btn-sm b-link flex-none whitespace-nowrap max-759:px-1.5", "data-tryend": "", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "x", s: 14 }),

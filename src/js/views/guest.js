@@ -145,7 +145,7 @@
   A.tryCan = () => !!(A.auth && A.auth.tryStart && (A.auth.guest || A.auth.trial || A.auth.isAdmin || A.auth.who === 'demo') && (A.RULES || {}).demoAccount !== false);
   /* Hồ sơ học viên mẫu hợp với kỳ thi khách đang xem */
   A.tryHv = (ex) => ((ex || A.guestExam()) === 'APTIS' ? 'aptis' : 'vstep');
-  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation(); A.auth.tryEnd(t.dataset.tryend || '#/hoc-thu'); }, true); /* vào: màn chọn ở hoc-thu-chon.js */
+  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation(); A.auth.tryEnd(t.dataset.tryend || '#/'); }, true); /* vào: màn chọn ở hoc-thu-chon.js */
   /* Bấm mua trong bản dùng thử: thoát rồi sang học phí thật (không làm thanh toán giả) */
   const leaveBuy = () => (A.dialog ? A.dialog({ title: esc(U('tryBuyT', 'Thoát học thử để xem học phí?')), html: `<p class="muted">${esc(U('tryBuyS', 'Phần bạn làm trong bản học thử sẽ không được giữ lại.'))}</p>`, ok: esc(U('tryBuyOk', 'Xem học phí')), cancel: esc(U('tryBuyNo', 'Ở lại học thử')) }) : Promise.resolve(true))
     .then((ok) => { if (!ok) return false; try { sessionStorage.setItem('itts-thu-left', 'buy'); } catch (e) { /* bỏ qua */ } A.auth.tryEnd('#/khoa-hoc'); return true; });

@@ -60,7 +60,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `titles.js`, `streak.js` | Danh hiệu (có Chia sẻ ảnh), lịch chuỗi ngày (lửa đỏ, khung số màu `--ac` chữ trắng, không có nút chia sẻ), khối 7 ngày ở Tiến độ |
 | `demo.js` | Dữ liệu mẫu cho quản trị, bài kiểm (`A.demoOwn`, `A.demoAdd` ở auth.js); bản học thử gọi sang `hoc-thu-mau.js` |
 | `hoc-thu-mau.js` | Dữ liệu 4 học viên mẫu của bản học thử (`HV`), biểu đồ Tiến độ `A.hocThuBieuDo` |
-| `hoc-thu-chon.js` | Màn chọn lúc vào bản học thử `A.thuChon`: gói app, Mentor, module, giá đọc từ Bảng giá. Kiểm: `scripts/hoc-thu-test.js`, `noi-gia-test.js` |
+| `hoc-thu-chon.js` | Màn chọn của bản học thử `A.thuChon`, mở từ nút Phần mua thêm trên thanh học thử: gói app, Mentor, module, giá đọc từ Bảng giá. Kiểm: `scripts/hoc-thu-test.js`, `noi-gia-test.js` |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |
 | `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Ảnh voucher tài trợ dùng (`afi-voucher.js`); thanh toán dùng ảnh VietQR |
