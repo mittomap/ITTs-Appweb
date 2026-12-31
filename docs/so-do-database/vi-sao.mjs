@@ -4,7 +4,7 @@
    Repo công khai: không ghi ở đây chỗ máy chủ chưa kiểm hay chưa mã hóa. Những câu đó nằm ở file riêng ngoài repo, chỉ ghép vào ảnh gửi anh.
    CO['bảng.cột']: [loại, câu]. trung = giá trị đã có ở chỗ khác; thua = không chỗ nào trong app đọc tới; ngam = có liên hệ mà database không có khóa ngoại; xem = cách thiết kế nên cân nhắc */
 
-const NGUOI = 'Để biết hỏi ai khi có thắc mắc', LUC_SUA = 'Để hiện lần sửa gần nhất trong admin', NHAN_VIEN = ['xem', 'Là tên gõ tay. Bảng employees đang chờ duyệt'];
+const NGUOI = 'Để biết hỏi ai khi có thắc mắc', LUC_SUA = 'Để hiện lần sửa gần nhất trong admin', NHAN_VIEN = ['xem', 'Là tên gõ tay, có từ trước bảng employees. Giữ nguyên'];
 const CHU_HV = 'Để tìm đúng dữ liệu của một học viên mà không lộ số điện thoại', NGAM_HV = ['ngam', 'Băm từ mã nằm trong learning_records, không phải accounts.id. Từ dòng này không tra ngay ra tài khoản được'];
 const TT_TRUNG = 'data.status cũng giữ giá trị này, ghi cùng lúc', REV = 'Để biết có người vừa xuất bản mục này, tránh lưu đè', NGAM_REV = ['ngam', 'Không khai khóa ngoại được vì bản xuất bản cũ bị xóa, chỉ giữ 50 bản'];
 
@@ -144,7 +144,7 @@ export const CO = {
 export const BAN = [
   ['Khóa đã mua do app tự ghi', 'Khóa đã mua là các dòng owned_course của learning_records, tra được ai có khóa nào. Số tháng, hạn học còn nằm trong state và do app gửi lên.', 'Tách bảng khóa đã mua: mỗi khóa của một học viên một dòng, có ngày hết hạn, máy chủ ghi khi đơn được xác nhận hoặc khi trung tâm cấp.'],
   ['Bài nộp, đăng ký thi không nối với tài khoản', 'Hai bảng dùng cột learner_key, là mã ẩn danh app tự sinh cho từng học viên.', 'Thêm account_id như hai bảng Mentor đã có. Khách chưa đăng nhập thì để trống.'],
-  ['Người làm việc còn là tên gõ tay', 'Người xác nhận tiền, người cấp khóa là tên gõ tay. Lượt gặp chưa nối với bảng mentors bằng khóa ngoại.', 'Bảng employees đang chờ duyệt. Có rồi thì việc mới ghi được đúng nhân viên. Các cột tên gõ tay cũ giữ nguyên.'],
+  ['Người làm việc còn là tên gõ tay', 'Người xác nhận tiền, người cấp khóa là tên gõ tay. Lượt gặp chưa nối với bảng mentors bằng khóa ngoại.', 'Đã có bảng employees, việc mới ghi được đúng nhân viên. Các cột tên gõ tay cũ giữ nguyên.'],
   ['Câu hỏi không có mã cố định', 'Mỗi lần xuất bản một bài, các câu của bài được xóa rồi ghi lại nên cột id của các bảng câu đổi.', 'Cho mỗi câu một mã cố định. Cần khi muốn thống kê câu nào học viên hay sai.'],
   ['Bốn bảng chưa có cột id', 'lesson_parts, content_packs dùng khóa ghép. content_drafts lấy luôn tên làm khóa. orphan_lessons không có khóa chính.', 'Thêm id uuid cho lesson_parts. Giữ nguyên content_drafts, vì mỗi tên chỉ có một dòng. Bỏ orphan_lessons.'],
   ['Kỳ thi chỉ là chữ', 'VSTEP, APTIS, TOEIC ghi bằng chữ ở courses, exam_registrations, order_items. Gõ sai database vẫn nhận.', 'Thêm bảng kỳ thi và khai khóa ngoại.'],
