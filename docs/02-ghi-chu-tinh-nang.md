@@ -2001,4 +2001,6 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - Admin › Cỡ hiển thị: `coChu` (tắt, bật nút), `coLon`, `coRatLon` (% hai điểm khuyến nghị), `coMax` (kéo tới đâu). Chữ ở Chữ trên app: `ccT`, `ccGoc`, `ccLon`, `ccRat`, `ccMau`, `ccS`. Tour Trang chủ có thêm một bước, trợ lý bé trả lời được câu "chữ nhỏ quá" (`hd-co-chu`).
 - Dữ liệu: nhớ ở máy, dạng số % (bản ba nút lưu 1, 2: tự hiểu thành Lớn, Rất lớn) (`localStorage` `itts-co-chu`, `itts-co-chu-k` cho màn chờ), không lên tài khoản; thêm khóa trong nội dung `DISPLAY`, `UI_TEXT`, không thêm bảng, cột.
 - Vá kèm ở màn 320px: nhãn vòng tiến độ ra khỏi thẻ, hàng chọn bé của khách ra khỏi màn.
+- **Chọn phông** cùng hộp: Plus Jakarta Sans (mặc định), Nunito, Be Vietnam Pro, Andika. Đổi ngay, nhớ ở máy (`itts-phong`), không vào database. Admin › Cỡ hiển thị: `phongTron`, `phongViet`, `phongRo`; chữ: `phT`, `phGoc`, `phTron`, `phViet`, `phRo`. Mã `src/js/phong.js`, luật docs/10 mục 86.
+- Chữ thường của phông mặc định đậm thêm: nét 500 lên 560, app, admin, Cổng Mentor, web (docs/10 mục 69).
 - Mã: `src/js/co-chu.js`. Cách tính: docs/10 mục 85. Kiểm: `node scripts/co-chu-test.js`.

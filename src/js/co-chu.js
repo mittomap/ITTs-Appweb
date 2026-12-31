@@ -45,7 +45,7 @@ window.App = window.App || {};
   const chon = () => { const m = muc(), k = m / 100, L = cacDiem();
     return `<div class="cc-dau"><b>${T('ccT')}</b><output>${m}%</output></div><div class="cc-mau" aria-hidden="true"><span style="font-size:16px">${T('ccMau')}</span></div>`
       + `<div class="cc-hang"><span aria-hidden="true">A</span><div><div class="cc-keo"><input type="range" class="gl-range" data-cochu min="${nho()}" max="${lon()}" step="1" value="${m}" data-k="${k}" autocomplete="off" aria-label="${T('ccT')}" aria-valuetext="${m}%" style="--p:${x100(m)}%">${L.map(([v]) => `<i style="left:${o(v)}"></i>`).join('')}</div>`
-      + `<div class="cc-moc">${L.map(([v, t]) => { const x = x100(v); return `<button type="button" data-comoc="${v}" aria-pressed="${v === m}" class="${x <= 5 ? 'l' : x >= 95 ? 'r' : ''}" style="left:${x.toFixed(2)}%">${T(t)}</button>`; }).join('')}</div></div><span aria-hidden="true">A</span></div><small>${T('ccS')}</small>`; };
+      + `<div class="cc-moc">${L.map(([v, t]) => { const x = x100(v); return `<button type="button" data-comoc="${v}" aria-pressed="${v === m}" class="${x <= 5 ? 'l' : x >= 95 ? 'r' : ''}" style="left:${x.toFixed(2)}%">${T(t)}</button>`; }).join('')}</div></div><span aria-hidden="true">A</span></div>${A.phongHtml ? A.phongHtml() : ''}<small>${T('ccS')}</small>`; };
   /* Hộp đang mở đứng yên, giữ cỡ lúc mở (kMo): thả tay xong thanh kéo vẫn ngay dưới con trỏ để thử tiếp. Đóng rồi mở lại thì theo cỡ mới */
   let kMo = 0;
   const hopMo = () => document.querySelector('.cc-menu[open]>.cc-hop');
