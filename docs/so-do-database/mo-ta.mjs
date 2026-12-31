@@ -16,6 +16,7 @@ export const NHOM = [
   { id: 'don', ten: 'Đơn hàng và thanh toán', mo: 'Đơn mua, khóa trung tâm cấp, từng món trong đơn, từng lần thanh toán, thông báo của cổng thanh toán', bang: ['orders', 'order_items', 'payments', 'payment_events', 'referral_codes', 'referral_code_uses'] },
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['exam_registrations', 'homework'] },
   { id: 'mt', ten: 'Hỏi Mentor', mo: 'Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['mentors', 'mentor_rooms', 'mentor_sessions', 'mentor_questions', 'mentor_issues'] },
+  { id: 'tt', ten: 'Tài trợ thành viên', mo: 'Trường, câu lạc bộ, trưởng nhóm, đợt tài trợ, mã voucher', bang: ['sponsor_records', 'sponsor_codes', 'sponsor_logs'] },
   { id: 'ht', ten: 'Phản ánh, trợ lý', mo: 'Phản ánh lỗi, câu trợ lý chưa trả lời được', bang: ['content_reports', 'assistant_misses'] }
 ];
 
@@ -84,6 +85,9 @@ export const BANG = {
   mentor_questions: { ten: 'Câu hỏi nhắn cho Mentor', mo: 'Nhắn khi không có phòng nào mở.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã câu hỏi, không trùng', learner_key: 'Học viên nào, là mã ẩn danh đi theo tài khoản. Khách chưa đăng nhập thì theo máy', status: 'new chờ trả lời, ans đã trả lời, off học viên rút lại', data: 'Câu hỏi, câu trả lời, câu hỏi thêm', created_at: 'Lúc gửi', account_id: 'Của tài khoản nào, để máy chủ đếm câu hỏi thử. Trống là câu hỏi trước khi bật Đang bán thật' } },
   mentor_issues: { ten: 'Sự cố Mentor báo', mo: 'Mentor báo trung tâm khi phòng Zoom trục trặc.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã sự cố, không trùng', status: 'new mới, done đã xử lý', data: 'Loại sự cố, nội dung, phòng', created_at: 'Lúc báo' } },
 
+  sponsor_records: { ten: 'Hồ sơ tài trợ', mo: 'Đơn vị, câu lạc bộ, trưởng nhóm, phân công, đợt, cài đặt. Mỗi thứ một dòng.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', record_type: 'school đơn vị, club câu lạc bộ hoặc phòng, leader trưởng nhóm, assignment ai phụ trách câu lạc bộ nào, campaign đợt tài trợ, setting cài đặt', code: 'Mã riêng trong app, không trùng trong cùng một loại, vd van-hien', sort_order: 'Thứ tự tạo, tăng dần', name: 'Tên đơn vị, câu lạc bộ, người hoặc đợt. Phân công, cài đặt thì trống', data: 'Nội dung đầy đủ của dòng này. Mã trưởng nhóm chỉ giữ bản băm', updated_at: 'Lúc sửa gần nhất' } },
+  sponsor_codes: { ten: 'Mã voucher', mo: 'Mỗi mã một dòng, từ lúc lấy tới lúc kích hoạt, thu hồi.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã 8 ký tự, không trùng. Học viên thấy là TV-XXXX-XXXX', sort_order: 'Thứ tự tạo, tăng dần', campaign_id: 'Thuộc đợt nào (sponsor_records loại campaign)', club_id: 'Mã của câu lạc bộ nào (sponsor_records loại club)', leader_id: 'Trưởng nhóm đang giữ mã, tính vào số suất của người này (sponsor_records loại leader)', recipient_name: 'Tên người nhận. Trống là chưa ai nhận', recipient_phone: 'Số điện thoại người nhận, cũng là số đăng nhập. Trống là chưa ai nhận', duration_months: 'Được học bao nhiêu tháng', created_at: 'Lúc trưởng nhóm lấy mã', expires_at: 'Hạn kích hoạt. Trống là không hạn', activated_at: 'Lúc kích hoạt. Trống là chưa dùng', revoked_at: 'Lúc trung tâm hoặc trưởng nhóm thu hồi. Trống là còn hiệu lực', data: 'Nội dung đầy đủ: mức giảm, khóa được mở, add-on, máy đang học, tiền đã nhận', updated_at: 'Lúc sửa gần nhất' } },
+  sponsor_logs: { ten: 'Nhật ký tài trợ', mo: 'Ai làm gì, lúc nào.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', sort_order: 'Thứ tự ghi, tăng dần', action: 'Việc đã làm, vd lay-ma trưởng nhóm lấy mã, thu-hoi thu hồi, sao-luu bản trước lần đổi hàng loạt', actor: 'admin, thanh-vien, may, hoặc nhom: kèm mã trưởng nhóm', voucher_code: 'Mã voucher liên quan. Trống là việc chung', data: 'Chi tiết việc đã làm. Lần đổi hàng loạt thì kèm bản trước khi đổi ở truoc', created_at: 'Lúc làm' } },
   content_reports: { ten: 'Phản ánh lỗi nội dung', mo: 'Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã phản ánh, không trùng', status: 'new mới, doing đang sửa, pub đã xuất bản, fixed đã sửa, skip bỏ qua', data: 'Lỗi ở đâu, học viên viết gì', created_at: 'Lúc gửi' } },
   assistant_misses: { ten: 'Câu trợ lý chưa trả lời được', mo: 'Để trung tâm bổ sung Thư viện kiến thức trợ lý. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã, không trùng', question: 'Câu học viên hỏi', miss_type: 'khong chưa có câu trả lời, nguoi cần người thật, chon chưa chắc nên hỏi lại, sai trả lời chưa đúng ý', answer: 'Trợ lý đã trả lời gì', learner_type: 'Loại học viên', page: 'Đang ở trang nào', ask_count: 'Bị hỏi mấy lần', last_asked_at: 'Lần hỏi gần nhất' } },
   mentors: { ten: 'Mentor', mo: 'Tài khoản Mentor, ca trực, số lượt đã gặp. Thêm một dòng mã admin để đếm lượt do quản trị trực.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã Mentor trong app, không trùng', name: 'Tên', in_team: 'Có trong danh sách ở admin. Mentor đã xóa và dòng admin là false, chỉ còn giữ thống kê', is_active: 'Đang dùng. Tắt thì mã đăng nhập không vào được Cổng Mentor', is_trial: 'Tài khoản dùng thử', pronoun: 'Gọi là thầy hay cô', voice: 'Giọng câu gọi vào phòng: nu, nam', room_codes: 'Được trực phòng nào', shifts: 'Ca trực trong tuần', login_code_hash: 'Mã đăng nhập đã băm. Trống là chưa có mã', locked_at: 'Lúc quản trị mời ra và khóa', sort_order: 'Thứ tự trong danh sách', session_count: 'Số lượt đã gặp', total_minutes: 'Tổng số phút', daily_sessions: 'Số lượt mỗi ngày, 35 ngày gần nhất', rating_total: 'Tổng điểm đánh giá', rating_count: 'Số lần đánh giá' } },
@@ -1082,6 +1086,54 @@ text | chữ | Nội dung
 st | chữ | new mới, done đã xử lý
 doneBy | chữ | Ai xử lý
 doneAt | số, ms | Lúc xử lý xong` },
+  'sponsor_records.data': { ten: 'Một hồ sơ, mỗi loại dùng một phần các trường', cay: `
+id | chữ | Mã riêng, giống cột code
+at, from, to | số, ms hoặc chữ | Lúc tạo; lúc bắt đầu, kết thúc (0 hoặc trống là không hẹn)
+name | chữ | Tên
+on | đúng/sai | Đang mở
+t | chữ | Câu lạc bộ: thuộc đơn vị nào
+l, c | chữ | Phân công: trưởng nhóm nào, câu lạc bộ nào
+phone | chữ | Trưởng nhóm: số điện thoại
+h | chữ | Trưởng nhóm: bản băm của mã đăng nhập
+tok | chữ | Chỉ có ở trưởng nhóm của trường demo: mã đăng nhập công khai
+tokAt | số, ms | Lúc tạo mã đăng nhập
+caps | {} | Số suất được lấy, theo mã đợt
+vn, vdue | số hoặc chữ | Cũ, không dùng nữa
+demo | chữ | Thuộc trường demo nào
+ts | chữ[] | Đợt: chỉ dành cho các đơn vị này, trống là mọi nơi
+pct | số | Đợt: giảm bao nhiêu phần trăm
+cids | chữ[] | Đợt: được mở khóa nào
+pick | chữ | Đợt: one người nhận chọn một, all mở hết
+months | số | Đợt: học bao nhiêu tháng
+codeDays | số | Đợt: mã dùng được trong bao nhiêu ngày
+devs | số | Đợt: học trên mấy máy
+cap | số | Đợt: tổng số suất, 0 là không chặn
+note | chữ | Ghi chú
+add | {}[] | Đợt: add-on tặng kèm` },
+  'sponsor_codes.data': { ten: 'Một mã voucher', cay: `
+id | chữ | Mã riêng trong app
+c | chữ | 8 ký tự của mã, giống cột code
+l, o | chữ | Ai lấy mã; ai đang giữ nếu đã bàn giao
+cl, p | chữ | Câu lạc bộ, đợt
+n, ph, nt | chữ | Người nhận: tên, số điện thoại; ghi chú của trưởng nhóm
+rid | chữ | Mã lượt lấy, để bấm hai lần không ra hai mã
+at, sent, held, actAt, offAt, paidAt | số, ms | Lúc lấy, gửi, giữ chỗ, kích hoạt, thu hồi, nhận đủ tiền
+offBy | chữ | Ai thu hồi
+snap | {} | Gói của mã lúc lấy: mức giảm, khóa, số tháng, số máy, hạn, add-on
+pick, want | chữ[] hoặc chữ | Khóa đã mở; khóa định chọn
+devs | chữ[] | Máy đang học, là mã đã băm
+pk, pf | chữ hoặc số | Dấu mật khẩu của tài khoản; số lần sai
+sai | số[] | Lúc các lần gõ sai số điện thoại, trong một giờ
+acc | số | 1 là đã tạo tài khoản
+demo | số | 1 là mã của trường demo
+mau | chữ | Dấu bản mẫu của mã demo` },
+  'sponsor_logs.data': { ten: 'Một dòng nhật ký', cay: `
+luc | số, ms | Lúc làm
+ai | chữ | Ai làm
+viec | chữ | Việc gì
+dot, clb, nhom, ma | chữ | Đợt, câu lạc bộ, trưởng nhóm, mã liên quan
+ct | {} hoặc trống | Chi tiết
+truoc | {}[] | Lần đổi hàng loạt: bản trước khi đổi` },
   'content_reports.data': { ten: 'Một phản ánh', cay: `
 id | chữ | Mã phản ánh
 at | số, ms | Lúc gửi
@@ -1184,7 +1236,7 @@ export const ND = {
   CONSULT: ['Tư vấn', 'Nút và khung Hỏi tư vấn', { on: 'Bật', mode: 'zalo nhắn Zalo, form để lại số', zalo: 'Số Zalo tư vấn' }],
   ASSIST: ['Tư vấn', 'Trợ lý bé và Thư viện kiến thức trợ lý', { on: 'Bật', text: 'Các câu chữ của trợ lý', btn: 'Chữ trên nút theo từng đích', open: 'Lời khi mở trang giúp', pages: 'Cách gọi tên từng trang', next: 'Gợi ý hỏi tiếp', more: 'Cách hỏi thêm cho các câu app tự dựng: giá, chặng, cấu trúc đề', block: 'Gặp cụm từ này trong câu hỏi thì chuyển tư vấn viên', chipsGuest: 'Câu gợi ý cho khách', chipsNew: 'Câu gợi ý cho người chưa mua', chipsOwn: 'Câu gợi ý cho người đã mua', chipsAt: 'Câu gợi ý theo trang', chipsExam: 'Câu gợi ý khi đang làm đề', faq: 'Câu hỏi và trả lời', id: 'Mã', g: 'Nhóm', q: 'Câu hỏi', k: 'Các cách hỏi khác', a: 'Câu trả lời', go: 'Nút dẫn tới đâu', human: '1 là mời gặp người thật', exam: 'Hiện app chưa dùng', my: 'Lấy số liệu riêng của học viên' }],
   CONTACT: ['Tư vấn', 'Thông tin liên hệ', { techWho: 'Người hỗ trợ kỹ thuật', company: 'Tên công ty', brand: 'Tên thương hiệu', hotline: 'Hotline', zalo: 'Zalo', hours: 'Giờ nhân viên xác nhận đơn, hiện ở đơn đang chờ', email: 'Email', website: 'Website', facebook: 'Fanpage IELTS The Tutors', facebook2: 'Fanpage The Tutors Education', branches: 'Các cơ sở' }],
-  AFI: ['Tư vấn', 'Tài trợ thành viên câu lạc bộ', { on: 'Bật', demo: 'Cho dùng mã thử', oMa: 'Hiện dòng Có mã giới thiệu ở hộp Tạo tài khoản', web: 'Địa chỉ web quản lý mã', text: 'Các câu chữ' }],
+  AFI: ['Tư vấn', 'Tài trợ thành viên câu lạc bộ', { on: 'Bật', demo: 'Cho dùng mã thử', oMa: 'Hiện dòng Có mã giới thiệu ở hộp Tạo tài khoản', goc: 'Địa chỉ in trên voucher, QR; trống thì dùng địa chỉ app', text: 'Các câu chữ' }],
   HOMEWORK: ['Mentor, bài giao, đăng ký thi', 'Tài liệu, bài thầy giao', { on: 'Bật', max: 'Điểm tối đa', text: 'Các câu chữ' }],
   MENTOR_ROOM: ['Mentor, bài giao, đăng ký thi', 'Phòng Hỏi Mentor', { on: 'Bật', slots: 'Khung giờ trực', name: 'Tên', from: 'Từ giờ', to: 'Tới giờ', days: 'Các thứ trực, 0 là Chủ nhật. Trống là trực mọi ngày', rooms: 'Các phòng', id: 'Mã phòng', img: 'Ảnh Mentor khi tắt camera', api: 'Địa chỉ máy chủ, dùng chung cho Hỏi Mentor, đơn, tài khoản. Gõ demo là chạy thử', zoomVer: 'Phiên bản Zoom', zoomW: 'Khung video rộng tối đa', zoomTrim: 'Ẩn bớt nút của Zoom', hvVoice: 'Giọng câu gọi học viên: nu, nam', autoAV: 'Tự bật tắt mic, camera', turnMins: 'Mỗi lượt mấy phút', lastMins: 'Ngừng nhận trước giờ đóng mấy phút', warnMins: 'Báo sắp hết lượt trước mấy phút', callSecs: 'Mỗi lần gọi chờ mấy giây', ringSecs: 'Chuông nhắc mỗi mấy giây', endWarnMins: 'Báo sắp hết giờ trực trước mấy phút', idleEndMins: 'Rảnh mấy phút thì tự kết thúc ca', breakSecs: 'Tạm nghỉ giữa lượt mấy giây', maxCalls: 'Gọi tối đa mấy lần', maxQueue: 'Hàng chờ tối đa mấy người', turnSound: 'File tiếng tới lượt. Trống thì dùng file có sẵn', lastSound: 'File tiếng lần gọi cuối', callSound: 'File tiếng gọi Mentor', histPer: 'Lịch sử mỗi trang mấy dòng', freeAsks: 'Mấy câu hỏi thử miễn phí', validMonths: 'Ngày Mentor dùng trong mấy tháng', autoNext: 'Tự mời người kế tiếp', rateLabels: 'Tên 5 mức đánh giá', noteTags: 'Nhãn ghi chú nhanh', noteTpl: 'Mẫu lời dặn', docLib: 'Thư viện tài liệu', t: 'Tên tài liệu', u: 'Link', issueKinds: 'Loại sự cố', portalUrl: 'Địa chỉ Cổng Mentor', team: 'Danh sách Mentor gợi ý', speak: 'Phát câu báo ghi âm', autoKick: 'Tự mời người lạ ra khỏi Zoom', autoAdmit: 'Tự cho học viên tới lượt vào', askSkill: 'Hỏi kỹ năng khi xếp hàng', skills: 'Các kỹ năng', intro: 'Lời giới thiệu', offText: 'Lời khi chưa có phòng', text: 'Các câu chữ' }],
   EXAM_CENTERS: ['Mentor, bài giao, đăng ký thi', 'Các nơi tổ chức thi, chỉ nhân viên tra ở admin, học viên không thấy', { id: 'Mã', exam: 'Kỳ thi', name: 'Tên', city: 'Thành phố', addr: 'Địa chỉ', fee: 'Lệ phí, đồng. 0 là theo thông báo của nơi thi', tests: 'Các bài thi', deadline: 'Hạn nộp hồ sơ', docs: 'Giấy tờ cần', note: 'Ghi chú', src: 'Link nguồn', srcName: 'Tên nguồn', updated: 'Ngày cập nhật' }],
@@ -1194,7 +1246,7 @@ export const ND = {
   MODULES: ['Từ vựng, module', 'Sáu module học thêm, mở hết cho mọi người', { id: 'Mã', name: 'Tên', unit: 'Gọi một bài là gì, vd topic. Trống là bài', href: 'Địa chỉ', price: 'Giá cũ, đồng. Từ 30/12/2026 không bán riêng, app không đọc', trial: 'Số bài học thử cũ, app không đọc', menu: 'Có mục riêng dưới Module khác ở menu trái', desc: 'Mô tả', tips: 'Các ý giới thiệu cũ, app không đọc', color: 'Màu', tint: 'Màu nền' }],
   PIC_SETS: ['Từ vựng, module', 'Bài Nhìn tranh gõ từ', { id: 'Mã', name: 'Tên', words: 'Mỗi từ: hình, từ tiếng Anh, nghĩa Việt' }], SHADOW: ['Từ vựng, module', 'Bài Shadowing', { id: 'Mã', name: 'Tên', lv: 'Mức', s: 'Các câu' }], PHRASES: ['Từ vựng, module', 'Câu mẫu Writing', { id: 'Mã', name: 'Nhóm', use: 'Dùng ở đâu', p: 'Mỗi câu: câu tiếng Anh, nghĩa Việt, sắc thái' }], CHEP: ['Từ vựng, module', 'Bài nghe chép chính tả', { id: 'Mã', title: 'Tên', nhom: 'talk giao tiếp, story câu chuyện', canh: 'Tình huống', img: 'Ảnh bìa', src: 'olms nếu lấy từ OLMS', s: 'Mỗi câu: câu tiếng Anh, file nghe, bản dịch, từ mới' }], COPY_EXTRA: ['Từ vựng, module', 'Đoạn thêm cho Luyện gõ', { lv: 'Độ dài', title: 'Tên', text: 'Đoạn văn' }],
   BUDDIES: ['Bé, hướng dẫn, chữ', 'Ba bé đồng hành', { name: 'Tên', style: 'Tính cách', color: 'Màu', tint: 'Màu nền', accent: 'Màu nhấn', desc: 'Mô tả', pitch: 'Lời mời chọn', lines: 'Lời nói theo tình huống' }], BUBBLES: ['Bé, hướng dẫn, chữ', 'Lời bé nói theo ngữ cảnh'],
-  TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trên app', { page: 'Trang', at: 'Chỉ vào đâu', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', on: 'Bật' }], ADMIN_TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trong admin', { page: 'Trang', at: 'Chỉ vào đâu', sel: 'Phần tử trên trang', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', on: 'Bật' }], MENTOR_TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trong Cổng Mentor', { page: 'Trang', at: 'Chỉ vào đâu', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', on: 'Bật' }],
+  TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trên app', { page: 'Trang', at: 'Chỉ vào đâu', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', on: 'Bật' }], ADMIN_TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trong admin', { page: 'Trang', at: 'Chỉ vào đâu', sel: 'Phần tử trên trang', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', srv: 'Chỗ chỉ chỉ có khi đăng nhập máy chủ', on: 'Bật' }], MENTOR_TOUR: ['Bé, hướng dẫn, chữ', 'Hướng dẫn trong Cổng Mentor', { page: 'Trang', at: 'Chỉ vào đâu', title: 'Tiêu đề', text: 'Lời', mood: 'Nét mặt bé', on: 'Bật' }],
   ADMIN_GUIDES: ['Bé, hướng dẫn, chữ', 'Bài hướng dẫn trong admin', { group: 'Nhóm', title: 'Tiêu đề', when: 'Khi nào dùng', steps: 'Các bước', open: 'Mở trang nào', tour: 'Hướng dẫn kèm', on: 'Bật' }],
   HINTS: ['Bé, hướng dẫn, chữ', 'Mẹo cách làm từng dạng câu', { id: 'Mã', name: 'Tên', text: 'Lời', on: 'Bật' }], DIFFS: ['Bé, hướng dẫn, chữ', 'Tên 3 mức độ khó: mã, tên'], REPORT_REASONS: ['Bé, hướng dẫn, chữ', 'Lý do phản ánh lỗi. Mục cuối là Khác, cho gõ lời riêng'],
   UI_TEXT: ['Bé, hướng dẫn, chữ', 'Mọi câu chữ khác trên giao diện'], UI_EDITS: ['Bé, hướng dẫn, chữ', 'Chỗ sửa trực tiếp trên app', { text: 'Chữ đã sửa', img: 'Ảnh đã thay' }]

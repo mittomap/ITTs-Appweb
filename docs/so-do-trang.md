@@ -21,6 +21,7 @@
 | Học cùng Mentor | `/hoc-cung-mentor/` | Khách chưa đăng nhập | Giới thiệu và giá Mentor. Đã đăng nhập thì mở cửa sổ chọn gói |
 | Giáo viên 1-1 | `/giao-vien-1-1/` | Khách chưa đăng nhập | Giới thiệu và giá Giáo viên 1-1. Đã đăng nhập thì mở cửa sổ chọn gói |
 | Thành viên đặc biệt | `/thanh-vien-dac-biet/` | Mọi người | Mở khóa bằng mã tài trợ (afi) |
+| Trang trưởng nhóm | `/thanh-vien-dac-biet/truong-nhom/` | Trưởng nhóm có mã TN- | Trưởng nhóm lấy mã tài trợ để phát cho thành viên (afi) |
 | Câu hỏi mẫu | `/cau-mau/` | Mọi người | Một câu trong bài học để xem thử cách làm |
 
 ### Học bài
@@ -90,7 +91,7 @@ Trang khóa đang có: `vstep`, `aptis`, `vstep-a2`, `vstep-a2ft`, `vstep-b1`, `
 | Việc cần xử lý | Đơn chuyển khoản `/admin/orders/`<br>Yêu cầu tư vấn `/admin/consults/`<br>Bài học viên nộp (Bài nộp, Chữ & thang điểm) `/admin/baitap/`<br>Phản ánh của học viên `/admin/reports/`<br>Đăng ký thi `/admin/examregs/`<br>Sự cố Mentor báo `/admin/mtiss/`<br>Câu học viên hay vấp `/admin/pace/` |
 | Nội dung học | Khóa học `/admin/courses/`<br>Luyện tập `/admin/soan/luyen-tap/`<br>Thi thử `/admin/soan/thi-thu/`<br>Kho bài tập `/admin/kho/`<br>Module `/admin/modhub/`<br>Dạng câu hỏi `/admin/QTYPES/` |
 | Kỳ thi | Thông tin kỳ thi `/admin/examinfo/`<br>Đơn đăng ký thi `/admin/EXAM_REG/`<br>Đơn vị tổ chức thi `/admin/EXAM_CENTERS/` |
-| Bán hàng | Bảng giá (Gói khóa học, Mentor, Mentor 1-1, Giáo viên 1-1) `/admin/APP_PLANS/`<br>Chiến dịch ưu đãi `/admin/CAMPS/`<br>Early bird `/admin/EARLY/`<br>Mã giới thiệu `/admin/PROMOS/`<br>Tài trợ thành viên `/admin/AFI/`<br>Trang chọn lộ trình `/admin/GOAL/`<br>Hỏi tư vấn trước `/admin/CONSULT/`<br>Thanh toán `/admin/PAYMENT/` |
+| Bán hàng | Bảng giá (Gói khóa học, Mentor, Mentor 1-1, Giáo viên 1-1) `/admin/APP_PLANS/`<br>Chiến dịch ưu đãi `/admin/CAMPS/`<br>Early bird `/admin/EARLY/`<br>Mã giới thiệu `/admin/PROMOS/`<br>Tài trợ thành viên (Câu lạc bộ, phòng, Trưởng nhóm, Đợt tài trợ, Mã đã phát, Mã giới thiệu, Cài đặt, Chữ trên trang) `/admin/taitro/`<br>Trang chọn lộ trình `/admin/GOAL/`<br>Hỏi tư vấn trước `/admin/CONSULT/`<br>Thanh toán `/admin/PAYMENT/` |
 | Mentor | Mentor (Đang trực, Tài khoản, Khung giờ & phòng) `/admin/mentorq/` |
 | Trải nghiệm học viên | Thư viện kiến thức trợ lý (Câu trả lời, Chưa trả lời được, Chữ & gợi ý) `/admin/assist/`<br>Bạn đồng hành `/admin/BUDDIES/`<br>Lời nhắn theo ngữ cảnh `/admin/BUBBLES/`<br>Danh hiệu (Sưu tầm, Cuối phần) `/admin/COURSE_TITLES/`<br>Chữ trên app (Theo trang, Đã sửa trực tiếp trên app) `/admin/uitext/` |
 | Hướng dẫn học viên | Tour học viên (Học viên, Cổng Mentor, Trang quản trị) `/admin/TOUR/`<br>Mẹo lần đầu `/admin/HINTS/` |
