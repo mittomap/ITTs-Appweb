@@ -12,9 +12,9 @@ Anh chốt 22/12/2026 ("làm việc logic đứng đầu em") sau hai lỗi: th�
 Thử thêm khi làm luồng: đổi lựa chọn giữa chừng, tải lại trang, bấm Back, đổi kỳ thi. Bài kiểm tự động: `scripts/logic-test.js` (8 loại học viên, admin, Cổng Mentor; smoke-test tự gọi). Tìm ra lỗi logic mới thì thêm một dòng kiểm vào đó.
 
 ## 1. Cỡ thật trên màn mới là thứ cần giữ
-Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 90% trên máy tính) × zoom của trình duyệt.
+Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hiển thị, mặc định 100%, trước 31/12/2026 là 90% trên máy tính) × zoom của trình duyệt.
 
-| Loại chữ | Cỡ trong CSS | Cỡ thật trên máy tính (90%) |
+| Loại chữ | Cỡ trong CSS | Cỡ thật ít nhất khi kéo chữ xuống 90% |
 |---|---|---|
 | Chữ đọc chính (đoạn văn, câu hỏi, đáp án) | từ 14px, thường 15–16px | từ 12,6px |
 | Chữ phụ (nhãn, chú thích, số đếm trong nút) | **từ 12px**, không dùng 10–11,5px | từ 10,8px |
@@ -23,8 +23,8 @@ Cỡ thật = cỡ trong CSS × cỡ hiển thị của trang (admin › Cỡ hi
 Công cụ dò (`scripts/float-audit.js`) báo **CHỮ NHỎ** khi cỡ thật dưới 11px. Đợt 16/12 đã nâng 34 chỗ ở app, 8 chỗ ở web và 2 chỗ ở admin lên 12px.
 
 ## 2. Tự điều chỉnh theo zoom trình duyệt
-- Trang chỉ thu 90% trên màn từ 1024px; màn rộng hơn laptop thì phóng dần lên cho đầy (mục 63). Điện thoại và máy tính bảng dọc giữ 100%.
-- **Người dùng đã tự thu nhỏ trình duyệt (Ctrl/Cmd −) thì trang bớt phần thu của mình**, để cỡ thật không nhỏ hơn mức đặt trong admin. Ví dụ trình duyệt 90% thì trang về 100%; trình duyệt 80% hoặc nhỏ hơn thì trang cũng chỉ về 100%, không phóng to thêm để chống lại lựa chọn của người dùng. (Từ 28/12/2026 cửa sổ rộng thì app, trang quản trị, Cổng Mentor phóng tiếp cho đầy màn theo ý anh: mục 63.) Trình duyệt 100% hoặc phóng to thì giữ 90% như cũ.
+- Máy nào cũng hiện 100% (anh duyệt 31/12/2026, vì đội ngũ thấy chữ nhỏ; trước đó máy tính thu 90%). Màn rộng hơn laptop thì phóng dần lên cho đầy (mục 63). Ô Cỡ hiển thị trong admin vẫn thu lại được, khi đó áp dụng dòng dưới.
+- **Người dùng đã tự thu nhỏ trình duyệt (Ctrl/Cmd −) thì trang bớt phần thu của mình**, để cỡ thật không nhỏ hơn mức đặt trong admin. Ví dụ trình duyệt 90% thì trang về 100%; trình duyệt 80% hoặc nhỏ hơn thì trang cũng chỉ về 100%, không phóng to thêm để chống lại lựa chọn của người dùng. (Từ 28/12/2026 cửa sổ rộng thì app, trang quản trị, Cổng Mentor phóng tiếp cho đầy màn theo ý anh: mục 63.) Trình duyệt 100% hoặc phóng to thì giữ mức đặt trong admin.
 - Đổi zoom giữa chừng thì trang tự tính lại (nghe sự kiện resize).
 - Cách dò: tỉ số `outerWidth / innerWidth` (khi thu nhỏ, bề ngang trang tính theo px CSS lớn hơn cửa sổ). Cách này không dựa vào `devicePixelRatio`, nên không bị lẫn giữa màn retina và màn thường. Chrome, Edge, Cốc Cốc và Safari đều báo 2 số này theo cách đó. Đợt 16/12 mới thử bằng mô phỏng các mức 67/80/90/100/110% trên Chromium, chưa thử trên máy Mac và Windows thật.
 - Giới hạn: Firefox báo cả 2 số theo cùng một đơn vị nên không dò được; ở đó trang giữ cỡ như cài đặt. Khi mở DevTools dính cạnh cửa sổ, cách dò có thể lệch một chút.
@@ -641,7 +641,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **"Làm gọn" là thu nhỏ cỡ, không cắt nội dung** (anh, 23/12/2026: "làm gọn chứ đâu phải thay đổi cả thiết kế"): giữ đủ thành phần và cách trình bày, chỉ giảm chữ, ô, khoảng cách. Muốn bỏ hay gộp thành phần thì hỏi anh trước. Phần dài thì thu vào ô "+N", bấm là trượt mở ngay tại chỗ, có nút Thu gọn, không đẩy sang trang khác. Thông tin khi rê chuột dùng khung `.rd-tip`, không dùng `title` của trình duyệt. Ô nhỏ hơn 44px thì nới vùng chạm bằng `::after`.
 - **Khung mà phải chọn mới đi tiếp thì không cho đóng khi chưa chọn** (23/12/2026, anh: "cái khung đó a có thể tắt đi khi chưa chọn à"): dùng `A.dialog({ must: true })`, không tích sẵn, nút chính khóa tới khi có lựa chọn, che dữ liệu cũ phía sau, luôn có một lối ra nhỏ (vd Đăng xuất). Tên kỳ thi trong khung dùng đúng màu kỳ thi, không nhận màu chữ của thành phần trùng tên class.
 - **Khối dẫn sang việc khác chỉ cần một dòng** (tên và nút) khi việc chính của trang nằm ngay dưới.
-- **Khung nổi đặt theo số đo màn hình** (`getBoundingClientRect`) phải chia cho `A.zf()`: app thu 90% trên máy tính, quên chia là khung lệch sang ô bên cạnh.
+- **Khung nổi đặt theo số đo màn hình** (`getBoundingClientRect`) phải chia cho `A.zf()`: trang có thể đang phóng hoặc thu, quên chia là khung lệch sang ô bên cạnh.
 
 ## 55. Ảnh thu nhỏ của màn app phải có khung và tiêu điểm (23/12/2026, anh: "thiếu khung nên nhìn hơi luộm thuộm, hoặc tiêu điểm của ảnh chưa chuẩn")
 
@@ -711,7 +711,7 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 
 ## 63. Màn hình rộng: phóng cả app cho đầy, hai lề bằng nhau (28/12/2026, anh gửi ảnh trang Thi thử: "quá trống trải", rồi ảnh trang khóa: "scale chuẩn thì nên đầy đặn thế này")
 
-- **Phóng cả giao diện theo cửa sổ**, không chỉ nới khối nội dung: chữ, thẻ, nút, menu lớn cùng tỉ lệ, màn nào cũng đầy như trên laptop. Chuẩn là 1680 × 860 px trang; cửa sổ nhỏ hơn thì giữ cỡ đặt trong admin (90%). `A.rongZoom`, `A.applyUiZoom` trong `src/js/util.js`.
+- **Phóng cả giao diện theo cửa sổ**, không chỉ nới khối nội dung: chữ, thẻ, nút, menu lớn cùng tỉ lệ, màn nào cũng đầy như trên laptop. Chuẩn là 1680 × 860 px trang; cửa sổ nhỏ hơn thì giữ cỡ đặt trong admin (100%). Màn 1920 không đổi so với lúc cỡ sẵn còn là 90%, chỉ laptop thấy chữ to lên. `A.rongZoom`, `A.applyUiZoom` trong `src/js/util.js`.
 - **Hai lề bằng nhau, vừa đủ cho bé nổi** (96px trang, từ cửa sổ 1360px): bé không đè lên viền thẻ, nội dung không lệch về phía menu ("vẫn cần cân đối"). Thanh trên thẳng mép nội dung. Cửa sổ 760 đến 1359px không đủ chỗ cho lề đó: bé nhỏ 44px, áp sát mép phải như trên điện thoại, lề 52px (máy tính bảng dưới 1024px: bé 36px, lề 40px).
 - Trình duyệt thu nhỏ thì app vẫn đầy; phóng to (Ctrl/Cmd +) thì chữ to lên thật.
 - Trang mới dùng `.content`, lưới `.g-auto`; không đặt bề rộng riêng cho cả trang. Khối theo chiều cao màn thì dựa vào `html[data-cao]` (cộng dồn `vua thap lun het`, viết `[data-cao~=thap]`; menu và thẻ Tiếp tục học gọn dần, trang dưới 785px mới ẩn thẻ), không dùng `@media (max-height)` vì trang đã phóng.
@@ -798,17 +798,17 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 
 - App, admin, Cổng Mentor, hợp đồng in, tài liệu PDF của bài TOEIC dùng một phông. Không ghi tên phông ở từng khối: mọi thứ kế thừa từ `body` trong `src/css/app.css`. Phông tải ở hai chỗ, đổi thì đổi cả hai: `scripts/khung.js` (bản tĩnh), `next/thanh-phan/goi.tsx` (bản Next).
 - Phông này có dấu cách rất hẹp (.17em, phông cũ .28em) nên `*` trong `app.css` nới `word-spacing:.07em`. Không gỡ, chữ tiếng Việt sẽ dính nhau.
-- Chỉ tải nét 500, 700, 800. Chỗ ghi 400 trình duyệt tự lấy nét 500, chỗ ghi 600 lấy nét 700, cố ý: cùng con số, nét của phông này mảnh hơn phông cũ 20 đến 27%, chữ nhỏ thì mờ, tiêu đề và nút thì chìm. Trong mã vẫn ghi 400, 500, 600, 700 như thường; không thêm 400, 600 vào link tải phông.
+- Chỉ tải nét 560, 700, 800 (31/12/2026, Team academic: "font mặc định này a cảm giác hơi mỏng, e cần tăng weight lên 1 xíu, đừng tăng nhiều quá, dễ thành bold"; trước là 500). 560 vẫn khác rõ với 700, chữ chỉ rộng thêm khoảng 0,7%. Chỗ ghi 400, 500 trình duyệt tự lấy nét 560, chỗ ghi 600 lấy nét 700, cố ý: cùng con số, nét của phông này mảnh hơn phông cũ 20 đến 27%, chữ nhỏ thì mờ, tiêu đề và nút thì chìm. Trong mã vẫn ghi 400, 500, 600, 700 như thường; không thêm 400, 500, 600 vào link tải phông.
 - Vẽ chữ bằng canvas (ảnh danh hiệu, video bé giảng) không theo CSS: chờ `document.fonts.load` rồi đặt `wordSpacing = '.07em'`.
-- Số 1 của phông không có chân, đứng cạnh chữ (A1, B1) trông gần giống chữ l. Phông không có kiểu số khác; muốn đổi thì phải ghép số của phông khác, việc này để anh quyết.
+- Số 1 của phông không có chân, đứng cạnh chữ (A1, B1) trông gần giống chữ l. Phông không có kiểu số khác. Ai thấy khó đọc thì tự chọn phông Andika trong hộp Cỡ chữ (mục 86).
 - Phông không có ký hiệu phiên âm (ɪ, ʃ, ˈ...), máy tự lấy phông của máy cho phần này, như phông cũ.
-- `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông có nét 400, 600, hoặc mất phần nới dấu cách.
+- `scripts/lop-chung-test.js` báo lỗi nếu tên phông cũ quay lại, link tải phông khác bộ nét 560, 700, 800, hoặc mất phần nới dấu cách.
 - Video bé giảng bài TOEIC trong `assets/toeic/be-*.mp4` quay trước ngày này nên chữ trên bảng còn phông cũ; dựng lại bằng `scripts/be-giang/dung.js` thì ra phông mới.
 
 ## 70. Màn làm đề (Thi thử, Luyện tập) chung một khung với màn bài học (30/12/2026, anh chê màn cũ: "hơi đơn điệu và bố cục cũng chưa đúng với ngôn ngữ thiết kế của app", "tương tự cho luyện tập"; duyệt bản mẫu cùng ngày)
 
 - **Khung** (`KhungDe`, `next/man/nen/khung-de.tsx`): cột trái, thanh số câu (mục 26, 42), một thẻ gồm hai cột và chân thẻ. Thanh số câu và thẻ chung hai mép.
-- **Cột trái** chỉ có từ 1100px. Thi thử: các kỹ năng (đã nộp có dấu tích, chưa tới có ổ khóa), kỹ năng đang thi mở ra các phần kèm tiến độ. Luyện tập: kỹ năng của kỳ thi, danh sách bài cùng kỹ năng, điểm cao nhất. Có cột trái thì ẩn dãy kỹ năng và hàng phần ở trên, không nói hai lần.
+- **Cột trái** chỉ có từ 1220px (cỡ sẵn 100% thì 1100px không đủ ba cột). Thi thử: các kỹ năng (đã nộp có dấu tích, chưa tới có ổ khóa), kỹ năng đang thi mở ra các phần kèm tiến độ. Luyện tập: kỹ năng của kỳ thi, danh sách bài cùng kỹ năng, điểm cao nhất. Có cột trái thì ẩn dãy kỹ năng và hàng phần ở trên, không nói hai lần.
 - **Bên trái là thứ để nhìn, bên phải là thứ để làm:** bài đọc, bảng nghe, đề viết, câu hỏi nói đứng yên bên trái; câu hỏi, ô viết, đồng hồ và nút thu bên phải. Phần chỉ có câu hỏi (Core) thì một cột.
 - **Một bảng nghe cho cả phần**, tự đổi sang đoạn của câu đang đọc; đang phát thì giữ đoạn đang phát. Không đặt máy phát trong từng câu khi đang làm. Xem lại sau khi nộp thì nghe lại, lời thoại nằm ngay trên câu.
 - **Các câu của một phần nằm chung một khung**, cách nhau bằng một nét, không mỗi câu một thẻ nổi.
@@ -952,10 +952,24 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 ## 85. Nút Cỡ chữ: phóng cả giao diện, bố cục tự về kiểu màn nhỏ hơn (31/12/2026, Team academic: "chữ của app hơi nhỏ, thêm tính năng tăng size trên navbar, tính toán để không vỡ cấu trúc app")
 
-- Ba mức Vừa, Lớn (112%), Rất lớn (125%). Phóng chữ, nút, khối cùng tỉ lệ; không tăng riêng `font-size`, vì chữ lớn trong khung cũ là tràn.
+- **Thanh kéo từng 1%, từ 90% (điện thoại từ 100%) tới 140%** (31/12/2026, Team academic: "thanh kéo để người dùng tự điều chỉnh, tính toán bố cục thật hợp lý, để điểm reset hoặc các điểm khuyến nghị"; bản đầu là ba nút). Dùng thanh kéo hồng `.gl-range` có sẵn. Ba điểm bấm được: Mặc định (100%), Lớn (112%), Rất lớn (125%); kéo lệch 1% thì hút vào điểm.
+- **Đang kéo thì trang đứng yên**, chỉ chữ mẫu trong hộp lớn dần; thả tay mới đổi cả trang. Đổi ngay lúc kéo thì thanh chạy khỏi con trỏ. Đổi xong hộp vẫn đứng yên, giữ cỡ lúc mở, để kéo thử tiếp. Bấm phím mũi tên: từng 1%, ngừng bấm một nhịp mới đổi.
+- Máy tính: thanh dừng trước mức làm menu trái chỉ còn biểu tượng (màn 1366 là 133%), nhưng luôn tới được điểm Rất lớn.
+- Người dùng dừng ở mức nào cũng được nên bài kiểm kéo qua mọi mức cách nhau 2% ở sáu cỡ màn, không chỉ soi ba điểm khuyến nghị. Chỗ hay vỡ là ngay trước khi trang đổi sang bố cục hẹp.
+- Phóng chữ, nút, khối cùng tỉ lệ; không tăng riêng `font-size`, vì chữ lớn trong khung cũ là tràn.
 - **Mốc `@media` nhân theo cỡ đã chọn** (`A.coMedia`, `src/js/co-chu.js`): laptop 1366 chọn 125% thì bày như cửa sổ 1093, là kiểu app vốn có. CSS mới viết `@media` px như thường, không phải làm gì thêm.
 - **Mã JS hỏi bề rộng màn để chọn bố cục thì dùng `A.khopMan('(max-width:700px)')`, `A.rongMan()`**, không dùng `matchMedia`, `innerWidth`: hai cái đó không biết cỡ chữ đã chọn. Đo vị trí thì vẫn `innerWidth` và `A.zf()` như mục 63.
 - Khối dùng `100vw`, `100vh` thì viết `calc(100vw * var(--vf,1))`.
-- Điện thoại dừng ở mức trang còn rộng 320px: máy 390 tới 121%, máy 375 tới 117%, máy 360 tới 112% (hai máy này chỉ còn hai mức), máy 320 không có nút. Bản 320px của app phải luôn đúng, vì người chọn chữ lớn trên điện thoại thấy đúng bản đó.
-- Chọn là đổi ngay, vẫn ở đoạn đang đọc, bài đang làm giữ nguyên. Nhớ theo máy, không theo tài khoản: máy tính và điện thoại cần cỡ khác nhau.
+- Điện thoại dừng ở mức trang còn rộng 320px: máy 390 tới 121%, máy 375 tới 117%, máy 360 tới 112%, thanh kéo dừng ở đó; máy 320 không có nút. Bản 320px của app phải luôn đúng, vì người chọn chữ lớn trên điện thoại thấy đúng bản đó.
+- Thả tay là đổi ngay, vẫn ở đoạn đang đọc, bài đang làm giữ nguyên. Nhớ theo máy, không theo tài khoản: máy tính và điện thoại cần cỡ khác nhau.
+- **Màn phải vừa một khung (mục 71) thu riêng phần thân, không thu cả trang:** `--vk` (`A.applyUiZoom`) giữ thân trang khách và Tư vấn lộ trình ở cỡ cũ khi cỡ sẵn là 100%; `--vs` thu nhẹ menu trái khi chỉ thiếu một chút là đủ chỗ cho thẻ Tiếp tục học. Người dùng tự kéo lớn thì mọi thứ cùng lớn, trang được phép cuộn. Màn chờ (`scripts/trang-goi.js`) dùng cùng công thức, sửa thì sửa cả hai.
 - Kiểm: `scripts/co-chu-test.js`.
+- **Nút hiện ra giữa chừng không được làm thanh trên xuống hàng.** Thanh đầu bài học luôn một hàng, tên bài dài thì rút gọn; màn dưới 1440 ẩn chữ "Xong x/y phần" (còn vòng %). Lỗi thật 31/12: câu sai đầu tiên làm hiện nút Câu sai, cả trang tụt 60px đúng lúc xem lời giải. Thanh trang khách khi có nút giỏ (mở bán) thì ẩn nút fanpage. Kiểm: `bam-test.js`, `smoke-test.js`.
+
+## 86. Người học tự chọn phông, phông mặc định giữ nguyên (31/12/2026, Team academic: "sẵn cho chọn font chữ luôn, chọn những font nổi bật và hỗ trợ tiếng việt chuẩn làm chung cái này")
+
+- Nằm trong hộp Cỡ chữ (`src/js/phong.js`). **Mặc định vẫn là Plus Jakarta Sans** (mục 69, anh xác nhận 31/12); ai tự chọn thì chỉ máy đó thấy phông khác. Trang quản trị, Cổng Mentor, web, hợp đồng, ảnh danh hiệu luôn dùng phông mặc định.
+- Ba phông thêm, đều miễn phí (giấy phép OFL), có đủ dấu tiếng Việt: **Nunito** (tròn, mềm), **Be Vietnam Pro** (người Việt vẽ, dấu cân), **Andika** (SIL làm cho người mới học đọc: I, l, 1 khác hẳn nhau). Không quá ba phông thêm: nhiều hơn thì người học phân vân, mỗi phông lại phải soi bố cục.
+- Đã loại: Lato, Figtree, DM Sans, Poppins, Outfit, Rubik, Atkinson Hyperlegible Next vì bản Google Fonts không có bộ chữ tiếng Việt; Lexend vì anh vừa đổi khỏi phông này.
+- Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
+- CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.

@@ -22,7 +22,7 @@
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 /* --vf: bù cho vh/vw khi thu cỡ hiển thị bằng zoom (A.applyUiZoom trong util.js); 1 khi không thu */
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default}
 a{color:var(--ac)}
@@ -2147,8 +2147,8 @@ html.tour-lock,html.tour-lock body{overscroll-behavior:none}
 /* Bài Mentor giao ở đầu Luyện tập; bảng Điểm mạnh, yếu ở Tiến độ: dòng dạng câu không bao giờ tràn, chưa đủ câu thì không hiện % */
 .mhw .mhw-l{margin-top:10px}
 .mhw-msg svg{flex:none;margin-top:2px;color:var(--mute)}
-.wk-row{grid-template-columns:minmax(0,1.7fr) minmax(40px,.8fr) 40px}
-.wk-row>span:first-child{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.wk-row{grid-template-columns:minmax(0,1.9fr) minmax(32px,.7fr) 40px}
+.wk-row>span:first-child{min-width:0;white-space:normal;overflow-wrap:break-word}
 .wk-row small{white-space:normal}
 .wk-row>.wk-bar{white-space:normal}
 .weak{min-width:0}
@@ -3049,7 +3049,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .ws-books{max-width:100%}@media (max-width:480px){.ws-books{display:flex;align-self:stretch}.ws-books a{flex:1;text-align:center;padding:8px 6px}}
 /* Tab kho đề ở trang Luyện tập (LuyenTap.tsx, 27/12/2026): .sh-seg cỡ lớn hơn vì là tab của cả trang; điện thoại chia đều, số đề xuống dòng dưới */
 /* Hàng tab đứng yên dưới thanh đầu trang khi trượt (anh 28/12/2026: "treo là cố định khi trượt"). Nền phủ kín bề ngang, dưới có dải mờ để thẻ không bị cắt ngang; 64px = thanh đầu trang (65 đến 67px), phần dư nằm dưới thanh đó; bóng 12px phía trên che khe hở */
-.pr-khod{position:sticky;top:64px;z-index:4;display:flex;margin:-8px -16px;padding:8px 16px;--nk:var(--bg);background:var(--nk);box-shadow:0 -12px 0 var(--nk)}.shell:has(.g-top) .pr-khod{--nk:var(--card);top:68px} /* khung khách nền trắng, thanh đầu trang 69px, điện thoại 57px */
+.pr-khod{position:sticky;top:64px;z-index:4;display:flex;margin:-8px -16px;padding:8px 16px;--nk:var(--bg);background:var(--nk);box-shadow:0 -12px 0 var(--nk)}.shell:has(.g-top) .pr-khod{--nk:var(--card);top:calc(68px / var(--vk,1))} /* khung khách nền trắng, thanh đầu trang 69px, điện thoại 57px */
 @media (max-width:759px){.shell:has(.g-top) .pr-khod{top:56px}}
 .pr-khod::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(to bottom,var(--nk),transparent);pointer-events:none}
 .pr-khod~* :is(a,button,input,summary,[tabindex]){scroll-margin-top:136px} /* đi bằng phím Tab: nút không nằm khuất dưới hàng tab */
@@ -3144,7 +3144,7 @@ a.ws-chip{text-decoration:none}
 @media (min-width:760px){.shell:not(:has(.g-top)) .gx-bleed{margin-inline:0;border-radius:20px}} /* có menu trái: dải tràn viền không chui dưới menu */
 @media (min-width:640px) and (max-width:860px) and (max-height:520px){.exam-bar{padding-block:6px}.exam-bar .mk-steps{order:0;width:auto;flex:0 1 auto;margin-left:auto}.exam-bar .rp-btn.bar span{display:none}} /* điện thoại xoay ngang: thanh đầu bài thi một hàng */
 @media (max-width:1023px){body:has(.tutor-fab:not(.an-be)) .gl-mini{margin-right:60px}} /* bé nổi ở góc phải: thanh kết quả chừa chỗ, không bị che chữ Xem gợi ý */
-@media (min-width:760px) and (max-width:1099px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
+@media (min-width:760px) and (max-width:1119px){.g-top .g-tn{padding-inline:8px;white-space:nowrap}.g-dai{display:none}.g-ngan{display:inline}}
 /* 760 tới 859px mà có cả nút giỏ, trợ giúp, đăng nhập: thu chữ, logo, bỏ hình ở nút Đăng nhập để năm mục không đè logo (anh 30/12/2026) */
 @media (min-width:760px) and (max-width:859px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tn{padding-inline:7px;font-size:14px}.topbar.g-top .brand-logo img{height:42px;margin-block:0}.g-top .chip-login svg{display:none}.g-top:has(.chip-cart) .g-tnav .g-tn{padding-inline:6px}.g-top .stats:has(.chip-cart){gap:5px}.g-top .stats:has(.chip-cart)>:is(.chip-help,.chip-fb,.chip-cart){padding-inline:8px}}
 @media (min-width:1100px){.topbar.g-top:has(.chip-cart){grid-template-columns:auto minmax(0,1fr) auto}} /* mở bán lại, có thêm nút giỏ: menu canh giữa khoảng còn lại, không bị bốn nút bên phải đè */
@@ -4019,7 +4019,7 @@ button.sp-o{cursor:pointer}
 button.sp-o.mo{background:var(--redT);box-shadow:none}button.sp-o.mo .tag{background:var(--card)}button.sp-o.mo b,button.sp-o.mo small,button.sp-o.mo .kc-c{color:var(--redI)} /* ô đang mở: cùng kiểu đang chọn của .sh-seg */
 .sp-o.cho{background:var(--soft2);box-shadow:none}.sp-o.cho b,.sp-o.cho small{color:var(--mute)}.sp-o.cho b{font-weight:600}.sp-o.cho .so{font-weight:400}
 @media (hover:hover){button.sp-o:not(.mo):hover{background:var(--soft2)}}.kc-ch .btn{flex:none}
-@media (max-width:1100px){.kc-s .sp-o .tag,.sp-o .kc-c{display:none}}
+@media (max-width:1420px){.kc-s .sp-o .tag{display:none}}@media (max-width:1100px){.sp-o .kc-c{display:none}} /* ô hẹp: nhãn Đang học chen làm chữ rớt 5 dòng; chấm màu và số bài đã học vẫn báo ô nào đang học */
 @media (max-width:760px){.ch-h .sp-o .tag{display:none}.sp-g{gap:6px;padding:0 10px 12px}.sp-o{min-height:62px;padding:8px 7px}.sp-o b{font-size:clamp(12px,3.4vw,14.5px)}.sp-o .w,.sp-o .d{display:none}.sp-o .n{display:inline}}
 /* Chọn chặng rồi chọn tốc độ trong một màn (views: startAsk, startPick) */
 .ch-h{display:flex;flex-direction:column;gap:10px}.ch-h .sp-g{padding:0}.ch-b i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft2);font-size:13px}
@@ -4296,7 +4296,7 @@ html .lesson .kd-cau>*+*{border-top:1px solid var(--line)}
   .kd-hai.mot .qx-mw .qx-box:has(>.inp){grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 20px;align-items:center}.kd-hai.mot .qx-mw .qx-box:has(>.inp)>:nth-child(n+3){grid-column:2}
   .lesson:not(.mock) .kd-chan{padding-right:max(16px,calc(76px - max(0px,(100vw - 1400px))))} /* chừa chỗ bé nổi */
 }
-@media (min-width:1360px){
+@media (min-width:1510px){
   .kd-cau .a2-1h:not(:has(.fb)){display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 14px;align-items:center}.kd-cau .a2-1h:not(:has(.fb))>.eq-h{display:contents}.kd-cau .a2-1h:not(:has(.fb))>.eq-h>.rl-acts{order:3;margin:0}.kd-cau .a2-1h:not(:has(.fb))>.opts{order:2}.kd-cau .a2-1h:not(:has(.fb))>:not(.eq-h):not(.opts){order:4;grid-column:1/-1}
 }
 /* Chân thẻ đứng yên ở đáy màn */
@@ -4313,7 +4313,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
   .kd-luot>.kd-trai{position:static;max-height:none}
   .kd-bai .passage{max-height:calc(100vh * var(--vf, 1) - var(--rl-top,60px) - var(--ghim,0px) - 110px)!important}
 }
-@media (min-width:1100px){
+@media (min-width:1220px){ /* hẹp hơn thì ba cột chật, từ dài tràn ô chọn */
   .kd-ben{display:block;flex:none;width:300px;position:sticky;top:var(--rl-top,65px);height:calc(100vh * var(--vf, 1) - var(--rl-top,65px));overflow-y:auto;overscroll-behavior:contain;background:var(--soft2);border-right:1px solid var(--line)}
   .lesson:has(.kd) .exam-bar{justify-content:flex-end}.lesson:has(.kd) .exam-bar>.row:first-child{margin-right:auto}
   .co-ben .mk-ghim .mk-tabs{display:none}.lesson:has(.kd.co-ben) .exam-bar .mk-steps{display:none}
@@ -4375,22 +4375,22 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .mq-xanh .mq-rc-id b{color:var(--ink)}
 /* Khách: menu canh giữa khoảng còn lại, không để nút đè lên mục cuối. Máy tính bảng: các nút sát lại */
 @media (min-width:1100px){.topbar.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}}
-@media (min-width:760px) and (max-width:1099px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tnav .g-tn{padding-inline:6px;font-size:14px}.g-top .stats{gap:5px}.g-top .stats>.chip-fb{padding-inline:9px}.g-top .chip-login svg{display:none}}
+@media (min-width:760px) and (max-width:1119px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tnav .g-tn{padding-inline:6px;font-size:14px}.g-top .stats{gap:5px}.g-top .stats>.chip-fb{padding-inline:9px}.g-top .chip-login svg{display:none}}
 
 /* Nút Cỡ chữ (co-chu.js, docs/10 mục 85). Hộp chọn: máy tính nằm ngay dưới nút, màn hẹp trải ngang dưới thanh trên */
 .cc-menu{position:relative;flex:none}.cc-menu>summary{list-style:none;cursor:pointer;color:var(--ink)}.cc-menu>summary::-webkit-details-marker{display:none}.cc-menu[open]>summary{background:var(--soft)}.cc-menu>summary svg{flex:none}
 .cc-hop{position:absolute;right:0;top:calc(100% + 8px);z-index:90;width:max-content;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.16);color:var(--ink);text-align:left}
-.cc-hop:empty{display:none}.cc-hop>b{font-size:15px}.cc-hop>small{font-size:13px;color:var(--mute)}.cc-seg button{min-height:40px;white-space:nowrap}
+.cc-hop:empty{display:none}
 .cc-bai .cc-ten,.cc-de .cc-ten,.cc-app .cc-ten{display:none}
 @media (min-width:1080px){.topbar:not(.g-top) .cc-ten{display:inline}}
-@media (max-width:759px){.topbar .cc-hop,.qtr-top .cc-hop{position:fixed;left:12px;right:12px;top:66px;width:auto}.cc-hop .cc-seg{display:flex}.cc-hop .cc-seg button{flex:1}}
+@media (max-width:759px){.topbar .cc-hop,.qtr-top .cc-hop{position:fixed;left:12px;right:12px;top:66px;width:auto}}
 @media (max-width:640px){.cc-bai{display:none}} /* trong bài học trên điện thoại: chọn ở hộp Hướng dẫn */
 .cc-de>summary{color:var(--ink2)}.cc-de+.rp-btn.bar{margin-left:0}
 @media (max-width:860px){.lesson .exam-bar:has(.cc-de) .mk-steps.mk-steps.mk-steps{flex:1 1 calc(100% - 120px);width:auto;min-width:0}.cc-de{order:4}.cc-de>summary.rp-btn.bar{margin-left:0}}
 @media (max-width:759px){.exam-bar .cc-hop{position:fixed;left:12px;right:12px;top:100px;width:auto}}
 @media (max-width:440px){.topbar .cc-menu>summary{width:34px;padding:0;justify-content:center}.g-top:not(.has-crumb) .stats>.chip-login svg{display:none}}
 @media (max-width:359px){.gx-opick .bd-chip{padding-right:8px;gap:4px}.topbar .cc-menu>summary{width:32px}}
-@media (min-width:1100px) and (max-width:1299px){.g-top .g-tnav{margin:0;gap:0}.g-top .g-tnav .g-tn{padding-inline:7px;gap:5px}.topbar.g-top .stats{gap:6px}.topbar.g-top .stats>.chip-stat,.g-top .cc-menu>summary{padding-inline:9px}}
+@media (min-width:1100px) and (max-width:1359px){.g-top .g-tnav{margin:0;gap:0}.g-top .g-tnav .g-tn{padding-inline:7px;gap:5px}.topbar.g-top .stats{gap:6px}.topbar.g-top .stats>.chip-stat,.g-top .cc-menu>summary{padding-inline:9px}}
 @media (min-width:760px) and (max-width:829px){.topbar.g-top.g-top{column-gap:4px}.g-top .g-tnav .g-tn.g-tn{padding-inline:4px}.topbar.g-top .stats>.chip-login{padding-inline:10px}}
 @media (min-width:640px) and (max-width:860px) and (max-height:520px){.lesson .exam-bar:has(.cc-de) .mk-steps.mk-steps.mk-steps{flex:0 1 auto;order:0;width:auto;margin-right:0}.cc-de{order:0}.cc-de>summary.rp-btn.bar{height:36px}}
 @media (max-width:860px){.lesson .exam-bar:has(>.tag) .cc-de{margin-left:auto}.lesson .exam-bar:has(>.tag) .cc-de+.rp-btn.bar.bar{margin-left:0}}
@@ -4402,9 +4402,30 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-width:440px){.topbar .stats:has(.chip-adm)>a.chip-stat[href="#/ho-so"]{display:none}}
 @media (min-width:1100px){.g-top :is(.chip-help,.chip-guide):is(.chip-help,.chip-guide){font-size:12px;padding:0 7px}}
 @media (min-width:760px) and (max-width:829px){.topbar.g-top.g-top .stats{gap:3px}.topbar.g-top .cc-menu>summary,.topbar.g-top .stats>.chip-fb{padding-inline:6px}.topbar.g-top .stats>:is(.chip-help,.chip-guide,.chip-login){padding-inline:3px;min-width:46px}}
-/* Thanh bài học ở màn vừa: luôn một hàng, tên bài dài thì rút gọn; vòng phần trăm đã nói tiến độ nên ẩn dòng Xong mấy phần */
-@media (min-width:641px) and (max-width:1099px){.l-top{flex-wrap:nowrap}.l-top .l{min-width:0;flex:1}.l-top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-top>.row{flex:none;flex-wrap:nowrap}}
-@media (min-width:641px) and (max-width:899px){.l-top .vong-pt+span{display:none}}
+/* Mở bán lại thì thanh khách có thêm nút giỏ: nhường chỗ bằng nút fanpage (chân trang vẫn có), kẻo menu đè logo */
+@media (min-width:760px){.topbar.g-top.g-top .stats:has(.chip-cart)>.chip-fb{display:none}}
+@media (min-width:860px) and (max-width:899px){.topbar.g-top .stats:has(.chip-cart)>.chip-login{flex-direction:column;justify-content:center;gap:2px;height:44px;padding:0 6px;border-radius:12px;font-size:11px;line-height:1.1}.g-top.g-top .stats:has(.chip-cart)>.chip-login svg{display:block;width:16px;height:16px}}
+/* Thanh đầu bài luôn một hàng: câu sai đầu tiên làm hiện nút Câu sai, xuống hàng thì cả trang tụt 60px ngay lúc chấm. Màn hẹp bớt chữ "Xong x/y phần", vòng % vẫn còn */
+@media (min-width:641px){.l-top{flex-wrap:nowrap}.l-top .l{min-width:0;flex:1}.l-top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-top>.row{flex:none;flex-wrap:nowrap}}
+@media (min-width:641px) and (max-width:1439px){.l-top .vong-pt+span{display:none}}
+/* Thanh kéo Cỡ chữ: dòng tên và số %, ô chữ mẫu cao cố định (kéo không nhảy khung), thanh .gl-range, điểm mặc định và khuyến nghị bấm được */
+.cc-cho{display:flex;flex-direction:column;gap:6px;width:340px;max-width:100%}.cc-dau{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.cc-dau b{font-size:15px}.cc-dau output{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.dlg .cc-dau b{display:none}.dlg .cc-dau{justify-content:center}
+.cc-mau{height:52px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;border-radius:12px;background:var(--soft2);color:var(--ink);line-height:1.2}
+.cc-keo{position:relative}.cc-keo i{position:absolute;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--ac);pointer-events:none}
+.cc-hang{display:flex;align-items:flex-start;gap:6px}.cc-hang>div{flex:1;min-width:0}.cc-hang>span{flex:none;width:18px;text-align:center;font-weight:700;color:var(--mute);line-height:32px;font-size:13px}.cc-hang>span:last-child{font-size:20px}
+.cc-moc{position:relative;height:40px;margin:-4px 13px 0}.cc-moc button{position:absolute;top:0;transform:translateX(-50%);min-width:44px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;cursor:pointer}
+.cc-moc button.l{transform:translateX(-13px)}.cc-moc button.r{transform:translateX(calc(-100% + 13px))}.cc-moc button[aria-pressed=true]{font-weight:700;color:var(--ink);background:var(--soft2)}@media (hover:hover){.cc-moc button:hover{background:var(--soft)}}
+.cc-cho small{font-size:13px;color:var(--mute)}
+@media (max-width:759px){.cc-hop .cc-cho{width:auto}}
+/* Màn phải trọn một khung hình và menu trái: A.applyUiZoom tính --vk, --vs */
+.shell:has(.g-top) .content,.shell:has(.tv-trang) .content{zoom:var(--vk,1);--vf:var(--vfk,1)}
+@media (min-width:1024px){.side{zoom:var(--vs,1);--vf:var(--vfs,1)}}
+
+/* Chọn phông trong hộp Cỡ chữ (phong.js): ô đang chọn theo kiểu chung, nền đỏ chữ trắng. Phông khác không cần nới dấu cách như Plus Jakarta Sans */
+html[data-phong] *{word-spacing:0}
+.cc-ph{display:flex;flex-direction:column;gap:6px;padding-top:4px}.cc-ph>b{font-size:15px}.cc-ph>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.cc-ph button{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-height:52px;padding:7px 10px;border:0;border-radius:12px;background:var(--soft2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;line-height:1.3;text-align:left;cursor:pointer}
+.cc-ph button small{font-size:12px;font-weight:500;color:var(--ink2)}.cc-ph button[aria-pressed=true]{background:var(--ac);color:#fff}.cc-ph button[aria-pressed=true] small{color:#fff}@media (hover:hover){.cc-ph button[aria-pressed=false]:hover{background:var(--soft)}}
 /* Nút hai dòng cao 44px: bớt lề trên dưới để thanh trên vẫn cao như cũ (65px; khách trên điện thoại 57px), hàng tab đứng yên không bị che (kho-de-test) */
 @media (max-width:899px){.topbar:not(.g-top){padding-block:10px}}
 @media (max-width:759px){.topbar.g-top.g-top{padding-block:6px}}

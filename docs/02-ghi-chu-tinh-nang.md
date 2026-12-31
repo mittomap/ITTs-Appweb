@@ -772,7 +772,8 @@ Cố ý chưa sửa (lý do ghi ở docs/04, mục Audit 13/12).
 
 ## Cỡ hiển thị gọn hơn trên máy tính (15/12/2026)
 
-- Trên màn từ 1024px trở lên, app và trang quản trị mặc định hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
+- **Từ 31/12/2026 cỡ sẵn là 100%** (anh duyệt, vì đội ngũ thấy chữ nhỏ). Bản lưu nội dung cũ còn ghi 90 tự nhận 100 (`A.contentStamp('DISPLAY')` = 2); sau này admin tự đặt 90 thì giữ 90. Thân trang khách, Tư vấn lộ trình giữ cỡ cũ để vừa một khung hình (docs/10 mục 85).
+- Bản đầu (15/12/2026): trên màn từ 1024px trở lên, app và trang quản trị hiện ở cỡ 90%, giống như người dùng tự thu nhỏ trình duyệt xuống 90%: chữ, nút, khoảng cách đều nhỏ lại theo cùng tỉ lệ, mỗi màn chứa được nhiều nội dung hơn, trông thoáng hơn.
 - Điện thoại và máy tính bảng dọc (dưới 1024px) giữ 100% để chữ không quá nhỏ.
 - Chỉnh trong admin: Cài đặt › Cỡ hiển thị (`A.DISPLAY.uiZoom`, 70 đến 110; 100 = cỡ gốc). Lưu xong, chuyển sang trang khác là thấy cỡ mới.
 - **Màn hình rộng (28/12/2026):** app học viên, trang khách, trang quản trị, Cổng Mentor phóng theo cửa sổ cho đầy; ở app hai lề bằng nhau, bé nổi không đè viền thẻ (cửa sổ dưới 1360px bé nhỏ lại, áp sát mép phải). Tắt ở admin › Cỡ hiển thị › Màn hình rộng (`uiFill`). docs/10 mục 63.
@@ -1999,12 +2000,14 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 
 ## Nút Cỡ chữ trên thanh trên (31/12/2026, Team academic: đội ngũ thấy chữ hơi nhỏ)
 
-- Biểu tượng Aa trên thanh trên của app, trang khách, trang quản trị, Cổng Mentor, thanh làm đề, thanh bài học trên máy tính. Màn rộng có thêm chữ "Cỡ chữ". Bấm ra ba mức Vừa, Lớn, Rất lớn; chọn là đổi ngay.
+- Biểu tượng Aa trên thanh trên của app, trang khách, trang quản trị, Cổng Mentor, thanh làm đề, thanh bài học trên máy tính. Màn rộng có thêm chữ "Cỡ chữ". Bấm ra thanh kéo từng 1%, có chữ mẫu và ba điểm Mặc định, Lớn, Rất lớn; thả tay là đổi. Kéo tới 140%, xuống 90% (điện thoại không xuống dưới 100%).
 - Trong bài học trên điện thoại thanh trên hết chỗ: chọn ở nút Hướng dẫn › Cỡ chữ.
 - Thanh trên của khách ở điện thoại: nút Đăng nhập thành hình trên chữ dưới, để đủ chỗ.
-- Admin › Cỡ hiển thị: `coChu` (tắt, bật nút), `coLon`, `coRatLon` (% từng mức). Chữ ở Chữ trên app: `ccT`, `ccVua`, `ccLon`, `ccRat`, `ccS`. Tour Trang chủ có thêm một bước, trợ lý bé trả lời được câu "chữ nhỏ quá" (`hd-co-chu`).
-- Dữ liệu: nhớ ở máy (`localStorage` `itts-co-chu`, `itts-co-chu-k` cho màn chờ), không lên tài khoản; thêm khóa trong nội dung `DISPLAY`, `UI_TEXT`, không thêm bảng, cột.
+- Admin › Cỡ hiển thị: `coChu` (tắt, bật nút), `coLon`, `coRatLon` (% hai điểm khuyến nghị), `coMax` (kéo tới đâu). Chữ ở Chữ trên app: `ccT`, `ccGoc`, `ccLon`, `ccRat`, `ccMau`, `ccS`. Tour Trang chủ có thêm một bước, trợ lý bé trả lời được câu "chữ nhỏ quá" (`hd-co-chu`).
+- Dữ liệu: nhớ ở máy, dạng số % (bản ba nút lưu 1, 2: tự hiểu thành Lớn, Rất lớn) (`localStorage` `itts-co-chu`, `itts-co-chu-k` cho màn chờ), không lên tài khoản; thêm khóa trong nội dung `DISPLAY`, `UI_TEXT`, không thêm bảng, cột.
 - Vá kèm ở màn 320px: nhãn vòng tiến độ ra khỏi thẻ, hàng chọn bé của khách ra khỏi màn.
+- **Chọn phông** cùng hộp: Plus Jakarta Sans (mặc định), Nunito, Be Vietnam Pro, Andika. Đổi ngay, nhớ ở máy (`itts-phong`), không vào database. Admin › Cỡ hiển thị: `phongTron`, `phongViet`, `phongRo`; chữ: `phT`, `phGoc`, `phTron`, `phViet`, `phRo`. Mã `src/js/phong.js`, luật docs/10 mục 86.
+- Chữ thường của phông mặc định đậm thêm: nét 500 lên 560, app, admin, Cổng Mentor, web (docs/10 mục 69).
 - Mã: `src/js/co-chu.js`. Cách tính: docs/10 mục 85. Kiểm: `node scripts/co-chu-test.js`.
 
 ## Mã giới thiệu lúc tạo tài khoản (31/12/2026, anh: nhân viên tự tạo tài khoản, nhập mã ITTs, đủ khóa và add-on 1 tháng)
