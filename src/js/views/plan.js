@@ -11,7 +11,10 @@
   const minsOf = (pl) => { if (+pl.mins > 0) return +pl.mins; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? Math.round(+S.hpd * 60) : 90; };
   A.planMins = () => minsOf(P());
   /* Số giờ mỗi ngày của học viên cho mọi chỗ nói "bao nhiêu tuần": đã đặt ở Lộ trình, không thì câu trả lời tư vấn, không thì 1,5 giờ như tư vấn */
-  A.myHpd = () => { const m = +P().mins; if (m > 0) return m / 60; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? +S.hpd : 1.5; };
+  const hpdRieng = () => { const m = +P().mins; if (m > 0) return m / 60; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? +S.hpd : 0; };
+  A.myHpd = () => hpdRieng() || 1.5;
+  /* Số giờ mỗi ngày để tính một chương trình mất bao lâu ở trang Khóa học, trang khóa, hộp So sánh mở từ đó: không thấp hơn mức ít nhất của tốc độ ghi ngay trên ô. Chưa có khóa, chưa nói mỗi ngày học bao lâu thì tính đúng mức ít nhất đó (31/12/2026: trước đây tốc độ nào cũng tính 1,5 giờ nên Bình thường và Nhanh cùng ra 3 tháng) */
+  A.hpdCua = (c) => { const it = A.phutItNhat(c) / 60, h = hpdRieng() || (A.examStages(c.exam).some((x) => x.owned) ? 1.5 : 0); return Math.max(h, it) || 1.5; };
   const prof = () => store.get().profile;
   const parse = (k) => { const [y, m, d] = String(k).split('-').map(Number); return new Date(y, m - 1, d); };
   const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };

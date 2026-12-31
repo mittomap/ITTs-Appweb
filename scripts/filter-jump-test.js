@@ -4,7 +4,7 @@
 const { chromium } = require('./chu-thuong.js');
 const BASE = process.env.BASE || 'http://localhost:8765/index.html';
 /* Luyện tập, Thi thử không còn ở đây: hàng lọc Luyện tập cố ý đứng yên (data-nosnap, smoke-test kiểm), Thi thử chỉ có hàng chọn kỳ thi khi có hai kỳ thi */
-const CASES = [['#/khoa-hoc/vstep-b1ft', '.filters button']];
+const CASES = [['#/khoa-hoc/vstep-b1ft', '.ck-tabs button']];
 (async () => {
   const b = await chromium.launch(); let bad = 0;
   for (const vp of [{ width: 1440, height: 800 }, { width: 1024, height: 700 }, { width: 390, height: 844 }]) {
@@ -20,8 +20,8 @@ const CASES = [['#/khoa-hoc/vstep-b1ft', '.filters button']];
         await p.locator(sel).nth(i).click(); await p.waitForTimeout(1000);
         const o = await p.evaluate(([sel, txt]) => {
           const e = [...document.querySelectorAll(sel)].find((x) => x.innerText.split('\n')[0] === txt); if (!e) return null;
-          const f = e.closest('.filters, .seg, .ws-f'); let t = f.closest('.c-tabs, .sec-h') || f;
-          while (t.previousElementSibling && t.previousElementSibling.matches('.filters, .seg, .ws-f, .c-tabs')) t = t.previousElementSibling;
+          const f = e.closest('.filters, .ck-tabs, .seg, .ws-f'); let t = f.closest('.c-tabs, .sec-h') || f;
+          while (t.previousElementSibling && t.previousElementSibling.matches('.filters, .ck-tabs, .seg, .ws-f, .c-tabs')) t = t.previousElementSibling;
           const bar = document.querySelector('.topbar');
           return { gap: Math.round(t.getBoundingClientRect().top - bar.getBoundingClientRect().bottom), left: Math.round(e.getBoundingClientRect().left), y: scrollY };
         }, [sel, txt]);

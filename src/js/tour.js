@@ -47,7 +47,7 @@
     upsell: { name: 'Khóa học: thẻ nâng lên Trọn bộ' },
     'goal-more': { name: 'Khóa học: nút gia hạn thêm tháng, chọn mục tiêu cao hơn' },
     reco: { name: 'Thẻ khóa: nhãn khóa gợi ý' },
-    stages: { name: 'Trang khóa: các chặng, bấm để mở hoặc thu gọn' },
+    stages: { name: 'Trang khóa: hàng chọn chặng, chọn tốc độ' },
     sessions: { name: 'Trang khóa: danh sách bài học' },
     'course-tabs': { name: 'Trang khóa: thẻ Bài học, Cấu trúc đề, Thang điểm' },
     wrongbook: { name: 'Nút Sổ câu sai (trang khóa, Luyện tập, Thi thử)' },

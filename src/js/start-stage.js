@@ -48,6 +48,7 @@
   /* Chọn chặng rồi chọn tốc độ trong một màn (anh 24/12/2026: "chọn chặng rồi chọn tốc độ học luôn, giờ nó song hành mà"): dùng cho câu hỏi lúc mới có khóa và hộp Đổi chặng.
      Đổi chặng thì ba ô tốc độ đổi theo chặng đó; tốc độ chưa có chương trình ghi Đang soạn. Chọn chặng xong là có sẵn tốc độ (đang theo, hoặc Bình thường) nên bấm nút là học được ngay */
   const dangChon = {}; /* { VSTEP: mã khóa đang chọn trên màn, chưa ghi } */
+  A.startDang = (ex) => dangChon[ex] || ''; /* trang khóa xem trước đúng chương trình đang chọn */
   const chonHtml = (ex) => { const id = dangChon[ex] || '', c = A.findCourse(id), g = c && A.gocChang(c), O = A.tocDoCua(g || { id: '' }, id), hoc = A.startNeed(ex) ? '' : A.startOf(ex);
     const buoc = (n, t) => `<p class="ch-b m-0 flex items-center gap-2 font-bold"><i aria-hidden="true">${n}</i>${esc(t)}</p>`;
     return `<div class="ch-h" data-chbox="${esc(ex)}">${buoc(1, U('chStage'))}
