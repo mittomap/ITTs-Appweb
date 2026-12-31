@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 91f0619adfc85f76 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 23178311e089c214 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2093,8 +2093,8 @@
     ),
     /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("svg", { className: "absolute overflow-visible", width: "1", height: "1", style: { left: x + "%", top: y2 + "%" }, "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("circle", { "data-tri": tri, r: "5", fill: "#fff", stroke: mau2, strokeWidth: "2.5" }) })
   ] });
-  function DiemTuan({ ds }) {
-    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, mau2 = "#7C3AED", duong = cong(P), khung = (0, import_react9.useRef)(null);
+  function useGon() {
+    const khung = (0, import_react9.useRef)(null);
     (0, import_react9.useLayoutEffect)(() => {
       var _a, _b, _c;
       const el = khung.current;
@@ -2116,6 +2116,10 @@
         (_b2 = (_a2 = document.fonts) == null ? void 0 : _a2.removeEventListener) == null ? void 0 : _b2.call(_a2, "loadingdone", do1);
       };
     });
+    return khung;
+  }
+  function DiemTuan({ ds }) {
+    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, mau2 = "#7C3AED", duong = cong(P), khung = useGon();
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(The2, { ten: t2("tdTuan"), rong: true, children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "mt-auto pt-8 pl-7", role: "img", "aria-label": ds.map((d) => `${d[0]} ${t2("tdDiem", { n: d[1] })}`).join(", "), children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { ref: khung, "data-ve": "tuan", className: "group relative", style: { height: VE }, children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(Truc, { moc, cao, chu: (v) => v }),
@@ -2138,9 +2142,9 @@
     ] }) });
   }
   function DiemKyNang({ ds }) {
-    const het = ds.map(([k, v], i) => ({ k, v, m: import_app10.A.skMeta(k), x: (i + 0.5) / ds.length * 100 })), L = het.flatMap((o2) => o2.v == null ? [] : [{ ...o2, v: o2.v, y: 100 - o2.v }]), muc = (v) => v >= +(import_app10.A.rule("bdTot") || 80) ? t2("tdTot") : v >= +(import_app10.A.rule("bdKha") || 70) ? t2("tdKha") : "", duong = cong(L.map((o2) => [o2.x, o2.y])), dau2 = L[0] ? L[0].x : 0, cuoi = L[L.length - 1] ? L[L.length - 1].x : 0;
+    const het = ds.map(([k, v], i) => ({ k, v, m: import_app10.A.skMeta(k), x: (i + 0.5) / ds.length * 100 })), L = het.flatMap((o2) => o2.v == null ? [] : [{ ...o2, v: o2.v, y: 100 - o2.v }]), muc = (v) => v >= +(import_app10.A.rule("bdTot") || 80) ? t2("tdTot") : v >= +(import_app10.A.rule("bdKha") || 70) ? t2("tdKha") : "", duong = cong(L.map((o2) => [o2.x, o2.y])), dau2 = L[0] ? L[0].x : 0, cuoi = L[L.length - 1] ? L[L.length - 1].x : 0, khung = useGon();
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("section", { className: "card p-5 max-640:p-4", role: "img", "aria-label": L.map((o2) => `${o2.m.name} ${o2.v}/100`).join(", "), children: /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "pt-7 pl-15 max-640:pl-6", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { "data-ve": "ky-nang", className: "relative h-52", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { ref: khung, "data-ve": "ky-nang", className: "group relative h-52", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(
           Truc,
           {
@@ -2163,7 +2167,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("i", { className: "absolute bottom-0 w-0 border-0 border-l border-dashed opacity-60", style: { left: o2.x + "%", top: o2.y + "%", borderColor: o2.m.color } }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(Nhan, { tri: o2.v, duoi: oDay(L.map((o3) => [o3.x, o3.y]), i), x: o2.x, y: o2.y, mau: o2.m.color, children: [
             o2.v,
-            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "max-1000:hidden", children: t2("tdDiem", { n: "/100" }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "max-1000:hidden group-data-gon:hidden", children: t2("tdDiem", { n: "/100" }) }),
             muc(o2.v) ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "max-480:hidden", children: " · " + muc(o2.v) }) : null
           ] })
         ] }, o2.k))
@@ -9369,10 +9373,10 @@
   var import_TheChan = __toESM(require_TheChan());
   var import_man29 = __toESM(require_man());
 
-  // ../../itts-appweb/next/node_modules/react-icons/lib/iconBase.mjs
+  // ../../../home/user/itts-appweb/next/node_modules/react-icons/lib/iconBase.mjs
   var import_react27 = __toESM(require_react(), 1);
 
-  // ../../itts-appweb/next/node_modules/react-icons/lib/iconContext.mjs
+  // ../../../home/user/itts-appweb/next/node_modules/react-icons/lib/iconContext.mjs
   var import_react26 = __toESM(require_react(), 1);
   var DefaultContext = {
     color: void 0,
@@ -9383,7 +9387,7 @@
   };
   var IconContext = import_react26.default.createContext && /* @__PURE__ */ import_react26.default.createContext(DefaultContext);
 
-  // ../../itts-appweb/next/node_modules/react-icons/lib/iconBase.mjs
+  // ../../../home/user/itts-appweb/next/node_modules/react-icons/lib/iconBase.mjs
   var _excluded = ["attr", "size", "title"];
   function _objectWithoutProperties(e, t9) {
     if (null == e) return {};
@@ -9484,7 +9488,7 @@
     return IconContext !== void 0 ? /* @__PURE__ */ import_react27.default.createElement(IconContext.Consumer, null, (conf) => elem(conf)) : elem(DefaultContext);
   }
 
-  // ../../itts-appweb/next/node_modules/react-icons/fc/index.mjs
+  // ../../../home/user/itts-appweb/next/node_modules/react-icons/fc/index.mjs
   function FcVideoCall(props) {
     return GenIcon({ "tag": "svg", "attr": { "version": "1", "viewBox": "0 0 48 48", "enableBackground": "new 0 0 48 48" }, "child": [{ "tag": "path", "attr": { "fill": "#4CAF50", "d": "M8,12h22c2.2,0,4,1.8,4,4v16c0,2.2-1.8,4-4,4H8c-2.2,0-4-1.8-4-4V16C4,13.8,5.8,12,8,12z" }, "child": [] }, { "tag": "polygon", "attr": { "fill": "#388E3C", "points": "44,35 34,29 34,19 44,13" }, "child": [] }] })(props);
   }

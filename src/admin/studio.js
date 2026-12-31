@@ -710,7 +710,7 @@
     m.style.top = up ? 'auto' : r.bottom + 6 + 'px'; m.style.bottom = up ? innerHeight - r.top + 6 + 'px' : 'auto';
   }
   /* Cuộn hay đổi cỡ cửa sổ thì đóng menu để không lơ lửng sai chỗ */
-  ['scroll', 'resize'].forEach((ev) => addEventListener(ev, (e) => { if (e.target && e.target.closest && e.target.closest('.st-menu')) return; document.querySelectorAll('.st-add.open').forEach((x) => x.classList.remove('open')); }, true));
+  ['scroll', 'resize'].forEach((ev) => addEventListener(ev, (e) => { if (e.target && e.target.closest && e.target.closest('.st-menu')) return; document.querySelectorAll('.st-add.open').forEach((x) => { const n = x.querySelector('[data-menu]'); /* sự kiện cuộn tới muộn mà nút chưa rời chỗ thì để nguyên bảng vừa mở */ if (ev === 'resize' || !n || Math.abs(n.getBoundingClientRect().top - (+x.dataset.y || 0)) > 3) x.classList.remove('open'); }); }, true));
   function onClick(e) {
     if (!e.target.closest || !e.target.closest('#st, .st-modalb')) return;
     if (NARROW() && mobTree && !e.target.closest('.st-tree, [data-sa=tree]')) { mobTree = false; document.getElementById('st').classList.add('no-tree'); }
@@ -732,7 +732,7 @@
     }
     const tog = e.target.closest('[data-tog]'); if (tog) { const el = document.getElementById(tog.dataset.tog); if (el) el.hidden = !el.hidden; return; }
     const menu = e.target.closest('[data-menu]'); document.querySelectorAll('.st-add.open').forEach((x) => { if (!menu || x !== menu.parentElement) x.classList.remove('open'); });
-    if (menu) { const w = menu.parentElement; w.classList.toggle('open'); if (w.classList.contains('open')) placeMenu(menu, w.querySelector('.st-menu')); return; }
+    if (menu) { const w = menu.parentElement; w.classList.toggle('open'); if (w.classList.contains('open')) w.dataset.y = menu.getBoundingClientRect().top, placeMenu(menu, w.querySelector('.st-menu')); return; }
     const b = e.target.closest('[data-sa]'); if (!b || b.disabled) return;
     const a = b.dataset.sa, box = b.closest('.st-sacts'), d = Object.assign({}, box ? box.dataset : {}, b.dataset);
     const p = d.sp ? pj(d.sp) : null, i = d.i != null ? +d.i : null;
