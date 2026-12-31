@@ -219,19 +219,9 @@ const Nhan = ({ x, y, tri, duoi, mau, children }: { x: number; y: number; tri: n
   </>
 );
 
-function DiemTuan({ ds }: { ds: [string, number][] }) {
-  const V = ds.map((d) => d[1]),
-    day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)),
-    dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)),
-    buoc = dinh - day > 50 ? 20 : 10,
-    moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc),
-    cao = (v: number) => 100 - ((v - day) / (dinh - day)) * 100,
-    P = ds.map(([, v], i): Diem => [((i + 0.5) / ds.length) * 100, cao(v)]),
-    gon = ds.length > 5 || Math.max(...V) >= 100 /* nhãn dài thì chỉ ghi số cho khỏi đè nhau */,
-    mau = '#7C3AED',
-    duong = cong(P),
-    khung = useRef<HTMLDivElement>(null);
-  /* Phông của máy to hay ô hẹp làm hai nhãn đè nhau thì bỏ chữ "điểm", chỉ ghi số: đo thật, không đoán theo bề rộng màn */
+/* Phông của máy to hay ô hẹp làm hai nhãn đè nhau thì gắn data-gon để bỏ chữ "điểm", chỉ ghi số: đo thật, không đoán theo bề rộng màn */
+function useGon() {
+  const khung = useRef<HTMLDivElement>(null);
   useLayoutEffect(() => {
     const el = khung.current;
     if (!el) return;
@@ -251,6 +241,20 @@ function DiemTuan({ ds }: { ds: [string, number][] }) {
       document.fonts?.removeEventListener?.('loadingdone', do1);
     };
   });
+  return khung;
+}
+function DiemTuan({ ds }: { ds: [string, number][] }) {
+  const V = ds.map((d) => d[1]),
+    day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)),
+    dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)),
+    buoc = dinh - day > 50 ? 20 : 10,
+    moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc),
+    cao = (v: number) => 100 - ((v - day) / (dinh - day)) * 100,
+    P = ds.map(([, v], i): Diem => [((i + 0.5) / ds.length) * 100, cao(v)]),
+    gon = ds.length > 5 || Math.max(...V) >= 100 /* nhãn dài thì chỉ ghi số cho khỏi đè nhau */,
+    mau = '#7C3AED',
+    duong = cong(P),
+    khung = useGon();
   return (
     <The ten={t('tdTuan')} rong>
       <div className="mt-auto pt-8 pl-7" role="img" aria-label={ds.map((d) => `${d[0]} ${t('tdDiem', { n: d[1] })}`).join(', ')}>
@@ -296,11 +300,12 @@ function DiemKyNang({ ds }: { ds: KN[] }) {
     muc = (v: number) => (v >= +(A.rule('bdTot') || 80) ? t('tdTot') : v >= +(A.rule('bdKha') || 70) ? t('tdKha') : ''),
     duong = cong(L.map((o): Diem => [o.x, o.y])),
     dau = L[0] ? L[0].x : 0,
-    cuoi = L[L.length - 1] ? L[L.length - 1]!.x : 0;
+    cuoi = L[L.length - 1] ? L[L.length - 1]!.x : 0,
+    khung = useGon();
   return (
     <section className="card p-5 max-640:p-4" role="img" aria-label={L.map((o) => `${o.m.name} ${o.v}/100`).join(', ')}>
       <div className="pt-7 pl-15 max-640:pl-6">
-        <div data-ve="ky-nang" className="relative h-52">
+        <div ref={khung} data-ve="ky-nang" className="group relative h-52">
           <Truc
             moc={[0, 20, 40, 60, 80, 100]}
             cao={(v) => 100 - v}
@@ -332,7 +337,7 @@ function DiemKyNang({ ds }: { ds: KN[] }) {
               <i className="absolute bottom-0 w-0 border-0 border-l border-dashed opacity-60" style={{ left: o.x + '%', top: o.y + '%', borderColor: o.m.color }} />
               <Nhan tri={o.v} duoi={oDay(L.map((o): Diem => [o.x, o.y]), i)} x={o.x} y={o.y} mau={o.m.color}>
                 {o.v}
-                <span className="max-1000:hidden">{t('tdDiem', { n: '/100' })}</span>
+                <span className="max-1000:hidden group-data-gon:hidden">{t('tdDiem', { n: '/100' })}</span>
                 {muc(o.v) ? <span className="max-480:hidden">{' · ' + muc(o.v)}</span> : null}
               </Nhan>
             </span>
