@@ -1015,6 +1015,8 @@ export interface AppCu {
   lauR(R: { cls?: unknown; weeks?: number; ownW?: number; W?: number; haveD?: number; needMonths?: number }): string;
   lauNgay(ngay: number): string;
   dien(t: unknown, V?: Record<string, unknown>): string;
+  /** Thời hạn chung: {hanBuoi}, {doiGio}, {hoanNgay}, {doiNgay}... (goal-calc.js) */
+  hanV(T?: unknown, P?: unknown): Record<string, number | string>;
   goalHpdTx(gio: number): string;
   goalHm(gio: number): string;
   goalLeftTx(k: string, V?: Record<string, string | number>): string;

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu dc78810056513084 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu f430389f11f8e020 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -5549,7 +5549,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("svg", { "aria-hidden": "true", viewBox: "0 0 22 20", width: "22", height: "20", className: "mt-0.5 text-redI", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: TICH[i % 2], ...NET, strokeWidth: "2.7" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { className: "block text-17 leading-[1.4] max-759:text-16", children: y.t }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: y.s.replace("{phut}", phut2) })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: A.dien(y.s, { ...A.hanV(A.TUTOR), phut: phut2 }) })
           ] })
         ] }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", "data-xuong-gia": true, className: "btn b-r self-start max-900:hidden", onClick: xuong, children: G3.nut })

@@ -7,7 +7,7 @@
   const goc = () => { try { return new URL(T('termsUrl')).origin; } catch (e) { return 'https://thetutors.edu.vn'; } };
   const lay = (f) => fetch(`${goc()}/assets/data/${f}.json`, { signal: window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(20000) : undefined }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   /* Bản chính sách áp dụng cho đơn: bản mới nhất đã có hiệu lực lúc khách đồng ý; đơn đặt trước bản đầu tiên thì lấy bản đầu */
-  const banCua = async (t) => { const N = await lay('chinh-sach'), ngay = A.dayKey(new Date(t)), V = (N.versions || [N.date]).slice().sort(), v = V.filter((x) => x <= ngay).pop() || V[0]; return v === N.date ? N : lay('chinh-sach-' + v); };
+  const banCua = async (t) => { const N = await lay('chinh-sach'), d = new Date(t), luc = `${A.dayKey(d)}-${hai(d.getHours())}${hai(d.getMinutes())}` /* đổi giá, thời hạn giữa ngày thì mã bản kèm giờ phút (2026-12-31-1432) */, V = (N.versions || [N.date]).slice().sort(), v = V.filter((x) => x <= luc).pop() || V[0]; return v === (N.id || N.date) ? N : lay('chinh-sach-' + v); };
   const laCap = (o) => /^CAP/.test(o.id); /* gói trung tâm cấp, gồm người mua trên web: app không biết số tiền đã nhận */
   /* Chỉ đơn đã đánh dấu đồng ý hoặc gói trung tâm cấp mới có hợp đồng; đơn mô phỏng trước 28/12/2026 thì không */
   A.coHopDong = (id) => { const o = (A.store.get().orders || []).find((x) => x.id === id); return !!o && (+o.dongY > 0 || laCap(o)); };

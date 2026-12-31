@@ -29,7 +29,7 @@ const doc = (p) => p.evaluate(() => { document.querySelectorAll('details').forEa
 (async () => {
   const b = await chromium.launch();
   const moi = async () => { const c = await b.newContext({ viewport: { width: 1280, height: 850 } }), p = await c.newPage(); p.on('pageerror', (e) => { sai++; console.log('LỖI JS ' + p.url() + ' ' + e.message); });
-    await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => (r.request().isNavigationRequest() ? r.fulfill({ contentType: 'text/html', body: 'ngoai' }) : r.abort())); return p; };
+    await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => (r.request().isNavigationRequest() ? r.fulfill({ contentType: 'text/html', body: 'ngoai' }) : r.abort())); if (process.env.DOI_GIA) await p.route(/content-data\.js/, (r) => r.fulfill({ contentType: "application/javascript", path: process.env.DOI_GIA })); /* noi-gia-test.js: đọc mọi màn với giá lạ */ return p; };
   const hocVien = async (ai) => {
     const W = NGUOI[ai], p = await moi(); await p.goto(O + 'index.html');
     await p.evaluate(([W]) => { localStorage.clear(); localStorage.setItem('itts-tour-off', '1'); if (!W) { sessionStorage.setItem('itts-login', ''); return; } if (W.demo) { sessionStorage.setItem('itts-login', 'demo'); sessionStorage.setItem('itts-demo-tab', 'xong'); return; }
