@@ -219,7 +219,7 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
 
-**Database phiên bản 22 (31/12/2026, CHƯA chạy trên Vercel):** `022_ma_gioi_thieu.sql` thêm bảng `referral_codes` (mã giới thiệu lúc tạo tài khoản, có sẵn dòng ITTs) và cột `orders.referral_code_id` (đơn 0 đồng này do nhập mã nào; đếm lượt, xem ai dùng từ đây). Tháng Mentor được cấp là món mentor `item_code` `mm:<số tháng>` ở `order_items`.
+**Database phiên bản 22 (31/12/2026, CHƯA chạy trên Vercel):** `022_ma_gioi_thieu.sql` thêm bảng `referral_codes` (mã giới thiệu lúc tạo tài khoản; để trống, mã ITTs của đợt dùng thử chỉ ở bản Google Sheet, anh chốt 31/12: bản này là dữ liệu sạch) và cột `orders.referral_code_id` (đơn 0 đồng này do nhập mã nào; đếm lượt, xem ai dùng từ đây). Tháng Mentor được cấp là món mentor `item_code` `mm:<số tháng>` ở `order_items`.
 
 **Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`. Mỗi lần đồng bộ có file bảng mới thì sửa `TREN_VERCEL`, `LAN_CUOI` ở `mo-ta.mjs` rồi `npm run so-do`: sơ đồ tô vàng các cột vừa thêm.
 

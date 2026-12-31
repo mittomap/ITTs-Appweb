@@ -1,4 +1,5 @@
--- Phiên bản 22 (31/12/2026): mã giới thiệu dùng chung, nhập lúc tạo tài khoản thì máy chủ tự cấp gói (đầu tiên: ITTs cho nhân viên công ty dùng thử).
+-- Phiên bản 22 (31/12/2026): mã giới thiệu dùng chung, nhập lúc tạo tài khoản thì máy chủ tự cấp gói.
+-- Bảng để trống: mã ITTs của đợt nhân viên dùng thử là dữ liệu thử, chỉ có ở bản Google Sheet (MA_GOC trong ma.gs). Bản này cần mã nào thì thêm trong admin.
 --   Mỗi lần nhập là một đơn 0 đồng như trung tâm cấp (orders.status = 'granted'), nối với mã bằng orders.referral_code_id: đếm lượt, xem ai đã dùng đều đọc từ đó.
 --   Tháng Mentor trung tâm cấp là món mentor có item_code 'mm:<số tháng>' ở order_items, không thêm cột.
 create table referral_codes (
@@ -20,7 +21,6 @@ create table referral_codes (
 );
 alter table orders add column referral_code_id uuid references referral_codes(id) on delete restrict;
 create index orders_referral_code_idx on orders (referral_code_id) where referral_code_id is not null;
-insert into referral_codes (code, display_code, audience, max_uses, last_day, exam, app_months, mentor_months) values ('ITTS', 'ITTs', 'Nhân viên ITTs', 50, '2027-01-31', 'VSTEP', 1, 1);
 
 comment on table referral_codes is 'Mã giới thiệu dùng chung: nhiều người nhập một mã lúc tạo tài khoản, mỗi số điện thoại nhận một lần';
 comment on column referral_codes.id is 'Khóa chính';
