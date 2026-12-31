@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 47f15096957820e9 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 64134aeff1f195ed */
 *,
 ::before,
 ::after {
@@ -1020,11 +1020,11 @@
 .grid-cols-\[repeat\(auto-fill\,minmax\(240px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
-.grid-cols-\[repeat\(auto-fill\,minmax\(260px\,1fr\)\)\] {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-}
 .grid-cols-\[repeat\(auto-fill\,minmax\(280px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.grid-cols-\[repeat\(auto-fill\,minmax\(min\(260px\,100\%\)\,1fr\)\)\] {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
 }
 .grid-cols-\[repeat\(auto-fit\,minmax\(130px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -2963,14 +2963,6 @@
   }
   .max-860\:\[border\:0\] {
     border: 0;
-  }
-}
-@media (max-width: 820px) {
-  .max-820\:px-2\.5 {
-    padding-inline: calc(4px * 2.5);
-  }
-  .max-820\:py-0 {
-    padding-block: 0px;
   }
 }
 @media (max-width: 760px) {

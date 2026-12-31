@@ -73,6 +73,7 @@ export function TheoDang({ ky }: { ky: string }) {
           </span>
         }
         loai={m.name}
+        gon
         dang={!!k && k.dang}
         tt={k && k.dang ? t('tcGoing') : ''}
         ten={d.ten}
@@ -122,7 +123,7 @@ export function TheoDang({ ky }: { ky: string }) {
         </div>
       </div>
       {ds.length ? (
-        <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{ds.map(the)}</div>
+        <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]">{ds.map(the)}</div>
       ) : (
         <div className="card empty">
           <Be mood="think" s={72} />

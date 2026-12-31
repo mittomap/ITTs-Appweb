@@ -10,7 +10,7 @@ import { ghiMon } from './don';
 import { bung, docHoc, ghiHoc, goiTra } from './hoc';
 import { COT_HO_SO, ghepHoSo, tachHoSo, type HoSo } from './ho-so';
 import { danhSach, tamKhoa, xemHocVien } from './hoc-vien';
-import { dsMa, ghiMa, nhanMa, xemMa } from './ma-gioi-thieu';
+import { dsMa, ghiMa, nhanMa, traLuot, xemMa } from './ma-gioi-thieu';
 
 const TO_DA = 4_000_000; /* một tài khoản tối đa 4 triệu ký tự; app tự nén khi quá 260.000 */
 type TK = { id: string; login_phone: string; registered_name: string; password_hash: string; temp_password_hash: string; device_codes: string[]; owned_courses_text: string; revision: number; created_at: Date; updated_at: Date; locked_at: Date | null; lock_reason: string } & HoSo;
@@ -126,7 +126,7 @@ async function capKhoa(c: Db, phone: string, p: P): Promise<TraLoi> {
   if (p.xem === '1') return xong();
   if (p.huy) {
     const m = [tk, phone, chuTho(p.huy, 40)], g = (await c.query('select processed_at from orders where ' + CUA + ' and code = $3', m)).rows[0]; if (g?.processed_at) return loi('nhan');
-    await c.query('delete from orders where ' + CUA + ' and processed_at is null and code = $3', m); if (tk) await danhDau(c, tk); return xong();
+    for (const x of (await c.query('delete from orders where ' + CUA + ' and processed_at is null and code = $3 returning code, buyer_phone', m)).rows) await traLuot(c, tk, x.code, x.buyer_phone); if (tk) await danhDau(c, tk); return xong();
   }
   const id = String(p.id || ''), kt = /^[A-Z0-9]{2,12}$/.test(p.kt || '') ? p.kt : '', thu = /^(app|mentor)$/.test(p.thu || '') ? p.thu : '', ly = chu(p.ly, 80), th = Math.round(Number(p.thang) || 0), ng = Math.round(Number(p.ngay) || 0);
   if (!/^(?=.*[a-z])[a-z0-9]{8,24}$/.test(id) /* có chữ thường nên không trùng mã đơn mua */ || th < 0 || th > 36 || ng < 0 || ng > 60 || (thu ? th || ng || !ly || (thu === 'app' && !kt) : (!th && !ng) || (th && !kt))) return loi('bad'); if (thu && !tk) return loi('none');
