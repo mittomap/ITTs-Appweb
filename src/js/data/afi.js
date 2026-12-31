@@ -5,6 +5,7 @@
   A.AFI = {
     on: true,
     demo: true, /* nút điền mã nhanh ở trang nhập mã; tắt trước khi mở bán */
+    oMa: true, /* dòng "Có mã giới thiệu?" ở hộp Tạo tài khoản; mã dùng chung như ITTs, máy chủ ma.gs */
     web: 'https://thetutors.edu.vn', /* web giữ danh sách mã; đổi khi web đổi tên miền */
     text: {
       veNote: 'Voucher giữ cho số {sdt} trong 3 ngày.', webGo: 'Đang mở trang nhận mã…', leadGo: 'Đang mở trang trưởng nhóm…', webBtn: 'Mở trang',

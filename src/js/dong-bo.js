@@ -177,7 +177,7 @@
   A.tk.sync = sync;
   A.tk.savedAt = () => +meta().luc || 0;
   const dirtyNow = () => h32(pack(au.who)) !== meta().sig;
-  if (maCho() && url() && me.sk) setTimeout(dangMo, 100);
+  if (maCho() && url() && me.sk) setTimeout(() => { if (!daBao && maCho()) dangMo(); }, 100);
   setTimeout(() => { sync(); }, maCho() ? 200 : 1500);
   setInterval(() => { if (!document.hidden && Date.now() - upAt > 12e4 && dirtyNow()) sync(); }, 6e4);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else if (Date.now() - hoi > 6e4) sync(); /* mở lại app liên tục thì không hỏi máy chủ mỗi lần */ });
