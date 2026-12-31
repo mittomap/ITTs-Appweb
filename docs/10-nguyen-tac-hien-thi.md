@@ -835,11 +835,11 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
 
 - Hàng nút chọn (`.seg`: số phút ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
-- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
-- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81).
+- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
-- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
+- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
 
 ## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
@@ -890,7 +890,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đỏ để dành cho nút chính (Liên hệ tư vấn viên, Xem gói gợi ý). Hàng tab Gợi ý, Tốc độ, Chi tiết là chỗ xem, không phải câu trả lời: ô đang mở nền xám nhạt, chữ đậm.
 - Cùng một câu thì cùng màu ở mọi nơi: form trong tài khoản, từng câu của khách, thẻ Tính toán lộ trình ở màn mở đầu, hàng tóm tắt trên điện thoại, và form tư vấn trên web.
 - Ba màu sửa ở admin › Cỡ hiển thị (`DISPLAY.tvMau`). CSS: biến `--tvM`, `--tvD`, `--tvG`, câu nào nhận màu nào gom một chỗ ở cuối `app.css` (`--oc`).
-- Mentor, Giáo viên 1-1 và các hàng chọn khác giữ ô đỏ theo mục 72.
+- Mentor và các hàng chọn khác giữ ô đỏ theo mục 72; mục quan tâm ở trang Giáo viên 1-1 nền hồng (ngoại lệ ghi ở mục 72).
 - Kiểm: `scripts/mau-menu-test.js` (đủ ba màu, không màu nào là đỏ của nút, chữ trắng đọc rõ).
 
 ## 78. Thẻ lộ trình cạnh câu hỏi tư vấn (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại màu sắc của lộ trình ở trang tư vấn lộ trình")
