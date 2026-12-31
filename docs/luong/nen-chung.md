@@ -69,7 +69,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
-| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ trung tâm (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |

@@ -4,6 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Sơ đồ database** (Team academic xin xem lại): đăng lại theo bản 22, phần chưa lên app.thetutors.edu.vn tô xanh; bảng mới quên đặt chỗ trên hình thì `npm run so-do` báo.
+- [app] **Nút Liên hệ trung tâm rút còn "Liên hệ"** (Team academic: "Liên hệ là đủ rồi"): nút, hộp mở ra, mục trong Hồ sơ. docs/02 mục Nút Hướng dẫn.
 - [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.
 - [app][web] **Sơ đồ trang** (Team academic yêu cầu): mọi trang của app, web, hai trang quản trị, Cổng Mentor, kèm ai xem. Máy dựng `docs/so-do-trang.md` ở từng repo, thêm trang mà quên ghi thì `so-do-test.js` báo.
 - [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu): Vừa, Lớn, Rất lớn; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
