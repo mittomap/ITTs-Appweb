@@ -177,7 +177,7 @@ function Ben({ M }: { M: MayDe }) {
       k={T.skill}
       kn={kn}
       nay={T.id}
-      chan={!done && !pm ? NHAC_THOAT : undefined}
+      chan={!done && !pm ? A.uiTx('cgThoat') : undefined}
       ds={A.guestTrim(ds, mo).show.map((x) => {
         const b = diemCao(x.id);
         return {
@@ -192,7 +192,6 @@ function Ben({ M }: { M: MayDe }) {
     />
   );
 }
-const NHAC_THOAT = 'Bài làm dở được giữ trong tab này nhưng đồng hồ vẫn chạy khi bạn thoát. Khi hết giờ, bài tự nộp.';
 const dauBai = (M: MayDe) => ({ k: M.T.skill, nhan: A.skMeta(M.T.skill).name, ten: M.T.title, phu: M.T.qs ? A.soYDe(M.T.qs) + ' câu' : undefined });
 function DaLam({ M }: { M: MayDe }) {
   useNhip(M, 'go');
@@ -238,7 +237,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
       ben={phan ? undefined : <Ben M={M} />}
       goc={khungDoc(K)}
       kieu="tu-do"
-      tren={done && !pm ? <Html h={A.tm.practice(T, M.tmr, M.picks, M.left, M.text)} /> : undefined}
+      tren={done && !pm && !phan ? <Html h={A.tm.practice(T, M.tmr, M.picks, M.left, M.text)} /> : undefined}
       tab={<Html h={A.rl.tabs(K, 0, 0, chu('mkDeBai', 'Đề bài'), chu('mkBaiViet', 'Bài viết'))} />}
       trai={
         <section className="kd-trai kd-de rl-col-p">
@@ -263,7 +262,7 @@ function DeViet({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
               ) : null}
             </BaiMau>
           ) : (
-            <p className="m-0 text-14 text-mute">{phan ? A.uiTx('mixSample') : 'Bài mẫu sẽ hiện sau khi bạn nộp bài. Nếu muốn xem trước, bạn bỏ tích ô Bấm giờ nhé.'}</p>
+            <p className="m-0 text-14 text-mute">{phan ? A.uiTx('mixSample') : A.uiTx('cgMau')}</p>
           )}
         </section>
       }
@@ -367,7 +366,7 @@ function Thanh({ M }: { M: MayDe }) {
     <ThanhDe
       ve={A.url.kho(A.examOf(T))}
       nhan="Thoát bài luyện"
-      chan={!done && !pm ? NHAC_THOAT : undefined}
+      chan={!done && !pm ? A.uiTx('cgThoat') : undefined}
       tren={[A.skMeta(T.skill).name, A.examOf(T), done && A.deGoc(T) ? A.uiTx('ltTrich', { de: A.deGoc(T)!.title }) : ''].filter(Boolean).join(' · ')}
       ten={T.title}
       baoLoi={{ where: T.title, ...A.duongDe(T), ask: !!T.qs }}
@@ -385,16 +384,14 @@ function Thanh({ M }: { M: MayDe }) {
   );
 }
 /* Màn chờ trước khi bấm giờ (A.clk.intro) */
-function ChoBatDau({ M }: { M: MayDe }) {
-  const { T } = M,
-    m = A.skMeta(T.skill);
+export function ChoBatDau({ T, nhan: m, phu, batDau }: { T: DeLuyen; nhan: ReturnType<typeof A.skMeta>; phu: string; batDau: () => void }) {
   return (
     <div className="exam" style={cot(760)}>
       <div className="card pad stack mk-intro items-start clk-intro">
         <Be mood="happy" s={88} />
         <span className={'tag ' + m.tag}>{m.name}</span>
         <h2>{T.title}</h2>
-        <p className="muted">{`${T.qs ? A.soYDe(T.qs) + ' câu' : 'Viết tối thiểu ' + T.min + ' từ'} · ${T.mins} phút`}</p>
+        <p className="muted">{phu}</p>
         <ul className="mk-ul">
           <li>Đồng hồ chỉ chạy khi bạn bấm Bắt đầu. Khi hết giờ, bài sẽ tự nộp.</li>
           <li>Nếu bạn thoát ra hoặc tải lại trang, bài làm vẫn được giữ trong tab này nhưng đồng hồ vẫn chạy.</li>
@@ -405,7 +402,7 @@ function ChoBatDau({ M }: { M: MayDe }) {
           <a className="btn b-o" href={A.url.kho(A.examOf(T))} data-noguard="">
             Hủy
           </a>
-          <button className="btn b-r" data-act="begin" onClick={M.batDau}>
+          <button className="btn b-r" data-act="begin" onClick={batDau}>
             Bắt đầu
           </button>
         </div>
@@ -427,13 +424,13 @@ export function MotDe({ M, phan }: { M: MayDe; phan?: KhungPhan }) {
           <LamBai key={M.lan} M={M} phan={phan} />
         </>
       ) : (
-        <ChoBatDau M={M} />
+        <ChoBatDau T={M.T} nhan={A.skMeta(M.T.skill)} phu={`${M.T.qs ? A.soYDe(M.T.qs) + ' câu' : 'Viết tối thiểu ' + M.T.min + ' từ'} · ${M.T.mins} phút`} batDau={M.batDau} />
       )}
     </div>
   );
 }
 
-/* cach: 'luyen' không bấm giờ, 'xem' xem lại bài đã nộp, trống: bấm giờ */
+/* cach: 'luyen' không bấm giờ, 'gio' có bấm giờ, 'xem' xem lại bài đã nộp. Trống (link cũ, gõ địa chỉ): đề một kỹ năng thì có bấm giờ, đề mini thì không */
 dangKy('exam', (ma, cach) => {
   const id = ma || '',
     T = A.PRACTICE.find((x) => x.id === id);
@@ -444,9 +441,9 @@ dangKy('exam', (ma, cach) => {
   const cu = cach === 'xem' ? A.lastResult(id) : null;
   const goc = T._t ? '#/soan/thi-thu/' + A.duongDe(T).path[0] : ''; /* đề trích: sửa ở đề Thi thử gốc */
   if (T.skill === 'mixed') {
-    const H = new MayTongHop(T);
+    const H = new MayTongHop(T, cach === 'gio' && !!T._ol && !A.PV && (A.dangGio(T) || !A.mixState(T).on)); /* đang dở ở cách không bấm giờ: làm tiếp bài đó, không đè */
     return { title: T.title, full: true, edit: () => goc || '#/soan/luyen-tap/mixed/' + A.PRACTICE.indexOf(T) + (H.at < 0 ? '' : '/' + H.at), than: <TongHop H={H} /> };
   }
-  const M = new MayDe(T, cu ? !!cu.pm : !!cach, null, cu);
+  const M = new MayDe(T, cu ? !!cu.pm : !!cach && cach !== 'gio', null, cu);
   return { title: T.title, full: true, edit: () => goc || `#/soan/luyen-tap/${T.skill}/${A.PRACTICE.indexOf(T)}`, than: <MotDe M={M} /> };
 });

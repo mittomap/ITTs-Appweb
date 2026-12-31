@@ -40,7 +40,7 @@
     if (k === 's') { const s = A.findSession(id); return s && { key, kind: 'learn', ic: 'book', title: `Học Bài ${s.no}${legs().length > 1 ? ` (${legName(A.courseOfSession(s.id))})` : ''}: ${s.title}`, mins: r5(lenOf(s)), note: (() => { const c = A.courseOfSession && A.findCourse(A.courseOfSession(s.id)); return c && A.partScale(c.id) > 1.3 ? (A.UI_TEXT || {}).appPart || '' : ''; })(), href: A.url.lesson(id), done: () => A.sessionStats(s).done }; }
     if (k === 'p' || k === 'pr') {
       const T = A.PRACTICE.find((x) => x.id === id); if (!T) return null; const m = A.skMeta(T.kn || T.skill);
-      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : 'Có bấm giờ, xem nhận xét về thời gian sau khi nộp', done: () => tested(id, k === 'pr' ? P().day : null) };
+      return { key, kind: T.skill, ic: m.icon, title: `${k === 'pr' ? 'Làm lại đề' : 'Luyện đề'} ${T.skill === 'mixed' ? T.title.charAt(0).toLowerCase() + T.title.slice(1) : m.name + ': ' + T.title}`, mins: T.mins + 5, href: A.url.exam(id), note: T.skill === 'mixed' && !T._ol ? A.uiTx('mixPlan') : T.skill === 'speaking' ? 'Ghi âm và tự chấm' : A.uiTx('cgPlan'), done: () => tested(id, k === 'pr' ? P().day : null) };
     }
     if (k === 'm1' || k === 'm2') {
       const T = A.MOCKS.find((x) => x.id === id); if (!T) return null;

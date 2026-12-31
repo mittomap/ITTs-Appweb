@@ -3342,7 +3342,8 @@ th .r-sai,th .r-dung{color:inherit;font-weight:inherit}
 .hz-st .bar{height:12px;background:var(--card)}.hz-st .bar i{background:var(--ac)}
 .hz .pg-ctabs{margin:0}
 .hz-next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.hz-n .muted{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.g-own-l2 small{color:var(--mute);font-size:13px}.g-own-l2 .g-own-l{margin-left:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
-/* Luyện tập theo dạng, đề mini (TheoDang.tsx, 28/12/2026): hàng nút + ô Bấm giờ; hộp chọn đề là lưới số */
+/* Luyện tập theo dạng, đề mini (TheoDang.tsx, 28/12/2026): hộp chọn đề là lưới số. cg-hop: hộp chọn có bấm giờ hay không (views/practice.js) */
+.cg-hop>.dlg-acts:empty{display:none}
 .ltd-hop{max-width:560px}
 .ltd-luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px;width:100%;max-height:min(52vh,420px);overflow:auto;padding:2px}
 .ltd-o{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:50px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;text-decoration:none;cursor:pointer}
