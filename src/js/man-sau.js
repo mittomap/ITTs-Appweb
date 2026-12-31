@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 07b1d085dbe822be */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu d28d518c07b12dd5 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2746,6 +2746,11 @@
           import_app12.A.account().items.length ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "hb-row", "data-doigoi": "", children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_chung12.Icon, { ve: "redo", s: 18 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: import_app12.A.uiTx("dsT") }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_chung12.Icon, { ve: "next", s: 16 })
+          ] }) : null,
+          import_app12.A.doLuong && import_app12.A.doLuong.co() ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { type: "button", className: "hb-row", "data-ck-mo": "", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_chung12.Icon, { ve: "shield", s: 18 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("b", { children: import_app12.A.uiTx("ckOpen") }) }),
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_chung12.Icon, { ve: "next", s: 16 })
           ] }) : null,
           import_app12.A.titles && import_app12.A.titles.count ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("a", { className: "hb-row", href: import_app12.A.url.titles(), children: [

@@ -50,8 +50,10 @@
   const push = H.pushState.bind(H), rep = H.replaceState.bind(H);
   let last = '';
   const fix = (u) => { const i = u.indexOf(SEP), b = u.slice(0, i), q = b.indexOf('?'); return toUrl(u.slice(i), b ? (q < 0 ? '' : b.slice(q)) : L.search); };
-  H.pushState = (s, t, u) => { push(s, t, has(u) ? fix(u) : u); if (u != null) last = read(); };
-  H.replaceState = (s, t, u) => { rep(s, t, has(u) ? fix(u) : u); if (u != null) last = read(); };
+  /* Trang đã tải Pixel, Tag Manager mà sang link có vé, mã tài trợ: tải lại cả trang để hai thứ đó không đọc được địa chỉ mới (A.loc.chan ở do-luong.js) */
+  const lai = (u, thay) => { if (u == null || !A.loc || !A.loc.chan || !A.loc.chan(new URL(u, L.href).href)) return false; if (thay) L.replace(u); else L.assign(u); return true; };
+  H.pushState = (s, t, u) => { if (has(u)) u = fix(u); if (lai(u)) return; push(s, t, u); if (u != null) last = read(); };
+  H.replaceState = (s, t, u) => { if (has(u)) u = fix(u); if (lai(u, true)) return; rep(s, t, u); if (u != null) last = read(); };
   /* Địa chỉ đang có # hoặc thiếu dấu / cuối → địa chỉ sạch, giữ history.state */
   const tidy = (sang) => { const S = new URLSearchParams(L.search); if (sang) [...S.keys()].forEach((x) => { if (ONCE.test(x)) S.delete(x); }); const u = toUrl(read(), S.toString()); if (u !== L.href) try { rep(H.state, '', u); } catch (e) { /* Safari giới hạn số lần đổi địa chỉ: A.loc.hash vẫn đọc đúng khi còn # */ } };
   const fire = () => { const k = read(); if (k === last) return; last = k; window.dispatchEvent(new HashChangeEvent('hashchange')); };
@@ -60,6 +62,7 @@
   /* Nghe trước mọi file khác */
   window.addEventListener('hashchange', (e) => {
     if (sdt()) { tidy(); last = ''; window.dispatchEvent(new Event('itts-sdt')); }
+    if (has(L.hash) && lai(toUrl(read(), ''), true)) { e.stopImmediatePropagation(); return; } /* dán link có mã vào thanh địa chỉ */
     if (!has(L.hash)) { if (e.isTrusted) e.stopImmediatePropagation(); return; } /* sự kiện do fire() hoặc màn nào tự phát: cho qua */
     const k = norm(read()), same = k === norm(last); tidy(!same); last = read(); if (same) e.stopImmediatePropagation();
   }, true);
@@ -68,7 +71,7 @@
   A.loc = {
     clean: true, root: full(''), vao,
     get hash() { return read(); },
-    set hash(k) { k = has(k) ? cut(k) : SEP + String(k || '').replace(/^#?\/?/, ''); if (norm(k) === norm(read())) return; if (H.state && H.state.ov) { H.replaceState(null, '', k); last = ''; setTimeout(fire, 0); } else L.hash = k; }, /* ov: mục đệm của hộp thoại đang mở (dialog.js), thay chứ không thêm */
+    set hash(k) { k = has(k) ? cut(k) : SEP + String(k || '').replace(/^#?\/?/, ''); if (norm(k) === norm(read()) || lai(toUrl(k, ''))) return; if (H.state && H.state.ov) { H.replaceState(null, '', k); last = ''; setTimeout(fire, 0); } else L.hash = k; }, /* ov: mục đệm của hộp thoại đang mở (dialog.js), thay chứ không thêm */
     replace(k) { H.replaceState(H.state, '', k); last = ''; setTimeout(fire, 0); },
     link: (k) => toUrl(k, ''),
     href: clean

@@ -11,6 +11,7 @@ import { kho } from './kho';
 import * as trang from './trang';
 import { page as baiNop } from './bai-nop';
 import { page as dangKyThi } from './dang-ky-thi';
+import { page as doLuong } from './do-luong';
 import { page as don } from './don-chuyen-khoan';
 import { hocVien, hocVienXem } from './hoc-vien';
 import { page as moBan } from './mo-ban';
@@ -36,6 +37,7 @@ A.qtrMan = {
   baiNop,
   dangKyThi,
   kho,
+  doLuong,
   don,
   moBan,
   troLy,

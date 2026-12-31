@@ -762,6 +762,7 @@ export interface AppCu {
     user(): { id: string; phone?: string } | null;
     removeAccount(): void;
   };
+  doLuong?: { co(): boolean }; /* đo lường quảng cáo (src/js/do-luong.js): nơi này có dùng cookie không */
   UI_TEXT?: Record<string, string>;
   uiRaw(k: string): string | undefined;
   muaOn(): boolean;

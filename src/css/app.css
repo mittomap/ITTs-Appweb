@@ -1435,6 +1435,11 @@ a.er-opt{text-decoration:none}
 .er-chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
 .er-chk input{width:20px;height:20px;flex:none;margin-top:2px}
 .er-chk.er-bad span{color:var(--redI)}
+/* Thanh hỏi cookie (do-luong.js): nằm trên thanh dưới điện thoại, dưới hộp thoại và lời bé; cùng cỡ với thanh cookie của web giới thiệu */
+.ck-thanh{position:fixed;left:12px;bottom:12px;z-index:45;max-width:min(600px,calc(100vw - 24px));display:flex;align-items:center;gap:8px 12px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);box-shadow:0 12px 32px -12px rgba(0,0,0,.25);font-size:13px;line-height:1.45}
+.ck-thanh p{margin:0}.ck-thanh p a{color:inherit;text-decoration:underline}.ck-thanh>div{display:flex;gap:6px;flex:none}
+body.tour-on .ck-thanh{display:none}
+@media (max-width:759px){.ck-thanh{right:12px;bottom:calc(76px + env(safe-area-inset-bottom))}}
 .co-agree .er-err{margin:4px 0 0 34px}
 .er-kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 20px}
 .er-kv div{display:flex;flex-direction:column;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}

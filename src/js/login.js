@@ -28,7 +28,7 @@
     el.className = 'dlg-back';
     const fld = (id, label, type, ac, ph) => `<div class="field${err && err.f === id ? ' er-bad' : ''}"><label for="lg-${id}">${label}</label><input id="lg-${id}" type="${type}" autocomplete="${ac}"${ph ? ` placeholder="${esc(ph)}"` : ''}${type === 'tel' ? ' inputmode="numeric"' : ''}${err && err.f === id ? ' aria-describedby="lg-er" aria-invalid="true"' : ''}>${err && err.f === id ? `<p class="er-err" id="lg-er" role="alert">${esc(err.m)}</p>` : ''}</div>`; /* câu báo nằm ngay dưới ô sai: màn nhỏ khỏi cuộn mới thấy */
     const paint = (keep) => {
-      const vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { vals[i.id] = i.value; });
+      const qcCu = keep && !!(el.querySelector('[data-qc]') || {}).checked, vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { if (i.id) vals[i.id] = i.value; });
       const lead = mode === 'signup' && why !== 'afi' ? T('signupLead', 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.') : T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
       el.innerHTML = `<section class="dlg lg-dlg text-left items-stretch rounded-22 [border:0]" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="dlg-x" data-lg="x" aria-label="Đóng">×</button>
         <div class="lg-head">${A.buddyArt ? `<span class="lg-be" aria-hidden="true">${A.buddyArt(mode === 'login' ? 'hi' : 'win', 60)}</span>` : ''}<div><h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2>${mode === 'login' && why === 'afi' ? '' : `<p class="muted m-0 text-[14.5px]">${esc(lead)}</p>`}</div></div>
@@ -37,7 +37,7 @@
           ? fld('u', esc(T('loginUser', 'Tài khoản hoặc số điện thoại')), 'text', 'username') + fld('p', esc(T('loginPass', 'Mật khẩu')), 'password', 'current-password')
           : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + fld('pw2', esc(T('signupPass2', 'Nhập lại mật khẩu')), 'password', 'new-password') + (code && F.ves[F.codeOf(code)] ? `<p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` : '')}
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
-          ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${((t) => A.csTx(t.includes('{baomat}') ? t : t + ' {baomat}'))(A.uiTx('signupPrivacy'))}</p>` : ''}${err && !err.f ? `<p class="er-err" role="alert">${esc(err.m)}</p>${err.khoa && A.zaloNum && A.zaloNum() ? `<button type="button" class="btn b-o w-full" data-lg="khoa">${A.icon.zalo ? A.icon.zalo(18) + ' ' : ''}${esc(T('thuHoi', 'Nhắn Zalo'))}</button>` : ''}` : ''}<button class="btn b-r lg-go w-full" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
+          ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${((t) => A.csTx(t.includes('{baomat}') ? t : t + ' {baomat}'))(A.uiTx('signupPrivacy'))}</p>${A.doLuong ? A.doLuong.o() : ''}` : ''}${err && !err.f ? `<p class="er-err" role="alert">${esc(err.m)}</p>${err.khoa && A.zaloNum && A.zaloNum() ? `<button type="button" class="btn b-o w-full" data-lg="khoa">${A.icon.zalo ? A.icon.zalo(18) + ' ' : ''}${esc(T('thuHoi', 'Nhắn Zalo'))}</button>` : ''}` : ''}<button class="btn b-r lg-go w-full" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
         ${mode === 'login' && A.zaloNum && A.zaloNum() ? `<button type="button" class="b-link self-start [border:0] [background:none] px-0 py-2.5 [font-family:inherit] [line-height:inherit] [font-style:inherit] text-14 font-semibold text-[color:var(--accent-ink,var(--orange))] cursor-pointer" data-lg="forgot">${esc(T('forgotBtn', 'Quên mật khẩu?'))}</button>` : ''}
         ${mode === 'signup' ? `<p class="muted lg-small">${esc(T('signupNote', 'Phần bạn đã học thử trên máy này sẽ được chuyển sang tài khoản mới.'))}</p>` : ''}</section>`;
       if (!keep && mode === 'signup') { /* đang ở trang thanh toán: lấy sẵn họ tên, số điện thoại vừa nhập để khỏi gõ lại */
@@ -46,6 +46,7 @@
         if (B.name) vals['lg-n'] = B.name; if (B.phone) vals['lg-ph'] = B.phone;
       }
       if (mode === 'signup' && F && !vals['lg-ph'] && F.phs[F.codeOf(code)]) vals['lg-ph'] = F.phs[F.codeOf(code)]; /* số đã nhập lúc kích hoạt trên web */
+      if (qcCu) { const q = el.querySelector('[data-qc]'); if (q) q.checked = true; }
       Object.keys(vals).forEach((id) => { const i = el.querySelector('#' + id); if (i) i.value = vals[id]; });
       const f = (err && err.f && el.querySelector('#lg-' + err.f)) || [...el.querySelectorAll('input')].find((i) => !i.value) || el.querySelector('input'); if (f) f.focus({ preventScroll: true });
       const er = el.querySelector('.er-err'); if (er) er.scrollIntoView({ block: 'center' }); /* màn thấp: câu báo phải nằm trong khung nhìn */
@@ -78,6 +79,7 @@
       if (duoi && N.phone.replace(/\D/g, '').slice(-3) !== duoi) { err = { m: F.tx('errPhone', { duoi }), f: 'ph' }; paint(true); return; }
       /* Các ô khác đã đúng thì soát ô nhập lại mật khẩu */
       if (mode === 'signup' && !A.auth.signupErr(N) && val('pw2') !== N.pass) { err = { m: A.auth.pass2Err(val('pw2')), f: 'pw2' }; paint(true); return; }
+      if (A.doLuong) { if (mode === 'signup') A.doLuong.truoc(el); else A.doLuong.thoi(); }
       if (mode === 'login' && code) F.setGo(code);
       /* Số điện thoại: hỏi cả máy chủ (js/dong-bo.js), để đăng nhập được trên máy khác và không tạo trùng. demo, admin: chỉ có trên máy */
       const phone = mode === 'login' ? val('u').replace(/\D/g, '') : N.phone.replace(/\D/g, '');
@@ -88,6 +90,7 @@
       if (kem) F.setGo(code);
       fail(mode === 'login' ? A.auth.login(val('u'), val('p')) : A.auth.signup(N));
       function fail(m) {
+      if (m && A.doLuong) A.doLuong.thoi();
       if (m && codeOn) { F.putGo(''); if (location.href !== h0) history.replaceState(null, '', h0); }
       if (!m) return; /* đúng: trang tải lại với tài khoản mới */
       /* Mở từ trang voucher mà số đã có tài khoản (trên máy này hoặc trên máy chủ): sang thẻ Đăng nhập, điền sẵn số */

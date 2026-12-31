@@ -35,6 +35,7 @@ export function nav() {
           'orders',
           'hocvien',
           'moban',
+          'doluong',
           'baitap',
           'dash',
           'publish',
