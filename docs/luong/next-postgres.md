@@ -67,6 +67,7 @@ CI: việc *Bản Next.js* trong `ci.yml` (kiểm kiểu, đối chiếu máy ch
 - Sửa `scripts/apps-script/*.gs` thì sửa file tương ứng trong `next/lib/may-chu/` cùng lần đẩy. `npm run kiem` bắt được chỗ lệch.
 - Sửa `src/` hay `next/man/` thì cả hai bản cùng có. Khác nhau giữa hai bản hỏi `window.ITTS_MAY_CHU`.
 - Google: `lib/may-chu/google.ts` quyết định trang nào lên Google; các `page.tsx` trong `app/(hoc-vien)/` dựng lại tối đa 5 phút một lần và ngay sau khi xuất bản; `app/robots.txt`, `app/sitemap.xml`. Kiểm: `npm run kiem-google`. Chi tiết: docs/03, mục Chặn hay cho Google hiện app.
+- Thẻ `facebook-domain-verification` (xác minh app.thetutors.edu.vn trong Business Manager của Meta, 31/12/2026) nằm ở `<head>` trong `next/app/layout.tsx`, có ở mọi trang; đừng bỏ. Web thetutors.edu.vn xác minh qua DNS, không cần thẻ.
 - Thêm file JS: ghi vào `src/thu-tu-ma.json`, `chuan-bi.mjs` tự đọc.
 - **Không chạy Sheet và Postgres song song cho học viên thật**: hai bên không đồng bộ với nhau.
 
