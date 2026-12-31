@@ -58,7 +58,8 @@
     store.save();
   };
   /* Ngày thi, mục tiêu ở Hồ sơ, Lộ trình: mỗi kỳ thi còn hạn một dòng (next/man/nen/DongKyThi.tsx). goal trống là chưa chọn mục tiêu */
-  A.examRows = () => {
+  A.examRows = () => A.nhoQuyen(() => dongKyThi());
+  const dongKyThi = () => {
     const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam;
     return (own.includes(cur) ? own : [cur].concat(own)).map((e) => { const t = A.targetField(e), sold = A.goalGoals && A.GOAL ? A.goalGoals(A.GOAL, A.goalData(), e).map((x) => String(x[0])) : t.opts;
       return { ex: e, dang: e === cur, ngay: A.examDateOf(e), goal: t.set ? t.val : '', opts: t.opts.filter((x) => sold.includes(x) || x === t.val || x === t.mine) /* chỉ mức đang có chặng để học (C1 chưa mở thì không mời), giữ mức đã đặt từ trước */ }; });
@@ -83,7 +84,8 @@
   };
   /* Khóa đang học của học viên này: khóa chính (MAIN_COURSE) nếu đã mua, không thì khóa đã mua có bài học, rồi khóa đã mua đầu tiên; chưa mua khóa nào thì '' */
   A.choMoBai = (c) => A.startOf && A.startOf(c.exam) === c.id && A.sessionsOf(c.id).length < +c.sessions; /* chặng học viên đã chọn, chưa mở đủ bài */
-  A.myCourse = () => {
+  A.myCourse = () => A.nhoQuyen((nho) => { if (!nho.has(' dang hoc')) nho.set(' dang hoc', khoaDangHoc()); return nho.get(' dang hoc'); });
+  const khoaDangHoc = () => {
     const own = (A.COURSES || []).filter((c) => c && c.owned); if (!own.length) return '';
     const live = own.filter((c) => A.courseAccess(c.id) === 'on'), pool = live.length ? live : own;
     const left = (c) => A.sessionsOf(c.id).some((s) => !A.sessionStats(s).done) || A.choMoBai(c); /* học hết bài đã mở mà chặng còn bài sắp mở: vẫn ở chặng này, không nhảy lên chặng khó hơn */
@@ -113,13 +115,15 @@
   const moTheoGoc = A.moTheoGoc = (x, cid) => { const c = A.findCourse(cid); return !!(c && x && !x.bundle && c.altOf === x.cid && !(A.curClass && A.curClass(c)) && A.courseHasLessons(c)); };
   /* Khóa c có trong các gói L không (bỏ gói mẫu): checkout.js gắn c.owned, admin › Học viên dùng chung */
   A.coKhoa = (c, L) => L.some((x) => (x.cid === c.id || (c.altOf === x.cid && A.startThay && (A.startThay(x.cid) === c.id || moTheoGoc(x, c.id)))) && !x.demo);
-  A.goiCua = (cid, L) => { const I = L || (A.account ? A.account().items : []); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
+  A.goiCua = (cid, L) => { const I = L || goiTK(); return I.find((x) => x.cid === cid) || (A.startThay && I.find((x) => A.startThay(x.cid) === cid || moTheoGoc(x, cid))) || undefined; };
   /* A.nhoQuyen(f): f(nho) có thể cất thêm kết quả của lượt đó vào nho. Trong lúc f chạy (một lượt tính liền, không đổi gói) thì quyền của mỗi khóa chỉ tính một lần, xong là quên ngay. Lộ trình, Tư vấn hỏi quyền hàng chục nghìn lần, không nhớ thì trang đứng hơn 2 giây (30/12/2026) */
   let nhoQ = null; A.nhoQuyen = (f) => { if (nhoQ) return f(nhoQ); nhoQ = new Map(); try { return f(nhoQ); } finally { nhoQ = null; } };
+  /* các gói của tài khoản, cũng chỉ tính một lần trong lượt đó (31/12/2026: máy yếu vẽ Lộ trình của người có nhiều khóa gần 2 giây) */
+  const goiTK = () => { if (!A.account) return []; if (!nhoQ) return A.account().items; if (!nhoQ.has(' goi')) nhoQ.set(' goi', A.account().items); return nhoQ.get(' goi'); };
   A.courseAccess = (cid) => { if (!nhoQ) return quyenKhoa(cid); if (!nhoQ.has(cid)) nhoQ.set(cid, quyenKhoa(cid)); return nhoQ.get(cid); };
   const quyenKhoa = (cid) => { const it = A.goiCua(cid); if (it && it.left > 0) return 'on'; if (viaAlt(cid)) return 'on'; if (it) return 'exp'; const c = A.findCourse(cid); return c && c.owned ? 'on' : 'none'; };
   /* Có khóa nhịp nhanh cũ còn hạn (altOf) mà khóa đó chưa có bài trên app: mở chặng gốc để có bài học ngay, không để hạn trôi */
-  const viaAlt = A.viaAlt = (cid) => !!A.account && A.account().items.some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && (!A.sessionsOf(x.cid).length || ['vstep-b1ct', 'vstep-b2ct'].includes(x.cid) || (A.curClass && A.curClass(A.findCourse(x.cid)))) /* VSTEP B1, B2 Cấp tốc từng bán riêng như lớp có giáo viên (tới 29/12/2026): người đã mua vẫn giữ quyền học chặng gốc như trước */; });
+  const viaAlt = A.viaAlt = (cid) => goiTK().some((x) => { const g = x.left > 0 && (A.findCourse(x.cid) || {}).altOf; return g && (g === cid || (A.startThay && A.startThay(g) === cid)) /* chặng gốc chưa có bài thì mở tốc độ Nhanh của chặng đó */ && (!A.sessionsOf(x.cid).length || ['vstep-b1ct', 'vstep-b2ct'].includes(x.cid) || (A.curClass && A.curClass(A.findCourse(x.cid)))) /* VSTEP B1, B2 Cấp tốc từng bán riêng như lớp có giáo viên (tới 29/12/2026): người đã mua vẫn giữ quyền học chặng gốc như trước */; });
   /* Buổi có free = '1' (trình soạn › Thông tin buổi › Ai được học): mở cho mọi người, không cần mua khóa hay học theo thứ tự. Đang dùng cho 3 buổi mẫu TOEIC 450 */
   A.sesForAll = (sid) => { const c = A.courseOfSession ? A.courseOfSession(sid) : '', x = c && A.sessionsOf(c).find((y) => y.id === sid); return !!(x && +x.free); };
   A.sessionOpen = (cid, sid) => {
@@ -262,12 +266,13 @@
   A.courseProgress = (c) => { const t = A.courseTotalN(c); return t ? Math.round(A.courseDoneN(c) / t * 100) : 0; };
   /* Các chặng tính vào mục tiêu của một kỳ thi: khóa đã mua còn hạn, từ thấp tới đầu ra học viên chọn (chọn B1 mà đã mua cả B2 thì dừng ở B1; học xong B1 rồi thì tính tiếp chặng sau).
      Trang Khóa học và Lộ trình đến ngày thi cùng gọi hàm này nên số buổi luôn khớp. Khóa nhịp nhanh (altOf) trùng chặng đã có thì không cộng đôi. goal: đầu ra để ghi trên màn */
-  A.goalLegs = (ex) => {
+  A.goalLegs = (ex) => A.nhoQuyen(() => cacChang(ex));
+  const cacChang = (ex) => {
     const did = (c) => A.sessionsOf(c.id).some((s) => A.didSes(s.id));
     const own = A.COURSES.filter((c) => c.owned && c.exam === ex), on = own.filter((c) => A.courseAccess(c.id) === 'on'), P = A.pathOf ? A.pathOf(ex) : [], rk = (c) => { const i = P.indexOf(c.id); return i >= 0 ? i : c.altOf && P.includes(c.altOf) ? P.indexOf(c.altOf) + 0.5 : 99; };
     /* Mỗi chặng tính đúng một chương trình: tốc độ học viên đang theo, rồi cùng tốc độ với chặng đang theo, rồi chặng gốc; chặng chưa có bài nào thì lấy tốc độ đã có bài (28/12/2026) */
     const s1 = A.startOf ? A.startOf(ex) : '', sp1 = s1 ? A.speedOf(A.findCourse(s1)) : 'mid', goc = (c) => (P.includes(c.altOf) ? c.altOf : c.id), O = (on.length ? on : own).sort((a, b) => rk(a) - rk(b));
-    const lw = A.lastWork ? A.lastWork() : '', le = (A.account ? A.account().items : []).filter((x) => !x.bundle && x.left > 0).map((x) => x.cid);
+    const lw = A.lastWork ? A.lastWork() : '', le = goiTK().filter((x) => !x.bundle && x.left > 0).map((x) => x.cid);
     const L = [...new Set(O.map(goc))].map((g) => { const N = O.filter((c) => goc(c) === g), co = N.filter((c) => A.courseHasLessons(c)), T = co.length ? co : N; return T.find((c) => c.id === s1) || (s1 && sp1 === 'mid' && N.find((c) => c.id === g)) /* đang theo Bình thường: chặng sau cũng Bình thường, kể cả khi chưa mở bài, để tổng số bài khớp Tư vấn */ || T.find((c) => sp1 !== 'mid' && A.speedOf(c) === sp1) || T.find((c) => c.id === g) || T.find((c) => c.id === lw) || T.find((c) => le.includes(c.id)) || T.find((c) => A.speedOf(c) === 'fast') || T[0]; }); /* chưa chọn tốc độ: theo tốc độ vừa học, tốc độ đã mua riêng, rồi Nhanh; Cấp tốc chỉ khi học viên tự chọn (29/12/2026) */
     { const s0 = (A.startOf ? A.startOf(ex) : '') || (L.length > 1 && !did(L[0]) ? (L.find(did) || {}).id : '') /* chưa chọn chặng bắt đầu, đã làm bài ở chặng trên mà chưa động tới chặng dưới: tính từ chặng đang học */, i0 = L.findIndex((c) => c.id === s0); if (i0 > 0) L.splice(0, i0); } /* chặng thấp hơn chỗ bắt đầu: vẫn mở được, không tính vào lộ trình */
     const g = String((A.targetField ? A.targetField(ex).val : '') || ''), k = L.findIndex((c) => String(c.target) === g), cut = k < 0 ? L : L.slice(0, k + 1);
