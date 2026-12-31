@@ -108,7 +108,7 @@
     const trung = new Set(R.map((r) => r.say.toLowerCase().replace(/'/g, ''))).size < R.length,
       soi = /chính tả/i.test(hoi) || (/đúng|sai|lỗi|sửa|correct|wrong/i.test(hoi) && R.some((r) => r.cau || (r.dai && /câu|cụm|lỗi|sửa/i.test(hoi))));
     const dung = K === 'ms' ? null : ['mc', 'theory'].includes(K) ? M.get(String(q.opts[q.a])) : B.length === 1 ? M.get(String(B[0][0])) : null,
-      cacO = K === 'dd' && B.length > 1 ? B.map((b) => (M.get(String(b[0])) || {}).say) : [], noiO = cacO.length && cacO.every(Boolean) && so(cacO.join(' ')) <= CAU ? cacO.join(', ') : ''; /* nhiều ô thả xuống: đọc lần lượt từng đáp án đúng */
+      cacO = K === 'dd' && B.length > 1 ? B.map((b) => (M.get(String(b[0])) || {}).say) : [], noiO = cacO.length && cacO.every(Boolean) && new Set(cacO).size === cacO.length /* bài xếp nhóm: đọc "food, food, food, places..." không giúp gì */ && so(cacO.join(' ')) <= CAU ? cacO.join(', ') : ''; /* nhiều ô thả xuống: đọc lần lượt từng đáp án đúng */
     const sau = nghe ? '' : (['dd', 'fill'].includes(K) && !kh && daDien(q, B.map((b) => b[0]))) || (dung ? dung.say : noiO);
     if (trung && !kh) return sau ? { kieu: 'sau', sau, dap: () => null } : null;
     /* Từ hai đáp án là câu trọn vẹn, chỉ khác cách viết, hay đề biến đổi từ (thin → ?): ô sai là câu sai, từ không có thật, đọc lên thành đọc mẫu cái sai */

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 25b22fe706e83d61 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 608409987d002888 */
 *,
 ::before,
 ::after {
@@ -3962,6 +3962,9 @@
   .max-640\:cursor-pointer {
     cursor: pointer;
   }
+  .max-640\:grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .max-640\:grid-cols-\[1fr\] {
     grid-template-columns: 1fr;
   }
@@ -4295,6 +4298,9 @@
   .max-480\:grid-cols-\[110px_minmax\(0\,1fr\)_44px\] {
     grid-template-columns: 110px minmax(0, 1fr) 44px;
   }
+  .max-480\:grid-cols-\[minmax\(0\,4fr\)_minmax\(0\,3fr\)\] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  }
   .max-480\:flex-col {
     flex-direction: column;
   }
@@ -4309,6 +4315,9 @@
   }
   .max-480\:gap-1\.5 {
     gap: calc(4px * 1.5);
+  }
+  .max-480\:gap-2\.5 {
+    gap: calc(4px * 2.5);
   }
   .max-480\:gap-x-2 {
     column-gap: calc(4px * 2);
@@ -5035,6 +5044,11 @@
 }
 .\[\&_input\]\:opacity-0 input {
   opacity: 0%;
+}
+@media (max-width: 480px) {
+  .max-480\:\[\&_input\]\:px-2\.5 input {
+    padding-inline: calc(4px * 2.5);
+  }
 }
 .\[\&_input\:focus\]\:border-\[color\:var\(--bc\)\] input:focus {
   border-color: var(--bc);

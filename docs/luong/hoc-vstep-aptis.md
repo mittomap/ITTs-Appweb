@@ -10,7 +10,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 |---|---|---|
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | React `next/man/bai-hoc/` (trạng thái, chấm, lưu: `may.ts`; + `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
-| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, đường mỗi ngày một nút `DuongNgay.tsx` (docs/10 mục 76, kiểm `duong-ngay-test.js`), thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
+| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, đường mỗi ngày một nút `DuongNgay.tsx` (docs/10 mục 76, kiểm `duong-ngay-test.js`), ô ngày thi, mục tiêu mỗi kỳ thi một dòng `next/man/nen/DongKyThi.tsx` (dùng chung với Hồ sơ, kiểm `dong-ky-thi-test.js`), thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba tab kỳ thi: `next/man/luyen-tap/LuyenTap.tsx`, theo dạng và đề mini: `TheoDang.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |
@@ -57,7 +57,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Cột bài ở màn học tự đứng ở bài, phần đang mở: `dungBai` trong `next/man/bai-hoc/MucLuc.tsx`, tên bài dính dưới tên chặng (`--chang`, `.stg-b .ses.here` ở app.css); luật docs/10 mục 90, kiểm `dung-bai-test.js`.
+Cột bài ở màn học tự đứng ở bài, phần đang mở: `dungBai` trong `next/man/bai-hoc/MucLuc.tsx`, tên bài dính dưới tên chặng (`--chang`, `.stg-b .ses.here` ở app.css); luật docs/10 mục 91, kiểm `dung-bai-test.js`.
 
 Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`. Ô đang mở nền hồng nhạt chữ đỏ (cùng kiểu đang chọn ở hộp Đổi chặng), ô đang học có chấm cam (nền trắng khi không mở). Cấp tốc không nằm trong `A.PATHS`: tài khoản demo, quản trị có quyền nhờ `applyOwned` (`views/checkout.js`); thêm chương trình tốc độ mới thì chạy `scripts/doi-chang-test.js`.
 
