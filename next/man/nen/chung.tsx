@@ -59,7 +59,7 @@ export function DauTrang({
   );
 }
 /* Khách mở trang con trên máy tính: thanh trên cùng là menu khách, không có tên trang, nên trang tự ghi một dòng tên kèm nút quay lại (không phải thẻ). Điện thoại và người đã đăng nhập thấy tên ở thanh trên */
-export function TenTrangKhach({ ten, ve = ['#/module', 'Học thử'] }: { ten: string; ve?: [string, string] }) {
+export function TenTrangKhach({ ten, ve = [A.url.more(), 'Học thử'] }: { ten: string; ve?: [string, string] }) {
   if (!A.auth?.guest) return null;
   return (
     <div className="ten-khach flex items-center gap-3 max-759:hidden">
@@ -203,7 +203,7 @@ export function AnhKho({ u, w, cls, alt = '' }: { u: string; w: number; cls?: st
   );
 }
 
-const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc');
+const linkKhoa = () => (A.url.goal ? A.url.goal(A.startExam()) : A.url.courses());
 /* Biểu tượng trước chữ mua: giỏ hàng, hoặc bong bóng chat khi nút đang là Liên hệ tư vấn viên (logo Zalo chỉ dành cho nút mở Zalo, anh 30/12/2026). hoi = false: nút không hỏi tư vấn viên thì bỏ biểu tượng */
 export const IcMua = ({ s, hoi = true }: { s: number; hoi?: boolean }) => (A.muaOn() ? <Icon ve="cart" s={s} /> : hoi ? <Icon ve="chat" s={s} /> : null);
 /* Thẻ kết quả cuối một bài */

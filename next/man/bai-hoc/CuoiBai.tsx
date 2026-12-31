@@ -133,11 +133,11 @@ export function CuoiBai({ M }: { M: MayBaiHoc }) {
                 {'Sang Bài ' + ke.no}
               </a>
             ) : sap ? (
-              <a className="btn b-r" href={`#/khoa-hoc/${CID}/buoi-${sap.no}`}>
+              <a className="btn b-r" href={A.url.buoi(CID, sap.no)}>
                 {A.uiTx('sesSoonT', { n: sap.no })}
               </a>
             ) : (
-              <a className="btn b-r" href={'#/khoa-hoc/' + CID}>
+              <a className="btn b-r" href={A.url.course(CID)}>
                 {chu('lsToCourse', 'Xem các bài của khóa')}
               </a>
             )}

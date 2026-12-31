@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 31/12/2026
 
 - [web] **Thanh đầu trang hai tầng, có nút Học thử** (anh yêu cầu): tầng trên là trang khóa và nút, tầng dưới là các phần của trang; cuộn xuống chỉ còn tầng dưới. docs/10 mục 87, web `docs/luong/trang-ban-hang.md`. Thanh khách của app chưa đổi.
+- [app] **Trang từng khóa làm lại theo ảnh mẫu anh gửi**: thẻ giá hoặc tiến độ ở đầu trang, một hàng chọn chặng, một hàng chọn tốc độ, danh sách bài ở cột phải. Thời lượng tính theo mức giờ của từng tốc độ (`A.hpdCua`). docs/02 mục Trang khóa, docs/10 mục 92.
 - [app][web] **Tài khoản demo chuyển thành bản học thử ở `/hoc-thu`** (anh yêu cầu): đăng nhập thường từ chối `demo`; mở link là vào thẳng app mẫu, nút Phần mua thêm mở màn cho biết phần nào phải mua, giá lấy từ Bảng giá; dữ liệu mẫu làm lại, tour 10 bước. Không đổi bảng database. docs/02 mục Bản học thử.
 - [app][web] **Học thử không chen vào luồng tư vấn** (anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ"): bỏ lời mời ở trang chủ khách, đầu chặng, cạnh Chọn lộ trình, người hết hạn; trên web bỏ dưới video, popup chặng, khối Đăng ký, landing. Mục Học thử trên menu web chờ anh chốt thanh đầu trang. docs/10 mục 89.
 - [app] **Cỡ chữ và phông đi theo tài khoản** (Team academic yêu cầu), bỏ dòng "Chỉ đổi trên máy này"; đăng nhập máy nào cũng thấy lựa chọn cũ. Không thêm bảng, cột. Vá kèm: bố cục khi phông chưa tải tới (biểu đồ kỹ năng, thẻ khóa, ô trình độ TOEIC), bảng Thêm câu trong trình soạn tự đóng khi trang vừa cuộn. docs/02 mục cuối, docs/10 mục 85, 86.

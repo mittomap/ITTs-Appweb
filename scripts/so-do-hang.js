@@ -15,6 +15,7 @@ const HANG = {
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|co-chu|phong|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$|^src\/js\/data\/tien-do-mau\.js$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|co-chu|phong|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
+  'Thêm, đổi đường dẫn, trang của app': /^src\/js\/(app|routes)\.js$|^next\/man\/khach\/ChangKhach/,
   'Thêm, đổi mục hay nút trên thanh đầu trang': /^next\/man\/nen\/Khung|^src\/js\/app\.js$/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,
@@ -25,7 +26,7 @@ const HANG = {
   'Tài trợ thành viên': /afi[\w-]*\.(js|gs)$|(^|\/)(kiem-)?tai-tro|ma-gioi-thieu|\/ma\.gs$|^src\/js\/qr\.js$/,
   'Máy chủ': /^scripts\/apps-script\/|^next\/(lib|app\/(api|bai|content-data|robots|sitemap))/,
   'Database': /^next\/bang\/|^next\/lib\/(db|may-chu\/(kho|de-thi|nhap|noi-dung|kho-mentor))|^next\/scripts\/(so-do|tach-|bai|tao-bang|nhap-sheet)|^docs\/so-do-database\/.*\.mjs$/,
-  'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
+  'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/js\/do-luong\.js$|^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
   'Chính sách, điều khoản, thanh toán': /^src\/js\/hop-dong\.js$|^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|\/(tk|order)\.gs$|^next\/lib\/may-chu\/(tai-khoan|don)\.ts$/,
   'Liên hệ': /^src\/js\/data\/(settings|chan-trang)\.js$|ChanTrang\.tsx$|chan-trang-/,
   'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^src\/thu-tu-ma\.json$/

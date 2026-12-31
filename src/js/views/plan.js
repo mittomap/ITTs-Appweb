@@ -11,7 +11,10 @@
   const minsOf = (pl) => { if (+pl.mins > 0) return +pl.mins; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? Math.round(+S.hpd * 60) : 90; };
   A.planMins = () => minsOf(P());
   /* Số giờ mỗi ngày của học viên cho mọi chỗ nói "bao nhiêu tuần": đã đặt ở Lộ trình, không thì câu trả lời tư vấn, không thì 1,5 giờ như tư vấn */
-  A.myHpd = () => { const m = +P().mins; if (m > 0) return m / 60; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? +S.hpd : 1.5; };
+  const hpdRieng = () => { const m = +P().mins; if (m > 0) return m / 60; const S = A.goalState ? A.goalState.saved() : {}; return S.exam && +S.hpd > 0 && ((S.tk || {}).hpd || (S.gf || {}).hpd) ? +S.hpd : 0; };
+  A.myHpd = () => hpdRieng() || 1.5;
+  /* Số giờ mỗi ngày để tính một chương trình mất bao lâu ở trang Khóa học, trang khóa, hộp So sánh mở từ đó: không thấp hơn mức ít nhất của tốc độ ghi ngay trên ô. Chưa có khóa, chưa nói mỗi ngày học bao lâu thì tính đúng mức ít nhất đó (31/12/2026: trước đây tốc độ nào cũng tính 1,5 giờ nên Bình thường và Nhanh cùng ra 3 tháng) */
+  A.hpdCua = (c) => { const it = A.phutItNhat(c) / 60, h = hpdRieng() || (A.examStages(c.exam).some((x) => x.owned) ? 1.5 : 0); return Math.max(h, it) || 1.5; };
   const prof = () => store.get().profile;
   const parse = (k) => { const [y, m, d] = String(k).split('-').map(Number); return new Date(y, m - 1, d); };
   const addD = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
@@ -47,9 +50,9 @@
       return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Bạn làm liền 2 phần, nếu thoát giữa chừng thì bài vẫn được giữ' : 'Làm tiếp phần Viết và Nói của đề này',
         done: () => { const D = mockState(id); return k === 'm1' ? !!(D && D.sec >= 2) || tested(id) : tested(id); } };
     }
-    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: store.streak() ? 'Giữ chuỗi ngày học' : 'Bắt đầu chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
+    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: A.url.drill('daily'), note: store.streak() ? 'Giữ chuỗi ngày học' : 'Bắt đầu chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
     if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: A.url.drill(id), manual: true }; }
-    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
+    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: A.url.progress(), note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
   }
   const legName = (id) => { const c = A.findCourse(id) || {}, ten = c.id ? A.changTen(c) : ''; return 'chặng ' + ten; };

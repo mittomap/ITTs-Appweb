@@ -448,7 +448,7 @@ dangKy('write', (id) => {
   const x = id ? A.copyTexts().find((y) => y.id === id) : undefined;
   return {
     title: 'Luyện gõ nhanh',
-    crumb: ['#/module', 'Module khác'],
+    crumb: [A.url.more(), 'Module khác'],
     edit: () => '#/bai-chep',
     than: x ? <ChepBai x={x} /> : <DanhSach />,
   };
