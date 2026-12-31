@@ -1,4 +1,4 @@
-/* Thanh đầu trang của khách không ngợp (docs/10 mục 86): số mục, số nút, khoảng thở, một nút nhấn, không tràn. Thước, con số: thanh-dau-do.js (web dùng chung).
+/* Thanh đầu trang của khách không ngợp (docs/10 mục 87): số mục, số nút, khoảng thở, một nút nhấn, không tràn. Thước, con số: thanh-dau-do.js (web dùng chung).
    Cần máy chủ: python3 scripts/may-chu.py &   Chạy: node scripts/thanh-dau-test.js (~10 giây) */
 const { chromium } = require('./chu-thuong.js').hienThu(), { doThanh, soi, thuThuoc } = require('./thanh-dau-do.js');
 const B = process.env.BASE || 'http://localhost:8765/index.html', G = B.replace(/[^/]*$/, '');

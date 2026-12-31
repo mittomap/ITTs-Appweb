@@ -363,6 +363,7 @@ html.mq-dk-drag .mq-dk-top{cursor:grabbing!important}
    để không cuộn vẫn thấy khung gọi và mọi nút. Video cao hơn thì khung giãn theo, không cắt */
 .mqs-main .mqh-zslot{min-height:clamp(300px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 180px),460px);aspect-ratio:auto;display:grid;align-items:center}
 .mqs-main:has(>.mqc-ring) .mqh-zslot{min-height:clamp(260px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 284px),460px)}
+@media (max-width:1420px) and (min-width:1024px){.mqs-main .mqh-zslot{min-height:clamp(262px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 180px),460px)}.mqs-main:has(>.mqc-ring) .mqh-zslot{min-height:clamp(228px,calc(100vh * var(--vf,1) - var(--mqbh,88px) - 326px),460px)}} /* laptop: dòng báo xuống hai hàng, khung phòng nhường chỗ để nút không rơi khỏi màn */
 .mqs-main>.mqc-ring,.mqs-main .mqh-ctl{margin:0}
 @media (max-width:900px){.mqs-min .mqs-side{width:100%}.mqs-min .mqs-side>:not(.l-grip){display:flex}}
 /* Chuông gọi Mentor: có học viên chờ mà chưa vào phòng Mentor / đang ngưng nhận; trình duyệt tắt tiếng (cùng màu với .er-alert) */

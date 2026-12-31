@@ -14,6 +14,8 @@ export default function Layout({ children }: { children: ReactNode }) {
         <Lai />
         <base href="/" />
         <meta name="darkreader-lock" />
+        {/* Xác minh app.thetutors.edu.vn trong Business Manager của Meta. Bỏ thẻ là có thể mất xác minh. */}
+        <meta name="facebook-domain-verification" content="fx917clsdjbh7lhc3oij7midmdv21c" />
         <meta name="app-version" content={'?v=' + V} />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />

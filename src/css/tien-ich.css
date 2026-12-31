@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu f27350f7388a8f83 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2e90356e41c26004 */
 *,
 ::before,
 ::after {
@@ -1066,6 +1066,9 @@
 }
 .flex-row {
   flex-direction: row;
+}
+.flex-nowrap\! {
+  flex-wrap: nowrap !important;
 }
 .flex-wrap {
   flex-wrap: wrap;
@@ -2362,10 +2365,6 @@
 .outline-none {
   --tw-outline-style: none;
   outline-style: none;
-}
-.select-none {
-  -webkit-user-select: none;
-  user-select: none;
 }
 .\[--thB\:\#E4E7ED\] {
   --thB: #E4E7ED;
@@ -4257,9 +4256,6 @@
 .\[\&_input\]\:h-0\.25 input {
   height: calc(4px * 0.25);
 }
-.\[\&_input\]\:h-4 input {
-  height: calc(4px * 4);
-}
 .\[\&_input\]\:h-4\.5 input {
   height: calc(4px * 4.5);
 }
@@ -4268,9 +4264,6 @@
 }
 .\[\&_input\]\:w-0\.25 input {
   width: calc(4px * 0.25);
-}
-.\[\&_input\]\:w-4 input {
-  width: calc(4px * 4);
 }
 .\[\&_input\]\:w-4\.5 input {
   width: calc(4px * 4.5);
@@ -4283,9 +4276,6 @@
 }
 .\[\&_input\]\:flex-none input {
   flex: none;
-}
-.\[\&_input\]\:\[accent-color\:var\(--ac\)\] input {
-  accent-color: var(--ac);
 }
 .\[\&_input\]\:\[accent-color\:var\(--red\)\] input {
   accent-color: var(--red);
@@ -5261,20 +5251,12 @@
     padding-block: calc(4px * 5);
   }
 }
-@container (max-width:999.98px) {
-  .\[\@container_\(max-width\:999\.98px\)\]\:mx-auto {
+@container (max-width:899.98px) {
+  .\[\@container_\(max-width\:899\.98px\)\]\:mx-auto {
     margin-inline: auto;
   }
-  .\[\@container_\(max-width\:999\.98px\)\]\:mt-4 {
+  .\[\@container_\(max-width\:899\.98px\)\]\:mt-4 {
     margin-top: calc(4px * 4);
-  }
-}
-@container (min-width:1000px) {
-  .\[\@container_\(min-width\:1000px\)\]\:grid-cols-\[minmax\(0\,41fr\)_minmax\(0\,59fr\)\] {
-    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
-  }
-  .\[\@container_\(min-width\:1000px\)\]\:pr-5 {
-    padding-right: calc(4px * 5);
   }
 }
 @container (min-width:600.02px) {
@@ -5323,6 +5305,9 @@
   .\[\@container_\(min-width\:900px\)\]\:grid-cols-\[1fr_auto\] {
     grid-template-columns: 1fr auto;
   }
+  .\[\@container_\(min-width\:900px\)\]\:grid-cols-\[minmax\(0\,41fr\)_minmax\(0\,59fr\)\] {
+    grid-template-columns: minmax(0, 41fr) minmax(0, 59fr);
+  }
   .\[\@container_\(min-width\:900px\)\]\:\[grid-template-rows\:subgrid\] {
     grid-template-rows: subgrid;
   }
@@ -5334,6 +5319,14 @@
   }
   .\[\@container_\(min-width\:900px\)\]\:gap-y-2 {
     row-gap: calc(4px * 2);
+  }
+  .\[\@container_\(min-width\:900px\)\]\:pr-5 {
+    padding-right: calc(4px * 5);
+  }
+}
+@container (min-width:900px) and (max-width:1077.98px) {
+  .\[\@container_\(min-width\:900px\)_and_\(max-width\:1077\.98px\)\]\:\[zoom\:\.86\] {
+    zoom: .86;
   }
 }
 @container (min-width:960px) {

@@ -73,7 +73,7 @@ export class MayDe extends May {
         /* nháp hỏng: làm từ đầu */
       }
     /* Bài bấm giờ: chờ học viên bấm Bắt đầu rồi mới hiện đề và chạy giờ */
-    this.started = T.skill === 'speaking' || pm || !!this.clk || !!cu;
+    this.started = T.skill === 'speaking' || pm || !!this.clk || !!cu || !!chu; /* phần của đề mini có bấm giờ: đồng hồ chung nằm ở mayTongHop.ts */
   }
   private nhan(D: BaiLam | null) {
     if (!D) return;
@@ -152,7 +152,7 @@ export class MayDe extends May {
 
   /* ---------- Đồng hồ ---------- */
   private chayGio() {
-    if (this.T.skill === 'speaking' || this.pm || this.done || !this.started) return;
+    if (this.chu || this.T.skill === 'speaking' || this.pm || this.done || !this.started) return;
     if (this.run) this.run();
     this.run = null;
     if (!this.clk) this.clk = A.clk.make(this.left);
@@ -273,6 +273,10 @@ export class MayDe extends May {
       if (v) this.nop(false);
       else this.toiCau(trong[0]);
     });
+  }
+  /* Đề mini hết giờ: phần này nộp như đang có */
+  nopLuon() {
+    this.nop(false);
   }
   private nop(hetGio: boolean) {
     if (this.done) return;

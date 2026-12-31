@@ -57,7 +57,7 @@
     'ws-head': { name: 'Sổ câu sai: đầu trang' },
     'ws-redo': { name: 'Sổ câu sai: nút Làm lại câu này' },
     weak: { name: 'Tiến độ: điểm mạnh, yếu theo dạng câu (chuyển từ Luyện tập sang 16/12/2026)' },
-    timer: { name: 'Luyện tập: ô Bấm giờ trên thẻ đề' },
+    timer: { name: 'Luyện tập: nút Làm bài trên thẻ đầu tiên (bấm thì chọn có bấm giờ hay không)' },
     kho: { name: 'Luyện tập, Thi thử: hàng tab theo kỳ thi (chỉ có khi mở được từ hai kỳ thi)' },
     mix: { name: 'Luyện tập: nút lọc Tổng hợp' },
     'mock-card': { name: 'Thi thử: thẻ đề đầu tiên' },

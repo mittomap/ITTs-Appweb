@@ -177,7 +177,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
-| `thanh-dau-test.js` | Thanh đầu trang của khách không ngợp (docs/10 mục 86): số mục, số nút, khoảng cách, một nút nhấn, không tràn ở 7 bề rộng; thước `thanh-dau-do.js` web dùng chung |
+| `thanh-dau-test.js` | Thanh đầu trang của khách không ngợp (docs/10 mục 87): số mục, số nút, khoảng cách, một nút nhấn, không tràn ở 7 bề rộng; thước `thanh-dau-do.js` web dùng chung |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
@@ -295,7 +295,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa; trang khóa của kỳ thi, mở sẵn chặng trong mã (`vstep-b1`, `aptis-b2`...), mã kỳ thi (`aptis`) thì mở chặng đang học |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
-| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
+| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/bam-gio, /khong-bam-gio]` | Luyện tập, một đề |
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
@@ -347,7 +347,6 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 |---|---|---|
 | `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `next/man/luyen-tap/may.ts` |
 | `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `next/man/thi-thu/mayVstep.ts`, `mayNhieuPhan.ts` |
-| `itts-timer-per` | Đề nào bật bấm giờ | `next/man/luyen-tap/LuyenTap.tsx` |
 | `itts-exam-regs` | Đăng ký thi, bản sao từ máy chủ, số giấy tờ đã che | `examreg.js` |
 | `itts-exam-reg-draft[-<mã>]` | Đơn đăng ký thi đang điền dở (**có số giấy tờ**, gửi xong tự xóa) | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
@@ -414,7 +413,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
-- Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu 90% của mình để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
+- Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu của mình (nếu admin đặt dưới 100%) để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
 
 - `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt › Cỡ hiển thị) khi màn rộng từ 1024px, màn rộng thì phóng thêm theo cửa sổ (`A.rongZoom`, docs/10 mục 63); gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
 - Dưới zoom có 2 hệ đo: `getBoundingClientRect`, `scrollY`, `innerWidth/innerHeight`, `clientX`, `scrollHeight` của trang là px màn hình; giá trị ghi vào `style` (left, top, width, minHeight), `offsetWidth/Height`, `scrollTop` của khung cuộn bên trong là px trang. Đổi: px trang = px màn hình / `A.zf()`.

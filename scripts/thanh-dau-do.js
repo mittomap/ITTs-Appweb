@@ -1,4 +1,4 @@
-/* Thước đo thanh đầu trang có ngợp không (docs/10 mục 86; anh 31/12/2026: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm").
+/* Thước đo thanh đầu trang có ngợp không (docs/10 mục 87; anh 31/12/2026: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm").
    Hàm `do` chạy trong trang (page.evaluate). App (thanh-dau-test.js) và web (kiem-tra-thanh-dau.js, chép qua sync-from-app.js) dùng chung: sửa ở repo app.
    LUAT là nơi duy nhất giữ các con số. Đơn vị px là px của trang, đã bỏ phần phóng to thu nhỏ (zoom). */
 const LUAT = { muc: 6 /* nhiều nhất bấy nhiêu mục chữ ở hàng menu, menu con tính là một */, tong: 8 /* mục chữ + nút, kể cả nút chỉ người quản trị thấy; không tính logo */, ke: 24 /* chữ mục này cách chữ mục kế ít nhất, màn từ 1280px */, keHep: 12 /* như trên, màn hẹp hơn 1280px */, logo: 28 /* logo cách chữ đầu tiên ít nhất */, manh: 1 /* nút nền màu nhấn */, tran: 0 };

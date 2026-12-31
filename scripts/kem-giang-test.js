@@ -27,7 +27,7 @@ let bad = 0; const ok = (c, t, x) => { if (!c) bad++; console.log(c ? '✓' : '�
     else {
       const K = () => p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), a = r('.ls-kem .theory-box'), e = r('#essay'), f = r('.quiz .foot'); return { trai: a.right < e.left, dinh: e.top, day: f.top - e.bottom, cuoi: f.top - a.bottom }; });
       let k = await K(); t(k.trai, 'bài giảng ở trái, ô viết ở phải', k);
-      await p.evaluate(() => scrollTo(0, 560)); await p.waitForTimeout(400); k = await K(); t(k.cuoi > -2 && k.dinh > 60 && k.day > 0, 'cuộn tới cuối bài giảng dài vẫn thấy trọn ô viết', k);
+      await p.evaluate(() => { const y = (s) => document.querySelector(s).getBoundingClientRect(); scrollTo(0, scrollY + (y('.ls-kem .theory-box').bottom - y('.quiz .foot').top + 6)); }); await p.waitForTimeout(400); k = await K(); t(k.cuoi > -2 && k.dinh > 60 && k.day > 0, 'cuộn tới cuối bài giảng dài vẫn thấy trọn ô viết', k);
     }
     await p.fill('#essay', VAN); await p.waitForTimeout(700); await mo(); t(await hien('#essay') && await p.inputValue('#essay') === VAN, 'viết dở rồi tải lại: còn bài, mở đúng thẻ Bài làm'); await p.click('.foot [data-act=check]'); await p.waitForTimeout(900);
     let r = await P(); t(r.res[1] === true && r.res[2] === true && r.man === 4, 'nộp bài viết thì bài giảng cũng tính là đã học', r);
