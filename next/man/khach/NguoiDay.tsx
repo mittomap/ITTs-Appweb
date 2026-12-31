@@ -52,7 +52,7 @@ function Trang({ ai }: { ai: Ai }) {
           </div>
           {gioi ? <GioiThieuGv toi={gia} /> : null}
           <div ref={gia} tabIndex={-1} data-the-gia className={'outline-none scroll-mt-[calc(var(--topH,64px)+8px)]' + (gioi ? ' mt-6 max-900:mt-2' : '')}>
-          <KhoiNguoiDay key={ai} ex={kyCua(ai)} chi={ai} canApp={mt ? `${A.esc(U('ndMCan', 'Cần có gói app còn hạn.'))} <a class="b-link" href="#/khoa-hoc">${A.esc(U('ndMCanB', 'Xem học phí'))}</a>` : ''} />
+          <KhoiNguoiDay key={ai} ex={kyCua(ai)} chi={ai} canApp={mt ? `${A.esc(U('ndMCan', 'Cần có gói app còn hạn.'))} <a class="b-link" href="${A.url.courses()}">${A.esc(U('ndMCanB', 'Xem học phí'))}</a>` : ''} />
           </div>
           {/* điện thoại: để dưới thẻ, cho giá và nút lên màn đầu */}
           {sang('min-[760px]:hidden')}

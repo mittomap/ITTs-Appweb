@@ -19,7 +19,7 @@ function MotDangKy({ id }: { id: string }) {
       <div className="card empty">
         <Be mood="sad" s={80} />
         <h2>Không tìm thấy đăng ký này</h2>
-        <a className="btn b-r" href="#/dang-ky-thi">
+        <a className="btn b-r" href={A.url.examRegs()}>
           Về danh sách
         </a>
       </div>
@@ -75,7 +75,7 @@ function MotDangKy({ id }: { id: string }) {
     const ve0 = () => {
       A.toast(X('erDelOk'), 'ok');
       A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== id));
-      if (A.loc.hash === A.url.examReg(id)) di('#/dang-ky-thi');
+      if (A.loc.hash === A.url.examReg(id)) di(A.url.examRegs());
       else ve(); /* đã sang trang khác trong lúc chờ thì không kéo về */
     };
     if (!r.srv) return ve0();
@@ -85,9 +85,9 @@ function MotDangKy({ id }: { id: string }) {
     );
   };
   const theoNgay = () => {
-    ho.examDate = r.date;
-    A.store.save();
-    A.toast('Lộ trình đã được tính theo ngày thi này');
+    A.setExamDate(r.exam, r.date || '');
+    const dang = A.targetField().exam;
+    A.toast(r.exam === dang ? 'Lộ trình đã được tính theo ngày thi này' : A.uiTx('erNgayKhac', { kythi: r.exam, dang }));
     ve();
   };
   const hist = (r.hist || []).slice().reverse();
@@ -130,9 +130,9 @@ function MotDangKy({ id }: { id: string }) {
               {' ' + X('erZalo')}
             </button>
           ) : null}
-          {r.status === 'registered' && r.date && n! >= 0 && ho.examDate !== r.date ? (
+          {r.status === 'registered' && r.date && n! >= 0 && A.examDateOf(r.exam) !== r.date ? (
             <button className="btn b-o" data-er="setdate" onClick={theoNgay}>
-              Dùng ngày này cho lộ trình
+              {'Dùng ngày này cho lộ trình' + (r.exam === A.targetField().exam ? '' : ' ' + r.exam)}
             </button>
           ) : null}
           {mo ? (
@@ -182,6 +182,6 @@ function MotDangKy({ id }: { id: string }) {
 dangKy('examRegDetail', (id = '') => ({
   title: 'Đăng ký thi',
   edit: () => '#/ho-so-thi/' + encodeURIComponent(id),
-  crumb: ['#/dang-ky-thi', 'Đăng ký thi'],
+  crumb: [A.url.examRegs(), 'Đăng ký thi'],
   than: <MotDangKy id={id} />,
 }));

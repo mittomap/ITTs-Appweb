@@ -344,7 +344,7 @@ function TrongApp({ coToeic }: { coToeic: boolean }) {
     coToeic
       ? { c: 'video-hoi', k: 'gxShow1', ten: 'Video tương tác', phu: 'Video dừng lại hỏi, bạn trả lời rồi học tiếp.', href: '#/tu-van', ky: 'TOEIC' }
       : { c: 'lo-trinh', k: 'gxShow1b', ten: 'Lộ trình tới ngày thi', phu: 'Mở app là biết hôm nay học gì.', href: '#/tu-van' },
-    { c: 'thi-thu-diem', k: 'gxShow2', ten: 'Thi thử có điểm ngay', phu: 'Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.', href: A.guestExam() === '?' ? '#/thi-thu' : A.url.khoThi(A.guestExam()) },
+    { c: 'thi-thu-diem', k: 'gxShow2', ten: 'Thi thử có điểm ngay', phu: 'Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.', href: A.guestExam() === '?' ? A.url.mocks() : A.url.khoThi(A.guestExam()) },
     { c: 'so-cau-sai', k: 'gxShow3', ten: 'Sổ câu sai', phu: 'Câu nào sai, app gom lại cho bạn ôn.' },
   ];
   return (

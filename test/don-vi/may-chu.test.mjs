@@ -28,3 +28,12 @@ test('hinhDung: chê dữ liệu hỏng, mã không khớp', () => { for (const 
 test('xep: giữ thứ tự, bỏ mã lạ, mã mới nằm cuối, không trùng', () => { assert.deepEqual(C.xep(['c', 'a', 'x', 'a'], ['a', 'b', 'c']), ['c', 'a', 'b']); assert.deepEqual(C.xep(null, ['a']), ['a']); assert.deepEqual(C.xep([], []), []); });
 test('tach: hai mục trùng mã thì dừng, không ghi đè lặng lẽ', () => { const k = structuredClone(K); k.PRACTICE.push(structuredClone(k.PRACTICE[0])); assert.throws(() => C.tach(k), /Trùng mã/); });
 test('tachCot: chữ của đoạn nghe, văn bản chung nằm ở câu đầu nhóm để tìm được trong admin', () => { const m = K.MOCKS.find((x) => x.exam === 'TOEIC'), x = C.tachCot('thi', structuredClone(m)), P = m.secs.flatMap((s) => s.parts).find((p) => p.sets?.some((z) => z.docs)), z = P.sets.find((y) => y.docs), chu = C.tachCot('thi', { id: 'z', exam: 'TOEIC', secs: [{ k: 'reading', parts: [{ sets: [z] }] }] }).cau[0].search_text; const tu = JSON.stringify(z.docs).match(/[A-Za-z]{9,}/g).slice(0, 5); assert.ok(tu.length && tu.every((t) => chu.includes(t)), chu); assert.ok(x.cau.some((c) => c.search_text.includes(tu[0]))); });
+
+const M = await moTs("export * from './may-chu/meta';", 'thu-meta');
+test('Conversions API: số điện thoại chỉ lấy từ tài khoản đã đối chiếu, không lấy từ thân yêu cầu', () => {
+  const m = { host: 'app.thetutors.edu.vn', ip: '1.2.3.4', ua: 'Mozilla' }, b = { ev: 'CompleteRegistration', id: 'abcdefgh-1', url: 'https://app.thetutors.edu.vn/khoa-hoc/?ve=BIMAT&utm_source=fb', sdt: '0912345678' };
+  assert.equal(M.suKien({ ...b, ck: 0 }, m), null); assert.equal(M.suKien({ ...b, ck: 1 }, m).user_data.ph, undefined); assert.equal(M.suKien({ ...b, ev: 'Purchase', ck: 1 }, m), null);
+  const e = M.suKien({ ...b, ck: 1 }, m); assert.equal(e.event_source_url, 'https://app.thetutors.edu.vn/khoa-hoc/?utm_source=fb'); assert.equal(e.action_source, 'website');
+  assert.equal(M.suKien({ ...b, ck: 1, url: 'https://app.thetutors.edu.vn/itts/ABCD-2345' }, m).event_source_url, 'https://app.thetutors.edu.vn/');
+  const s = M.suKien({ ...b, ck: 0 }, { ...m, sdt: '0912345678' }); assert.equal(s.action_source, 'system_generated'); assert.deepEqual(Object.keys(s.user_data), ['ph']); assert.match(s.user_data.ph[0], /^[0-9a-f]{64}$/); assert.equal(s.event_source_url, undefined); assert.doesNotMatch(JSON.stringify(s), /0912345678|1\.2\.3\.4|Mozilla/);
+});

@@ -10,8 +10,8 @@ const CO_Y = [/ví dụ/i /* số minh họa cách gõ trong admin */, /Khóa l�
   let sai = 0; const loi = (t) => { sai++; console.log('LỖI ' + t); }, b = await chromium.launch(), c0 = await b.newContext(), p = await c0.newPage();
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort()); await p.goto(O + 'index.html'); await p.waitForFunction(() => window.App && App.TUTOR && App.contentStamp);
   const R = await p.evaluate(() => { const A = App, cu = { gia: [], so: [], chu: [] }, J = (x) => JSON.parse(JSON.stringify(x)), le = (n) => { if (!(n > 0)) return n; cu.gia.push(n); return n + 7300; };
-    const G = J(A.GOAL), U = J(A.MENTOR_UNITS), T = J(A.TUTOR), P = J(A.PAYMENT), M = J(A.MENTOR_ROOM), C = J(A.CONTACT), V = A.hanV(A.TUTOR, A.PAYMENT);
-    const D = { GOAL: G, MENTOR_UNITS: U, TUTOR: T, PAYMENT: P, MENTOR_ROOM: M, CONTACT: C };
+    const G = J(A.GOAL), U = J(A.MENTOR_UNITS), T = J(A.TUTOR), P = J(A.PAYMENT), M = J(A.MENTOR_ROOM), C = J(A.CONTACT), MD = J(A.MODULES), V = A.hanV(A.TUTOR, A.PAYMENT);
+    const D = { GOAL: G, MENTOR_UNITS: U, TUTOR: T, PAYMENT: P, MENTOR_ROOM: M, CONTACT: C, MODULES: MD }; MD.vocab.gia = 98700; MD.dict.gia = 87600;
     const g = G.G || G; Object.keys(g.mTable).forEach((e) => { g.mTable[e] = g.mTable[e].map(le); }); Object.keys(g.mPrice).forEach((e) => { g.mPrice[e] = le(g.mPrice[e]); });
     ['day', 'month'].forEach((k) => { U[k].table = U[k].table.map(le); U[k].price = le(U[k].price); }); T.gia = T.gia.map((r) => Object.assign({}, r, { mentor: le(r.mentor), gv: le(r.gv) }));
     cu.so = [M.slots[0].from, M.slots[0].to, P.accountNo, C.hotline, C.zalo, C.hotline.replace(/\D/g, ''), C.zalo.replace(/\D/g, '')];
@@ -34,6 +34,9 @@ const CO_Y = [/ví dụ/i /* số minh họa cách gõ trong admin */, /Khóa l�
   await q.goto(O + 'dev.html'); await q.waitForFunction(() => window.App && App.assistReply && App.TUTOR);
   const be = await q.evaluate(() => ['học phí bao nhiêu', 'giá gói 3 tháng', 'giá mentor theo tháng', 'mentor theo ngày bao nhiêu tiền', 'giáo viên 1-1 giá bao nhiêu', 'mentor 1-1 bao nhiêu một buổi', 'dời lịch buổi học', 'bảo lưu được không', 'hoàn tiền thế nào', 'đổi gói được không', 'mentor trực giờ nào', 'mỗi lượt gặp mentor bao lâu', 'số hotline', 'zalo trung tâm', 'chuyển khoản số tài khoản nào', 'gói mentor dùng trong bao lâu'].map((x) => [x, JSON.stringify(App.assistReply(x)).replace(/<[^>]+>/g, ' ')]).concat((App.ASSIST.faq || []).map((f) => ['câu soạn sẵn ' + f.id, JSON.stringify(App.uiTx ? App.uiTx(f.a) : f.a)])));
   be.forEach(([h, t]) => { man++; quet('trợ lý bé', h, t); }); if (!be.some(([, t]) => /156\.300|156k/.test(t))) loi('trợ lý bé không đọc giá mới');
+  /* 3. Màn chọn lúc vào bản học thử (anh 31/12/2026: "phải có liên kết, phù hợp với chính sách bán và giá bán mới nhất"): gói app, Mentor, module, buổi 1-1 theo Bảng giá */
+  await q.goto('about:blank'); await q.goto(O + 'dev.html?khach=1&thu=1#/hoc-thu'); await q.waitForSelector('.try-bar [data-thuchon]'); await q.click('.try-bar [data-thuchon]'); await q.waitForSelector('.dlg-do'); man++;
+  const mc = await q.evaluate(() => ({ t: document.querySelector('.dlg-do').innerText.replace(/\u00a0/g, ' '), can: [App.goalMonthPrice(App.GOAL, 1, 'VSTEP').price, App.MENTOR_UNITS.day.table[0], App.MENTOR_UNITS.month.table[0], App.MODULES.vocab.gia, App.MODULES.dict.gia].map((x) => App.money(x)) })); quet('khách', 'màn chọn học thử', mc.t); mc.can.forEach((x) => { if (!mc.t.includes(x)) loi('màn chọn học thử không có giá mới ' + x); });
   await b.close();
   for (const [k, ds] of SOT) loi(`còn số cũ ${k}\n      ${ds.length} màn: ${ds.slice(0, 4).join(' · ')}`);
   if (sai && process.env.GIU) console.log('Chữ từng màn: ' + GHI); else fs.rmSync(T0, { recursive: true, force: true });

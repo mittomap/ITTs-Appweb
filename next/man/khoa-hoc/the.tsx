@@ -40,7 +40,7 @@ export function TheKhoa({ c }: { c: KhoaHoc }) {
     ten = cat ? day.slice(0, cat) + ' ' : day,
     nhip = cat ? day.slice(cat + 1) : '';
   return (
-    <a className="course-card owned" href={'#/khoa-hoc/' + c.id}>
+    <a className="course-card owned" href={A.url.course(c.id)}>
       <Html h={A.courseCover(c)} />
       <div className="c-head">
         <h3>
@@ -85,7 +85,7 @@ export function TheKhoaGon({ c }: { c: KhoaHoc }) {
     nx = S.find((s) => !A.sessionStats(s).done),
     da = S.some((s) => A.sessionStats(s).started);
   return (
-    <a className="course-card mini owned" href={'#/khoa-hoc/' + c.id} data-tour-at="owned">
+    <a className="course-card mini owned" href={A.url.course(c.id)} data-tour-at="owned">
       <Html h={A.courseCover(c)} />
       <div className="c-head">
         <h3>{A.courseName(c)}</h3>
@@ -152,7 +152,7 @@ export function TheNangCap() {
     : (Q.credit ? `Đã trừ ${A.money(Q.credit)} bạn trả cho ${Q.from.map((x) => x.short).join(', ')}` : '') +
       (U.off ? ' · ưu đãi thêm ' + A.money(U.off) : '');
   return (
-    <a className="course-card mini offer" href={'#/khoa-hoc/' + c.id} data-checkout={c.id} data-plan={U.plan.id} data-tour-at="upsell">
+    <a className="course-card mini offer" href={A.url.course(c.id)} data-checkout={c.id} data-plan={U.plan.id} data-tour-at="upsell">
       <Html h={A.courseCover(c)} />
       <div className="c-offer-l flex items-center justify-between gap-2 flex-wrap text-12 font-bold text-redI uppercase tracking-[.3px]">
         <span>
@@ -264,7 +264,7 @@ export function MoiKyThi({ X }: { X: string[] }) {
   return X.filter((e) => !S.includes(e) && A.packTerm(e).has).map((e) => (
     <div key={e} className="card pad row justify-between gap-y-2.5 gap-x-4 px-4.5 py-3.5 flex-wrap">
       <span>{t('packMore', { kythi: e })}</span>
-      <a className="btn btn-sm b-o" href={A.url.goal ? A.url.goal(e) : '#/khoa-hoc'}>
+      <a className="btn btn-sm b-o" href={A.url.goal ? A.url.goal(e) : A.url.courses()}>
         {t('packMoreBtn', { kythi: e })}
       </a>
     </div>
@@ -341,7 +341,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
     bac = hoi ? null : bacCua(LG);
   const sap = !het && !!best && !best.wait && best.left <= 14; /* sắp hết hạn mới nhắc gia hạn bằng nút; còn xa thì chỉ là một dòng link */
   const tenDich = thay(chu('ownGoal', 'Mục tiêu {kythi} {daura}'), { kythi: ex, daura: dich }),
-    thi = A.store.get().profile.examDate;
+    thi = A.examDateOf(ex);
   /* Có từ 2 kỳ thi (anh 23/12/2026: "background giống nhau nên nhìn ko phân biệt được"): mỗi kỳ thi một nền nhạt, họa tiết riêng theo màu kỳ thi, tên kỳ thi to ở đầu thẻ */
   const mau = (A.EXAMS[ex] || {}).color || '',
     nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
@@ -410,8 +410,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
                     : ''
               }
               nhan={A.courseDoneTx(cur.c)}
-              nutMo={het ? t('hzAllSes') : ''}
-              link={(x) => (het ? '#/khoa-hoc/' + cur.c.id : A.url.lesson(x.id))}
+              link={(x) => A.url.lesson(x.id)}
             />
           )
         }
@@ -427,7 +426,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
                 <Icon ve="next" s={18} />
               </a>
             ) : cho ? (
-              <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
+              <a className="btn b-r" href={A.url.course(cho.id)}>
                 {t('sesSoonAltGo', cho)}
               </a>
             ) : xong ? (
@@ -436,7 +435,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
                 <Icon ve="next" s={18} />
               </a>
             ) : null}
-            <a className="btn b-o" href={'#/khoa-hoc/' + cur.c.id}>
+            <a className="btn b-o" href={A.url.course(cur.c.id)}>
               {t('hzAllSes')}
             </a>
           </>
@@ -446,7 +445,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
         {SG.length > 1 ? (
           <div className="g-own-st flex-col grid grid-cols-[repeat(auto-fit,minmax(min(100%,260px),1fr))] gap-2.5 max-759:grid-cols-[repeat(2,minmax(0,1fr))] max-759:gap-2">
             {SG.map((x) => (
-              <a key={x.c.id} className="gl-ci" href={'#/khoa-hoc/' + x.c.id}>
+              <a key={x.c.id} className="gl-ci" href={A.url.course(x.c.id)}>
                 <span className="gl-cit">
                   <b>{thay(chu('ownStage', 'Chặng {chang}'), { chang: stg(x.c) })}</b>
                   <small>{phuChang(x)}</small>
@@ -473,7 +472,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
                 {chu('ownMore', 'Gia hạn')}
               </button>
             )}
-            <a className="b-link g-own-chg text-13 font-semibold ml-1.5 align-middle [background:none] [border:0] p-0 text-redI underline cursor-pointer" href={A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'}>
+            <a className="b-link g-own-chg text-13 font-semibold ml-1.5 align-middle [background:none] [border:0] p-0 text-redI underline cursor-pointer" href={A.url.goal ? A.url.goal(ex) : A.url.courses()}>
               {chu('ownGoalChg', 'Đổi mục tiêu')}
             </a>
             {A.startWhole(ex) && !hoi ? (

@@ -234,12 +234,13 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
   const meoTruoc = A.lessonTips(p, F, false),
     meo = G.checked && M.xongHD() ? A.lessonTips(p, F, true) : meoTruoc,
     be = loiBe(M, q, nM, meo.length > 0),
-    thoat = chu('lsExit', 'Thoát về trang khóa học, kết quả vẫn được giữ'),
+    ra = A.loiRaBai(CID),
+    thoat = A.auth?.guest ? ra.ten : chu('lsExit', 'Thoát về trang khóa học, kết quả vẫn được giữ'),
     khoa = M.khoaCau() + ':' + M.lan;
   return (
     <div className="card quiz">
       <div className="qtop">
-        <a className="nav q-exit" href={'#/khoa-hoc/' + CID} aria-label={thoat} title={thoat}>
+        <a className="nav q-exit" href={ra.href} aria-label={thoat} title={thoat}>
           <DauX />
           <span aria-hidden="true">{chu('lsExitShort', 'Thoát')}</span>
         </a>

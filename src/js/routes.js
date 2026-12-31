@@ -19,6 +19,8 @@
     plan: () => '#/lo-trinh',
     courses: () => '#/khoa-hoc',
     course: (cid) => '#/khoa-hoc/' + cid,
+    /* Bài theo số thứ tự trong khóa: dùng cho bài chưa mở (chưa có mã bài); đã có mã bài thì dùng lesson() */
+    buoi: (cid, no) => A.url.course(cid) + '/buoi-' + no,
     /* Sổ câu sai của khóa: gom câu sai mọi buổi */
     homework: () => '#/bai-giao',
     mistakes: (cid) => '#/khoa-hoc/' + (cid || (A.myCourse && A.myCourse()) || A.MAIN_COURSE || 'vstep-b1ft') + '/so-cau-sai',
@@ -41,6 +43,8 @@
     },
     /* Xem lại bài luyện đã nộp gần nhất của một đề (A.lastResult) */
     result: (id) => A.url.exam(id) + '/ket-qua',
+    /* Bài luyện Mentor giao trong phòng */
+    mentorHw: (k) => '#/luyen-tap/bai-mentor/' + encodeURIComponent(k),
     drill: (kind) => (kind === 'daily' ? '#/luyen-tap/luyen-nhanh' : '#/luyen-tap/dang-cau/' + (QT[kind] || kind)),
     mocks: () => '#/thi-thu',
     /* Tab Thi thử của một kỳ thi */

@@ -15,6 +15,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 | `src/admin/admin.js` | Menu `SECTIONS`, dữ liệu, nút bấm, chọn trang (`render`) của mọi trang quản trị, cả Cổng Mentor |
 | `next/man/quan-tri/*.tsx` | **Phần vẽ** của các trang đó, viết bằng React: file nào, luật gì ở `next-postgres.md` mục Màn quản trị. Gói thành `src/admin/man-qt.js` (sinh ra) |
 | `src/admin/kho.js` | Chỉ ở bản Next.js: Kho bài tập, chọn mục để xuất bản, hộp hỏi khi hai người sửa trùng. Bài nằm trong PostgreSQL: `next-postgres.md` mục Kho bài |
+| `src/admin/do-luong-qt.js` | Cài đặt › Đo lường quảng cáo: docs/luong/nen-chung.md mục cuối |
 | `src/admin/mo-ban.js` | Tổng quan › Sẵn sàng mở bán: công tắc Đang bán thật (`RULES.selling`, đọc bằng `A.selling()`), công tắc Hiện trên Google và tiêu đề, mô tả trên Google của từng trang (`RULES.googleOn`, `RULES.seo`; bản chính đọc lúc xuất bản, docs/luong/lien-ket-web.md), danh sách tự kiểm. Bật rồi thì đăng nhập quản trị bằng mật khẩu máy chủ (`A.auth.adminSafe`) |
 | `src/admin/studio.js`, `studio.css` | Trình soạn `#/soan/...` |
 | `src/admin/qt-them.js` | Form soạn 8 dạng câu thêm (`A.qxStudio`), nối vào `studio.js` qua biến `QXS`, nạp trước `studio.js` |
@@ -53,4 +54,4 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 
 **Lịch sử thay đổi:** bản trước mỗi lần lưu nằm ở `itts-admin-snap` (localStorage, chỉ trên máy đó, tối đa 12 bản); nút Quay về bản trước là `backTo` trong `admin.js`.
 
-**Ẩn, mở một kỳ thi:** Thông tin kỳ thi › công tắc ở dòng của kỳ thi. Tắt thì khách, học viên, tài khoản demo không thấy, trang quản trị vẫn soạn được như thường (`A.xemDu`, `A.examOff` ở `data/toeic.js`). `dot` là số máy dùng, không hiện thành ô. TOEIC đang tắt: docs/luong/hoc-toeic.md mục Ẩn, mở lại.
+**Ẩn, mở một kỳ thi:** Thông tin kỳ thi › công tắc ở dòng của kỳ thi. Tắt thì khách, học viên, bản học thử không thấy, trang quản trị vẫn soạn được như thường (`A.xemDu`, `A.examOff` ở `data/toeic.js`). `dot` là số máy dùng, không hiện thành ô. TOEIC đang tắt: docs/luong/hoc-toeic.md mục Ẩn, mở lại.

@@ -143,7 +143,7 @@ const DAT: Record<Cho, string> = {
   phai: 'left-full top-1/2 ml-1.5 [transform:translateY(-50%)]',
 };
 export type Nay = { i: number; nhan: string; ten: string };
-/* nay: bài đang đứng (không có: đã học hết chặng); link: ô bài dẫn tới đâu, không có thì chỉ xem thông tin */
+/* nay: bài đang đứng (không có: đã học hết chặng); link: ô bài dẫn tới đâu */
 function Duong({ H: H0, c, nay, link, muc, className }: { H: Hinh; c: KhoaHoc; nay: Nay | null; link?: (s: Bai) => string; muc: string; className: string }) {
   const S = A.sessionsOf(c.id),
     N = Math.max(A.courseTotalN(c) || 0, S.length),

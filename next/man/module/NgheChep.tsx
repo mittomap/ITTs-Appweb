@@ -3,6 +3,7 @@ import { A, chu, mmss, type BaiNghe, type ChepDo } from '../nen/app';
 import { AnhKho, Be, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Nghe chép chính tả: nghe từng câu rồi gõ lại, mỗi màn một câu (kho A.CHEP lấy từ OLMS, scripts/olms/kho.js).
    Lưu: copyBest['dict:bài'] kết quả tốt nhất, copyHist['dict:bài'] 30 lượt gần nhất, chepDo[bài] bài đang làm dở */
@@ -594,10 +595,12 @@ function KetQua({ x, D, kq, lamLai }: { x: BaiNghe; D: ChepDo; kq: { acc: number
 }
 
 dangKy('chep', (id) => {
+  const khoa = khoaModule('dict');
+  if (khoa) return khoa;
   const x = id ? A.CHEP.find((y) => y.id === id) : undefined;
   return {
     title: x ? x.title : 'Nghe chép chính tả',
-    crumb: (x ? [A.url.write('dict'), 'Nghe chép chính tả'] : ['#/module', 'Module khác']),
+    crumb: (x ? [A.url.write('dict'), 'Nghe chép chính tả'] : [A.url.more(), 'Module khác']),
     edit: () => '#/bai-nghe-chep',
     than: x ? <LamBai key={x.id} x={x} /> : <DanhSach />,
   };

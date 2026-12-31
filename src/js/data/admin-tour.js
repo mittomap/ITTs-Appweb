@@ -63,7 +63,7 @@
 
     /* Quy tắc học */
     C('rules', F('RULES', ['unlockPct']), 'Mốc mở khóa', 'Đây là tỷ lệ đúng học viên cần đạt để mở phần sau và bài sau. Khi bạn hạ mốc này, học viên qua bài dễ hơn.', 'hi'),
-    C('demo', F('RULES', ['demoAccount']), 'Tài khoản mẫu', 'Khi bật, người đang dùng có sẵn dữ liệu mẫu, tự làm mới mỗi ngày, để giới thiệu app. Bạn nhớ tắt khi dùng thật.', 'think'),
+    C('demo', F('RULES', ['demoAccount']), 'Bản học thử', 'Khi bật, khách vào được app với vai một học viên mẫu từ trang Học thử, không cần tài khoản.', 'think'),
     S('rules', 'ed-status', 'Nhớ lưu', 'Sửa xong bấm Lưu thay đổi ở thanh dưới, mở app để thử rồi xuất bản.', 'win'),
 
     /* Thanh toán */
@@ -202,6 +202,8 @@
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
       'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Đăng nhập bằng mật khẩu máy chủ. Từ lúc bật, trang quản trị chỉ nhận mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
+    G('Cài đặt', 'Đổi mã Facebook, Google để đo quảng cáo', 'Khi đổi Pixel, Tag Manager hoặc xác minh lại tên miền app.', [
+      'Mở Cài đặt › Đo lường quảng cáo.', 'Dán mã vào đúng ô. Ô chỉ nhận mã, không nhận cả đoạn script.', 'Muốn ngừng đo thì gạt công tắc sang Đang tắt.', 'Xuất bản, đợi khoảng một phút rồi mới bấm Xác minh bên Facebook hoặc Google.'], '#/do-luong', ''),
     G('Bán hàng', 'Học viên quên mật khẩu', 'Khi học viên nhắn không đăng nhập được.', [
       'Chỉ làm khi tin nhắn tới từ đúng Zalo của số điện thoại đó.', 'Mở Học viên ở menu, tìm số điện thoại, bấm vào tên.', 'Bấm Cấp mật khẩu tạm ở mục Tài khoản, rồi bấm Chép tin nhắn rồi gửi cho học viên. Mật khẩu tạm chỉ dùng một lần, nhắc học viên vào ngay rồi đổi.', 'Khóa và tiến độ của học viên giữ nguyên.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Cấp gói cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
@@ -222,8 +224,8 @@
       'Mở Kỳ thi › Đơn vị tổ chức thi, chọn đơn vị ở nơi học viên muốn thi.', 'Mở link nguồn để xem lịch mới nhất của đơn vị.', 'Lệ phí, địa chỉ, hạn nộp đổi thì sửa luôn và sửa Ngày cập nhật.'], '#/don-vi-thi', 'examregs'),
     G('Học viên & kỳ thi', 'Tìm câu nên sửa', 'Hằng tuần, để nâng chất lượng bài.', [
       'Mở Việc cần xử lý › Câu học viên hay vấp.', 'Xem câu học viên làm lâu hoặc hay sai, đọc gợi ý ở cột Nhận xét.', 'Bấm Sửa nội dung để thêm gợi ý, làm rõ đề hoặc giải thích.'], '#/noi-dung-can-xem-lai', 'pace'),
-    G('Cài đặt', 'Đổi quy tắc học, tài khoản mẫu', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
-      'Mở Cài đặt › Quy tắc học.', 'Mốc mở khóa: % đúng để mở phần, bài sau.', 'Các lựa chọn số phút học mỗi ngày, số lượt giữ chuỗi tặng sẵn.', 'Tắt tài khoản mẫu ở Cài đặt › Tài khoản mẫu khi dùng thật để học viên không thấy dữ liệu demo.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
+    G('Cài đặt', 'Đổi quy tắc học, bản học thử', 'Khi muốn học dễ hoặc khó hơn, hoặc trước khi dùng thật.', [
+      'Mở Cài đặt › Quy tắc học.', 'Mốc mở khóa: % đúng để mở phần, bài sau.', 'Các lựa chọn số phút học mỗi ngày, số lượt giữ chuỗi tặng sẵn.', 'Bản học thử cho khách bật, tắt ở Cài đặt › Bản học thử.', 'Lưu, xem trước, xuất bản.'], '#/quy-tac-hoc', 'rules'),
     G('Cài đặt', 'Thông tin trung tâm, chữ giao diện, danh hiệu', 'Khi đổi hotline, cơ sở, câu chào trang chủ.', [
       'Thông tin trung tâm: tên, hotline, Zalo, email, website, các cơ sở.', 'Trải nghiệm học viên › Chữ trên app: câu chào trang chủ, nhãn độ khó, lý do phản ánh.', 'Trải nghiệm học viên › Danh hiệu › thẻ Cuối phần: tên danh hiệu theo % đúng.', 'Lưu và xuất bản.'], '#/thong-tin-trung-tam', 'edit'),
     G('Bạn đồng hành & hướng dẫn', 'Sửa bé đồng hành và màu nhấn', 'Khi đổi tính cách, câu thoại hay màu của các bé.', [
@@ -337,7 +339,7 @@
     soan: { name: 'Trình soạn: Khóa học & bài học', re: /^#\/soan(\/khoa-hoc.*)?$/, go: () => '#/soan/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/0/0' },
     'soan-lt': { name: 'Trình soạn: Luyện tập', re: /^#\/soan\/luyen-tap/, go: () => { const i = Math.max(0, (A.PRACTICE || []).filter((x) => !x._ol).findIndex((x) => x.blocks)); return '#/soan/luyen-tap/mixed/' + i + '/0'; } },
     'soan-tt': { name: 'Trình soạn: Thi thử', re: /^#\/soan\/thi-thu/, go: () => '#/soan/thi-thu/0' },
-    demo: { name: 'Tài khoản mẫu', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
+    demo: { name: 'Bản học thử', re: R('tai-khoan-mau'), go: () => '#/tai-khoan-mau' },
     rules: { name: 'Quy tắc học', re: R('quy-tac-hoc'), go: () => '#/quy-tac-hoc' },
     payment: { name: 'Thanh toán', re: R('thanh-toan'), go: () => '#/thanh-toan' },
     plans: { name: 'Bảng giá: Gói khóa học', re: R('goi-app'), go: () => '#/goi-app' },

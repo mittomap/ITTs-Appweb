@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu fe1cfba10038f15e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 49686296ba5e4b22 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1061,6 +1061,7 @@
   var CONSENT = "itts-mq-consent";
   var CONSENT_V = 2;
   var consentGet = () => {
+    if (A.auth && A.auth.trial) return { at: Date.now(), v: CONSENT_V };
     try {
       const v = JSON.parse(localStorage.getItem(CONSENT) || "null");
       return v && (v.v || 1) >= CONSENT_V ? v : null;
@@ -1211,6 +1212,31 @@
     ["Võ Minh Khang", "Ngữ pháp, từ vựng", "Câu điều kiện loại 2 và 3 khác nhau thế nào khi viết thư?"],
     ["Đỗ Gia Linh", "Đọc", "Bài đọc 4 em làm không kịp giờ, nên đọc câu hỏi trước hay đọc bài trước?"]
   ];
+  var seedThu = (d) => {
+    const thu = d;
+    if (!(A.auth && A.auth.trial) || thu.thu) return false;
+    thu.thu = 1;
+    const ai = A.auth.tryAi || "", L = ai === "moi" ? [] : ai === "aptis" ? ["A"] : ai === "ca-hai" ? ["A", "V"] : ["V"];
+    L.forEach(
+      (k, i) => d.asks.push({
+        id: nid(d, "a"),
+        demo: true,
+        me: true,
+        name: meName(),
+        skill: k === "V" ? "Viết" : "Nói",
+        text: A.uiTx("thuHoi" + k),
+        files: [],
+        at: Date.now() - (51 + i * 24) * 60 * MIN,
+        from: "text",
+        status: "ans",
+        seen: true,
+        answer: A.uiTx("thuTra" + k),
+        ansBy: "Mentor",
+        ansAt: Date.now() - (47 + i * 24) * 60 * MIN
+      })
+    );
+    return L.length > 0;
+  };
   var seed = (d) => {
     if (d.seeded || !isDemo() || api() || !nowSlot()) return false;
     d.seeded = true;
@@ -1277,7 +1303,7 @@
           noteBy: "Mentor mẫu"
         });
     });
-    if (!d.asks.some((a) => a.demo)) {
+    if (!(A.auth && A.auth.trial) && !d.asks.some((a) => a.demo)) {
       d.asks.push({
         id: nid(d, "a"),
         demo: true,
@@ -1320,7 +1346,7 @@
       return d2;
     }
     const d = load();
-    const a = seed(d), b = tick(d, auto == null ? isDemo() : auto);
+    const a = [seedThu(d), seed(d)].some(Boolean), b = tick(d, auto == null ? isDemo() : auto);
     if (a || b || d.fresh) {
       delete d.fresh;
       save(d);
@@ -1575,7 +1601,7 @@
         d: String(t.date || "").slice(0, 10),
         k: String(t.skill || "")
       }));
-      const tf = A.targetField ? A.targetField(c ? c.exam : void 0) : null, xd = String((st.profile || {}).examDate || ""), sp = c && A.speedOf ? A.speedOf(c) : "", muc = tf && tf.exam ? {
+      const tf = A.targetField ? A.targetField(c ? c.exam : void 0) : null, xd = String((tf && tf.exam ? A.examDateOf(tf.exam) : (st.profile || {}).examDate) || ""), sp = c && A.speedOf ? A.speedOf(c) : "", muc = tf && tf.exam ? {
         ex: tf.exam,
         g: tf.set ? String(tf.val) : "",
         d: xd >= today() ? xd : "",

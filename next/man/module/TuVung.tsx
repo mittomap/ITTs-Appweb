@@ -3,6 +3,7 @@ import { A, chu, type Topic } from '../nen/app';
 import { AnhKho, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Bộ sưu tập từ vựng: lưới topic và bảng từ của một topic. Sổ tay của tôi: store.notebook[từ] = id topic */
 const so = () => {
@@ -61,7 +62,7 @@ function DanhSach() {
             value={tim}
             onChange={(e) => setTim((timNho = e.target.value))}
           />
-          <a className="btn b-o btn-sm" href="#/module/tu-vung/so-tay">
+          <a className="btn b-o btn-sm" href={A.url.notebook()}>
             <Icon ve="cards" s={16} />
             {' Sổ tay của tôi' + (luu ? ` (${luu})` : '')}
           </a>
@@ -72,7 +73,7 @@ function DanhSach() {
           const n = t.words.filter((w) => so()[w[0]!]).length,
             N = t.words.length;
           return (
-            <a key={t.id} className="vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]" href={'#/module/tu-vung/' + t.id}>
+            <a key={t.id} className="vt-card flex flex-col rounded-18 bg-card border border-line overflow-hidden no-underline text-ink [box-shadow:0_6px_18px_rgba(15,23,42,.06)] [transition:transform_.15s,box-shadow_.15s] hover:[transform:translateY(-3px)] hover:[box-shadow:0_12px_26px_rgba(15,23,42,.1)]" href={A.url.vocab(t.id)}>
               <div className="relative aspect-[400/190] overflow-hidden bg-soft">
                 <AnhKho u={t.img} w={640} cls="vt-cover" />
                 {t.level ? <span className="vt-lvl absolute top-2.5 right-2.5 w-11 h-11 rounded-[50%] grid place-items-center font-extrabold text-15 text-redI max-759:w-9 max-759:h-9 max-759:text-13 max-759:top-2 max-759:right-2 bg-[color-mix(in_srgb,var(--card)_94%,transparent)] [border:0] [box-shadow:0_1px_4px_rgba(15,23,42,.18)]">{t.level}</span> : null}
@@ -130,12 +131,12 @@ function MotTopic({ t }: { t: Topic }) {
   const trong = <span className="muted">–</span>;
   return (
     <div className="stack vt">
-      <TenTrangKhach ten={t.name} ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
+      <TenTrangKhach ten={t.name} ve={[A.url.vocab(), 'Bộ sưu tập từ vựng']} />
       <div className="row v-tools gap-3 items-center">
         <span className="text-14 font-semibold text-ink2">{`${t.level ? 'Trình độ ' + t.level + ' · ' : ''}Đã lưu ${n}/${t.words.length} từ vào sổ tay`}</span>
         <div className="row gap-2.5">
           <TocDoDoc />
-          <a className="btn b-o btn-sm" href="#/module/tu-vung/so-tay">
+          <a className="btn b-o btn-sm" href={A.url.notebook()}>
             <Icon ve="cards" s={16} />
             {' Sổ tay của tôi'}
           </a>
@@ -228,9 +229,11 @@ function MotTopic({ t }: { t: Topic }) {
 }
 
 dangKy('vocab', (id) => {
+  const khoa = khoaModule('vocab');
+  if (khoa) return khoa;
   const t = id ? A.vtopic(id) : undefined;
   if (id && !t) return null;
   return t
-    ? { title: t.name, crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'], edit: () => '#/bo-tu-vung', than: <MotTopic t={t} /> }
-    : { title: 'Bộ sưu tập từ vựng', crumb: ['#/module', 'Module khác'], edit: () => '#/bo-tu-vung', than: <DanhSach /> };
+    ? { title: t.name, crumb: [A.url.vocab(), 'Bộ sưu tập từ vựng'], edit: () => '#/bo-tu-vung', than: <MotTopic t={t} /> }
+    : { title: 'Bộ sưu tập từ vựng', crumb: [A.url.more(), 'Module khác'], edit: () => '#/bo-tu-vung', than: <DanhSach /> };
 });

@@ -60,7 +60,7 @@ function HocTiep({ days }: { days: number | null }) {
   if (nhanh) phu = [H.href, t('hzLesson', { n: s!.no })];
   else if (H.pick && !H.c) phu = null; /* chưa chọn mục tiêu: chỉ một nút Chọn lộ trình, các lối dùng thử ở khối ngay dưới */
   else if (khac && khac.s) phu = [A.url.lesson(khac.s.id), `${khac.c.exam}: Bài ${khac.s.no}`];
-  else if (A.testExams(A.PRACTICE).length && H.href !== '#/luyen-tap') phu = ['#/luyen-tap', 'Luyện tập'];
+  else if (A.testExams(A.PRACTICE).length && H.href !== A.url.practice()) phu = [A.url.practice(), 'Luyện tập'];
   const P = phu as [string, string] | null,
     nay0 = c ? dangDung(c, s, H.renew ? 'thcDung' : H.mine ? (H.started ? 'thcNay' : 'thcTiep') : 'thcThu') : undefined,
     loiChao = `${chao()}, ${st.profile.name || 'bạn'}`,
@@ -85,7 +85,7 @@ function HocTiep({ days }: { days: number | null }) {
     nut = (
       <>
         {nhanh ? (
-          <a className="btn b-r" data-tour-at="resume" href="#/luyen-tap/luyen-nhanh">
+          <a className="btn b-r" data-tour-at="resume" href={A.url.drill('daily')}>
             {t('hzBack5') + ' '}
             <Icon ve="next" s={18} />
           </a>
@@ -113,7 +113,7 @@ function HocTiep({ days }: { days: number | null }) {
         phu={duoi}
         nut={nut}
         nay={nay0 || null}
-        link={H.mine || (owns && !H.renew) ? (x) => A.url.lesson(x.id) : undefined}
+        link={(x) => A.url.lesson(x.id)} /* bài chưa mở được cũng dẫn tới đúng bài đó: màn khóa (ChuaMo.tsx) nói vì sao */
         tien={owns}
       />
     );
@@ -134,7 +134,7 @@ function HocTiep({ days }: { days: number | null }) {
       noi={
         <>
           {H.renew ? t('hzExpSay') : <CauBe kieu="hi" hat={new Date().getDate()} />}{' '}
-          <a className="inline-block ml-1 font-bold text-acI" href="#/ho-so/ban-dong-hanh">
+          <a className="inline-block ml-1 font-bold text-acI" href={A.url.buddy()}>
             {t('hzBuddy')}
           </a>
         </>
@@ -173,7 +173,7 @@ function DungThu() {
   const L: { ve: string; k: string; s: string; g: string; href: string; n: number; ky?: string }[] = [];
   if (soP) L.push({ ve: 'test', k: owns ? 'fHomeAExp' : 'fHomeA', s: 'fHomeAS', g: 'fHomeAG', href: A.url.kho(kyP), n: soP, ky: kyP });
   if (soM) L.push({ ve: 'timer', k: owns ? 'fHomeBExp' : 'fHomeB', s: 'fHomeBS', g: 'fHomeBG', href: A.url.khoThi(kyM), n: soM, ky: kyM });
-  if (!owns && !coMentor && conCau) L.push({ ve: 'mentor', k: 'fHomeD', s: 'fHomeDS', g: 'fHomeDG', href: '#/hoi-mentor', n: conCau });
+  if (!owns && !coMentor && conCau) L.push({ ve: 'mentor', k: 'fHomeD', s: 'fHomeDS', g: 'fHomeDG', href: A.url.mentor(), n: conCau });
   if (!L.length) return null;
   const viet = (k: string, x: (typeof L)[0]) => t(k, { n: x.n, ky: x.ky || '', chang: H.c ? A.courseName(H.c) : '' });
   return (
@@ -301,7 +301,7 @@ function TrangChu() {
         <section className="stack">
           <div className="sec-h">
             <h2>{het ? t(A.daLam() ? 'homeMineExp' : 'homeMineExp0') : chu('homeMine', 'Chặng đang học')}</h2>
-            <a className="muted" style={{ fontSize: 14 }} href="#/khoa-hoc">
+            <a className="muted" style={{ fontSize: 14 }} href={A.url.courses()}>
               Xem tất cả
             </a>
           </div>

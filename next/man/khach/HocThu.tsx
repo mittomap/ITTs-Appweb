@@ -5,9 +5,8 @@ import { Html } from '../nen/html';
 import { dangKy, useDuLieu, veLai } from '../nen/man';
 import { K, SanKhau, ThanhKyThi, U, canhKy, chonKy } from './chung';
 import { BieuDoChang } from './BieuDoChang';
-import { XemAppMau } from './TrangKhach';
 
-/* Học thử (#/hoc-thu): đầu trang là clip app thật của kỳ thi đang xem và lối vào Bài 1 (anh 22/12/2026 chê thẻ làm thử một câu là "nhảm nhí"; docs/10 mục 49),
+/* Học thử (#/hoc-thu): đầu trang là clip app thật của kỳ thi đang xem, nút vào app với vai học viên mẫu (thay tài khoản demo, anh 31/12/2026) và lối vào Bài 1 (anh 22/12/2026 chê thẻ làm thử một câu là "nhảm nhí"; docs/10 mục 49),
    rồi Lộ trình học (Bài 1 từng chặng), đề luyện, thi thử, module */
 const HET = 'itts-gx-mall';
 /* Ảnh chụp app thật (assets/gioi-thieu/). Đổi ảnh: admin › Chữ trên app, khóa gxImg_<tên> = đường dẫn ảnh */
@@ -43,6 +42,8 @@ function HocThu() {
       .map((c) => c!),
     hop = K().changHop(ex),
     L1 = K().baiDau(hop.length ? hop : duong.map((c) => c.id)),
+    vaoApp = A.tryCan(),
+    hv = A.tryHv(ex),
     TC = A.tryCount(ex),
     lo = ex.toLowerCase(),
     /* đề Tổng hợp làm thử của kỳ thi này */
@@ -60,7 +61,7 @@ function HocThu() {
           <div className="flex flex-col gap-2.5">
             <div className="gx-eb">{U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản')}</div>
             <h1 className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">{U('gxTryH', 'Thử app như một học viên thật')}</h1>
-            <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxTryS', 'Học thử Bài 1 từng chặng, làm đề luyện, thi thử. Chưa cần tài khoản.')}</p>
+            <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxTryS', 'Vào app của một học viên mẫu để xem đủ các màn, hoặc học ngay Bài 1. Chưa cần tài khoản.')}</p>
             {XS.length > 1 ? (
               <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)] gx-fex0">
                 <b>{U('gExamQ', 'Bạn thi gì?')}</b>
@@ -74,30 +75,30 @@ function HocThu() {
                 />
               </div>
             ) : null}
-            <div className="gx-oacts gx-tacts items-start mt-2">
-              {L1 ? (
-                <a className="btn b-r gx-solid gx-do" href={A.url.lesson(L1.s.id)}>
-                  {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: K().chang(L1.c.id) }) + ' '}
+            <div className="mt-2 flex flex-wrap items-start gap-2.5">
+              {vaoApp ? (
+                <button type="button" className="btn b-r gx-solid gx-do" data-trystart={hv}>
+                  {U('tryGo', 'Vào xem app của học viên mẫu') + ' '}
                   <Icon ve="next" s={16} />
-                </a>
+                </button>
               ) : null}
-              {tuVan ? (
-                <a className="btn b-link" href="#/tu-van">
-                  {U('gxTryFind', 'Tư vấn lộ trình')}
+              {L1 ? (
+                <a className={'btn gx-do ' + (vaoApp ? 'b-o' : 'b-r gx-solid')} href={A.url.lesson(L1.s.id)}>
+                  {U('gxTrial', 'Học thử Bài 1 chặng {ten}', { ten: K().chang(L1.c.id) })}
                 </a>
               ) : null}
             </div>
+            {tuVan ? (
+              <a className="btn b-link self-start p-0" href="#/tu-van">
+                {U('gxTryFind', 'Tư vấn lộ trình')}
+              </a>
+            ) : null}
           </div>
           <div className="gx-ostage flex flex-col min-w-0 max-900:static gap-2.5">
             <SanKhau c={ex === 'VSTEP' ? 'thi-thu-diem' : canhKy(ex)} co={80} />
           </div>
         </div>
       </section>
-      {A.tryCan() ? (
-        <section className="gx-sec" aria-labelledby="gt-thu-h">
-          <XemAppMau id="gt-thu-h" muiTen />
-        </section>
-      ) : null}
       {duong.length ? (
         <section className="gx-sec" aria-labelledby="gt-ses-h">
           <div className="gx-sech flex items-end justify-between gap-4 flex-wrap">
@@ -149,7 +150,7 @@ function HocThu() {
               anh={'tong-hop' + (ex === 'VSTEP' ? '' : '-' + lo)}
               ten={U('gxMixT', 'Đề Tổng hợp')}
               phu={U('gxMixV', 'Nhiều dạng bài trong một đề, chấm ngay')}
-              href={'#/luyen-tap/tong-hop/' + mix.id}
+              href={A.url.exam(mix.id)}
             />
           ) : null}
           {TC.p ? (

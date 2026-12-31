@@ -503,7 +503,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
                 {muaTx}
               </button>
             ) : null}
-            <a className={'btn ' + (muaDuoc ? 'b-o' : 'b-r')} href="#/luyen-tap">
+            <a className={'btn ' + (muaDuoc ? 'b-o' : 'b-r')} href={A.url.practice()}>
               {X().doneBtn2 || 'Vào Luyện tập'}
             </a>
           </div>
@@ -652,7 +652,7 @@ function KetQuaTuVan({ M, R, lam, nhan }: { M: MayTuVan; R: KetQua; lam: Lam; nh
           ) : muaDuoc ? (
             nutMua('b-r')
           ) : (
-            <a className="btn b-r" href={'#/khoa-hoc/' + C[0].id}>
+            <a className="btn b-r" href={A.url.course(C[0].id)}>
               Vào học
             </a>
           )}

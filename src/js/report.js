@@ -11,7 +11,7 @@
 
   /* where: nhãn cho người đọc; key + path: vị trí nội dung để trang quản trị mở đúng chỗ; ask: cho nhập số câu */
   /* Khách (chưa đăng nhập): không hiện Phản ánh, Hỏi Mentor câu này trên bài (anh 18/12/2026: thứ không cần thì ẩn) */
-  A.reportBtn = (o, cls) => A.auth && A.auth.guest ? '' : `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
+  A.reportBtn = (o, cls) => A.auth && (A.auth.guest || A.auth.trial) ? '' : `<button type="button" class="rp-btn${cls ? ' ' + cls : ''}" data-report='${A.esc(JSON.stringify(o))}' aria-label="Phản ánh lỗi: ${A.esc(o.where)}" title="Phản ánh lỗi nội dung">${FLAG()}<span>Phản ánh</span></button>`;
 
   /* Nút "Hỏi Mentor câu này" (thay nút Hỏi giáo viên cũ): nút phụ kiểu chữ trầm (b-q, không nền, không viền), line icon bong bóng chat. Từ 16/12/2026 không dùng màu nhấn vì nút lặp ở mọi câu và tranh chỗ với việc chính (docs/10 mục 8); đứng cạnh Phản ánh trên câu hỏi.
      Chữ trên nút sửa trong admin (Khung giờ & phòng Mentor › Chữ trên nút hỏi trong bài học). attrs: thuộc tính data-* để màn hình tự xử lý bấm */

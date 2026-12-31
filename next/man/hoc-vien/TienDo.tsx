@@ -1,13 +1,12 @@
 import { useState, type ReactNode } from 'react';
 import { A, chu, type BaiThi } from '../nen/app';
 import { Be, Icon, MoDau } from '../nen/chung';
-import { DuongNho } from '../nen/duong';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { NhaTienTri } from '../lo-trinh/manh';
 import { BieuDo } from './BieuDo';
 
-/* Tiến độ: 0) hai khối biểu đồ (BieuDo.tsx, 30/12/2026), 1) khối mở đầu của chặng đang chọn, 2) Tổng quan (tỷ lệ đậu, thi thử, điểm luyện tập), 3) kỹ năng, 4) thói quen học, 5) lịch sử.
+/* Tiến độ: 0) hai khối biểu đồ (BieuDo.tsx, 30/12/2026), 1) Tổng quan (tỷ lệ đậu, thi thử, điểm luyện tập), 2) kỹ năng, 3) thói quen học, 4) lịch sử. Thẻ chặng có bé và nút Học tiếp: anh bỏ 31/12/2026, ô chọn chặng nằm cạnh tiêu đề đầu trang.
    Phần tính (chặng nào hiện, tỷ lệ đúng từng kỹ năng, link mở lại bài cũ): A.tienDo ở src/js/views/pages.js */
 const KHOA = 'itts-prog-c';
 /* Chặng đang xem: lần trước đã chọn, không thì chặng đang học của kỳ thi đang theo */
@@ -217,96 +216,51 @@ function TienDo() {
     );
   }
 
-  let hero: ReactNode = null,
-    oThi: ReactNode = null,
+  /* Có từ hai chặng thì chọn chặng đang xem ở đây, mọi khối bên dưới đổi theo */
+  const chon =
+    c && owned.length > 1 ? (
+      <label className="pg-csel max-640:w-full">
+        <span className="vh">Chọn chặng</span>
+        <select className="px-2 py-1.5 rounded-8 border border-line2 text-14 bg-card text-ink" data-pcs="" value={cid} onChange={(e) => doi(e.target.value, e.target)}>
+          {owned.map((x) => (
+            <option key={x.id} value={x.id}>
+              {A.courseName(x)}
+            </option>
+          ))}
+        </select>
+      </label>
+    ) : null;
+  let oThi: ReactNode = null,
     kyNang: ReactNode = null;
   if (c) {
     const cs = A.sessionsOf(c.id),
-      quyen = A.courseAccess(c.id),
-      nx = quyen === 'on' ? cs.find((x) => !A.sessionStats(x).done) : undefined,
-      chuoi = A.store.streak(),
+      ke = A.courseAccess(c.id) === 'on' ? cs.find((x) => !A.sessionStats(x).done) : undefined /* bài kế tiếp chưa học */,
       ten = A.courseName(c);
-    const chon =
-      owned.length > 3 ? (
-        <label className="pg-csel">
-          <span className="vh">Chọn chặng</span>
-          <select className="mt-1 px-2 py-1.5 rounded-8 border border-line2 text-14 bg-card text-ink" data-pcs="" value={cid} onChange={(e) => doi(e.target.value, e.target)}>
-            {owned.map((x) => (
-              <option key={x.id} value={x.id}>
-                {A.courseName(x)}
-              </option>
-            ))}
-          </select>
-        </label>
-      ) : owned.length > 1 ? (
-        <div className="pg-ctabs flex gap-2 flex-wrap max-640:[&_button]:min-h-11" role="tablist" aria-label="Chọn chặng">
-          {owned.map((x) => (
-            <button key={x.id} role="tab" data-pc={x.id} aria-selected={x.id === cid} onClick={(e) => doi(x.id, e.currentTarget)}>
-              {A.courseName(x)}
-            </button>
-          ))}
-        </div>
-      ) : (
-        ten
-      );
-    hero = (
-      <MoDau
-        mood="happy"
-        tren={chon}
-        ten={
-          <>
-            {A.courseDoneN(c)}
-            <small>{'/' + A.courseTotalN(c)}</small>
-            {' ' + A.uiTx('hzSes')}
-          </>
-        }
-        phu={nx ? A.uiTx('hzNextIs', { n: nx.no, ten: nx.title }) : null}
-        giua={<DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} anChu khoa={quyen !== 'on'} />}
-        nut={
-          nx || quyen === 'exp' || chuoi > 0 ? (
-            <>
-              {nx ? (
-                <a className="btn b-r" href={A.url.lesson(nx.id)}>
-                  {A.uiTx(A.sessionStats(nx).started ? 'hzGoOn' : 'hzStart') + ' '}
-                  <Icon ve="next" s={18} />
-                </a>
-              ) : quyen === 'exp' ? (
-                <button type="button" className="btn b-r" data-renew={c.id}>
-                  {chu('mapRenew', 'Gia hạn')}
-                </button>
-              ) : null}
-              {chuoi > 0 ? (
-                <button type="button" className="hz-tip" data-streak="">
-                  <Icon ve="flame" s={16} />
-                  {' ' + A.uiTx('hzStreak', { n: chuoi })}
-                </button>
-              ) : null}
-            </>
-          ) : null
-        }
-      />
-    );
     /* Chưa có bài chấm điểm thì không bày biểu đồ trống, chỉ nói một câu là sẽ có gì */
     if (!tests.some((t) => t.score10 != null) && !cs.some((x) => A.sessionStats(x).started))
       return (
         <>
-          {hero}
-          {coKyNang(ky) ? (
-            <KyNangTrong ky={ky} />
-          ) : (
-            <section className="card pad hz-wait flex items-center gap-4 text-ink max-640:flex-wrap [&>div]:flex-1 [&>div]:min-w-0 [&>svg]:text-acI [&>svg]:flex-none [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0">
-              <Icon ve="chart" s={28} />
-              <div>
-                <b>{A.uiTx('hzNoData')}</b>
-                <p className="muted">{A.uiTx(coDe ? 'hzNoDataS' : 'progFreshLes')}</p>
-              </div>
+          {chon ? <div className="flex">{chon}</div> : null}
+          <section className="card pad hz-wait flex items-center gap-4 text-ink max-640:flex-wrap [&>div]:flex-1 [&>div]:min-w-0 [&>svg]:text-acI [&>svg]:flex-none [&_p]:mx-0 [&_p]:mt-0.5 [&_p]:mb-0">
+            <Icon ve="chart" s={28} />
+            <div>
+              <b>{A.uiTx('hzNoData')}</b>
+              <p className="muted">{A.uiTx(coDe ? 'hzNoDataS' : 'progFreshLes')}</p>
+            </div>
+            <span className="flex flex-wrap gap-2">
+              {ke ? (
+                <a className="btn b-r" href={A.url.lesson(ke.id)}>
+                  {'Học Bài ' + ke.no}
+                </a>
+              ) : null}
               {coDe ? (
                 <a className="btn b-o" href={A.url.kho(ky)}>
                   {A.uiTx('hzPrac')}
                 </a>
               ) : null}
-            </section>
-          )}
+            </span>
+          </section>
+          {coKyNang(ky) ? <KyNangTrong ky={ky} /> : null}
         </>
       );
     const thi = tests.filter((t) => {
@@ -340,8 +294,7 @@ function TienDo() {
     s1 = A.sessionsOf(cid || A.myCourse() || A.MAIN_COURSE)[0];
   return (
     <>
-      <BieuDo cid={cid} ky={ky} />
-      {hero}
+      <BieuDo cid={cid} ky={ky} ben={chon} />
       <section className="stack pg-sec gap-3">
         <div className="sec-h">
           <h2>Tổng quan</h2>
@@ -361,7 +314,7 @@ function TienDo() {
                 <small>{tb == null ? 'Chưa làm đề nào' : de.length + ' đề'}</small>
               </div>
             )}
-            {hero ? null : (
+            {c ? null : (
               <button className="card kpi kpi-btn" data-streak="">
                 <small>
                   {'Chuỗi ngày học '}

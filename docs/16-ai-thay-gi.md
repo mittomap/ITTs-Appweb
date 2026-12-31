@@ -42,7 +42,7 @@ Khung chọn demo bấm ra được mọi tổ hợp khóa, Mentor. Bảng này 
 | Hồ sơ, thẻ tài khoản | Thẻ Mentor theo ngày, tháng | Ẩn |
 | Trang Hỏi Mentor | Phòng Mentor, gói đang có, Mua thêm | Hỏi thử 1 câu, Chọn gói Mentor |
 
-**Module mở hết cho mọi loại, kể cả khách và người hết hạn (30/12/2026).** Không khóa, không giá, không mời mua, Hồ sơ không có dòng module. Trang chủ người đang học: 3 thẻ làm thử; người chưa mua, đã hết hạn: hàng gọn.
+**Module mở hết cho mọi loại, kể cả khách và người hết hạn (30/12/2026); riêng bản học thử, module không chọn lúc vào thì hiện như chưa mua (31/12/2026).** Không khóa, không giá, không mời mua, Hồ sơ không có dòng module. Trang chủ người đang học: 3 thẻ làm thử; người chưa mua, đã hết hạn: hàng gọn.
 
 Chưa có khóa mà có Mentor: vẫn là loại `moi`, dùng Mentor được.
 

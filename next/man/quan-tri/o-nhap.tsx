@@ -1103,7 +1103,7 @@ export function multiPage(sec?: any) {
     sec.id === 'demo' ? (
       <section className="qtr-card">
         <div className="qtr-ch">
-          <h2>Bật tài khoản mẫu</h2>
+          <h2>Bật bản học thử</h2>
         </div>
         <div className="qtr-grid one">
           {field('RULES', ['demoAccount'], 'demoAccount', (Qt.W.RULES || {}).demoAccount, Qt.fieldLabel('RULES', [], 'demoAccount'))}
@@ -1143,6 +1143,20 @@ export function multiPage(sec?: any) {
         const v = Qt.W[k],
           sc = Qt.isScalar(v),
           flat = !sc && !Array.isArray(v) && !Qt.isMap(k, []) && Object.values(v).every(Qt.isScalar);
+        if (sec.id === 'giamod')
+          return (
+            <section key={iK} className="qtr-card">
+              <div className="qtr-ch">
+                <h2>Giá từng module (đồng)</h2>
+                {Qt.draftKeys().includes(k) ? <span className="qtr-tag amb">Bản nháp</span> : null}
+              </div>
+              <div className="qtr-grid">
+                {Object.keys(v).map((m: string) => (
+                  <Fragment key={m}>{field(k, [m, 'gia'], 'gia', v[m].gia || 0, v[m].name)}</Fragment>
+                ))}
+              </div>
+            </section>
+          );
         if (k === 'MENTOR_UNITS')
           return (
             <Fragment key={iK}>
