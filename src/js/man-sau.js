@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 7264b31008d8312a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu b62df7bb1a29d56e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -10131,6 +10131,7 @@
   ] });
   var TU = { queue: "hFromQ", note: "hFromNote", tutor: "hFromTutor" };
   function DongHoi({ m, a }) {
+    var _a, _b, _c, _d;
     const tre = Q.askLate(a), tu = TU[a.from || ""] || a.trial && "hTrial", nut = (viec, ve3, chu23, bam) => /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("button", { className: "btn btn-sm b-o", "data-mqk": viec + "|" + a.id, onClick: () => bam(a), children: [
       /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_chung47.Icon, { ve: ve3, s: 15 }),
       " ",
@@ -10142,8 +10143,8 @@
         dau: /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "tag t-blu", children: a.skill || "Câu hỏi" }),
           a.status === "ans" ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "tag t-grn", children: T("sAns") }) : a.status === "off" ? /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "tag t-gray", children: T("sOff") }) : /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(import_jsx_runtime42.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "tag t-amb", children: T("sNew") }),
-            tre ? null : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("small", { className: "muted mq-hm", children: T("aWhen", { next: Q.askTxt(a.at) }) })
+            /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("span", { className: "tag " + (((_a = import_app48.A.auth) == null ? void 0 : _a.trial) ? "t-gray" : "t-amb"), children: ((_b = import_app48.A.auth) == null ? void 0 : _b.trial) ? import_app48.A.uiTx("tryMqTag", {}) : T("sNew") }),
+            tre || ((_c = import_app48.A.auth) == null ? void 0 : _c.trial) ? null : /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("small", { className: "muted mq-hm", children: T("aWhen", { next: Q.askTxt(a.at) }) })
           ] })
         ] }),
         nho: noi([T("hSent", { time: Q.when(a.at) }), tu && T(tu)]),
@@ -10152,7 +10153,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { children: a.text }),
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(DsTep, { ds: a.files }),
           /* @__PURE__ */ (0, import_jsx_runtime42.jsx)(import_html27.Html, { h: Q.threadHTML(a) }),
-          tre ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "flex items-center gap-2.5 flex-wrap bg-acT rounded-12 px-3 py-2.5 mt-2 [&_p]:m-0 [&_p]:flex-[1_1_200px]", children: [
+          tre && !((_d = import_app48.A.auth) == null ? void 0 : _d.trial) ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)("div", { className: "flex items-center gap-2.5 flex-wrap bg-acT rounded-12 px-3 py-2.5 mt-2 [&_p]:m-0 [&_p]:flex-[1_1_200px]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime42.jsx)("p", { children: import_app48.A.uiTx("mqLate") }),
             import_app48.A.zaloNo() ? /* @__PURE__ */ (0, import_jsx_runtime42.jsxs)(
               "button",
@@ -11394,6 +11395,7 @@
     ] });
   }
   function HoiMentor() {
+    var _a;
     (0, import_man29.useDuLieu)();
     const [m] = (0, import_react32.useState)(() => new MayMentor()), [loc2, datLoc] = (0, import_react32.useState)("all"), giuCho = (0, import_man29.useGiuCho)(), [moSan] = (0, import_react32.useState)(() => !dienThoai()), bao2 = (0, import_react32.useRef)(""), d = Q.read(), e = Q.mine(d);
     (0, import_man29.useChan)(e && e.status === "in" ? T("guardIn") : null);
@@ -11450,6 +11452,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("b", { children: T("note" + bao2.current) }),
           /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("button", { type: "button", className: "btn btn-sm b-o", "data-mqa": "toAsks", onClick: xuongCauHoi, children: T("note" + bao2.current + "Go") })
         ] }) : null,
+        ((_a = import_app53.A.auth) == null ? void 0 : _a.trial) ? /* @__PURE__ */ (0, import_jsx_runtime46.jsx)("p", { className: "m-0 rounded-12 bg-soft2 px-4 py-3 text-14 text-ink2", children: import_app53.A.uiTx("tryMqMau", {}) }) : null,
         phongSau ? [the, khoiPhong] : [khoiPhong, the],
         /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(LichSu2, { m, d, loc: loc2, doiLoc: (k, nut) => giuCho(nut, () => datLoc(k)) }),
         /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(CachDung, {}),

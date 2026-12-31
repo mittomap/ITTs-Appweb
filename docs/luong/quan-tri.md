@@ -53,4 +53,4 @@ Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, 
 
 **Lịch sử thay đổi:** bản trước mỗi lần lưu nằm ở `itts-admin-snap` (localStorage, chỉ trên máy đó, tối đa 12 bản); nút Quay về bản trước là `backTo` trong `admin.js`.
 
-**Ẩn, mở một kỳ thi:** Thông tin kỳ thi › công tắc ở dòng của kỳ thi. Tắt thì khách, học viên, tài khoản demo không thấy, trang quản trị vẫn soạn được như thường (`A.xemDu`, `A.examOff` ở `data/toeic.js`). `dot` là số máy dùng, không hiện thành ô. TOEIC đang tắt: docs/luong/hoc-toeic.md mục Ẩn, mở lại.
+**Ẩn, mở một kỳ thi:** Thông tin kỳ thi › công tắc ở dòng của kỳ thi. Tắt thì khách, học viên, bản học thử không thấy, trang quản trị vẫn soạn được như thường (`A.xemDu`, `A.examOff` ở `data/toeic.js`). `dot` là số máy dùng, không hiện thành ô. TOEIC đang tắt: docs/luong/hoc-toeic.md mục Ẩn, mở lại.

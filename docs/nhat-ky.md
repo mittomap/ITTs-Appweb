@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 31/12/2026
 
 - [app][web] **Tài khoản demo chuyển thành bản học thử ở `/hoc-thu`** (anh yêu cầu): đăng nhập thường từ chối `demo`; màn chọn lúc vào cho biết phần nào phải mua thêm, giá lấy từ Bảng giá; dữ liệu mẫu làm lại, tour 10 bước. Không đổi bảng database. docs/02 mục Bản học thử.
+- [app][web] **Nguyên tắc và bài kiểm cho thanh đầu trang** (anh yêu cầu): số mục, khoảng thở, trang khóa tách khỏi phần trong trang. Web, app chưa đổi giao diện, anh tạm ngưng để cân nhắc. docs/10 mục 87.
 - [app] **Cỡ hiển thị sẵn trên máy tính từ 90% lên 100%** (anh duyệt); nút Cỡ chữ đổi từ ba nút sang thanh kéo có điểm Mặc định, Lớn, Rất lớn (Team academic yêu cầu). Web giới thiệu theo cùng cỡ. docs/02 mục cuối, docs/10 mục 1, 2, 63, 85.
 - [app] **Người học chọn được phông chữ** trong hộp Cỡ chữ: Nunito, Be Vietnam Pro, Andika; mặc định vẫn Plus Jakarta Sans. docs/10 mục 86.
 - [app][web] **Chữ thường đậm thêm một chút** (nét 500 lên 560), Team academic thấy phông mặc định hơi mỏng. docs/10 mục 69.
