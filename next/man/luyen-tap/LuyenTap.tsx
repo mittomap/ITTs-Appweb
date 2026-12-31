@@ -71,6 +71,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
           </span>
         }
         loai={mx ? A.testKinds([...new Set(x.blocks!.map((y) => y.skill))]) : m.name}
+        gon
         dang={on}
         goi={x === nen}
         tt={
