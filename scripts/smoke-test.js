@@ -155,7 +155,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       await p.evaluate(() => { localStorage.removeItem('itts-mq-force'); localStorage.removeItem('itts-mentor-q'); });
     }
     /* Quyền Hỏi Mentor (audit vòng 4): chưa có gói trả phí thì gửi bằng chữ theo số câu thử, Hỏi thêm cũng tính, rút lại thì trả lượt;
-       buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; Liên hệ trung tâm › Hỏi bé mở trợ lý; chữ trên trang lấy từ MENTOR_ROOM.text */
+       buổi quá hạn (validMonths) không còn dùng; buổi quà chỉ mở gặp Zoom; giờ trực theo giờ VN; Hướng dẫn › Hỏi bé mở trợ lý; chữ trên trang lấy từ MENTOR_ROOM.text */
     if (vp.width > 1000) {
       await p.goto('about:blank'); await p.goto(BASE + '#/'); await p.waitForTimeout(300);
       const r = await p.evaluate(() => {
@@ -173,8 +173,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
         A.appActive = aa; const k = JSON.parse(keep); st.mentor = k.m; st.mentorFree = k.f; A.RULES.demoAccount = k.d; A.store.save(); if (q0) localStorage.setItem('itts-mentor-q', q0); else localStorage.removeItem('itts-mentor-q');
         return o;
       });
-      await p.evaluate(() => { App.helpSheet(); }); await p.click('.dlg-hub [data-dlg=be]'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
-      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, hết hạn app thì buổi chờ, giờ VN, chữ từ admin, Liên hệ trung tâm › Hỏi bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
+      await p.evaluate(() => { App.guideSheet(); }); await p.click('.dlg-hub [data-dlg=be]'); await p.waitForTimeout(400); const fab = await p.locator('.as-box').count(); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
+      check(Object.values(r).every(Boolean) && fab, `quyền Hỏi Mentor: chưa có gói, câu thử, rút lại trả lượt, buổi quá hạn, buổi quà, hết hạn app thì buổi chờ, giờ VN, chữ từ admin, Hướng dẫn › Hỏi bé mở trợ lý (${JSON.stringify(r)}, bé ${fab})`);
     }
     /* Nâng lên Trọn bộ (A.UPSELL): thẻ mời ở trang Khóa học, bấm ra trang thanh toán với giá Trọn bộ trừ phần đã trả cho khóa lẻ cùng kỳ thi */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc'); await p.waitForTimeout(350);
@@ -260,7 +260,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       }
     }
     await p.goto('about:blank'); await p.goto(BASE + '#/dang-ky-thi'); await p.waitForTimeout(300);
-    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=guide]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => App.loc.hash) === '#/' && await p.locator('.tour .tour-card .tour-pick').count() === 1, `tour ${vp.width}px: nút Xem hướng dẫn ở trang không có tour riêng mở tour chính (mở đầu bằng màn chọn bé)`);
     /* Đang chạy tour: trang khóa cuộn, khung tô không chạy theo */
     { const y0 = await p.evaluate(() => scrollY); await p.mouse.move(vp.width / 2, 300); await p.mouse.wheel(0, 700); await p.keyboard.press('PageDown'); await p.evaluate(() => scrollBy(0, 400)); await p.waitForTimeout(400);
@@ -269,7 +269,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(await p.locator('.tour').count() === 0, `tour ${vp.width}px: Esc đóng tour`);
     check(!(await p.evaluate(() => document.documentElement.classList.contains('tour-lock'))), `tour ${vp.width}px: đóng tour thì mở khóa cuộn`);
     await p.goto('about:blank'); await p.goto(BASE + '#/luyen-tap'); await p.waitForTimeout(300);
-    await p.click('[data-hub=help]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
+    await p.click('[data-hub=guide]'); await p.click('.dlg-hub [data-dlg=tour]'); await p.waitForTimeout(700);
     check(await p.evaluate(() => App.loc.hash) === '#/luyen-tap/kho-de-vstep' && /Mỗi kỳ thi một tab/.test(await p.locator('.tour-card').innerText()), `tour ${vp.width}px: nút Xem hướng dẫn ở Luyện tập mở tour của Luyện tập`);
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     /* Mẹo lần đầu: mọi dạng câu hỏi (kể cả dạng câu trong đề thi thử, mã de:…) (question template trong qt.js, dạng trang của buổi học, dạng đang có trong dữ liệu) và mọi loại phần học

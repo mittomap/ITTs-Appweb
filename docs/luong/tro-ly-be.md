@@ -1,10 +1,10 @@
-# Luồng trợ lý bé (khách bấm bé ở góc dưới, học viên mở Liên hệ trung tâm › Hỏi bé)
+# Luồng trợ lý bé (khách bấm bé ở góc dưới, học viên mở Hướng dẫn › Hỏi bé)
 
 > Đọc file này khi việc nói tới trợ lý bé, khung chat, "Thư viện kiến thức trợ lý", câu bé chưa trả lời được. Khác với Hỏi Mentor (`docs/luong/hoi-mentor.md`).
 
 Anh giao 22/12/2026: bấm bé là có trợ lý trả lời khách và học viên về app, cách bán. Anh chốt cùng ngày: **không dùng API, AI**; bé trả lời từ dữ liệu có sẵn, câu nào không chắc thì chuyển tư vấn viên.
 
-**Lối vào (anh 30/12/2026: "ẩn đi nút hỏi bé ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên"):** khách thấy bé đứng sẵn ở góc dưới. Đã đăng nhập (kể cả dùng thử, quản trị) thì bé ẩn; học viên hỏi bé từ nút Liên hệ trung tâm trên thanh trên, mục Hỏi bé (`A.helpSheet` ở `hub.js`, mở bằng `A.hoiBe` ở `tutor.js`). Bé chỉ hiện khi có lời cần nhắn, rồi tự ẩn: docs/10 mục 73. Tắt ở admin › Cỡ hiển thị (`DISPLAY.beAn`).
+**Lối vào (anh 30/12/2026: "ẩn đi nút hỏi bé ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên"):** khách thấy bé đứng sẵn ở góc dưới. Đã đăng nhập (kể cả dùng thử, quản trị) thì bé ẩn; học viên hỏi bé từ nút Hướng dẫn trên thanh trên, mục Hỏi bé (`A.guideSheet` ở `hub.js`, mở bằng `A.hoiBe` ở `tutor.js`). Bé chỉ hiện khi có lời cần nhắn, rồi tự ẩn: docs/10 mục 73. Tắt ở admin › Cỡ hiển thị (`DISPLAY.beAn`).
 
 ## File
 
@@ -40,12 +40,12 @@ Không gõ tay giá, số điện thoại, quy định đổi trả trong câu t
 ## Dữ liệu, riêng tư
 
 - Đoạn chat ở `sessionStorage itts-as-chat-<tài khoản>`, đóng tab là mất. Câu chưa trả lời được: `localStorage itts-as-miss` và Sheet, đã che số điện thoại, email, không kèm tên; tài khoản mẫu không gửi. Đổi dữ liệu gửi đi thì sửa Chính sách bảo mật của web.
-- Trên điện thoại, máy tính bảng, bé ẩn khi đang làm bài (che đáp án), nhưng nút Liên hệ trung tâm trên thanh bài học vẫn mở được. Đang làm đề trên máy tính thì bé chỉ gợi ý câu về trục trặc.
-- Tắt `A.ASSIST.on`: khách không thấy bé, hộp Liên hệ trung tâm không còn dòng Hỏi bé; bấm bé lúc bé nhắn thì mở Hỏi Mentor.
+- Trên điện thoại, máy tính bảng, bé ẩn khi đang làm bài (che đáp án), nhưng nút Hướng dẫn trên thanh bài học vẫn mở được. Đang làm đề trên máy tính thì bé chỉ gợi ý câu về trục trặc.
+- Tắt `A.ASSIST.on`: khách không thấy bé, hộp Hướng dẫn không còn dòng Hỏi bé; bấm bé lúc bé nhắn thì mở Hỏi Mentor.
 
 ## Kiểm
 
-- `node scripts/be-an-test.js`: bé ẩn khi đã đăng nhập, lời nào gọi bé ra, lối vào Liên hệ trung tâm.
+- `node scripts/be-an-test.js`: bé ẩn khi đã đăng nhập, lời nào gọi bé ra, lối vào Hướng dẫn.
 - `node scripts/assist-test.js`: bộ câu hỏi mẫu `scripts/fixtures/assist-cau-hoi.json`. Đạt khi trả lời sai = 0 và từ 85% câu trong phạm vi được giúp. Thêm câu trả lời hay sửa luật thì chạy; muốn biết độ đúng thật thì nhờ người khác soạn bộ câu mới, đừng dùng bộ đã chỉnh theo.
 - `node scripts/assist-ui-test.js`: máy chủ `hoi.gs` giả + khung chat máy tính, iPhone, khách, học viên. Smoke-test tự gọi cả ba.
 - `node scripts/assist-nut-test.js`: từng câu mẫu × ba kỳ thi × từng nút, câu nối tiếp, tự đổi tab, hỏi lại, câu báo, bong bóng điện thoại. Sửa nút, trang có tab kỳ thi thì chạy.

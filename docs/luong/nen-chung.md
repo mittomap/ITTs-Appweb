@@ -10,6 +10,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 |---|---|
 | `src/thu-tu-ma.json` | Thứ tự nạp mã của app (`app`) và trang quản trị (`quanTri`); thêm file JS thì thêm dòng ở đây |
 | `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
+| `scripts/so-do-trang.js` | Dựng `docs/so-do-trang.md`: app, trang quản trị, Cổng Mentor có trang nào, ai xem (`build.sh` tự gọi). Thêm trang thì thêm một dòng vào `TRANG`, quên thì `so-do-test.js` báo |
 | `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`) |
 | `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi. Không đẩy thẳng main sang nhánh đó, không gộp nhánh đó về main |
 | `scripts/tach-artifact.sh` | Tách gói admin quá 32 MiB thành hai nửa cho bản sao đăng artifact (docs/03 mục 5) |
@@ -67,7 +68,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
-| Thanh dưới "Thêm", hộp Liên hệ trung tâm (nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ trung tâm (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |
