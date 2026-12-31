@@ -67,27 +67,6 @@ export function mpLogin() {
       if (document.querySelector('.mp-login, .mp-boot')) Qt.render();
     }, 1000);
   if (loading && localStorage.getItem(A.mq.AKEY)) return portalShell(<div className="mp-boot min-h-[calc(50vh_*_var(--vf,1))] grid place-items-center">{qtrBusy(A.mq.tx('mpLoading'))}</div>, true);
-  if (Qt.mqBye)
-    return (
-      <div className="mp-login">
-        <section className="mp-login-card mp-bye" role="status">
-          <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
-          <h1>{A.mq.tx('mByeT', { time: A.mq.hm(Qt.mqBye.at) })}</h1>
-          <ul className="[list-style:none] mx-0 my-4 p-0 grid gap-2.5 text-left [&_li]:flex [&_li]:gap-2.5 [&_li]:items-start [&_svg]:text-grn [&_svg]:flex-none [&_svg]:mt-0.5">
-            {Qt.mqBye.L.map((t: any, iK: number) => (
-              <li key={iK}>
-                <Html h={A.icon.check(18)} />
-                <span>{t}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="qtr-mute">{A.mq.tx('mByeOut')}</p>
-          <button type="button" className="qtr-btn pri mp-go" data-a="mpbye">
-            {A.mq.tx('mByeBtn')}
-          </button>
-        </section>
-      </div>
-    );
   const hint = mpHintHTML();
   return (
     <div className="mp-login">
@@ -179,6 +158,22 @@ export function mqShiftNote() {
         {A.icon && A.icon.clock ? <Html h={A.icon.clock(18)} /> : null}
       </span>
       <p>{A.mq.tx(v.k, { time: A.mq.hm(v.at), who })}</p>
+    </div>
+  );
+}
+
+/* Tổng kết ca vừa bấm kết thúc, trong màn Sẵn sàng vào trực */
+export function mqByeNote() {
+  const b = Qt.mqBye;
+  if (!b || A.dayKey(new Date(b.at)) !== A.dayKey(new Date())) return null;
+  return (
+    <div className="exp-note mqc-autoend mqc-bye [border:0]! mx-0 my-0 py-0! text-left" role="status">
+      <span className="exp-ic" aria-hidden="true">
+        <Html h={A.icon.check(18)} />
+      </span>
+      <p>
+        <b>{A.mq.tx('mByeT', { time: A.mq.hm(b.at) })}.</b> {b.L.concat(A.mq.tx('mByeShare')).join(' ')}
+      </p>
     </div>
   );
 }

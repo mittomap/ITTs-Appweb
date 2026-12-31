@@ -187,6 +187,7 @@ export function batDau() {
       S.mqHostRoom = '';
       mqShiftClear();
       localStorage.removeItem(A.mq.AKEY);
+      mqDkClear();
       S.ME = null;
       S.MEERR = A.mq.tx('mpTokLocked');
       K.render();

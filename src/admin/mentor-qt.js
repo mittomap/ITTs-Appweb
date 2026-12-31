@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 7cdd70251d118a95 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 3e1830b1058ae5f0 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -124,7 +124,8 @@
        và lần mở lại sau khi máy chủ tự tắt phòng (đóng tab, máy ngủ, mất mạng quá 3 phút, MQ_LIVE_MS trong mentor.gs) thì nói rõ ca đã kết thúc.
        itts-mq-was: lần cuối thấy mình đang trực; itts-mq-autoend: ca tự kết thúc vì lý do gì. Ngưỡng sửa ở admin › Khung giờ & phòng (endWarnMins, idleEndMins) */
     mqAutoWhy: "",
-    /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai cũng hỏi một câu: kết thúc ca là đăng xuất, bấm nhầm phải nhập lại mã (vòng chấm 10) */
+    /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai cũng hỏi một câu: bấm nhầm là phòng đóng với học viên.
+       mqBye: tổng kết ca vừa xong, hiện ở màn Sẵn sàng vào trực tới khi vào trực lại */
     mqBye: null,
     mqByeN: null,
     /* Báo hết ca nằm NGAY TRONG thanh ca trực của trang Điều hành (anh 18/12/2026: "mấy ai liếc lên góc đó để xem thông báo"), cùng kiểu khối vàng học viên vắng (.mqs-gone).
@@ -472,6 +473,7 @@
   var mqDkOk = {};
   var mqNb = (x) => String(x.note || "").trim() + "" + String(x.tip || "").trim() + "" + (+x.rate || 0);
   var mqDkClear = () => {
+    S.mqBye = null;
     try {
       Object.keys(localStorage).forEach((k) => {
         if (k.startsWith(MQ_DK)) localStorage.removeItem(k);
@@ -803,6 +805,7 @@
         S.mqHostRoom = "";
         mqShiftClear();
         localStorage.removeItem(A.mq.AKEY);
+        mqDkClear();
         S.ME = null;
         S.MEERR = A.mq.tx("mpTokLocked");
         K.render();
@@ -1040,25 +1043,21 @@
     mqLS(MQK("was"), null);
     mqLS(MQK("autoend"), null);
   }
-  var mqOtOut = () => {
-    if (!PORTAL || !S.ME) return false;
-    const nA = A.mq.read(false).asks.filter((x) => x.status === "new").length;
-    if (nA) {
-      A.toast(`Đã hết ca. Còn ${nA} tin nhắn chờ trả lời, trả lời xong bạn nhớ Đăng xuất.`, { type: "info", long: true });
-      return false;
+  var mqEndDone = (ok, why) => {
+    const tk = S.mqByeN;
+    S.mqByeN = null;
+    if (ok && PORTAL && !why) {
+      S.mqBye = tk && Object.assign({ at: Date.now() }, tk);
+      if (K.route !== "mentorq") {
+        const di = (n) => {
+          if (n && history.state && history.state.ov) setTimeout(di, 50, n - 1);
+          else A.loc.hash = K.secHref("mentorq");
+        };
+        di(10);
+        return;
+      }
     }
-    localStorage.removeItem(A.mq.AKEY);
-    mqDkClear();
-    S.ME = null;
-    S.MESTAT = null;
-    S.MEISS = [];
-    S.MEERR = "";
-    if (S.mqByeN) {
-      S.mqBye = Object.assign({ at: Date.now() }, S.mqByeN);
-      S.mqByeN = null;
-    } else A.toast(A.mq.tx("mpShiftOut"), "ok");
-    K.render();
-    return true;
+    K.rerender();
   };
   var mqByeSum = () => {
     if (!PORTAL || !S.ME) return;
@@ -1113,13 +1112,12 @@
     mqByeSum();
     A.mq.setLive(S.mqHostRoom || A.mq.hb(), false).then((res) => {
       if (res.ok && w0) mqAlert(A.mq.tx("mAutoIdle", { time: A.mq.hm(Date.now()), who: A.mq.tx("mAutoYou") }), { long: true, key: "mq-autoend" });
-      else
+      else if (!res.ok || !PORTAL)
         A.toast(
           res.ok ? "Đã kết thúc ca: phòng tắt với học viên" : res.error || "Chưa gửi được lên máy chủ, thử lại",
           res.ok ? "ok" : { type: "err", long: true }
         );
-      if (res.ok && mqOtOut()) return;
-      K.rerender();
+      mqEndDone(!!res.ok, w0);
     });
   };
   var mqShiftEnd = (end) => {
@@ -1182,6 +1180,7 @@
         return K.rerender();
       }
       mqShiftMark(null);
+      S.mqBye = null;
       S.mqHostRoom = res.room;
       S.mqInSeen = null;
       const rr = A.mq.rooms().find((x) => x.id === res.room);
@@ -1435,13 +1434,6 @@
       S.mqZ = { st: "" };
       return K.rerender();
     }
-    if (a === "mpbye") {
-      S.mqBye = null;
-      K.render();
-      const i = K.root.querySelector("#mp-code");
-      if (i) i.focus();
-      return;
-    }
     if (a === "mqshend") return mqEndTry();
     if (a === "mqshkeep") {
       mqShKeep();
@@ -1479,13 +1471,13 @@
             long: true,
             key: "mq-autoend"
           });
-        else
+        else if (!res.ok || on || !PORTAL)
           A.toast(
             res.ok ? on ? "Đã vào trực: phòng mở với học viên" : "Đã kết thúc ca: phòng tắt với học viên" : res.error || "Chưa gửi được lên máy chủ, thử lại",
             res.ok ? "ok" : { type: "err", long: true }
           );
-        if (res.ok && !on && mqOtOut()) return;
-        K.rerender();
+        if (on) K.rerender();
+        else mqEndDone(!!res.ok, why);
       });
       return;
     }

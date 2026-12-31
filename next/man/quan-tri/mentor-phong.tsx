@@ -2,7 +2,7 @@ import { Fragment } from 'react';
 import { Html } from '../nen/html';
 import { form } from './form';
 import { mqServer, mqWatch } from './mentor-admin';
-import { mpConn, mqOffNote, mqShiftNote } from './mentor-cong';
+import { mpConn, mqByeNote, mqOffNote, mqShiftNote } from './mentor-cong';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, noi, O, OVan, Qt, rong } from './nen';
 
@@ -248,6 +248,7 @@ export function mqHostBlock(d?: any) {
           {A.icon && A.icon.video ? <Html h={A.icon.video(20)} /> : null}
           {' Vào trực'}
         </button>
+        {mqByeNote()}
         {mqShiftNote()}
         {mqOffNote()}
         <p className="qtr-mute m-0 text-13">

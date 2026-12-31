@@ -48,7 +48,7 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `ghi-chu-cu.ts` | Chuyển ghi chú kiểu cũ |
 | `dieu-hanh/trang-thai.ts` | Biến chung `S`, phần mượn của `admin.js` (`K`) |
 | `dieu-hanh/phong.ts`, `khung-noi.ts` | Mở Zoom vai chủ trì (`mqZOpen`); khung gọi nổi (`mqDock`) |
-| `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
+| `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`; xong ca giữ đăng nhập, về màn Sẵn sàng vào trực: `mqEndDone`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
 | `dieu-hanh/ghi-chu.ts` | Ghi chú lượt, nháp gõ dở, giao bài (`mqNoteSave`, `mqNdKeep`) |
 | `dieu-hanh/cong.ts`, `doi-ngu.ts`, `cai-dat.ts` | Đăng nhập Cổng Mentor; Tài khoản Mentor; gửi cài đặt lên máy chủ (`mqCfgSync`) |
 | `dieu-hanh/zoom-cau-hinh.ts` | Đổi phòng, đổi tài khoản Zoom trong admin: hộp nhập, tách lời mời Zoom, gửi `roomset`, `zoomset`. Thẻ vẽ ở `next/man/quan-tri/mentor-admin.tsx` `mqZoomCard`. Luật và chỗ giữ khóa: mục Cấu hình Zoom |
