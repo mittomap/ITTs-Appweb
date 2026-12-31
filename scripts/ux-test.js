@@ -21,7 +21,7 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
       check(r.y < r.h - 70 && !r.over, `${w}px ${who}: việc chính ở màn đầu Trang chủ (${r.two.join(' | ')})`);
       if (who === 'hai') check(/^(APTIS|VSTEP): (?:Buổi|Bài học|Bài)/.test(r.two[1] || ''), `${w}px hai kỳ thi: Trang chủ có lối vào cả hai`);
       if (who === 'het') check(await p.locator('.hz [data-renew], .hz [data-more], .hz-c [data-renew]').first().evaluate((e) => e.getBoundingClientRect().bottom < innerHeight) && await p.locator('#view [data-renew]').count() < 3, `${w}px hết hạn: nút Gia hạn ở màn đầu, không lặp`);
-      /* 2) Liên hệ trung tâm: một lần bấm thấy Zalo, hotline; nút Hướng dẫn riêng */
+      /* 2) Liên hệ: một lần bấm thấy Zalo, hotline; nút Hướng dẫn riêng */
       await p.click('[data-hub=help]'); check(await p.locator('.dlg-hub [data-dlg=zalo], .dlg-hub a[href^="tel:"]').count() >= 2 && !await p.locator('.dlg-hub [data-dlg=tour]').count(), `${w}px ${who}: nút Liên hệ có Zalo, hotline, không lẫn hướng dẫn`); await p.keyboard.press('Escape');
       await p.click('[data-hub=guide]'); check(await p.locator('.dlg-hub [data-dlg=tour]').count() === 1 && !await p.locator('.dlg-hub [data-dlg=zalo]').count(), `${w}px ${who}: nút Hướng dẫn có Xem hướng dẫn, không lẫn liên hệ`); await p.keyboard.press('Escape');
       /* 3) Điện thoại: mọi trang chính cách tối đa 2 lần bấm */
@@ -30,10 +30,10 @@ let fail = 0; const check = (ok, t) => { console.log((ok ? 'OK  ' : 'LỖI ') + 
       check(!p.errs.length, `${w}px ${who}: không lỗi JS ${p.errs[0] || ''}`); await p.context().close();
     }
     const p = await open('demo', w);
-    /* 3b) Mục là link trong hộp (Thêm, Liên hệ trung tâm): từ trang nào cũng đi tới nơi, không chỉ từ Trang chủ (vòng chấm 2: hộp chặn cú bấm nên trình duyệt tự mở địa chỉ khác rồi bị lùi lại) */
+    /* 3b) Mục là link trong hộp (Thêm, Liên hệ): từ trang nào cũng đi tới nơi, không chỉ từ Trang chủ (vòng chấm 2: hộp chặn cú bấm nên trình duyệt tự mở địa chỉ khác rồi bị lùi lại) */
     { const sai = []; for (const f of w < 700 ? ['#/luyen-tap', '#/thi-thu', '#/module', '#/khoa-hoc/vstep-b1ft', '#/lo-trinh'] : ['#/luyen-tap', '#/khoa-hoc/vstep-b1ft']) { const hub = w < 700 ? '.tabbar [data-hub=more]' : '[data-hub=help]'; await p.to(f); await p.click(hub); const L = await p.$$eval('.dlg-hub a[href^="#/"]', (a) => a.map((x) => x.getAttribute('href'))); await p.keyboard.press('Escape');
       for (const h of L) { await p.to(f); await p.click(hub); await p.click(`.dlg-hub a[href="${h}"]`); await p.waitForTimeout(260); const t = await p.evaluate(() => App.loc.hash.replace(/\/$/, '')); if (t !== h) sai.push(f + ' → ' + h + ' ra ' + t); } }
-      check(!sai.length, `${w}px mục trong hộp Thêm, Liên hệ trung tâm: bấm là tới trang, từ mọi trang ${sai.slice(0, 3)}`); }
+      check(!sai.length, `${w}px mục trong hộp Thêm, Liên hệ: bấm là tới trang, từ mọi trang ${sai.slice(0, 3)}`); }
     /* 4) Ba Sổ câu sai đi qua lại được */
     await p.to('#/luyen-tap/so-cau-sai'); check(await p.locator('.ws-books a').count() === 3, `${w}px Sổ câu sai: có đủ ba sổ`);
     await p.click('.ws-books a:first-child'); await p.waitForTimeout(300); check(/khoa-hoc\/.*so-cau-sai/.test(await p.evaluate(() => App.loc.hash)) && await p.locator('.ws-books [aria-current=page]').count() === 1, `${w}px Sổ câu sai: sang sổ Buổi học`);
