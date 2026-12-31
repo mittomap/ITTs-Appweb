@@ -287,7 +287,7 @@ export function hocVienXem() {
             Tải lại
           </button>
           <a className="qtr-btn ghost" href={chuoi`https://zalo.me/${X.sdt}`} target="_blank" rel="noopener">
-            Nhắn Zalo
+            {A.icon?.zalo ? <Html h={A.icon.zalo(14)} /> : null} Nhắn Zalo
           </a>
           <button type="button" className="qtr-btn pri" data-hv="cap">
             Cấp gói
