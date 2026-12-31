@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu f69f72bd9eda0caf */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 277d6701bc16aa9b */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -436,6 +436,7 @@
           lat,
           setLat,
           sang: (n, nut) => giu(nut, () => {
+            import_app3.A.tts.stop();
             setSo(n);
             setLat(false);
           }),
@@ -1356,6 +1357,7 @@
       setGo(dap.slice(0, n));
     };
     const sangCau = () => {
+      import_app6.A.tts.stop();
       setCau(cau + 1);
       setGo("");
       setMo(0);
@@ -1367,6 +1369,7 @@
       }
     };
     const lamLai = () => {
+      import_app6.A.tts.stop();
       setCau(0);
       setGo("");
       setMo(0);
@@ -1798,7 +1801,13 @@
   function GhepCau({ de, so: so2, xem: xem2, lamLai }) {
     const [i, setI] = (0, import_react7.useState)(0), [dung, setDung] = (0, import_react7.useState)(0), [ghep, setGhep] = (0, import_react7.useState)([]), [ra, setRa] = (0, import_react7.useState)(null), hen2 = (0, import_react7.useRef)(0);
     (0, import_man8.useChan)(i < de.length && (i > 0 || ghep.length) ? "Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính." : null);
-    (0, import_react7.useEffect)(() => () => clearTimeout(hen2.current), []);
+    (0, import_react7.useEffect)(() => {
+      import_app8.A.tts.stop();
+      return () => {
+        clearTimeout(hen2.current);
+        import_app8.A.tts.stop();
+      };
+    }, []);
     if (i >= de.length) {
       const sau = so2 + 1, baiSau = () => {
         (0, import_man8.di)(`${GOC3}/${import_app8.A.PHRASES[sau].id}`);
@@ -1823,6 +1832,7 @@
     };
     const sangCau = () => {
       clearTimeout(hen2.current);
+      import_app8.A.tts.stop();
       setI(i + 1);
       setGhep([]);
       setRa(null);
@@ -6293,6 +6303,7 @@
       });
       __publicField(this, "sau", () => {
         if (this.pick == null) return;
+        this.im();
         this.qi++;
         this.pick = this.sel = this.muonCau = null;
         this.luu();
@@ -6309,6 +6320,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       __publicField(this, "lai", () => {
+        this.im();
         this.ma = Date.now().toString(36);
         this.Q = import_app32.A.luyenNhanh.chon(this.kind, this.bai);
         this.qi = this.tEnd = this.combo = this.best = 0;
@@ -6408,6 +6420,11 @@
       this.nhipGio = null;
       import_app32.A.tts.stop();
       if (import_app32.A.pace) import_app32.A.pace.pause();
+    }
+    /* Sang câu khác: đoạn nghe của câu cũ dừng theo */
+    im() {
+      import_app32.A.tts.stop();
+      this.dangNghe = false;
     }
   };
   function HangCham({ M }) {

@@ -101,9 +101,11 @@ function open(p, a, acc, ex, w) {
 const note = (x) => { const t = T(x).split(/\n+/).map((l) => T(l).split(/(?<=[.!?])\s+(?=[\p{Lu}“])/u).filter((c) => !/nộp|giáo viên|^Ảnh:|chụp lại|không chấm|Bài mẫu A2|Mức đạt|Content|checklist|Audio \d|\b\d+[a-e]\b|câu \d|bài \d|buổi \d|ô thì|dò \d|bảng mã lỗi|theo thang|ghi âm|nghe lại|mở bài mẫu|(?:câu|bài|thư|đoạn) mẫu (?:chỉ|do|dài|khoảng)|mẫu tham khảo|bài tự viết|^thang|không trừ|chỉ xem|mở mẫu|đồng hồ|ô tự chấm|điểm mỗi|tham khảo cách/i.test(c)).join(' ')).filter(Boolean).join('\n'); return words(t) > 2 ? { note: t } : {}; };
 const crit = (q) => (q.selfCheckCriteria || []).map((x) => T(x.text)).filter(Boolean);
 const mins = (s) => { const m = T(s).match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(?:từ|words)/i); return m ? +m[1] : 0; };
+/* Đề đếm được số thứ phải viết: "2 từ vào mỗi cột (food / technology / places)" là 6, "Viết 10 số" là 10. OLMS hay ghi minWords thấp hơn */
+const itNhat = (s) => { const c = T(s).match(/(\d+)\s*từ[^.?!(]*mỗi (?:cột|nhóm)[^.?!(]*\(([^)]*\/[^)]*)\)/i), so = T(s).match(/viết (\d+) số(?=\s)/i); return c ? c[1] * c[2].split('/').length : so ? +so[1] : 0; };
 function write(q, w) {
   const checks = crit(q); if (!T(q.prompt)) { W('đề viết trống', w); return null; }
-  return { kind: 'write', instr: 'Viết câu trả lời, tự chấm theo tiêu chí rồi xem bài mẫu.', prompt: T(q.prompt), min: q.minWords || mins(q.prompt) || 10, ...(q.maxWords ? { max: q.maxWords } : {}), checks: checks.length ? checks : ['Trả lời đủ ý của đề', 'Đã đọc lại, sửa lỗi ngữ pháp và chính tả'], sample: T(q.sampleAnswer) || T(q.explanation), ...(T(q.sampleAnswer) ? note(q.explanation) : {}) };
+  return { kind: 'write', instr: 'Viết câu trả lời, tự chấm theo tiêu chí rồi xem bài mẫu.', prompt: T(q.prompt), min: Math.max(q.minWords || mins(q.prompt) || 10, itNhat(q.prompt)), ...(q.maxWords ? { max: q.maxWords } : {}), checks: checks.length ? checks : ['Trả lời đủ ý của đề', 'Đã đọc lại, sửa lỗi ngữ pháp và chính tả'], sample: T(q.sampleAnswer) || T(q.explanation), ...(T(q.sampleAnswer) ? note(q.explanation) : {}) };
 }
 function speak(q, w) {
   const checks = crit(q), p = T(q.question || q.instruction); if (!p) { W('đề nói trống', w); return null; }

@@ -81,6 +81,7 @@ function LamBai({ so }: { so: number }) {
     setGo(dap.slice(0, n));
   };
   const sangCau = () => {
+    A.tts.stop();
     setCau(cau + 1);
     setGo('');
     setMo(0);
@@ -92,6 +93,7 @@ function LamBai({ so }: { so: number }) {
     }
   };
   const lamLai = () => {
+    A.tts.stop();
     setCau(0);
     setGo('');
     setMo(0);

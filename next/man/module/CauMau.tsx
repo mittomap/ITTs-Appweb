@@ -130,7 +130,14 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
     [ra, setRa] = useState<'ok' | 'no' | null>(null),
     hen = useRef(0);
   useChan(i < de.length && (i > 0 || ghep.length) ? 'Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính.' : null);
-  useEffect(() => () => clearTimeout(hen.current), []);
+  /* Vào bài ghép, xem lại câu mẫu: câu mẫu đang đọc dừng theo */
+  useEffect(() => {
+    A.tts.stop();
+    return () => {
+      clearTimeout(hen.current);
+      A.tts.stop();
+    };
+  }, []);
   if (i >= de.length) {
     const sau = so + 1,
       baiSau = () => {
@@ -165,6 +172,7 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
   };
   const sangCau = () => {
     clearTimeout(hen.current);
+    A.tts.stop();
     setI(i + 1);
     setGhep([]);
     setRa(null);

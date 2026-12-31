@@ -486,19 +486,30 @@ window.App = window.App || {};
         return true;
       }
       if (!this.ok) { onEnd && onEnd(); return false; }
-      if (this._u) this._u._dead = true;
-      speechSynthesis.cancel(); this.failed = false;
-      const exam = rate === this.EXAM, u = new SpeechSynthesisUtterance(text);
-      u.lang = 'en-GB'; u.rate = exam ? BASE : Math.min(10, (rate || BASE) * this.speed());
-      const vs = speechSynthesis.getVoices(), v = vs.find((x) => /^en[-_]GB/i.test(x.lang)) || vs.find((x) => /^en[-_]US/i.test(x.lang)); /* giọng Anh-Anh trước: phiên âm trong bài là kiểu Anh */
-      if (v) u.voice = v;
-      u.onend = u.onerror = () => { if (u._dead) return; this.speaking = false; this._u = null; onEnd && onEnd(); };
-      this._u = u; this._cur = { text, onEnd, rate, exam };
-      this.speaking = true;
-      speechSynthesis.speak(u);
+      this.stop(); this.failed = false; /* tắt cả file đang phát: không bao giờ có hai tiếng chồng nhau */
+      const exam = rate === this.EXAM; this._cur = { text, onEnd, rate, exam };
+      this._doc = { text, onEnd, toc: exam ? BASE : Math.min(10, (rate || BASE) * this.speed()) };
+      this.speaking = true; this._noi();
       return true;
     },
-    stop() { if (this._a) { this._a._dead = true; try { this._a.pause(); } catch (e) { /* bỏ qua */ } this._a = null; } if (this._u) this._u._dead = true; this._u = null; if (this.ok) speechSynthesis.cancel(); this.speaking = false; }
+    /* Đưa câu đang cần đọc (_doc) cho giọng trình duyệt */
+    _noi() {
+      const d = this._doc, u = new SpeechSynthesisUtterance(d.text); u.lang = 'en-GB'; u.rate = d.toc;
+      const vs = speechSynthesis.getVoices(), v = vs.find((x) => /^en[-_]GB/i.test(x.lang)) || vs.find((x) => /^en[-_]US/i.test(x.lang)); /* giọng Anh-Anh trước: phiên âm trong bài là kiểu Anh */
+      if (v) u.voice = v;
+      u.onend = u.onerror = () => { if (u._dead) return; this.speaking = false; this._u = this._doc = null; d.onEnd && d.onEnd(); };
+      /* Giọng tải qua mạng: lệnh dừng gọi lúc giọng chưa kịp kêu có thể bị bỏ qua, câu cũ kêu lên ở câu sau. Câu đã dừng mà vẫn cất tiếng thì dừng lần nữa,
+         rồi đọc lại câu đang cần (dừng là xóa cả hàng chờ) */
+      u.onstart = () => { if (!u._dead) return; if (this._u) this._u._dead = true; this._u = null; speechSynthesis.cancel(); if (this._doc) this._noi(); };
+      this._u = u; speechSynthesis.speak(u);
+    },
+    /* Tiếng phát ngoài A.tts (nghe lại giọng mình): đưa vào đây để stop() tắt được. Trả lại chính nó */
+    giu(el) { this.stop(); this._g = el; return el; },
+    /* Chỗ dừng chung: rời câu, rời bài, đổi trang đều gọi vào đây */
+    stop() {
+      [this._a, this._g].forEach((el) => { if (el) { el._dead = true; try { el.pause(); } catch (e) { /* bỏ qua */ } } }); this._a = this._g = null;
+      if (this._u) this._u._dead = true; this._u = this._doc = null; if (this.ok) speechSynthesis.cancel(); this.speaking = false;
+    }
   };
   /* Bấm nút tốc độ ở bất kỳ màn nào: đổi tốc độ, cập nhật mọi nút đang hiện; nếu đang đọc thì đọc lại với tốc độ mới. */
   document.addEventListener('click', (e) => {

@@ -155,6 +155,7 @@ function SoTayTu() {
             setLat={setLat}
             sang={(n, nut) =>
               giu(nut, () => {
+                A.tts.stop();
                 setSo(n);
                 setLat(false);
               })
