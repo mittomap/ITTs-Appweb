@@ -13,7 +13,7 @@ if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdi
 const { xuLy, db, pool, quenTaiTro, afiLuat } = await moTs("export { xuLy } from './may-chu'; export { db, pool } from './db'; export { quenTaiTro } from './may-chu/tai-tro'; export { default as afiLuat } from '../.goi/afi-luat.mjs';", 'kiem-tai-tro');
 const ca = createRequire(import.meta.url)('../../scripts/tai-tro-ca.js'), q = async (s, v) => (await db.query(s, v)).rows, goi = async (o) => JSON.parse(JSON.stringify(await xuLy({ ...o })));
 let hong = 0, dung = 0; const la = (t, ok, x = '') => { console.log(ok ? '  ✓' : '  ✗', t, ok ? '' : JSON.stringify(x).slice(0, 500)); if (ok) dung++; else hong++; };
-await db.query('truncate sponsor_records, sponsor_codes, sponsor_logs');
+await db.query('truncate sponsor_records, sponsor_codes, sponsor_logs cascade');
 
 /* Chưa giữ mã: chuyển tiếp về Sheet, không tự tạo mã, không gọi vòng */
 const that = globalThis.fetch, nhan = []; globalThis.fetch = async (u, o) => { if (String(u) !== S) throw new Error('gọi lạ: ' + u); nhan.push(Object.fromEntries(o.body)); return new Response('{"ok":true,"tuSheet":1}'); };

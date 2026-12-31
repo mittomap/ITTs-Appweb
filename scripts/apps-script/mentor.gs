@@ -54,10 +54,16 @@ var MQ_MIN = 60000;
 
 /* ---------- Cổng vào: doGet / doPost của file nhận đăng ký gọi hàm này ---------- */
 var MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|credit|host|live|roomset|zoomget|zoomset|turnnote|me|issue|team|teamset|issuedone|kick)$/;
+/* Nhân viên gọi (khóa phiên nv1....): nv.gs xét vai trò trước, sửa câu trả lời lúc ra */
 function mentorRoute(e) {
-  var p = (e && e.parameter) || {};
+  var p = (e && e.parameter) || {}, cua;
+  try { cua = typeof nvCua === 'function' ? nvCua(p) : null; } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); }
+  if (!cua) return mentorRe(p); MQ_RA = cua; try { return mentorRe(p); } finally { MQ_RA = null; }
+}
+var MQ_RA = null;
+function mentorRe(p) {
   /* Luồng [afi]: mã sai, mật khẩu sai và các yêu cầu chỉ đọc trả lời luôn, không giữ khóa ghi (khóa này Hỏi Mentor cũng dùng) */
-  if (/^mentor_afi_/.test(String(p.action || '')) && typeof afiQuick === 'function') { try { var quick = afiQuick(p); if (quick) return mqOut(quick); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  if (/^mentor_afi_/.test(String(p.action || '')) && !p.nvTT && typeof afiQuick === 'function') { try { var quick = afiQuick(p); if (quick) return mqOut(quick); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Tài liệu, bài giao cuối buổi: bai.gs */
   if (/^mentor_bai_/.test(String(p.action || ''))) { if (typeof bnQuick !== 'function') return mqOut({ ok: false, error: 'action' }); try { var bq = bnQuick(p); if (bq) return mqOut(bq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Đăng ký thi: thi.gs */
@@ -71,6 +77,8 @@ function mentorRoute(e) {
   if (/^mentor_tk_(ds|xem)$/.test(act0) && typeof tkDoc === 'function') { try { return mqOut(tkDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Mã giới thiệu (ma.gs): hỏi trước khi tạo tài khoản, danh sách cho quản trị */
   if (((act0 === 'mentor_tk_ma' && String(p.xem) === '1') || act0 === 'mentor_tk_mads') && typeof maDoc === 'function') { try { return mqOut(maDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Nhân viên (nv.gs): ai đang đăng nhập, danh sách */
+  if (/^mentor_nv_(toi|ds|sale|cho)$/.test(act0) && typeof nvDoc === 'function') { try { return mqOut(nvDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Hỏi thử máy chủ và xem hàng chờ mà không có gì phải ghi: trả lời ngay, không xếp hàng chờ khóa ghi. Trước đây mọi máy đang mở app đều chờ chung một khóa,
      đông người là quá 12 giây, app học viên tưởng mất máy chủ (anh báo 23/12/2026) */
   if (act0 === 'mentor_ping' || act0 === 'mentor_state') { try { var mq0 = act0 === 'mentor_ping' ? mqHandle(p) : mqStateQuick(p); if (mq0) return mqOut(mq0); } catch (err) { /* lỗi lúc đọc nhanh: đi đường thường bên dưới */ } }
@@ -80,13 +88,15 @@ function mentorRoute(e) {
   if (!lock.tryLock(20000)) return mqOut({ ok: false, error: 'busy' });
   try {
     /* Luồng [afi] tài trợ thành viên: action mentor_afi_... xử lý ở afi.gs (cùng khóa ghi) */
-    if (/^mentor_afi_/.test(String(p.action || ''))) return mqOut(typeof afiHandle === 'function' ? afiHandle(p) : { ok: false, error: 'action' });
+    if (/^mentor_afi_/.test(String(p.action || ''))) return mqOut(p.nvTT ? nvAfi(p) : typeof afiHandle === 'function' ? afiHandle(p) : { ok: false, error: 'action' });
     if (/^mentor_bai_/.test(String(p.action || ''))) return mqOut(bnHandle(p));
     if (/^mentor_thi_/.test(String(p.action || ''))) return mqOut(thiHandle(p));
     /* Đơn chuyển khoản QR: action mentor_ord_... xử lý ở order.gs (cùng khóa ghi) */
     if (/^mentor_ord_/.test(String(p.action || ''))) return mqOut(typeof ordRoute === 'function' ? ordRoute(p) : { ok: false, error: 'action' });
     /* Tài khoản học viên (đổi máy, mất máy): action mentor_tk_... xử lý ở tk.gs */
     if (/^mentor_tk_/.test(String(p.action || ''))) return mqOut(typeof tkRoute === 'function' ? tkRoute(p) : { ok: false, error: 'action' });
+    /* Nhân viên: action mentor_nv_... xử lý ở nv.gs */
+    if (/^mentor_nv_/.test(String(p.action || ''))) return mqOut(typeof nvRoute === 'function' ? nvRoute(p) : { ok: false, error: 'action' });
     /* Câu trợ lý bé chưa trả lời được: action mentor_hoi_... xử lý ở hoi.gs */
     if (/^mentor_hoi_/.test(String(p.action || ''))) return mqOut(typeof hoiRoute === 'function' ? hoiRoute(p) : { ok: false, error: 'action' });
     return mqOut(mqHandle(p));
@@ -98,6 +108,7 @@ function mentorRoute(e) {
 }
 
 function mqOut(o) {
+  if (MQ_RA) o = MQ_RA(o);
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -358,6 +369,7 @@ function mqDemo() { var d = null; try { d = JSON.parse(mqProp('MENTOR_DEMO') || 
 /* Đã chọn tên mà Mentor đó bị xóa hoặc Tạm khóa (cả Mời ra và khóa) thì token dùng thử hết dùng, không lùi sang tên khác */
 function mqDemoWho() { var D = mqDemo(), T = mqTeam().filter(function (m) { return m.on !== false; }); if (!D.tok) return null; return D.id ? T.filter(function (m) { return m.id === D.id; })[0] || null : T[0] || null; }
 function mqWho(p, S) {
+  if (p.nvMt) { var nt = mqTeam().filter(function (m) { return m.id === p.nvMt && m.on !== false; })[0]; return nt ? { admin: false, t: nt } : null; } /* nhân viên vai trò Mentor, Giáo viên: nv.gs đặt, không nhận từ người gửi */
   var k = String(p.key || ''), ak = mqProp('MENTOR_KEY');
   if (k && ak && ak.length >= 8 && k === ak) return { admin: true };
   var D0 = mqDemo(); if (D0.tok && k === D0.tok) { var dt = mqDemoWho(); if (dt) return { admin: false, t: dt, demo: true }; }

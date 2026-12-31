@@ -22,6 +22,7 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 | Bài kiểm (~40 giây) | `scripts/dang-ky-thi-test.js` |
 
 ## Luật
+- **Ai thấy hồ sơ nào (31/12/2026):** Sale chỉ thấy hồ sơ của học viên mình phụ trách, Leader tư vấn thấy cả nhóm và hồ sơ chưa ai phụ trách (`thiLoc` ở `thi.gs`, `locSo` ở `hoc-vien.ts`); xem số giấy tờ, sửa hồ sơ của người khác thì trả `quyen`.
 - **Số giấy tờ:** máy chủ chỉ trả 4 số cuối. Số đầy đủ chỉ lấy bằng `idno` kèm mật khẩu máy chủ. Gửi xong máy học viên không giữ số đầy đủ. Tin Zalo không kèm số giấy tờ. Trong Sheet, số nằm ở cột dữ liệu: ai mở được Sheet thì đọc được, nên chỉ chia sẻ Sheet cho người xử lý.
 - **Giữ 12 tháng** kể từ lần cập nhật cuối rồi tự xóa (`THI_KEEP`). Đổi số này thì đổi chính sách bảo mật trên web (`src/noi-dung.json`, `policies`). Học viên tự xóa được đơn đã hủy hoặc đã có điểm.
 - **Mỗi kỳ thi một đơn đang mở** cho mỗi tài khoản. Máy chủ từ chối đơn thứ hai (`open`).
