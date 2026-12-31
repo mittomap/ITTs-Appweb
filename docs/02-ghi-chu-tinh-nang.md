@@ -358,6 +358,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 
 ### 16. Đăng ký thi
 - **Mô tả (đổi 24/12/2026):** học viên gửi thông tin cá nhân kỳ thi cần, kèm tuần, tháng muốn thi VSTEP, APTIS. Trung tâm tìm lịch, liên hệ, ghi nơi thi và ngày thi; học viên bấm Đồng ý lịch này thì trung tâm mới đăng ký. App không còn bày lịch thi, chọn trường, tải ảnh giấy tờ.
+- **Vào thẳng biểu mẫu (31/12/2026):** chưa gửi lần nào thì mở mục Đăng ký thi là thấy biểu mẫu 3 bước, không qua trang giới thiệu. Đã gửi thì vẫn là danh sách. Dòng về dữ liệu riêng (`erPriv`) nằm ở bước 2; bỏ chữ `erS1`, `erS2`, `erS3`.
 - **Luồng, file, luật bảo mật:** [docs/luong/dang-ky-thi.md](luong/dang-ky-thi.md).
 - **Dữ liệu:** máy chủ (`thi.gs`), máy học viên giữ bản sao có số giấy tờ đã che (`itts-exam-regs`), nháp `itts-exam-reg-draft[-<mã>]`.
 - **Giới hạn:** chưa tự báo cho nhân viên khi có đơn mới (chỉ có số đỏ trong admin); ảnh giấy tờ xin qua Zalo.
@@ -1341,7 +1342,7 @@ Anh: "xem lại hệ thống link nhé, có dấu # hơi kỳ". App, trang quả
 
 Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.
 
-- **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
+- **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
 - **Luyện tập, Thi thử:** hàng chọn kỳ thi (Luyện tập: tab kho đề, mục 3) lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
 - **Lộ trình:** việc hôm nay, thẻ 7 ngày học tới, rồi **Toàn bộ lộ trình** (30/12/2026, thay lưới thẻ ngày): một con đường, mỗi ngày học đúng một nút, nút to ở mỗi 5 ngày kèm ngày tháng, hôm nay có vòng quanh, cuối đường là ngày thi. Chia khúc và đổi màu theo chặng thật, rồi Luyện đề (APTIS chưa có đề trong lịch thì ghi Ôn tập), Thi thử. Rê chuột (điện thoại: chạm) hiện thứ tự ngày, thứ, việc, tổng thời gian. Số thứ tự nối tiếp các ngày đã học (`store.activity`), hàng Đã học chỉ hiện các ngày gần nhất vừa một hàng. Cờ "Xong chặng" chỉ cắm khi mọi bài của chặng xếp kịp và đã mở. Điện thoại mở sẵn khúc đầu, các khúc sau bấm tên để mở. Chữ sửa ở admin (khóa `nd...`). Mã: `next/man/lo-trinh/DuongNgay.tsx`, phần tính `khuc()` ở `plan.js`, kiểm `scripts/duong-ngay-test.js`.
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì không có cột kết quả, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).

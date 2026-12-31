@@ -3,7 +3,7 @@
 Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho chọn trường, ngày** (lịch từng nơi đổi liên tục, quét không chính xác). Học viên gửi đủ thông tin cá nhân kèm tuần, tháng muốn thi; trung tâm tìm lịch rồi liên hệ lại. Đừng thêm lại lịch thi cho học viên chọn.
 
 ## Đi từ đầu tới cuối
-1. Học viên mở Đăng ký thi, gửi đơn 3 bước: kỳ thi và thời gian, thông tin cá nhân, xem lại và gửi. Đang điền dở thì app giữ nháp trên máy.
+1. Học viên mở Đăng ký thi. **Chưa gửi lần nào thì vào thẳng biểu mẫu** (anh 31/12/2026, bỏ trang giới thiệu có bé và nút Gửi đăng ký thi; đừng thêm lại); đã gửi thì thấy danh sách, trạng thái, nút gửi thêm. Đơn cũ từ máy chủ về muộn: chưa gõ gì thì sang danh sách, đang gõ thì giữ biểu mẫu. Đơn 3 bước: kỳ thi và thời gian, thông tin cá nhân, xem lại và gửi. Đang điền dở thì app giữ nháp trên máy.
 2. Đơn vào máy chủ. Admin › Việc cần xử lý › **Đăng ký thi** có số đỏ. Đơn sắp tới tuần muốn thi có nhãn Gấp, nằm trên cùng.
 3. Nhân viên gọi hoặc nhắn Zalo, tra lịch ở link nguồn của Đơn vị tổ chức thi. Tìm được thì chọn "Chờ học viên chốt lịch", ghi nơi, ngày, lệ phí.
 4. Trang chủ học viên nhắc. Học viên bấm **Đồng ý lịch này**, admin thấy nhãn "Học viên đã đồng ý" và số đỏ tăng lại.
