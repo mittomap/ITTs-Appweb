@@ -1016,3 +1016,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Việc làm ngay tại chỗ thì được, vì khách không rời trang. Làm xong, nút chính dẫn sang Tư vấn lộ trình.
 - Màn có nút tư vấn, mua hay gia hạn thì không đặt nút học thử cạnh nút đó.
 - Kiểm: app `scripts/loai-hv-test.js`, web `scripts/kiem-tra-hoc-thu.js`.
+
+## 90. Rời câu là im (31/12/2026, Team academic: "đã chuyển qua bài tiếp theo nhưng audio cũ vẫn chạy")
+
+- Sang câu, sang phần, Thoát, Back, đổi menu: tiếng của câu cũ dừng ngay. Mỗi lúc chỉ có một tiếng: bấm nghe cái mới thì cái cũ dừng.
+- Mọi tiếng đi qua `A.tts` (`src/js/util.js`). Màn có nút sang câu mà địa chỉ trang không đổi thì gọi `A.tts.stop()` trong hàm sang câu; phát bằng `new Audio` thì bọc `A.tts.giu(...)`.
+- Giọng trình duyệt tải qua mạng có thể bỏ qua lệnh dừng khi chưa kịp kêu, nên `A.tts` canh lúc câu đã dừng cất tiếng để dừng lần nữa. Không gọi thẳng `speechSynthesis` ở màn mới.
+- Ngoại lệ: các câu chung một đoạn nghe (màn học, Luyện tập, Thi thử) chuyển câu trong đoạn thì đoạn nghe chạy tiếp, không mất lượt.
+- Đáp án lặp lại (xếp từ vào nhóm) thì chấm xong không đọc: "food, food, food..." không giúp gì.
+- Kiểm: `scripts/dung-tieng-test.js`.
