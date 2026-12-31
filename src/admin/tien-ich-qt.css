@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 6cc58a284acba53d */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 7609ab4cbbf83901 */
 *,
 ::before,
 ::after {
@@ -3313,6 +3313,9 @@
   }
   .max-900\:w-full {
     width: 100%;
+  }
+  .max-900\:max-w-none {
+    max-width: none;
   }
   .max-900\:\[flex-basis\:auto\] {
     flex-basis: auto;
