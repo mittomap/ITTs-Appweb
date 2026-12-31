@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 2498bd7e75ad0dee */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu f7f1ca586ee8349d */
 *,
 ::before,
 ::after {
@@ -2316,6 +2316,9 @@
 .text-\[length\:clamp\(24px\,2\.6vw\,34px\)\] {
   font-size: clamp(24px, 2.6vw, 34px);
 }
+.text-\[length\:clamp\(26px\,3vw\,38px\)\] {
+  font-size: clamp(26px, 3vw, 38px);
+}
 .text-\[length\:clamp\(28px\,3\.6vw\,46px\)\] {
   font-size: clamp(28px, 3.6vw, 46px);
 }
@@ -2353,6 +2356,10 @@
 .leading-\[1\.8\] {
   --tw-leading: 1.8;
   line-height: 1.8;
+}
+.leading-\[1\.15\] {
+  --tw-leading: 1.15;
+  line-height: 1.15;
 }
 .leading-\[1\.16\] {
   --tw-leading: 1.16;
@@ -4041,6 +4048,9 @@
   }
   .max-640\:self-start {
     align-self: flex-start;
+  }
+  .max-640\:self-stretch {
+    align-self: stretch;
   }
   .max-640\:\[justify-self\:end\] {
     justify-self: end;

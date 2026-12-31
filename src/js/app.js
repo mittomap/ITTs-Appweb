@@ -39,7 +39,7 @@
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
     [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => { const c = A.sessionsOf(m[1]).length ? m[1] : A.startThay(m[1]); return c ? A.views.mistakes(c) : null; }] /* link cũ ghi mã chặng mà bài đã chuyển sang tốc độ Nhanh (APTIS 28/12, VSTEP 29/12/2026) */,
-    [/^#\/khoa-hoc\/([\w-]+)$/, (m) => A.views.course(m[1])],
+    [/^#\/khoa-hoc\/([\w-]+)$/, (m) => (A.auth && A.auth.guest ? A.views.guestChang(m[1]) : A.views.course(m[1]))] /* khách: trang chặng theo khuôn khách, không lẫn thân trang khóa của học viên (anh 31/12/2026) */,
     [/^#\/khoa-hoc\/([\w-]+)\/buoi-(\d+)(?:\/(?:phan-(\d+)|(tu-danh-gia)))?$/, (m) => {
       const sid = ID.session(m[2], m[1]); if (!sid) return (A.findCourse(m[1]) && A.upcomingOf(m[1]).some((u) => String(u.no) === m[2]) ? A.views.lessonSoon(m[1], m[2]) : null);
       return A.views.lesson(sid, m[4] ? A.findSession(sid).parts.length : m[3] ? +m[3] - 1 : null);
@@ -90,7 +90,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798708449';
+  A.LOGO = 'assets/logo.png?v=1798709041';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhTu = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -152,6 +152,9 @@
   A.syncPath = syncPath;
   let shown = canon();
   const trail = [shown], scrollMem = {};
+  /* Lối thoát khỏi bài học. Khách mở bài từ Học thử thì về Học thử, còn lại (link thẳng, tải lại trang) về trang chặng của bài; học viên: trang khóa */
+  A.loiRaBai = (cid, ten) => { if (!(A.auth && A.auth.guest)) return { href: '#/khoa-hoc/' + cid, ten: 'Quay lại khóa ' + (ten || 'khóa học') };
+    const tu = [...trail].reverse().find((h) => !/\/buoi-\d/.test(h)) || '', ve = /^#\/hoc-thu\/?$/.test(tu) ? '#/hoc-thu' : '#/khoa-hoc/' + cid; return { href: ve, ten: ve === '#/hoc-thu' ? A.uiTx('lsVeThu') : A.uiTx('lsVeChang') }; };
   const guardMsg = () => { if (!cur) return null; if (cur.guard) return cur.guard(); const a = document.querySelector('a[data-guard]'); return a && a.dataset.guard ? a.dataset.guard : null; };
   A.guardMsg = guardMsg;
   let lastRi = null, daKeo = false; /* daKeo: lần vẽ này đã cuộn tới một khối, A.reroute không trả về chỗ cũ */
@@ -200,6 +203,9 @@
     /* Khách mở trang đầu: màn có sẵn trong index.html đang hiện thì giữ nguyên, gói React tới mới vẽ đè (không nháy màn chờ). Tải lỗi thì hiện nút Thử lại như trang khác */
     if (w8 && window.__bamNghe && !cur && w8.dang && /^#\/?(\?|$)/.test(hash)) { app.dataset.cho = '1'; return; }
     delete app.dataset.cho;
+    /* Khách mở thẳng kho đề Luyện tập, Thi thử: vào app của học viên mẫu như link Học thử, không để kho đề nằm dưới thanh giới thiệu (docs/10 mục "Một màn một khung") */
+    const kd = G0 && hash.match(/^#\/(?:luyen-tap|thi-thu)(?:\/kho-de-([\w-]+))?\/?$/);
+    if (kd && !v) { v = vaoThu(hash); if (v && kd[1] && A.examList().includes(kd[1].toUpperCase())) A.setGuestExam(kd[1].toUpperCase()); }
     for (let i = 0; !v && !wall && i < routes.length; i++) { const m = hash.match(routes[i][0]); if (m) { v = routes[i][1](m); ri = i; break; } }
     if (!v && !wall && A.afiRoute) v = A.afiRoute(hash); /* luồng [afi]: đường dẫn đổi được trong admin (A.AFI.slug) */
     /* Khách mở trang cần tài khoản (link cũ, gõ tay): thẻ mời đăng nhập thay cho trang */

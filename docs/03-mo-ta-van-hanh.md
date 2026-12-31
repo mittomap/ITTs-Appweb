@@ -176,6 +176,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `so-gio-test.js` | Số phút mỗi phần, số tuần mỗi chặng, giờ mỗi ngày của Lộ trình khớp với tư vấn; số phần mỗi bài là số thật. Địa chỉ: `BASE` |
 | `tin-nhan-test.js` | Bấm mọi nút Zalo có tin viết sẵn: tin đọc như người nhắn (không nhãn, gạch đầu dòng, link), đủ điều học viên đã chọn. `IN=1` in hết tin (~20 giây) |
 | `bieu-do-chang-test.js` | Biểu đồ chặng ở Học thử, Học phí của khách: 6 ca có đáp án viết sẵn (số bài, thời gian, thẻ trong lộ trình), 5 cỡ màn, thêm TOEIC lúc mở |
+| `khung-khach-test.js` | Khách: một màn một khung; mọi lối vào trang chặng, link trên trang khách, vào app mẫu, đăng nhập, đăng xuất; 2 cỡ màn |
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, đổi chặng và tốc độ, nút Liên hệ mở khung nhắn tin, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |

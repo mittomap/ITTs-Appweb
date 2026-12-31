@@ -1048,3 +1048,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Con số tính theo giả định nào thì giả định đó phải khớp chữ ngay cạnh.** Ô ghi "ít nhất 1 giờ mỗi ngày" thì thời lượng của ô đó không được tính theo 1 giờ 30.
 - **Hai nút cạnh nhau phải tới hai nơi khác nhau.** Nút Liên hệ mở khung liên hệ, không đưa sang trang Chọn lộ trình.
 - Kiểm: `scripts/khoa-test.js`, `scripts/so-gio-test.js`, `scripts/doi-chang-test.js`.
+
+## 93. Một màn một khung (31/12/2026, Team academic: "khi nhấn vào bản đồ chặng thì nó lại giữa header có trang infor và body của trang khóa học")
+
+- Khung khách (thanh giới thiệu, chân trang trung tâm) chỉ chứa trang dựng bằng khuôn của khách. Khung app (menu trái, thanh dưới) chỉ chứa màn của người đang có tài khoản, kể cả học viên mẫu. Không ghép thanh của bên này với thân của bên kia.
+- Gốc của lỗi: một địa chỉ dùng cho cả hai loại người, mà chỉ đổi thanh đầu trang theo người xem, thân thì giữ nguyên. Thêm đường dẫn mới thì quyết luôn khách mở nó thấy gì: trang riêng cho khách, vào app mẫu, hay thẻ mời đăng nhập.
+- Hiện nay: chặng `/khoa-hoc/<chặng>` có trang riêng cho khách (`next/man/khach/ChangKhach.tsx`); Học thử, Module, kho đề Luyện tập, Thi thử vào app của học viên mẫu (`vaoThu` ở `app.js`).
+- Nút thoát trong bài nói đúng nơi nó dẫn về (`A.loiRaBai`).
+- Trang chặng của khách không mời học thử (mục 89); nút chính là Tư vấn lộ trình.
+- Kiểm: `node scripts/khung-khach-test.js` (mọi lối vào, tải lại, Quay lại, mọi link trên trang khách, đăng nhập, đăng xuất).
