@@ -13,8 +13,8 @@ const doc = () => {
 };
 (async () => {
   const b = await chromium.launch();
-  await Promise.all([[1440, 860], [1120, 760], [820, 1100], [390, 844, 1]].map(async ([w, h, dt]) => {
-    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }), p = await c.newPage(), N = `${w}px `, mt = w >= 1100; p.on('pageerror', (e) => ok(false, N + 'lỗi JS', e.message));
+  await Promise.all([[1440, 860], [1240, 760], [1120, 760], [820, 1100], [390, 844, 1]].map(async ([w, h, dt]) => {
+    const c = await b.newContext({ viewport: { width: w, height: h }, isMobile: !!dt, hasTouch: !!dt }), p = await c.newPage(), N = `${w}px `, mt = w >= 1220; p.on('pageerror', (e) => ok(false, N + 'lỗi JS', e.message));
     await p.route(/script\.google\.com|youtube|ytimg|olms/, (r) => r.abort()); await p.goto(B);
     await p.evaluate(() => { localStorage.clear(); sessionStorage.setItem('itts-login', 'demo'); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-hints-seen', '["x"]'); });
     const to = async (x, s = '.kd') => { await p.goto('about:blank'); await p.goto(B + x); await p.waitForSelector(s, { timeout: 25000 }); await p.waitForTimeout(200); };

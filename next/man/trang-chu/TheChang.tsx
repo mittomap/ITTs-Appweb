@@ -253,7 +253,7 @@ export function TheChang({ c, chao, ten, phu, nut, nay, link, tien }: { c: KhoaH
     pt = A.courseProgress(c);
   return (
     <section className="hz-c relative overflow-hidden rounded-28 max-640:rounded-22 [container-type:inline-size] [background:linear-gradient(120deg,color-mix(in_srgb,var(--ac)_2%,var(--card)),color-mix(in_srgb,var(--ac)_8%,var(--card)))]" data-chang={c.id}>
-      <div className="grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:1000px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:1000px)]:pr-5">
+      <div className="grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:900px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:900px)]:pr-5">
         <div className="min-w-0 flex flex-col items-start gap-3">
           <div className="hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI">
             <span>
@@ -279,7 +279,7 @@ export function TheChang({ c, chao, ten, phu, nut, nay, link, tien }: { c: KhoaH
           ) : null}
           <div className="hz-a flex flex-wrap items-center gap-3 mt-2 max-640:w-full max-640:gap-2">{nut}</div>
         </div>
-        <Duong H={TO} c={c} nay={nay} link={link} muc={muc} className="[@container_(max-width:600px)]:hidden [@container_(max-width:999.98px)]:mt-4 [@container_(max-width:999.98px)]:mx-auto" />
+        <Duong H={TO} c={c} nay={nay} link={link} muc={muc} className="[@container_(max-width:600px)]:hidden [@container_(min-width:900px)_and_(max-width:1077.98px)]:[zoom:.86] [@container_(max-width:899.98px)]:mt-4 [@container_(max-width:899.98px)]:mx-auto" />
         <Duong H={NHO} c={c} nay={nay} link={link} muc={muc} className="mt-7 mx-auto max-w-105 [@container_(min-width:600.02px)]:hidden" />
       </div>
     </section>

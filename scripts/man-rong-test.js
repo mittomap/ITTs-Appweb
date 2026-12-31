@@ -33,12 +33,12 @@ const TRANG = ['', 'khoa-hoc', 'thi-thu', 'luyen-tap', 'module', 'ho-so'];
   const zoom = async (co, ai, url, truoc) => { const { c, p, di } = await mo(co, ai); await di(url || B); if (truoc) await p.evaluate(truoc); const z = await p.evaluate(() => +(document.documentElement.style.zoom || 1)); await c.close(); return z; };
   const W = [1920, 950, 1920, 1040], g = await zoom(W, 'admin');
   const to = await zoom([1536, 760, 1920, 1040], 'admin'); ok(to * 1.25 > g * 1.2, `người dùng phóng trình duyệt 125% thì chữ to lên thật (${g} → ${(to * 1.25).toFixed(2)})`);
-  ok((await zoom([1500, 950, 1920, 1040], 'admin')) < 1 && (await zoom([1770, 950, 1920, 1040], 'admin')) < 1.07, 'mở khung bên của trình duyệt (rộng, hẹp): không tính nhầm là phóng to');
+  ok((await zoom([1500, 950, 1920, 1040], 'admin')) <= 1 && (await zoom([1770, 950, 1920, 1040], 'admin')) < 1.07, 'mở khung bên của trình duyệt (rộng, hẹp): không tính nhầm là phóng to');
   { const f11 = await zoom([1745, 982, 1920, 1080], 'admin'), f0 = await zoom([1920, 1080, 1920, 1080], 'admin'); ok(f11 * 1.1 > f0 * 1.07, `toàn màn hình, phóng 110%: chữ to lên thật (${f0} → ${(f11 * 1.1).toFixed(2)})`); }
   for (const co of [W, [1536, 760, 1920, 1040], [1366, 680, 1366, 768]]) { /* màn chờ dựng sẵn của khách phóng cùng cỡ với app, không nhảy khi JS tới */
     const { c, p } = await mo(co, ''); await c.route(/dist\/(?!.*\.css)/, (r) => r.abort()); await p.goto('about:blank'); await p.goto(B); await p.waitForTimeout(300); const cho = await p.evaluate(() => +(document.documentElement.style.zoom || 1)); await c.close();
     const that = await zoom(co, ''); ok(cho === that, `khách ${co[0]}px: màn chờ và app cùng cỡ (${cho}, ${that})`); }
-  ok((await zoom(W, 'admin', B, () => { App.DISPLAY.uiFill = false; App.applyUiZoom(); })) === 0.9, 'tắt ở admin › Cỡ hiển thị: về cỡ gọn 90%');
+  ok((await zoom(W, 'admin', B, () => { App.DISPLAY.uiFill = false; App.applyUiZoom(); })) === 1, 'tắt ở admin › Cỡ hiển thị: về cỡ sẵn 100%');
   /* Trang quản trị, Cổng Mentor: phóng cùng cỡ, nội dung lấp gần hết phần bên phải menu, không tràn ngang */
   for (const [w, h, ow, oh] of [W, [2560, 1300, 2560, 1400]]) for (const f of ['admin.html', 'mentor.html']) {
     const { c, p } = await mo([w, h, ow, oh], 'admin'); await c.route(/script\.google/, (r) => r.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true}' })); await p.evaluate(() => { localStorage.setItem('itts-mp-key', 'mentor-12345'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); }); await p.goto(G + f); await p.waitForSelector('.qtr-content', { timeout: 15000 }); await p.waitForTimeout(500);

@@ -4,7 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
-- [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu): Vừa, Lớn, Rất lớn; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
+- [app] **Cỡ hiển thị sẵn trên máy tính từ 90% lên 100%** (anh duyệt); nút Cỡ chữ đổi từ ba nút sang thanh kéo có điểm Mặc định, Lớn, Rất lớn (Team academic yêu cầu). Web giới thiệu theo cùng cỡ. docs/02 mục cuối, docs/10 mục 1, 2, 63, 85.
+- [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu), bản đầu ba nút; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
 - [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
 
 ## 30/12/2026
