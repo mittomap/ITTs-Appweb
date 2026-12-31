@@ -21,6 +21,7 @@ export async function AppHocVien({ p }: { p: string }) {
       </noscript>
       {seo ? <Ma js="window.ITTS_TT={p:location.pathname,t:document.title}" /> : null}
       {p === '' ? <template id="man-dau" dangerouslySetInnerHTML={{ __html: D.manDau }} /> : null}
+      <Ma js="window.ITTS_NEXT=1" />
       <Ma js={D.som} />
       <Font />
       <script src="/content-data.js" />

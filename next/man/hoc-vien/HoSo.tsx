@@ -375,6 +375,17 @@ function HoSo() {
               <Icon ve="next" s={16} />
             </button>
           ) : null}
+          {A.doLuong && A.doLuong.co() ? (
+            <button type="button" className="hb-row" data-ck-mo="">
+              <span className="hw-ic" aria-hidden="true">
+                <Icon ve="shield" s={18} />
+              </span>
+              <span className="hb-tx">
+                <b>{A.uiTx('ckOpen')}</b>
+              </span>
+              <Icon ve="next" s={16} />
+            </button>
+          ) : null}
           {A.titles && A.titles.count ? (
             <a className="hb-row" href={A.url.titles()}>
               <span className="hw-ic" aria-hidden="true">

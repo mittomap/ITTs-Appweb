@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu b6f966ae6d8be9b6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 3e254b843633fdf1 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2850,6 +2850,11 @@
           import_app13.A.account().items.length && !((_c = import_app13.A.auth) == null ? void 0 : _c.trial) ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "hb-row", "data-doigoi": "", children: [
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_chung13.Icon, { ve: "redo", s: 18 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: import_app13.A.uiTx("dsT") }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_chung13.Icon, { ve: "next", s: 16 })
+          ] }) : null,
+          import_app13.A.doLuong && import_app13.A.doLuong.co() ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "hb-row", "data-ck-mo": "", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "hw-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_chung13.Icon, { ve: "shield", s: 18 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("span", { className: "hb-tx", children: /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("b", { children: import_app13.A.uiTx("ckOpen") }) }),
             /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_chung13.Icon, { ve: "next", s: 16 })
           ] }) : null,
           import_app13.A.titles && import_app13.A.titles.count ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("a", { className: "hb-row", href: import_app13.A.url.titles(), children: [
