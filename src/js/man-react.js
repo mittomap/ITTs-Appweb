@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu a88bafc07f70a17a */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3b22ea35d4271906 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 252916794cc3bbbb */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;

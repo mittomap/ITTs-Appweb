@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu a88bafc07f70a17a */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 3b22ea35d4271906 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 252916794cc3bbbb */
 "use strict";
 (() => {
   // man/mentor/gio.ts

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu a88bafc07f70a17a */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 3b22ea35d4271906 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 252916794cc3bbbb */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5019,20 +5015,13 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: chuoi`${[r.exam, r.level, r.test].filter(Boolean).join(" · ")} · gửi lúc ${Thi.U().dtx(r.at)}${r.local ? " · chỉ nằm trên máy này" : r.demo ? " · tài khoản mẫu" : ""}` })
         ] }),
-<<<<<<< HEAD
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "qtr-ra", children: [
-          /^0\d{9}$/.test(i.phone || "") ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { className: "qtr-btn ghost", href: chuoi`tel:${i.phone}`, children: chuoi`Gọi ${i.phone}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("button", { type: "button", className: "qtr-btn ghost", "data-era": "zalo", children: [
-              ((_a = A.icon) == null ? void 0 : _a.zalo) ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)(import_html11.Html, { h: A.icon.zalo(14) }) : null,
-              " Nhắn Zalo"
-            ] })
-=======
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "qtr-ra", children: [
           /^0\d{9}$/.test(i.phone || "") ? /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("a", { className: "qtr-btn ghost", href: chuoi`tel:${i.phone}`, children: chuoi`Gọi ${i.phone}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-era": "zalo", children: "Nhắn Zalo" })
->>>>>>> origin/main
+            /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("button", { type: "button", className: "qtr-btn ghost", "data-era": "zalo", children: [
+              ((_a = A.icon) == null ? void 0 : _a.zalo) ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html11.Html, { h: A.icon.zalo(14) }) : null,
+              " Nhắn Zalo"
+            ] })
           ] }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("button", { type: "button", className: "qtr-ib danger", "data-era": "rm", "aria-label": "Xóa đăng ký", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(import_html11.Html, { h: Thi.U().IC.trash }) })
         ] })
@@ -5271,14 +5260,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   }
 
   // man/quan-tri/hoc-vien.tsx
-<<<<<<< HEAD
   var import_html13 = __toESM(require_html());
-  var import_jsx_runtime15 = __toESM(require_jsx_runtime());
-  var Hv = qua("hvQt");
-=======
   var import_jsx_runtime16 = __toESM(require_jsx_runtime());
   var Hv2 = qua("hvQt");
->>>>>>> origin/main
   var mauTt = { co: ["er-t-grn", "Đang có gói"], het: ["er-t-gray", "Đã hết hạn"], chua: ["er-t-gray", "Chưa có gói"], cu: ["er-t-gray", "Chưa rõ hạn"] };
   var tach = (what, mentor) => (what || "").split("; ").filter((x) => x && /^Mentor/.test(x) === mentor).map((x) => mentor ? x.replace(/^Mentor đến/, "Mentor theo tháng đến") : x);
   var Dong = ({ ds, trong }) => ds.length ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_jsx_runtime16.Fragment, { children: ds.map((x) => /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { children: x }, x)) }) : /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "qtr-mute", children: trong });
@@ -5400,14 +5384,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("dd", { className: "m-0 font-semibold", children: v })
   ] }, t)) });
   function hocVienXem() {
-<<<<<<< HEAD
     var _a;
-    Hv.moHv();
-    const X = Hv.X, h = X.hv, dau = (t) => crumbHtml([["Học viên", Qt.secHref("hocvien")], [t]]);
-=======
     Hv2.moHv();
     const X = Hv2.X, h = X.hv, dau = (t) => crumbHtml([["Học viên", Qt.secHref("hocvien")], [t]]);
->>>>>>> origin/main
     if (!X.sdt)
       return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
         dau("Tài khoản"),
@@ -5439,20 +5418,13 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: h.co ? X.sdt : "Số này chưa có tài khoản. Cấp gói trước được, học viên tạo tài khoản bằng số này là nhận." })
         ] }),
-<<<<<<< HEAD
-        /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("div", { className: "qtr-ra", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-hv": "tai", children: "Tải lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsxs)("a", { className: "qtr-btn ghost", href: chuoi`https://zalo.me/${X.sdt}`, target: "_blank", rel: "noopener", children: [
-            ((_a = A.icon) == null ? void 0 : _a.zalo) ? /* @__PURE__ */ (0, import_jsx_runtime15.jsx)(import_html13.Html, { h: A.icon.zalo(14) }) : null,
-            " Nhắn Zalo"
-          ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime15.jsx)("button", { type: "button", className: "qtr-btn pri", "data-hv": "cap", children: "Cấp gói" })
-=======
         /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "qtr-ra", children: [
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-hv": "tai", children: "Tải lại" }),
-          /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", { className: "qtr-btn ghost", href: chuoi`https://zalo.me/${X.sdt}`, target: "_blank", rel: "noopener", children: "Nhắn Zalo" }),
+          /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("a", { className: "qtr-btn ghost", href: chuoi`https://zalo.me/${X.sdt}`, target: "_blank", rel: "noopener", children: [
+            ((_a = A.icon) == null ? void 0 : _a.zalo) ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_html13.Html, { h: A.icon.zalo(14) }) : null,
+            " Nhắn Zalo"
+          ] }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "qtr-btn pri", "data-hv": "cap", children: "Cấp gói" })
->>>>>>> origin/main
         ] })
       ] }),
       h.khoa ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "exp-note bad", role: "status", children: [
@@ -5667,24 +5639,14 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
 
   // man/quan-tri/soan-o.tsx
   var import_react11 = __toESM(require_react());
-<<<<<<< HEAD
   var import_html14 = __toESM(require_html());
-  var import_jsx_runtime17 = __toESM(require_jsx_runtime());
-=======
-  var import_html13 = __toESM(require_html());
   var import_jsx_runtime18 = __toESM(require_jsx_runtime());
->>>>>>> origin/main
   var St = qua("soan");
   var W = new Proxy({}, { get: (_, k) => A.adm.W[k] });
   var J = JSON.stringify;
   var PA = (p) => J(p);
-<<<<<<< HEAD
-  var Ic = ({ k }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_html14.Html, { h: St.I[k] });
-  var Mieng = ({ ten, ve: ve2 }) => /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(Song, { ve: ve2, khi: "st:" + ten });
-=======
-  var Ic = ({ k }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html13.Html, { h: St.I[k] });
+  var Ic = ({ k }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html14.Html, { h: St.I[k] });
   var Mieng = ({ ten, ve: ve2 }) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(Song, { ve: ve2, khi: "st:" + ten });
->>>>>>> origin/main
   function text(p, label, o = {}) {
     const raw = St.S(p), arr = Array.isArray(raw), v = arr ? raw.join("\n") : raw, id = St.fid();
     if (arr) o = Object.assign({}, o, { area: true });
@@ -6038,17 +6000,10 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var gv = (p) => St.gv(p);
   function picF(p, label) {
     const v = gv(p) || "";
-<<<<<<< HEAD
-    return /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)(import_jsx_runtime18.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "st-f wide", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("label", { children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("div", { className: "flex flex-wrap gap-1.5", children: Object.keys(A.art || {}).map((k, iK) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { type: "button", className: chuoi`st-pic w-16 h-12 border-[1.5px] border-line rounded-10 bg-soft p-0.5 cursor-pointer overflow-hidden [&.on]:border-red [&.on]:[box-shadow:0_0_0_2px_color-mix(in_srgb,var(--red)_25%,transparent)]${v === k ? " on" : ""}`, "data-sa": "setv", "data-sp": PA(p), "data-val": J(k), title: k, children: /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html15.Html, { h: A.art[k]() }) }, iK)) })
-=======
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "st-f wide", children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("label", { children: label }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "flex flex-wrap gap-1.5", children: Object.keys(A.art || {}).map((k, iK) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { type: "button", className: chuoi`st-pic w-16 h-12 border-[1.5px] border-line rounded-10 bg-soft p-0.5 cursor-pointer overflow-hidden [&.on]:border-red [&.on]:[box-shadow:0_0_0_2px_color-mix(in_srgb,var(--red)_25%,transparent)]${v === k ? " on" : ""}`, "data-sa": "setv", "data-sp": PA(p), "data-val": J(k), title: k, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html14.Html, { h: A.art[k]() }) }, iK)) })
->>>>>>> origin/main
+        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "flex flex-wrap gap-1.5", children: Object.keys(A.art || {}).map((k, iK) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("button", { type: "button", className: chuoi`st-pic w-16 h-12 border-[1.5px] border-line rounded-10 bg-soft p-0.5 cursor-pointer overflow-hidden [&.on]:border-red [&.on]:[box-shadow:0_0_0_2px_color-mix(in_srgb,var(--red)_25%,transparent)]${v === k ? " on" : ""}`, "data-sa": "setv", "data-sp": PA(p), "data-val": J(k), title: k, children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html15.Html, { h: A.art[k]() }) }, iK)) })
       ] }),
       text(p, "Hoặc dán đường dẫn ảnh", { wide: true, ph: "https://…", hint: "Bấm một tranh ở trên thì ô này tự ghi tên tranh đó." })
     ] });
@@ -6226,15 +6181,9 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
             "Đánh số trên hình ",
             /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: "· bấm vào hình để thêm số, kéo số để dời chỗ" })
           ] }),
-<<<<<<< HEAD
-          /* @__PURE__ */ (0, import_jsx_runtime18.jsxs)("div", { className: "qx-map max-w-[520px] [cursor:crosshair]", "data-qxmap": PA(p), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_html15.Html, { h: A.qt.picHTML(pg.pic) }),
-            (pg.pins || []).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("span", { className: "qx-pin", style: css(chuoi`left:${+x[0] || 0}%;top:${+x[1] || 0}%`), children: i + 1 }, i))
-=======
           /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "qx-map max-w-[520px] [cursor:crosshair]", "data-qxmap": PA(p), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html14.Html, { h: A.qt.picHTML(pg.pic) }),
+            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html15.Html, { h: A.qt.picHTML(pg.pic) }),
             (pg.pins || []).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "qx-pin", style: css(chuoi`left:${+x[0] || 0}%;top:${+x[1] || 0}%`), children: i + 1 }, i))
->>>>>>> origin/main
           ] })
         ] }) : null,
         grid(
@@ -6488,11 +6437,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
             "data-sp": PA(p.concat("pic")),
             "data-val": J(key),
             title: key,
-<<<<<<< HEAD
-            children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html16.Html, { h: A.art[key]() })
-=======
-            children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html15.Html, { h: A.art[key]() })
->>>>>>> origin/main
+            children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_html16.Html, { h: A.art[key]() })
           },
           iK
         )) }),
@@ -8498,13 +8443,8 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
         /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Ic, { k: "eye" }),
         " Xem trước"
       ] }) : null,
-<<<<<<< HEAD
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("a", { className: "st-btn pri", "data-tour-at": "st-publish", href: "#/xuat-ban", children: "Xuất bản" }),
-      A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html17.Html, { h: A.admTourBtn(true) }) : null
-=======
       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("a", { className: "st-btn pri", "data-tour-at": "st-publish", href: "#/xuat-ban", children: "Xuất bản" }),
-      A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html16.Html, { h: A.admTourBtn(true) }) : null
->>>>>>> origin/main
+      A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: A.admTourBtn(true) }) : null
     ] });
   }
   function XemTruoc() {
@@ -8610,11 +8550,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
                   }
                 )
               ] }) : null,
-<<<<<<< HEAD
-              /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(Mieng, { ten: "ghim", ve: () => A.rpPin ? /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(import_html17.Html, { h: A.rpPin() }) : null }),
-=======
-              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Mieng, { ten: "ghim", ve: () => A.rpPin ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html16.Html, { h: A.rpPin() }) : null }),
->>>>>>> origin/main
+              /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(Mieng, { ten: "ghim", ve: () => A.rpPin ? /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html17.Html, { h: A.rpPin() }) : null }),
               r.area === "khoa-hoc" ? courseMain() : r.area === "luyen-tap" ? practiceMain() : mockMain()
             ] }, A.loc.hash) }),
             xem ? /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_react15.Fragment, { children: [
