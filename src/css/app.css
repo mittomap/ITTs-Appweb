@@ -4330,6 +4330,9 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-width:440px){.topbar .stats:has(.chip-adm)>a.chip-stat[href="#/ho-so"]{display:none}}
 @media (min-width:1100px){.g-top :is(.chip-help,.chip-guide):is(.chip-help,.chip-guide){font-size:12px;padding:0 7px}}
 @media (min-width:760px) and (max-width:829px){.topbar.g-top.g-top .stats{gap:3px}.topbar.g-top .cc-menu>summary,.topbar.g-top .stats>.chip-fb{padding-inline:6px}.topbar.g-top .stats>:is(.chip-help,.chip-guide,.chip-login){padding-inline:3px;min-width:46px}}
+/* Mở bán lại thì thanh khách có thêm nút giỏ: nhường chỗ bằng nút fanpage (chân trang vẫn có), kẻo menu đè logo */
+@media (min-width:760px){.topbar.g-top.g-top .stats:has(.chip-cart)>.chip-fb{display:none}}
+@media (min-width:860px) and (max-width:899px){.topbar.g-top .stats:has(.chip-cart)>.chip-login{flex-direction:column;justify-content:center;gap:2px;height:44px;padding:0 6px;border-radius:12px;font-size:11px;line-height:1.1}.g-top.g-top .stats:has(.chip-cart)>.chip-login svg{display:block;width:16px;height:16px}}
 /* Thanh bài học ở màn vừa: luôn một hàng, tên bài dài thì rút gọn; vòng phần trăm đã nói tiến độ nên ẩn dòng Xong mấy phần */
 /* Thanh đầu bài luôn một hàng: câu sai đầu tiên làm hiện nút Câu sai, xuống hàng thì cả trang tụt 60px ngay lúc chấm. Màn hẹp bớt chữ "Xong x/y phần", vòng % vẫn còn */
 @media (min-width:641px){.l-top{flex-wrap:nowrap}.l-top .l{min-width:0;flex:1}.l-top h1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.l-top>.row{flex:none;flex-wrap:nowrap}}
