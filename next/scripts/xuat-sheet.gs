@@ -5,6 +5,7 @@ function xuatDuLieu() {
   var ss = SpreadsheetApp.getActiveSpreadsheet(), P = PropertiesService.getScriptProperties().getProperties(), ra = { luc: Date.now(), tab: {}, prop: {} };
   ss.getSheets().forEach(function (sh) { var r = sh.getLastRow(), c = sh.getLastColumn(); ra.tab[sh.getName()] = r > 1 && c ? sh.getRange(2, 1, r - 1, c).getValues().map(function (d) { return d.map(function (x) { return x instanceof Date ? x.getTime() : x; }); }) : []; });
   Object.keys(P).forEach(function (k) { if (/^(MENTOR_CFG|MENTOR_TEAM|MENTOR_DEMO|ROOM_\w+|MT_STAT_\w+)$/.test(k)) ra.prop[k] = P[k]; });
+  ra.prop.AFI_GIU = P.AFI_O_DAY !== '1' ? '' : P.AFI_DICH ? 'dich' : 'day'; /* ai đang giữ mã tài trợ */
   var f = DriveApp.createFile('itts-du-lieu-' + Utilities.formatDate(new Date(), 'Asia/Ho_Chi_Minh', 'yyyyMMdd-HHmm') + '.json', JSON.stringify(ra), 'application/json');
   Logger.log('Xong: ' + f.getName() + ' · ' + f.getUrl());
 }

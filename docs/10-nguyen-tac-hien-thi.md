@@ -516,6 +516,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 
 ## 47. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
 - Chỗ chọn số tháng (Tư vấn đạt mục tiêu, Học phí khách, Trang chủ khách, Mua thêm, Thanh toán, web giới thiệu) không có nhãn "tiết kiệm %", ngôi sao "Nên chọn", giá gạch do mua dài, câu "mua càng nhiều càng rẻ". Giá gạch chỉ dùng cho Early bird (có nhãn Early bird).
+- **Ngoại lệ anh chốt 31/12/2026: GIỮ dấu ★ "Mốc giảm sâu" dưới thanh số tháng, số ngày** (theo bảng của sale). Số tháng đặt sẵn vẫn theo lời khuyên, không vì ★; không thêm câu giục, nhãn % nào khác.
 - Thanh trượt đặt sẵn ở số tháng gợi ý theo lộ trình của học viên (`A.moNeed`). Dưới thanh trượt luôn có tổng tiền, giá mỗi tháng, và một câu so với lộ trình (`A.moFit`): vừa, thiếu (nói được gia hạn sau, không dọa), dư (nói nhẹ là dư). Chưa tư vấn thì thay bằng một câu minh bạch về bậc giá (`A.moTier`), không %.
 - Công thức giá giữ nguyên; chỉ đổi cách nói.
 - **Giá phải có ngữ cảnh** (anh 23/12/2026: "ko biết giá này là sao, tại sao mua luôn"): khách tới thẳng chỗ có giá thì thấy theo thứ tự giá 1 tháng, trả tiền thì được gì, cách biết mình cần mấy tháng. Khi chưa tư vấn, nút chính là Tư vấn lộ trình; mua thẳng vẫn được nhưng là nút phụ. Không đặt sẵn một số tháng mà khách không hiểu từ đâu ra (bắt đầu từ 1). Đã tư vấn thì nhắc lại điều khách đã chọn và lý do ra số tháng, lúc đó Mua mới là nút chính.
@@ -602,6 +603,12 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
 - **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
 - **Nút mở Zalo màu xanh, nút tư vấn màu chính** (anh, 30/12/2026): `A.icon.zalo` là logo Zalo thật, `.btn` có logo này tự thành xanh nhờ `.btn:has(.ic-zl)` ở `app.css`, `site.css` (nút chính nền #0068FF, `b-o` nền xanh nhạt). Chỉ nút mở Zalo, nhắn Zalo dùng logo này. Nút Tư vấn lộ trình, Hỏi tư vấn viên, Liên hệ tư vấn viên theo màu nút chính (`b-r`, web `b-f`), biểu tượng `chat`. Dạng link chữ có logo thì logo xanh, chữ giữ màu chính. Không tự tô màu ở từng nút.
+- **Logo, màu của kênh nào chỉ dùng cho nút dẫn tới đúng kênh đó** (anh, 31/12/2026: "Tính đồng bộ trong thiết kế bị bỏ sót", "nút này bản chất mở ra nhiều hình thức tư vấn, sao e chọn hiển thị logo zalo"). Tra theo chữ trên nút:
+  - Chữ có "Zalo" (Tư vấn qua Zalo, Hỏi lịch mở qua Zalo): logo Zalo, màu xanh ở **mọi chỗ**, kể cả nút mở khung chép tin trước (anh chốt 22/12/2026) và nút trên thanh đầu trang. Trên thanh đầu trang và cạnh nút chính màu đỏ thì nền xanh nhạt, để mỗi màn chỉ một nút đậm; là nút chính của khối (Hỏi lịch mở, Mở Zalo và dán tin) thì nền xanh đậm.
+  - Chữ chỉ nói tư vấn, liên hệ: icon `chat`, màu nút chính, không logo Zalo.
+  - Nút mở nhiều cách liên hệ (nút Tư vấn nổi của web, nút Liên hệ trên thanh của app): icon `chat`; logo Zalo, Messenger, icon điện thoại nằm ở từng dòng bên trong. Icon điện thoại chỉ cho nút bấm là gọi.
+  - Đừng đặt icon, màu theo từng chỗ: web dùng `nutCls`, `nutIc` (`render.js`), app dùng `NutZalo` (`khach/chung.tsx`), cả hai tự chọn theo chữ nên đổi chữ trong quản trị thì icon theo.
+  - Máy bắt: thước `scripts/nut-kenh-do.js`, chạy trong `nhom-viec-test.js` (app, admin, Cổng Mentor) và `kiem-tra-nut.js` (web).
 - **"Bài", không phải "buổi" (anh chốt 23/12/2026).** Trong app, admin, web: "Bài 5", "24 bài", "bài học". "Buổi" chỉ dùng cho giờ gặp người thật (Mentor, học 1-1, lớp có giáo viên) và giờ trong ngày (buổi tối). Chỗ dễ lẫn với bài tập, bài nộp thì viết đủ "bài học".
 - **Chữ "Buổi" trong nội dung kéo từ OLMS giữ nguyên ở file dữ liệu**, lúc đóng gói `scripts/chu-bai.js` mới đổi thành "Bài học". Đừng sửa tay file dữ liệu: lần kéo sau sẽ tưởng bài đã đổi và mất tiến độ của học viên.
 - **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu.**

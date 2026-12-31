@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3b22ea35d4271906 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 02c4221880c9973d */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -4178,7 +4178,7 @@
     A.loc.hash = "#/tu-van";
   };
   var NutZalo = ({ cls = "btn b-r", chu: chu2, bam }) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: cls, "data-gfzalo": "", onClick: bam || (() => A.zaloAsk(K().tomTat(K().nay()))), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: cls.includes("b-link") ? "zalo" : "chat", s: 16 }),
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: /zalo/i.test(chu2) ? "zalo" : "chat", s: 16 }),
     " " + chu2
   ] });
   function DaChon({ X: X2, nay, bam, bo }) {
@@ -4503,7 +4503,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "muted", children: R.cls.fee ? U("gfFeeCls1", "Học phí lớp {gia}. Tư vấn viên sẽ báo lịch học.", { gia: A.money(R.cls.fee) }) : U("gfFeeCls", "Tư vấn viên sẽ báo riêng học phí và lịch lớp.") })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(HocPhiThang, { ex: R.exam, gm, N: gm ? A.moNeedOf(R) : null, nhan: KN && KN.st === "late" ? (G().text || {}).pickLate : U("gxFeeT", "Học phí"), dam: true, gon: !!gm, tre: !!KN && KN.st === "late", phu: U("gxFeeNote", "Chưa gồm lệ phí thi."), R: K().tinhCaThem(X2) }),
-              zalo && A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(NutZalo, { cls: "btn b-zalo", chu: treHan ? U("gfLateZalo", "Nhờ tư vấn viên tìm cách kịp ngày thi") : U("gxZalo", "Hỏi thêm tư vấn viên qua Zalo") }) : null
+              zalo && A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(NutZalo, { cls: "btn b-zalo", chu: treHan ? U("gfLateZalo", "Hỏi tư vấn viên qua Zalo cách kịp ngày thi") : U("gxZalo", "Hỏi thêm tư vấn viên qua Zalo") }) : null
             ] })
           ] })
         }
@@ -5549,7 +5549,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("svg", { "aria-hidden": "true", viewBox: "0 0 22 20", width: "22", height: "20", className: "mt-0.5 text-redI", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: TICH[i % 2], ...NET, strokeWidth: "2.7" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { className: "block text-17 leading-[1.4] max-759:text-16", children: y.t }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: y.s.replace("{phut}", phut2) })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: A.dien(y.s, { ...A.hanV(A.TUTOR), phut: phut2 }) })
           ] })
         ] }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", "data-xuong-gia": true, className: "btn b-r self-start max-900:hidden", onClick: xuong, children: G3.nut })

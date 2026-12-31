@@ -21,7 +21,7 @@ const HANG = {
   'Tài liệu, bài thầy giao': /homework\.js$|\/bai\.gs$|^next\/lib\/may-chu\/bai\.ts$|BaiGiao|bai-nop/,
   'Đăng ký thi': /examregs?\.js$|\/thi\.gs$|^next\/lib\/may-chu\/thi\.ts$|^next\/man\/thi\/|dang-ky-thi/,
   'Trợ lý bé, thư viện kiến thức': /assist|\/hoi\.(gs|ts)$|tro-ly/,
-  'Tài trợ thành viên': /afi\.(js|gs)$|ma-gioi-thieu|\/ma\.gs$|^next\/man\/tai-tro\/|^src\/js\/qr\.js$/,
+  'Tài trợ thành viên': /afi[\w-]*\.(js|gs)$|(^|\/)(kiem-)?tai-tro|ma-gioi-thieu|\/ma\.gs$|^src\/js\/qr\.js$/,
   'Máy chủ': /^scripts\/apps-script\/|^next\/(lib|app\/(api|bai|content-data|robots|sitemap))/,
   'Database': /^next\/bang\/|^next\/lib\/(db|may-chu\/(kho|de-thi|nhap|noi-dung|kho-mentor))|^next\/scripts\/(so-do|tach-|bai|tao-bang|nhap-sheet)|^docs\/so-do-database\/.*\.mjs$/,
   'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,

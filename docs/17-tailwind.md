@@ -42,7 +42,7 @@ Màu, cỡ chữ, bo góc, mốc màn hình khai ở `src/css/tailwind.css`; ngo
 | Kiểu theo ngữ cảnh (`.exam .q-body`, `:has(...)`, `.shell` theo trang) | Phụ thuộc khối bao ngoài |
 | Chuyển động (`@keyframes`), nền chuyển màu, họa tiết từng bé | Tailwind không diễn tả gọn hơn |
 | Lớp ghép tên lúc chạy (`er-t-` + màu, `b-` + loại) và lớp nằm trong nội dung bài học | Máy quét không thấy đủ tên |
-| Lớp web giới thiệu lấy về: `src/js/goal-calc.js`, `admin.css`, phần trang tài trợ của `app.css` | Web chép nguyên file và CSS; web không có Tailwind. **`goal-calc.js` không dùng lớp Tailwind** |
+| Lớp web giới thiệu lấy về: `src/js/goal-calc.js`, `admin.css` | Web chép nguyên file và CSS; web không có Tailwind. **`goal-calc.js` không dùng lớp Tailwind** |
 
 Tên lớp cũ còn đứng cạnh lớp Tailwind (`k1-t grid gap-5`) là móc cho mã JavaScript, bài kiểm, tour, clip của web tìm phần tử; đừng xóa khi chưa `grep`.
 

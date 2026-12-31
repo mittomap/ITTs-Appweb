@@ -1,13 +1,13 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { A } from '../nen/app';
 import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, useDuLieu, type Mo } from '../nen/man';
 import { cacKhoa, chuTrongMau, F, khach, maMau, nhieuKhoa, phaiChon, soCuaToi, soKhac, tx, voucher, type Suat, type Voucher } from './may';
 
-/* Luồng [afi] phía app: #/thanh-vien-dac-biet/<mã>[?ve=...]. Người chưa đăng nhập nhận mã ở WEB (nhập mã, chọn khóa, số điện thoại); web đưa sang đây kèm vé (ve),
-   app chỉ còn việc tạo tài khoản rồi mở khóa. Người đã đăng nhập thì nhập mã, mở khóa ngay tại đây.
-   Mỗi màn một việc: chưa có mã thì chỉ ô nhập; có mã thì tấm voucher với một nút; xong thì nút Vào học. Trạng thái, gọi máy chủ: may.ts */
+/* Luồng [afi], trang học viên: #/thanh-vien-dac-biet[/<mã>]. Nhập mã, xem voucher, tạo tài khoản hoặc đăng nhập rồi mở khóa, đều ở đây (từ 31/12/2026, trước đó nửa đầu nằm ở web).
+   Link cũ do web đưa sang có kèm vé (?ve=...): người đó đã kích hoạt ở web, app chỉ còn việc tạo tài khoản rồi mở khóa.
+   Mỗi màn một việc: chưa có mã thì chỉ ô nhập; có mã thì tấm voucher với một nút; xong thì nút Vào học. Trạng thái, gọi máy chủ: may.ts. Trang trưởng nhóm: src/js/views/afi-nhom.js */
 const giuaDau = (s: string) => s.replace(/(^|, )(Lộ|Gói)/g, (x) => x.toLowerCase()); /* "Lộ trình VSTEP" đứng giữa câu */
 const Cho = ({ chu }: { chu: string }) => (
   <div className="card empty afi-wait" aria-busy="true">
@@ -33,6 +33,15 @@ const Loi = ({ id, children }: { id?: string; children: ReactNode }) => (
     {children}
   </p>
 );
+const Zalo = () => {
+  const C = A.contact(),
+    z = String(C.zalo || C.hotline || '').replace(/\D/g, '');
+  return z ? (
+    <a className="text-redI font-semibold underline whitespace-nowrap" href={'https://zalo.me/' + z} target="_blank" rel="noopener">
+      Nhắn Zalo
+    </a>
+  ) : null;
+};
 function LienHe() {
   const C = A.contact(),
     z = String(C.zalo || C.hotline || '').replace(/\D/g, '');
@@ -55,25 +64,6 @@ function LienHe() {
     </p>
   );
 }
-/* Phần việc nằm ở web: chuyển sang ngay, có nút phòng khi trình duyệt chặn chuyển trang */
-function SangWeb({ link, k }: { link: string; k: string }) {
-  useEffect(() => {
-    const t = setTimeout(() => {
-      if (/^#\/[^/]+/.test(A.loc.hash)) location.replace(link);
-    }, 60);
-    return () => clearTimeout(t);
-  }, [link]);
-  return (
-    <div className="card empty afi-wait">
-      <span className="co-spin" aria-hidden="true" />
-      <p className="muted">{tx(k)}</p>
-      <a className="btn b-o" href={link} target="_top">
-        {tx('webBtn')}
-      </a>
-    </div>
-  );
-}
-
 /* Tấm voucher: ai tặng, được gì, mã, hạn (cùng ý với ảnh voucher), dưới là một nút */
 function Tam({ g, mood = 'happy', xong, children }: { g: Suat; mood?: string; xong?: boolean; children: ReactNode }) {
   const v = chuTrongMau(g);
@@ -155,7 +145,11 @@ function DaMo({ M, g }: { M: Voucher; g: Suat }) {
               {(L.length > 1 ? u.name + ' · ' : '') + han(u)}
             </p>
           ))}
-          {F.coBuoi(g.add) ? <p className="muted">{tx('addBuoi')}</p> : null}
+          {F.coBuoi(g.add) ? (
+            <p className="muted">
+              {tx('addBuoi')} <Zalo />
+            </p>
+          ) : null}
         </Xong>
         {hoi ? null : nut}
       </Tam>
@@ -329,12 +323,21 @@ function CacBuoc({ M, g }: { M: Voucher; g: Suat }) {
   return <Html h={F.steps(tx('stMem'), L)} />;
 }
 
+/* Gõ mã trưởng nhóm vào ô mã thành viên: mở đúng trang, điền sẵn mã đã gõ */
+const sangNhom = (ma: string) => {
+  if (F.nhom) F.nhom.try = ma;
+  di(A.url.afi() + '/truong-nhom');
+};
 /* Khung một form: một thẻ giữa màn hình, logo về trang chủ, tên trang, một dòng, ô nhập, nút */
 function NhapMa({ M }: { M?: Voucher }) {
   const [loi, datLoi] = useState(''),
     o = useRef<HTMLInputElement>(null),
+    mau = F.demoDs(),
     sai = loi || (M && M.err === 'code' ? tx('errCode') : '');
-  F.askVh();
+  A.demoGet = A.demoGet || {};
+  mau.forEach((d) => {
+    A.demoGet!['afi:' + d.id] = () => maMau(d.id);
+  });
   /* mã giảm một phần đã nhận mà chưa trả: một dòng để quay lại */
   const cu = khach()
     ? []
@@ -346,7 +349,7 @@ function NhapMa({ M }: { M?: Voucher }) {
     e.preventDefault();
     const raw = o.current!.value,
       c = F.codeOf(raw);
-    if (F.isTok(raw)) return void (location.href = F.leadLink());
+    if (F.isTok(raw)) return sangNhom(raw);
     if (c.length !== 8) return datLoi(tx('signErrLen'));
     datLoi('');
     if (M && c === M.ma) return M.thuLai();
@@ -379,7 +382,8 @@ function NhapMa({ M }: { M?: Voucher }) {
       <button type="submit" className="btn b-r">
         {tx('codeBtn')}
       </button>
-      {F.demoOn() ? <Html h={A.demoFill(tx('demoMem'), [{ t: tx('demoMemBtn'), get: 'afi', in: '#afi-code' }])} /> : null}
+      {A.xemVideo ? <Html h={A.xemVideo('nhan-voucher-app', 'vdNhan')} /> : null}
+      {mau.length ? <Html h={A.demoFill(tx('demoMem'), mau.map((d) => ({ t: d.name, get: 'afi:' + d.id, in: '#afi-code' })))} /> : null}
       {cu.length ? (
         <p className="muted afi-help">
           {tx('mineTitle') + ' '}
@@ -391,10 +395,16 @@ function NhapMa({ M }: { M?: Voucher }) {
           ))}
         </p>
       ) : null}
+      <p className="muted afi-help">
+        {tx('isLead') + ' '}
+        <a href={A.url.afi() + '/truong-nhom'}>{tx('isLeadBtn')}</a>
+      </p>
       {khach() ? null : (
         <p className="muted afi-help afi-me">
           {tx('accNote', { tk: taiKhoan() }) + ' · '}
-          <a href="#/">{tx('backApp')}</a>
+          <a className="whitespace-nowrap" href="#/">
+            {tx('backApp')}
+          </a>
         </p>
       )}
       <LienHe />
@@ -409,7 +419,6 @@ const taiKhoan = () => {
 function Than({ M }: { M: Voucher }) {
   const g = M.g,
     r = M.daMo();
-  if (M.sangWeb) return <SangWeb link={F.link(M.ma)} k="webGo" />;
   if (!g) {
     if (M.err === 'code') return <NhapMa M={M} />;
     if (!M.err) return <Cho chu="Đang mở mã của bạn…" />;
@@ -431,7 +440,7 @@ function Than({ M }: { M: Voucher }) {
   if (g.st === 'off' || g.st === 'exp')
     return (
       <>
-        <Hop mood="sad" ten={g.st === 'off' ? 'Mã đã thu hồi' : 'Mã đã hết hạn'} phu={tx(g.st === 'off' ? 'errOff' : 'errExp', chuTrongMau(g))}>
+        <Hop mood="think" ten={g.st === 'off' ? 'Mã đã thu hồi' : 'Mã đã hết hạn'} phu={tx(g.st === 'off' ? 'errOff' : 'errExp', chuTrongMau(g))}>
           <NutMa />
         </Hop>
         <LienHe />
@@ -511,7 +520,7 @@ function TrangTaiTro({ M }: { M?: Voucher }) {
   );
 }
 
-const trang = (than: ReactNode): Mo => ({ title: tx('title'), bare: true, edit: () => '#/tai-tro', than });
+const trang = (than: ReactNode): Mo => ({ title: tx('title'), bare: true, edit: () => '#/tai-tro-chu', than });
 const tat = () =>
   trang(
     <div className="card empty">
@@ -523,14 +532,13 @@ const tat = () =>
       </a>
     </div>,
   );
-const sangWeb = (link: string, k: string) => (F.cfg().on === false ? tat() : trang(<SangWeb link={link} k={k} />));
-A.demoGet = A.demoGet || {};
-A.demoGet.afi = maMau;
-dangKy('afiWeb', (link, k) => sangWeb(link!, k!));
 dangKy('afi', (raw, ve) => {
   if (F.cfg().on === false) return tat();
-  if (F.isTok(raw || '')) return sangWeb(F.leadLink(), 'leadGo');
-  if (khach() && !raw) return sangWeb(F.link(), 'webGo');
+  if (F.isTok(raw || '')) {
+    if (F.nhom) F.nhom.try = raw!;
+    setTimeout(() => A.loc.replace(A.url.afi() + '/truong-nhom'), 0);
+    return trang(<Cho chu="Đang mở trang trưởng nhóm…" />);
+  }
   const ma = F.codeOf(raw || '');
   if (!ma) return trang(<TrangTaiTro />);
   if (ve) F.ves[ma] = ve;

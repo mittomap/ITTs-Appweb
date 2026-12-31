@@ -38,6 +38,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `scripts/chu-thuong.js` | Mở trình duyệt cho bài kiểm. Bài có vai học viên TOEIC thêm `.hienThu()` để thấy như lúc kỳ thi đang ẩn đã mở lại; máy chụp ảnh, quay clip đặt `sessionStorage['itts-nhu-hv']` để tài khoản quản trị nhìn như học viên |
 | `o-chon.js` | Danh sách xổ xuống của mọi thẻ `<select>` (docs/10 mục 68); màn mới không phải khai báo gì. Kiểu ở phần `o-chon` cuối `app.css`. Web chép cả hai khi đồng bộ. Test `o-chon-test.js` |
 | `scripts/can-doi-do.js`, `can-doi-test.js` | Thước đo bố cục (docs/10 mục 66), web chép nguyên `can-doi-do.js`; màn mẫu kém và mẫu gọn ở `test/mau/bo-cuc.js`. Không đo hộp thoại, điện thoại |
+| `scripts/nut-kenh-do.js` | Thước đo logo, màu nút theo kênh Zalo, gọi, tư vấn (docs/10 mục 52b); `nhom-viec-test.js` dùng, web chép nguyên |
 | `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, tối đa 3 thiết bị (lỗi `dev`), thẻ nhắc `A.tkNote` (lời mời lưu của tài khoản cũ chỉ ở Hồ sơ; lỗi lưu, sai mật khẩu, mật khẩu tạm hiện cả Trang chủ). Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
@@ -58,7 +59,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |
-| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Hiện chưa màn nào gọi: voucher đã sang web, thanh toán dùng ảnh VietQR |
+| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Ảnh voucher tài trợ dùng (`afi-voucher.js`); thanh toán dùng ảnh VietQR |
 | `sw.js` (gốc repo), đăng ký ở `mat-mang.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang

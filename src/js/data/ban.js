@@ -24,7 +24,7 @@
      thu: gói thử giá thấp, đang tắt hết vì chỉ bán ba nhóm; ai = mentor hoặc gv; at = kiem-tra (sau bài kiểm tra trình độ), bai-noi (sau bài Nói), cau-sai (Sổ câu sai).
      v: kiểu dữ liệu; bản nháp admin kiểu cũ (chưa có v: 2) lấy mục, chữ mới, giữ giá đã sửa (content.js) */
   A.TUTOR = {
-    v: 2, on: true, tam: false, mins: 60, max: 20, exams: 'VSTEP, APTIS, TOEIC',
+    v: 2, on: true, tam: false, mins: 60, max: 20, han: 6 /* dùng trong mấy tháng, {hanBuoi} */, doi: 24 /* dời lịch báo trước mấy giờ, {doiGio}. App, web, chính sách cùng đọc (A.hanV) */, exams: 'VSTEP, APTIS, TOEIC',
     title: 'Mentor và Giáo viên 1-1', sub: 'Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.', titleB: 'Học 1-1 theo buổi', subB: 'Mỗi buổi {phut} phút, một người dạy một học viên.', btn: 'Liên hệ tư vấn viên',
     ask: 'mình muốn học theo buổi với {ai}, {kythi}', askS: 'Mình quan tâm: {goi}. Mình chọn {n} buổi, giá {gia}', askS0: 'Mình chọn {n} buổi, giá {gia}', askU: 'mình muốn mua {goi}, {kythi}', askUS: 'Mình thấy giá {gia}', askThu: 'mình muốn hỏi gói {goi}, {kythi}',
     gia: [
@@ -52,7 +52,7 @@
       { id: 'lay-goc', on: true, icon: 'layers', name: 'Lấy lại gốc', need: 'Mất gốc, cần học lại từ đầu', mentor: true, gv: true, buoi: '15, 20', exams: '',
         tips: ['Phần lớn thời gian học ngữ pháp và từ vựng nền', 'Sau đó viết câu, nói câu', 'Buổi cuối kiểm tra lại'] }
     ],
-    co: { mentor: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'], gv: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Giáo viên lập kế hoạch học cho bạn', 'Mục tiêu nào cũng một giá', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'] },
+    co: { mentor: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Dùng trong {hanBuoi} tháng, dời lịch báo trước {doiGio} giờ'], gv: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Giáo viên lập kế hoạch học cho bạn', 'Mục tiêu nào cũng một giá', 'Dùng trong {hanBuoi} tháng, dời lịch báo trước {doiGio} giờ'] },
     gap: ['Cần có gói app còn hạn, vì Mentor gỡ câu sai và bài ngắn trong app', 'Giờ trực {gio}', 'Mỗi lượt gọi tối đa {luot} phút, hợp một câu hỏi hoặc một đoạn bài ngắn', 'Trong ngày hỏi bao nhiêu lượt cũng được, hỏi thêm thì xếp hàng lại', 'Vào phòng theo thứ tự, thời gian chờ tùy số người lúc đó'],
     khong: { mentor: ['Hỏi bài ngoài buổi học'], gv: ['Hỏi bài ngoài buổi học'] },
     thu: [
@@ -69,7 +69,7 @@
         { t: 'Hướng dẫn chi tiết từng bài', s: 'Giáo viên giảng từng bước. Chưa hiểu chỗ nào, hỏi ngay chỗ đó.' },
         { t: 'Sửa lỗi ngay trong buổi', s: 'Sai âm nào, câu nào, giáo viên chỉ ra ngay để bạn nói, viết lại.' },
         { t: 'Tiết kiệm thời gian học', s: 'Phần đã vững thì bỏ qua. Cả {phut} phút dành cho chỗ bạn còn sai.' },
-        { t: 'Bận thì dời được lịch', s: 'Hẹn giờ trước từng buổi, cần dời thì báo trước 24 giờ.' }
+        { t: 'Bận thì dời được lịch', s: 'Hẹn giờ trước từng buổi, cần dời thì báo trước {doiGio} giờ.' }
       ],
       vd: {
         t: 'Buổi đầu của Minh', nhan: 'Ví dụ minh họa', s: 'Đang A2, cần B1, còn 2 tháng là thi',

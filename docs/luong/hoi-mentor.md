@@ -32,7 +32,7 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `scripts/quyen-mentor-ca.js` | Ca mẫu dùng chung cho cả hai máy chủ. **Đổi cách bán Mentor (loại gói mới, mã món mới) thì sửa đủ năm dòng này rồi thêm ca** |
 | Thu hồi gói Mentor (30/12/2026) | Admin › Học viên. Máy chủ chỉ tính gói và lượt gặp **sau** lần thu hồi gần nhất (`mqQuyen`, `quyen-mentor.ts`); thu hồi hay tạm khóa thì mất chỗ xếp hàng, không vào lại phòng được. Chi tiết: docs/02 mục Trang Học viên |
 
-> `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi], nay chỉ chuyển tiếp sang máy chủ web): `docs/luong/afi.md`.
+> `mentorRoute` rẽ các action `mentor_afi_*` sang `afi.gs` (luồng [afi]): `docs/luong/afi.md`.
 
 ## Mã hàng chờ (`next/man/mentor/`, TypeScript từ 30/12/2026)
 

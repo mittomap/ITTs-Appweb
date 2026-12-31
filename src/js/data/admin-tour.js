@@ -14,7 +14,7 @@
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
-  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
+  A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'taitro', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
     S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
@@ -78,7 +78,6 @@
 
     /* Mã giới thiệu */
     S('promos', 'ed-row', 'Mã giới thiệu', 'Học viên nhập mã này ở trang thanh toán, viết hoa hay viết thường đều được. Giảm % tính trên tổng đơn (100 là miễn phí), Giảm thêm là số tiền trừ thêm. Hạn dùng được viết theo dạng năm-tháng-ngày.', 'hi'),
-    /* Tài trợ thành viên */
     S('promos', 'ed-add', 'Tạo mã mới', 'Bạn bấm Thêm, điền mã, mức giảm và nhớ bật Đang nhận mã. Muốn ngừng một mã, bạn chỉ cần tắt, không nên xóa để sau này còn tra được đơn cũ.', 'think'),
 
     /* Trang chọn lộ trình: bán theo tháng */
@@ -138,6 +137,8 @@
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
 
     /* Học viên */
+    Object.assign(C('taitro', "[data-tta='addclub']", 'Thêm câu lạc bộ', 'Điền trường, câu lạc bộ, trưởng nhóm, chọn đợt và số suất trong một ô nhập. Lưu xong có sẵn lời nhắn để gửi trưởng nhóm.', 'think'), { srv: 1 }), /* nút chỉ có khi máy chủ trả danh sách: afi-test.js kiểm */
+    C('taitro', '.qtr-tabs', 'Các thẻ của mục này', 'Đợt tài trợ: tặng khóa nào, mấy tháng, kèm gì. Mã đã phát: ai dùng mã nào, đang có gói nào, từ đó mở được tài khoản của người đó.', 'win'),
     S('hocvien', 'hv-loc', 'Danh sách học viên', 'Mọi tài khoản học viên nằm ở đây. Gõ số điện thoại hoặc tên để tìm, bấm vào một người để xem lộ trình, khóa đã mua, Mentor còn lại.', 'think'),
 
     /* Đăng ký thi */
@@ -194,9 +195,9 @@
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
     G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
-      'Mở Quản trị web của thetutors.edu.vn, mục Tài trợ thành viên. Việc này không còn làm ở trang quản trị app.', 'Tạo trường, câu lạc bộ, trưởng nhóm và số suất ở đó, rồi gửi mã cho trưởng nhóm.', 'Người nhận nhập mã trên web, sau đó web đưa sang app để tạo tài khoản và vào học.', 'Ở app chỉ sửa chữ của màn mở khóa: Bán hàng › Tài trợ thành viên.'], '#/tai-tro', ''),
+      'Mở Bán hàng › Tài trợ thành viên, bấm Thêm câu lạc bộ.', 'Điền trường, tên câu lạc bộ, trưởng nhóm, chọn đợt tài trợ và số suất, rồi lưu.', 'Bấm Chép lời nhắn, gửi riêng cho trưởng nhóm. Trong đó có link và mã đăng nhập của họ.', 'Trưởng nhóm tự lấy mã, gửi voucher cho từng người. Người nhận mở link, tạo tài khoản là vào học.', 'Thẻ Mã đã phát: xem ai đã dùng mã nào, sửa gói, thu hồi, mở tài khoản của người đó.'], '#/tai-tro', ''),
     G('Bán hàng', 'Cho cả nhóm học bằng một mã', 'Khi muốn nhân viên hoặc một nhóm người tự tạo tài khoản và có gói học ngay.', [
-      'Mở Bán hàng › Tài trợ thành viên, khối Mã giới thiệu lúc tạo tài khoản. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro', ''),
+      'Mở Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro-gioi-thieu', ''),
     G('Bán hàng', 'Đổi gợi ý học tiếp (khi bán lẻ khóa)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
@@ -206,14 +207,14 @@
     G('Bán hàng', 'Cấp gói cho học viên trả tiền ngoài app', 'Khi học viên đóng tiền gói app hoặc Mentor ngoài app, trung tâm đền bù, tặng học bổng.', [
       'Mở Học viên ở menu, tìm số điện thoại, bấm vào tên.', 'Bấm Cấp gói, nhập số tháng app hoặc số ngày Mentor đã thỏa thuận. Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, bạn ghi ở bảng theo dõi của trung tâm.', 'Đọc lại tên học viên trong hộp, ghi lý do, rồi bấm Cấp gói.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Cấp nhầm mà học viên chưa nhận: bấm Rút lại ở Lịch sử. Đã nhận thì bấm Thu hồi, rồi cấp lại số đúng.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Thu hồi gói, tạm khóa tài khoản', 'Khi đã hoàn tiền, cấp nhầm, hoặc tài khoản vi phạm điều khoản.', [
-      'Mở Học viên ở menu, bấm vào tên học viên.', 'Thu hồi: bấm Thu hồi ở dòng gói cần đóng, ghi lý do. Học viên đọc được lý do này.', 'Gói đóng khi app của học viên mở và có mạng. Tiến độ học vẫn còn.', 'Gói từ mã tài trợ: muốn trả lại suất thì thu hồi ở Quản trị web, mục Tài trợ thành viên.', 'Tạm khóa: bấm Tạm khóa ở mục Tài khoản, ghi lý do. Muốn cho học lại thì bấm Mở khóa.'], '#/hoc-vien', ''),
+      'Mở Học viên ở menu, bấm vào tên học viên.', 'Thu hồi: bấm Thu hồi ở dòng gói cần đóng, ghi lý do. Học viên đọc được lý do này.', 'Gói đóng khi app của học viên mở và có mạng. Tiến độ học vẫn còn.', 'Gói từ mã tài trợ: muốn trả lại suất thì thu hồi ở mục Tài trợ thành viên, thẻ Mã đã phát.', 'Tạm khóa: bấm Tạm khóa ở mục Tài khoản, ghi lý do. Muốn cho học lại thì bấm Mở khóa.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
       'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ tải file xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Dòng ghi Qua Zalo: học viên được mở sang Zalo trung tâm, bạn trả lời trong Zalo. Dòng có số điện thoại thì gọi hoặc nhắn theo số đó. Cột Đang xem và Muốn hỏi cho biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app, bạn vào Bán hàng › Hỏi tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
-    G('Học viên & kỳ thi', 'Theo dõi Mentor đang trực', 'Trong ca trực (mặc định 18:00–20:00), khi cần xem các phòng.', [
+    G('Học viên & kỳ thi', 'Theo dõi Mentor đang trực', 'Trong giờ trực Mentor, khi cần xem các phòng.', [
       'Mentor trực, gọi video, ghi chú và trả lời tin nhắn hỏi ở Cổng Mentor (mentor.html), không ở trang quản trị.', 'Mở Mentor, thẻ Đang trực: mỗi phòng một dòng, Mentor nào đang trực và đang làm gì; trên bảng có số học viên chờ và tin nhắn hỏi chưa trả lời.', 'Mentor làm sai quy định thì bấm Mời ra và khóa: Mentor rời phòng ngay, học viên về đầu hàng chờ. Mở lại ở thẻ Tài khoản (bật Đang dùng, nghi lộ mã thì tạo mã mới).', 'Có sai sót (phòng lỗi, trừ nhầm) thì bấm Cộng bù ở bảng Lượt đã gặp.', 'Đổi khung giờ, số phòng, thời lượng mỗi lượt: thẻ Khung giờ & phòng, rồi xuất bản.'], '#/hang-cho-mentor', 'mentorq'),
     G('Học viên & kỳ thi', 'Xử lý đăng ký thi', 'Khi học viên gửi thông tin thi (menu có số đỏ).', [
       'Mở Đăng ký thi.', 'Bấm Mở ở đăng ký gấp trước, xem kỳ thi, tuần và nơi học viên muốn thi.', 'Gọi hoặc nhắn Zalo cho học viên, chuyển sang Đang tìm lịch.', 'Tìm được lịch thì chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app.', 'Bấm Chép để điền đơn, đăng ký với đơn vị thi, rồi chuyển sang Đã đăng ký thi. Ảnh giấy tờ thì xin học viên qua Zalo.', 'Có số báo danh, có điểm thì điền thêm.'], '#/ho-so-thi', 'examregs'),
@@ -356,6 +357,7 @@
     mentorq: { name: 'Mentor › Đang trực', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
     mteam: { name: 'Mentor › Tài khoản', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Mentor › Khung giờ & phòng', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
+    taitro: { name: 'Tài trợ thành viên', re: R('tai-tro'), go: () => '#/tai-tro' },
     hocvien: { name: 'Học viên', re: R('hoc-vien'), go: () => '#/hoc-vien' },
     examregs: { name: 'Đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },

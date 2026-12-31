@@ -9,7 +9,7 @@ command -v timeout >/dev/null && export HAN='timeout -k 10 35m' || export HAN=
 # Danh sách bài con lấy thẳng từ smoke-test.js, thêm bài ở đó là ở đây tự có
 L="smoke-test.js $(grep -o "'[a-z/-]*-test\.js'" scripts/smoke-test.js | tr -d "'" | sort -u | grep -v '^smoke-test') ../test/tich-hop/bam-het.cjs ../test/tich-hop/sua-truc-tiep.cjs ../test/tich-hop/don-hang.cjs"
 # PHAN=2/4 (CI dùng): chỉ chạy phần 2 trong 4 phần. Bài dài đứng đầu để chia đều; bốn phần cộng lại luôn đủ mọi bài
-NANG="smoke-test.js mot-cau-test.js ../test/tich-hop/bam-het.cjs nhom-viec-test.js bam-test.js bo-cuc-test.js ngat-dong-test.js link-test.js"
+NANG="smoke-test.js mot-cau-test.js ../test/tich-hop/bam-het.cjs nhom-viec-test.js noi-gia-test.js bam-test.js bo-cuc-test.js ngat-dong-test.js link-test.js"
 if [ -n "${PHAN:-}" ]; then
   L=$({ for t in $NANG; do case " $(echo $L) " in *" $t "*) echo "$t";; esac; done; for t in $L; do case " $NANG " in *" $t "*) ;; *) echo "$t";; esac; done; } | awk -v i="${PHAN%/*}" -v n="${PHAN#*/}" 'NR % n == i % n')
   [ -n "$L" ] || { echo "PHAN=$PHAN không có bài nào"; exit 1; }
@@ -24,7 +24,7 @@ for t in $H; do
   n=$(echo "$t" | tr / -)
   echo "Lần 1 hỏng: $t"; grep -E 'FAIL|LỖI|✗|Error' "/tmp/kiem/$n.log" | head -5 | cut -c1-300 # không có dòng nào: bài bị cắt vì quá hạn
   if $HAN node "scripts/$t" > "/tmp/kiem/$n.lai.log" 2>&1; then echo "đạt lần 2  $t"; qua="$qua $t"
-  else echo "FAIL $t (hỏng cả hai lần)"; grep -E 'FAIL|LỖI|✗' "/tmp/kiem/$n.lai.log" | head -20; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
+  else echo "FAIL $t (hỏng cả hai lần)"; grep -A3 -E 'FAIL|LỖI|✗' "/tmp/kiem/$n.lai.log" | head -40; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
 done
 [ -n "$qua" ] && echo "::warning::Lần 1 hỏng, chạy lại thì đạt:$qua"
 exit $kq

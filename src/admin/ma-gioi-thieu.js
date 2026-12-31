@@ -5,7 +5,7 @@
   if (!window.ITTS_ADMIN) return;
   const { esc } = A, U = () => A.adm, H = () => A.hvQt, WK = 'itts-adm-ten';
   const X = { ds: null, err: '', busy: false, at: 0, mo: '' };
-  const on = () => (U() ? U().route() : '') === 'e/AFI', redraw = () => { if (on()) U().rerender(); };
+  const on = () => (U() ? U().route() : '') === 'magt', redraw = () => { if (on()) U().rerender(); };
   const errText = (e) => (e === 'trung' ? 'Mã này có rồi, bạn chọn mã khác.' : e === 'bad' ? 'Máy chủ chưa nhận. Bạn xem lại các ô vừa nhập.' : H().errText(e));
   const tai = () => { if (!H().key()) return Promise.resolve(); X.busy = true; X.err = '';
     return H().send('mads', {}).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) X.ds = r.ds; else X.err = r.error || 'net'; redraw(); }); };
@@ -31,6 +31,7 @@
       .then((v) => v && gui(b, v, moi, () => { U().log((moi ? 'Thêm' : 'Sửa') + ' mã giới thiệu ' + v.hien); A.toast(moi ? 'Đã thêm mã.' : 'Đã lưu.', 'ok'); })); };
   const tat = (b, r) => A.dialog({ cls: 'dlg-sm', title: r.on ? `Tắt mã ${esc(r.hien)}?` : `Bật mã ${esc(r.hien)}?`, html: `<p class="muted">${r.on ? 'Người mới không nhập mã này được nữa. Người đã nhận vẫn học tới hết hạn.' : 'Ai có mã đều nhập được, tới khi hết lượt hoặc hết hạn.'}</p>`, ok: r.on ? 'Tắt mã' : 'Bật mã', cancel: 'Thôi' })
     .then((y) => y && gui(b, Object.assign(cot(r), { on: r.on ? 0 : 1, by: String(localStorage.getItem(WK) || '').trim() }), false, () => { U().log((r.on ? 'Tắt' : 'Bật') + ' mã giới thiệu ' + r.hien); A.toast(r.on ? 'Đã tắt mã.' : 'Đã bật mã.', 'ok'); }));
+  A.admPages = Object.assign(A.admPages || {}, { magt: () => A.qtrMan.maGioiThieu() });
   A.maQt = { X, mo, tai, goi, tt, dmy, link, errText };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-magt]'); if (!b) return; e.preventDefault(); const k = b.dataset.magt, r = (X.ds || []).find((x) => x.ma === b.dataset.m);
     if (k === 'tai') A.busyBtn(tai(), b); else if (k === 'them') sua(b); else if (k === 'sua' && r) sua(b, r); else if (k === 'tat' && r) tat(b, r); else if (k === 'ai' && r) { X.mo = X.mo === r.ma ? '' : r.ma; redraw(); }

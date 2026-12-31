@@ -53,11 +53,11 @@ const goi = async (u, p) => { const t = Date.now(); try { const r = await fetch(
       await App.hw.send('send', { uid: 'kiemthu', sid: 't45s1', cid: 'toeic-450', bt: 'Bài 1', tid: 't1', tt: 'thử', de: 'đề', text: 'thử', link: '', keep: '' }); window.fetch = goc; than.set('action', 'mentor_bai_ping'); const r = await (await goc(App.hw.api(), { method: 'POST', body: than })).json(); return r.ok ? 'ok' : JSON.stringify(r); } catch (e) { return String(e.message || e); } }); ok(o === 'ok', 'Bài thầy giao: Google nhận đủ các trường khi nộp bài', o); await p.context().close(); });
 
   /* 5. Tài trợ thành viên, hai phía, chỉ đọc: trưởng nhóm demo thấy một mã chưa dùng, thành viên mở đúng mã đó, gói và hạn hai bên như nhau.
-        Không lấy mã mới: mỗi lượt để lại một dòng Đã thu hồi trong danh sách của trường demo. Lấy, thu hồi, kích hoạt đã có tai-tro-test.js ở repo web */
-  await buoc('voucher hai phía', async () => { const T = WEB + '/api/tai-tro', D = (await goi(T, { action: 'me', tok: DEMO })).j; if (!ok(D && D.ok && D.progs.length, 'trưởng nhóm demo đăng nhập', D && D.error)) return;
+        Không lấy mã mới: mỗi lượt để lại một dòng Đã thu hồi trong danh sách của trường demo. Lấy, thu hồi, kích hoạt đã có tai-tro-test.js */
+  await buoc('voucher hai phía', async () => { const D = (await goi(MC, { action: 'mentor_afi_me', tok: DEMO })).j; if (!ok(D && D.ok && D.progs.length, 'trưởng nhóm demo đăng nhập', D && D.error)) return;
     const g = D.grants.find((x) => x.st === 'new' && !x.held && !x.ph && x.until > Date.now()); if (!g) { console.log('       trường demo không còn mã chưa dùng, bỏ qua bước mở mã'); return; }
-    const p = await may(1); await p.goto(WEB + '/thanh-vien-dac-biet/TV-' + String(g.c).replace(/^TV-?/, '')); await p.waitForSelector('#tt-ph').catch(() => {}); const tx = await p.evaluate(() => document.body.innerText);
-    ok(/số điện thoại/i.test(tx) && !p.js.length, 'thành viên mở mã: tới bước nhập số điện thoại', p.js[0] || tx.slice(0, 260));
+    const p = await may(1); await p.goto(WEB + '/thanh-vien-dac-biet/TV-' + String(g.c).replace(/^TV-?/, '')); await p.waitForSelector('.afi-vc').catch(() => {}); const tx = await p.evaluate(() => document.body.innerText);
+    ok(p.url().startsWith(APP), 'link voucher cũ trên web tự sang app', p.url()); ok(/Tạo tài khoản/i.test(tx) && !p.js.length, 'thành viên mở mã: thấy voucher và nút Tạo tài khoản', p.js[0] || tx.slice(0, 260));
     ok(tx.includes(g.months + ' tháng') && tx.includes(new Date(g.until + 7 * 36e5).toISOString().slice(0, 10).split('-').reverse().join('/')), 'voucher: số tháng và hạn mã giống bên trưởng nhóm', { thang: g.months, trang: tx.slice(0, 260) }); await p.context().close();
   });
 
