@@ -68,7 +68,7 @@
 | Trang | Địa chỉ | Ai xem | Để làm gì |
 |---|---|---|---|
 | Hỏi Mentor | `/hoi-mentor/` | Người có tài khoản | Xếp hàng, gọi video với Mentor |
-| Đăng ký thi | `/dang-ky-thi/` | Người có tài khoản | Các lần đã đăng ký thi |
+| Đăng ký thi | `/dang-ky-thi/` | Người có tài khoản | Chưa gửi lần nào thì là biểu mẫu; đã gửi thì là danh sách các lần đăng ký |
 | Đăng ký thi mới | `/dang-ky-thi/moi/` | Người có tài khoản | Gửi thông tin và tuần muốn thi |
 | Một lần đăng ký thi | `/dang-ky-thi/[ma]/` | Người có tài khoản | Xem một lần đăng ký |
 | Sửa một lần đăng ký thi | `/dang-ky-thi/[ma]/sua/` | Người có tài khoản | Sửa thông tin đã gửi |

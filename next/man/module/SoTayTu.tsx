@@ -8,6 +8,8 @@ import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 type Loc = 'all' | 'learning' | 'known';
 const KHOA = 'itts-vocab',
   nguon = (v: ChuTu) => (v.topic ? 'Chủ đề ' + v.topic : 'Bài ' + v.sno);
+/* từ tự bấm lưu, không kể hoa thường */
+const luuSet = () => new Set(Object.keys(A.store.get().notebook || {}).map((w) => w.toLowerCase()));
 const thuoc = () => {
   const s = A.store.get();
   return (s.vocab = s.vocab || {});
@@ -25,22 +27,26 @@ function SoTayTu() {
     giu = useGiuCho(),
     [N] = useState(nho);
   const [loc, setLoc] = useState<Loc>(N.filter || 'all'),
-    [tu, setTu] = useState(N.src || 'all'),
+    /* có từ tự lưu thì mở đúng các từ đó: nút "Sổ tay của tôi (6)" bấm vào phải thấy 6 từ */
+    [tu, setTu] = useState(() => N.src || (A.vocabList().some((v) => luuSet().has(v.w.toLowerCase())) ? 'luu' : 'all')),
+    [chon, setChon] = useState(!!N.src) /* người dùng tự chọn nguồn thì mới nhớ */,
     [xem, setXem] = useState(N.mode || 'list'),
     [so, setSo] = useState(N.idx || 0),
     [tim, setTim] = useState(''),
     [lat, setLat] = useState(false);
   useEffect(() => {
-    sessionStorage.setItem(KHOA, JSON.stringify({ filter: loc, src: tu, mode: xem, idx: so }));
-  }, [loc, tu, xem, so]);
+    sessionStorage.setItem(KHOA, JSON.stringify({ filter: loc, src: chon ? tu : undefined, mode: xem, idx: so }));
+  }, [loc, tu, chon, xem, so]);
   const T = thuoc(),
     het = A.vocabList(),
-    k = het.filter((v) => T[v.w]).length,
-    pct = het.length ? Math.round((k / het.length) * 100) : 0,
+    LUU = luuSet(),
+    tuLuu = (v: ChuTu) => LUU.has(v.w.toLowerCase()),
+    nay = het.filter((v) => tu === 'all' || (tu === 'luu' ? tuLuu(v) : nguon(v) === tu)) /* đúng nguồn đang chọn: ba con số ở hàng lọc đếm theo đây */,
+    k = nay.filter((v) => T[v.w]).length,
     q = tim.toLowerCase();
-  const L = het.filter(
+  const L = nay.filter(
     (v) =>
-      (tu === 'all' || nguon(v) === tu) && (loc === 'all' || (loc === 'known') === !!T[v.w]) && (!q || (v.w + ' ' + v.m).toLowerCase().includes(q)),
+      (loc === 'all' || (loc === 'known') === !!T[v.w]) && (!q || (v.w + ' ' + v.m).toLowerCase().includes(q)),
   );
   const veDau = () => {
     setSo(0);
@@ -86,8 +92,8 @@ function SoTayTu() {
         <div className="filters" role="group" aria-label="Lọc">
           {(
             [
-              ['all', 'Tất cả', het.length],
-              ['learning', 'Đang học', het.length - k],
+              ['all', 'Tất cả', nay.length],
+              ['learning', 'Đang học', nay.length - k],
               ['known', 'Đã thuộc', k],
             ] as [Loc, string, number][]
           ).map(([f, t, n]) => (
@@ -117,13 +123,14 @@ function SoTayTu() {
               const v = e.target.value;
               giu(e.target, () => {
                 setTu(v);
+                setChon(true);
                 veDau();
               });
             }}
           >
-            {['all', ...new Set(het.map(nguon))].map((x) => (
+            {['all', ...(tu === 'luu' || het.some(tuLuu) ? ['luu'] : []), ...new Set(het.map(nguon))].map((x) => (
               <option key={x} value={x}>
-                {x === 'all' ? 'Tất cả nguồn' : x}
+                {x === 'all' ? 'Tất cả nguồn' : x === 'luu' ? 'Từ bạn đã lưu' : x}
               </option>
             ))}
           </select>
@@ -251,6 +258,7 @@ function TheLat({
           <em>Bấm để xem nghĩa</em>
         </span>
         <span className="f-back">
+          <small lang="en">{v.w}</small>
           <b>
             <NghiaThe m={v.m} />
           </b>

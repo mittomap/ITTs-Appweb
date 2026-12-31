@@ -17,12 +17,13 @@
   --shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);
 }
 
+/* Phông chờ là Arial (31/12/2026): rộng gần bằng Plus Jakarta Sans (lệch dưới 3%), nên mạng chậm, phông chưa tới thì bố cục vẫn đúng; system-ui ở vài máy rộng hơn 20%, thanh đầu trang đè nhau */
 /* Plus Jakarta Sans (30/12/2026): dấu cách của phông chỉ .17em, chữ tiếng Việt nhìn dính nhau nên nới .07em. Đặt ở * chứ không ở body: em phải tính theo cỡ chữ từng khối, và nút, ô nhập không kế thừa.
    Phông chỉ tải nét 500, 700, 800: chỗ ghi 400 trình duyệt tự lấy nét 500, chỗ ghi 600 lấy nét 700. Nét của phông này mảnh hơn phông cũ một bậc, để nguyên thì chữ nhỏ mờ, tiêu đề chìm (docs/10 mục 69) */
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 /* --vf: bù cho vh/vw khi thu cỡ hiển thị bằng zoom (A.applyUiZoom trong util.js); 1 khi không thu */
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',Arial,'Liberation Sans',Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default}
 a{color:var(--ac)}
@@ -681,7 +682,9 @@ button.ses-h:hover{background:var(--soft2)}
 .side-course .bar{height:6px}
 .side-course .sc-go{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ac)}
 .crumb nav{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px}
-.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
+.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis} /* thiếu chỗ thì lối về rút trước, tên trang giữ đủ */
+.crumb h1{flex:0 1 auto;min-width:0}.topbar.has-crumb:not(.g-top) .stats{flex:none}
+@media (min-width:760px) and (max-width:1439px){.topbar.has-crumb:not(.g-top) .crumb nav>:is(a,span){display:none}} /* laptop: nút ← đã là lối về, nhường chỗ cho tên trang */
 .crumb nav a:hover{color:var(--ac)}
 .crumb nav span{color:var(--line2);font-weight:700}
 @media (max-width:759px){.crumb nav a,.crumb nav span{display:none}}
@@ -877,7 +880,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .b-g{background:var(--grnI);box-shadow:0 4px 0 color-mix(in srgb,var(--grnI) 70%,#000)}
 
 /* Module khác: Luyện gõ nhanh + Nhìn tranh gõ từ */
-.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:linear-gradient(135deg,var(--mt),var(--card));border-bottom:1px solid var(--line);color:var(--mc)}
+.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--mc)}
 .mod-art small{font-size:13px;font-weight:600;color:var(--mute)}
 .pic-set{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;cursor:pointer;color:var(--ink);font:inherit}
 .pic-row span{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px}
@@ -2483,6 +2486,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 /* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
 .gl-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:stretch}
 .gl-cards button{display:flex;flex-direction:column;justify-content:center;width:100%}
+@media (min-width:760px){.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"] button{padding-left:8px;padding-right:8px}} /* năm ô chữ dài trong cột hẹp: hai hàng, không ép mỗi ô ba dòng */
 .gl-cards button:disabled{opacity:1;background:var(--soft2,var(--bg));color:var(--faint);border-color:transparent}
 .gl-cards button:disabled small{color:var(--faint)}
 @media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
@@ -3466,7 +3470,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gl-q .gl-optrow{margin-top:10px}
 /* Trang chưa có dữ liệu: bày việc làm được thay cho khoảng trống */
 .hz-sk .hz-n .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
-.hz-sk .hz-n .bar{display:block;height:8px;margin:8px 0 4px;border-radius:9px;background:var(--soft2)}.hz-sk .hz-n small{margin-top:6px;display:inline-flex;align-items:center;gap:4px}.er-3 .hz-n{flex-direction:row;align-items:center;gap:14px}
+.hz-sk .hz-n .bar{display:block;height:8px;margin:8px 0 4px;border-radius:9px;background:var(--soft2)}.hz-sk .hz-n small{margin-top:6px;display:inline-flex;align-items:center;gap:4px}
 /* Đề thi thử TOEIC: bộ câu (views/mock-sets.js) */ /* điện thoại: thanh đầu bài thi cao thấp tùy phần, thanh này không ghim để khỏi bị che */
 .ts-h{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ts-h h4{display:none}
@@ -3918,6 +3922,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g .rd-box .rd{padding-top:12px;padding-bottom:8px}.hz-g .rd{--rg:8px}
   .hz-g .rd-i{margin-bottom:8px;padding:5px 6px 5px 12px;flex-wrap:wrap;gap:4px 10px}.hz-g .rd-i>span{flex:1 1 130px}.hz-g .rd-i b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} /* tên đầy đủ đã có ở đầu thẻ */
   .g-own1 .g-own-info{padding-left:12px;padding-right:12px}.g-own1 .g-own-st .gl-ci{padding:5px 10px}
+  .g-own1 .g-own-l{gap:8px 16px}
   .g-own1 .g-own-l2{gap:4px 14px}.g-own1 .g-own-l2 small{font-size:12.5px}.g-own1 .g-own-l2 b{font-size:14px}.g-own1 .g-own-l2>span:not(.g-own-l){gap:5px}
 }
 @media (min-width:1200px){ /* đủ rộng chắc chắn mới đưa dòng chặng lên cạnh nhãn, hẹp hơn thì giữ dưới tên bài */
@@ -3925,6 +3930,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g.hz-ngan .hz-s{order:1}.hz-g.hz-ngan .hz-t{order:2;flex:1 1 100%}.hz-g.hz-ngan .hz-a{order:3;flex:1 1 100%}
 }
 /* máy tính bảng dọc: tên bài nhỏ một nấc để vừa một dòng; bớt khoảng trên dưới để tên bài dài hai dòng thẻ vẫn không quá 500px */
+@media (min-width:901px) and (max-width:1199px){.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px;gap:6px}.g-own1 .g-own-st .gl-ci{min-height:42px;padding:3px 12px}}
 @media (min-width:760px) and (max-width:900px){.hz-g.hz-rs .hz-t{font-size:19px}.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g.hz-rs .hz-be{padding-right:20px;padding-left:12px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px}.g-own1 .g-own-st .gl-ci{padding:3px 10px;gap:6px}.g-own1 .g-own-st .gl-cit small{font-size:12.5px}}
 @media (min-width:760px) and (max-width:900px){.g-own1 .g-own-l2{column-gap:16px}.g-own1 .g-own-l2 .g-own-l{column-gap:12px}.g-own1 .g-own-l2 b{font-size:14px}}
 
@@ -4386,7 +4392,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-width:1099px){.l-top>.row{--nh:44px;--no:44px;--np:5px;--nf:11px;--ng:2px;--nd:column}}
 .g-top .stats:has(.chip-cart){--nh:44px;--no:44px;--np:7px;--nf:11px;--ng:2px;--nk:6px;--nd:column} /* mở bán lại, có thêm nút giỏ: xếp hai dòng ở mọi cỡ màn cho đủ chỗ */
 @media (max-width:959px){.g-top.g-top .stats{--no:36px;--np:3px;--nk:4px}}
-@media (min-width:760px) and (max-width:799px){.g-top.g-top .stats.stats{--no:34px;--nk:3px}}
+@media (min-width:760px) and (max-width:839px){.g-top.g-top .stats.stats{--no:34px;--nk:3px}}
 @media (max-width:440px){.topbar .stats.stats{--no:36px;--np:4px;--nk:4px}}
 @media (max-width:379px){.topbar .stats.stats{--no:32px;--np:2px;--nk:3px}}
 .topbar .stats .chip-stat.chip-stat,.l-top .chip-stat.chip-stat,.l-top .l-notes.l-notes{height:var(--nh);min-height:0;min-width:var(--no);padding:0 var(--np);gap:var(--ng);justify-content:center;border-radius:10px;font-size:var(--nf);font-weight:700;line-height:1.15;white-space:nowrap}
@@ -4446,7 +4452,6 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .cc-hang{display:flex;align-items:flex-start;gap:6px}.cc-hang>div{flex:1;min-width:0}.cc-hang>span{flex:none;width:18px;text-align:center;font-weight:700;color:var(--mute);line-height:32px;font-size:13px}.cc-hang>span:last-child{font-size:20px}
 .cc-moc{position:relative;height:40px;margin:-4px 13px 0}.cc-moc button{position:absolute;top:0;transform:translateX(-50%);min-width:44px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;cursor:pointer}
 .cc-moc button.l{transform:translateX(-13px)}.cc-moc button.r{transform:translateX(calc(-100% + 13px))}.cc-moc button[aria-pressed=true]{font-weight:700;color:var(--ink);background:var(--soft2)}@media (hover:hover){.cc-moc button:hover{background:var(--soft)}}
-.cc-cho small{font-size:13px;color:var(--mute)}
 @media (max-width:759px){.cc-hop .cc-cho{width:auto}}
 /* Màn phải trọn một khung hình và menu trái: A.applyUiZoom tính --vk, --vs */
 .shell:has(.g-top) .content,.shell:has(.tv-trang) .content{zoom:var(--vk,1);--vf:var(--vfk,1)}

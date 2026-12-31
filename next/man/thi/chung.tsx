@@ -5,6 +5,13 @@ import { Icon } from '../nen/chung';
 /* Mảnh dùng chung của Đăng ký thi. Trạng thái, ngày tuần, máy chủ: A.thi ở src/js/views/examreg.js (admin dùng chung) */
 export const X = (k: string, v?: Record<string, string | number>) => A.uiTx(k, v);
 export const NhanTT = ({ r }: { r: DangKy }) => <span className={'tag er-t-' + A.thi.ST[r.status].tone}>{A.thi.ST[r.status].name}</span>;
+/* Trung tâm dùng thông tin vào việc gì: bước 2 của biểu mẫu, cuối danh sách */
+export const DongRieng = () => (
+  <p className="text-13 text-mute flex gap-1.5 items-start m-0">
+    <Icon ve="lock" s={13} />
+    {' ' + X(A.thi.thu() ? 'erPrivTry' : A.thi.mau() ? 'erPrivDemo' : 'erPriv')}
+  </p>
+);
 /* Dãy bước có số, bước đã qua có dấu tích */
 export function DayBuoc({ cls, L, cur, ...o }: { cls: string; L: string[]; cur: number; 'aria-label'?: string; tabIndex?: number }) {
   return (

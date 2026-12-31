@@ -45,7 +45,7 @@
   const sample = who === 'demo' || who === 'admin' || who === 'thu';
   const NS = window.ITTS_ADMIN ? '' : who === 'thu' ? '~thu' : sample ? '' : who ? '~u' + who : '~khach';
   /* Dữ liệu riêng của từng học viên (tiến độ, đơn, bài thi dở, đăng ký thi, Hỏi Mentor, tour đã xem...) */
-  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock|consent)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev|ord-wait|gtry|gf-used)/;
+  const USER = /^itts-(app-v1|mock-|exam-|wb-|mq-(uid|key|remote|mynote|lost|draft|cid|by|dock|consent)|mqd|mentor-q|tutor-draft|reports|report-draft|tour-state|tour-seen|hints-seen|consults|vocab|write-lv|mk|courses-goal|goal|pace-cur|demo-who|afi-dev|ord-wait|gtry|gf-used|co-chu$|phong$)/;
   let roi = false;
   const key = (k) => (NS && typeof k === 'string' && USER.test(k) && k.indexOf('~') < 0 ? k + NS : k);
   /* Đơn chờ xác nhận trước 22/12/2026 nằm chung cho cả máy: chuyển về đúng người đặt (số điện thoại trên đơn), để trung tâm nhận tiền là app của người đó vẫn tự mở khóa */
@@ -61,12 +61,16 @@
     P.removeItem = function (k) { return r0.call(this, mine(this, k) ? key(k) : k); };
   }
 
+  /* Cỡ chữ, phông (co-chu.js, phong.js): lựa chọn của người đang đăng nhập; chưa chọn thì theo lựa chọn của khách trên máy. Khóa gốc là của tài khoản mẫu, trang quản trị, không lẫn sang học viên */
+  const chon = (k) => [k + NS, window.ITTS_ADMIN ? '' : k + '~khach'].map((x) => (x ? lg(x) : null)).find((v) => v != null) || '';
+
   /* Chuyển tiến độ học thử của khách sang tài khoản vừa tạo / vừa đăng nhập (không chuyển sang demo, admin) */
   const moveGuest = (id) => {
     if (!L) return;
     const to = '~u' + id, keys = []; for (let i = 0; i < L.length; i++) { const k = L.key(i); if (k && /~khach$/.test(k)) keys.push(k); }
     keys.forEach((k) => {
       const base = k.slice(0, -6), dst = base + to, v = lg(k); if (v == null) return;
+      if (/^itts-(co-chu|phong)$/.test(base)) return; /* cỡ chữ, phông: máy vẫn nhớ cho khách. Tài khoản chưa chọn thì dong-bo.js nhận sau khi hỏi máy chủ; chép ở đây là đè lựa chọn đã có trên máy chủ */
       if (base === 'itts-app-v1' && lg(dst)) {
         try { const a = JSON.parse(v), b = JSON.parse(lg(dst)); b.lessons = Object.assign({}, a.lessons || {}, b.lessons || {}); b.tests = (b.tests || []).concat(a.tests || []).slice(0, 50); const pa = a.profile || {}, pb = (b.profile = b.profile || {}); if (a.gExam) b.gExam = a.gExam; if (pa.goals) pb.goals = Object.assign({}, pb.goals, pa.goals); if (a.plan && a.plan.mins) b.plan = Object.assign({}, b.plan, { mins: a.plan.mins }); if (pa.examDate) pb.examDate = pa.examDate; b.activity = b.activity || {}; Object.keys(a.activity || {}).forEach((d) => { b.activity[d] = (b.activity[d] || 0) + a.activity[d]; }); ls(dst, JSON.stringify(b)); } catch (e) { /* bỏ qua */ }
       } else if (lg(dst) == null || base === 'itts-goal') ls(dst, v); /* câu trả lời chọn lộ trình: lần trả lời lúc là khách mới hơn */
@@ -116,7 +120,7 @@
     return { mt: MTS.filter((x) => v.mt.includes(x)) }; };
   A.demoAddSet = (o) => ls(ADDK, JSON.stringify({ mt: MTS.filter((x) => ((o || {}).mt || []).includes(x)) }));
   A.auth = {
-    who, key,
+    who, key, chon,
     guest: !who && !window.ITTS_ADMIN,
     sample, /* demo, admin: dữ liệu học viên mẫu */
     isAdmin: who === 'admin',

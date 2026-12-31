@@ -26,12 +26,17 @@ const chia = (s: string) => {
   for (let i = 0; i < w.length; i += n) ra.push(w.slice(i, i + n).join(' '));
   return ra;
 };
+/* Cụm để ghép không để lộ thứ tự: chữ đầu câu viết thường (trừ I), bỏ dấu cuối câu */
+const tran = (s: string) => {
+  const x = s.replace(/[.!?]$/, '');
+  return /^(I|I’\w+|I'\w+)\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1);
+};
 type Cau = { mau: string; nghia: string; cum: string[]; kho: number[] };
 const deMoi = (p: [string, string, string][]): Cau[] =>
   xao(p)
     .slice(0, SO_CAU)
     .map(([mau, nghia]) => {
-      const cum = chia(mau);
+      const cum = chia(tran(mau));
       return { mau, nghia, cum, kho: xao(cum.map((_, i) => i)) };
     });
 
@@ -141,11 +146,11 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
         <button className="btn b-o" data-act="learn" onClick={xem}>
           Xem lại câu mẫu
         </button>
-        <button className="btn b-o" data-act="ex" onClick={lamLai}>
+        <button className={'btn ' + (dung < 2 ? 'b-r' : 'b-o')} data-act="ex" onClick={lamLai}>
           Làm lại
         </button>
         {sau < A.PHRASES.length ? (
-          <button className="btn b-r" data-act="nextset" onClick={baiSau}>
+          <button className={'btn ' + (dung < 2 ? 'b-o' : 'b-r')} data-act="nextset" onClick={baiSau}>
             {'Nhóm tiếp '}
             <Icon ve="next" s={16} />
           </button>
@@ -156,7 +161,7 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
   const c = de[i],
     cauGhep = ghep.map((k) => c.cum[k]).join(' ');
   const kiemTra = () => {
-    const ok = cauGhep === c.mau;
+    const ok = cauGhep === tran(c.mau);
     setRa(ok ? 'ok' : 'no');
     if (ok) setDung(dung + 1);
     tinhNgayHoc();

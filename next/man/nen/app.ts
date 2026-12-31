@@ -111,7 +111,6 @@ export type HocTiep = {
   pct?: number;
   none?: 1;
   pick?: 1;
-  alt?: { href: string; btn: string } | null;
 };
 /* Câu trả lời ở Tư vấn (A.goalState). tk: câu học viên đã tự chọn; gf: câu khách đã trả lời ở #/tu-van; undo: lựa chọn trước khi bấm Theo gợi ý tối ưu */
 export type TraLoiTuVan = {

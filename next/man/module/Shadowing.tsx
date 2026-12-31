@@ -174,7 +174,7 @@ function LamBai({ so }: { so: number }) {
             Danh sách bài
           </button>
           <button
-            className="btn b-o"
+            className={'btn ' + (n < 2 ? 'b-r' : 'b-o')}
             data-act="again"
             onClick={() => {
               setCau(0);
@@ -184,7 +184,7 @@ function LamBai({ so }: { so: number }) {
             Luyện lại
           </button>
           {so + 1 < A.SHADOW.length ? (
-            <button className="btn b-r" data-act="nextset" onClick={baiSau}>
+            <button className={'btn ' + (n < 2 ? 'b-o' : 'b-r')} data-act="nextset" onClick={baiSau}>
               {'Bài tiếp '}
               <Icon ve="next" s={16} />
             </button>
