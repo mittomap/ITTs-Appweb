@@ -556,7 +556,7 @@ function HoiLoTrinh() {
           {dau ? (
             <p className="gx-dau text-[14.5px] text-mute mx-0 mt-3.5 mb-0">
               {U('gxSkip', 'Muốn xem trước?') + ' '}
-              <a href="#/khoa-hoc">{U('gxSkipFee', 'Xem học phí')}</a>
+              <a href={A.url.courses()}>{U('gxSkipFee', 'Xem học phí')}</a>
             </p>
           ) : null}
         </section>

@@ -354,7 +354,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           </div>
         </div>
       ))}
-      {UP.length > 3 ? <a className="l-more" href={'#/khoa-hoc/' + CID}>{`+ ${UP.length - 3} bài nữa sắp mở · xem lộ trình`}</a> : null}
+      {UP.length > 3 ? <a className="l-more" href={A.url.course(CID)}>{A.uiTx('mlMoreUp', { n: UP.length - 3 })}</a> : null}
     </>
   );
   return (

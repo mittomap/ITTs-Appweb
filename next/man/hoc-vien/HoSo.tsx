@@ -164,7 +164,7 @@ function FormThongTin() {
           nhanDich="Trình độ mục tiêu"
           phu={
             A.hien('lotrinh') ? (
-              <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
+              <a className="text-13 font-semibold no-underline mt-0.5" href={A.url.plan()}>
                 Xem lộ trình đến ngày thi ›
               </a>
             ) : null

@@ -32,7 +32,6 @@ export function DuongTo({
   link,
   thu,
   ma,
-  nutMo,
   nhan,
 }: {
   S: Bai[];
@@ -43,7 +42,6 @@ export function DuongTo({
   link: (s: Bai) => string;
   thu: number; /* số ô lúc thu gọn */
   ma: string;
-  nutMo?: string; /* chữ nút khi link không vào thẳng bài (khóa hết hạn: mở trang chặng) */
   nhan: string;
 }) {
   useDuLieu();
@@ -121,7 +119,7 @@ export function DuongTo({
           <b>{s0.title}</b>
         </span>
         <a className="btn btn-sm b-o" href={link(s0)}>
-          {nutMo || A.uiTx('rdOpen')}
+          {A.uiTx('rdOpen')}
         </a>
       </div>
     ) : null;

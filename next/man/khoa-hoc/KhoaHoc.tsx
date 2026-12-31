@@ -38,7 +38,7 @@ function CotChang({ goc, c, i, n, gio }: { goc: Khoa; c: Khoa; i: number; n: num
     tuan = lop ? Math.ceil((c.sessions || 0) / lop.lop) : A.goalLegWeeks(c.id, gio);
   return (
     <a
-      href={'#/khoa-hoc/' + c.id}
+      href={A.url.course(c.id)}
       data-bac={c.id}
       className="group flex-1 min-w-0 flex flex-col text-ink no-underline rounded-14"
     >

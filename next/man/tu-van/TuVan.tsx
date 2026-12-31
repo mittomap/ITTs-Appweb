@@ -16,7 +16,7 @@ function TuVan({ M }: { M: MayTuVan }) {
 }
 dangKy('goal', (ky) => ({
   title: G().title || 'Tư vấn đạt mục tiêu',
-  crumb: ['#/khoa-hoc', 'Khóa học'],
+  crumb: [A.url.courses(), 'Khóa học'],
   edit: () => '#/chon-lo-trinh',
   than: <TuVan M={new MayTuVan(ky)} />,
 }));

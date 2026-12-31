@@ -41,7 +41,7 @@ export function TuMentor({ e }: { e: Luot }) {
           ) : null}{' '}
           <a
             className="btn btn-sm b-o"
-            href={'#/luyen-tap/bai-mentor/' + encodeURIComponent(e.id + '-' + (h.at || 0))}
+            href={A.url.mentorHw(e.id + '-' + (h.at || 0))}
             {...(e.status === 'in' ? { target: '_blank', rel: 'noopener' } : {})}
           >
             {A.uiTx('hwGo')}

@@ -198,7 +198,7 @@ export class MayTuVan {
     A.examDateDoi();
     A.startAdopt(R.exam); /* vừa trả lời trình độ ở câu 3 thì không hỏi lại bắt đầu từ chặng nào */
     A.toast(A.goalLeftTx('done', { kythi: R.exam, muc: R.goal }), { day: 1 });
-    A.loc.hash = '#/khoa-hoc';
+    A.loc.hash = A.url.courses();
   }
   mua() {
     const R = this.tinh();

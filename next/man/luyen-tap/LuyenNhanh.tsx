@@ -434,7 +434,7 @@ function KetQua({ M }: { M: MayNhanh }) {
         </div>
         <div className="chips">
           {A.wbook && res.some((x) => x === false) ? <Html h={A.wbook.link('p', '')} /> : null}
-          <a className="btn b-o" href="#/luyen-tap">
+          <a className="btn b-o" href={A.url.practice()}>
             Về Luyện tập
           </a>
           <button className="btn b-r" data-act="again" onClick={M.lai}>
@@ -472,7 +472,7 @@ dangKy('drill', (kind0, maBai) => {
   return {
     title: daily ? 'Luyện nhanh 5 phút' : bai ? A.uiTx('hwTitle') + ': ' + A.QTYPES[kind].name : 'Luyện dạng ' + A.QTYPES[kind].name,
     edit: () => (daily ? '#/soan/luyen-tap' : '#/dang-cau-hoi'),
-    crumb: ['#/luyen-tap', 'Luyện tập'],
+    crumb: [A.url.practice(), 'Luyện tập'],
     than: <LuyenNhanh M={M} />,
   };
 });

@@ -102,7 +102,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
   return (
     <header className="l-top">
       <div className="l">
-        <a className="ib" href={'#/khoa-hoc/' + CID} aria-label={'Quay lại khóa ' + (A.courseName(M.khoa) || 'khóa học')}>
+        <a className="ib" href={A.url.course(CID)} aria-label={'Quay lại khóa ' + (A.courseName(M.khoa) || 'khóa học')}>
           <Icon ve="back" />
         </a>
         <h1>{`Bài ${S.no} - ${S.title}`}</h1>

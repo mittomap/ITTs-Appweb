@@ -19,7 +19,7 @@ function MotDangKy({ id }: { id: string }) {
       <div className="card empty">
         <Be mood="sad" s={80} />
         <h2>Không tìm thấy đăng ký này</h2>
-        <a className="btn b-r" href="#/dang-ky-thi">
+        <a className="btn b-r" href={A.url.examRegs()}>
           Về danh sách
         </a>
       </div>
@@ -75,7 +75,7 @@ function MotDangKy({ id }: { id: string }) {
     const ve0 = () => {
       A.toast(X('erDelOk'), 'ok');
       A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== id));
-      if (A.loc.hash === A.url.examReg(id)) di('#/dang-ky-thi');
+      if (A.loc.hash === A.url.examReg(id)) di(A.url.examRegs());
       else ve(); /* đã sang trang khác trong lúc chờ thì không kéo về */
     };
     if (!r.srv) return ve0();
@@ -182,6 +182,6 @@ function MotDangKy({ id }: { id: string }) {
 dangKy('examRegDetail', (id = '') => ({
   title: 'Đăng ký thi',
   edit: () => '#/ho-so-thi/' + encodeURIComponent(id),
-  crumb: ['#/dang-ky-thi', 'Đăng ký thi'],
+  crumb: [A.url.examRegs(), 'Đăng ký thi'],
   than: <MotDangKy id={id} />,
 }));

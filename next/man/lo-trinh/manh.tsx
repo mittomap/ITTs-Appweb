@@ -66,11 +66,11 @@ export function NhaTienTri() {
       <div className="po-wait col-span-full flex items-center gap-3 [border-top:1px_solid_var(--line)] pt-3.5 max-640:flex-wrap [&_p]:flex-1 [&_p]:m-0 [&_p]:text-15" data-tour-at="odds">
         <p>{o.wait ? A.uiTx('oddsNeed', { n: o.wait, dich: o.tg }) : A.uiTx('oddsLate', { n: o.tre })}</p>
         {o.wait ? (
-          <a className="btn btn-sm b-o" href="#/luyen-tap">
+          <a className="btn btn-sm b-o" href={A.url.practice()}>
             {A.uiTx('hzPrac')}
           </a>
         ) : oLoTrinh() ? null : (
-          <a className="btn btn-sm b-o" href="#/lo-trinh">
+          <a className="btn btn-sm b-o" href={A.url.plan()}>
             {A.uiTx('oddsLateGo')}
           </a>
         )}
@@ -139,7 +139,7 @@ export function HoiKetQuaThi() {
       </div>
       <div className="flex flex-wrap gap-2">
         {r === 'ok' ? (
-          <a className="btn b-r" href={A.url.goal ? A.url.goal(A.targetField().exam) : '#/khoa-hoc'}>
+          <a className="btn b-r" href={A.url.goal ? A.url.goal(A.targetField().exam) : A.url.courses()}>
             {A.uiTx('heroPickBtn')}
           </a>
         ) : r ? null : (
@@ -153,7 +153,7 @@ export function HoiKetQuaThi() {
           </>
         )}
         {oLoTrinh() ? null : (
-          <a className={'btn ' + (r === 'no' ? 'b-r' : r ? 'b-o' : 'b-link')} href={A.hien('lotrinh') ? '#/lo-trinh' : '#/ho-so/thong-tin'}>
+          <a className={'btn ' + (r === 'no' ? 'b-r' : r ? 'b-o' : 'b-link')} href={A.hien('lotrinh') ? A.url.plan() : '#/ho-so/thong-tin'}>
             {A.uiTx('plFixDate')}
           </a>
         )}
@@ -194,7 +194,7 @@ export function TheLoTrinh() {
               : 'App chia sẵn việc cần làm mỗi ngày cho đến hôm thi, gồm bài học, đề luyện cho kỹ năng còn yếu và thi thử. Nếu bạn lỡ một hôm, việc hôm đó được dời sang hôm sau.'}
           </p>
         </div>
-        <a className="btn b-r" href="#/lo-trinh">
+        <a className="btn b-r" href={A.url.plan()}>
           {(han ? A.uiTx('plAskBtn') : 'Lập lộ trình') + ' '}
           <Icon ve="next" s={16} />
         </a>
@@ -207,7 +207,7 @@ export function TheLoTrinh() {
     tre = L.chuaKip();
   return (
     <section className="card pad pl-home grid grid-cols-[auto_minmax(0,1fr)] gap-5.5 [align-items:start] max-640:grid-cols-[1fr]" data-tour-at="today">
-      <a className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none" href="#/lo-trinh" aria-label={`${days} ngày đến ngày thi${ky}, xem lộ trình`}>
+      <a className="pl-count flex flex-col items-center justify-center w-26 h-26 rounded-[50%] bg-acT text-acI no-underline text-center flex-none" href={A.url.plan()} aria-label={`${days} ngày đến ngày thi${ky}, xem lộ trình`}>
         <b>{days}</b>
         <small>
           {'ngày đến '}
@@ -221,7 +221,7 @@ export function TheLoTrinh() {
             <div className="eyebrow">{'Hôm nay · ' + L.ngan(L.parse(A.today()))}</div>
             <h3>{n === T.length ? 'Xong hết việc hôm nay rồi!' : `Việc hôm nay (${n}/${T.length})`}</h3>
           </div>
-          <a className="btn b-link" href="#/lo-trinh">
+          <a className="btn b-link" href={A.url.plan()}>
             Xem cả lộ trình ›
           </a>
         </div>
@@ -230,7 +230,7 @@ export function TheLoTrinh() {
             <Icon ve="bulb" s={14} />
             <span>
               {A.uiTx('plOver', { n: tre }) + ' '}
-              <a href="#/lo-trinh">{A.uiTx('oddsLateGo')}</a>
+              <a href={A.url.plan()}>{A.uiTx('oddsLateGo')}</a>
             </span>
           </p>
         ) : null}

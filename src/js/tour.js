@@ -76,15 +76,15 @@
   /* Trang có tour riêng. re: đường dẫn của trang. Tour Trang chủ là tour chính. */
   A.TOUR_PAGES = {
     home: { name: 'Trang chủ (tour chính)', re: /^#\/?$/, go: () => '#/' },
-    courses: { name: 'Danh sách khóa học', re: /^#\/khoa-hoc$/, go: () => '#/khoa-hoc' },
-    course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') },
-    mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/so-cau-sai' },
-    lesson: { name: 'Trong bài học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => '#/khoa-hoc/' + (A.MAIN_COURSE || 'vstep-b1ft') + '/buoi-1' },
-    practice: { name: 'Luyện tập', re: /^#\/luyen-tap(\/kho-de-[\w-]+)?$/, go: () => '#/luyen-tap' },
-    mock: { name: 'Thi thử', re: /^#\/thi-thu(\/kho-de-[\w-]+)?$/, go: () => '#/thi-thu' },
-    titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => '#/ho-so/danh-hieu' },
-    mentor: { name: 'Hỏi Mentor', re: /^#\/hoi-mentor$/, go: () => '#/hoi-mentor' },
-    progress: { name: 'Tiến độ', re: /^#\/tien-do$/, go: () => '#/tien-do' },
+    courses: { name: 'Danh sách khóa học', re: /^#\/khoa-hoc$/, go: () => A.url.courses() },
+    course: { name: 'Trang một khóa học', re: /^#\/khoa-hoc\/[\w-]+$/, go: () => A.url.course(A.MAIN_COURSE || 'vstep-b1ft') },
+    mistakes: { name: 'Sổ câu sai của khóa', re: /^#\/khoa-hoc\/[\w-]+\/so-cau-sai/, go: () => A.url.mistakes(A.MAIN_COURSE || 'vstep-b1ft') },
+    lesson: { name: 'Trong bài học', re: /^#\/khoa-hoc\/[\w-]+\/buoi-\d+/, go: () => A.url.buoi(A.MAIN_COURSE || 'vstep-b1ft', 1) },
+    practice: { name: 'Luyện tập', re: /^#\/luyen-tap(\/kho-de-[\w-]+)?$/, go: () => A.url.practice() },
+    mock: { name: 'Thi thử', re: /^#\/thi-thu(\/kho-de-[\w-]+)?$/, go: () => A.url.mocks() },
+    titles: { name: 'Danh hiệu (Hồ sơ)', re: /^#\/ho-so\/danh-hieu$/, go: () => A.url.titles() },
+    mentor: { name: 'Hỏi Mentor', re: /^#\/hoi-mentor$/, go: () => A.url.mentor() },
+    progress: { name: 'Tiến độ', re: /^#\/tien-do$/, go: () => A.url.progress() },
     /* Bản học thử: tour tự đi qua nhiều màn (mỗi bước mở đúng màn của nó, bảng THU_O), tự chạy khi vừa vào. re không khớp trang nào vì không gắn với một trang */
     thu: { name: 'Bản học thử: học viên đang học', re: /^$/, go: () => '#/hoc-thu' },
     thumoi: { name: 'Bản học thử: người vừa tạo tài khoản', re: /^$/, go: () => '#/hoc-thu' }
@@ -200,8 +200,8 @@
   const laThu = (pg) => pg === 'thu' || pg === 'thumoi';
   /* Chỗ chỉ nào nằm ở màn nào. Chỗ không có ở đây thì chỉ ở màn đang mở */
   const THU_O = { resume: 'nha', buddy: 'nha', today: 'nha', stats: 'nha', nav: 'nha', 'home-mentor': 'nha', cau: 'bai', 'lesson-prog': 'bai', 'ask-mentor': 'bai', 'ws-head': 'sai', 'ws-redo': 'sai', bieudo: 'tiendo', weak: 'tiendo', 'mq-status': 'mentor', 'mq-main': 'mentor', 'mq-rooms': 'mentor', 'mq-asks': 'mentor', goalplan: 'khoa', ctabs: 'khoa', 'kh-list': 'khoa', cindex: 'khoa', kho: 'luyen', mix: 'luyen', timer: 'luyen', 'mock-card': 'thi', modules: 'nha', 'mod-mua': 'module', ket: 'nha' };
-  const baiThu = () => { const S = A.store.get(), c = A.findCourse(S.course || '') || (A.COURSES || []).find((x) => x && A.pathOf('VSTEP').includes(x.id)), L = c ? A.sessionsOf(c.id) : [], s = L.find((x) => x.id === S.lastLesson) || L[0]; return s ? A.url.lesson(s.id) : '#/khoa-hoc'; };
-  const THU_DI = { nha: () => '#/', bai: baiThu, sai: () => '#/luyen-tap/so-cau-sai', tiendo: () => '#/tien-do', mentor: () => '#/hoi-mentor', khoa: () => '#/khoa-hoc', luyen: () => '#/luyen-tap', thi: () => '#/thi-thu', module: () => '#/module' };
+  const baiThu = () => { const S = A.store.get(), c = A.findCourse(S.course || '') || (A.COURSES || []).find((x) => x && A.pathOf('VSTEP').includes(x.id)), L = c ? A.sessionsOf(c.id) : [], s = L.find((x) => x.id === S.lastLesson) || L[0]; return s ? A.url.lesson(s.id) : A.url.courses(); };
+  const THU_DI = { nha: () => '#/', bai: baiThu, sai: () => A.url.practiceWrong(), tiendo: () => A.url.progress(), mentor: () => A.url.mentor(), khoa: () => A.url.courses(), luyen: () => A.url.practice(), thi: () => A.url.mocks(), module: () => A.url.more() };
   const thuGet = () => { try { return JSON.parse(sessionStorage.getItem(THU_K)) || null; } catch (e) { return null; } };
   const thuSet = (st, i) => { try { sessionStorage.setItem(THU_K, JSON.stringify({ st, i })); } catch (e) { /* bộ nhớ chặn: lần tải lại sau chạy từ đầu */ } dispatchEvent(new Event('thu-tour')); };
   let nha = null, root = null, hole = null, card = null, list = [], idx = 0, busy = false, raf = 0, ownNav = false, prevFocus = null, curPage = HOME, onlyNew = false, picking = false;

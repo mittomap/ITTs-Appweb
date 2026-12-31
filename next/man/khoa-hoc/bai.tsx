@@ -232,7 +232,7 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
     );
     const cls = `cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}${dang && !mo ? ' cho' : ''}`;
     return dang ? (
-      <a key={i} className={cls} href={`#/khoa-hoc/${c.id}/buoi-${x[0]}`}>
+      <a key={i} className={cls} href={A.url.buoi(c.id, x[0])}>
         {ruot}
       </a>
     ) : (

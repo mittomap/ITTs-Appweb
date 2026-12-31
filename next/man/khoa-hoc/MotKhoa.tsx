@@ -59,7 +59,7 @@ function DauDangHoc({ ex, c, bam }: { ex: string; c: KhoaHoc; bam: (c: KhoaHoc, 
         nx ? (
           <TiepBai c="course-go" s={nx} cls="b-r" co={18} />
         ) : cho ? (
-          <a className="btn b-r" href={'#/khoa-hoc/' + cho.id}>
+          <a className="btn b-r" href={A.url.course(cho.id)}>
             {t('sesSoonAltGo', cho)}
           </a>
         ) : null
@@ -582,7 +582,7 @@ dangKy('course', (id = '') => {
   const noi = { mo: c0.id };
   return {
     title: t('ckTitle', { kythi: c0.exam }),
-    crumb: ['#/khoa-hoc', khach() ? t('gNavFee') : 'Khóa học'],
+    crumb: [A.url.courses(), khach() ? t('gNavFee') : 'Khóa học'],
     edit: () => '#/soan/khoa-hoc/' + noi.mo,
     path: () => A.url.course(noi.mo),
     than: <MotKhoa id={id} theoKy={!!ky} c0={c0} noi={noi} />,
