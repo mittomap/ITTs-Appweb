@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 960c013bb524cb95 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu bd7821fb64b81887 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -668,7 +668,7 @@
         role: "region",
         "aria-label": chu("tryBarT", "Bản học thử"),
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "m-0 mr-auto min-w-0 leading-[1.35]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("p", { className: "m-0 mr-auto min-w-0 leading-[1.35] max-759:grow max-759:basis-[60%]", children: [
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("b", { className: "whitespace-nowrap", children: chu("tryBarT", "Bản học thử") }),
             /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "text-ink2 max-899:hidden", children: " · " + chu("tryBarS", "Dữ liệu của một học viên mẫu, bài bạn làm ở đây không được lưu.") })
           ] }),
@@ -2161,7 +2161,7 @@
           phu: duoi,
           nut,
           nay: nay0 || null,
-          link: H.mine || owns && !H.renew ? (x) => A.url.lesson(x.id) : void 0,
+          link: (x) => A.url.lesson(x.id),
           tien: owns
         }
       );

@@ -138,7 +138,7 @@ function ThanhHocThu() {
       role="region"
       aria-label={U('tryBarT', 'Bản học thử')}
     >
-      <p className="m-0 mr-auto min-w-0 leading-[1.35]">
+      <p className="m-0 mr-auto min-w-0 leading-[1.35] max-759:grow max-759:basis-[60%]">
         <b className="whitespace-nowrap">{U('tryBarT', 'Bản học thử')}</b>
         <span className="text-ink2 max-899:hidden">{' · ' + U('tryBarS', 'Dữ liệu của một học viên mẫu, bài bạn làm ở đây không được lưu.')}</span>
       </p>

@@ -261,7 +261,7 @@ function TienDo() {
           </>
         }
         phu={nx ? A.uiTx('hzNextIs', { n: nx.no, ten: nx.title }) : null}
-        giua={<DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} anChu khoa={quyen !== 'on'} />}
+        giua={<DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} anChu />}
         nut={
           nx || quyen === 'exp' || chuoi > 0 ? (
             <>

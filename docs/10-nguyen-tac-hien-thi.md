@@ -842,7 +842,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 
 - **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
-- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột. Trang từng khóa thì nút này viền trắng, đứng cạnh nút đỏ Chọn lộ trình, và ô chặng, ô tốc độ đang chọn nền hồng nhạt, đều theo ảnh mẫu anh gửi 31/12/2026 (mục 91).
+- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột. Trang từng khóa thì nút này viền trắng, đứng cạnh nút đỏ Chọn lộ trình, và ô chặng, ô tốc độ đang chọn nền hồng nhạt, đều theo ảnh mẫu anh gửi 31/12/2026 (mục 92).
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
@@ -1030,7 +1030,16 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đáp án lặp lại (xếp từ vào nhóm) thì chấm xong không đọc: "food, food, food..." không giúp gì.
 - Kiểm: `scripts/dung-tieng-test.js`.
 
-## 91. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")
+## 91. Bấm vào đâu thì cả màn mở ra phải đứng ở đó (31/12/2026, Team academic bấm Bài 27 trên con đường: "bấm vào chưa ra đúng bài")
+
+- Địa chỉ đúng chưa đủ. Cột danh sách, mục lục, thanh số câu của màn mới phải cuộn sẵn tới mục vừa bấm và tô nó; người dùng nhìn danh sách trước, thấy Bài 1 thì nghĩ là mở nhầm.
+- Màn học: tên bài đang mở nằm ngay dưới tên chặng, các phần xổ sẵn. Phần đang học nằm sâu thì cuộn tới phần đó, tên bài vẫn dính ở trên. Áp cho đổi bài, đổi phần, Back, tải lại; điện thoại thì lúc mở mục lục, đóng thì về lại chỗ câu hỏi.
+- Chỉ cuộn đúng lúc đổi bài, đổi phần. Người học đang tự cuộn cột bài thì không giật lại, không làm nhảy phần câu hỏi.
+- Ô bài chưa mở được cũng dẫn tới đúng bài đó, màn khóa nói vì sao; không để ô bấm vào không có gì xảy ra, không đưa sang bài khác.
+- Khung thông tin khi rê, chạm đặt ở phía che ít ô bài khác nhất. Nút trong khung phải bấm được bằng ngón tay (khung không tự đóng trước khi nút nhận lần chạm).
+- Kiểm: `scripts/dung-bai-test.js` bấm thật từng ô, so bài ghi trên ô với tên trang và bài ở cột trái.
+
+## 92. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")
 
 - **Lựa chọn nhiều cấp thì mỗi cấp một hàng nút ngang**, cấp to ở trên: chặng, rồi tốc độ. Không xếp chồng ba khối dài để người học cuộn tìm. Mọi chặng luôn thấy đủ trong một màn.
 - **Bấm nút nào thì hàng nút đứng yên**, chỉ phần dưới và danh sách bài đổi. Dòng mô tả phía trên hàng nút phải giữ sẵn chỗ hai dòng.

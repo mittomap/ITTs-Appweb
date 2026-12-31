@@ -2001,7 +2001,8 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - **Nhãn trên bài đang đứng:** Đang học, Bài tiếp theo (chưa làm câu nào), Đang dừng (hết hạn), Học thử (chưa mua).
 - **Đổi bé** ở Hồ sơ, mục Bạn đồng hành. Chữ sửa ở admin › Chữ trên app (`thc*`).
 - **Vá kèm:** học hết chặng cuối thì app từng mời học lại chính chặng đó ở tốc độ khác từ Bài 1; nay chuyển sang kỳ thi còn lại, hết cả thì mời thi thử (`A.myCourse`). Nút phụ không còn mời bài cuối của kỳ thi đã học xong.
-- **Kiểm:** `node scripts/the-chang-test.js` (11 tình trạng, 4 cỡ màn), smoke-test tự gọi.
+- **Bấm ô nào mở đúng bài đó (31/12/2026):** cột bài ở màn học tự cuộn tới bài, phần đang mở (`dungBai` ở `next/man/bai-hoc/MucLuc.tsx`), trước đó luôn đứng ở Bài 1. Điện thoại: nút Mở bài học trong khung thông tin từng bấm không ăn trên Android, đã sửa ở `duong-buoi.js`. Người hết hạn, chưa mua bấm ô bài thì ra màn khóa của đúng bài đó, nói vì sao (trước đây bấm không có gì). Luật: docs/10 mục 91.
+- **Kiểm:** `node scripts/the-chang-test.js` (11 tình trạng, 4 cỡ màn), `node scripts/dung-bai-test.js` (18 chương trình, bấm từng ô, máy tính và điện thoại), smoke-test tự gọi.
 
 ## Nút Hướng dẫn, nút Liên hệ trên thanh trên cùng (31/12/2026, Team academic)
 

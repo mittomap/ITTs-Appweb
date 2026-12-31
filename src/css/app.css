@@ -3984,6 +3984,8 @@ html:has(.gl-odds) .tutor-bubble,html:has(.gl-res) .tutor-bubble,html:has(.gx-re
 .stg-b .l-tx{gap:2px}.stg-b .ses-h .pring{width:36px;height:36px;font-size:11px}.stg-b .ses-h .pring>span{width:28px;height:28px}
 .stg-b .parts{margin-left:26px}
 .stg-l>*{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 16px 8px 12px;border:0;border-radius:10px 0 0 10px;background:none;color:var(--ink);font:inherit;font-size:14.5px;text-align:left;text-decoration:none;cursor:pointer}
+/* tên bài đang mở dính dưới tên chặng: cuộn tới phần cuối vẫn biết đang ở bài nào (--chang: MucLuc.tsx đo) */
+.stg-b .ses.here{overflow:clip}.stg-b .ses.here>.ses-h{position:sticky;top:var(--chang,72px);z-index:1}
 @media (max-width:860px){.stg.mo>.stg-h{position:static}}
 /* máy nhỏ: nhãn xuống dưới tên chặng, tên chặng không rớt dòng */
 /* Ba ô tốc độ dưới mỗi chặng (anh chốt 24/12/2026, docs/10 mục 59): ô đang học nền cam nhạt, ô có bài nền trắng viền mảnh, ô đang soạn nền xám phẳng không bấm. Cũng dùng ở màn chọn chặng, tốc độ và cột bài */
@@ -4426,7 +4428,7 @@ html[data-phong] *{word-spacing:0}
 @media (max-width:899px){.topbar:not(.g-top){padding-block:10px}}
 @media (max-width:759px){.topbar.g-top.g-top{padding-block:6px}}
 
-/* ---------- Trang từng khóa, bố cục theo mẫu anh gửi 31/12/2026 (next/man/khoa-hoc/MotKhoa.tsx, bai.tsx; docs/10 mục 91) ---------- */
+/* ---------- Trang từng khóa, bố cục theo mẫu anh gửi 31/12/2026 (next/man/khoa-hoc/MotKhoa.tsx, bai.tsx; docs/10 mục 92) ---------- */
 .ck-hero{background:linear-gradient(105deg,color-mix(in srgb,var(--ac) 6%,var(--card)),color-mix(in srgb,var(--ac) 14%,var(--card)))}
 .ck-the{box-shadow:0 8px 24px color-mix(in srgb,var(--ac) 10%,transparent)}
 .ck-the .bar i{background:var(--grn)}

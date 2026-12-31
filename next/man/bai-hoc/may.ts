@@ -992,10 +992,13 @@ export class MayBaiHoc extends May {
         A.loc.hash = A.url.lesson(s.id);
       });
   }
+  private yMucLuc = 0;
+  /* Mở: MucLuc.tsx tự cuộn tới bài đang học. Đóng: về lại đúng chỗ đang xem trước khi mở */
   batMucLuc = () => {
     this.moMucLuc = !this.moMucLuc;
+    if (this.moMucLuc) this.yMucLuc = scrollY;
     this.veBai();
-    if (this.moMucLuc && laDienThoai()) scrollTo(0, 0);
+    if (!this.moMucLuc) requestAnimationFrame(() => scrollTo(0, this.yMucLuc));
   };
   batDaySo = () => {
     this.moSo = !this.moSo;
