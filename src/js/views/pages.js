@@ -359,6 +359,6 @@
   const motTocDo = (c) => { const v0 = A.startOf ? A.startOf(c.exam) : '', v = (A.startThay && A.startThay(v0)) || v0, g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : (A.startThay && A.startThay(g.id)) /* chặng gốc chưa có bài: mục của tốc độ đang học được */ || cungNhip(g) || (A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id); return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
   const kyTD = () => { const K = A.xepKy(A.examList()), hang = (c) => (A.pathOf(c.exam) || []).indexOf(c.altOf || c.id); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam) || hang(a) - hang(b)); }; /* kỳ thi còn hạn trước, trong kỳ thi thì từ chặng thấp lên */
   /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
-  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js) */
-  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: () => A.TIEN_DO_MAU };
+  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js); bản Học thử tính từ dữ liệu của học viên mẫu (hoc-thu-mau.js) */
+  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: (cid) => (A.auth && A.auth.trial && A.hocThuBieuDo ? A.hocThuBieuDo(cid) : A.TIEN_DO_MAU) };
 })(window.App);

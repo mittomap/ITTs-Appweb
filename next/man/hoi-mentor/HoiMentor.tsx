@@ -230,6 +230,7 @@ function HoiMentor() {
               </button>
             </div>
           ) : null}
+          {A.auth?.trial ? <p className="m-0 rounded-12 bg-soft2 px-4 py-3 text-14 text-ink2">{A.uiTx('tryMqMau', {})}</p> : null}
           {phongSau ? [the, khoiPhong] : [khoiPhong, the]}
           <LichSu m={m} d={d} loc={loc} doiLoc={(k, nut) => giuCho(nut, () => datLoc(k))} />
           <CachDung />

@@ -48,14 +48,18 @@ function DeKhoa({ ky, dang, ve }: { ky: string; dang: boolean; ve: string }) {
     <div className="card empty les-lock">
       <Be mood="think" s={88} />
       <h2>
-        {het
+        {A.auth!.trial
+          ? t('tryDeT', 'Đề này chưa mở trong bản học thử')
+          : het
           ? t('testLockExpT', 'Khóa {ky} của bạn đã hết hạn')
           : dang
             ? t('testLockQ', 'Dạng câu này nằm trong các đề của khóa {ky}')
             : t('testLockT', 'Đề này mở khi bạn có khóa {ky} còn hạn')}
       </h2>
       <p className="muted">
-        {het
+        {A.auth!.trial
+          ? t('tryDeX', 'Bạn chọn đề không có ổ khóa nhé.')
+          : het
           ? t('testLockExpX', 'Bài đã làm vẫn được giữ. Bạn gia hạn khóa để làm tiếp nhé.')
           : thu.p || thu.m
             ? t('testLockX', 'Bạn đang dùng thử vài đề {ky}. Các đề còn lại nằm trong khóa học.')

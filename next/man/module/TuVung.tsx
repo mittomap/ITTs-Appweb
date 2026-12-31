@@ -3,6 +3,7 @@ import { A, chu, type Topic } from '../nen/app';
 import { AnhKho, Icon, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useLuoi } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Bộ sưu tập từ vựng: lưới topic và bảng từ của một topic. Sổ tay của tôi: store.notebook[từ] = id topic */
 const so = () => {
@@ -228,6 +229,8 @@ function MotTopic({ t }: { t: Topic }) {
 }
 
 dangKy('vocab', (id) => {
+  const khoa = khoaModule('vocab');
+  if (khoa) return khoa;
   const t = id ? A.vtopic(id) : undefined;
   if (id && !t) return null;
   return t

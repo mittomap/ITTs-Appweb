@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu d98f5dd0a2577495 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 387e10c1cec12a92 */
 *,
 ::before,
 ::after {
@@ -363,6 +363,9 @@
 .ml-2 {
   margin-left: calc(4px * 2);
 }
+.ml-2\.5 {
+  margin-left: calc(4px * 2.5);
+}
 .ml-4 {
   margin-left: calc(4px * 4);
 }
@@ -415,6 +418,10 @@
 .size-13 {
   width: calc(4px * 13);
   height: calc(4px * 13);
+}
+.size-14 {
+  width: calc(4px * 14);
+  height: calc(4px * 14);
 }
 .h-0 {
   height: 0px;
@@ -758,6 +765,9 @@
 .max-w-\[620px\] {
   max-width: 620px;
 }
+.max-w-\[640px\] {
+  max-width: 640px;
+}
 .max-w-\[700px\] {
   max-width: 700px;
 }
@@ -940,6 +950,9 @@
 }
 .grid-cols-\[auto_minmax\(0\,1fr\)\] {
   grid-template-columns: auto minmax(0, 1fr);
+}
+.grid-cols-\[minmax\(0\,\.8fr\)_minmax\(0\,1\.2fr\)\] {
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
 }
 .grid-cols-\[minmax\(0\,\.95fr\)_minmax\(0\,1\.05fr\)\] {
   grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
@@ -1440,12 +1453,6 @@
 .bg-\[color-mix\(in_srgb\,var\(--mc\)_14\%\,var\(--card\)\)\] {
     background-color: color-mix(in srgb, var(--mc) 14%, var(--card));
 }
-.bg-\[color\:var\(--bac\,\#C2410C\)\] {
-  background-color: var(--bac,#C2410C);
-}
-.bg-\[color\:var\(--bac\,\#D0182F\)\] {
-  background-color: var(--bac,#D0182F);
-}
 .bg-\[color\:var\(--bfw\)\] {
   background-color: var(--bfw);
 }
@@ -1469,6 +1476,9 @@
 }
 .bg-\[color\:var\(--pb\)\] {
   background-color: var(--pb);
+}
+.bg-\[color\:var\(--soft\)\] {
+  background-color: var(--soft);
 }
 .bg-\[color\:var\(--thB\)\] {
   background-color: var(--thB);
@@ -1903,6 +1913,9 @@
 }
 .text-22 {
   font-size: 22px;
+}
+.text-24 {
+  font-size: 24px;
 }
 .text-28 {
   font-size: 28px;
@@ -2847,9 +2860,23 @@
     border-top: 1px solid var(--line);
   }
 }
+@media (max-width: 899px) {
+  .max-899\:hidden {
+    display: none;
+  }
+}
 @media (max-width: 860px) {
   .max-860\:static {
     position: static;
+  }
+  .max-860\:sticky {
+    position: sticky;
+  }
+  .max-860\:top-\[var\(--rl-top\,65px\)\] {
+    top: var(--rl-top,65px);
+  }
+  .max-860\:z-2 {
+    z-index: 2;
   }
   .max-860\:order-3 {
     order: 3;
@@ -2903,6 +2930,9 @@
   }
   .max-860\:gap-3 {
     gap: calc(4px * 3);
+  }
+  .max-860\:overflow-visible {
+    overflow: visible;
   }
   .max-860\:rounded-12 {
     border-radius: 12px;
@@ -3004,6 +3034,9 @@
   .max-759\:z-10 {
     z-index: 10;
   }
+  .max-759\:order-3 {
+    order: 3;
+  }
   .max-759\:col-span-full {
     grid-column: 1 / -1;
   }
@@ -3049,8 +3082,17 @@
   .max-759\:flex-\[1_0_100\%\] {
     flex: 1 0 100%;
   }
-  .max-759\:\[scrollbar-width\:none\] {
-    scrollbar-width: none;
+  .max-759\:shrink {
+    flex-shrink: 1;
+  }
+  .max-759\:grow {
+    flex-grow: 1;
+  }
+  .max-759\:basis-\[60\%\] {
+    flex-basis: 60%;
+  }
+  .max-759\:basis-\[calc\(50\%-3px\)\] {
+    flex-basis: calc(50% - 3px);
   }
   .max-759\:grid-cols-1 {
     grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -3060,6 +3102,9 @@
   }
   .max-759\:grid-cols-\[auto_1fr\] {
     grid-template-columns: auto 1fr;
+  }
+  .max-759\:grid-cols-\[minmax\(0\,1fr\)\] {
+    grid-template-columns: minmax(0, 1fr);
   }
   .max-759\:grid-cols-\[minmax\(0\,1fr\)_188px\] {
     grid-template-columns: minmax(0, 1fr) 188px;
@@ -3076,8 +3121,8 @@
   .max-759\:flex-col {
     flex-direction: column;
   }
-  .max-759\:flex-nowrap {
-    flex-wrap: nowrap;
+  .max-759\:flex-wrap {
+    flex-wrap: wrap;
   }
   .max-759\:items-start {
     align-items: flex-start;
@@ -3097,17 +3142,14 @@
   .max-759\:gap-3\.5 {
     gap: calc(4px * 3.5);
   }
-  .max-759\:gap-4\.5 {
-    gap: calc(4px * 4.5);
+  .max-759\:gap-5 {
+    gap: calc(4px * 5);
   }
   .max-759\:gap-x-3\.5 {
     column-gap: calc(4px * 3.5);
   }
   .max-759\:gap-y-4 {
     row-gap: calc(4px * 4);
-  }
-  .max-759\:overflow-x-auto {
-    overflow-x: auto;
   }
   .max-759\:rounded-16 {
     border-radius: 16px;
@@ -3127,6 +3169,9 @@
   .max-759\:p-4\.5 {
     padding: calc(4px * 4.5);
   }
+  .max-759\:px-1 {
+    padding-inline: 4px;
+  }
   .max-759\:px-1\.5 {
     padding-inline: calc(4px * 1.5);
   }
@@ -3138,9 +3183,6 @@
   }
   .max-759\:px-6 {
     padding-inline: calc(4px * 6);
-  }
-  .max-759\:py-2 {
-    padding-block: calc(4px * 2);
   }
   .max-759\:py-3\.5 {
     padding-block: calc(4px * 3.5);
@@ -4392,9 +4434,6 @@
 .\[\&_p\]\:flex-\[1_1_200px\] p {
   flex: 1 1 200px;
 }
-.\[\&_p\]\:flex-\[1_1_260px\] p {
-  flex: 1 1 260px;
-}
 .\[\&_p\]\:gap-1\.25 p {
   gap: calc(4px * 1.25);
 }
@@ -4460,11 +4499,6 @@
   }
   .min-760\:\[\&_p\]\:flex-\[0_1_auto\] p {
     flex: 0 1 auto;
-  }
-}
-@media (max-width: 759px) {
-  .max-759\:\[\&_p\]\:flex-\[1_1_auto\] p {
-    flex: 1 1 auto;
   }
 }
 @media (max-width: 640px) {
