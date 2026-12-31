@@ -509,18 +509,18 @@ create table referral_codes (
   UNIQUE (code)
 );
 
--- Lượt nhập mã giới thiệu. Mỗi lượt nhập mã một dòng, nối mã với đơn 0 đồng tạo ra từ lượt đó. Tên, số điện thoại đọc ở đơn. Trung tâm rút lại lần cấp chưa tới máy thì đơn xóa, dòng này xóa theo, mã có lại lượt.
+-- Lượt nhập mã giới thiệu. Tài khoản nào đã nhập mã nào, mỗi tài khoản một dòng cho mỗi mã. Tên, số điện thoại đọc ở tài khoản. Trung tâm rút lại gói chưa tới máy thì dòng này xóa, mã có lại lượt.
 create table referral_code_uses (
   id               uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
   referral_code_id uuid not null,                           -- FK. Mã được nhập
-  order_id         uuid not null,                           -- FK. Đơn 0 đồng tạo ra từ lượt này. Một đơn chỉ thuộc một lượt
+  account_id       uuid not null,                           -- FK. Tài khoản đã nhập mã. Một tài khoản không nhập một mã hai lần
   created_at       timestamptz not null default now(),      -- Lúc nhập mã
-  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
   FOREIGN KEY (referral_code_id) REFERENCES referral_codes(id) ON DELETE RESTRICT,
   PRIMARY KEY (id),
-  UNIQUE (order_id)
+  UNIQUE (referral_code_id, account_id)
 );
-create index referral_code_uses_code_idx on referral_code_uses (referral_code_id);
+create index referral_code_uses_account_idx on referral_code_uses (account_id);
 
 -- ==================== Đăng ký thi và bài nộp ====================
 -- Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp
