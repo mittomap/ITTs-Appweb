@@ -97,12 +97,13 @@ function NutSo({ M }: { M: MayBaiHoc }) {
 }
 export function ThanhTren({ M }: { M: MayBaiHoc }) {
   const { S, L, NP, CID } = M,
+    ra = A.loiRaBai(CID, A.courseName(M.khoa)),
     st = A.sessionStats(S) /* cùng một số với thẻ buổi ở trang Khóa học, Trang chủ */,
     loai = M.cuoiBai ? '' : [A.partType(M.phan), M.phan.them ? A.uiTx('lsThem') : M.phan.truoc ? A.uiTx('lsTruoc') : ''].filter(Boolean).join(' · ');
   return (
     <header className="l-top">
       <div className="l">
-        <a className="ib" href={A.url.course(CID)} aria-label={'Quay lại khóa ' + (A.courseName(M.khoa) || 'khóa học')}>
+        <a className="ib" href={ra.href} aria-label={ra.ten}>
           <Icon ve="back" />
         </a>
         <h1>{`Bài ${S.no} - ${S.title}`}</h1>

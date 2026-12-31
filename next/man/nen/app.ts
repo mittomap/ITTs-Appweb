@@ -1162,6 +1162,7 @@ export interface AppCu {
   goalLeft(R: KetQua): (HetHan & { conNgay: number; canNgay: number }) | null;
   morph(el: Element, html: string): void;
   syncPath(): void;
+  loiRaBai(cid: string, ten?: string): { href: string; ten: string };
   _ctabQuiet?: boolean;
   _veDau?: number;
   /* Giá, gói */

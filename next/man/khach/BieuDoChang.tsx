@@ -55,7 +55,8 @@ const gon = (h: number) => A.goalHm(h).replace(/(giờ \d+) phút$/, '$1');
 const nua = (n: number) => String(Math.round(n * 2) / 2).replace('.', ',');
 
 export type TheChang = { ruot: ReactNode; chan: ReactNode; href?: string };
-export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string[]; the: (c: KhoaHoc) => TheChang }) {
+/* mo: tốc độ mở sẵn trên điện thoại */
+export function BieuDoChang({ duong, hop, the, mo = '' }: { duong: KhoaHoc[]; hop: string[]; the: (c: KhoaHoc) => TheChang; mo?: string }) {
   const goc = (c: KhoaHoc) => c.altOf || c.id,
     hpd = +(A.goalState!.get().hpd || 0) || 1.5,
     chang = duong.map(goc).filter((id, i, L) => L.indexOf(id) === i),
@@ -69,7 +70,7 @@ export function BieuDoChang({ duong, hop, the }: { duong: KhoaHoc[]; hop: string
       return { sp, ten: sp ? ten(sp) : '', L, bai, moi: gioHoc && bai ? gioHoc / bai : 0, gio: Math.max(hpd, L[0] ? A.phutItNhat(L[0]) / 60 : 0) };
     }),
     trong = hang.find((h) => h.L.some((c) => hop.includes(c.id))),
-    [chon, datChon] = useState(''),
+    [chon, datChon] = useState(mo),
     dang = hang.some((h) => h.sp === chon) ? chon : (trong || hang[0]!).sp,
     lau = (h: (typeof hang)[number], c: KhoaHoc) => A.lauTx(A.goalLegWeeks(c.id, h.gio), 'con'),
     cot = kieu({ gridTemplateColumns: `repeat(${chang.length},minmax(0,1fr))` }),

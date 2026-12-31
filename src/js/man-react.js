@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3e254b843633fdf1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 58a625b078114bb8 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3748,15 +3748,15 @@
   function ChiTietChang({ c }) {
     const I = A.COURSE_INFO[c.id];
     if (!I) return null;
-    const Muc2 = ({ ten, children }) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
+    const Muc3 = ({ ten, children }) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { className: "cd-h", children: ten }),
       children
     ] });
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("section", { className: "ck-ct card grid grid-cols-2 gap-x-8 gap-y-6 p-5 max-760:grid-cols-[minmax(0,1fr)] max-640:p-3.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc2, { ten: "Chặng này dành cho ai", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: I.who }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc2, { ten: t7("ckBook"), children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: I.books }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc2, { ten: "Trọng tâm đào tạo", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-15 text-ink2", children: (I.focus || []).map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("li", { children: f }, i)) }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc2, { ten: "Học xong, bạn có thể", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "cd-ul m-0 p-0 flex flex-col gap-1.5 text-15 text-ink2 [list-style:none] [&_li]:flex [&_li]:gap-2 [&_li]:items-start [&_svg]:flex-none [&_svg]:mt-1 [&_svg]:text-grn", children: (I.can || []).map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc3, { ten: "Chặng này dành cho ai", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: I.who }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc3, { ten: t7("ckBook"), children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { children: I.books }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc3, { ten: "Trọng tâm đào tạo", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-15 text-ink2", children: (I.focus || []).map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("li", { children: f }, i)) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Muc3, { ten: "Học xong, bạn có thể", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("ul", { className: "cd-ul m-0 p-0 flex flex-col gap-1.5 text-15 text-ink2 [list-style:none] [&_li]:flex [&_li]:gap-2 [&_li]:items-start [&_svg]:flex-none [&_svg]:mt-1 [&_svg]:text-grn", children: (I.can || []).map((f, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("li", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { ve: "check", s: 16 }),
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: f })
       ] }, i)) }) }),
@@ -5261,11 +5261,11 @@
   var Huong = () => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("svg", { className: "ml-auto flex-none max-1099:hidden", width: "44", height: "18", viewBox: "0 0 44 18", fill: "none", stroke: "var(--ld)", strokeWidth: "4", "aria-hidden": "true", children: [0.25, 0.5, 0.8].map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime26.jsx)("path", { opacity: o, d: `M${4 + i * 13} 2l7 7-7 7` }, o)) });
   var gon3 = (h) => A.goalHm(h).replace(/(giờ \d+) phút$/, "$1");
   var nua = (n) => String(Math.round(n * 2) / 2).replace(".", ",");
-  function BieuDoChang({ duong, hop, the }) {
+  function BieuDoChang({ duong, hop, the, mo = "" }) {
     const goc3 = (c) => c.altOf || c.id, hpd = +(A.goalState.get().hpd || 0) || 1.5, chang2 = duong.map(goc3).filter((id, i, L4) => L4.indexOf(id) === i), ten = (sp) => ((G().paceOptions || []).find((x) => x[0] === sp) || [sp, sp])[1], nhieu = duong.some((c) => A.COURSES.some((x) => x.altOf === goc3(c))), hang = (nhieu ? duong.map((c) => A.speedOf(c)).filter((s, i, L4) => L4.indexOf(s) === i) : [""]).map((sp) => {
       const L4 = nhieu ? duong.filter((c) => A.speedOf(c) === sp) : duong, bai = L4.reduce((t9, c) => t9 + (+c.sessions || 0), 0), gioHoc = L4.reduce((t9, c) => t9 + (+(c.hours || 0) || 0), 0);
       return { sp, ten: sp ? ten(sp) : "", L: L4, bai, moi: gioHoc && bai ? gioHoc / bai : 0, gio: Math.max(hpd, L4[0] ? A.phutItNhat(L4[0]) / 60 : 0) };
-    }), trong = hang.find((h) => h.L.some((c) => hop.includes(c.id))), [chon2, datChon] = (0, import_react20.useState)(""), dang = hang.some((h) => h.sp === chon2) ? chon2 : (trong || hang[0]).sp, lau = (h, c) => A.lauTx(A.goalLegWeeks(c.id, h.gio), "con"), cot = kieu2({ gridTemplateColumns: `repeat(${chang2.length},minmax(0,1fr))` }), moc = chang2.map((id) => {
+    }), trong = hang.find((h) => h.L.some((c) => hop.includes(c.id))), [chon2, datChon] = (0, import_react20.useState)(mo), dang = hang.some((h) => h.sp === chon2) ? chon2 : (trong || hang[0]).sp, lau = (h, c) => A.lauTx(A.goalLegWeeks(c.id, h.gio), "con"), cot = kieu2({ gridTemplateColumns: `repeat(${chang2.length},minmax(0,1fr))` }), moc = chang2.map((id) => {
       const c = A.findCourse(id) || duong.find((x) => goc3(x) === id);
       return (A.stageRange(c) || K().chang(c.id)).split("→").map((s) => s.trim());
     }), cungGio = hang.every((h) => h.gio === hang[0].gio), tong = (h) => [
@@ -5816,44 +5816,148 @@
   }
   dangKy("guestFee", () => ({ title: U("gfFeeT", "Học phí"), edit: () => "#/chu-giao-dien", than: /* @__PURE__ */ (0, import_jsx_runtime31.jsx)(HocPhi, {}) }));
 
-  // man/mua/LienHe.tsx
+  // man/khach/ChangKhach.tsx
+  var import_react26 = __toESM(require_react());
   var import_jsx_runtime32 = __toESM(require_jsx_runtime());
+  var Muc2 = ({ nhan, chinh, phu }) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "flex flex-col gap-0.5 min-w-0", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { className: "text-14 text-ink2", children: nhan }),
+    /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "text-17 leading-[1.35]", children: chinh }),
+    phu ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { className: "text-14 leading-[1.45] text-ink2", children: phu }) : null
+  ] });
+  function tenBai(c) {
+    const S = A.sessionsOf(c.id), L4 = A.SYLLABUS[c.id] || [];
+    if (!L4.length) return S.map((s) => ({ no: String(s.no), ten: s.title || "" }));
+    return L4.map((x) => {
+      const s = S.find((y) => String(y.no) === String(x[0]));
+      return { no: String(x[0]), ten: s && s.title || x[1] };
+    });
+  }
+  function ChangKhach({ c0, noi }) {
+    useDuLieu();
+    const giu = useGiuCho(), [id, datId] = (0, import_react26.useState)(c0.id), [du, datDu] = (0, import_react26.useState)(false), c = A.findCourse(id) || c0, ex = c.exam, I = A.COURSE_INFO[c.id] || {}, tuVan = A.goalState.on(), TD = A.tocDoCua(A.gocChang(c), c.id).filter((x) => x.c), hpd = Math.max(+(A.goalState.get().hpd || 0) || 1.5, A.phutItNhat(c) / 60), B = tenBai(c), hien = du || B.length <= 8 ? B : B.slice(0, 6), duong = A.pathOf(ex).map((x) => A.findCourse(x)).filter(Boolean);
+    const goc3 = A.gocChang(c).id, dau = (duong.find((x) => x.id === c.id) || duong.find((x) => A.gocChang(x).id === goc3) || c).id, tenTd = (TD.find((x) => x.c.id === c.id) || { ten: "" }).ten;
+    const doi2 = (moi, nut) => {
+      noi.mo = moi;
+      giu(nut, () => {
+        datId(moi);
+        datDu(false);
+      });
+      A.syncPath();
+    };
+    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("section", { className: "gx-paper gx-bleed gx-fhero", "data-changkhach": c.id, children: /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "gx-in", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("a", { className: "inline-flex items-center gap-1.5 min-h-11 text-15 font-semibold text-ink2 no-underline", href: A.url.courses(), onClick: () => A.setGuestExam(ex), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Icon, { ve: "back", s: 16 }),
+          U("ckhVe", "Học phí {kythi}", { kythi: ex })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "grid grid-cols-[minmax(0,1.2fr)_minmax(0,.8fr)] gap-4.5 [align-items:start] max-900:grid-cols-[1fr]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "flex flex-col gap-4", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h1", { className: "gx-h1 text-[length:clamp(26px,3vw,38px)] leading-[1.15] tracking-[-.022em] m-0", children: U("ckhH", "{kythi}, chặng {ten}", { kythi: ex, ten: A.stageRange(c) || K().chang(c.id) }) }),
+            I.who ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "text-16 leading-[1.55] text-ink2 max-w-[600px] m-0", children: I.who }) : null,
+            TD.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "flex flex-col gap-2", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "text-15", children: U("ckhTd", "Tốc độ học") }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "sh-seg self-start max-640:self-stretch", role: "radiogroup", "aria-label": U("ckhTd", "Tốc độ học"), children: TD.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", role: "radio", "data-ckhtd": x.sp, "aria-checked": x.c.id === c.id, className: "max-640:flex-1", onClick: (e2) => doi2(x.c.id, e2.currentTarget), children: x.ten }, x.sp)) })
+            ] }) : null,
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "grid grid-cols-2 gap-x-6 gap-y-3 max-w-[600px]", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Muc2, { nhan: U("ckhBai", "Số bài"), chinh: U("bdBai", "{n} bài", { n: c.sessions }) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+                Muc2,
+                {
+                  nhan: U("ckhLau", "Thời gian"),
+                  chinh: U("ckhLauV", "Khoảng {lau}", { lau: A.lauTx(A.goalLegWeeks(c.id, hpd), "con") }),
+                  phu: U("bdHoc", "học {gio} mỗi ngày", { gio: A.goalHm(hpd) })
+                }
+              )
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "flex flex-wrap items-center gap-2.5", children: tuVan ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { className: "btn b-r gx-solid", href: "#/tu-van", children: U("gNavFind", "Tư vấn lộ trình") }) : null })
+          ] }),
+          (I.can || []).length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "gx-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { className: "text-17 font-bold m-0 mb-2.5", children: U("ckhCan", "Học xong, bạn có thể") }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("ul", { className: "m-0 p-0 list-none flex flex-col gap-2 text-15 leading-[1.5]", children: I.can.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("li", { className: "flex gap-2 items-start [&_svg]:flex-none [&_svg]:mt-1 [&_svg]:text-grn", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Icon, { ve: "check", s: 16 }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: x })
+            ] }, x)) })
+          ] }) : null
+        ] })
+      ] }) }),
+      B.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "gx-sec", "aria-labelledby": "ckh-bai", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "ckh-bai", className: "gx-h2", children: U("ckhBaiT", "{n} bài trong chặng", { n: c.sessions }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("ol", { className: "m-0 p-0 list-none grid grid-cols-2 gap-x-8 max-759:grid-cols-[1fr]", children: hien.map((b) => {
+          return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("li", { className: "flex items-center gap-3 min-h-13 py-2.5 [border-bottom:1px_solid_var(--line)]", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "flex-none w-13 text-14 text-ink2", children: U("ckhBaiN", "Bài {n}", { n: b.no }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "flex-1 min-w-0 text-15 leading-[1.4] font-semibold", children: b.ten })
+          ] }, b.no);
+        }) }),
+        B.length > hien.length || du ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", className: "btn b-o self-start max-640:self-stretch", "data-ckhdu": "", onClick: (e2) => giu(e2.currentTarget, () => datDu(!du)), children: du ? U("ckhGon", "Thu gọn") : U("ckhDu", "Xem đủ {n} bài", { n: B.length }) }) : null
+      ] }) : null,
+      duong.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("section", { className: "gx-sec", "aria-labelledby": "ckh-legs", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { id: "ckh-legs", className: "gx-h2", children: U("gCcTitleMo", "Các chặng {kythi}", { kythi: ex }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
+          BieuDoChang,
+          {
+            duong,
+            hop: K().changHop(ex),
+            mo: A.speedOf(c),
+            the: (x) => ({
+              ruot: (A.COURSE_INFO[x.id] || {}).fit ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "text-15 leading-[1.45] text-ink2", children: U("gxFitFor", "Hợp với: {v}", { v: A.COURSE_INFO[x.id].fit }) }) : null,
+              chan: x.id === dau ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { className: "text-15 font-semibold text-[color:var(--lx)]", children: x.id === c.id ? U("ckhDang", "Bạn đang xem") : U("ckhDangTd", "Bạn đang xem, tốc độ {ten}", { ten: tenTd }) }) : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { className: "btn gx-lnut nhe", href: A.url.course(x.id), children: U("gCcMoreMo", "Xem chi tiết chặng") })
+            })
+          },
+          A.speedOf(c)
+        )
+      ] }) : null
+    ] });
+  }
+  dangKy("guestChang", (id = "") => {
+    const ky = A.examList().find((e2) => e2.toLowerCase() === id), c0 = ky ? A.findCourse(A.pathOf(ky)[0]) : A.findCourse(id);
+    if (!c0 || c0.altOf && !A.curReady(c0) && !A.dangSoan()) return null;
+    const noi = { mo: c0.id };
+    return {
+      title: U("ckhH", "{kythi}, chặng {ten}", { kythi: c0.exam, ten: A.stageRange(c0) || K().chang(c0.id) }),
+      edit: () => "#/soan/khoa-hoc/" + noi.mo,
+      path: () => A.url.course(noi.mo),
+      than: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(ChangKhach, { c0, noi }, c0.id)
+    };
+  });
+
+  // man/mua/LienHe.tsx
+  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
   function LienHe({ gio, D }) {
     useDuLieu();
     const C = A.contact(), goi = String(C.hotline || "").replace(/[^\d+]/g, ""), dong = D && D.lines || [];
-    return /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)(import_jsx_runtime32.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Html, { h: A.ordCard ? A.ordCard() : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "card empty", "data-lienhe": "", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Be, { mood: "hi", s: 88 }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("h2", { children: A.uiTx("tvT") }),
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "muted", children: A.uiTx("tvS") }),
-        dong.length ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "w-full max-w-[420px] mx-auto text-left rounded-14 bg-soft2 px-4 py-3 text-15", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("small", { className: "block text-13 text-mute mb-1", children: A.uiTx("tvPick") }),
-          dong.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "flex justify-between gap-3 py-0.5", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("span", { children: x.name + (x.course && !x.name.toLowerCase().includes(x.course.toLowerCase()) ? " · " + x.course : "") }),
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "flex-none", children: A.money(x.price) })
+    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Html, { h: A.ordCard ? A.ordCard() : "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "card empty", "data-lienhe": "", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Be, { mood: "hi", s: 88 }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("h2", { children: A.uiTx("tvT") }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "muted", children: A.uiTx("tvS") }),
+        dong.length ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "w-full max-w-[420px] mx-auto text-left rounded-14 bg-soft2 px-4 py-3 text-15", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("small", { className: "block text-13 text-mute mb-1", children: A.uiTx("tvPick") }),
+          dong.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "flex justify-between gap-3 py-0.5", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: x.name + (x.course && !x.name.toLowerCase().includes(x.course.toLowerCase()) ? " · " + x.course : "") }),
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { className: "flex-none", children: A.money(x.price) })
           ] }, i))
         ] }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10, flexWrap: "wrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("button", { type: "button", className: "btn b-r", "data-tvhoi": "", onClick: () => A.muaHoi(dong.length ? gio : void 0), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Icon, { ve: "chat", s: 18 }),
+        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10, flexWrap: "wrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("button", { type: "button", className: "btn b-r", "data-tvhoi": "", onClick: () => A.muaHoi(dong.length ? gio : void 0), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Icon, { ve: "chat", s: 18 }),
             " " + A.uiTx("tvBtn")
           ] }),
-          goi ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { className: "btn b-o", href: "tel:" + goi, children: A.uiTx("hbCall") + " " + C.hotline }) : null
+          goi ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("a", { className: "btn b-o", href: "tel:" + goi, children: A.uiTx("hbCall") + " " + C.hotline }) : null
         ] }),
-        dong.length ? null : /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("a", { className: "btn b-link", href: A.auth && A.auth.guest ? A.url.goal() : A.url.courses(), children: A.uiTx(A.auth && A.auth.guest ? "gNavFind" : "tvCourses") })
+        dong.length ? null : /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("a", { className: "btn b-link", href: A.auth && A.auth.guest ? A.url.goal() : A.url.courses(), children: A.uiTx(A.auth && A.auth.guest ? "gNavFind" : "tvCourses") })
       ] })
     ] });
   }
 
   // man/mua/chung.tsx
-  var import_jsx_runtime33 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
   var T18 = { fontSize: 18 };
   var T14 = { fontSize: 14 };
-  var gach = (n) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("s", { className: "co-was", children: A.money(n) });
+  var gach = (n) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("s", { className: "co-was", children: A.money(n) });
   function HoanTien() {
     const h = A.hoanTx();
-    return h ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("p", { className: "sh-note", children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Html, { h }) }) : null;
+    return h ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "sh-note", children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Html, { h }) }) : null;
   }
   function DongKhoa({
     m,
@@ -5863,23 +5967,23 @@
     bo
   }) {
     const k = A.findCourse(m.cid), own = A.account().items.find((x) => x.cid === k.id), L4 = A.mua.dong(k.id, m.plan), goi = (id) => A.planOf(id, k.exam), trongBo = !A.isBundle(goi(m.plan)) && ds.some((x) => x !== m && A.isBundle(goi(x.plan)) && (A.findCourse(x.cid) || { exam: "" }).exam === k.exam);
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "grid gap-3 items-center px-3.5 py-3 border-[1.5px] border-line rounded-14 grid-cols-[minmax(170px,1fr)_230px_auto_44px] max-640:grid-cols-[minmax(0,1fr)_auto]", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("a", { className: "co-it-n flex items-center gap-3 no-underline text-ink min-w-0 max-640:[grid-column:1] max-640:[grid-row:1] [&_span]:flex [&_span]:flex-col [&_span]:min-w-0 [&_small]:text-13 [&_small]:text-mute [&>svg]:flex-none", href: A.url.course(k.id), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Html, { h: A.levelBadge(k) }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { children: A.courseName(k) }),
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("small", { children: own && own.left > 0 ? (own.wait ? "Gia hạn · hạn " : "Gia hạn · đang có đến ") + A.endTx(own) : own ? "Đã hết hạn " + A.fmtDate(own.end) + " · mua lại" : k.targetName + " · " + k.sessions + " bài học" })
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "grid gap-3 items-center px-3.5 py-3 border-[1.5px] border-line rounded-14 grid-cols-[minmax(170px,1fr)_230px_auto_44px] max-640:grid-cols-[minmax(0,1fr)_auto]", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("a", { className: "co-it-n flex items-center gap-3 no-underline text-ink min-w-0 max-640:[grid-column:1] max-640:[grid-row:1] [&_span]:flex [&_span]:flex-col [&_span]:min-w-0 [&_small]:text-13 [&_small]:text-mute [&>svg]:flex-none", href: A.url.course(k.id), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Html, { h: A.levelBadge(k) }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: A.courseName(k) }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("small", { children: own && own.left > 0 ? (own.wait ? "Gia hạn · hạn " : "Gia hạn · đang có đến ") + A.endTx(own) : own ? "Đã hết hạn " + A.fmtDate(own.end) + " · mua lại" : k.targetName + " · " + k.sessions + " bài học" })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "field max-640:[grid-column:1] max-640:[grid-row:2] [&_select]:h-10.5 [&_select]:text-14 [&_select]:px-2.5 [&_select]:py-0 max-640:[&_select]:w-full", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("label", { htmlFor: `${o}-p-${k.id}`, className: "vh", children: `Gói cho ${A.courseName(k)}` }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("select", { id: `${o}-p-${k.id}`, ...{ [`data-${o}plan`]: k.id }, value: m.plan, onChange: (e2) => doi2(e2.currentTarget.value, e2.currentTarget), children: A.mua.goi(k).map((p) => /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("option", { value: p.id, children: `${own && own.bundle ? "Gia hạn Trọn bộ " + p.months + " tháng" : A.planName(p, k.exam)} · ${A.money(p.price)}` }, p.id)) })
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "field max-640:[grid-column:1] max-640:[grid-row:2] [&_select]:h-10.5 [&_select]:text-14 [&_select]:px-2.5 [&_select]:py-0 max-640:[&_select]:w-full", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("label", { htmlFor: `${o}-p-${k.id}`, className: "vh", children: `Gói cho ${A.courseName(k)}` }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("select", { id: `${o}-p-${k.id}`, ...{ [`data-${o}plan`]: k.id }, value: m.plan, onChange: (e2) => doi2(e2.currentTarget.value, e2.currentTarget), children: A.mua.goi(k).map((p) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("option", { value: p.id, children: `${own && own.bundle ? "Gia hạn Trọn bộ " + p.months + " tháng" : A.planName(p, k.exam)} · ${A.money(p.price)}` }, p.id)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { className: "co-it-pr whitespace-nowrap max-640:[grid-column:2] max-640:[grid-row:2] max-640:[justify-self:end]", children: trongBo ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("small", { className: "co-intb", children: chu("inBundle", "Đã gồm trong Trọn bộ") }) : /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { className: "co-it-pr whitespace-nowrap max-640:[grid-column:2] max-640:[grid-row:2] max-640:[justify-self:end]", children: trongBo ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("small", { className: "co-intb", children: chu("inBundle", "Đã gồm trong Trọn bộ") }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
         L4 && L4.full ? gach(L4.full) : null,
         A.money(L4 && L4.price || 0)
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
         "button",
         {
           className: "ib max-640:[grid-column:2] max-640:[grid-row:1] max-640:[justify-self:end]",
@@ -5887,7 +5991,7 @@
           "aria-label": `Bỏ ${A.courseName(k)}`,
           title: `Bỏ khỏi ${o === "co" ? "đơn" : "giỏ"}`,
           onClick: (e2) => bo(e2.currentTarget),
-          children: /* @__PURE__ */ (0, import_jsx_runtime33.jsx)(Icon, { ve: "x", s: 18 })
+          children: /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Icon, { ve: "x", s: 18 })
         }
       )
     ] });
@@ -5898,9 +6002,9 @@
     else if (E) {
       const [truoc, sau = ""] = chu("whyEarly", "{label} · còn {con}").replace("{label}", E.label).split("{con}");
       ra.push(
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { style: { display: "contents" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { style: { display: "contents" }, children: [
           truoc,
-          /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { "data-upcd": E.end, children: A.upLeft(E.end) }),
+          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { "data-upcd": E.end, children: A.upLeft(E.end) }),
           sau
         ] })
       );
@@ -5916,52 +6020,52 @@
         })
       );
     if (!ra.length) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("small", { className: "co-why [&_b]:[font-variant-numeric:tabular-nums] [&_b]:[font-size:inherit]! [&_b]:font-extrabold [&_b]:whitespace-normal" + (cls ? " " + cls : ""), role: "note", children: ra.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { style: { display: "contents" }, children: [
-      i ? /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("br", {}) : null,
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("small", { className: "co-why [&_b]:[font-variant-numeric:tabular-nums] [&_b]:[font-size:inherit]! [&_b]:font-extrabold [&_b]:whitespace-normal" + (cls ? " " + cls : ""), role: "note", children: ra.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { style: { display: "contents" }, children: [
+      i ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("br", {}) : null,
       x
     ] }, i)) });
   }
   function DongTien({ ten, phu, x }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "co-line flex justify-between gap-3 text-14 [&>div]:flex [&>div]:flex-col [&>div]:min-w-0", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("b", { children: ten }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("small", { children: phu })
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "co-line flex justify-between gap-3 text-14 [&>div]:flex [&>div]:flex-col [&>div]:min-w-0", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: ten }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("small", { children: phu })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("span", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("span", { children: [
         x.full ? gach(x.full) : null,
         A.money(x.price)
       ] })
     ] });
   }
   function DongGiam({ O: O3, ma }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)(import_jsx_runtime33.Fragment, { children: [
-      O3.modOff ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: O3.modOffLabel || "Giảm khi mua nhiều module" }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "−" + A.money(O3.modOff) })
+    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      O3.modOff ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: O3.modOffLabel || "Giảm khi mua nhiều module" }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "−" + A.money(O3.modOff) })
       ] }) : null,
-      ma ? /* @__PURE__ */ (0, import_jsx_runtime33.jsxs)("div", { className: "text-grnI font-semibold", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "Mã " + ma }),
-        /* @__PURE__ */ (0, import_jsx_runtime33.jsx)("span", { children: "−" + A.money(O3.promoOff) })
+      ma ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "text-grnI font-semibold", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "Mã " + ma }),
+        /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "−" + A.money(O3.promoOff) })
       ] }) : null
     ] });
   }
 
   // man/mua/GioHang.tsx
-  var import_jsx_runtime34 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
   function GioHang() {
     useDuLieu();
-    const L4 = A.cart.items(), D = L4.length ? null : A.mua.donDo(), don = /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Html, { h: A.ordCard ? A.ordCard() : "" });
+    const L4 = A.cart.items(), D = L4.length ? null : A.mua.donDo(), don = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.ordCard ? A.ordCard() : "" });
     if (D) {
       const O4 = A.mua.tinhDo(D);
-      return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         don,
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "card empty", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Html, { h: A.cam("think", 88) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { children: chu("coDraftT", "Bạn đang chọn dở một đơn") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "muted", children: `${O4.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? " · " + x.course : "")).join(" + ")} · ${A.money(O4.total)}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 8 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn b-r", href: D.route, "data-codraft": "", onClick: A.mua.moDo, children: chu("coDraftGo", "Thanh toán tiếp") }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "card empty", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.cam("think", 88) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { children: chu("coDraftT", "Bạn đang chọn dở một đơn") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", children: `${O4.lines.map((x) => x.name + (x.course && !x.name.includes(x.course) ? " · " + x.course : "")).join(" + ")} · ${A.money(O4.total)}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 8 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-r", href: D.route, "data-codraft": "", onClick: A.mua.moDo, children: chu("coDraftGo", "Thanh toán tiếp") }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
               "button",
               {
                 type: "button",
@@ -5979,28 +6083,28 @@
       ] });
     }
     if (!L4.length)
-      return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+      return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
         don,
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "card empty", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(Html, { h: A.cam("think", 88) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { children: chu("cartEmptyTitle", "Giỏ hàng đang trống") }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "muted", children: chu("cartEmptyText", "Bạn bấm “Thêm vào giỏ” ở khóa muốn học. Chọn được nhiều khóa rồi thanh toán một lần.") }),
-          A.auth && A.auth.guest ? /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10, flexWrap: "wrap" }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn b-r", href: A.url.goal(), children: chu("gNavFind", "Tư vấn lộ trình") }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn b-o", href: A.url.courses(), children: chu("cartFee", "Xem học phí") })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn b-r", href: A.url.courses(), children: "Xem khóa học" })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "card empty", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.cam("think", 88) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { children: chu("cartEmptyTitle", "Giỏ hàng đang trống") }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", children: chu("cartEmptyText", "Bạn bấm “Thêm vào giỏ” ở khóa muốn học. Chọn được nhiều khóa rồi thanh toán một lần.") }),
+          A.auth && A.auth.guest ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10, flexWrap: "wrap" }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-r", href: A.url.goal(), children: chu("gNavFind", "Tư vấn lộ trình") }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-o", href: A.url.courses(), children: chu("cartFee", "Xem học phí") })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-r", href: A.url.courses(), children: "Xem khóa học" })
         ] })
       ] });
     const O3 = A.orderCalc({ items: L4 });
-    return /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)(import_jsx_runtime34.Fragment, { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
       don,
-      /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { style: T18, children: `${L4.length} khóa trong giỏ` }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("p", { className: "muted", style: T14, children: "Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn." })
+      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: `${L4.length} khóa trong giỏ` }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", style: T14, children: "Bạn chọn gói cho từng khóa. Mã giới thiệu nhập ở bước thanh toán và dùng cho cả đơn." })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "flex flex-col gap-2.5", children: L4.map((m) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "flex flex-col gap-2.5", children: L4.map((m) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
             DongKhoa,
             {
               m,
@@ -6017,21 +6121,21 @@
             },
             m.cid
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(HoanTien, {}),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "row er-nav [border-top:1px_solid_var(--line)] pt-4", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("a", { className: "btn b-o", href: A.url.courses(), children: "Chọn thêm khóa" }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("button", { className: "btn b-r", "data-cartgo": "", onClick: () => A.checkout({ items: A.cart.items(), fromCart: true }), children: `Thanh toán · ${A.money(O3.total)}` })
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(HoanTien, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "row er-nav [border-top:1px_solid_var(--line)] pt-4", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-o", href: A.url.courses(), children: "Chọn thêm khóa" }),
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { className: "btn b-r", "data-cartgo": "", onClick: () => A.checkout({ items: A.cart.items(), fromCart: true }), children: `Thanh toán · ${A.money(O3.total)}` })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("h2", { style: T18, children: "Tạm tính" }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("div", { className: "flex flex-col gap-2.5", children: O3.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(DongTien, { ten: x.course, phu: x.name === x.course ? x.sub : x.name, x }, i)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsxs)("div", { className: "co-sumrow", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("span", { children: "Tổng" }),
-              /* @__PURE__ */ (0, import_jsx_runtime34.jsx)("b", { children: A.money(O3.total) })
+        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: "Tạm tính" }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "flex flex-col gap-2.5", children: O3.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(DongTien, { ten: x.course, phu: x.name === x.course ? x.sub : x.name, x }, i)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "co-sumrow", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { children: "Tổng" }),
+              /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { children: A.money(O3.total) })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(ViSao, { O: O3 })
+            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ViSao, { O: O3 })
           ] })
         ] })
       ] })
@@ -6043,24 +6147,24 @@
   };
   var lienHe = () => {
     const d = donDo();
-    return /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(LienHe, { gio: d && d.D, D: d && d.O });
+    return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(LienHe, { gio: d && d.D, D: d && d.O });
   };
   dangKy("cart", () => ({
     title: A.muaOn() ? "Giỏ hàng" : A.uiTx("tvBtn"),
     edit: () => "#/goi-app",
     crumb: [A.url.courses(), A.shopName()],
-    than: A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime34.jsx)(GioHang, {}) : lienHe()
+    than: A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(GioHang, {}) : lienHe()
   }));
 
   // man/mua/ThanhToan.tsx
-  var import_react27 = __toESM(require_react());
+  var import_react28 = __toESM(require_react());
 
   // man/mua/ChonGoi.tsx
-  var import_react26 = __toESM(require_react());
-  var import_jsx_runtime35 = __toESM(require_jsx_runtime());
+  var import_react27 = __toESM(require_react());
+  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
   function O2(p) {
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("label", { className: "sh-opt" + (p.on ? " on" : "") + (p.tat ? " owned" : ""), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("label", { className: "sh-opt" + (p.on ? " on" : "") + (p.tat ? " owned" : ""), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
         "input",
         {
           type: p.vuong ? "checkbox" : "radio",
@@ -6071,30 +6175,30 @@
           onChange: (e2) => p.chon(e2.currentTarget.checked, e2.currentTarget)
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("span", { className: "sh-tx", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("b", { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { className: "sh-tx", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("b", { children: [
           p.name,
-          p.best ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.bestMark() }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.tamMark(p.tam) })
+          p.best ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.bestMark() }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.tamMark(p.tam) })
         ] }),
-        p.sub ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("small", { children: p.sub }) : null
+        p.sub ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { children: p.sub }) : null
       ] }),
-      p.gia != null ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "sh-price", children: p.gia }) : null
+      p.gia != null ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "sh-price", children: p.gia }) : null
     ] });
   }
-  var gia = (x) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+  var gia = (x) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
     x.full ? gach(x.full) : null,
     A.money(x.price)
   ] });
   function TheoThang({ M, bam }) {
     const m0 = M.S.items[0], k = A.findCourse(m0.cid), n = +m0.plan.slice(3), dong = (m) => A.mua.dong(k.id, "mo:" + m), giaThang = (m) => (dong(m) || A.monthPlan(m, k.exam)).price, moc = Array.from({ length: A.goalMonthMax(A.GOAL) }, (_, i) => i + 1), N = A.moNeed(k.exam), cau = A.moFit(n, N), L4 = dong(n), xa = M.acc.items.filter((x) => A.packSame((A.findCourse(x.cid) || { exam: "" }).exam, k.exam)).sort((x, y) => (+(y.end || 0) || 0) - (+(x.end || 0) || 0))[0];
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: A.packTitle(k.exam) }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", style: T14, children: A.packNote(k.exam) + (xa ? xa.left > 0 ? ` Đang có đến ${A.fmtDate(xa.end)}, số tháng bạn mua được cộng thêm sau ngày này.` : ` Đã hết hạn từ ${A.fmtDate(xa.end)}, gói mới tính từ hôm nay.` : "") })
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: A.packTitle(k.exam) }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: A.packNote(k.exam) + (xa ? xa.left > 0 ? ` Đang có đến ${A.fmtDate(xa.end)}, số tháng bạn mua được cộng thêm sau ngày này.` : ` Đã hết hạn từ ${A.fmtDate(xa.end)}, gói mới tính từ hôm nay.` : "") })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "sh-mo", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "sh-mo", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
           ThanhKeo,
           {
             q: "cos",
@@ -6106,16 +6210,16 @@
             tha: (m) => bam(() => M.goi("mo:" + m))
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "flex gap-2 items-center flex-wrap mx-0 mt-2 mb-0 text-14 text-mute", children: L4 && L4.early ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("span", { className: "tag t-red", children: `${A.early().label} −${A.early().moPct}%` }) : null }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "mx-0 mt-1 mb-0 text-13 text-mute", children: cau || /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.moTierH(k.exam) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.campLine(n, k.exam, giaThang, "cos", "", false, (N || { gm: 0 }).gm) })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "flex gap-2 items-center flex-wrap mx-0 mt-2 mb-0 text-14 text-mute", children: L4 && L4.early ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "tag t-red", children: `${A.early().label} −${A.early().moPct}%` }) : null }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "mx-0 mt-1 mb-0 text-13 text-mute", children: cau || /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.moTierH(k.exam) }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.campLine(n, k.exam, giaThang, "cos", "", false, (N || { gm: 0 }).gm) })
       ] }),
-      A.canUp(k.exam) && cau ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "sh-note", children: [
+      A.canUp(k.exam) && cau ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("p", { className: "sh-note", children: [
         chu("shopGoalUp", "Bạn muốn học lên mức cao hơn?"),
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { href: A.url.goal(k.exam), children: A.auth && A.auth.guest ? chu("gNavFind", "Tư vấn lộ trình") : chu("shopGoalLink", "Tư vấn đạt mục tiêu") })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("a", { href: A.url.goal(k.exam), children: A.auth && A.auth.guest ? chu("gNavFind", "Tư vấn lộ trình") : chu("shopGoalLink", "Tư vấn đạt mục tiêu") })
       ] }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(HoanTien, {})
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(HoanTien, {})
     ] });
   }
   function MotKhoa2({ M, bam }) {
@@ -6124,8 +6228,8 @@
     const dong = (p) => {
       const L4 = A.mua.dong(k.id, p.id);
       if (!L4) return null;
-      const ten = p.afi ? p.name : bo || it && !p.bundle ? `Gia hạn ${p.months} tháng` : p.bundle && L4.upgrade ? "Nâng lên " + L4.name : L4.name, sub = p.afi ? p.sub : p.bundle && L4.upgrade ? L4.sub : !p.bundle && bo ? "Cộng cho cả " + unit.title : /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.priceSub(p, k.exam) });
-      return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+      const ten = p.afi ? p.name : bo || it && !p.bundle ? `Gia hạn ${p.months} tháng` : p.bundle && L4.upgrade ? "Nâng lên " + L4.name : L4.name, sub = p.afi ? p.sub : p.bundle && L4.upgrade ? L4.sub : !p.bundle && bo ? "Cộng cho cả " + unit.title : /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.priceSub(p, k.exam) });
+      return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
         O2,
         {
           ten: "co-plan",
@@ -6142,51 +6246,51 @@
     };
     if (/^afi:/.test(m0.plan)) {
       const P1 = A.planOf(m0.plan, k.exam);
-      return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "stack", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: P1 && P1.bundle ? A.afi.tx("ltName", { kythi: k.exam }) : A.courseName(k) }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-list", children: PL.filter((p) => p.afi).map(dong) }),
-        A.monthsOn() ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("a", { className: "btn b-link", href: A.url.goal(k.exam), children: "Xem gói khác" }) : /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("details", { className: "co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("summary", { children: "Xem gói khác" }),
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-list", style: { marginTop: 10 }, children: PL.filter((p) => !p.afi).map(dong) })
+      return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: P1 && P1.bundle ? A.afi.tx("ltName", { kythi: k.exam }) : A.courseName(k) }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-list", children: PL.filter((p) => p.afi).map(dong) }),
+        A.monthsOn() ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("a", { className: "btn b-link", href: A.url.goal(k.exam), children: "Xem gói khác" }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("details", { className: "co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("summary", { children: "Xem gói khác" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-list", style: { marginTop: 10 }, children: PL.filter((p) => !p.afi).map(dong) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(HoanTien, {})
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(HoanTien, {})
       ] });
     }
-    if (/^mo:/.test(m0.plan)) return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(TheoThang, { M, bam });
-    const le = PL.filter((p) => !p.bundle), tron = PL.filter((p) => p.bundle), pTron = tron.find((p) => p.id === m0.plan), tu = pTron ? A.bundleQuote(pTron, k.exam).from : [], nang = tu.length > 0, g1 = /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { style: { display: "contents" }, children: [
-      tron.length ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden", children: bo ? "" : nang ? "Hoặc chỉ mua " + A.courseName(k) : "Chỉ khóa này" }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-list", children: le.map(dong) })
-    ] }, "le"), g2 = tron.length ? /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { style: { display: "contents" }, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden", children: `Cả lộ trình ${k.exam} · ${A.pathOf(k.exam).length} khóa` }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.bundleInc(k.exam, tron[0]) }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-list", children: tron.map(dong) })
+    if (/^mo:/.test(m0.plan)) return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(TheoThang, { M, bam });
+    const le = PL.filter((p) => !p.bundle), tron = PL.filter((p) => p.bundle), pTron = tron.find((p) => p.id === m0.plan), tu = pTron ? A.bundleQuote(pTron, k.exam).from : [], nang = tu.length > 0, g1 = /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { style: { display: "contents" }, children: [
+      tron.length ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden", children: bo ? "" : nang ? "Hoặc chỉ mua " + A.courseName(k) : "Chỉ khóa này" }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-list", children: le.map(dong) })
+    ] }, "le"), g2 = tron.length ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { style: { display: "contents" }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "eyebrow mx-0 mt-1.5 -mb-1 [&:empty]:hidden", children: `Cả lộ trình ${k.exam} · ${A.pathOf(k.exam).length} khóa` }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.bundleInc(k.exam, tron[0]) }),
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-list", children: tron.map(dong) })
     ] }, "tron") : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: bo ? "Gia hạn " + unit.title : nang ? "Nâng lên Trọn bộ " + k.exam : (it ? "Gia hạn " : "") + A.courseName(k) + (!it && tron.length ? " hoặc Trọn bộ " + k.exam : "") }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", style: T14, children: nang ? `Bạn đã có ${tu.map((x) => x.short).join(", ")}. Nếu lên Trọn bộ, bạn học được cả lộ trình với cùng một thời hạn.` : unit ? unit.wait ? `Hạn ${A.endTx(unit)}, gói mới cộng thêm vào thời hạn đang có.` : unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.` : `${k.targetName} · ${k.sessions} bài · ${A.termNote(k.exam)}` })
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: bo ? "Gia hạn " + unit.title : nang ? "Nâng lên Trọn bộ " + k.exam : (it ? "Gia hạn " : "") + A.courseName(k) + (!it && tron.length ? " hoặc Trọn bộ " + k.exam : "") }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: nang ? `Bạn đã có ${tu.map((x) => x.short).join(", ")}. Nếu lên Trọn bộ, bạn học được cả lộ trình với cùng một thời hạn.` : unit ? unit.wait ? `Hạn ${A.endTx(unit)}, gói mới cộng thêm vào thời hạn đang có.` : unit.left > 0 ? `Đang có đến ${A.fmtDate(unit.end)}, gói mới được cộng thêm sau ngày này.` : `Đã hết hạn từ ${A.fmtDate(unit.end)}, gói mới tính từ hôm nay.` : `${k.targetName} · ${k.sessions} bài · ${A.termNote(k.exam)}` })
       ] }),
       pTron ? [g2, g1] : [g1, g2],
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(HoanTien, {})
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(HoanTien, {})
     ] });
   }
   function ThemMentor({ M, D, bam }) {
-    const S = M.S, [mo] = (0, import_react26.useState)(!S.items.length || !!S.mentor), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(S.mentorEx), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon2 = nay && dang === mk && !khoa ? nay.id : "", khac = dang && dang !== mk && !combo, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("details", { className: "co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]", open: mo || void 0, children: [
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("summary", { children: [
+    const S = M.S, [mo] = (0, import_react27.useState)(!S.items.length || !!S.mentor), combo = D.lines.some((x) => x.mentorMonths), mid = A.mentorId(S.mentor, S.qty), app = D.lines.find((x) => x.k === "app" && (x.months || 0) > 0), tran = app ? 0 : A.mentorCap(S.mentorEx), DS = A.mentorModes().filter((m) => m[0] !== "month" || app || tran > 0), dang = mid ? A.mentorMode(mid) : "", mk = DS.some((m) => m[0] === S.mmode) ? S.mmode : dang || (DS[0] || [""])[0], kem = app && mk === "month" ? A.mentorKem((A.findCourse(app.cid || "") || { exam: "" }).exam, app.months || 1) : void 0, nay = kem || (mk ? dang === mk ? A.mentorPk(mid) : A.mentorPk(A.mentorIdOf(mk, (S.mqn || {})[mk] || 1)) : void 0), khoa = combo && mk !== "day", chon2 = nay && dang === mk && !khoa ? nay.id : "", khac = dang && dang !== mk && !combo, T = nay && !khoa && !kem ? A.mentorThanh(mk, tran) : null;
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("details", { className: "co-more border-[1.5px] border-line rounded-14 px-3.5 py-3 [&_summary]:cursor-pointer [&_summary]:font-bold [&_summary]:text-15 [&_summary]:[list-style:revert]", open: mo || void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("summary", { children: [
         S.items.length ? "Thêm Mentor" : "Mentor",
         " ",
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("small", { children: S.items.length ? "không bắt buộc" : "" })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { children: S.items.length ? "không bắt buộc" : "" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "stack", style: { marginTop: 10 }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("p", { className: "muted", style: T14, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "stack", style: { marginTop: 10 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("p", { className: "muted", style: T14, children: [
           A.uiTx("coMentGi") + " " + A.uiTx("coMentTurn", {
             n: +(A.MENTOR_ROOM || {}).turnMins || 10
           }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Html, { h: A.addonTipBtn ? A.addonTipBtn("") : "" })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.addonTipBtn ? A.addonTipBtn("") : "" })
         ] }),
-        DS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-seg", role: "radiogroup", "aria-label": chu("mtHow", "Cách mua Mentor"), children: DS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(
+        DS.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-seg", role: "radiogroup", "aria-label": chu("mtHow", "Cách mua Mentor"), children: DS.map((m) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
           "button",
           {
             type: "button",
@@ -6195,15 +6299,15 @@
             "aria-checked": m[0] === mk,
             onClick: (e2) => bam(() => M.cachMentor(m[0]), e2.currentTarget),
             children: [
-              dang === m[0] && m[0] !== mk ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("i", { role: "img", title: "đang chọn", "aria-label": "đang chọn", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(Icon, { ve: "check", s: 14 }) }) : null,
+              dang === m[0] && m[0] !== mk ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("i", { role: "img", title: "đang chọn", "aria-label": "đang chọn", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "check", s: 14 }) }) : null,
               m[1]
             ]
           },
           m[0]
         )) }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "sh-list", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(O2, { ten: "co-mentor", id: "", name: "Không thêm Mentor", on: !chon2 && !khac, chon: (_, nut) => bam(() => M.mentor(""), nut) }),
-          nay ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "sh-list", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(O2, { ten: "co-mentor", id: "", name: "Không thêm Mentor", on: !chon2 && !khac, chon: (_, nut) => bam(() => M.mentor(""), nut) }),
+          nay ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
             O2,
             {
               ten: "co-mentor",
@@ -6211,13 +6315,13 @@
               name: nay.name,
               tam: nay,
               sub: khoa ? "Đã có Mentor trong gói Trọn bộ + Mentor" : nay.sub,
-              gia: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(import_jsx_runtime35.Fragment, { children: A.money(nay.price) }),
+              gia: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(import_jsx_runtime36.Fragment, { children: A.money(nay.price) }),
               tat: khoa,
               on: chon2 === nay.id,
               chon: (_, nut) => bam(() => M.mentor(nay.id), nut)
             }
           ) : null,
-          T ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "sh-mo px-3.5 pt-0.5 pb-2.5", children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(
+          T ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "sh-mo px-3.5 pt-0.5 pb-2.5", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
             ThanhKeo,
             {
               q: "coq",
@@ -6231,57 +6335,57 @@
             mk
           ) }) : null
         ] }),
-        tran > 0 && mk === "month" ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap", { n: tran }) }) : null,
-        !app && tran === 0 ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap0", { n: A.mentorConLai(S.mentorEx) }) }) : null
+        tran > 0 && mk === "month" ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap", { n: tran }) }) : null,
+        !app && tran === 0 ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "sh-note", children: A.uiTx("mtCap0", { n: A.mentorConLai(S.mentorEx) }) }) : null
       ] })
     ] });
   }
   function ChonGoi({ M, D, bam }) {
     const S = M.S, L4 = S.items;
     let khoa = null;
-    if (L4.length === 1) khoa = /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(MotKhoa2, { M, bam });
+    if (L4.length === 1) khoa = /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(MotKhoa2, { M, bam });
     else if (L4.length > 1)
-      khoa = /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "stack", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: L4.length + " khóa học" }),
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", style: T14, children: "Chọn gói cho từng khóa. Mỗi khóa có thời hạn riêng, tính từ ngày mua." + (L4.some((x) => A.termByOpen((A.findCourse(x.cid) || { exam: "" }).exam)) ? " Khóa đang mở dần thì tính từ ngày mở đủ bài." : "") })
+      khoa = /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: L4.length + " khóa học" }),
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: "Chọn gói cho từng khóa. Mỗi khóa có thời hạn riêng, tính từ ngày mua." + (L4.some((x) => A.termByOpen((A.findCourse(x.cid) || { exam: "" }).exam)) ? " Khóa đang mở dần thì tính từ ngày mở đủ bài." : "") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "flex flex-col gap-2.5", children: L4.map((m) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(DongKhoa, { m, o: "co", ds: L4, doi: (goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut), bo: (nut) => bam(() => M.boKhoa(m.cid), nut) }, m.cid)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(HoanTien, {})
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "flex flex-col gap-2.5", children: L4.map((m) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongKhoa, { m, o: "co", ds: L4, doi: (goi, nut) => bam(() => M.goiKhoa(m.cid, goi), nut), bo: (nut) => bam(() => M.boKhoa(m.cid), nut) }, m.cid)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(HoanTien, {})
       ] });
     if (S.gon && D.lines.length && !L4.length && S.mentor)
-      return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("section", { className: "stack co-gon", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "min-w-0", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("h2", { style: T18, children: D.lines.map((x) => x.name).join(", ") }),
-            /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "muted", style: T14, children: D.lines.map((x) => x.sub || "").filter(Boolean).join(" · ") })
+      return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack co-gon", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "flex items-start justify-between gap-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "min-w-0", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: D.lines.map((x) => x.name).join(", ") }),
+            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: D.lines.map((x) => x.sub || "").filter(Boolean).join(" · ") })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { className: "flex-none whitespace-nowrap", children: A.money(D.total) })
+          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { className: "flex-none whitespace-nowrap", children: A.money(D.total) })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("button", { type: "button", className: "btn btn-sm b-o", "data-gonx": "", onClick: (e2) => bam(() => M.boGon(), e2.currentTarget), children: A.uiTx("coGonDoi") }) })
+        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", { type: "button", className: "btn btn-sm b-o", "data-gonx": "", onClick: (e2) => bam(() => M.boGon(), e2.currentTarget), children: A.uiTx("coGonDoi") }) })
       ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)(import_jsx_runtime35.Fragment, { children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
       khoa,
-      /* @__PURE__ */ (0, import_jsx_runtime35.jsx)(ThemMentor, { M, D, bam }),
-      M.errs.cart ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { className: "er-err", children: M.errs.cart }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ThemMentor, { M, D, bam }),
+      M.errs.cart ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "er-err", children: M.errs.cart }) : null
     ] });
   }
 
   // man/mua/ThanhToan.tsx
-  var import_jsx_runtime36 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime37 = __toESM(require_jsx_runtime());
   function NguoiMua({ M, bam }) {
-    const B = M.S.buyer, o = (k, nhan, p) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "field" + (M.errs[k] ? " er-bad" : ""), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("label", { htmlFor: "co-" + k, children: nhan }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("input", { id: "co-" + k, "data-buyer": k, defaultValue: B[k] || "", ...p, onChange: (e2) => M.nguoiMua(k, e2.currentTarget.value) }),
-      M.errs[k] ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { className: "er-err", children: M.errs[k] }) : null
+    const B = M.S.buyer, o = (k, nhan, p) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "field" + (M.errs[k] ? " er-bad" : ""), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("label", { htmlFor: "co-" + k, children: nhan }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("input", { id: "co-" + k, "data-buyer": k, defaultValue: B[k] || "", ...p, onChange: (e2) => M.nguoiMua(k, e2.currentTarget.value) }),
+      M.errs[k] ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("small", { className: "er-err", children: M.errs[k] }) : null
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack gap-2.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: "Người mua" }),
-        M.S.editBuyer ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: "Trung tâm dùng thông tin này để nhận ra đơn và liên hệ khi cần." }) : null
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "stack gap-2.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: T18, children: "Người mua" }),
+        M.S.editBuyer ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "muted", style: T14, children: "Trung tâm dùng thông tin này để nhận ra đơn và liên hệ khi cần." }) : null
       ] }),
-      M.S.editBuyer ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "form", children: [
+      M.S.editBuyer ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "form", children: [
           o("name", "Họ và tên", { autoComplete: "name", maxLength: 60 }),
           o("phone", "Số điện thoại", {
             type: "tel",
@@ -6295,19 +6399,19 @@
             maxLength: 80
           })
         ] }),
-        A.auth && A.auth.guest ? null : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("p", { className: "text-13 text-mute flex gap-1.5 items-start m-0", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "user", s: 13 }),
+        A.auth && A.auth.guest ? null : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "text-13 text-mute flex gap-1.5 items-start m-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "user", s: 13 }),
           " Khi bạn sửa ở đây, thông tin trong Hồ sơ cũng đổi theo."
         ] })
-      ] }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-acct flex items-center gap-3.5 px-4 py-3.5 border-[1.5px] border-line rounded-14 bg-soft2 max-600:p-3 max-600:gap-2.5 [&_span]:text-mute [&_span]:[word-break:break-word]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "avatar w-18 h-18 rounded-[50%] bg-acT text-acI grid place-items-center text-28 font-bold flex-none", "aria-hidden": "true", children: B.name.trim().split(/\s+/).pop().charAt(0).toUpperCase() }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { children: "Mua bằng tài khoản" }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: B.name }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: [B.phone, B.email].filter(Boolean).join(" · ") })
+      ] }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-acct flex items-center gap-3.5 px-4 py-3.5 border-[1.5px] border-line rounded-14 bg-soft2 max-600:p-3 max-600:gap-2.5 [&_span]:text-mute [&_span]:[word-break:break-word]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "avatar w-18 h-18 rounded-[50%] bg-acT text-acI grid place-items-center text-28 font-bold flex-none", "aria-hidden": "true", children: B.name.trim().split(/\s+/).pop().charAt(0).toUpperCase() }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("small", { children: "Mua bằng tài khoản" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: B.name }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: [B.phone, B.email].filter(Boolean).join(" · ") })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("button", { className: "btn btn-sm b-o", "data-editbuyer": "", onClick: (e2) => bam(() => M.suaNguoiMua(), e2.currentTarget), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "pen", s: 16 }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("button", { className: "btn btn-sm b-o", "data-editbuyer": "", onClick: (e2) => bam(() => M.suaNguoiMua(), e2.currentTarget), children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "pen", s: 16 }),
           " Sửa"
         ] })
       ] })
@@ -6315,10 +6419,10 @@
   }
   function OMa({ M, D, bam }) {
     const ve = useDuLieu();
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "co-code flex flex-col gap-1.5 [&_label]:text-14 [&_label]:font-semibold [&_label]:text-ink2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("label", { htmlFor: "co-promo", children: chu("coCode", "Mã giới thiệu hoặc mã kích hoạt") }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "row", style: { gap: 8, flexWrap: "nowrap" }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "co-code flex flex-col gap-1.5 [&_label]:text-14 [&_label]:font-semibold [&_label]:text-ink2", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("label", { htmlFor: "co-promo", children: chu("coCode", "Mã giới thiệu hoặc mã kích hoạt") }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "row", style: { gap: 8, flexWrap: "nowrap" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
           "input",
           {
             id: "co-promo",
@@ -6339,7 +6443,7 @@
             }
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
           "button",
           {
             className: "btn btn-sm b-o",
@@ -6352,41 +6456,41 @@
           }
         )
       ] }),
-      M.promoMsg ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { className: D.promo && !M.promoBad ? "text-grnI text-13" : "er-err", role: M.promoBad ? "alert" : void 0, children: M.promoMsg }) : null,
-      D.promo ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", { className: "btn b-link", "data-promo-x": "", onClick: (e2) => bam(() => M.boMa(), e2.currentTarget), children: "Bỏ mã" }) : null
+      M.promoMsg ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("small", { className: D.promo && !M.promoBad ? "text-grnI text-13" : "er-err", role: M.promoBad ? "alert" : void 0, children: M.promoMsg }) : null,
+      D.promo ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { className: "btn b-link", "data-promo-x": "", onClick: (e2) => bam(() => M.boMa(), e2.currentTarget), children: "Bỏ mã" }) : null
     ] });
   }
   function CachTra({ M, D, bam }) {
     const P = A.mua.cachTra(), n = P.length;
     if (M.askPay(D) || !D.lines.length) return null;
     if (D.total <= 0)
-      return D.promo ? null : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "mup-ok", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "check", s: 16 }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { children: [
+      return D.promo ? null : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "mup-ok", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "check", s: 16 }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { children: [
           "Đơn của bạn là ",
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: "0đ" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: "0đ" }),
           ", không cần thanh toán."
         ] })
       ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack gap-2.5", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: "Thanh toán bằng" }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "co-paygrid grid gap-2 grid-cols-[repeat(var(--n,2),minmax(0,1fr))] max-900:grid-cols-[repeat(2,minmax(0,1fr))]", style: kieu2({ "--n": n <= 3 ? n : n === 4 ? 2 : 3 }), role: "radiogroup", "aria-label": "Phương thức thanh toán", children: P.map((p) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("label", { className: "sh-opt co-pm p-2.5 gap-2 min-h-13 relative [&:focus-within]:[outline:2px_solid_var(--red)] [&:focus-within]:[outline-offset:2px] [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none" + (M.S.pay === p.id ? " on" : ""), children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("input", { type: "radio", name: "co-pay", value: p.id, checked: M.S.pay === p.id, onChange: (e2) => bam(() => M.cachTra(p.id), e2.currentTarget) }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "co-pic w-9 h-9 flex-none rounded-10 grid place-items-center bg-soft text-ink2", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: p.ic, s: 18 }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "sh-tx", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: p.short }) })
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "stack gap-2.5", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: T18, children: "Thanh toán bằng" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { className: "co-paygrid grid gap-2 grid-cols-[repeat(var(--n,2),minmax(0,1fr))] max-900:grid-cols-[repeat(2,minmax(0,1fr))]", style: kieu2({ "--n": n <= 3 ? n : n === 4 ? 2 : 3 }), role: "radiogroup", "aria-label": "Phương thức thanh toán", children: P.map((p) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("label", { className: "sh-opt co-pm p-2.5 gap-2 min-h-13 relative [&:focus-within]:[outline:2px_solid_var(--red)] [&:focus-within]:[outline-offset:2px] [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none" + (M.S.pay === p.id ? " on" : ""), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("input", { type: "radio", name: "co-pay", value: p.id, checked: M.S.pay === p.id, onChange: (e2) => bam(() => M.cachTra(p.id), e2.currentTarget) }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "co-pic w-9 h-9 flex-none rounded-10 grid place-items-center bg-soft text-ink2", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: p.ic, s: 18 }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "sh-tx", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: p.short }) })
       ] }, p.id)) }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "sh-note", children: (P.find((p) => p.id === M.S.pay) || P[0]).sub })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "sh-note", children: (P.find((p) => p.id === M.S.pay) || P[0]).sub })
     ] });
   }
-  var Luu = ({ ic, children, ...p }) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "exp-note warn", ...p, children: [
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: ic, s: 20 }) }),
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { children })
+  var Luu = ({ ic, children, ...p }) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "exp-note warn", ...p, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: ic, s: 20 }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { children })
   ] });
   function DongChep({ ten, chep, children }) {
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-kv-r grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 px-0 py-2 [border-bottom:1px_solid_var(--line)] text-14", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: ten }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children }),
-      chep ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-kv-r grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2.5 px-0 py-2 [border-bottom:1px_solid_var(--line)] text-14", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: ten }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children }),
+      chep ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
         "button",
         {
           className: "btn btn-sm b-o",
@@ -6397,7 +6501,7 @@
             () => A.toast(chep)
           ),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "copy", s: 14 }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "copy", s: 14 }),
             " Chép"
           ]
         }
@@ -6406,11 +6510,11 @@
   }
   function DaBao({ M }) {
     const d = new Date(+M.S.said || Date.now()), p = (n) => String(n).padStart(2, "0");
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "mup-ok co-wait items-start font-medium [&>svg]:flex-none [&>svg]:mt-0.25", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "check", s: 20 }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("span", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: A.uiTx("ordSaidAt", {
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "mup-ok co-wait items-start font-medium [&>svg]:flex-none [&>svg]:mt-0.25", role: "status", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "check", s: 20 }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: A.uiTx("ordSaidAt", {
             gio: p(d.getHours()) + ":" + p(d.getMinutes()),
             ngay: p(d.getDate()) + "/" + p(d.getMonth() + 1)
           }) }),
@@ -6418,8 +6522,8 @@
           A.uiTx("coSaid") + " " + A.ordWhen()
         ] })
       ] }),
-      A.zaloNo() ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { style: { margin: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-ordzalo": M.S.oid, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "zalo", s: 16 }),
+      A.zaloNo() ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { style: { margin: 0 }, children: /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-ordzalo": M.S.oid, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "zalo", s: 16 }),
         " ",
         chu("ordWaitZalo", "Nhắn Zalo kèm mã đơn")
       ] }) }) : null
@@ -6429,60 +6533,60 @@
     const S = M.S, P = A.mua.cachTra().find((p) => p.id === S.pay) || A.mua.cachTra()[0], ma = A.mua.noiDung(S.oid), BK = A.payInfo(), due = M.due(D), thieu = M.needMore(D), tel = A.contact().hotline;
     if (M.isOff()) {
       const w = M.don();
-      return /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Luu, { ic: "clock", role: "alert", children: A.uiTx(+(w.got || 0) > 0 || +(w.back || 0) > 0 ? "ordOffK" : "ordOff", { ma: S.oid }) + A.ordOffMore(w) });
+      return /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Luu, { ic: "clock", role: "alert", children: A.uiTx(+(w.got || 0) > 0 || +(w.back || 0) > 0 ? "ordOffK" : "ordOff", { ma: S.oid }) + A.ordOffMore(w) });
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "stack", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: P.name }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", style: T14, children: S.pay === "bank" ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "max-759:hidden", children: "Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé." }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "hidden max-759:inline", children: A.uiTx("coHowM") })
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "stack", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: T18, children: P.name }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "muted", style: T14, children: S.pay === "bank" ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "max-759:hidden", children: "Bạn mở app ngân hàng và chọn Quét QR. Số tiền và nội dung chuyển khoản đã được điền sẵn. Bạn giữ nguyên nội dung để trung tâm nhận ra đơn nhé." }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "hidden max-759:inline", children: A.uiTx("coHowM") })
         ] }) : S.pay === "vnpay" ? "Khi có cổng thật, bạn được chuyển sang trang VNPay để quét QR hoặc nhập thẻ. App không bao giờ hỏi số thẻ." : `Mở ứng dụng ${P.name.replace("Ví ", "")}, chọn Quét mã và xác nhận thanh toán.` })
       ] }),
-      due < D.total && thieu ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Luu, { ic: "clock", role: "status", children: A.uiTx("ordLackS", { co: A.money(M.got()), tien: A.money(due) }) }) : null,
-      S.said && !thieu ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DaBao, { M }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-pay flex gap-5 items-start flex-wrap max-600:justify-center max-759:flex-col", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("figure", { className: "co-qr m-0 flex flex-col items-center gap-1.5 p-3 border border-line rounded-14 bg-white [&_figcaption]:text-12 [&_figcaption]:text-[#646B79] [&>img]:max-w-55", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("img", { src: A.mua.qr(due, ma), width: 220, height: 220, alt: `Mã QR chuyển khoản ${A.money(due)}, nội dung ${ma}` }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("figcaption", { children: "Quét bằng app ngân hàng bất kỳ" }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("button", { type: "button", className: "btn btn-sm b-o mt-0.5", "data-qrsave": A.mua.qr(due, ma), "data-qrname": `QR-${S.oid}.png`, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "image", s: 14 }),
+      due < D.total && thieu ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Luu, { ic: "clock", role: "status", children: A.uiTx("ordLackS", { co: A.money(M.got()), tien: A.money(due) }) }) : null,
+      S.said && !thieu ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DaBao, { M }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-pay flex gap-5 items-start flex-wrap max-600:justify-center max-759:flex-col", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("figure", { className: "co-qr m-0 flex flex-col items-center gap-1.5 p-3 border border-line rounded-14 bg-white [&_figcaption]:text-12 [&_figcaption]:text-[#646B79] [&>img]:max-w-55", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("img", { src: A.mua.qr(due, ma), width: 220, height: 220, alt: `Mã QR chuyển khoản ${A.money(due)}, nội dung ${ma}` }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("figcaption", { children: "Quét bằng app ngân hàng bất kỳ" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("button", { type: "button", className: "btn btn-sm b-o mt-0.5", "data-qrsave": A.mua.qr(due, ma), "data-qrname": `QR-${S.oid}.png`, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "image", s: 14 }),
             " ",
             chu("coQrSave", "Lưu ảnh QR")
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-kv flex-1 min-w-60 flex flex-col max-600:min-w-full", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongChep, { ten: due < D.total ? A.uiTx("ordLackK") : "Số tiền", chep: String(due), children: A.money(due) }),
-          S.pay !== "bank" ? null : String(BK.accountNo || "").trim() ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongChep, { ten: "Ngân hàng", children: BK.bankName || "" }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongChep, { ten: "Số tài khoản", chep: String(BK.accountNo).replace(/\s+/g, ""), children: BK.accountNo }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongChep, { ten: "Chủ tài khoản", children: BK.accountName || "" })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("p", { className: "sh-note", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-kv flex-1 min-w-60 flex flex-col max-600:min-w-full", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongChep, { ten: due < D.total ? A.uiTx("ordLackK") : "Số tiền", chep: String(due), children: A.money(due) }),
+          S.pay !== "bank" ? null : String(BK.accountNo || "").trim() ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongChep, { ten: "Ngân hàng", children: BK.bankName || "" }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongChep, { ten: "Số tài khoản", chep: String(BK.accountNo).replace(/\s+/g, ""), children: BK.accountNo }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongChep, { ten: "Chủ tài khoản", children: BK.accountName || "" })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "sh-note", children: [
             "Trung tâm đang cập nhật số tài khoản nhận tiền." + (tel ? " Gọi hotline " : ""),
-            tel ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("a", { href: "tel:" + tel.replace(/[^\d+]/g, ""), children: tel }),
+            tel ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { href: "tel:" + tel.replace(/[^\d+]/g, ""), children: tel }),
               " để được hướng dẫn chuyển khoản."
             ] }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongChep, { ten: S.pay === "bank" ? "Nội dung chuyển khoản" : "Mã đơn", chep: ma, children: ma })
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongChep, { ten: S.pay === "bank" ? "Nội dung chuyển khoản" : "Mã đơn", chep: ma, children: ma })
         ] })
       ] }),
-      !S.said ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "mup-ok co-wait", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "co-spin", "aria-hidden": "true" }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: A.uiTx("coWait") + " " + A.ordWhen() })
+      !S.said ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "mup-ok co-wait", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "co-spin", "aria-hidden": "true" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: A.uiTx("coWait") + " " + A.ordWhen() })
       ] }) : null
     ] });
   }
-  var DongY = ({ M, bam }) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-agree" + (M.errs.agree ? " er-bad" : ""), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("label", { className: "er-chk", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("input", { type: "checkbox", "data-co": "agree", checked: !!M.S.dongY, onChange: (e2) => bam(() => M.dongY(e2.target.checked), null) }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.csTx(A.uiTx("coAgree")) }) })
+  var DongY = ({ M, bam }) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-agree" + (M.errs.agree ? " er-bad" : ""), children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("label", { className: "er-chk", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("input", { type: "checkbox", "data-co": "agree", checked: !!M.S.dongY, onChange: (e2) => bam(() => M.dongY(e2.target.checked), null) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.csTx(A.uiTx("coAgree")) }) })
     ] }),
-    M.errs.agree ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "er-err", role: "alert", children: M.errs.agree }) : null
+    M.errs.agree ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "er-err", role: "alert", children: M.errs.agree }) : null
   ] });
-  var TomTat = ({ D }) => /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static max-900:hidden", "aria-label": "Tóm tắt đơn hàng", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { style: T18, children: "Đơn hàng" }),
-    D.lines.length ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("div", { className: "flex flex-col gap-2.5", children: D.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(
+  var TomTat = ({ D }) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static max-900:hidden", "aria-label": "Tóm tắt đơn hàng", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: T18, children: "Đơn hàng" }),
+    D.lines.length ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { className: "flex flex-col gap-2.5", children: D.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(
       DongTien,
       {
         ten: x.name,
@@ -6490,17 +6594,17 @@
         x
       },
       i
-    )) }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("p", { className: "muted", style: T14, children: [
+    )) }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("p", { className: "muted", style: T14, children: [
       "Chưa chọn gói nào. ",
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("a", { href: "#/chon-lo-trinh", children: "Chọn lộ trình" })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { href: "#/chon-lo-trinh", children: "Chọn lộ trình" })
     ] }),
-    /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongGiam, { O: D, ma: D.promo && D.promoOff ? D.promo.code + (D.promo.name ? " · " + D.promo.name : "") : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-sumrow", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { children: "Tổng thanh toán" }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: A.money(D.total) })
+    /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongGiam, { O: D, ma: D.promo && D.promoOff ? D.promo.code + (D.promo.name ? " · " + D.promo.name : "") : "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-sumrow", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: "Tổng thanh toán" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: A.money(D.total) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ViSao, { O: D })
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(ViSao, { O: D })
     ] })
   ] });
   function chuNut(M, D) {
@@ -6522,7 +6626,7 @@
     const D = A.orderCalc(S), due = A.money(M.due(D)), trong = M.trong(D), nut = chuNut(M, D), KT = [...new Set(D.lines.map((l) => (A.findCourse(l.cid) || { exam: "" }).exam).filter(Boolean))], bam = (viec, b) => {
       if (viec() === true) veLai(b || null);
     };
-    (0, import_react27.useEffect)(() => {
+    (0, import_react28.useEffect)(() => {
       document.body.classList.add("co-page");
       let go = 0, t9 = 0;
       const khach3 = !!(A.auth && A.auth.guest);
@@ -6541,46 +6645,46 @@
         document.body.classList.remove("co-page");
       };
     }, [M]);
-    (0, import_react27.useLayoutEffect)(() => {
+    (0, import_react28.useLayoutEffect)(() => {
       M.hien = due;
       if (!trong && M.tuXong()) ve();
     });
     if (trong)
-      return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "card empty", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.cam("think", 88) }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("h2", { children: "Chưa có gì để thanh toán" }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("p", { className: "muted", children: "Bạn chọn lộ trình theo mục tiêu, hoặc bấm Mua thêm để chọn Mentor và Module." }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10 }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("a", { className: "btn b-r", href: A.url.courses(), children: "Xem khóa học" }),
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("button", { className: "btn b-o", "data-renew": "", children: "Mua thêm" })
+      return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "card empty", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.cam("think", 88) }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { children: "Chưa có gì để thanh toán" }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "muted", children: "Bạn chọn lộ trình theo mục tiêu, hoặc bấm Mua thêm để chọn Mentor và Module." }),
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 10 }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { className: "btn b-r", href: A.url.courses(), children: "Xem khóa học" }),
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { className: "btn b-o", "data-renew": "", children: "Mua thêm" })
         ] })
       ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.afiNote ? A.afiPickNote(KT) + A.afiNote(KT) : "" }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.earlyBanner(true) }),
-      /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
-          S.step === 0 ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Html, { h: A.ordSaid && A.ordSaid() && A.ordCard ? A.ordCard() : "" }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ChonGoi, { M, D, bam }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(NguoiMua, { M, bam }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(OMa, { M, D, bam }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(CachTra, { M, D, bam })
-          ] }) : /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(import_jsx_runtime36.Fragment, { children: [
-            A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("button", { className: "btn b-link co-back self-start inline-flex items-center gap-1.5 p-0", "data-nav": "-1", disabled: M.busy, onClick: (e2) => bam(() => M.lui(), e2.currentTarget), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(Icon, { ve: "back", s: 16 }),
+    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.afiNote ? A.afiPickNote(KT) + A.afiNote(KT) : "" }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.earlyBanner(true) }),
+      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
+          S.step === 0 ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.ordSaid && A.ordSaid() && A.ordCard ? A.ordCard() : "" }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(ChonGoi, { M, D, bam }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(NguoiMua, { M, bam }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(OMa, { M, D, bam }),
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(CachTra, { M, D, bam })
+          ] }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(import_jsx_runtime37.Fragment, { children: [
+            A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("button", { className: "btn b-link co-back self-start inline-flex items-center gap-1.5 p-0", "data-nav": "-1", disabled: M.busy, onClick: (e2) => bam(() => M.lui(), e2.currentTarget), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "back", s: 16 }),
               " Đổi phương thức hoặc sửa đơn"
             ] }) : null,
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ChuyenTien, { M, D })
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(ChuyenTien, { M, D })
           ] }),
-          S.step === 0 && D.lines.length && !M.askPay(D) ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(DongY, { M, bam }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-bar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)("div", { className: "co-bar-t flex flex-col min-w-0 flex-[1_1_auto] max-600:flex-none [&_small]:text-12 [&_small]:text-mute [&_b]:text-20 [&_b]:font-extrabold [&_b]:whitespace-nowrap", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("small", { children: S.step === 0 ? "Tổng" : M.due(D) < D.total ? A.uiTx("ordLackK") : "Số tiền" }),
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("b", { children: due }),
-              /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ViSao, { O: D, cls: "co-why-bar" })
+          S.step === 0 && D.lines.length && !M.askPay(D) ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongY, { M, bam }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-bar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-bar-t flex flex-col min-w-0 flex-[1_1_auto] max-600:flex-none [&_small]:text-12 [&_small]:text-mute [&_b]:text-20 [&_b]:font-extrabold [&_b]:whitespace-nowrap", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("small", { children: S.step === 0 ? "Tổng" : M.due(D) < D.total ? A.uiTx("ordLackK") : "Số tiền" }),
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: due }),
+              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(ViSao, { O: D, cls: "co-why-bar" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime36.jsxs)(
+            /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)(
               "button",
               {
                 className: "btn b-r",
@@ -6592,13 +6696,13 @@
                 },
                 children: [
                   nut[0],
-                  nut[1] ? /* @__PURE__ */ (0, import_jsx_runtime36.jsx)("span", { className: "max-600:hidden", children: nut[1] }) : null
+                  nut[1] ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "max-600:hidden", children: nut[1] }) : null
                 ]
               }
             )
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(TomTat, { D })
+        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(TomTat, { D })
       ] })
     ] });
   }
@@ -6606,36 +6710,36 @@
     const M = A.mua.don(cid);
     if (!M) return null;
     const c = M.c;
-    if (M.lienHe()) return { title: A.uiTx("tvBtn"), edit: () => "#/thanh-toan", crumb: [A.url.courses(), A.shopName()], path: () => A.url.checkout(cid), than: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(LienHe, { gio: M.S, D: M.daChon ? A.orderCalc(M.S) : null }) };
+    if (M.lienHe()) return { title: A.uiTx("tvBtn"), edit: () => "#/thanh-toan", crumb: [A.url.courses(), A.shopName()], path: () => A.url.checkout(cid), than: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(LienHe, { gio: M.S, D: M.daChon ? A.orderCalc(M.S) : null }) };
     return {
       title: M.mode === "renew" ? "Gia hạn khóa học" : "Thanh toán",
       edit: () => M.S.step >= 2 ? "#/thanh-toan" : "#/goi-app",
       crumb: c ? A.isBundle(A.planOf((M.S.items[0] || { plan: "" }).plan, c.exam)) ? [A.url.courses(), A.shopName()] : [A.url.course(c.id), A.courseName(c)] : M.S.fromCart ? [A.url.cart(), "Giỏ hàng"] : [A.url.courses(), A.shopName()],
       path: () => A.url.checkout(cid),
-      than: /* @__PURE__ */ (0, import_jsx_runtime36.jsx)(ThanhToan, { M })
+      than: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(ThanhToan, { M })
     };
   });
 
   // man/mua/BienNhan.tsx
-  var import_jsx_runtime37 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
   var BUOC = ["Chọn gói", "Người mua", "Thanh toán", "Hoàn tất"];
-  var Dong = ({ ten, children }) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: ten }),
-    /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children })
+  var Dong = ({ ten, children }) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { children: ten }),
+    /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("b", { children })
   ] });
   function QuaTang({ o }) {
     const qua = o.lines.find((x) => x.giftMentor), cho2 = A.mentor().pend;
     if (!qua && !o.lines.some((x) => x.mentorMonths)) return null;
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "mup-ok flex-wrap gap-2.5 justify-between", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "sparkle", s: 16 }),
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "mup-ok flex-wrap gap-2.5 justify-between", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Icon, { ve: "sparkle", s: 16 }),
         " ",
         [
           qua ? `Quà tặng: ${qua.giftMentor} ngày Mentor định hướng (đã cộng vào số ngày Mentor)` : "",
           cho2 ? `Mentor ${cho2} tháng chưa bắt đầu, bấm Bắt đầu Mentor khi bạn cần` : ""
         ].filter(Boolean).join(". ") + "."
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { className: "row", style: { gap: 8 }, children: cho2 ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null })
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { className: "row", style: { gap: 8 }, children: cho2 ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { className: "btn btn-sm b-r", "data-mentorstart": "", children: "Bắt đầu Mentor" }) : null })
     ] });
   }
   function BienNhan({ o }) {
@@ -6644,46 +6748,46 @@
       const e2 = x.waitTx ? A.account().items.find((i) => i.cid === x.cid) : null;
       return e2 ? { ...x, endAt: +e2.end, waitTx: e2.wait ? A.endTx(e2) : "" } : x;
     }), ten = (x) => x.k === "app" ? x.bundle ? x.course : "Khóa " + x.course : x.name;
-    return /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("ol", { className: "er-wsteps co-steps", children: BUOC.map((t9) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("li", { className: "done", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("i", { children: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Icon, { ve: "check", s: 12 }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: t9 })
+    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "co-grid grid grid-cols-[minmax(0,1fr)_340px] gap-5 [align-items:start] max-1023:grid-cols-[1fr]", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("section", { className: "card pad stack co-main gap-5", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("ol", { className: "er-wsteps co-steps", children: BUOC.map((t9) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("li", { className: "done", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("i", { children: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Icon, { ve: "check", s: 12 }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { children: t9 })
         ] }, t9)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "row co-done", style: { justifyContent: "flex-start", gap: 16, flexWrap: "nowrap" }, children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Html, { h: A.cam("win", 80) }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: { fontSize: 22 }, children: o.total > 0 ? "Thanh toán thành công" : "Đã xác nhận đơn 0đ" }),
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("p", { className: "muted", style: T14, children: han.length ? han.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("span", { style: { display: "contents" }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "row co-done", style: { justifyContent: "flex-start", gap: 16, flexWrap: "nowrap" }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Html, { h: A.cam("win", 80) }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { children: [
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h2", { style: { fontSize: 22 }, children: o.total > 0 ? "Thanh toán thành công" : "Đã xác nhận đơn 0đ" }),
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "muted", style: T14, children: han.length ? han.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("span", { style: { display: "contents" }, children: [
               (i ? " · " : "") + ten(x) + (x.waitTx ? ": hạn " : " dùng đến "),
-              /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: x.waitTx || A.fmtDate(x.endAt) })
+              /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("b", { children: x.waitTx || A.fmtDate(x.endAt) })
             ] }, i)) : "Gói đã được thêm vào tài khoản của bạn." })
           ] })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(QuaTang, { o }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "er-kv", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Mã đơn", children: o.id }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Ngày mua", children: A.fmtDate(o.at) }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Người mua", children: o.buyer.name }),
-          o.buyer.email ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Email", children: o.buyer.email }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Đã thanh toán", children: A.money(o.total) }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Phương thức", children: A.mua.tenCachTra(o.pay) }),
-          o.promo ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(Dong, { ten: "Mã giới thiệu", children: o.promo }) : null
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(QuaTang, { o }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "er-kv", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Mã đơn", children: o.id }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Ngày mua", children: A.fmtDate(o.at) }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Người mua", children: o.buyer.name }),
+          o.buyer.email ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Email", children: o.buyer.email }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Đã thanh toán", children: A.money(o.total) }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Phương thức", children: A.mua.tenCachTra(o.pay) }),
+          o.promo ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Dong, { ten: "Mã giới thiệu", children: o.promo }) : null
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "row er-nav [border-top:1px_solid_var(--line)] pt-4", style: { justifyContent: "flex-start", gap: 10 }, children: [
-          app ? /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { className: "btn b-r", href: A.url.course(vao), children: "Vào " + (app.bundle ? A.courseName(A.findCourse(vao)) : app.course) }) : /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { className: "btn b-r", href: "#/", children: "Về trang chủ" }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("a", { className: "btn b-o", href: A.url.profile(), children: "Xem lịch sử mua" }),
-          A.coHopDong(o.id) && /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("button", { type: "button", className: "btn b-o", "data-hopdong": o.id, children: A.uiTx("hdBtn") })
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "row er-nav [border-top:1px_solid_var(--line)] pt-4", style: { justifyContent: "flex-start", gap: 10 }, children: [
+          app ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("a", { className: "btn b-r", href: A.url.course(vao), children: "Vào " + (app.bundle ? A.courseName(A.findCourse(vao)) : app.course) }) : /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("a", { className: "btn b-r", href: "#/", children: "Về trang chủ" }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("a", { className: "btn b-o", href: A.url.profile(), children: "Xem lịch sử mua" }),
+          A.coHopDong(o.id) && /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { type: "button", className: "btn b-o", "data-hopdong": o.id, children: A.uiTx("hdBtn") })
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("h2", { style: T18, children: "Chi tiết" }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("div", { className: "flex flex-col gap-2.5", children: o.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongTien, { ten: x.name, phu: x.sub, x: { ...x, full: 0 } }, i)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(DongGiam, { O: o, ma: o.promo }),
-          /* @__PURE__ */ (0, import_jsx_runtime37.jsxs)("div", { className: "co-sumrow", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("span", { children: "Đã thanh toán" }),
-            /* @__PURE__ */ (0, import_jsx_runtime37.jsx)("b", { children: A.money(o.total) })
+      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("aside", { className: "card pad stack co-sum sticky top-[var(--dinh,84px)] gap-3.5 max-1023:static", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h2", { style: T18, children: "Chi tiết" }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("div", { className: "flex flex-col gap-2.5", children: o.lines.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(DongTien, { ten: x.name, phu: x.sub, x: { ...x, full: 0 } }, i)) }),
+        /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "co-tot flex flex-col gap-1.5 [border-top:1px_solid_var(--line)] pt-3 text-14", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(DongGiam, { O: o, ma: o.promo }),
+          /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "co-sumrow", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("span", { children: "Đã thanh toán" }),
+            /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("b", { children: A.money(o.total) })
           ] })
         ] })
       ] })
@@ -6695,12 +6799,12 @@
       title: "Đơn " + o.id,
       edit: () => "#/thanh-toan",
       crumb: [A.url.profile(), "Hồ sơ"],
-      than: /* @__PURE__ */ (0, import_jsx_runtime37.jsx)(BienNhan, { o })
+      than: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(BienNhan, { o })
     } : null;
   });
 
   // man/nen/KhongThay.tsx
-  var import_jsx_runtime38 = __toESM(require_jsx_runtime());
+  var import_jsx_runtime39 = __toESM(require_jsx_runtime());
   var KHU = [
     [A.url.practice(), "Luyện tập"],
     [A.url.mocks(), "Thi thử"],
@@ -6710,14 +6814,14 @@
   function KhongThay({ rieng, khu }) {
     var _a;
     const moiVao = rieng && !!((_a = A.auth) == null ? void 0 : _a.guest);
-    return /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "card empty", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(Be, { mood: "sad", s: 96 }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("h2", { children: A.uiTx("nfT") }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("p", { className: "muted", children: A.uiTx(rieng ? "nfOwn" : "nfS") }),
-      /* @__PURE__ */ (0, import_jsx_runtime38.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 8 }, children: [
-        moiVao ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("button", { type: "button", className: "btn b-r", "data-login": "page", children: A.uiTx("loginBtn") }) : null,
-        khu ? /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("a", { className: "btn " + (moiVao ? "b-o" : "b-r"), href: khu[0], children: A.uiTx("nfUp", { trang: khu[1] }) }) : null,
-        /* @__PURE__ */ (0, import_jsx_runtime38.jsx)("a", { className: "btn " + (khu || moiVao ? "b-o" : "b-r"), href: "#/", children: "Về trang chủ" })
+    return /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "card empty", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(Be, { mood: "sad", s: 96 }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("h2", { children: A.uiTx("nfT") }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("p", { className: "muted", children: A.uiTx(rieng ? "nfOwn" : "nfS") }),
+      /* @__PURE__ */ (0, import_jsx_runtime39.jsxs)("div", { className: "row", style: { justifyContent: "center", gap: 8 }, children: [
+        moiVao ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("button", { type: "button", className: "btn b-r", "data-login": "page", children: A.uiTx("loginBtn") }) : null,
+        khu ? /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { className: "btn " + (moiVao ? "b-o" : "b-r"), href: khu[0], children: A.uiTx("nfUp", { trang: khu[1] }) }) : null,
+        /* @__PURE__ */ (0, import_jsx_runtime39.jsx)("a", { className: "btn " + (khu || moiVao ? "b-o" : "b-r"), href: "#/", children: "Về trang chủ" })
       ] })
     ] });
   }
@@ -6727,7 +6831,7 @@
       title: "Không tìm thấy",
       none: true,
       /* trợ lý bé biết trang này không có (assist-open.js) */
-      than: /* @__PURE__ */ (0, import_jsx_runtime38.jsx)(KhongThay, { rieng: /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), khu: KHU.find((x) => h.indexOf(x[0] + "/") === 0) })
+      than: /* @__PURE__ */ (0, import_jsx_runtime39.jsx)(KhongThay, { rieng: /^#\/(thanh-toan\/don-hang|luyen-tap\/bai-mentor|dang-ky-thi)\//.test(h), khu: KHU.find((x) => h.indexOf(x[0] + "/") === 0) })
     };
   });
 

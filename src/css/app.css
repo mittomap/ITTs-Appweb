@@ -3053,7 +3053,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .ws-books{max-width:100%}@media (max-width:480px){.ws-books{display:flex;align-self:stretch}.ws-books a{flex:1;text-align:center;padding:8px 6px}}
 /* Tab kho đề ở trang Luyện tập (LuyenTap.tsx, 27/12/2026): .sh-seg cỡ lớn hơn vì là tab của cả trang; điện thoại chia đều, số đề xuống dòng dưới */
 /* Hàng tab đứng yên dưới thanh đầu trang khi trượt (anh 28/12/2026: "treo là cố định khi trượt"). Nền phủ kín bề ngang, dưới có dải mờ để thẻ không bị cắt ngang; 64px = thanh đầu trang (65 đến 67px), phần dư nằm dưới thanh đó; bóng 12px phía trên che khe hở */
-.pr-khod{position:sticky;top:64px;z-index:4;display:flex;margin:-8px -16px;padding:8px 16px;--nk:var(--bg);background:var(--nk);box-shadow:0 -12px 0 var(--nk)}.shell:has(.g-top) .pr-khod{--nk:var(--card);top:calc(68px / var(--vk,1))} /* khung khách nền trắng, thanh đầu trang 69px, điện thoại 57px */
+.pr-khod{position:sticky;top:64px;z-index:4;display:flex;margin:-8px -16px;padding:8px 16px;--nk:var(--bg);background:var(--nk);box-shadow:0 -12px 0 var(--nk)}.shell:has(.g-top) .pr-khod{--nk:var(--gxP);top:calc(68px / var(--vk,1))} /* khung khách nền trắng, thanh đầu trang 69px, điện thoại 57px */
 @media (max-width:759px){.shell:has(.g-top) .pr-khod{top:56px}}
 .pr-khod::after{content:'';position:absolute;left:0;right:0;top:100%;height:10px;background:linear-gradient(to bottom,var(--nk),transparent);pointer-events:none}
 .pr-khod~* :is(a,button,input,summary,[tabindex]){scroll-margin-top:136px} /* đi bằng phím Tab: nút không nằm khuất dưới hàng tab */
