@@ -8,6 +8,8 @@
 export const TREN_VERCEL = 21;
 /* Lần đồng bộ gần nhất: từ bản nào, ngày nào. Trang sơ đồ kể và tô vàng các cột vừa thêm từ sau bản này; đổi cùng lúc với TREN_VERCEL */
 export const LAN_CUOI = { tu: 18, ngay: '31/12/2026', them: ['orders.status có thêm trạng thái revoked (trung tâm thu hồi gói)'] };
+/* Bảng còn chờ anh duyệt, chưa lên main: trang sơ đồ tô cam và ghi nhãn. Duyệt xong thì để trống */
+export const CHO_DUYET = [];
 export const NHOM = [
   { id: 'kho', ten: 'Kho bài học', mo: 'Khóa, bài học, từng câu hỏi trong bài', bang: ['courses', 'lessons', 'lesson_parts', 'questions', 'orphan_lessons'] },
   { id: 'de', ten: 'Kho đề từng kỳ thi', mo: 'Đề Luyện tập, đề Thi thử. Mỗi kỳ thi một bảng đề, một bảng câu hỏi', bang: ['vstep_tests', 'vstep_questions', 'aptis_tests', 'aptis_questions', 'toeic_tests', 'toeic_questions'] },
@@ -17,6 +19,8 @@ export const NHOM = [
   { id: 'nop', ten: 'Đăng ký thi và bài nộp', mo: 'Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp', bang: ['exam_registrations', 'homework'] },
   { id: 'mt', ten: 'Hỏi Mentor', mo: 'Mentor, phòng, giờ trực, lượt xếp hàng gọi video, câu hỏi nhắn, buổi cộng bù, sự cố', bang: ['mentors', 'mentor_rooms', 'mentor_sessions', 'mentor_questions', 'mentor_issues'] },
   { id: 'tt', ten: 'Tài trợ thành viên', mo: 'Trường, câu lạc bộ, trưởng nhóm, đợt tài trợ, mã voucher', bang: ['sponsor_records', 'sponsor_codes', 'sponsor_logs'] },
+  { id: 'ns', ten: 'Nhân sự, học viên, chính sách chờ duyệt', mo: 'Nhân viên theo cây nhân sự, phần trung tâm ghi về học viên, chính sách leader soạn chờ duyệt', bang: ['employees', 'students', 'policy_requests'] },
+  { id: 'nt', ten: 'Nhánh tài trợ: người và nhóm', mo: 'Leader tài trợ, trưởng nhóm, và các nhóm của từng trưởng nhóm', bang: ['sponsor_members', 'sponsor_groups'] },
   { id: 'ht', ten: 'Phản ánh, trợ lý', mo: 'Phản ánh lỗi, câu trợ lý chưa trả lời được', bang: ['content_reports', 'assistant_misses'] }
 ];
 
@@ -87,6 +91,12 @@ export const BANG = {
 
   sponsor_records: { ten: 'Hồ sơ tài trợ', mo: 'Đơn vị, câu lạc bộ, trưởng nhóm, phân công, đợt, cài đặt. Mỗi thứ một dòng.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', record_type: 'school đơn vị, club câu lạc bộ hoặc phòng, leader trưởng nhóm, assignment ai phụ trách câu lạc bộ nào, campaign đợt tài trợ, setting cài đặt', code: 'Mã riêng trong app, không trùng trong cùng một loại, vd van-hien', sort_order: 'Thứ tự tạo, tăng dần', name: 'Tên đơn vị, câu lạc bộ, người hoặc đợt. Phân công, cài đặt thì trống', data: 'Nội dung đầy đủ của dòng này. Mã trưởng nhóm chỉ giữ bản băm', updated_at: 'Lúc sửa gần nhất' } },
   sponsor_codes: { ten: 'Mã voucher', mo: 'Mỗi mã một dòng, từ lúc lấy tới lúc kích hoạt, thu hồi.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã 8 ký tự, không trùng. Học viên thấy là TV-XXXX-XXXX', sort_order: 'Thứ tự tạo, tăng dần', campaign_id: 'Thuộc đợt nào (sponsor_records loại campaign)', club_id: 'Mã của câu lạc bộ nào (sponsor_records loại club)', leader_id: 'Trưởng nhóm đang giữ mã, tính vào số suất của người này (sponsor_records loại leader)', recipient_name: 'Tên người nhận. Trống là chưa ai nhận', recipient_phone: 'Số điện thoại người nhận, cũng là số đăng nhập. Trống là chưa ai nhận', duration_months: 'Được học bao nhiêu tháng', created_at: 'Lúc trưởng nhóm lấy mã', expires_at: 'Hạn kích hoạt. Trống là không hạn', activated_at: 'Lúc kích hoạt. Trống là chưa dùng', revoked_at: 'Lúc trung tâm hoặc trưởng nhóm thu hồi. Trống là còn hiệu lực', data: 'Nội dung đầy đủ: mức giảm, khóa được mở, add-on, máy đang học, tiền đã nhận', updated_at: 'Lúc sửa gần nhất' } },
+  /* Năm bảng của bản 24: lời mô tả từng cột lấy từ comment on trong bang/024 */
+  employees: { ten: 'Nhân viên', mo: 'Giám đốc, Admin, Leader tư vấn, Sale, Leader Mentor, Mentor, giáo viên, Leader Marketing, Marketing. Quan hệ 1 - 1 với accounts.' },
+  students: { ten: 'Học viên', mo: 'Phần riêng của học viên mà trung tâm ghi. Quan hệ 1 - 1 với accounts. Họ tên, ngày thi vẫn ở profiles.' },
+  policy_requests: { ten: 'Chính sách chờ duyệt', mo: 'Leader soạn giảm giá, tài trợ; Giám đốc hoặc Admin duyệt. Đang chờ thì chính sách cũ vẫn chạy.' },
+  sponsor_members: { ten: 'Người ở nhánh tài trợ', mo: 'Leader tài trợ và trưởng nhóm câu lạc bộ. Trưởng nhóm có thể chưa có tài khoản.' },
+  sponsor_groups: { ten: 'Nhóm của trưởng nhóm', mo: 'Một trưởng nhóm có nhiều nhóm, mỗi nhóm một dòng.' },
   sponsor_logs: { ten: 'Nhật ký tài trợ', mo: 'Ai làm gì, lúc nào.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', sort_order: 'Thứ tự ghi, tăng dần', action: 'Việc đã làm, vd lay-ma trưởng nhóm lấy mã, thu-hoi thu hồi, sao-luu bản trước lần đổi hàng loạt', actor: 'admin, thanh-vien, may, hoặc nhom: kèm mã trưởng nhóm', voucher_code: 'Mã voucher liên quan. Trống là việc chung', data: 'Chi tiết việc đã làm. Lần đổi hàng loạt thì kèm bản trước khi đổi ở truoc', created_at: 'Lúc làm' } },
   content_reports: { ten: 'Phản ánh lỗi nội dung', mo: 'Học viên bấm báo câu sai. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã phản ánh, không trùng', status: 'new mới, doing đang sửa, pub đã xuất bản, fixed đã sửa, skip bỏ qua', data: 'Lỗi ở đâu, học viên viết gì', created_at: 'Lúc gửi' } },
   assistant_misses: { ten: 'Câu trợ lý chưa trả lời được', mo: 'Để trung tâm bổ sung Thư viện kiến thức trợ lý. Giữ 500 dòng mới nhất.', cot: { id: 'Khóa chính, uuid máy chủ tự sinh', code: 'Mã, không trùng', question: 'Câu học viên hỏi', miss_type: 'khong chưa có câu trả lời, nguoi cần người thật, chon chưa chắc nên hỏi lại, sai trả lời chưa đúng ý', answer: 'Trợ lý đã trả lời gì', learner_type: 'Loại học viên', page: 'Đang ở trang nào', ask_count: 'Bị hỏi mấy lần', last_asked_at: 'Lần hỏi gần nhất' } },
@@ -1128,6 +1138,14 @@ sai | số[] | Lúc các lần gõ sai số điện thoại, trong một giờ
 acc | số | 1 là đã tạo tài khoản
 demo | số | 1 là mã của trường demo
 mau | chữ | Dấu bản mẫu của mã demo` },
+  'policy_requests.data': { ten: 'Nội dung xin đổi', cay: `
+cu | object | Giảm giá: nội dung đang chạy lúc soạn, theo từng khóa CAMPS, EARLY, PROMOS
+moi | object | Giảm giá: nội dung xin đổi thành, cùng các khóa với cu
+act | chữ | Tài trợ: lệnh sẽ chạy khi duyệt, vd prog, progdel, exams, goi, tran
+id | chữ | Tài trợ: mã của đợt hay của voucher
+v | object | Tài trợ: tham số của lệnh, đúng như trang Tài trợ gửi
+all | chữ | Tài trợ: 1 là đổi cả mã chưa ai nhận
+goc | chữ | Tài trợ: dấu của đợt lúc soạn, để biết đợt đã bị sửa trước khi duyệt` },
   'sponsor_logs.data': { ten: 'Một dòng nhật ký', cay: `
 luc | số, ms | Lúc làm
 ai | chữ | Ai làm

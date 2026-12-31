@@ -41,6 +41,35 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 - Cổng Mentor: cùng `admin.js`, dữ liệu và nút bấm ở `next/man/mentor/dieu-hanh/` (`hoi-mentor.md`), chế độ Mentor bật bằng `flag-mentor.js`. Máy chủ chạy thử: `scripts/apps-script/mentor.gs`.
 - Tiền tố class: trang quản trị + Cổng Mentor (`admin.css`) `qtr-`; trình soạn (`studio.css`) `st-`; tour `tour-`, `tp-`; `qt-` là của dạng câu hỏi (`qt.js`). Bước tour chỉ vào phần tử admin thì dùng selector `qtr-` (`A.fixSel` đổi selector cũ `ad-`). Không dùng `ad-`.
 
+## Nhân viên, chức danh, chờ duyệt (31/12/2026)
+
+Anh yêu cầu tạo nhân viên theo vai trò, có Giám đốc, có leader; giảm giá và tài trợ leader soạn phải chờ duyệt. Quyền chi tiết ở bảng dưới do Claude đề xuất, anh đã xem.
+
+- **Máy chủ:** `scripts/apps-script/nv.gs` (tab Sheet "Nhan vien", "Cho duyet") và `next/lib/may-chu/nhan-vien.ts` (bảng `employees`, `sponsor_members`, `sponsor_groups`, `students`, `policy_requests`), cùng câu trả lời. Action `mentor_nv_...`: `vao` (đăng nhập), `toi`, `ds`, `luu`, `khoa`, `mk` (cấp mật khẩu), `sale`, `chia` (giao học viên), `gui`, `cho`, `rut`, `duyet`.
+- **Cửa quyền:** `nvCua` / `cuaNhanVien` chạy trước mọi lượt gọi. Nhân viên đăng nhập bằng số điện thoại và mật khẩu, nhận khóa phiên `nv1...` 30 ngày, gửi ở đúng trường `key` như mật khẩu máy chủ. Chức danh đọc lại ở từng lượt gọi, nên khóa hay đổi chức danh là có hiệu lực ngay. Việc chưa khai ở `NV_VIEC` / `VIEC` thì ngoài Giám đốc, Admin không ai làm được: **thêm action mới cho nhân viên dùng thì khai ở cả hai bảng đó**. Không đủ quyền trả lỗi `quyen`.
+- **Mật khẩu máy chủ** (`MENTOR_KEY`) vẫn như cũ, ngang quyền Giám đốc: dùng để tạo Giám đốc đầu tiên, và khi mọi Giám đốc đều bị khóa.
+- **Ở Cổng Mentor** (gửi kèm `cong=1`) nhân viên có nối tên Mentor thì làm việc như Mentor đó.
+
+| Chức danh | Làm được | Không làm được, không thấy |
+|---|---|---|
+| Giám đốc | Mọi việc của Admin; duyệt chính sách; tạo, sửa, khóa Admin và Leader | |
+| Admin | Mọi trang; cấp, thu hồi gói; xác nhận tiền; duyệt thay khi Giám đốc vắng; tạo, khóa nhân viên thường | Tạo, sửa, khóa Giám đốc, Admin, Leader |
+| Leader tư vấn | Việc của Sale; thấy học viên cả nhóm và người chưa ai phụ trách; giao học viên cho Sale trong nhóm; soạn giảm giá (`CAMPS`, `EARLY`, `PROMOS`), đợt và suất tài trợ, chờ duyệt | Tự duyệt; tiền; người nhận mã, số của trưởng nhóm |
+| Sale | Học viên mình phụ trách (có số điện thoại), hồ sơ đăng ký thi của họ | Tiền, cấp gói, học viên của người khác |
+| Leader tài trợ | Trường, câu lạc bộ, trưởng nhóm: làm ngay. Đợt, số suất, kỳ thi, gói: chờ duyệt | Tiền, giá bán |
+| Trưởng nhóm | Trang riêng bằng mã như cũ (`afi.md`), không vào trang quản trị | |
+| Leader Mentor | Hàng chờ, phòng, ca trực của Mentor đang có; bài đã chấm; phản ánh | Thêm, bỏ Mentor, đặt mã Cổng Mentor; số điện thoại; tiền |
+| Giáo viên | Chấm bài; vào Cổng Mentor nếu đã nối tên Mentor | Số điện thoại, tiền |
+| Mentor | Cổng Mentor | Trang quản trị |
+| Leader Marketing | Mã giới thiệu; soạn chiến dịch ưu đãi (`CAMPS`), chờ duyệt | Tên, số điện thoại học viên |
+| Marketing | Xem mã giới thiệu, số lượt dùng | Sửa mã, ai đã dùng |
+
+- **Chờ duyệt:** chính sách cũ vẫn chạy tới khi được duyệt. Tài trợ: duyệt xong máy chủ chạy đúng lệnh đã soạn; thứ sắp đổi mà đã khác lúc soạn thì báo soạn lại (`LECH` ở `afi-luat.gs`). Giảm giá: bản PostgreSQL xuất bản luôn (`xb: 1`), bản Google Sheet chỉ ghi dấu (`xb: 0`), người duyệt xuất bản như thường. Không ai tự duyệt bản mình soạn vì Leader không có quyền duyệt.
+- **Hồ sơ đăng ký thi** chia theo số điện thoại trong hồ sơ: số chưa có tài khoản thì Leader tư vấn, Admin, Giám đốc thấy.
+- **Nghỉ việc:** khóa chứ không xóa. Tài khoản học của người đó vẫn dùng được như học viên; lúc đó mật khẩu lại cấp ở trang Học viên.
+- **Chưa chặn dò mật khẩu nhân viên ở bản PostgreSQL** (chờ phương án chung của anh, docs/04). Bản Google Sheet: sai 10 lần thì số đó chờ 15 phút.
+- **Kiểm:** `node scripts/nhan-vien-test.js` (ca chung `scripts/nhan-vien-ca.js`), `cd next && npm run kiem-api` chạy cùng các ca đó trên PostgreSQL rồi so từng câu trả lời.
+
 ## Thêm việc cho luồng khác
 
 Mỗi luồng tự thêm mục admin của mình: một dòng trong `SECTIONS`, phần còn lại ở file riêng trong `src/admin/` nếu dài hơn vài ô (ghi vào `src/thu-tu-ma.json`, thêm vào danh sách đăng artifact docs/03 mục 5). Cổng Mentor tự có theo.

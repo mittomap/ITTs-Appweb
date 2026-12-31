@@ -163,6 +163,16 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
   }, [ky]);
   return (
     <>
+      {/* khách tới từ Học thử: tên trang và lối về, vì thanh trên của khách không ghi tên trang (docs/10 mục "Một màn một khung") */}
+      {A.auth?.guest ? (
+        <div className="flex flex-col items-start" data-kdkhach="">
+          <a className="inline-flex items-center gap-1.5 min-h-11 text-15 font-semibold text-ink2 no-underline" href="#/hoc-thu">
+            <Icon ve="back" s={16} />
+            {A.uiTx('kdKhachVe')}
+          </a>
+          <h2 className="gx-h2 m-0">{A.uiTx(loai === 'p' ? 'kdKhachP' : 'kdKhachM')}</h2>
+        </div>
+      ) : null}
       {ds.length > 1 ? (
         <div className="pr-khod">
           <nav ref={hang} className="sh-seg pr-kho max-w-full max-560:flex max-560:flex-1 max-560:min-w-0 max-560:rounded-18" data-tour-at="kho" aria-label={A.uiTx(L.nhom)}>

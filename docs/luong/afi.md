@@ -153,3 +153,7 @@ Trạng thái ở app: `store.afi[<mã>]` = `{ cids, pct, months, club, prog, un
 - `node scripts/tai-tro-test.js` (~10 giây): luật, Sheet, nhận dữ liệu từ web. `cd next && npm run kiem-tai-tro`: cùng ca trên PostgreSQL. `cd next && node scripts/kiem-nhap.mjs`: chuyển Sheet sang PostgreSQL.
 - `node scripts/afi-test.js` (~2 phút, `SHOT=<thư mục>` để chụp): khách, trưởng nhóm, đăng nhập, giảm một phần, add-on, thu hồi, trang quản trị. Máy chủ giả chạy mã `.gs` thật, tạo mã theo ý bằng `scripts/tai-tro-gia.js`.
 - Bản đang chạy: `node scripts/tester-that.js`, bước "voucher hai phía" (chỉ đọc).
+
+## Leader soạn, chờ duyệt (31/12/2026)
+
+Nhân viên có chức danh Leader tài trợ hoặc Leader tư vấn đổi đợt, số suất, kỳ thi, gói thì `soanLam`, `soanXin` ở `afi-luat.gs` ghi một bản chờ duyệt, câu trả lời kèm `cho` (câu mô tả); chính sách cũ chạy tới khi Giám đốc hoặc Admin duyệt (`duyetXin`). Leader tài trợ tạo trường, câu lạc bộ, trưởng nhóm thì có ngay. Leader tư vấn không thấy người nhận mã, số và mã vào của trưởng nhóm; bảng quà kèm vẫn có giá trị quà vì đó là phần của chính sách. Bản PostgreSQL nối trưởng nhóm với tài khoản ở `sponsor_members`, nhóm của họ ở `sponsor_groups` (`noiTruongNhom`, `noiNhom` ở `tai-tro.ts`), học viên kích hoạt mã thì `students.source` là `tai-tro`. Quyền từng chức danh: `quan-tri.md` mục Nhân viên.

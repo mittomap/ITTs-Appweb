@@ -374,9 +374,9 @@ function Dau({ ten, phu, mau, ben }: { ten: string; phu: string; mau?: boolean; 
     </div>
   );
 }
-export function BieuDo({ cid, ky }: { cid: string; ky: string }) {
+export function BieuDo({ cid, ky, ben }: { cid: string; ky: string; ben?: ReactNode }) {
   const D = A.tienDo.bieuDo(cid);
-  if (!D) return null;
+  if (!D) return ben ? <div className="flex">{ben}</div> : null;
   /* Core là phần thi riêng của APTIS; TOEIC chỉ có Nghe, Đọc */
   const kn = D.kyNang.filter(([k]) => (k === 'core' ? ky === 'APTIS' : ky !== 'TOEIC' || k === 'listening' || k === 'reading')),
     B = D.baiHoc,
@@ -384,7 +384,7 @@ export function BieuDo({ cid, ky }: { cid: string; ky: string }) {
   return (
     <>
       <section className="stack pg-sec gap-3 [container-type:inline-size]" data-bdtd="tong">
-        <Dau ten={t('tdT')} phu={t('tdS')} mau={D.mau} />
+        <Dau ten={t('tdT')} phu={t('tdS')} mau={D.mau} ben={ben} />
         <div className="grid gap-3.5 grid-cols-[minmax(0,1fr)] [@container_(min-width:640px)]:grid-cols-[repeat(2,minmax(0,1fr))] [@container_(min-width:960px)]:grid-cols-[repeat(3,minmax(0,1fr))]">
           <VongBai so={[B.xong, B.dang, B.chua]} />
           <CotNgay ds={D.phutNgay.ds} muc={D.phutNgay.mucTieu} />

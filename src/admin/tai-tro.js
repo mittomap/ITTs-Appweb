@@ -11,14 +11,15 @@
   const TRANG = { taitro: 'tai-tro', ttnguoi: 'tai-tro-nguoi', ttdot: 'tai-tro-dot', ttma: 'tai-tro-ma', ttcai: 'tai-tro-cai-dat' }, at = () => { const p = String(U() ? U().route() : '').split('/'); try { return [TRANG[p[0]] || '', decodeURIComponent(p[1] || '')]; } catch (e) { return [TRANG[p[0]] || '', '']; } };
   const on = () => !!U() && /^(taitro|ttnguoi|ttdot|ttma|ttcai)(\/|$)/.test(U().route()), draw = () => { if (on()) U().rerender(); }, go = (h) => { X.f = null; if (A.loc.hash === '#/' + h) draw(); else A.loc.hash = '#/' + h; };
   const by = (k, id) => (X.d[k] || []).find((x) => x.id === id) || {}, live = (a) => a.from <= now() && (!a.to || a.to > now());
-  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
+  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : r.error === 'quyen' ? 'Chức danh của bạn không làm được việc này. Bạn nhờ Admin nhé.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
   const key = () => localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '';
 
   /* ---------- Máy chủ ---------- */
   const send = (act, p) => { X.busy = true; return F.send(act, Object.assign({ key: key() }, p)).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok && r.leads) { X.d = r; X.err = ''; X.log = null; } else if (!r.ok && (!X.d || r.error === 'key')) { X.err = errTx(r); X.sai = r.error === 'key'; if (X.sai) X.d = null; } return r; }); };
   const load = (force) => { if (!key() || X.busy || (!force && X.d && Date.now() - X.at < 60000) || (X.err && !force)) return; send('admin').then(() => on() && !X.f && draw()); };
   /* Bấm một nút: gọi máy chủ, báo kết quả, vẽ lại */
-  const act = (b, name, p, done) => A.busyBtn(send(name, p).then((r) => { if (r.ok) A.toast(done, 'ok'); else A.toast(errTx(r), { type: 'err' }); if (r.ok) draw(); return r; }), b);
+  const bao = (r, t) => A.toast(r.cho ? 'Đã gửi duyệt: ' + esc(r.cho) + '. Số cũ vẫn chạy tới khi được duyệt.' : t, 'ok'); /* leader soạn chính sách thì chờ duyệt (nv.gs) */
+  const act = (b, name, p, done) => A.busyBtn(send(name, p).then((r) => { if (r.ok) bao(r, done); else A.toast(errTx(r), { type: 'err' }); if (r.ok) draw(); return r; }), b);
   const ask = (title, text, ok) => A.dialog({ title: esc(title), html: `<p class="muted">${esc(text)}</p>`, ok, cancel: 'Hủy', cls: 'dlg-sm' });
 
   /* ---------- Mảnh dùng chung ---------- */
@@ -190,16 +191,16 @@
       if (o.t === '+') o.t = ''; if (o.cc) o.c = o.cc; if (!P.length && n) { const r = await send('prog', { v: newDot() }); if (!r.ok) return fail(errTx(r)); v.p = o.p = r.id; }
       const sdt = String(v.phone || '').replace(/\D/g, '').replace(/^84/, '0'), cu = v.ng && sdt ? X.d.leads.find((x) => x.phone === sdt) : null; /* một số một người: mở người đó ra thêm nhóm */
       if (cu) return ask('Số này là của ' + cu.name, `${cu.name} đã có trong danh sách. Bạn mở ra rồi chọn thêm nhóm phụ trách và số suất, không cần tạo người mới.`, 'Mở ' + cu.name).then((ok) => ok && go('tai-tro-nguoi/' + cu.id));
-      const r = await send('nhanh', { v: Object.assign(o, { n }) }); if (!r.ok) return fail(errTx(r)); gotTok(r); A.toast('Đã thêm', 'ok'); go(v.ng ? 'tai-tro-nguoi' : 'tai-tro/' + r.cid); },
-    clb: async () => { const r = await send('clb', { v: V() }); if (!r.ok) return fail(errTx(r)); A.toast('Đã lưu', 'ok'); X.f = null; draw(); },
+      const r = await send('nhanh', { v: Object.assign(o, { n }) }); if (!r.ok) return fail(errTx(r)); gotTok(r); bao(r, 'Đã thêm'); go(v.ng ? 'tai-tro-nguoi' : 'tai-tro/' + r.cid); },
+    clb: async () => { const r = await send('clb', { v: V() }); if (!r.ok) return fail(errTx(r)); bao(r, 'Đã lưu'); X.f = null; draw(); },
     lead: async () => { const v = V(), l = by('leads', v.id), gone = clubsOf(l).filter((c) => !v.cls.includes(c.id)); if (!v.cls.length && !(await ask('Bỏ hết nơi phụ trách?', `${l.name} sẽ không lấy mã được nữa. Mã đã phát vẫn dùng bình thường.`, 'Đồng ý'))) return;
       const held = X.d.grants.filter((g) => g.o === l.id && g.st === 'new' && gone.some((c) => c.id === g.cl)).length; if (v.cls.length && held && !(await ask('Bỏ ' + gone.map((c) => c.name).join(', ') + '?', `${held} mã chưa dùng ở đây vẫn tính vào suất của ${l.name}. Muốn chuyển cho người khác thì mở nơi đó, bấm Đổi người.`, 'Vẫn bỏ'))) return;
-      const r = await send('lead', { v }); if (!r.ok) return fail(errTx(r)); A.toast('Đã lưu', 'ok'); go('tai-tro-nguoi'); },
+      const r = await send('lead', { v }); if (!r.ok) return fail(errTx(r)); bao(r, 'Đã lưu'); go('tai-tro-nguoi'); },
     prog: async () => { const v = V(); if (v.name.trim().length < 2) return fail('Nhập tên đợt.'); if (!v.cids.length) return fail('Chọn ít nhất một khóa học.'); if (!(+v.pct >= 1)) return fail('Mức giảm từ 1 đến 99%.'); const p = v.id ? by('progs', v.id) : null, o = Object.assign(clone(v), { add: addOfV(v) }); delete o.ad; const ky = (x) => JSON.stringify([F.gom(x.cids).slice().sort(), +x.months, x.pick, (x.add || []).map((y) => [y.k, y.n, y.gia])]), n = p ? X.d.grants.filter((g) => g.p === p.id && g.st === 'new' && !g.held).length : 0;
       if (n && ky(p) !== ky(o)) { const k = await A.dialog({ title: `Đổi cả ${n} mã chưa ai nhận?`, html: `<p class="muted">Mã, link và hạn giữ nguyên, chỉ đổi gói học theo đợt. Mã đã có người nhận không đổi.</p><div class="afa-da"><button type="button" class="btn b-r btn-sm" data-dlg="all">Đổi cả ${n} mã</button><button type="button" class="btn b-o btn-sm" data-dlg="new">Chỉ mã lấy từ nay</button></div>`, cancel: 'Hủy', cls: 'dlg-sm' }); if (k !== 'all' && k !== 'new') return; o.ma = k === 'all'; }
       const r = await send('prog', { v: o }); if (!r.ok) return fail(errTx(r)); A.toast(r.ma ? 'Đã lưu, đã đổi ' + r.ma + ' mã' : 'Đã lưu', 'ok'); go('tai-tro-dot'); },
     goi: async () => { const v = V(); if (!v.cids.length) return fail('Chọn ít nhất một khóa học.'); if (!(+v.months >= 1)) return fail('Nhập số tháng học.'); const g = X.d.grants.find((x) => x.id === v.id) || {}, cu = g.cids || [], moi = v.cids.filter((c) => !v.cu.includes(c)); /* mã cũ có thể ghi cả hai kỳ thi cùng cấp: giữ nguyên phần đang có */
-      const r = await send('goi', { id: v.id, v: { cids: v.cu.every((c) => v.cids.includes(c)) ? cu.concat(moi) : v.cids, months: +v.months, add: addOfV(v) } }); if (!r.ok) return fail(errTx(r)); A.toast('Đã lưu gói', 'ok'); go('tai-tro-ma'); }
+      const r = await send('goi', { id: v.id, v: { cids: v.cu.every((c) => v.cids.includes(c)) ? cu.concat(moi) : v.cids, months: +v.months, add: addOfV(v) } }); if (!r.ok) return fail(errTx(r)); bao(r, 'Đã lưu gói'); go('tai-tro-ma'); }
   };
   document.addEventListener('submit', (e) => { const k = e.target.dataset && e.target.dataset.ttform; if (!k) return; e.preventDefault(); X.f.err = ''; A.busyBtn(saves[k](), e.target.querySelector('[type=submit]')); });
 

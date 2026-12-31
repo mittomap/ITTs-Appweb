@@ -9,9 +9,9 @@
   /* Tên một ô cho máy đọc màn hình: bài đã có, hoặc bài sắp mở */
   A.rdTen = (s, i, cu) => (s ? T('hzLesson', { n: s.no }) + ' · ' + s.title + ' · ' + rdStt(s, cu) : T('hzLesson', { n: i + 1 }) + ' · ' + T('hzSoon'));
 
-  /* Đường nhỏ chỉ chiếm một lần bấm Tab; mũi tên đi qua từng buổi */
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hide(); return; } const a = e.target.closest && e.target.closest('.rs a,.nd a,.nd button'), k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!a || !k) return;
-    const L = [...a.closest('.rs,.nd').querySelectorAll('a,button')], i = L.indexOf(a), R = (x) => x.getBoundingClientRect(), nguoc = /Left|Right/.test(e.key) && [L[i + 1], L[i - 1]].some((x, j) => x && x.parentNode.offsetTop === a.parentNode.offsetTop && (R(x).left < R(a).left) === !j); /* hàng chẵn đi ngược: phím phải vẫn sang phải */ const b = L[i + (nguoc ? -k : k)]; e.preventDefault(); if (b) { a.tabIndex = -1; b.tabIndex = 0; b.focus(); } });
+  /* Con đường chỉ chiếm một lần bấm Tab; mũi tên đi qua từng buổi */
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { hide(); return; } const a = e.target.closest && e.target.closest('.nd a,.nd button'), k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!a || !k) return;
+    const L = [...a.closest('.nd').querySelectorAll('a,button')], i = L.indexOf(a), R = (x) => x.getBoundingClientRect(), nguoc = /Left|Right/.test(e.key) && [L[i + 1], L[i - 1]].some((x, j) => x && x.parentNode.offsetTop === a.parentNode.offsetTop && (R(x).left < R(a).left) === !j); /* hàng chẵn đi ngược: phím phải vẫn sang phải */ const b = L[i + (nguoc ? -k : k)]; e.preventDefault(); if (b) { a.tabIndex = -1; b.tabIndex = 0; b.focus(); } });
 
   const isCur = (a) => a.getAttribute('aria-current') === 'step';
 
