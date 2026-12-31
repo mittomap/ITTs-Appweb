@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { A, type KhoaHoc } from '../nen/app';
 import { Icon } from '../nen/chung';
+import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho } from '../nen/man';
 import { BieuDoChang } from './BieuDoChang';
 import { K, U } from './chung';
@@ -77,6 +78,9 @@ export function ChangKhach({ c0, noi }: { c0: KhoaHoc; noi: { mo: string } }) {
                         {x.ten}
                       </button>
                     ))}
+                  </div>
+                  <div className="flex">
+                    <Html h={A.curCmp(c.id)} />
                   </div>
                 </div>
               ) : null}
