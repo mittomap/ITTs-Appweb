@@ -2,6 +2,7 @@
    Hai bảng quan hệ 1 - 1, chung khóa chính id (login_phone chỉ là số đăng nhập, không trùng): accounts (đăng nhập), profiles (thông tin cá nhân, ho-so.ts). Thiếu một bên thì database từ chối.
    Tiến độ học, khóa đã mua nằm ở learning_records, mỗi bài, mỗi đề một dòng (hoc.ts).
    Hai máy cùng học: revision (app gọi là rev) là số lần lưu, máy gửi rev cũ nhận lại bản mới để tự gộp rồi gửi lại. */
+import { quenTaiTro } from './tai-tro';
 import { randomInt } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, bamMatKhau, chu, chuTho, dungMatKhau, laQuanTri, loi, ngayGio, SAI_KHOA, sha, type P, type TraLoi } from './chung';
@@ -64,12 +65,6 @@ export async function tachHocCu(): Promise<number> {
   return n;
 }
 
-/* Học viên được cấp lại mật khẩu: báo web giới thiệu bỏ dấu mật khẩu cũ trên các suất tài trợ của số này (afi.gs afiQuen) */
-async function baoTaiTro(phone: string) {
-  const k = process.env.AFI_WEB_K; if (!k) return;
-  try { await fetch('https://thetutors.edu.vn/api/tai-tro', { method: 'POST', body: new URLSearchParams({ action: 'quen', k, phone }), signal: AbortSignal.timeout(8000) }); } catch { /* mạng lỗi thì trung tâm mở máy ở Quản trị web */ }
-}
-
 export async function taiKhoan(p: P): Promise<TraLoi> {
   const act = p.action.replace(/^mentor_tk_/, ''), phone = soDT(p.phone);
   if (act === 'ping') return { ok: true, tk: 1 };
@@ -82,7 +77,7 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
       const tam = String(randomInt(100000, 1000000)), h = await bamMatKhau(bam('tk|' + sha('itts-tk|' + phone + '|' + tam))); /* app băm giống js/dong-bo.js (mark) */
       const r = phone ? await db.query('update accounts a set temp_password_hash = $2 from profiles p where a.login_phone = $1 and p.id = a.id returning p.registered_name', [phone, h]) : null;
       if (!r?.rows[0]) return loi('none');
-      await baoTaiTro(phone);
+      await quenTaiTro(phone);
       return { ok: true, name: r.rows[0].registered_name, tam };
     }
     return phone ? giaoDich('tk:' + phone, (c) => capKhoa(c, phone, p)) : loi('bad');

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 252916794cc3bbbb */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3d1c2d7c50bc5a41 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2032,7 +2032,7 @@
   }
   function TheChang({ c, chao: chao2, ten, phu, nut, nay, link, tien }) {
     const muc = A.stageRange(c) || c.target || "", pt = A.courseProgress(c);
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "hz-c relative overflow-hidden rounded-28 max-640:rounded-22 [container-type:inline-size] [background:linear-gradient(120deg,color-mix(in_srgb,var(--ac)_2%,var(--card)),color-mix(in_srgb,var(--ac)_8%,var(--card)))]", "data-chang": c.id, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:1000px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:1000px)]:pr-5", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "hz-c relative overflow-hidden rounded-28 max-640:rounded-22 [container-type:inline-size] [background:linear-gradient(120deg,color-mix(in_srgb,var(--ac)_2%,var(--card)),color-mix(in_srgb,var(--ac)_8%,var(--card)))]", "data-chang": c.id, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:900px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:900px)]:pr-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "min-w-0 flex flex-col items-start gap-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
@@ -2059,7 +2059,7 @@
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "hz-a flex flex-wrap items-center gap-3 mt-2 max-640:w-full max-640:gap-2", children: nut })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: TO, c, nay, link, muc, className: "[@container_(max-width:600px)]:hidden [@container_(max-width:999.98px)]:mt-4 [@container_(max-width:999.98px)]:mx-auto" }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: TO, c, nay, link, muc, className: "[@container_(max-width:600px)]:hidden [@container_(min-width:900px)_and_(max-width:1077.98px)]:[zoom:.86] [@container_(max-width:899.98px)]:mt-4 [@container_(max-width:899.98px)]:mx-auto" }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: NHO2, c, nay, link, muc, className: "mt-7 mx-auto max-w-105 [@container_(min-width:600.02px)]:hidden" })
     ] }) });
   }
@@ -5549,7 +5549,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("svg", { "aria-hidden": "true", viewBox: "0 0 22 20", width: "22", height: "20", className: "mt-0.5 text-redI", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: TICH[i % 2], ...NET, strokeWidth: "2.7" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { className: "block text-17 leading-[1.4] max-759:text-16", children: y.t }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: y.s.replace("{phut}", phut2) })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: A.dien(y.s, { ...A.hanV(A.TUTOR), phut: phut2 }) })
           ] })
         ] }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", "data-xuong-gia": true, className: "btn b-r self-start max-900:hidden", onClick: xuong, children: G3.nut })

@@ -48,7 +48,8 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Màu biểu tượng từng mục: `A.mauMuc` (`util.js`), `DISPLAY.navMau` (menu trang quản trị, Cổng Mentor: `A.mauMucQt`, `navMauQt`). Khung vẽ bằng React: `next/man/nen/Khung.tsx` |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
 | `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, khối mở đầu lớn (màn React dùng `MoDau` ở `next/man/nen/chung.tsx`; docs/10 mục 50), linh vật, đọc to |
-| `co-chu.js` | Nút Cỡ chữ trên thanh trên (app, trang quản trị, Cổng Mentor): `A.coChuBtn`, `A.coK()` nhân vào `A.applyUiZoom`, `A.coMedia` nhân mốc `@media`. Mã cần bề rộng màn để chọn bố cục thì gọi `A.khopMan`, `A.rongMan` (docs/10 mục 85). Test `co-chu-test.js` |
+| `phong.js` | Người học chọn phông, trong hộp Cỡ chữ: `A.phongHtml`, `A.phongDat`, `A.apPhong` đặt `--phong` (docs/10 mục 86). Test chung `co-chu-test.js` |
+| `co-chu.js` | Nút Cỡ chữ (thanh kéo 90 đến 140%, ba điểm khuyến nghị) trên thanh trên (app, trang quản trị, Cổng Mentor): `A.coChuBtn`, `A.coK()` nhân vào `A.applyUiZoom`, `A.coMedia` nhân mốc `@media`. Mã cần bề rộng màn để chọn bố cục thì gọi `A.khopMan`, `A.rongMan` (docs/10 mục 85). Test `co-chu-test.js` |
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học và đường các ngày ở Lộ trình (`data-rdh`). Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra); con đường uốn ở thẻ chặng Trang chủ là `TheChang` (`next/man/trang-chu/TheChang.tsx`, docs/10 mục 74, kiểm `the-chang-test.js`) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'`. Mở nhiều thẻ: thẻ kia ghi thì dữ liệu nhận ngay, màn gom lại vẽ một lần (`veLai`, đợi 150 ms); kiểm `hai-the-test.js` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
@@ -59,7 +60,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |
-| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Hiện chưa màn nào gọi: voucher đã sang web, thanh toán dùng ảnh VietQR |
+| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Ảnh voucher tài trợ dùng (`afi-voucher.js`); thanh toán dùng ảnh VietQR |
 | `sw.js` (gốc repo), đăng ký ở `mat-mang.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang

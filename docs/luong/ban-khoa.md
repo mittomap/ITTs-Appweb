@@ -29,6 +29,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 >
 > **Đợt 5 (30/12/2026): ba nhóm bán.** Đầy đủ: docs/02 mục "Ba nhóm bán: App, Mentor, Giáo viên 1-1". Kiểm: `node scripts/kem1-test.js`.
 > - App theo tháng; Mentor theo ngày, theo tháng, theo buổi (Mentor 1-1); Giáo viên 1-1 theo buổi, một giá. Đã bỏ: App kèm Mentor, tab Học 1 kèm 1, giá Giáo viên theo B1, B2, gói chấm 10 bài, buổi 90 phút.
+> - **Giá, thời hạn, giờ trực không gõ vào màn nào** (anh 31/12/2026): đọc `A.GOAL`, `A.MENTOR_UNITS`, `A.TUTOR`, `A.PAYMENT`, `A.hanV()`. `node scripts/noi-gia-test.js` đổi thử mọi số rồi đọc mọi màn, còn số cũ là kêu; chạy sau mỗi lần thiết kế lại. Thời hạn sửa ở admin › Bảng giá (Giáo viên, Mentor 1-1) và Thanh toán.
 > - Chọn gói, giá, câu Zalo, khung hiện: hàm `A.k1*` cuối `goal-calc.js` (web chép nguyên file). Đừng viết lại cách tính ở chỗ khác.
 
 > **Chân trang của trung tâm** ở mọi trang khách (30/12/2026): `next/man/nen/ChanTrang.tsx`, docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `node scripts/chan-trang-test.js`.
