@@ -1,4 +1,4 @@
-/* Tài trợ thành viên (docs/luong/afi.md): phần dùng chung của trang trưởng nhóm (views/afi-nhom.js) và mục Tài trợ thành viên ở trang quản trị (src/admin/tai-tro.js):
+/* Tài trợ thành viên (docs/luong/afi.md): phần dùng chung của trang trưởng nhóm (views/afi-nhom.js) và mục Quản lý tài trợ ở trang quản trị (src/admin/tai-tro.js):
    trạng thái một mã, giá trị gói, lời nhắn viết sẵn. Bổ sung vào A.afi (afi.js). Luật cấp mã ở máy chủ: scripts/apps-script/afi-luat.gs */
 (function (A) {
   if (!A.afi) return;

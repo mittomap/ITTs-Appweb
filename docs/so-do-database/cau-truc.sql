@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 23: 36 bảng, 427 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 24: 41 bảng, 486 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -723,6 +723,133 @@ create table sponsor_logs (
   UNIQUE (sort_order)
 );
 create index sponsor_logs_voucher_code_idx on sponsor_logs (voucher_code, sort_order DESC) WHERE (voucher_code <> ''::text);
+
+-- ==================== Nhân sự, học viên, chính sách chờ duyệt ====================
+-- Nhân viên theo cây nhân sự, phần trung tâm ghi về học viên, chính sách leader soạn chờ duyệt
+
+-- Nhân viên. Giám đốc, Admin, Leader tư vấn, Sale, Leader Mentor, Mentor, giáo viên, Leader Marketing, Marketing. Quan hệ 1 - 1 với accounts.
+create table employees (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính
+  account_id           uuid not null,                           -- FK. Tài khoản đăng nhập của nhân viên
+  employee_number      int generated always as identity,        -- Số thứ tự, app hiện thành NV0001
+  role                 text not null,                           -- Vai trò: director giám đốc, admin, sales tư vấn bán hàng, mentor, teacher giáo viên, marketing
+  is_leader            boolean not null default false,          -- Leader của nhóm: thêm quyền của leader, mức quyền ghi ở docs/luong/quan-tri.md
+  manager_id           uuid,                                    -- FK. Người quản lý trực tiếp, nối lại chính employees. Dùng để vẽ cây nhân sự và lọc học viên của cả nhóm
+  is_active            boolean not null default true,           -- Đang làm việc. Tắt là không vào được trang quản trị ngay lượt gọi kế
+  mentor_id            uuid,                                    -- FK. Dòng của người này ở mentors, để vào Cổng Mentor bằng tài khoản nhân viên
+  started_on           date,                                    -- Ngày bắt đầu làm
+  note                 text not null default '',                -- Ghi chú nội bộ
+  invite_password_hash text not null default '',                -- Mật khẩu trung tâm vừa đưa, đã băm (scrypt), chờ nhân viên dùng lần đầu. Dùng xong thành mật khẩu của tài khoản rồi để trống
+  activated_at         timestamptz,                             -- Lúc đăng nhập lần đầu bằng mật khẩu tạm trung tâm đưa. Trống: chưa vào lần nào, chỉ mật khẩu ở invite_password_hash mở được trang quản trị, mật khẩu cũ của tài khoản thì không
+  last_login_at        timestamptz,                             -- Lần đăng nhập gần nhất
+  created_by           text not null default '',                -- Ai tạo
+  created_at           timestamptz not null default now(),      -- Lúc tạo
+  updated_by           text not null default '',                -- Ai sửa lần cuối
+  updated_at           timestamptz not null default now(),      -- Sửa lần cuối lúc nào
+  CHECK (((NOT is_leader) OR (role = ANY (ARRAY['sales'::text, 'mentor'::text, 'marketing'::text])))),
+  CHECK ((role = ANY (ARRAY['director'::text, 'admin'::text, 'sales'::text, 'mentor'::text, 'teacher'::text, 'marketing'::text]))),
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE RESTRICT,
+  FOREIGN KEY (manager_id) REFERENCES employees(id) ON DELETE SET NULL,
+  FOREIGN KEY (mentor_id) REFERENCES mentors(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (account_id),
+  UNIQUE (employee_number),
+  UNIQUE (mentor_id)
+);
+create index employees_manager_id_idx on employees (manager_id) WHERE (manager_id IS NOT NULL);
+create index employees_role_idx on employees (role, is_active);
+
+-- Học viên. Phần riêng của học viên mà trung tâm ghi. Quan hệ 1 - 1 với accounts. Họ tên, ngày thi vẫn ở profiles.
+create table students (
+  id             uuid not null default gen_random_uuid(), -- PK. Khóa chính
+  account_id     uuid not null,                           -- FK. Tài khoản đăng nhập của học viên
+  student_number int generated always as identity,        -- Số thứ tự, app hiện thành HV00001
+  advisor_id     uuid,                                    -- FK. Nhân viên tư vấn đang phụ trách
+  source         text not null default '',                -- Biết tới trung tâm từ đâu, vd facebook, gioi-thieu
+  note           text not null default '',                -- Ghi chú nội bộ, học viên không thấy
+  created_at     timestamptz not null default now(),      -- Lúc thành học viên
+  updated_at     timestamptz not null default now(),      -- Trung tâm sửa lần cuối lúc nào
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+  FOREIGN KEY (advisor_id) REFERENCES employees(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (account_id),
+  UNIQUE (student_number)
+);
+create index students_advisor_id_idx on students (advisor_id, created_at DESC) WHERE (advisor_id IS NOT NULL);
+create index students_created_at_idx on students (created_at DESC);
+
+-- Chính sách chờ duyệt. Leader soạn giảm giá, tài trợ; Giám đốc hoặc Admin duyệt. Đang chờ thì chính sách cũ vẫn chạy.
+create table policy_requests (
+  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính
+  kind          text not null,                           -- discount giảm giá (chiến dịch, Early bird, mã giảm giá), sponsorship tài trợ thành viên
+  title         text not null,                           -- Xin đổi gì, người duyệt đọc dòng này
+  data          json not null,                           -- Nội dung xin đổi. discount: cu, moi theo từng khóa nội dung. sponsorship: act và tham số của lệnh tài trợ
+  status        text not null default 'pending',         -- pending chờ duyệt, approved đã duyệt, rejected từ chối, withdrawn người soạn rút lại
+  requested_by  uuid not null,                           -- FK. Tài khoản của người soạn: nhân viên hoặc Leader tài trợ
+  reviewed_by   uuid,                                    -- FK. Tài khoản của người duyệt. Trống khi vào bằng mật khẩu máy chủ, xem reviewer_name
+  reviewer_name text not null default '',                -- Tên người duyệt lúc duyệt
+  review_note   text not null default '',                -- Lời nhắn của người duyệt cho người soạn
+  reviewed_at   timestamptz,                             -- Lúc duyệt, từ chối hoặc rút lại
+  created_at    timestamptz not null default now(),      -- Lúc gửi duyệt
+  CHECK ((kind = ANY (ARRAY['discount'::text, 'sponsorship'::text]))),
+  CHECK ((status = ANY (ARRAY['pending'::text, 'approved'::text, 'rejected'::text, 'withdrawn'::text]))),
+  FOREIGN KEY (requested_by) REFERENCES accounts(id) ON DELETE RESTRICT,
+  FOREIGN KEY (reviewed_by) REFERENCES accounts(id) ON DELETE RESTRICT,
+  PRIMARY KEY (id)
+);
+create index policy_requests_requested_by_idx on policy_requests (requested_by, created_at DESC);
+create index policy_requests_status_idx on policy_requests (status, created_at DESC);
+
+-- ==================== Nhánh tài trợ: người và nhóm ====================
+-- Leader tài trợ, trưởng nhóm, và các nhóm của từng trưởng nhóm
+
+-- Người ở nhánh tài trợ. Leader tài trợ và trưởng nhóm câu lạc bộ. Trưởng nhóm có thể chưa có tài khoản.
+create table sponsor_members (
+  id                   uuid not null default gen_random_uuid(), -- PK. Khóa chính
+  account_id           uuid,                                    -- FK. Tài khoản đăng nhập. Leader tài trợ bắt buộc có; trưởng nhóm để trống khi chưa có tài khoản, lúc đó vào bằng mã trưởng nhóm
+  member_number        int generated always as identity,        -- Số thứ tự, app hiện thành TT0001
+  role                 text not null,                           -- leader: Leader tài trợ. group_lead: trưởng nhóm câu lạc bộ, không vào trang quản trị
+  manager_id           uuid,                                    -- FK. Leader tài trợ quản lý trưởng nhóm này, nối lại chính sponsor_members. Trống: chung cho mọi leader
+  sponsor_record_id    uuid,                                    -- FK. Dòng của trưởng nhóm ở sponsor_records, nơi giữ câu lạc bộ, trần suất, bật tắt
+  is_active            boolean not null default true,           -- Leader tài trợ còn làm việc. Trưởng nhóm thì xem ở sponsor_records
+  started_on           date,                                    -- Ngày bắt đầu làm
+  note                 text not null default '',                -- Ghi chú nội bộ
+  invite_password_hash text not null default '',                -- Như employees.invite_password_hash, chỉ dùng cho Leader tài trợ
+  activated_at         timestamptz,                             -- Lúc đăng nhập lần đầu bằng mật khẩu trung tâm đưa
+  last_login_at        timestamptz,                             -- Lần đăng nhập gần nhất
+  created_by           text not null default '',                -- Ai tạo
+  created_at           timestamptz not null default now(),      -- Lúc tạo
+  updated_by           text not null default '',                -- Ai sửa lần cuối
+  updated_at           timestamptz not null default now(),      -- Sửa lần cuối lúc nào
+  CHECK ((((role = 'leader'::text) AND (account_id IS NOT NULL) AND (sponsor_record_id IS NULL)) OR ((role = 'group_lead'::text) AND (sponsor_record_id IS NOT NULL)))),
+  CHECK ((role = ANY (ARRAY['leader'::text, 'group_lead'::text]))),
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE RESTRICT,
+  FOREIGN KEY (manager_id) REFERENCES sponsor_members(id) ON DELETE SET NULL,
+  FOREIGN KEY (sponsor_record_id) REFERENCES sponsor_records(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (account_id, role),
+  UNIQUE (member_number),
+  UNIQUE (sponsor_record_id)
+);
+create index sponsor_members_manager_id_idx on sponsor_members (manager_id) WHERE (manager_id IS NOT NULL);
+create index sponsor_members_role_idx on sponsor_members (role, is_active);
+
+-- Nhóm của trưởng nhóm. Một trưởng nhóm có nhiều nhóm, mỗi nhóm một dòng.
+create table sponsor_groups (
+  id             uuid not null default gen_random_uuid(), -- PK. Khóa chính
+  member_id      uuid not null,                           -- FK. Trưởng nhóm nào phụ trách, một dòng ở sponsor_members
+  club_record_id uuid not null,                           -- FK. Câu lạc bộ nào, dòng loại club ở sponsor_records. Một câu lạc bộ có thể có hai trưởng nhóm, mỗi người một dòng
+  started_at     timestamptz not null default now(),      -- Phụ trách từ lúc nào
+  ended_at       timestamptz,                             -- Phụ trách tới lúc nào. Trống hoặc còn ở phía trước là đang phụ trách
+  created_at     timestamptz not null default now(),      -- Lúc tạo dòng
+  updated_at     timestamptz not null default now(),      -- Lúc đổi gần nhất
+  FOREIGN KEY (club_record_id) REFERENCES sponsor_records(id) ON DELETE CASCADE,
+  FOREIGN KEY (member_id) REFERENCES sponsor_members(id) ON DELETE CASCADE,
+  PRIMARY KEY (id),
+  UNIQUE (member_id, club_record_id)
+);
+create index sponsor_groups_active_idx on sponsor_groups (member_id, ended_at);
+create index sponsor_groups_club_record_id_idx on sponsor_groups (club_record_id);
 
 -- ==================== Phản ánh, trợ lý ====================
 -- Phản ánh lỗi, câu trợ lý chưa trả lời được

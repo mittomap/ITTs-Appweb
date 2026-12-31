@@ -17,6 +17,8 @@ function thiAll() { return mqRows(thiTab(), THI_HEAD.length); }
 function thiHas() { return !!SpreadsheetApp.getActiveSpreadsheet().getSheetByName(THI_TAB); }
 function thiGet(id) { return thiAll().filter(function (x) { return x.id === id; })[0]; }
 function thiAdm(p) { return typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')); }
+/* Tư vấn viên chỉ thấy hồ sơ của học viên mình phụ trách (tk.gs tkLocSo) */
+function thiLoc(p) { var f = p.nvTv && typeof tkLocSo === 'function' ? tkLocSo(p) : null; return function (o) { return !f || f(o.info.phone); }; }
 function thiWant(o) { return o.month ? (o.weeks && o.weeks.length ? 'Tuần ' + o.weeks.join(', ') + ' ' : '') + 'tháng ' + o.month.slice(5) + '/' + o.month.slice(0, 4) : 'Chưa rõ, cần tư vấn'; }
 function thiRow(o) { var i = o.info; return [o.id, mqTime(o.at), mqTxt(i.fullName + (o.demo ? ' (mẫu)' : '')), "'" + i.phone, mqTxt(o.exam + ' ' + o.test), thiWant(o), mqTxt(o.city), THI_ST[o.status] || o.status, mqTxt([o.place, o.date].filter(Boolean).join(', ')), mqTxt(o.by || ''), JSON.stringify(o)]; }
 function thiSave(o) { var sh = thiTab(), row = thiRow(o), f = sh.getRange('A:A').createTextFinder(o.id).matchEntireCell(true).findNext(); if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row); }
@@ -35,7 +37,7 @@ function thiQuick(p) {
   if (/^(list|idno|set|rm)$/.test(act)) {
     if (!thiAdm(p)) { Utilities.sleep(1200); return thiErr('key'); }
     if (act === 'list' && thiHas() && !CacheService.getScriptCache().get('thi_clean')) return null; /* tới lượt dọn hồ sơ quá hạn: cần khóa ghi */
-    if (act === 'list') return { ok: true, list: thiHas() ? thiAll().map(thiAdmOut) : [] };
+    if (act === 'list') return { ok: true, list: thiHas() ? thiAll().filter(thiLoc(p)).map(thiAdmOut) : [] };
     return null;
   }
   if (!/^(my|send|ok|cancel|del)$/.test(act)) return thiErr('action');
@@ -47,14 +49,14 @@ function thiHandle(p) { var r = thiRun(p); SpreadsheetApp.flush(); return r; }
 function thiRun(p) {
   var act = String(p.action || '').replace(/^mentor_thi_/, ''), now = Date.now(), id = thiStr(p.id, 30).replace(/[^a-z0-9]/gi, ''), o, v;
   if (thiHas()) thiClean(now);
-  if (act === 'list') return thiAdm(p) ? { ok: true, list: thiAll().map(thiAdmOut) } : thiErr('key');
+  if (act === 'list') return thiAdm(p) ? { ok: true, list: thiAll().filter(thiLoc(p)).map(thiAdmOut) } : thiErr('key');
   if (act === 'idno') { /* xem số đầy đủ: ghi lại ai xem, lúc nào; không đổi upd để không chặn người đang gõ */
-    if (!thiAdm(p)) return thiErr('key'); o = thiHas() ? thiGet(id) : null; if (!o) return thiErr('id');
+    if (!thiAdm(p)) return thiErr('key'); o = thiHas() ? thiGet(id) : null; if (!o) return thiErr('id'); if (!thiLoc(p)(o)) return thiErr('quyen');
     o.xem = (o.xem || []).concat([{ at: now, by: thiStr(p.by, 60) }]).slice(-20); thiSave(o); return { ok: true, idNo: o.info.idNo || '', xem: o.xem };
   }
   if (act === 'set' || act === 'rm') {
     if (!thiAdm(p)) return thiErr('key');
-    o = thiGet(id); if (!o) return thiErr('id');
+    o = thiGet(id); if (!o) return thiErr('id'); if (!thiLoc(p)(o)) return thiErr('quyen');
     if (act === 'rm') { thiDrop(id); return { ok: true }; }
     if (String(p.upd || '') !== String(o.upd)) { return { ok: false, error: 'new', o: thiAdmOut(o) }; } /* học viên vừa sửa, hoặc nhân viên khác vừa lưu: không đè lên nhau */
     v = mqJson(p.o, 6000); if (!v || !THI_ST[v.status]) return thiErr('data');

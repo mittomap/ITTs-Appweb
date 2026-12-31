@@ -61,7 +61,7 @@ function HocThu() {
           <div className="flex flex-col gap-2.5">
             <div className="gx-eb">{U('gxTryEb', 'Học thử miễn phí, chưa cần tài khoản')}</div>
             <h1 className="gx-h1 text-[length:clamp(28px,3.6vw,46px)] leading-[1.1] tracking-[-.022em] mx-0 mt-1 mb-3.5">{U('gxTryH', 'Thử app như một học viên thật')}</h1>
-            <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] m-0">{U('gxTryS', 'Vào app của một học viên mẫu để xem đủ các màn, hoặc học ngay Bài 1. Chưa cần tài khoản.')}</p>
+            <p className="text-[length:clamp(15.5px,1.3vw,17.5px)] leading-[1.55] text-ink2 max-w-[600px] max-900:max-w-none m-0">{U('gxTryS', 'Vào app của một học viên mẫu để xem đủ các màn, hoặc học ngay Bài 1. Chưa cần tài khoản.')}</p>
             {XS.length > 1 ? (
               <div className="gx-fex flex flex-wrap items-center gap-y-2 gap-x-3.5 mb-4 pb-3.5 [border-bottom:1px_solid_var(--line)] gx-fex0">
                 <b>{U('gExamQ', 'Bạn thi gì?')}</b>

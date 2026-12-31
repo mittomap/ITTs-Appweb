@@ -259,6 +259,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   /* Đã chọn tên mà Mentor đó bị xóa hoặc Tạm khóa (cả Mời ra và khóa) thì token dùng thử hết dùng, không lùi sang tên khác */
   function mqDemoWho() { var D = mqDemo(), T = mqTeam().filter(function (m) { return m.on !== false; }); if (!D.tok) return null; return D.id ? T.filter(function (m) { return m.id === D.id; })[0] || null : T[0] || null; }
   function mqWho(p, S) {
+    if (p.nvMt) { var nt = mqTeam().filter(function (m) { return m.id === p.nvMt && m.on !== false; })[0]; return nt ? { admin: false, t: nt } : null; } /* nhân viên vai trò Mentor, Giáo viên: nhan-vien.ts đặt, không nhận từ người gửi */
     var k = String(p.key || ''), ak = K.doc('MENTOR_KEY');
     if (k && ak && ak.length >= 8 && k === ak) return { admin: true };
     var D0 = mqDemo(); if (D0.tok && k === D0.tok) { var dt = mqDemoWho(); if (dt) return { admin: false, t: dt, demo: true }; }

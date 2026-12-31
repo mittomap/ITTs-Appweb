@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu f1eb98fbbeb3d448 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 14d12be5793ddc1b */
 *,
 ::before,
 ::after {
@@ -2837,6 +2837,9 @@
   }
   .max-900\:hidden {
     display: none;
+  }
+  .max-900\:max-w-none {
+    max-width: none;
   }
   .max-900\:scroll-mt-35 {
     scroll-margin-top: calc(4px * 35);

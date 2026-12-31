@@ -95,7 +95,7 @@
     ngayMau: { t2: '#FFD43B', t3: '#FFA94D', t4: '#69DB7C', t5: '#4DD9E8', t6: '#74B9FF', t7: '#B9A0FF', cn: '#FF9AC8' },
     navMau: { home: '#0284C7', book: '#DC2626', flag: '#15803D', test: '#7C3AED', timer: '#EA580C', grid: '#0D9488', reg: '#DB2777', mentor: '#1D4ED8', chart: '#B08600', user: '#7C4A21', guide: '#A21CAF', redo: '#5F7A00', vstep: '#881337', aptis: '#16A34A', toeic: '#172554' },
     /* Menu trang quản trị và Cổng Mentor: khóa là tên icon ở SECTIONS (admin.js) */
-    navMauQt: { dash: '#0284C7', flag: '#15803D', nguoi: '#7C4A21', inbox: '#0D9488', course: '#DC2626', cal: '#7C3AED', price: '#B08600', chat: '#1D4ED8', buddy: '#DB2777', guide: '#5F7A00', help: '#EA580C', sys: '#475569', video: '#DC2626', test: '#7C3AED', users: '#7C4A21' } }; /* toastSecs, toastLongSecs, toastNearSecs: số giây hiện thông báo nổi thường / quan trọng / bong bóng cạnh con trỏ (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* beAn: đã đăng nhập thì ẩn nút bé ở góc, bé chỉ hiện khi có lời cần nhắn (tutor.js) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
+    navMauQt: { dash: '#0284C7', flag: '#15803D', nguoi: '#7C4A21', inbox: '#0D9488', course: '#DC2626', cal: '#7C3AED', price: '#B08600', award: '#881337', chat: '#1D4ED8', buddy: '#DB2777', guide: '#5F7A00', help: '#EA580C', sys: '#475569', video: '#DC2626', test: '#7C3AED', users: '#7C4A21' } }; /* toastSecs, toastLongSecs, toastNearSecs: số giây hiện thông báo nổi thường / quan trọng / bong bóng cạnh con trỏ (A.toast, docs/10 mục 22) */ /* perPage, perPageAdmin: số mục mỗi trang của danh sách dài ở app học viên / trang quản trị và Cổng Mentor (A.pager) */ /* beAn: đã đăng nhập thì ẩn nút bé ở góc, bé chỉ hiện khi có lời cần nhắn (tutor.js) */ /* greetPhone: trên điện thoại (dưới 600px) bé có tự hiện lời chào khi mở trang không; tắt thì chỉ hiện lời nhắn khi người học vừa làm gì đó (đúng, combo...) */
   /* Thanh toán: tài khoản nhận tiền và các cách thanh toán. id của cách thanh toán là mã hệ thống (bank, momo, zalopay, vnpay), không đổi */
   /* Tài khoản công ty, giám đốc ghi 28/12/2026. Trang Giá và thanh toán trên web lấy tên ngân hàng, số tài khoản từ đây khi đồng bộ */
   A.PAYMENT = {
@@ -1044,11 +1044,11 @@ logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc 
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
-     tour các trang khác ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút Hướng dẫn trên thanh trên cùng mở lại tour của trang đang xem.
+     tour các trang khác ngắn 2–3 bước, chỉ mở bằng nút. Nút Hướng dẫn trên thanh trên cùng mở lại tour của trang đang xem.
      22/12/2026: chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản, gồm 4 bước; các bước on: false và tour trang khác chỉ mở khi bấm Hướng dẫn.
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
-  /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
+  /* Trang của tính năng mới: bước mới được thêm vào bản tour đã lưu trong admin; không tự chạy lại với người đã xem (src/js/tour.js). */
   A.TOUR_NEW = ['thu', 'thumoi', 'progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'practice:kho', 'mock:kho', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé có tính cách và màu riêng. Bạn bấm vào bé để xem thử, sau này muốn đổi lúc nào cũng được.', mood: 'hi', on: true },

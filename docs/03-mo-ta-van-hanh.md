@@ -98,6 +98,7 @@ node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đún
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
 node scripts/hoc-vien-test.js      # trang Học viên ở admin: cấp, thu hồi, tạm khóa, hai máy, link từ Quản trị web (~40 giây)
+node scripts/nhan-vien-test.js    # nhân viên theo chức danh: ai làm được gì, chính sách chờ duyệt (~5 giây)
 node scripts/ma-gioi-thieu-test.js # mã giới thiệu lúc tạo tài khoản, khối quản lý trong admin (~40 giây)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
 node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
@@ -369,7 +370,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
 | `itts-co-chu`, `itts-phong` | Cỡ chữ (%), phông đã chọn, tách theo người và đi theo tài khoản (`itts-co-chu-k`: cỡ cho màn chờ của khách) | `co-chu.js`, `phong.js`, `dong-bo.js` |
-| `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, số lần bị cắt ngang, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
+| `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, `tries`: đã tự hiện chưa, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
 | `itts-hints-seen` | Mẹo lần đầu đã hiện (theo mã `kind:…`, `part:…`) | `tour.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |
 | `itts-admin-log`, `itts-admin-pub` | Lịch sử thay đổi, bản đã đánh dấu xuất bản | admin |
@@ -393,8 +394,9 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - **Mentor 1-1, Giáo viên 1-1 theo buổi (30/12/2026):** khách kéo số buổi trên app hoặc web, bấm Hỏi tư vấn viên thì tin Zalo ghi sẵn người dạy, số buổi, giá. Tư vấn viên nhận tiền, xếp lịch, ghi vào Google Sheet của trung tâm: ngày mua, số buổi đã học, ngày hết hạn (6 tháng). Học viên báo dời trước 24 giờ thì không trừ buổi. Hoàn tiền, đổi người dạy: tính theo ví dụ ở trang Chính sách hoàn tiền. Giá sửa ở admin › Bán hàng › Mentor 1-1, Giáo viên 1-1.
 - **Mentor theo ngày, theo tháng:** người mua phải có gói app còn hạn. Giờ trực 18:00 đến 20:00, thứ Hai đến Chủ nhật, mỗi lượt tối đa 10 phút; đổi ở admin › Mentor › Khung giờ & phòng, chữ trên app tự theo, web theo ở lần đồng bộ sau và chính sách trên web cũng đọc số này.
 - **Cấp khóa, ngày Mentor ngoài app (23/12/2026):** admin › Học viên, tìm số, Mở, Cấp gói. Dùng cho khóa đóng tiền ngoài app, đền bù, học bổng (buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, xem mục trên). Cần đăng nhập admin bằng mật khẩu máy chủ. App học viên tự nhận khi mở hoặc quay lại app. Số chưa có tài khoản thì cấp trước, lưu ở tab "Cap cho tai khoan moi" (bản PostgreSQL: một đơn 0 đồng trong bảng `orders`). Học viên chưa nhận thì bấm Rút lại ở Lịch sử; đã nhận thì Thu hồi. Cần dán `tk.gs` bản mới lên máy chủ dev nếu dev chạy máy chủ riêng.
-- **Mã giới thiệu lúc tạo tài khoản (31/12/2026):** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu. Mã ITTs cho nhân viên dùng thử: 1 tháng VSTEP và APTIS, 1 tháng Mentor, 50 người, nhập tới hết 31/01/2027. Bấm Chép link để gửi; Sửa để đổi số người, ngày cuối, gói; Tắt mã khi đủ người; Ai đã dùng để xem từng người và thu hồi. Bấm lưu là có hiệu lực ngay, không cần Xuất bản. Mã dễ đoán nên luôn đặt số người và ngày cuối. Danh sách nằm ở tab Sheet "Ma gioi thieu" (tab tự tạo khi có người dùng đầu tiên), đừng sửa tay cột Dữ liệu.
-- **Thu hồi gói, tạm khóa (30/12/2026):** admin › Học viên. Thu hồi khi đã hoàn tiền hoặc cấp nhầm. Tạm khóa khi tài khoản vi phạm điều khoản. Cả hai phải ghi lý do vì học viên đọc được. Gói từ mã tài trợ thì thu hồi ở Tài trợ thành viên › Mã đã phát để trả lại số suất cho câu lạc bộ. Máy chủ dev chạy riêng thì dán lại `tk.gs`, `mentor.gs`, `order.gs`.
+- **Nhân viên (31/12/2026):** tab Sheet "Nhan vien" (mỗi người một dòng) và "Cho duyet" (giảm giá, tài trợ leader soạn). Đừng sửa tay cột Dữ liệu. Giám đốc đầu tiên tạo bằng mật khẩu máy chủ. Nhân viên nghỉ thì khóa, không xóa dòng. Ai làm được gì: docs/luong/quan-tri.md mục Nhân viên.
+- **Mã giới thiệu lúc tạo tài khoản (31/12/2026):** admin › Quản lý tài trợ, thẻ Mã giới thiệu. Mã ITTs cho nhân viên dùng thử: 1 tháng VSTEP và APTIS, 1 tháng Mentor, 50 người, nhập tới hết 31/01/2027. Bấm Chép link để gửi; Sửa để đổi số người, ngày cuối, gói; Tắt mã khi đủ người; Ai đã dùng để xem từng người và thu hồi. Bấm lưu là có hiệu lực ngay, không cần Xuất bản. Mã dễ đoán nên luôn đặt số người và ngày cuối. Danh sách nằm ở tab Sheet "Ma gioi thieu" (tab tự tạo khi có người dùng đầu tiên), đừng sửa tay cột Dữ liệu.
+- **Thu hồi gói, tạm khóa (30/12/2026):** admin › Học viên. Thu hồi khi đã hoàn tiền hoặc cấp nhầm. Tạm khóa khi tài khoản vi phạm điều khoản. Cả hai phải ghi lý do vì học viên đọc được. Gói từ mã tài trợ thì thu hồi ở Quản lý tài trợ › Mã đã phát để trả lại số suất cho câu lạc bộ. Máy chủ dev chạy riêng thì dán lại `tk.gs`, `mentor.gs`, `order.gs`.
 - **Đơn chuyển khoản QR (22/12/2026):** máy chủ là `scripts/apps-script/order.gs` (cùng dự án Apps Script với `mentor.gs`, tab Sheet "Don hang", workflow tự đưa lên). Bật: admin › Bán hàng › Thanh toán điền Mã ngân hàng (mã VietQR, vd `VCB`, `MB`), Số tài khoản, Tên chủ tài khoản; link máy chủ Mentor đã có. Hằng ngày: admin › Việc cần xử lý › Đơn chuyển khoản (mật khẩu máy chủ) → đối chiếu sao kê đúng **số tiền và nội dung** (mã đơn) → **Đã nhận tiền**; chuyển nhầm, thiếu tiền → **Hủy đơn** rồi liên hệ học viên. Đơn đã xác nhận không hủy được (app học viên đã mở khóa). Học viên đổi máy trước khi được xác nhận: nhận mã đơn qua Zalo, nhân viên mở bằng mã kích hoạt như cũ. Kiểm: `node scripts/order-test.js`.
 - **Đơn đã báo chuyển (vòng chấm 1, 22/12/2026):** học viên bấm "Tôi đã chuyển khoản" thì app gửi `said`; Sheet "Don hang" ghi "Chờ tiền", đơn chỉ mới mở QR ghi "Mở QR, chưa báo đã chuyển" (vẫn đối chiếu được nếu học viên chuyển mà quên bấm). App tự hủy đơn mở QR quá 1 ngày chưa báo chuyển, và đơn có gói đã mở bằng đường khác (Sheet ghi người hủy "Học viên đổi đơn"). **Đổi `order.gs` thì phải triển khai lại Apps Script** (docs/04); chưa triển khai thì app vẫn chạy, chỉ admin chưa thấy giờ báo chuyển.
 - **Hoàn tiền, phản ánh (vòng chấm 3, 22/12/2026):** đơn hủy đã nhận tiền thì bấm Đã hoàn tiền, đơn giữ số tiền, giờ, tên. Phản ánh học viên gửi nằm ở tab Sheet "Phan anh" (`hoi.gs`), mọi máy quản trị có mật khẩu máy chủ thấy chung. Hai phần này cần Apps Script bản mới (`order.gs`, `hoi.gs`, `mentor.gs`; workflow tự đưa lên khi vào `main`); máy chủ bản cũ thì app quay về cách trước và nói rõ trên màn hình.
@@ -465,9 +467,9 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 |---|---|
 | Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang bài học được. |
 | Trượt, cuộn trang hoặc bấm ra ngoài khi tour đang chạy (14/12/2026) | Trang bị khóa: chặn cuộn bằng chuột, chạm, phím (PageUp/Down, Home/End, mũi tên lên xuống, Space) và kéo thanh cuộn (lệch là kéo về chỗ cũ); lớp phủ chặn mọi cú bấm ngoài thẻ lời. Chỉ tour tự cuộn tới chỗ cần chỉ. Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay không trượt theo hiệu ứng, rồi cuộn lại cho chỗ được chỉ nằm gọn. Thẻ lời trên điện thoại cao quá màn hình thì cuộn trong thẻ. Đóng tour là mở khóa. Áp dụng cho mọi tour dùng bộ máy `tour.js`: tour học viên, màn chọn bé, tour quản trị, nút Chỉ tôi làm. |
-| Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
+| Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó không tự chạy tour (mở bằng nút Hướng dẫn); Trang chủ mời xem một lần khi học viên về đó. |
 | Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở ở nút Hướng dẫn). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
-| Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |
+| Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Không tự hiện lại (anh, 31/12/2026): vừa hiện ra là tính một lần. Muốn xem tiếp thì bấm nút Hướng dẫn. |
 | Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Dâu, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
 | Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |
 | Đổi thiết bị, trình duyệt | Trạng thái lưu trên trình duyệt nên máy mới xem lại một lần (khi có đăng nhập: lưu theo tài khoản, xem 04). |
@@ -475,9 +477,9 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 | Chỗ chỉ bị xóa khỏi giao diện | Bước tự bỏ qua, tour không vỡ; smoke test báo `FAIL tour <trang>: thiếu <mã>` để sửa. |
 | Tài khoản mẫu làm mới mỗi ngày | Không đụng tới trạng thái tour và mẹo (khóa localStorage riêng), nên tour không hiện lại mỗi ngày. |
 | Admin sửa lời một bước học viên đã xem | Không hiện lại (mã bước = trang + chỗ chỉ, không gồm lời), tránh làm phiền vì sửa câu chữ. |
-| Admin thêm bước ở chỗ mới | Lần sau vào trang, học viên đã xem chỉ thấy các bước mới, ghi “Mới cập nhật”. |
-| Tính năng mới mà học viên đã bỏ qua tour chính (15/12/2026) | Trang hoặc bước liệt kê ở `A.TOUR_NEW` (`settings.js`; admin: `A.ADMIN_TOUR_NEW` ở `admin-tour.js`) vẫn tự chạy một lần (trang quản trị từ 23/12/2026: chỉ các bước mới của Tổng quan). Dạng `'mentor'` (cả trang) hoặc `'home:mentor-go'` (một bước). Bản tour đã lưu trong admin tự được chèn các bước này (`content.js`). Mỗi tính năng mới: thêm bước có tiêu đề “Mới: …” và ghi vào danh sách này. |
-| Bước có chỗ chỉ chỉ hiện ở một màn (vd. nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi) | Xem xong tour trang chỉ ghi các bước đã có chỗ chỉ; bước chưa thấy chạy sau, khi chỗ đó hiện. Màn đổi mà không đổi link thì view gọi `A.tourCheck()` (buổi học gọi khi nút Hỏi Mentor câu này hiện). Thanh dính trên cùng của bài học, phòng thi được tính khi cuộn tới chỗ chỉ. |
+| Admin thêm bước ở chỗ mới | Không tự hiện lại (31/12/2026). Bước mới có trong tour khi mở bằng nút Hướng dẫn. |
+| Tính năng mới mà học viên đã bỏ qua tour chính (15/12/2026) | Trang hoặc bước liệt kê ở `A.TOUR_NEW` (`settings.js`; admin: `A.ADMIN_TOUR_NEW` ở `admin-tour.js`) được chèn vào bản tour đã lưu, không tự hiện lại với người đã xem (31/12/2026). Dạng `'mentor'` (cả trang) hoặc `'home:mentor-go'` (một bước). Bản tour đã lưu trong admin tự được chèn các bước này (`content.js`). Mỗi tính năng mới: thêm bước có tiêu đề “Mới: …” và ghi vào danh sách này. |
+| Bước có chỗ chỉ chỉ hiện ở một màn (vd. nút Hỏi Mentor câu này chỉ có khi đang làm câu hỏi) | Mở tour lúc chỗ đó chưa hiện thì bước tự bỏ qua; mở lại bằng nút Hướng dẫn khi chỗ đó đã hiện thì có bước. Màn đổi mà không đổi link thì view gọi `A.tourCheck()` (buổi học gọi khi nút Hỏi Mentor câu này hiện). Thanh dính trên cùng của bài học, phòng thi được tính khi cuộn tới chỗ chỉ. |
 | Admin thêm dạng câu hoặc loại phần mới | Lần đầu học viên gặp dạng đó thì hiện mẹo; chưa có mẹo thì smoke test báo `FAIL mẹo lần đầu: thiếu kind:… / part:…`. Loại phần chỉ bắt buộc có mẹo khi dùng lặp lại (từ 20 phần trở lên), phần đặc thù một bài thì không. |
 | Sửa lời một mẹo | Không hiện lại với học viên đã thấy; vẫn xem được bằng nút dấu hỏi. |
 
@@ -497,12 +499,12 @@ Tour chỉ vào phần tử bằng thuộc tính ổn định `data-tour-at="<m�
 
 ## 12. Hướng dẫn trang quản trị: giữ đồng bộ khi sửa admin
 
-Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy lần đầu, bỏ bước thiếu chỗ chỉ, cắt ngang 2 lần thì thôi, sửa lời không làm hiện lại, thêm bước ở chỗ mới thì chỉ chạy bước mới. Khác biệt:
+Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự hiện đúng một lần, bỏ bước thiếu chỗ chỉ, sửa lời hay thêm bước không làm hiện lại. Dấu đã hiện nằm ở `itts-admtour-state` trong trình duyệt (bộ nhớ đầy thì ở cookie cùng tên); đăng xuất hay lên bản mới không xóa. Mỗi tên miền, mỗi trình duyệt nhớ riêng. Kiểm: `node scripts/huong-dan-mot-lan-test.js`. Khác biệt:
 
 | Điểm | Trang quản trị |
 |---|---|
 | Dữ liệu | `A.ADMIN_TOUR` (khóa nội dung `ADMIN_TOUR`, xuất bản cùng `content-data.js`), chỗ chỉ `A.ADMIN_TOUR_AT`, trang `A.ADMIN_TOUR_PAGES` trong `src/js/data/admin-tour.js`. |
-| Tour chính | Trang `main` (Tổng quan `#/` hoặc `#/tong-quan`). Chỉ tour này tự chạy (từ 23/12/2026); trang khác mở bằng nút Hướng dẫn, có chấm khi chưa xem. Người dùng đã bấm gì trước lúc tour hiện thì tour nhường, lần sau mới chạy. |
+| Tour chính | Trang `main` (Tổng quan `#/` hoặc `#/tong-quan`). Chỉ tour này tự chạy (từ 23/12/2026); trang khác mở bằng nút Hướng dẫn, có chấm khi chưa xem. Người dùng đã bấm gì trước lúc tour hiện thì tour nhường, lần sau mới chạy (nhường thì chưa tính là đã hiện). |
 | Trạng thái | localStorage `itts-admtour-state`, tách khỏi `itts-tour-state` của học viên (một máy vừa thử app vừa quản trị không lẫn). |
 | Nội dung đang sửa | Trong admin, `A.ADMIN_TOUR` đọc thẳng bản làm việc, nên Xem thử chạy ngay lời vừa gõ chưa lưu. |
 | Không chạy | Ngăn “Sửa trang này” trong app (`admin.html?embed=1`). Không tự chạy khi đang mở hộp thoại của trình soạn. |
@@ -516,7 +518,7 @@ Cùng bộ máy với tour học viên (mục 11): cùng quy tắc tự chạy l
 - **Thêm chỗ mới / mục menu mới cần giới thiệu:** mục menu đã tự có `m-<mã>`; chỗ khác gắn `data-tour-at`. Thêm một dòng vào `A.ADMIN_TOUR_AT` để hiện trong ô “Chỉ vào”, rồi thêm bước trong admin.
 - **Trang admin mới cần hướng dẫn riêng:** thêm vào `A.ADMIN_TOUR_PAGES` (`re` theo đường dẫn admin, `go` link Xem thử). Trang được chọn theo thứ tự khai báo; `edit` đứng cuối, bắt mọi trang sửa còn lại. Thêm trang mới thì đặt trước `edit`.
 - **Kiểm tra:** `scripts/smoke-test.js` mở từng trang admin có hướng dẫn, báo `FAIL hướng dẫn admin <trang>: thiếu <mã>`, kiểm tra mọi trang trong `A.ADMIN_TOUR_PAGES` (mở bằng `go()`), Sổ tay công việc, nút Hướng dẫn, tour chính, nút Xem thử và ngăn nhúng.
-- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (mã trang trong `A.ADMIN_TOUR_PAGES`: `main`, `guide`, `soan`, `soan-lt`, `soan-tt`, `rules`, `payment`, `plans`, `promos`, `buddy`, `examsessions`, `courses`, `tourcfg`, `reports`, `examregs`, `examreg`, `publish`, `pace`, `history`, `edit`), hoặc xóa `itts-admtour-state` trong localStorage.
+- **Xem thử như người quản trị mới:** nút Xem thử trong admin, hoặc `admin.html?tour=<trang>#/...` (mã trang trong `A.ADMIN_TOUR_PAGES`: `main`, `guide`, `soan`, `soan-lt`, `soan-tt`, `rules`, `payment`, `plans`, `promos`, `buddy`, `examsessions`, `courses`, `tourcfg`, `reports`, `examregs`, `examreg`, `publish`, `pace`, `history`, `edit`), hoặc bấm Hiện lại hướng dẫn lần đầu ở Hướng dẫn sử dụng.
 
 
 ## 13. Danh hiệu sưu tầm: logic và giữ đồng bộ

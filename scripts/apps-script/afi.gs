@@ -79,10 +79,22 @@ function afiNhatKy(p) {
 function afiChay(p, ghi) { /* ghi = false: chưa có khóa ghi, gặp việc phải ghi thì trả null để mentorRoute gọi lại trong khóa */
   var act = afiViec(p), L = afiL(), now = Date.now(); if (act === 'nhatky') return afiNhatKy(p);
   if (!ghi && !L.chiXem(act, p)) return null;
-  var D = afiMo(L.laQT(act, p) ? 'admin' : ''); if (L.can(D.S, now)) { if (!ghi) return null; L.chuanBi(D, now); afiGhi(D); D = afiMo(D.ai || (L.laQT(act, p) ? 'admin' : '')); }
+  var ai = L.laQT(act, p) ? afiAi(p) : '', D = afiMo(ai); if (L.can(D.S, now)) { if (!ghi) return null; L.chuanBi(D, now); afiGhi(D); D = afiMo(D.ai || ai); }
   var r = L.laQT(act, p) ? L.quanTri(act, p, D, now) : L.congKhai(act, p, D, now); if (!D.ban() || !L.lucGhi(act, r, p) || (act === 'exams' && p.dry === '1')) return r;
   if (!ghi) return null; afiGhi(D); return r;
 }
+/* Nhật ký ghi tên nhân viên; vào bằng mật khẩu máy chủ thì chỉ biết là quản trị */
+function afiAi(p) { return 'admin' + (p.nvId ? ':' + p.by : ''); }
+/* Leader gọi (nv.gs): việc không đụng chính sách làm luôn, phần đụng chính sách trả ở xin để chờ duyệt. tt: Leader tài trợ. Đang giữ khóa ghi */
+function afiSoan(act, p, tt) {
+  if (!afiODay()) return { r: { ok: false, error: 'old' } };
+  var L = afiL(), now = Date.now(), D = afiMo(afiAi(p)), S = L.soanLam(act, p, D, now, tt), r = { ok: true }, xin; if (S.error) return { r: S };
+  if (S.lam) { r = L.quanTri(S.lam.act, S.lam.p, D, now); if (!r.ok) return { r: r }; }
+  if (S.xin) { var X = L.soanXin(S.xin(r.id), S.lam ? L.moD(JSON.parse(JSON.stringify({ T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S: D.S })), '') : afiMo(''), now); if (!X.ok) return { r: X }; xin = { t: X.t, d: X.d }; } /* chạy thử trên bản chép: sai thì không ghi gì cả */
+  if (S.lam) afiGhi(D); else r = L.quanTri('admin', {}, D, now); return { r: r, xin: xin };
+}
+/* Người duyệt đồng ý: chạy lệnh đã soạn, nhật ký ghi cả người soạn lẫn người duyệt */
+function afiDuyet(d, ai) { if (!afiODay()) return { ok: false, error: 'old' }; var D = afiMo('admin:' + ai), r = afiL().duyetXin(d, D, Date.now()); if (r.ok) afiGhi(D); return r.ok ? { ok: true } : r; }
 function afiViec(p) { return String(p.action || '').replace(/^mentor_afi_/, ''); }
 /* Chạy trước khi lấy khóa ghi (mentorRoute gọi): mật khẩu sai, mã sai dạng và việc chỉ đọc trả lời luôn. Trả null thì mentorRoute lấy khóa rồi gọi afiHandle */
 function afiQuick(p) {

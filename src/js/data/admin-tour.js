@@ -1,7 +1,7 @@
 /* Hướng dẫn cho người quản trị (trang admin.html). Chạy bằng cùng bộ máy tour với app học viên (src/js/tour.js),
    phần gắn vào trang quản trị ở src/admin/admin-tour.js.
-   - Mỗi nhóm là một trang (page): 'main' là tour chính, tự chạy lần đầu mở trang quản trị; các nhóm khác tự chạy
-     lần đầu mở trang đó. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem (không có thì tour chính).
+   - Mỗi nhóm là một trang (page): 'main' là tour chính, tự chạy lần đầu mở trang quản trị; các nhóm khác
+     chỉ mở bằng nút. Nút dấu hỏi trên thanh trên cùng mở lại hướng dẫn của trang đang xem (không có thì tour chính).
    - at: chỗ chỉ vào (mã trong A.ADMIN_TOUR_AT cuối file này); 'center' = giữa màn hình.
    - Chỗ không có trên màn hình lúc đó (vd. menu bên trái khi đang thu gọn trên điện thoại) thì bước đó tự bỏ qua.
    Sửa được trong trang quản trị: Hướng dẫn nhân sự › Tour quản trị & Mentor › thẻ Trang quản trị. */
@@ -10,14 +10,14 @@
   /* Chỗ cụ thể trong một trang sửa (ô nhập của một mục): bước dùng bộ chọn CSS (sel) thay cho mã chỗ chỉ */
   const C = (page, sel, title, text, mood) => ({ page, at: 'custom', sel, title, text, mood: mood || 'ok', on: true });
   const F = (key, path) => `.qtr-f:has([data-p='${key}:${JSON.stringify(path)}'])`;
-  /* Như A.TOUR_NEW của app: trang mới tự chạy hướng dẫn kể cả khi đã bỏ qua tour chính; bước mới được thêm vào bản đã lưu */
+  /* Như A.TOUR_NEW của app: bước mới được thêm vào bản tour đã lưu (không làm hướng dẫn tự hiện lại) */
   /* 16/12/2026 gộp admin Mentor: các bước này đã bỏ (admin không vào trực nữa), bản tour đã lưu trong admin cũng bỏ theo; bước RESET lấy lại chữ mới */
   A.ADMIN_TOUR_GONE = ['main:m-mteam', 'main:m-guide', 'main:m-sotay', 'main:dash-stats', 'main:m-courses', 'main:m-consults', 'main:m-mentorq', 'main:m-RULES', 'main:preview', 'main:dash-draft', 'mentorq:mqh-zoom', 'mentorq:mqh-shift', 'mentorq:mqh-rooms', 'mentorq:mqh-room', 'mentorq:mqh-next', 'mentorq:mqh-today', 'mentorq:mqh-student', 'mentorq:mqh-note', 'mentorq:mqh-ctl', 'mentorq:mqh-dev', 'mentorq:mq-wait', 'mentorq:mq-asks'];
   A.ADMIN_TOUR_RESET = ['mentorq:mq-server'];
   A.ADMIN_TOUR_NEW = ['baitap', 'courses', 'course', 'modhub', 'taitro', 'mtiss', 'demo', 'edit:tabs', 'tourcfg:tabs', 'mteam', 'mentorq', 'mentorq:mq-server', 'mentorq:mq-zoom', 'mentorq:mq-turns', 'mentorq:mq-rooms', 'mentorcfg'];
   A.ADMIN_TOUR = [
     /* Tour chính: Tổng quan */
-    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng khi bạn mở lần đầu.', 'hi'),
+    S('main', 'center', 'Chào bạn, đây là trang quản trị', 'Mình chỉ nhanh 5 chỗ bạn dùng nhiều nhất nhé. Các trang khác có hướng dẫn riêng, bạn bấm nút Hướng dẫn để xem.', 'hi'),
     S('main', 'dash-todo', 'Đang chờ xử lý', 'Mỗi ngày bạn xem khung này trước. Học viên đang chờ Mentor, đơn chưa nhận tiền, phản ánh và sự cố đều hiện ở đây. Bạn bấm một dòng để tới đúng chỗ.'),
     S('main', 'nav', 'Menu các mục', 'Các mục xếp theo việc bạn hay làm. Chấm màu cạnh tên nghĩa là mục đó có thay đổi học viên chưa thấy.'),
     S('main', 'search', 'Tìm nhanh', 'Bạn gõ tên hoặc số điện thoại học viên, mã đơn, tên đề hay một câu cần sửa để tới thẳng chỗ đó.'),
@@ -25,7 +25,7 @@
     S('main', 'help', 'Cần xem lại?', 'Khi cần xem lại hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi. Chúc bạn làm việc suôn sẻ!', 'win'),
 
     /* Sổ tay công việc */
-    S('guide', 'gd-start', 'Bắt đầu từ đây', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại mọi hướng dẫn để mỗi trang chạy hướng dẫn như lần đầu.', 'hi'),
+    S('guide', 'gd-start', 'Bắt đầu từ đây', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại hướng dẫn lần đầu để Tổng quan chạy lại hướng dẫn một lần.', 'hi'),
     S('guide', 'gd-limits', 'Giới hạn hiện tại', 'Bản nháp chỉ nằm trên trình duyệt đang dùng. Bạn đọc kỹ phần này trước khi làm việc thật nhé.', 'sad'),
     S('guide', 'gd-tasks', 'Từng việc, từng bước', 'Bạn bấm vào một việc để xem các bước. Nút Mở trang đưa bạn tới đúng chỗ, còn nút Chỉ tôi làm chạy hướng dẫn ngay trên trang đó.', 'think'),
 
@@ -137,7 +137,7 @@
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
 
     /* Học viên */
-    Object.assign(C('taitro', "[data-tta='addclub']", 'Thêm câu lạc bộ', 'Điền trường, câu lạc bộ, trưởng nhóm, chọn đợt và số suất trong một ô nhập. Lưu xong có sẵn lời nhắn để gửi trưởng nhóm.', 'think'), { srv: 1 }), /* nút chỉ có khi máy chủ trả danh sách: afi-test.js kiểm */
+    Object.assign(C('taitro', "[data-tta='addng']", 'Thêm trưởng nhóm', 'Điền tên, nhóm phụ trách và số suất. Lưu xong có mã trưởng nhóm và lời nhắn để gửi. Mã này chỉ mở trang trưởng nhóm, không vào được trang quản trị.', 'think'), { srv: 1 }), /* nút chỉ có khi máy chủ trả danh sách: afi-test.js kiểm */
     C('taitro', '.qtr-tabs', 'Các thẻ của mục này', 'Đợt tài trợ: tặng khóa nào, mấy tháng, kèm gì. Mã đã phát: ai dùng mã nào, đang có gói nào, từ đó mở được tài khoản của người đó.', 'win'),
     S('hocvien', 'hv-loc', 'Danh sách học viên', 'Mọi tài khoản học viên nằm ở đây. Gõ số điện thoại hoặc tên để tìm, bấm vào một người để xem lộ trình, khóa đã mua, Mentor còn lại.', 'think'),
 
@@ -194,10 +194,10 @@
       'Mở Bán hàng › Trang chọn lộ trình › nhóm Bảng giá theo tháng.', 'Gõ giá mới vào ô của số tháng cần đổi.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor và thẻ Mentor 1-1, Giáo viên 1-1.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
-    G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
-      'Mở Bán hàng › Tài trợ thành viên, bấm Thêm câu lạc bộ.', 'Điền trường, tên câu lạc bộ, trưởng nhóm, chọn đợt tài trợ và số suất, rồi lưu.', 'Bấm Chép lời nhắn, gửi riêng cho trưởng nhóm. Trong đó có link và mã đăng nhập của họ.', 'Trưởng nhóm tự lấy mã, gửi voucher cho từng người. Người nhận mở link, tạo tài khoản là vào học.', 'Thẻ Mã đã phát: xem ai đã dùng mã nào, sửa gói, thu hồi, mở tài khoản của người đó.'], '#/tai-tro', ''),
-    G('Bán hàng', 'Cho cả nhóm học bằng một mã', 'Khi muốn nhân viên hoặc một nhóm người tự tạo tài khoản và có gói học ngay.', [
-      'Mở Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro-gioi-thieu', ''),
+    G('Quản lý tài trợ', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
+      'Mở Quản lý tài trợ, bấm Thêm trưởng nhóm.', 'Điền họ tên, số điện thoại, chọn trường và nhóm phụ trách, điền số suất, rồi lưu.', 'Bấm Chép lời nhắn, gửi riêng cho trưởng nhóm. Trong đó có link và mã trưởng nhóm của họ. Mã này chỉ mở trang trưởng nhóm, không vào được trang quản trị.', 'Trưởng nhóm tự lấy mã, gửi voucher cho từng người. Người nhận mở link, tạo tài khoản là vào học.', 'Thẻ Mã đã phát: xem ai đã dùng mã nào, sửa gói, thu hồi, mở tài khoản của người đó.'], '#/tai-tro', ''),
+    G('Quản lý tài trợ', 'Cho cả nhóm học bằng một mã', 'Khi muốn nhân viên hoặc một nhóm người tự tạo tài khoản và có gói học ngay.', [
+      'Mở Quản lý tài trợ, thẻ Mã giới thiệu. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro-gioi-thieu', ''),
     G('Bán hàng', 'Đổi gợi ý học tiếp (khi bán lẻ khóa)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
@@ -359,7 +359,7 @@
     mentorq: { name: 'Mentor › Đang trực', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
     mteam: { name: 'Mentor › Tài khoản', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Mentor › Khung giờ & phòng', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
-    taitro: { name: 'Tài trợ thành viên', re: R('tai-tro'), go: () => '#/tai-tro' },
+    taitro: { name: 'Quản lý tài trợ', re: R('tai-tro(-nguoi)?'), go: () => '#/tai-tro-nguoi' },
     hocvien: { name: 'Học viên', re: R('hoc-vien'), go: () => '#/hoc-vien' },
     examregs: { name: 'Đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
