@@ -340,7 +340,7 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
       )}
       {kin ? (
         <div className="flex flex-wrap gap-1.5 mx-3 mt-2.5 mb-3">
-          <button className="btn btn-sm b-o" data-wb={ma(V, r, 'redo')} onClick={(e) => V.lamLai(r, e.currentTarget)}>
+          <button className="btn btn-sm b-o" data-tour-at="ws-redo" data-wb={ma(V, r, 'redo')} onClick={(e) => V.lamLai(r, e.currentTarget)}>
             <Icon ve="redo" s={15} />
             {' Làm lại'}
           </button>
@@ -356,7 +356,7 @@ function TheCau({ r, V, mo }: { r: CauSo; V: Viec; mo: boolean }) {
           }}
         >
           {dangLam ? null : (
-            <button className="btn btn-sm b-o" data-wb={ma(V, r, 'redo')} onClick={(e) => V.lamLai(r, e.currentTarget)}>
+            <button className="btn btn-sm b-o" data-tour-at="ws-redo" data-wb={ma(V, r, 'redo')} onClick={(e) => V.lamLai(r, e.currentTarget)}>
               <Icon ve="redo" s={15} />
               {' Làm lại câu này'}
             </button>

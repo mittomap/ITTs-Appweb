@@ -27,11 +27,15 @@
   const ID = A.routeIds, D = A.decURI;
   /* Câu mẫu: chưa biết câu thuộc khóa nào tới khi có mã, nên chờ nội dung khóa ở đây. Các trang khác chờ gói ở cho() bên dưới */
   const waitV = (cid) => { const h = A.sessionsWait && A.sessionsWait(cid); return h ? { cho: 1, title: (A.UI_TEXT || {}).lessonLoading || 'Đang mở bài học…', html: () => h } : null; };
+  /* Mở link Học thử: vào ngay phiên học viên mẫu, trả màn chờ trong lúc app nạp lại. Trình duyệt máy điều khiển (bài kiểm, quay clip) chỉ tự vào khi có ?thu=1, để các bài kiểm trang cũ còn chạy */
+  const vaoThu = (to) => { if (!A.auth || A.auth.trial || !(A.tryCan && A.tryCan()) || (navigator.webdriver && !/[?&]thu=1/.test(location.search))) return null;
+    history.replaceState(history.state, '', location.pathname + location.search + '#/'); setTimeout(() => A.auth.tryStart(A.tryHv(), to), 0);
+    const chu = A.uiTx('tryDangVao'); return { cho: 1, title: chu, html: () => `<p class="muted" role="status">${A.esc(chu)}</p>` }; };
   const routes = [
     [/^#\/?$/, () => (A.auth && A.auth.guest ? A.homeGuest() : A.views.home())],
     [/^#\/lo-trinh$/, () => A.views.plan()],
     [/^#\/khoa-hoc$/, () => (A.auth && A.auth.guest ? null : A.views.courses())] /* khách: trang Học phí, ở render() */,
-    [/^#\/hoc-thu$/, () => (A.views.tryHub ? A.views.tryHub() : null)],
+    [/^#\/hoc-thu$/, () => vaoThu('#/') || (A.views.tryHub ? A.views.tryHub() : null)] /* link Học thử vào thẳng app của học viên mẫu (anh 31/12/2026); trang Học thử cũ chỉ còn khi admin tắt bản học thử */,
     [/^#\/chon-lo-trinh(?:\/([\w-]+))?$/, (m) => A.views.goal(m[1])],
     [/^#\/kiem-tra-dau-vao(?:\/([\w-]+))?$/, (m) => A.views.placement(m[1])],
     [/^#\/khoa-hoc\/([\w-]+)\/so-cau-sai$/, (m) => { const c = A.sessionsOf(m[1]).length ? m[1] : A.startThay(m[1]); return c ? A.views.mistakes(c) : null; }] /* link cũ ghi mã chặng mà bài đã chuyển sang tốc độ Nhanh (APTIS 28/12, VSTEP 29/12/2026) */,
@@ -86,7 +90,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798706928';
+  A.LOGO = 'assets/logo.png?v=1798707415';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhTu = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -130,7 +134,8 @@
   /* Đường dẫn h mở ra trang nào (hàm thuần; trợ lý bé dùng để biết đã tới đúng trang chưa) */
   A.canonOf = (h) => { const n = A.legacyHash(h) || h;
     if (!G0 && (/^#\/tu-van\/?$/.test(h) || A.NGUOI[h.replace(/\/$/, '')])) return '#/khoa-hoc';
-    if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
+    if (!G0 && !(A.tryCan && A.tryCan()) && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
+    if (A.auth && A.auth.trial && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* đang học thử mà mở lại link Học thử: ở nguyên trong app mẫu */
     return n; };
   const canon = () => { const h = A.loc.hash || '#/', n = A.canonOf(h);
     /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
@@ -208,7 +213,7 @@
     else if (G1 && /^#\/tu-van\/?$/.test(hash)) v = tuVanMo() ? A.views.guestFind('ask') : A.views.tryHub();
     else if (G1 && /^#\/khoa-hoc\/?$/.test(hash)) v = A.views.guestFee();
     else if (G1 && A.NGUOI[hash.replace(/\/$/, '')]) { const ai = A.NGUOI[hash.replace(/\/$/, '')]; if (A.nguoiKy(ai).length) v = A.views.guestNguoi(ai); else { history.replaceState(history.state, '', location.pathname + location.search + '#/khoa-hoc'); v = A.views.guestFee(); } }
-    else if (G1 && /^#\/module\/?$/.test(hash)) { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); }
+    else if (G1 && /^#\/module\/?$/.test(hash)) { v = vaoThu('#/module'); if (!v) { v = A.views.tryHub(); gGo = 'g-mods'; history.replaceState(history.state, '', location.pathname + location.search + '#/hoc-thu'); } }
     v = v || A.views.notFound();
     cur = v;
     A.datTieuDe(v.title);
