@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu aaf48fd686c4fe05 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu f69f72bd9eda0caf */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -13573,7 +13573,7 @@
   };
   function NutSo({ M }) {
     const { S } = M, h = import_app57.A.notesHas(S), sai = import_app57.A.mistakes ? import_app57.A.mistakes.count(S) : 0, dt = laDienThoai(), ten = h.vocab && h.grammar ? "Sổ tay" : h.vocab ? "Sổ từ vựng" : "Sổ ngữ pháp";
-    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", style: { gap: 12 }, "data-tour-at": "lesson-notes", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", "data-tour-at": "lesson-notes", children: [
       (h.vocab || h.grammar) && !(dt && sai) ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
         "button",
         {
@@ -13617,7 +13617,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(MuiXuong, {})
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", style: { gap: 12 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.coChuBtn("bai") }),
         import_app57.A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.tourBtn() }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(NutSo, { M }),
