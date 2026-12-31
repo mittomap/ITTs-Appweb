@@ -18,7 +18,7 @@
   const send = (act, p) => { X.busy = true; return F.send(act, Object.assign({ key: key() }, p)).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok && r.leads) { X.d = r; X.err = ''; X.log = null; } else if (!r.ok && (!X.d || r.error === 'key')) { X.err = errTx(r); X.sai = r.error === 'key'; if (X.sai) X.d = null; } return r; }); };
   const load = (force) => { if (!key() || X.busy || (!force && X.d && Date.now() - X.at < 60000) || (X.err && !force)) return; send('admin').then(() => on() && !X.f && draw()); };
   /* Bấm một nút: gọi máy chủ, báo kết quả, vẽ lại */
-  const bao = (r, t) => A.toast(r.cho ? 'Đã gửi duyệt: ' + esc(r.cho) + '. Số cũ vẫn chạy tới khi được duyệt.' : t, 'ok'); /* leader soạn chính sách thì chờ duyệt (nv.gs) */
+  const bao = (r, t) => A.toast(r.cho ? 'Đã gửi duyệt: ' + r.cho + '. Số cũ vẫn chạy tới khi được duyệt.' : t, 'ok'); /* leader soạn chính sách thì chờ duyệt (nv.gs) */
   const act = (b, name, p, done) => A.busyBtn(send(name, p).then((r) => { if (r.ok) bao(r, done); else A.toast(errTx(r), { type: 'err' }); if (r.ok) draw(); return r; }), b);
   const ask = (title, text, ok) => A.dialog({ title: esc(title), html: `<p class="muted">${esc(text)}</p>`, ok, cancel: 'Hủy', cls: 'dlg-sm' });
 
