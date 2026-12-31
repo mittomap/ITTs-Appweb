@@ -390,7 +390,7 @@ export function page() {
       <div className="qtr-ph">
         <div>
           <h1>Thư viện kiến thức trợ lý</h1>
-          <p className="qtr-mute">Những gì bé trả lời khi khách bấm vào bé, hoặc học viên mở Liên hệ trung tâm rồi chọn Hỏi bé. Câu nào thư viện không có, bé chuyển tư vấn viên chứ không đoán.</p>
+          <p className="qtr-mute">Những gì bé trả lời khi khách bấm vào bé, hoặc học viên mở Hướng dẫn rồi chọn Hỏi bé. Câu nào thư viện không có, bé chuyển tư vấn viên chứ không đoán.</p>
         </div>
         {Tro.X.edit || Tro.X.imp ? null : (
           <div className="qtr-ra">

@@ -452,7 +452,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 - **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
 - **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
 - **Không có trang cụt:** link sai, link của tài khoản khác, chưa đăng nhập đều nói vì sao và có nút đi tiếp (`A.views.notFound`, `GUEST_WALL`).
-- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; nút Liên hệ trung tâm trên thanh trên cùng gom liên hệ, hỏi bé, hướng dẫn.
+- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; trên thanh trên cùng có nút Hướng dẫn (xem hướng dẫn, hỏi bé) và nút Liên hệ trung tâm (mục 73).
 - Kiểm tự động: `scripts/ux-test.js`.
 
 ## 41. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
@@ -776,7 +776,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
-- **Hộp Liên hệ trung tâm** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
+- **Hộp Liên hệ trung tâm, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
 - **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Chỗ khác cần hình nhóm thì dùng lại đúng hình, màu của menu (`mau` ở `next/man/quan-tri/khung.tsx`). Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 
@@ -839,9 +839,10 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 - Người đang học không cần một nút nổi trên mọi trang. Bé chỉ ra khi có lời đáng nói: việc vừa xảy ra, hạn khóa, lâu chưa học. Lời chào, lời tán gẫu không phải lý do để hiện.
 - Nói xong bé tự ẩn hẳn; đang rê chuột vào thì chờ đọc xong; lời nhắc hạn khóa, lâu chưa học nán lại 3 giây khi người học bấm hay cuộn. Bấm × chỉ đóng lời đó. Đang làm bài thì chỉ nói chuyện của bài, không bao giờ đứng một mình không lời. Bé ghé qua không làm trang nhảy, không chừa chỗ sẵn.
-- Ẩn một nút thì lối thay thế phải thấy ngay: Hỏi bé nằm trong hộp Liên hệ trung tâm, nút Liên hệ trung tâm có trên thanh trên của mọi trang và trong bài học.
+- Ẩn một nút thì lối thay thế phải thấy ngay: Hỏi bé nằm trong hộp Hướng dẫn, nút Hướng dẫn có trên thanh trên của mọi trang và trong bài học.
 - Khách chưa đăng nhập vẫn thấy bé, vì bé là trợ lý tư vấn (mục 34).
 - **Nút trên thanh trên cùng phải đọc được tên việc** (31/12/2026, Team academic: "thay cái nút chấm hỏi là 1 nút liên hệ trung tâm để dễ nhận biết"): biểu tượng mơ hồ như dấu hỏi thì kèm chữ, hẹp quá thì dùng chữ ngắn, không bỏ hẳn chữ.
+- **Hộp mở ra chỉ chứa đúng việc nút nói** (31/12/2026, Team academic: "có vài mục không phải là liên hệ mà là hướng dẫn, tách ra thành nút hướng dẫn riêng"): Liên hệ là gặp người thật (Zalo, hotline, Hỏi Mentor); Hướng dẫn là tự xem, hỏi bé. Nút nào không đủ chỗ trên thanh trên ở điện thoại thì thành một dòng trong hộp Hướng dẫn, không mất lối vào.
 - Kiểm: `node scripts/be-an-test.js`.
 
 ## 74. Thẻ chặng ở Trang chủ: một con đường, không nhồi đủ số bài (30/12/2026, Team academic gửi hình mẫu thay hàng 36 chấm)

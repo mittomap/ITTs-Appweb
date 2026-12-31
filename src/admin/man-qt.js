@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f430389f11f8e020 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu aec6069a3d5b8948 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9111,7 +9111,7 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
       /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "qtr-ph", children: [
         /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("h1", { children: "Thư viện kiến thức trợ lý" }),
-          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "qtr-mute", children: "Những gì bé trả lời khi khách bấm vào bé, hoặc học viên mở Liên hệ trung tâm rồi chọn Hỏi bé. Câu nào thư viện không có, bé chuyển tư vấn viên chứ không đoán." })
+          /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("p", { className: "qtr-mute", children: "Những gì bé trả lời khi khách bấm vào bé, hoặc học viên mở Hướng dẫn rồi chọn Hỏi bé. Câu nào thư viện không có, bé chuyển tư vấn viên chứ không đoán." })
         ] }),
         Tro.X.edit || Tro.X.imp ? null : /* @__PURE__ */ (0, import_jsx_runtime25.jsxs)("div", { className: "qtr-ra", children: [
           /* @__PURE__ */ (0, import_jsx_runtime25.jsx)("button", { type: "button", className: "qtr-btn pri", "data-asa": "new", children: "Thêm câu trả lời" }),
