@@ -2027,3 +2027,11 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - **Mã không dùng được:** sai, đang tắt, hết hạn nhập, hết lượt, mất mạng: báo ngay dưới ô mã, chưa tạo tài khoản, chữ đã gõ còn nguyên. Để trống ô mã thì tạo như thường.
 - **Quản lý:** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
 - **Chữ:** `UI_TEXT` `signupMa`, `signupMaLead`, `loginMa`, `ma*`, `capMm`. **Kiểm:** `node scripts/ma-gioi-thieu-test.js`.
+
+## Mỗi kỳ thi một dòng ở Cài đặt lộ trình, Hồ sơ (31/12/2026, anh: "mỗi kỳ thi 1 dòng mới đúng nha")
+
+- Học từ hai kỳ thi: mỗi kỳ thi một dòng gồm ngày thi và mục tiêu, thẳng cột, cả điện thoại. Một kỳ thi thì vẫn hai ô như trước. TOEIC đang ẩn: chỉ tài khoản quản trị thấy dòng TOEIC.
+- **Mỗi kỳ thi có ngày thi riêng.** Trước đó form chỉ có ô ngày của kỳ đang học, và học sang kỳ khác thì ngày cũ bị tính cho kỳ mới. Nay Lộ trình, Trang chủ, đếm ngược theo ngày của kỳ đang học; học sang kỳ khác thì đổi theo, kỳ đó chưa có ngày thì Lộ trình hỏi ngày. Chỉ bắt buộc ngày của kỳ đang học mới lưu được.
+- **Lưu:** `profile.examDate` (ngày kỳ đang học, cột `profiles.exam_date`), `profile.examOf` (kỳ nào), `profile.examDates` (các kỳ khác), hai ô sau nằm trong gói dữ liệu học, không thêm bảng hay cột. Đọc `A.examDateOf(kỳ)`, ghi `A.setExamDate(kỳ, ngày)`; không ghi thẳng.
+- Dùng ngày thi từ Đăng ký thi, từ Tư vấn cũng ghi đúng kỳ; thẻ khóa, tin gửi Mentor đọc ngày của đúng kỳ đó; hai máy cùng đổi thì gộp theo từng kỳ (`dong-bo.js` `ngayThi`). Tài khoản mẫu có sẵn ngày cho từng kỳ thi.
+- Chữ sửa ở admin: `UI_TEXT.plMoiKy`, `erNgayKhac`. Kiểm: `node scripts/dong-ky-thi-test.js`.

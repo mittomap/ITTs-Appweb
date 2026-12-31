@@ -1090,7 +1090,7 @@ export const prof = () => {
       }));
     /* Mục tiêu: kỳ thi, đầu ra, ngày thi, tốc độ (bán theo đầu ra và tốc độ từ 23/12/2026), Mentor cần biết trước khi chữa bài */
     const tf = A.targetField ? A.targetField(c ? c.exam : undefined) : null,
-      xd = String((st.profile || {}).examDate || ''),
+      xd = String((tf && tf.exam ? A.examDateOf(tf.exam) : (st.profile || {}).examDate) || ''),
       sp = c && A.speedOf ? A.speedOf(c) : '',
       muc =
         tf && tf.exam
