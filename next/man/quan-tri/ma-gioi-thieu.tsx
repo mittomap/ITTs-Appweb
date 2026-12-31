@@ -52,7 +52,8 @@ function AiDung({ r }: { r: any }) {
 export function MaGioiThieu() {
   if (!A.maQt) return null; /* file dữ liệu nạp sau, nạp xong tự vẽ lại */
   Ma.mo();
-  const X = Ma.X;
+  const X = Ma.X,
+    xem = A.nvQt.han(); /* chức danh Marketing chỉ xem mã, số lượt */
   if (!Hv.key() || X.err === 'key') return theLai('mã giới thiệu', X.err === 'key');
   return (
     <section className="qtr-card" data-tour-at="ma-gt">
@@ -65,7 +66,7 @@ export function MaGioiThieu() {
           <button type="button" className="qtr-btn ghost" data-magt="tai">
             Tải lại
           </button>
-          {X.ds ? (
+          {X.ds && !xem ? (
             <button type="button" className="qtr-btn pri" data-magt="them">
               Thêm mã
             </button>
@@ -91,18 +92,24 @@ export function MaGioiThieu() {
                 {chuoi`Mở ${Ma.goi(r)}. Đã dùng ${r.dung} trên ${r.max} lượt${r.het ? `, nhập được tới hết ${Ma.dmy(r.het)}` : ''}.`}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <button type="button" className="qtr-btn ghost sm" data-magt="ai" data-m={r.ma} aria-expanded={mo}>
-                  {mo ? 'Ẩn danh sách' : `Ai đã dùng (${r.dung})`}
-                </button>
+                {xem ? null : (
+                  <button type="button" className="qtr-btn ghost sm" data-magt="ai" data-m={r.ma} aria-expanded={mo}>
+                    {mo ? 'Ẩn danh sách' : `Ai đã dùng (${r.dung})`}
+                  </button>
+                )}
                 <button type="button" className="qtr-btn ghost sm" data-magt="link" data-m={r.ma}>
                   Chép link
                 </button>
-                <button type="button" className="qtr-btn ghost sm" data-magt="sua" data-m={r.ma}>
-                  Sửa
-                </button>
-                <button type="button" className="qtr-btn ghost sm" data-magt="tat" data-m={r.ma}>
-                  {r.on ? 'Tắt mã' : 'Bật mã'}
-                </button>
+                {xem ? null : (
+                  <>
+                    <button type="button" className="qtr-btn ghost sm" data-magt="sua" data-m={r.ma}>
+                      Sửa
+                    </button>
+                    <button type="button" className="qtr-btn ghost sm" data-magt="tat" data-m={r.ma}>
+                      {r.on ? 'Tắt mã' : 'Bật mã'}
+                    </button>
+                  </>
+                )}
               </div>
               {mo ? <AiDung r={r} /> : null}
             </div>

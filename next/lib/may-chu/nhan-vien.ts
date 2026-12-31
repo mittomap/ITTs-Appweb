@@ -14,7 +14,7 @@ const VAI = ['director', 'admin', 'sales', 'sponsorship', 'mentor', 'teacher', '
 /* Chức danh nào gọi được việc gì ở máy chủ, ngoài Giám đốc, Admin (mọi việc). Dấu + là leader của nhóm. Cùng bảng với NV_VIEC ở nv.gs và NHOM ở src/admin/nhan-vien.js; mô tả từng chức danh: docs/luong/quan-tri.md */
 const SALE = 'tk_(ds|xem)|thi_(list|idno|set)', AFI = 'afi_\\w+', AFI_TV = 'afi_(?!nhatky)\\w+', CHO = 'nv_(gui|cho|rut)', BAI = 'bai_(list|img|grade)', viec = (s: string) => new RegExp(`^mentor_(${s})$`);
 const VIEC: Record<string, RegExp> = {
-  sales: viec(SALE), 'sales+': viec([SALE, AFI_TV, CHO, 'nv_(sale|chia)'].join('|')), 'sponsorship+': viec(AFI + '|' + CHO), teacher: viec(BAI), marketing: viec('tk_mads'), 'marketing+': viec('tk_(mads|maghi)|' + CHO),
+  sales: viec(SALE), 'sales+': viec([SALE, AFI_TV, CHO, 'nv_(sale|chia)'].join('|')), 'sponsorship+': viec(AFI + '|' + CHO), teacher: viec(BAI), marketing: viec('tk_mads'), 'marketing+': viec('tk_mads|' + CHO),
   'mentor+': viec(BAI + '|admin|pause|next|callto|remove|finish|answer|host|live|turnnote|me|issue|issuedone|team|teamset|kick')
 };
 /* Giảm giá: leader nào soạn được khóa nội dung nào */
@@ -23,8 +23,8 @@ const TOP = /^(director|admin)$/, chucCua = (e: any) => e.role + (e.is_leader ? 
 /* Sale không thấy tiền; tài trợ không thấy tiền; Marketing không thấy ai đã dùng mã; giáo viên, Leader Mentor không thấy số điện thoại */
 const boGia = (L: any) => (Array.isArray(L) ? L.map(({ price: _p, paid: _d, ...x }: any) => x) : L);
 /* Chỉ sửa trong chuỗi, không đụng số (mốc thời gian); người ta gõ số đủ kiểu: 0912.345.678, +84 912-345-678, (09) 12... */
-const SDT = /(?<![\dA-Za-z])(?:\+?84|0)(?:[ .\-()]*\d){9,10}(?![\dA-Za-z])/g, O_SDT = /^(phone|sdt|ph)$/, che3 = (x: string) => '•••' + x.replace(/\D/g, '').slice(-3);
-export const cheSo = (r: any, k = ''): any => (typeof r === 'string' ? (r && O_SDT.test(k) ? che3(r) : r.replace(SDT, che3)) : Array.isArray(r) ? r.map((x) => cheSo(x, k)) : r && typeof r === 'object' ? Object.fromEntries(Object.entries(r).map(([n, v]) => [n, cheSo(v, n)])) : r);
+const SDT = /(?<![\dA-Za-z])(?:\+?84|0)(?:[ .\-()]*\d){9,10}(?![\dA-Za-z])/g, O_SDT = /^(phone|sdt|ph)$/, LINK = /^https:\/\/([\w-]+\.)*zoom\.us\//, O_MA = /^(num|mn)$/, /* mã phòng Zoom có mã bắt đầu 84 hoặc 0, che là hỏng link */ che3 = (x: string) => '•••' + x.replace(/\D/g, '').slice(-3);
+export const cheSo = (r: any, k = ''): any => (typeof r === 'string' ? (LINK.test(r) || O_MA.test(k) ? r : r && O_SDT.test(k) ? che3(r) : r.replace(SDT, che3)) : Array.isArray(r) ? r.map((x) => cheSo(x, k)) : r && typeof r === 'object' ? Object.fromEntries(Object.entries(r).map(([n, v]) => [n, cheSo(v, n)])) : r);
 export function cheBot(vt: string, act: string, r: any): TraLoi {
   if (/^marketing/.test(vt) && act === 'mentor_tk_mads' && r.ds) return { ...r, ds: r.ds.map((m: any) => ({ ...m, ai: [] })) };
   if (/^sales/.test(vt) && act === 'mentor_tk_xem' && r.ok) { const h = r.hoc; return { ...r, don: [], ...(h ? { hoc: { ...h, orders: [], account: h.account && { ...h.account, items: boGia(h.account.items) }, mentor: h.mentor && { ...h.mentor, buys: boGia(h.mentor.buys), ...(h.mentor.unl ? { unl: boGia([h.mentor.unl])[0] } : {}) } } } : {}) }; }
@@ -136,6 +136,7 @@ async function luu(p: P, lon: boolean, by: string): Promise<TraLoi> {
   const ten = chu(p.ten, 80), vt = VAI.includes(p.vt) ? p.vt : '', ld = vt === 'sponsorship' || (p.ld === '1' && CO_LD.test(vt)), ngay = laNgay(p.ngay), note = chu(p.note, 300), mt = CO_MENTOR.test(vt) ? chu(p.mt, 24) : '', phone = so(p.phone);
   if (!ten || !vt || (p.ngay && (!ngay || Number.isNaN(Date.parse(ngay)) || luc(Date.parse(ngay)).toISOString().slice(0, 10) !== ngay)) || (!p.id && !phone) || (p.id && !UUID.test(p.id)) || (p.ql && !UUID.test(p.ql))) return loi('bad');
   if (canLon(vt, ld) && !lon) return loi('chu');
+  if (vt === 'mentor' && !ld && !mt) return loi('canmt'); /* Mentor chỉ vào được Cổng Mentor, chưa nối thì không vào được đâu */
   return giaoDich('nhan-vien', async (c) => {
     if (p.ql && vt !== 'sponsorship') { const q = (await c.query('select id, role, is_leader, is_active from employees where id = $1', [p.ql])).rows[0]; if (!q || !q.is_active || q.id === p.id || !quanDuoc(q, vt, ld)) return loi('ql'); }
     let m: string | null = null;

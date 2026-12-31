@@ -14,7 +14,7 @@
   const redraw = () => { if (on() && !X.ed) U().rerender(); };
   const send = (act, p) => { const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'noapi' });
     return fetch(u, { method: 'POST', body: new URLSearchParams(Object.assign({ action: 'mentor_thi_' + act, key: key() }, p)) }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' })); };
-  const load = (force) => { if (!key() || !api() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
+  const load = (force) => { if (!key() || !A.nvQt.duoc('examregs') || !api() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
     X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); const was = JSON.stringify(X.list) + X.err; if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net';
       if (JSON.stringify(X.list) + X.err === was) return; redraw(); if (U() && U().navRedraw) U().navRedraw(); if (U() && U().route() === 'dash' && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) U().rerender(); }); };
   const errText = (e) => ({ key: 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.', noapi: 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).', action: 'Máy chủ chưa có phần đăng ký thi. Thử lại sau ít phút.', id: 'Học viên đã xóa đăng ký này.', date: 'Đã đăng ký thi thì cần có nơi thi và ngày thi.', data: 'Máy chủ không nhận thông tin này. Bấm Tải lại rồi thử lại.' }[e] || 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');

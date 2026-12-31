@@ -166,7 +166,7 @@ export function nhanVienQuyen() {
       <div className="qtr-ph">
         <div>
           <h1>Quyền từng chức danh</h1>
-          <p className="qtr-mute">Máy chủ kiểm theo đúng bảng này ở mỗi lần bấm. Muốn đổi quyền thì nhờ người phụ trách kỹ thuật, thẻ Sửa mô tả chỉ đổi chữ.</p>
+          <p className="qtr-mute">Bảng này tả quyền máy chủ đang giữ. Muốn đổi quyền thì nhờ người phụ trách kỹ thuật, thẻ Sửa mô tả chỉ đổi chữ.</p>
         </div>
       </div>
       <div className="grid gap-4 grid-cols-2 max-900:grid-cols-1" data-tour-at="nv-quyen">

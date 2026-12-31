@@ -32,7 +32,7 @@ export function page() {
         <div>
           <h1>Đo lường quảng cáo</h1>
           <p className="qtr-mute">
-            {khac ? 'Bạn vừa sửa nhưng chưa xuất bản, app vẫn chạy mã cũ.' : 'Các mã Facebook, Google của app. Sửa xong, bạn xuất bản thì app mới đổi theo.'}
+            {A.nvQt.han() ? 'Các mã Facebook, Google app đang dùng.' : khac ? 'Bạn vừa sửa nhưng chưa xuất bản, app vẫn chạy mã cũ.' : 'Các mã Facebook, Google của app. Sửa xong, bạn xuất bản thì app mới đổi theo.'}
           </p>
         </div>
       </div>

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu be19763eedfd3c8e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f955e8e64f5a3203 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -904,7 +904,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.IC.trash }),
         " Xóa"
       ] })
-    ] }) : !path.length && !Qt.isScalar(v) && (key in Qt.DRAFT || key in Qt.PUB || !Qt.same(Qt.W[key], Qt.DEF[key])) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-acts2", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "qtr-btn ghost sm", "data-a": "reset", "data-k": key, children: [
+    ] }) : !path.length && !Qt.isScalar(v) && !A.nvQt.han() && (key in Qt.DRAFT || key in Qt.PUB || !Qt.same(Qt.W[key], Qt.DEF[key])) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-acts2", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("button", { className: "qtr-btn ghost sm", "data-a": "reset", "data-k": key, children: [
       /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.IC.undo }),
       " Về nội dung gốc"
     ] }) }) : null;
@@ -1162,14 +1162,14 @@
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("i", {}),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: m.on !== false ? "Đang dùng" : "Tạm khóa" })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-ib danger", "data-a": "mtdel", "data-i": i, "aria-label": chuoi`Xóa Mentor ${m.name}`, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_html4.Html, { h: Qt.IC.trash }) })
+        A.nvQt.han() ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-ib danger", "data-a": "mtdel", "data-i": i, "aria-label": chuoi`Xóa Mentor ${m.name}`, children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_html4.Html, { h: Qt.IC.trash }) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "text-13 font-semibold text-mute pt-1.5 max-900:pt-0", children: "Mã đăng nhập" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { children: [
           Qt.teamCodes[m.id] ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-amb", children: "mã mới, bấm Lưu để dùng" }) : m.hasCode ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag er-t-grn", children: "Đã có mã" }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "tag", children: "Chưa có mã" }),
           " ",
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-btn ghost sm", "data-a": "mtcode", "data-i": i, "data-tour-at": i ? "" : "mt-code", children: m.hasCode ? "Tạo mã mới (mã cũ hết dùng)" : "Tạo mã đăng nhập" })
+          A.nvQt.han() ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "qtr-btn ghost sm", "data-a": "mtcode", "data-i": i, "data-tour-at": i ? "" : "mt-code", children: m.hasCode ? "Tạo mã mới (mã cũ hết dùng)" : "Tạo mã đăng nhập" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]", children: [
@@ -4655,7 +4655,7 @@
             ] }) }),
             D ? null : /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { className: "act", children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("button", { type: "button", className: chuoi`qtr-btn ${x.gat ? "ghost" : "pri"} sm`, "data-hwa": "open", "data-id": x.id, children: x.gat ? "Xem, sửa điểm" : "Chấm bài" }) })
           ] }, iK))
-        ) || /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { colSpan: 6, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "qtr-mute", children: q ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: "Không có kết quả phù hợp." }) : Bai.X.f === "sent" ? Bai.PORTAL ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: "Chưa có bài nào chờ chấm. Bài thầy giao do quản trị soạn ở từng bài học. Muốn giao thêm, bạn gửi đề bài cho quản trị nhé." }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
+        ) || /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("td", { colSpan: 6, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("p", { className: "qtr-mute", children: q ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: "Không có kết quả phù hợp." }) : Bai.X.f === "sent" ? Bai.PORTAL ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: "Chưa có bài nào chờ chấm. Bài thầy giao do quản trị soạn ở từng bài học. Muốn giao thêm, bạn gửi đề bài cho quản trị nhé." }) : A.nvQt.han() ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_jsx_runtime12.Fragment, { children: "Chưa có bài nào chờ chấm." }) : /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
           "Chưa có bài nào chờ chấm. Muốn giao bài thì mở ",
           /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { href: Bai.goTask(), "data-hwa": "soan", children: "thẻ Bài thầy giao trong trình soạn" }),
           ", chọn đúng khóa và bài học."
@@ -4824,7 +4824,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)("div", { className: "qtr-ra", "data-tour-at": "er-links", children: [
         need ? null : /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-era": "reload", children: "Tải lại" }),
-        /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { className: "qtr-btn ghost", href: H("EXAM_CENTERS"), children: "Đơn vị tổ chức thi" })
+        A.nvQt.duoc("EXAM_CENTERS") ? /* @__PURE__ */ (0, import_jsx_runtime13.jsx)("a", { className: "qtr-btn ghost", href: H("EXAM_CENTERS"), children: "Đơn vị tổ chức thi" }) : null
       ] })
     ] });
     const chips = [["open", "Đang xử lý"]].concat(
@@ -5076,7 +5076,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)(import_jsx_runtime14.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("div", { className: "qtr-ph", children: /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("h1", { children: "Đo lường quảng cáo" }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: khac ? "Bạn vừa sửa nhưng chưa xuất bản, app vẫn chạy mã cũ." : "Các mã Facebook, Google của app. Sửa xong, bạn xuất bản thì app mới đổi theo." })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-mute", children: A.nvQt.han() ? "Các mã Facebook, Google app đang dùng." : khac ? "Bạn vừa sửa nhưng chưa xuất bản, app vẫn chạy mã cũ." : "Các mã Facebook, Google của app. Sửa xong, bạn xuất bản thì app mới đổi theo." })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "qtr-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "mt-top", children: [
@@ -5361,7 +5361,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     return /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)(import_jsx_runtime16.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "qtr-ph", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h1", { children: "Quyền từng chức danh" }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Máy chủ kiểm theo đúng bảng này ở mỗi lần bấm. Muốn đổi quyền thì nhờ người phụ trách kỹ thuật, thẻ Sửa mô tả chỉ đổi chữ." })
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Bảng này tả quyền máy chủ đang giữ. Muốn đổi quyền thì nhờ người phụ trách kỹ thuật, thẻ Sửa mô tả chỉ đổi chữ." })
       ] }) }),
       /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("div", { className: "grid gap-4 grid-cols-2 max-900:grid-cols-1", "data-tour-at": "nv-quyen", children: Object.keys(D).map((k) => /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("section", { className: "qtr-card !m-0", children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h2", { children: D[k].ten }),
@@ -9205,7 +9205,7 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
   function MaGioiThieu() {
     if (!A.maQt) return null;
     Ma.mo();
-    const X = Ma.X;
+    const X = Ma.X, xem = A.nvQt.han();
     if (!Hv3.key() || X.err === "key") return theLai("mã giới thiệu", X.err === "key");
     return /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "qtr-card", "data-tour-at": "ma-gt", children: [
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "flex flex-wrap items-start justify-between gap-3", children: [
@@ -9215,7 +9215,7 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "flex gap-2", children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-magt": "tai", children: "Tải lại" }),
-          X.ds ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn pri", "data-magt": "them", children: "Thêm mã" }) : null
+          X.ds && !xem ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn pri", "data-magt": "them", children: "Thêm mã" }) : null
         ] })
       ] }),
       X.err ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mt-3", children: Ma.errText(X.err) }) : !X.ds ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "mt-3", children: qtrBusy("Đang tải…") }) : X.ds.map((r) => {
@@ -9228,10 +9228,12 @@ Giải thích: since + mốc thời gian → hiện tại hoàn thành.
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("p", { className: "mt-1.5", children: chuoi`Mở ${Ma.goi(r)}. Đã dùng ${r.dung} trên ${r.max} lượt${r.het ? `, nhập được tới hết ${Ma.dmy(r.het)}` : ""}.` }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "mt-3 flex flex-wrap gap-2", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "ai", "data-m": r.ma, "aria-expanded": mo, children: mo ? "Ẩn danh sách" : `Ai đã dùng (${r.dung})` }),
+            xem ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "ai", "data-m": r.ma, "aria-expanded": mo, children: mo ? "Ẩn danh sách" : `Ai đã dùng (${r.dung})` }),
             /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "link", "data-m": r.ma, children: "Chép link" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "sua", "data-m": r.ma, children: "Sửa" }),
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "tat", "data-m": r.ma, children: r.on ? "Tắt mã" : "Bật mã" })
+            xem ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "sua", "data-m": r.ma, children: "Sửa" }),
+              /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { type: "button", className: "qtr-btn ghost sm", "data-magt": "tat", "data-m": r.ma, children: r.on ? "Tắt mã" : "Bật mã" })
+            ] })
           ] }),
           mo ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(AiDung, { r }) : null
         ] }, r.ma);

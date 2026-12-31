@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu be19763eedfd3c8e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu f955e8e64f5a3203 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1576,6 +1576,8 @@
     return busy || d.list.some((x) => x.status === "wait" && (!x.room || x.room === HB));
   };
   var poll = (force) => {
+    const nv = A.nvQt;
+    if (nv && !nv.duoc("mentorq")) return;
     if (api() && PROBE.st !== "ok") return;
     if (force && RS.busy) {
       RS.want = true;

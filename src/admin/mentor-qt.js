@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu be19763eedfd3c8e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu f955e8e64f5a3203 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -438,6 +438,7 @@
   ];
   var mqCfgSync = () => {
     if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return;
+    if (A.nvQt && A.nvQt.han()) return;
     const C = A.mq.cfg(), o2 = {};
     MQ_CFG_KEYS.forEach((k) => {
       if (C[k] != null) o2[k] = C[k];

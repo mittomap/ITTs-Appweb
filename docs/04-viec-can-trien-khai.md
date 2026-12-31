@@ -208,7 +208,7 @@ Nguyên tắc khi thay bằng API: giữ nguyên định dạng dữ liệu mà 
 
 Còn phải làm:
 1. **Anh:** tên miền, ngày chuyển. Project Vercel, PostgreSQL, biến môi trường xong 27/12/2026; bài học, đề đã nằm trong database.
-2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (nay dùng chung `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
+2. **Trước khi bán thật:** tài khoản riêng cho từng nhân viên (đã có từ 31/12/2026, trang Nhân viên; còn phải tạo đủ người rồi đổi `MENTOR_KEY`), nhật ký ai đã xem số giấy tờ, xác minh số điện thoại, sao lưu và thử khôi phục.
 3. **Đưa lên máy chủ:** yêu cầu tư vấn (`itts-consults`), giá đơn hàng tính ở máy chủ (nay máy chủ giữ con số app gửi lên, nhân viên đối chiếu tiền về).
 4. **Viết lại màn hình bằng React:** xong hết 25/12/2026 (học viên, khung app, Cổng Mentor, trang quản trị, trình soạn bài). Danh sách: docs/luong/next-postgres.md mục "Màn React".
 5. **Bỏ bài học, đề khỏi mã nguồn:** chỉ làm khi database thật đã đủ bài và app đã chuyển hẳn sang Next.js (các bước: docs/luong/next-postgres.md).

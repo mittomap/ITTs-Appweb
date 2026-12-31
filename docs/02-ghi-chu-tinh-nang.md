@@ -2062,3 +2062,12 @@ Anh yêu cầu: "tài khoản demo chuyển sang link /hoc-thu cho an toàn nha,
 - **Lưu:** `profile.examDate` (ngày kỳ đang học, cột `profiles.exam_date`), `profile.examOf` (kỳ nào), `profile.examDates` (các kỳ khác), hai ô sau nằm trong gói dữ liệu học, không thêm bảng hay cột. Đọc `A.examDateOf(kỳ)`, ghi `A.setExamDate(kỳ, ngày)`; không ghi thẳng.
 - Dùng ngày thi từ Đăng ký thi, từ Tư vấn cũng ghi đúng kỳ; thẻ khóa, tin gửi Mentor đọc ngày của đúng kỳ đó; hai máy cùng đổi thì gộp theo từng kỳ (`dong-bo.js` `ngayThi`). Tài khoản mẫu có sẵn ngày cho từng kỳ thi.
 - Chữ sửa ở admin: `UI_TEXT.plMoiKy`, `erNgayKhac`. Kiểm: `node scripts/dong-ky-thi-test.js`.
+
+## Nhân viên theo chức danh, chờ duyệt (31/12/2026, Team academic yêu cầu, duyệt 5 bảng)
+
+- **Trang Nhân viên** (`/admin/nhan-vien`): cây nhân sự, thêm, sửa, cấp mật khẩu mới, khóa. Thẻ Quyền từng chức danh ghi việc làm được và không làm được. Khóa là máy của người đó thoát ngay, không xóa dòng nào.
+- **Trang Chờ duyệt** (`/admin/cho-duyet`): leader soạn ưu đãi, đợt tài trợ thì bấm Gửi duyệt thay cho Lưu; Giám đốc, Admin so cột Đang chạy với Xin đổi thành rồi duyệt hoặc từ chối kèm lý do. Bản đang chạy giữ nguyên tới lúc duyệt.
+- **Mỗi chức danh chỉ thấy menu của mình.** Mở địa chỉ ngoài phần việc thì trang nói rõ, máy chủ cũng chặn.
+- **Học viên có tư vấn viên phụ trách:** Leader tư vấn, Admin chọn ở trang của từng học viên; Sale chỉ thấy người được giao.
+- Quyền chi tiết, file nào làm gì: docs/luong/quan-tri.md mục Nhân viên.
+- **Kiểm:** `node scripts/nhan-vien-ui-test.js`, `node scripts/nhan-vien-test.js`.

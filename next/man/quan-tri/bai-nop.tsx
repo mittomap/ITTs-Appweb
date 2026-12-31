@@ -119,6 +119,8 @@ export function table() {
                     ) : Bai.X.f === 'sent' ? (
                       Bai.PORTAL ? (
                         <>Chưa có bài nào chờ chấm. Bài thầy giao do quản trị soạn ở từng bài học. Muốn giao thêm, bạn gửi đề bài cho quản trị nhé.</>
+                      ) : A.nvQt.han() ? (
+                        <>Chưa có bài nào chờ chấm.</>
                       ) : (
                         <>
                           {'Chưa có bài nào chờ chấm. Muốn giao bài thì mở '}

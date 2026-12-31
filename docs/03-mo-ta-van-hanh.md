@@ -98,6 +98,7 @@ node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đún
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
 node scripts/hoc-vien-test.js      # trang Học viên ở admin: cấp, thu hồi, tạm khóa, hai máy, link từ Quản trị web (~40 giây)
+node scripts/nhan-vien-ui-test.js # trang quản trị theo từng chức danh: menu, thêm người, gửi duyệt, chia học viên, Cổng Mentor (~1 phút)
 node scripts/nhan-vien-test.js    # nhân viên theo chức danh: ai làm được gì, chính sách chờ duyệt (~5 giây)
 node scripts/ma-gioi-thieu-test.js # mã giới thiệu lúc tạo tài khoản, khối quản lý trong admin (~40 giây)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)

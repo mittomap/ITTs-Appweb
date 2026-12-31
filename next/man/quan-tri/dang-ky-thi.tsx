@@ -47,9 +47,11 @@ export function page(id?: any) {
             Tải lại
           </button>
         )}
-        <a className="qtr-btn ghost" href={H('EXAM_CENTERS')}>
-          Đơn vị tổ chức thi
-        </a>
+        {A.nvQt.duoc('EXAM_CENTERS') ? (
+          <a className="qtr-btn ghost" href={H('EXAM_CENTERS')}>
+            Đơn vị tổ chức thi
+          </a>
+        ) : null}
       </div>
     </div>
   );

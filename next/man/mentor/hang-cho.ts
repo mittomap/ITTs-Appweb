@@ -1080,6 +1080,8 @@ export const hot = (d: HangCho, e: LuotCho) => {
   ); /* phòng mình có lượt, hoặc có người chờ mà phòng mình đang trống */
 };
 export const poll = (force?: boolean) => {
+  const nv = (A as any).nvQt;
+  if (nv && !nv.duoc('mentorq')) return; /* chức danh không theo dõi phòng Mentor: hỏi là máy chủ từ chối */
   if (api() && PROBE.st !== 'ok') return;
   /* chưa nối được: probe tự hỏi lại, không gửi chồng */ if (force && RS.busy) {
     RS.want = true;

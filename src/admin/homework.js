@@ -8,7 +8,7 @@
   const KEY = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(KEY()) || '';
   const on = () => U().route() === 'baitap', redraw = () => { if (on()) U().rerender(); };
   const errText = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu hoặc mã đăng nhập chưa đúng.' : r.error === 'new' ? 'Học viên vừa nộp bản mới. Đã tải lại, bạn xem bản mới rồi chấm nhé.' : r.error === 'graded' ? 'Bài này vừa được người khác chấm. Đã tải lại điểm mới, bạn xem lại rồi lưu nếu vẫn muốn đổi.' : r.error === 'old' ? 'Máy chủ chưa có bản mới của phần bài nộp. Thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, điểm chưa được lưu. Thử lại nhé.');
-  const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 60000)) return Promise.resolve(); X.busy = true;
+  const load = (force) => { if (!key() || !A.nvQt.duoc('baitap') || X.busy || (!force && Date.now() - X.at < 60000)) return Promise.resolve(); X.busy = true;
     return H.send('list', { key: key(), cong: PORTAL ? 1 : '' }).then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = (r.list || []).sort((a, b) => b.at - a.at); X.err = ''; } else { X.err = r.error; if (r.error === 'key') X.list = null; } if (!(X.cur && X.d)) redraw(); }); }; /* đang chấm một bài thì không vẽ lại, tránh mất chữ đang gõ */
   const FIL = [['sent', 'Chờ chấm'], ['done', 'Đã chấm'], ['again', 'Chờ nộp lại'], ['all', 'Mọi bài nộp'], ['docs', 'Đã nhận tài liệu']];
   const inF = (x, f) => (f === 'docs' ? x.k === 'd' : x.k === 't' && (f === 'all' || H.state(x)[0] === f));
