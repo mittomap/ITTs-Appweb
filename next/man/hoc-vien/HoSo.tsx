@@ -1,5 +1,6 @@
 import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { A, chu, type HoSo as TT } from '../nen/app';
+import { DongKyThi } from '../nen/DongKyThi';
 import { CongTacDoc, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useNghe } from '../nen/man';
@@ -146,13 +147,11 @@ function FormThongTin() {
           maxLength={80}
           phu={<small className="muted">Dùng khi mua khóa và nhận biên nhận</small>}
         />
-        <Html h={A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')} />
-        <O
-          id="f-date"
-          f="examDate"
-          nhan="Ngày thi dự kiến"
-          gt={p.examDate}
-          type="date"
+        <DongKyThi
+          id="f"
+          attr="data-f"
+          nhanNgay="Ngày thi dự kiến"
+          nhanDich="Trình độ mục tiêu"
           phu={
             A.hien('lotrinh') ? (
               <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
@@ -316,6 +315,7 @@ function HoSo() {
     const t = e.target as HTMLInputElement,
       f = t.dataset.f;
     if (!f) return;
+    if (/^examDate/.test(f) && t.value && t.value < '2020') return; /* đang gõ dở năm (0002, 0020...) */
     A.setProfile(f, t.value);
     A.toast('Đã lưu');
     A.rerenderView();

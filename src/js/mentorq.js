@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu e67856d2da7408a7 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu ebc3fe3c85101617 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1575,7 +1575,7 @@
         d: String(t.date || "").slice(0, 10),
         k: String(t.skill || "")
       }));
-      const tf = A.targetField ? A.targetField(c ? c.exam : void 0) : null, xd = String((st.profile || {}).examDate || ""), sp = c && A.speedOf ? A.speedOf(c) : "", muc = tf && tf.exam ? {
+      const tf = A.targetField ? A.targetField(c ? c.exam : void 0) : null, xd = String((tf && tf.exam ? A.examDateOf(tf.exam) : (st.profile || {}).examDate) || ""), sp = c && A.speedOf ? A.speedOf(c) : "", muc = tf && tf.exam ? {
         ex: tf.exam,
         g: tf.set ? String(tf.val) : "",
         d: xd >= today() ? xd : "",

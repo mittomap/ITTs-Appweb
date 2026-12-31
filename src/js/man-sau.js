@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu e67856d2da7408a7 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu ebc3fe3c85101617 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -86,6 +86,13 @@
   var require_manh = __commonJS({
     "chung:lo-trinh/manh"(exports, module) {
       module.exports = window.ITTS_MAN["lo-trinh/manh"];
+    }
+  });
+
+  // chung:nen/DongKyThi
+  var require_DongKyThi = __commonJS({
+    "chung:nen/DongKyThi"(exports, module) {
+      module.exports = window.ITTS_MAN["nen/DongKyThi"];
     }
   });
 
@@ -438,6 +445,7 @@
           lat,
           setLat,
           sang: (n, nut) => giu(nut, () => {
+            import_app3.A.tts.stop();
             setSo(n);
             setLat(false);
           }),
@@ -1359,6 +1367,7 @@
       setGo(dap.slice(0, n));
     };
     const sangCau = () => {
+      import_app6.A.tts.stop();
       setCau(cau + 1);
       setGo("");
       setMo(0);
@@ -1370,6 +1379,7 @@
       }
     };
     const lamLai = () => {
+      import_app6.A.tts.stop();
       setCau(0);
       setGo("");
       setMo(0);
@@ -1595,7 +1605,7 @@
       dung();
       doc(bai.s[cau], () => {
         if (!con.current || !banRef.current) return;
-        tieng.current = new Audio(banRef.current);
+        tieng.current = import_app7.A.tts.giu(new Audio(banRef.current));
         tieng.current.play().catch(() => {
         });
       });
@@ -1805,7 +1815,13 @@
   function GhepCau({ de, so: so2, xem: xem2, lamLai }) {
     const [i, setI] = (0, import_react7.useState)(0), [dung, setDung] = (0, import_react7.useState)(0), [ghep, setGhep] = (0, import_react7.useState)([]), [ra, setRa] = (0, import_react7.useState)(null), hen2 = (0, import_react7.useRef)(0);
     (0, import_man8.useChan)(i < de.length && (i > 0 || ghep.length) ? "Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính." : null);
-    (0, import_react7.useEffect)(() => () => clearTimeout(hen2.current), []);
+    (0, import_react7.useEffect)(() => {
+      import_app8.A.tts.stop();
+      return () => {
+        clearTimeout(hen2.current);
+        import_app8.A.tts.stop();
+      };
+    }, []);
     if (i >= de.length) {
       const sau = so2 + 1, baiSau = () => {
         (0, import_man8.di)(`${GOC3}/${import_app8.A.PHRASES[sau].id}`);
@@ -1830,6 +1846,7 @@
     };
     const sangCau = () => {
       clearTimeout(hen2.current);
+      import_app8.A.tts.stop();
       setI(i + 1);
       setGhep([]);
       setRa(null);
@@ -2480,6 +2497,7 @@
   // man/hoc-vien/HoSo.tsx
   var import_react11 = __toESM(require_react());
   var import_app12 = __toESM(require_app());
+  var import_DongKyThi = __toESM(require_DongKyThi());
   var import_chung12 = __toESM(require_chung());
   var import_html7 = __toESM(require_html());
   var import_man11 = __toESM(require_man());
@@ -2591,15 +2609,13 @@
             phu: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("small", { className: "muted", children: "Dùng khi mua khóa và nhận biên nhận" })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html7.Html, { h: import_app12.A.targetInputs("f-target", "data-f", "Trình độ mục tiêu") }),
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
-          O2,
+          import_DongKyThi.DongKyThi,
           {
-            id: "f-date",
-            f: "examDate",
-            nhan: "Ngày thi dự kiến",
-            gt: p2.examDate,
-            type: "date",
+            id: "f",
+            attr: "data-f",
+            nhanNgay: "Ngày thi dự kiến",
+            nhanDich: "Trình độ mục tiêu",
             phu: import_app12.A.hien("lotrinh") ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { className: "text-13 font-semibold no-underline mt-0.5", href: "#/lo-trinh", children: "Xem lộ trình đến ngày thi ›" }) : null
           }
         )
@@ -2730,6 +2746,7 @@
     (0, import_man11.useNghe)("change", (e) => {
       const t9 = e.target, f = t9.dataset.f;
       if (!f) return;
+      if (/^examDate/.test(f) && t9.value && t9.value < "2020") return;
       import_app12.A.setProfile(f, t9.value);
       import_app12.A.toast("Đã lưu");
       import_app12.A.rerenderView();
@@ -3603,9 +3620,9 @@
       );
     };
     const theoNgay = () => {
-      ho.examDate = r.date;
-      import_app18.A.store.save();
-      import_app18.A.toast("Lộ trình đã được tính theo ngày thi này");
+      import_app18.A.setExamDate(r.exam, r.date || "");
+      const dang = import_app18.A.targetField().exam;
+      import_app18.A.toast(r.exam === dang ? "Lộ trình đã được tính theo ngày thi này" : import_app18.A.uiTx("erNgayKhac", { kythi: r.exam, dang }));
       ve3();
     };
     const hist = (r.hist || []).slice().reverse();
@@ -3633,7 +3650,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime18.jsx)(import_chung20.Icon, { ve: "zalo", s: 18 }),
             " " + X("erZalo")
           ] }) : null,
-          r.status === "registered" && r.date && n >= 0 && ho.examDate !== r.date ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "btn b-o", "data-er": "setdate", onClick: theoNgay, children: "Dùng ngày này cho lộ trình" }) : null,
+          r.status === "registered" && r.date && n >= 0 && import_app18.A.examDateOf(r.exam) !== r.date ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "btn b-o", "data-er": "setdate", onClick: theoNgay, children: "Dùng ngày này cho lộ trình" + (r.exam === import_app18.A.targetField().exam ? "" : " " + r.exam) }) : null,
           mo2 ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "btn b-link", "data-er": "cancel", onClick: (e) => huy(e.currentTarget), children: "Hủy đăng ký" }) : null,
           dong ? /* @__PURE__ */ (0, import_jsx_runtime18.jsx)("button", { className: "btn b-o", "data-er": "del", onClick: (e) => xoa2(e.currentTarget), children: "Xóa hẳn" }) : null
         ] })
@@ -6314,6 +6331,7 @@
       });
       __publicField(this, "sau", () => {
         if (this.pick == null) return;
+        this.im();
         this.qi++;
         this.pick = this.sel = this.muonCau = null;
         this.luu();
@@ -6330,6 +6348,7 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
       __publicField(this, "lai", () => {
+        this.im();
         this.ma = Date.now().toString(36);
         this.Q = import_app32.A.luyenNhanh.chon(this.kind, this.bai);
         this.qi = this.tEnd = this.combo = this.best = 0;
@@ -6429,6 +6448,11 @@
       this.nhipGio = null;
       import_app32.A.tts.stop();
       if (import_app32.A.pace) import_app32.A.pace.pause();
+    }
+    /* Sang câu khác: đoạn nghe của câu cũ dừng theo */
+    im() {
+      import_app32.A.tts.stop();
+      this.dangNghe = false;
     }
   };
   function HangCham({ M }) {

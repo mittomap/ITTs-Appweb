@@ -2996,8 +2996,9 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .gx-lnh.dam{background:var(--ld,var(--ink));color:#fff}
 .btn.gx-lnut{background:var(--ld,var(--ac));color:#fff;border:0}.btn.gx-lnut.nhe{background:var(--card);color:var(--ld,var(--ink))}
 @media (hover:hover){a.gx-lc:hover .gx-lnut,a.gx-lnut:hover{filter:brightness(1.12)}.btn.gx-lnut.nhe:hover{filter:none;background:color-mix(in srgb,var(--card) 70%,transparent)}}
-/* Học thử, Xem thử ở phần khách luôn đỏ chữ trắng, kể cả khi khách chọn bé khác (anh 30/12/2026) */
+/* Xem thử, Học thử ở phần khách luôn đỏ chữ trắng, kể cả khi khách chọn bé khác (anh 30/12/2026), trừ nút chính ở đầu trang Học thử, dòng dưới */
 .btn.b-r.gx-solid.gx-do{background:var(--redI);box-shadow:0 4px 0 #7F0E17}
+.gx-thero .btn.b-r.gx-solid.gx-do{background:var(--grnI);box-shadow:0 4px 0 color-mix(in srgb,var(--grnI) 70%,#000)} /* nút chính ở đầu trang Học thử: xanh lá như nút Tiếp tục (anh 31/12/2026) */
 /* Đăng nhập trên thanh đầu trang khách: đỏ chữ trắng như nút Học thử, bé nào cũng vậy (anh 30/12/2026) */
 .chip-stat.chip-btn.chip-login{background:var(--redI);border-color:transparent;color:#fff}
 @media (hover:hover){.chip-stat.chip-btn.chip-login:hover{background:#96101A;border-color:transparent;color:#fff}}

@@ -75,7 +75,7 @@ Module không bán, không tặng từ 30/12/2026 (mở hết cho mọi người
 
 ## Dữ liệu học viên đã có, dùng lại
 
-- Mục tiêu theo từng kỳ thi: đọc `A.targetField(kỳ thi)`, ghi qua `toProfile` (`views/goal.js`, chỉ ghi câu học viên bấm) hoặc `A.setProfile` (`views/pages.js`), lưu ở `profile.goals`; ngày thi `profile.examDate`; giờ học mỗi ngày `plan.mins` (`views/plan.js`). Không đọc thẳng `profile.target`, không tạo bộ thứ hai. Kiểm: `scripts/muc-tieu-test.js`.
+- Mục tiêu theo từng kỳ thi: đọc `A.targetField(kỳ thi)`, ghi qua `toProfile` (`views/goal.js`, chỉ ghi câu học viên bấm) hoặc `A.setProfile` (`views/pages.js`), lưu ở `profile.goals`; ngày thi mỗi kỳ một ngày: đọc `A.examDateOf(kỳ thi)`, ghi `A.setExamDate(kỳ thi, ngày)` (`profile.examDate` là ngày của kỳ đang học, `examOf` ghi kỳ nào, `examDates` giữ các kỳ khác, `A.examDateDoi` đổi khi học sang kỳ khác); ô nhập ở Hồ sơ, Lộ trình là `next/man/nen/DongKyThi.tsx`, mỗi kỳ thi một dòng; giờ học mỗi ngày `plan.mins` (`views/plan.js`). Không đọc thẳng `profile.target`, không tạo bộ thứ hai. Kiểm: `scripts/muc-tieu-test.js`.
 - `NhaTienTri` (`next/man/lo-trinh/manh.tsx`; số tính ở `A.loTrinh.tienTri`, `plan.js`) là tỷ lệ đậu theo điểm đề VSTEP đã làm. "Khả năng đạt" ở Tư vấn: đúng mục tiêu đang học thì lấy đúng số này (`A.oddsMine`), khách và mục tiêu khác theo `GOAL.odds`. Kịp hay chưa kịp: `A.goalStudy`, `A.goalWks`, `A.goalFit`, `A.goalMine` (docs/02 mục cuối).
 
 ## Thời hạn khóa đang mở dần

@@ -128,9 +128,11 @@ node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hế
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
 node scripts/the-chang-test.js     # thẻ chặng ở Trang chủ (docs/10 mục 74): 11 tình trạng học viên, 4 cỡ, chữ và ô không đè nhau (~30 giây; smoke-test tự gọi)
 node scripts/bieu-do-tien-do-test.js                     # khi đụng biểu đồ đầu trang Tiến độ (BieuDo.tsx, tien-do-mau.js, A.tienDo.bieuDo): 6 ca số liệu, 5 cỡ màn, vẽ đúng trị số, nhãn không đè (~30 giây; ANH=/tmp/bd chụp từng ca); smoke-test tự gọi
+node scripts/dong-ky-thi-test.js                         # khi đụng ô ngày thi, mục tiêu ở Lộ trình, Hồ sơ (DongKyThi.tsx, A.examRows, A.examDateOf, A.setExamDate ở pages.js): mỗi kỳ thi một dòng, mỗi kỳ một ngày (~20 giây; ANH=/tmp/dk chụp từng ca); smoke-test tự gọi
 node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
 node scripts/nghe-do-test.js      # Thi thử: đang nghe mà tải lại trang, mất mạng thì nghe tiếp từ chỗ dở, không mất lượt, không nghe lại từ đầu (~20 giây; smoke-test tự gọi)
+node scripts/dung-tieng-test.js   # Rời câu, rời bài thì tiếng cũ dừng: file nghe, giọng trình duyệt kể cả giọng tải chậm (~45 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
