@@ -141,5 +141,12 @@ module.exports = async (may, TT) => {
   await t('Cấp lại mật khẩu cho học viên: mã của số đó nhận mật khẩu mới', async () => {
     const code = await fresh(LINH, { prog: 'van-lang', clb: 'vl-c-tn' }), A = { code, phone: '0919000111', cid: 'lt-VSTEP' }; await pub('act', { ...A, pk: 'cu111', dev: dev(60) }); no(await pub('act', { ...A, pk: 'moi22', dev: dev(61) }), /^pass$/); await may.quen('0919000111'); eq((await pub('act', { ...A, pk: 'moi22', dev: dev(61) })).ok, true);
   });
+  await t('Mã trưởng nhóm không phải mật khẩu quản trị: gửi làm key ở mọi việc quản trị đều bị từ chối, dữ liệu giữ nguyên', async () => {
+    const r = await must('nhanh', { v: { tname: 'Trường Khóa', cname: 'CLB Khóa', name: 'Người Khóa', phone: '0912121212', p: tok2.p, n: 5 } }), K = r.tok, sdt = '0913131313'; assert.ok(/^TN-/.test(K)); eq((await pub('me', { tok: K })).ok, true);
+    const goi = (action, key) => may.goi(chu({ action, key, phone: sdt, id: r.id, code: 'X', v: {}, xem: '0', ly: 'thu', kt: 'VSTEP', thang: 1, st: 'done', on: '0' })), chup = async () => { const a = await must('admin'); return [a.truong, a.clb, a.leads, a.pc, a.progs, await may.doc()]; };
+    const afi = String(TT.ADM).match(/\(([^)]+)\)/)[1].split('|').map((x) => 'afi_' + x), khac = ('admin cfg pause next callto remove finish answer credit host live roomset zoomget zoomset turnnote me issue team teamset issuedone kick ord_list ord_paid ord_off ord_back ord_lack ord_refund hoi_list hoi_del hoi_clear hoi_rplist hoi_rpset hoi_rpdel thi_list thi_idno thi_set thi_rm tk_ds tk_xem tk_khoa tk_reset tk_cap tk_mads tk_maghi bai_list bai_grade bai_del').split(' ');
+    const truoc = await chup(), hoi = await Promise.all(afi.concat(khac).map(async (x) => [x, (await goi('mentor_' + x, K)) || {}])); eq(hoi.filter(([, o]) => o.ok !== false || o.error !== 'key').map(([x, o]) => x + ': ' + JSON.stringify(o).slice(0, 80)), []); eq(await chup(), truoc);
+    eq((await goi('mentor_ord_list', may.KEY)).ok, true); /* cùng việc đó, đúng mật khẩu thì vào được: bài này không đạt nhờ lỗi khác */
+  });
   return { n, bad };
 };

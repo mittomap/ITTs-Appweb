@@ -1,5 +1,5 @@
 /* Luồng [afi]: voucher của mã kích hoạt (ảnh 1080×1440 vẽ bằng canvas, có QR quét được dẫn tới link kích hoạt). Chữ ở A.AFI.text (vc*), sửa ở trang quản trị ›
-   Tài trợ thành viên › Chữ trên trang. Dùng ở trang trưởng nhóm (views/afi-nhom.js) và nút Xem thử voucher (src/admin/tai-tro.js). */
+   Quản lý tài trợ › Chữ trên trang. Dùng ở trang trưởng nhóm (views/afi-nhom.js) và nút Xem thử voucher (src/admin/tai-tro.js). */
 (function (A) {
   if (!A.afi || !A.qrDraw) return;
   const F = A.afi, W = 1080, H = 1440, RED = '#E11D2A', INK = '#12151C', MUTE = '#454C5A';

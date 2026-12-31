@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Quản lý tài trợ thành mục riêng ở menu trái trang quản trị** (anh giao): mở vào danh sách trưởng nhóm, thêm người là có mã để gửi. Mã trưởng nhóm không vào được trang quản trị (ca cuối `scripts/tai-tro-ca.js`, chạy ở cả hai máy chủ). Trường demo không tính vào ô số liệu. Không đổi bảng, cột. docs/02 mục Tài trợ, `docs/luong/afi.md`.
 - [app][web] **Học thử không chen vào luồng tư vấn** (anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ"): bỏ lời mời ở trang chủ khách, đầu chặng, cạnh Chọn lộ trình, người hết hạn; trên web bỏ dưới video, popup chặng, khối Đăng ký, landing. Mục Học thử trên menu web chờ anh chốt thanh đầu trang. docs/10 mục 89.
 - [app] **Cỡ chữ và phông đi theo tài khoản** (Team academic yêu cầu), bỏ dòng "Chỉ đổi trên máy này"; đăng nhập máy nào cũng thấy lựa chọn cũ. Không thêm bảng, cột. Vá kèm: bố cục khi phông chưa tải tới (biểu đồ kỹ năng, thẻ khóa, ô trình độ TOEIC), bảng Thêm câu trong trình soạn tự đóng khi trang vừa cuộn. docs/02 mục cuối, docs/10 mục 85, 86.
 - [app] **Sang câu, rời bài thì tiếng cũ dừng hẳn** (Team academic báo lỗi): giọng đọc đáp án tải chậm vẫn kêu sang câu sau; Luyện nhanh, Nhìn tranh, Câu mẫu, Sổ tay từ không tắt tiếng khi sang câu. Câu xếp nhóm thôi đọc lặp tên nhóm. Câu viết "2 từ vào mỗi cột" cần 6 từ, "Viết 10 số" cần 10. docs/10 mục 90.
