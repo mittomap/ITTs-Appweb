@@ -62,7 +62,7 @@ let hong = 0, dat = 0;
     co(r.res && r.t.length === 1 && /có bấm giờ/.test(r.t[0]) && r.mix && !r.ss, id + ' xong đề: màn kết quả, một dòng lịch sử ' + JSON.stringify(r));
     await p.click('.mx-list [data-mix="0"]'); await p.waitForTimeout(300); if (!noi) co(await p.locator('[data-act=again]').count() > 0, id + ' xem lại được phần đã làm'); await p.goBack(); await p.waitForTimeout(300); co(await p.locator('.mx-res').count() === 1, id + ' Quay lại về kết quả');
     /* Làm lại cả đề: cùng hộp chọn */
-    await p.click('[data-mixall]'); co(await p.locator('.cg-hop').count() === 1 && /xóa/.test(await p.textContent('.cg-hop')), id + ' làm lại cả đề: hỏi cách làm'); await chup(id + '-lam-lai'); await p.click('.cg-hop [data-dlg=khong]'); await p.waitForTimeout(300); co(!await p.locator('.mx-res').count(), id + ' làm lại không bấm giờ: đề trống');
+    await p.click('[data-mixall]'); co(await p.locator('.cg-hop').count() === 1 && /thay các câu trả lời/.test(await p.textContent('.cg-hop')), id + ' làm lại cả đề: hỏi cách làm'); await chup(id + '-lam-lai'); await p.click('.cg-hop [data-dlg=khong]'); await p.waitForTimeout(300); co(!await p.locator('.mx-res').count(), id + ' làm lại không bấm giờ: đề trống');
     await c.close();
   }
   /* 3. Hết giờ giữa đề mini: tự nộp mọi phần, giữ câu đã làm */

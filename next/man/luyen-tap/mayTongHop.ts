@@ -197,7 +197,7 @@ export class MayTongHop extends May {
     const { r, n } = this.tong(),
       soCau = this.B.reduce((t, b) => t + (b.qs || []).length, 0),
       soLam = this.B.reduce((t, b, i) => t + Object.keys((this.st(i) || ({} as BaiLam)).picks || {}).length, 0),
-      trang = this.gio && !this.B.some((b, i) => !this.boQua(i)); /* hết giờ mà chưa làm gì: không có điểm, như đề một kỹ năng (may.ts) */
+      trang = this.gio && !soLam && !this.B.some((b, i) => !b.qs && !this.boQua(i)); /* hết giờ mà chưa làm gì: không có điểm, như đề một kỹ năng (may.ts) */
     A.store.addTest({
       id: P.id,
       title: P.title + (this.gio ? ' (có bấm giờ)' : ''),

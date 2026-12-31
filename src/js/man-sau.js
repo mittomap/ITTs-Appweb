@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 1a3b9b876d719684 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 01cee7c9af030204 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5625,7 +5625,7 @@
       const D = this.bai(), P = this.P;
       if (D.fin || !this.hetPhan()) return;
       D.fin = 1;
-      const { r, n } = this.tong(), soCau4 = this.B.reduce((t9, b) => t9 + (b.qs || []).length, 0), soLam = this.B.reduce((t9, b, i) => t9 + Object.keys((this.st(i) || {}).picks || {}).length, 0), trang2 = this.gio && !this.B.some((b, i) => !this.boQua(i));
+      const { r, n } = this.tong(), soCau4 = this.B.reduce((t9, b) => t9 + (b.qs || []).length, 0), soLam = this.B.reduce((t9, b, i) => t9 + Object.keys((this.st(i) || {}).picks || {}).length, 0), trang2 = this.gio && !soLam && !this.B.some((b, i) => !b.qs && !this.boQua(i));
       import_app28.A.store.addTest({
         id: P.id,
         title: P.title + (this.gio ? " (có bấm giờ)" : ""),
