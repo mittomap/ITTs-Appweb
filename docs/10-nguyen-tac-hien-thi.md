@@ -1016,3 +1016,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Việc làm ngay tại chỗ thì được, vì khách không rời trang. Làm xong, nút chính dẫn sang Tư vấn lộ trình.
 - Màn có nút tư vấn, mua hay gia hạn thì không đặt nút học thử cạnh nút đó.
 - Kiểm: app `scripts/loai-hv-test.js`, web `scripts/kiem-tra-hoc-thu.js`.
+
+## 90. Bấm vào đâu thì cả màn mở ra phải đứng ở đó (31/12/2026, Team academic bấm Bài 27 trên con đường: "bấm vào chưa ra đúng bài")
+
+- Địa chỉ đúng chưa đủ. Cột danh sách, mục lục, thanh số câu của màn mới phải cuộn sẵn tới mục vừa bấm và tô nó; người dùng nhìn danh sách trước, thấy Bài 1 thì nghĩ là mở nhầm.
+- Màn học: tên bài đang mở nằm ngay dưới tên chặng, các phần xổ sẵn. Phần đang học nằm sâu thì cuộn tới phần đó, tên bài vẫn dính ở trên. Áp cho đổi bài, đổi phần, Back, tải lại; điện thoại thì lúc mở mục lục, đóng thì về lại chỗ câu hỏi.
+- Chỉ cuộn đúng lúc đổi bài, đổi phần. Người học đang tự cuộn cột bài thì không giật lại, không làm nhảy phần câu hỏi.
+- Ô bài chưa mở được cũng dẫn tới đúng bài đó, màn khóa nói vì sao; không để ô bấm vào không có gì xảy ra, không đưa sang bài khác.
+- Khung thông tin khi rê, chạm đặt ở phía che ít ô bài khác nhất. Nút trong khung phải bấm được bằng ngón tay (khung không tự đóng trước khi nút nhận lần chạm).
+- Kiểm: `scripts/dung-bai-test.js` bấm thật từng ô, so bài ghi trên ô với tên trang và bài ở cột trái.

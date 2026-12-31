@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 8c8cd71bd79a5f26 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu a402b7a67acc63a9 */
 *,
 ::before,
 ::after {
@@ -2851,6 +2851,15 @@
   .max-860\:static {
     position: static;
   }
+  .max-860\:sticky {
+    position: sticky;
+  }
+  .max-860\:top-\[var\(--rl-top\,65px\)\] {
+    top: var(--rl-top,65px);
+  }
+  .max-860\:z-2 {
+    z-index: 2;
+  }
   .max-860\:order-3 {
     order: 3;
   }
@@ -2903,6 +2912,9 @@
   }
   .max-860\:gap-3 {
     gap: calc(4px * 3);
+  }
+  .max-860\:overflow-visible {
+    overflow: visible;
   }
   .max-860\:rounded-12 {
     border-radius: 12px;
