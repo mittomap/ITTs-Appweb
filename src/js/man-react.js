@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu af2b1e3e3650c549 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 49ef64ba6092596d */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -839,7 +839,7 @@
   });
   var import_react5 = __toESM(require_react());
   var import_jsx_runtime7 = __toESM(require_jsx_runtime());
-  function DongKyThi({ id, attr, nhanNgay, nhanDich, nhap = {}, tuNay }) {
+  function DongKyThi({ id, attr, nhanNgay, nhanDich, nhap = {}, tuNay, phu }) {
     const L4 = A.examRows(), nhieu = L4.length > 1, ten = nhieu || A.studyExams().length > 1, nay = A.today();
     return /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_jsx_runtime7.Fragment, { children: L4.map((r) => {
       var _a;
@@ -847,8 +847,9 @@
       const o = /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "field min-w-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: `${id}-date${duoi}`, children: ten ? `Ngày thi ${r.ex}` : nhanNgay }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: `${id}-date${duoi}`, type: "date", ...{ [attr]: kNgay }, min: tuNay ? nay : void 0, defaultValue: ngay }, r.ngay),
-          nhap.goi && nhap[kNgay] ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { className: "muted", children: A.uiTx("plFromAsk") }) : null
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { id: `${id}-date${duoi}`, type: "date", ...{ [attr]: kNgay }, min: tuNay ? nay : void 0, defaultValue: ngay }, tuNay ? r.ngay : void 0),
+          nhap.goi && nhap[kNgay] ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("small", { className: "muted", children: A.uiTx("plFromAsk") }) : null,
+          r.dang ? phu : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "field min-w-0", children: [
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("label", { htmlFor: `${id}-target${duoi}`, children: ten ? `Mục tiêu ${r.ex}` : nhanDich }),
@@ -858,7 +859,7 @@
           ] }, r.goal)
         ] })
       ] });
-      return nhieu ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { "data-ky": r.ex, className: "col-span-full grid grid-cols-2 gap-4 max-480:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] max-480:gap-2.5", children: o }, r.ex) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react5.Fragment, { children: o }, r.ex);
+      return nhieu ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { "data-ky": r.ex, className: "col-span-full grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 max-640:grid-cols-2 max-480:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] max-480:gap-2.5", children: o }, r.ex) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react5.Fragment, { children: o }, r.ex);
     }) });
   }
 

@@ -147,13 +147,20 @@ function FormThongTin() {
           maxLength={80}
           phu={<small className="muted">Dùng khi mua khóa và nhận biên nhận</small>}
         />
-        <DongKyThi id="f" attr="data-f" nhanNgay="Ngày thi dự kiến" nhanDich="Trình độ mục tiêu" />
+        <DongKyThi
+          id="f"
+          attr="data-f"
+          nhanNgay="Ngày thi dự kiến"
+          nhanDich="Trình độ mục tiêu"
+          phu={
+            A.hien('lotrinh') ? (
+              <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
+                Xem lộ trình đến ngày thi ›
+              </a>
+            ) : null
+          }
+        />
       </div>
-      {A.hien('lotrinh') ? (
-        <a className="text-13 font-semibold no-underline" href="#/lo-trinh">
-          Xem lộ trình đến ngày thi ›
-        </a>
-      ) : null}
     </section>
   );
 }
@@ -308,6 +315,7 @@ function HoSo() {
     const t = e.target as HTMLInputElement,
       f = t.dataset.f;
     if (!f) return;
+    if (/^examDate/.test(f) && t.value && t.value < '2020') return; /* đang gõ dở năm (0002, 0020...) */
     A.setProfile(f, t.value);
     A.toast('Đã lưu');
     A.rerenderView();

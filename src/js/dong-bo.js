@@ -41,8 +41,11 @@
   const pick = (a, b, g, k) => { const O = (x) => x && typeof x === 'object' && !Array.isArray(x), r = {}; Object.keys(Object.assign({}, b, a)).forEach((x) => { const u = (a || {})[x], v = (b || {})[x], w = (g || {})[x]; r[x] = g && E(u) === E(w) ? v : v === undefined || (g && E(v) === E(w)) ? u : u === undefined && !g ? v : k && O(u) && O(v) ? pick(u, v, w || undefined, k - 1) : u; if (r[x] === undefined) delete r[x]; }); return r; };
   /* Mỗi khóa một dòng (theo mã khóa): hai máy cùng tự mở một đơn thì vẫn là một, không cộng tháng hai lần */
   const items = (a, b, g) => { const K = (x) => x.cid || x.name, M = (L2) => new Map((L2 || []).map((x) => [K(x), x])), x = M(a), y = M(b), z = M(g); return [...new Set([...y.keys(), ...x.keys()])].map((k) => { const u = x.get(k), v = y.get(k), w = z.get(k); if (!u || !v) return u || v; const dg = (p, q) => +p.dong && !(+q.at > +p.dong) && +p.dong >= (+q.dong || 0); if (dg(u, v)) return u; if (dg(v, u)) return v; /* trung tâm đã thu hồi ở một máy: bản mua trước lúc đó ở máy khác không làm gói sống lại */ if (w && E(u) === E(w)) return v; if (w && E(v) === E(w)) return u; const n = (+u.at || 0) >= (+v.at || 0) ? u : v; return u.at === v.at ? Object.assign({}, v, u, u.ext || v.ext ? { ext: Math.max(+u.ext || 0, +v.ext || 0) } : {}) : n; }); };
+  /* Ngày thi: gộp theo từng kỳ thi rồi mới tách lại examDate, examOf, examDates. Ba ô này gộp rời thì ngày của kỳ này lọt sang kỳ kia */
+  const ngayThi = (r, a, b, g) => { const M = (s) => { const p = (s || {}).profile || {}; return p.examOf ? Object.assign({}, p.examDates, { [p.examOf]: p.examDate || '' }) : null; }, x = M(a), y = M(b); if (!x || !y) return;
+    const D = pick(x, y, M(g), 0), e = r.profile.examOf; r.profile.examDate = D[e] || ''; delete D[e]; r.profile.examDates = D; };
   const merge = (a, b, g) => {
-    const r = pick(a, b, g, 2), ca = +a.clearedAt || 0, cb = +b.clearedAt || 0;
+    const r = pick(a, b, g, 2); ngayThi(r, a, b, g); const ca = +a.clearedAt || 0, cb = +b.clearedAt || 0;
     if (ca !== cb) { const w = ca > cb ? a : b; ['lessons', 'tests', 'activity', 'lastLesson', 'clearedAt'].forEach((k) => { r[k] = w[k]; }); }
     else {
       r.lessons = {}; Object.keys(Object.assign({}, a.lessons, b.lessons)).forEach((k) => { r.lessons[k] = more((a.lessons || {})[k], (b.lessons || {})[k]); });

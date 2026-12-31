@@ -161,7 +161,9 @@ function CaiDat({ dau }: { dau: boolean }) {
       if (i) i.focus();
     };
     const ngay = D[`examDate:${T.exam}`];
-    if (!(ngay != null ? ngay : (A.examDays() || 0) > 0)) return thieu('plNoDate', 'pl-date');
+    if (!(ngay != null ? ngay >= A.today() : (A.examDays() || 0) > 0)) return thieu('plNoDate', 'pl-date');
+    const cu = A.examRows().find((r) => (D[`examDate:${r.ex}`] || A.today()) < A.today()); /* ngày kỳ khác gõ dở hoặc đã qua */
+    if (cu) return thieu('plNoDate', 'pl-date-' + cu.ex.toLowerCase());
     if (!T.set && !D[`target:${T.exam}`]) return thieu('plNoGoal', 'pl-target'); /* không tự gán mục tiêu */
     L.luu(D);
     datD({});

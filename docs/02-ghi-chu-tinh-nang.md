@@ -2028,5 +2028,5 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - Học từ hai kỳ thi: mỗi kỳ thi một dòng gồm ngày thi và mục tiêu, thẳng cột, cả điện thoại. Một kỳ thi thì vẫn hai ô như trước. TOEIC đang ẩn: chỉ tài khoản quản trị thấy dòng TOEIC.
 - **Mỗi kỳ thi có ngày thi riêng.** Trước đó form chỉ có ô ngày của kỳ đang học, và học sang kỳ khác thì ngày cũ bị tính cho kỳ mới. Nay Lộ trình, Trang chủ, đếm ngược theo ngày của kỳ đang học; học sang kỳ khác thì đổi theo, kỳ đó chưa có ngày thì Lộ trình hỏi ngày. Chỉ bắt buộc ngày của kỳ đang học mới lưu được.
 - **Lưu:** `profile.examDate` (ngày kỳ đang học, cột `profiles.exam_date`), `profile.examOf` (kỳ nào), `profile.examDates` (các kỳ khác), hai ô sau nằm trong gói dữ liệu học, không thêm bảng hay cột. Đọc `A.examDateOf(kỳ)`, ghi `A.setExamDate(kỳ, ngày)`; không ghi thẳng.
-- Dùng ngày thi từ Đăng ký thi, từ Tư vấn cũng ghi đúng kỳ. Tài khoản mẫu có sẵn ngày cho từng kỳ thi.
-- Chữ sửa ở admin: `UI_TEXT.plMoiKy`. Kiểm: `node scripts/dong-ky-thi-test.js`.
+- Dùng ngày thi từ Đăng ký thi, từ Tư vấn cũng ghi đúng kỳ; thẻ khóa, tin gửi Mentor đọc ngày của đúng kỳ đó; hai máy cùng đổi thì gộp theo từng kỳ (`dong-bo.js` `ngayThi`). Tài khoản mẫu có sẵn ngày cho từng kỳ thi.
+- Chữ sửa ở admin: `UI_TEXT.plMoiKy`, `erNgayKhac`. Kiểm: `node scripts/dong-ky-thi-test.js`.

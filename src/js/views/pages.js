@@ -43,7 +43,7 @@
   };
   /* Ngày thi của từng kỳ thi. profile.examDate là ngày của kỳ thi đang học (Lộ trình, Trang chủ, đếm ngược đều đọc ô này), profile.examOf ghi ngày đó là của kỳ nào,
      ngày của các kỳ khác cất ở profile.examDates. Học sang kỳ thi khác thì A.examDateDoi đổi chỗ hai ô, gọi trước mỗi lần vẽ màn (app.js).
-     Chưa có khóa nào thì chỉ có một ngày, theo lần tư vấn */
+     Chưa có khóa nào thì chỉ có một ngày, theo lần tư vấn; examOf vẫn ghi kỳ đã tư vấn để mua kỳ khác thì ngày không đi nhầm */
   const coKhoa = () => (A.COURSES || []).some((c) => c && c.owned);
   A.examDateDoi = () => {
     if (!coKhoa()) return; const p = store.get().profile, ky = A.targetField().exam, cu = p.examOf || ((p.examDates || {})[ky] ? (p.focus || {}).ex : '') /* bản lưu trước 31/12/2026 chưa ghi examOf */; if (!ky || cu === ky) return;
@@ -54,7 +54,7 @@
   A.examDateOf = (ex) => { A.examDateDoi(); const p = store.get().profile; return (A.targetField().exam === ex ? p.examDate : (p.examDates || {})[ex]) || ''; };
   A.setExamDate = (ex, v) => {
     A.examDateDoi(); const p = store.get().profile;
-    if (!coKhoa()) p.examDate = v; else if (A.targetField().exam === ex) { p.examDate = v; p.examOf = ex; } else p.examDates = Object.assign({}, p.examDates, { [ex]: v });
+    if (!coKhoa() || A.targetField().exam === ex) { p.examDate = v; p.examOf = ex; } else p.examDates = Object.assign({}, p.examDates, { [ex]: v });
     store.save();
   };
   /* Ngày thi, mục tiêu ở Hồ sơ, Lộ trình: mỗi kỳ thi còn hạn một dòng (next/man/nen/DongKyThi.tsx). goal trống là chưa chọn mục tiêu */
