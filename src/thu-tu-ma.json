@@ -8,6 +8,7 @@
   "src/js/pv.js",
   "src/js/util.js",
   "src/js/co-chu.js",
+  "src/js/phong.js",
   "src/js/duong-buoi.js",
   "src/js/rich.js",
   "src/js/qt.js",

@@ -5,7 +5,7 @@
 (function () {
   const G = {
     nav: { key: 'itts-navw', v: '--navw', min: 'nav-min', box: '.l-nav', right: false, MIN: 240, MAX: 560, DEF: 340, SNAP: 170 },
-    mq: { key: 'itts-mqsw', v: '--mqsw', min: 'mqs-min', box: '.mqs-side', right: true, MIN: 300, MAX: 680, DEF: 400, SNAP: 200 }
+    mq: { key: 'itts-mqsw', v: '--mqsw', min: 'mqs-min', box: '.mqs-side', right: true, MIN: 300, MAX: 680, get DEF() { return innerWidth <= 1420 ? 330 : 400; } /* laptop: cột phải hẹp lại để ba nút điều khiển đứng một hàng */, SNAP: 200 }
   };
   const root = document.documentElement, last = {};
   const kind = (g) => (g && g.dataset && G[g.dataset.grip] ? g.dataset.grip : 'nav');

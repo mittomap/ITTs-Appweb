@@ -84,7 +84,7 @@
     odds: { wScore: 55, wProgress: 20, wHabit: 10, wTime: 15, minTests: 2, recent: 6, lv1: 40, lv2: 70, lv3: 90 }
   };
   /* Cỡ hiển thị: uiZoom = cỡ trên máy tính (%), 90 = như trình duyệt thu nhỏ 90%, app thoáng hơn. Điện thoại, máy tính bảng dọc (dưới 1024px) luôn 100% để chữ không quá nhỏ. uiFill = màn hình rộng thì cả giao diện phóng theo cho đầy (app, trang quản trị, Cổng Mentor). Áp ở A.applyUiZoom (util.js) */
-  A.DISPLAY = { defBuddy: 'dau' /* bé (và màu) của người chưa tự chọn bé, cả khách và học viên: cam, dao, dau */, uiZoom: 90, uiFill: true, coChu: true /* nút Cỡ chữ trên thanh trên (co-chu.js) */, coLon: 112, coRatLon: 125, greetPhone: false, beAn: true, mentorTour: false /* hướng dẫn (tour) trong Cổng Mentor: anh cho tạm tắt 30/12/2026, sẽ sửa rồi mở lại */, perPage: 10, perGrid: 20, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10, toastNearSecs: 5,
+  A.DISPLAY = { defBuddy: 'dau' /* bé (và màu) của người chưa tự chọn bé, cả khách và học viên: cam, dao, dau */, uiZoom: 100 /* cỡ sẵn trên máy tính: anh nâng từ 90 lên 100 ngày 31/12/2026 (đội ngũ thấy chữ nhỏ) */, uiFill: true, coChu: true /* nút Cỡ chữ trên thanh trên (co-chu.js) */, coLon: 112, coRatLon: 125, coMax: 140, phongTron: true, phongViet: true, phongRo: true /* phông người học tự chọn thêm (phong.js); mặc định luôn là Plus Jakarta Sans */ /* thanh kéo cỡ chữ: hai điểm khuyến nghị và mức lớn nhất */, greetPhone: false, beAn: true, mentorTour: false /* hướng dẫn (tour) trong Cổng Mentor: anh cho tạm tắt 30/12/2026, sẽ sửa rồi mở lại */, perPage: 10, perGrid: 20, perPageAdmin: 15, toastSecs: 4, toastLongSecs: 10, toastNearSecs: 5,
     /* Màu biểu tượng ở menu trái, thanh dưới điện thoại, bảng Thêm: mỗi mục một màu (anh 30/12/2026), khóa là tên icon ở NAV (app.js). A.mauMuc (util.js) đọc */
     /* Ô đang chọn ở form tư vấn (app và web): ba nhóm câu, ba màu (docs/10 mục 77); loTrinh: thẻ lộ trình bên cạnh câu hỏi (mục 78) */
     tvMau: { mucTieu: '#1D4ED8', trinhDo: '#7C3AED', thoiGian: '#15803D', loTrinh: '#DB2777' },
@@ -857,7 +857,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     heroNone: 'Bạn học thử miễn phí được bài đầu. Nếu muốn, bạn trả lời vài câu để app gợi ý lộ trình theo mục tiêu của mình', heroNoneBtn: 'Học thử Bài {n}', heroPlan: 'Học thử miễn phí, chặng đầu {chang} trong lộ trình {kythi} {dau} của bạn', heroTry: 'Bạn đang học thử chặng {kythi} {chang}', heroPend: 'Trong lúc chờ mở khóa, bạn học thử bài đầu của chặng {chang} nhé', heroPendDone: 'Bạn đã học thử xong. Trung tâm xác nhận đơn là app mở các bài tiếp theo', heroNoneSide: 'Học thử miễn phí',
     heroTrialDone: 'Bạn đã học thử xong. Để học tiếp, bạn cho app biết mục tiêu và ngày thi, app sẽ gợi ý lộ trình', heroNoCourse: 'Bạn chọn mức cần đạt, app gợi ý chặng và số tháng cần học', heroPickBtn: 'Chọn lộ trình',
     /* Đăng nhập (bản demo, src/js/auth.js, login.js; anh 18/12/2026). loginWhy_*: dòng giải thích theo lý do mở hộp */
-    ccT: 'Cỡ chữ', ccVua: 'Vừa', ccLon: 'Lớn', ccRat: 'Rất lớn', ccS: 'Chỉ đổi trên máy này.', /* nút Cỡ chữ (co-chu.js) */
+    ccT: 'Cỡ chữ', ccGoc: 'Mặc định', ccLon: 'Lớn', ccRat: 'Rất lớn', ccMau: 'Chữ sẽ to cỡ này', ccS: 'Chỉ đổi trên máy này.', phT: 'Phông chữ', phGoc: 'Mặc định', phTron: 'Tròn, mềm', phViet: 'Gọn, hiện đại', phRo: 'Dễ phân biệt I, l, 1', /* thanh kéo Cỡ chữ (co-chu.js) */
     followFb: 'Theo dõi fanpage', /* khách: nút hình Facebook cạnh Đăng nhập, chữ hiện khi rê chuột và cho trình đọc màn hình */
     loginTitle: 'Đăng nhập', loginTab: 'Đăng nhập', signupTab: 'Tạo tài khoản', signupTitle: 'Tạo tài khoản', loginBtn: 'Đăng nhập', signupBtn: 'Tạo tài khoản',
     loginLead: 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
@@ -1055,7 +1055,7 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
     { page: 'home', at: 'nav', title: 'Các khu của app', text: 'Khóa học, Luyện tập, Thi thử nằm ở menu. Trên điện thoại, bấm Thêm để mở các trang còn lại.', mood: 'ok', on: false },
     { page: 'home', at: 'stats', title: 'Chuỗi ngày học', text: 'Ngày nào bạn làm bài thì ngày đó được tính vào chuỗi. Bấm vào đây để xem lịch học.', mood: 'combo', on: false },
     { page: 'home', at: 'home-mentor', title: 'Hỏi Mentor', text: 'Dòng này cho biết có phòng Mentor nào đang mở không. Bấm vào để gọi video hoặc nhắn câu hỏi.', mood: 'combo', on: false },
-    { page: 'home', at: 'co-chu', title: 'Chữ nhỏ quá?', text: 'Bấm vào đây để chọn cỡ chữ lớn hơn. Cả bài học và đề thi thử đều lớn theo.', mood: 'ok', on: true },
+    { page: 'home', at: 'co-chu', title: 'Chữ nhỏ quá?', text: 'Bấm vào đây rồi kéo tới cỡ bạn thấy dễ đọc. Cả bài học và đề thi thử đều đổi theo.', mood: 'ok', on: true },
     { page: 'home', at: 'help', title: 'Cần giúp thì bấm đây', text: 'Hướng dẫn để xem lại cách dùng trang và hỏi bé. Liên hệ để nhắn Zalo, gọi trung tâm.', mood: 'win', on: true },
 
     { page: 'courses', at: 'ctabs', title: 'Tư vấn đạt mục tiêu mới', text: 'Muốn học lên mức cao hơn hay thêm kỳ thi khác thì bấm đây.', mood: 'think', on: true },
