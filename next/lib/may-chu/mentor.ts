@@ -308,11 +308,13 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
     /* Không phân ca, không phân phòng: Mentor nào có mã cũng vào trực được phòng còn trống (mỗi phòng một Mentor) */
     var canRoom = function () { return true; };
     var tid = who ? (who.admin ? 'admin' : who.t.id) : '';
+    /* Phòng do người đang gọi trực (quản trị: phòng nào cũng được). Mở Zoom vai chủ trì, mời người, cho phòng tạm nghỉ đều phải qua đây */
+    var phongToi = function (id) { return !!who && (who.admin || (mqLiveOn(id, Date.now()) && (S.live[id] || {}).tid === tid)); };
     var owner = admin ? '' : chuNhan(p.uid);
     if (!admin && !owner) return { ok: false, error: 'uid' };
     /* Ca trực: mỗi phòng một Mentor. Nhịp của trang Điều hành chỉ gia hạn phòng do chính máy đó đang trực */
     var cid = String(p.cid || '').slice(0, 40), by = String(p.by || '').slice(0, 60).trim() || 'Mentor';
-    var mine = function (id) { var v = S.live[id]; return v && typeof v === 'object' && v.cid === cid; };
+    var mine = function (id) { var v = S.live[id]; return !!who && v && typeof v === 'object' && v.cid === cid && (who.admin || v.tid === tid); }; /* đúng máy và đúng người: mã máy một mình không đủ */
     /* Máy vừa Kết thúc ca (S.off[cid]): nhịp "live" của lần hỏi gửi trước lệnh tắt tới sau không được bật lại phòng trong 2 phút (anh 17/12/2026: kết thúc ca rồi F5 lại vào trực); chỉ lệnh Vào trực (live on=1) mới bật lại */
     S.off = S.off || {}; Object.keys(S.off).forEach(function (k) { if (Date.now() - S.off[k] > 120000) delete S.off[k]; });
     if (admin && p.live && cid && !S.off[cid]) String(p.live).split(',').forEach(function (id) { if (/^\w{1,20}$/.test(id) && canRoom(id) && (mine(id) || !mqLiveOn(id, Date.now()))) S.live[id] = { at: Date.now(), by: mine(id) ? S.live[id].by : by, cid: cid, tid: tid, op: who && who.open ? 1 : 0, zk: mine(id) ? S.live[id].zk || 0 : 0, zr: mine(id) ? S.live[id].zr || 0 : 0, pause: mine(id) ? +S.live[id].pause || 0 : 0 }; });
@@ -472,25 +474,26 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
       var zs = p.undo === '1' ? await mqZoomLui(S, C, +p.at || 0) : await mqZoomSet(p, S, C);
       if (!zs.ok) res = zs; else res.zset = zs; /* tình trạng mới: admin hỏi lại bằng zoomget, không gọi Zoom thêm trong lúc giữ khóa */
     } else if (act === 'host') { /* Mentor mở phòng Zoom vai chủ trì ngay trong trang Điều hành Mentor: vé role 1 + ZAK của chủ phòng */
-      var h0 = mqRooms(C).some(function (r) { return r.id === p.room; }) && !(who.open && (S.live[p.room] || {}).tid !== tid) ? mqZoom(p.room, 0) : null;
-      if (who.open && (S.live[p.room] || {}).tid !== tid) res = { ok: false, error: 'Bạn chỉ mở được phòng mình đang trực.' };
+      var h0 = phongToi(p.room) && mqRooms(C).some(function (r) { return r.id === p.room; }) ? mqZoom(p.room, 0) : null;
+      if (!phongToi(p.room)) res = { ok: false, error: 'Bạn chỉ mở được phòng mình đang trực.' };
       else if (!h0) res = { ok: false, error: 'Phòng này chưa nối với Zoom. Bạn báo quản trị nối phòng giúp nhé.' };
       else { /* có ZAK: vào với vai chủ trì (bắt đầu được cuộc họp); chưa có: vào như người tham gia, chủ phòng phải mở cuộc họp bằng app Zoom */
         var zk = await mqZak(h0.meetingNumber), hz = zk.zak ? mqZoom(p.room, 1) : h0; hz.zak = zk.zak || ''; res.zoom = hz; if (!hz.zak) res.hostWhy = zk.why;
         res.wr = await mqNoWaitRoom(h0.meetingNumber); }
-    } else if (act === 'next') { res.called = !!mqCallNext(S, C, p.room, ch); }
+    } else if (act === 'next') { if (!phongToi(p.room)) res = { ok: false, error: 'Phòng này không do bạn trực.' }; else res.called = !!mqCallNext(S, C, p.room, ch); }
     else if (act === 'callto') {
       var w = find(S.list, p.id);
-      if (!mqRoomOpen(C, String(p.room || ''), now) || !(who.admin || (S.live[p.room] || {}).tid === tid)) res = { ok: false, error: 'Phòng này không do bạn trực.' };
+      if (!mqRoomOpen(C, String(p.room || ''), now) || !phongToi(p.room)) res = { ok: false, error: 'Phòng này không do bạn trực.' };
       else if (!mqZkOn(String(p.room || ''), now)) res = { ok: false, error: 'Phòng chưa mở xong nên chưa mời được. Bạn mở phòng rồi mời lại nhé.' };
       else if (w && w.status === 'wait' && !S.list.some(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })) { w.status = 'call'; w.room = p.room; w.calls = (w.calls || 0) + 1; w.callAt = now; w.ackAt = 0; ch[w.id] = w; }
     } else if (act === 'remove') {
-      var r0 = find(S.list, p.id); if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
+      var r0 = find(S.list, p.id); if (r0 && r0.status === 'call' && !phongToi(r0.room)) res = { ok: false, error: 'Phòng này không do bạn trực.' }; else if (r0 && (r0.status === 'wait' || r0.status === 'call')) { r0.status = 'skip'; r0.endAt = now; r0.endWhy = 'mentor'; ch[r0.id] = r0; }
     } else if (act === 'finish') {
-      var f0 = !(who.admin || (S.live[p.room] || {}).tid === tid) ? null : S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
+      if (!phongToi(p.room)) res = { ok: false, error: 'Phòng này không do bạn trực.' };
+      var f0 = !phongToi(p.room) ? null : S.list.filter(function (e) { return e.room === p.room && (e.status === 'in' || e.status === 'call'); })[0];
       if (f0) { if (f0.status === 'call') { f0.status = 'skip'; f0.endWhy = 'mentor'; } else { f0.status = 'done'; f0.endWhy = 'mentor'; if (p.lost === '1' || f0.sGone) f0.lost = 1; /* Mentor đóng lượt lúc học viên đang vắng: học viên mở lại trang thấy báo lượt gặp sự cố, không tự vào lại */ f0.mt = tid; f0.mtn = by; mqStatTurn(tid, (f0.used != null ? +f0.used : now - (f0.inAt || now)) / 60000, S.day); } f0.endAt = now; ch[f0.id] = f0; }
-      if (p.brk === '1' && S.live[p.room] && typeof S.live[p.room] === 'object') S.live[p.room].pause = now; /* Xong lượt, tạm nghỉ: một bước, không ai bị mời chen giữa */
-      if (p.next === '1') mqCallNext(S, C, p.room, ch);
+      if (p.brk === '1' && phongToi(p.room) && S.live[p.room] && typeof S.live[p.room] === 'object') S.live[p.room].pause = now; /* Xong lượt, tạm nghỉ: một bước, không ai bị mời chen giữa */
+      if (p.next === '1' && phongToi(p.room)) mqCallNext(S, C, p.room, ch);
     } else if (act === 'credit') { /* cộng bù: ghi nhận sai sót của một lượt, cộng lại buổi cho đúng học viên đó */
       var en = find(S.list, p.id) || find(S.hist, p.id);
       if (!en || !txt('why', 300) || !txt('by', 80)) res = { ok: false, error: 'Ghi lý do và người cộng.' };
@@ -770,7 +773,7 @@ async function mentorMay(c: Db, ZAK: Map<string, any> = new Map()) {
   async function truocZoom(p) {
     const C = mqCfg(); await mqRoomInfo(C); /* tên phòng nhớ 6 giờ, học viên hay quản trị hỏi trước cũng được */
     const who = p.action === 'mentor_host' && mqZoomReady() ? await mqWho(p) : null;
-    if (who && mqRooms(C).some((r) => r.id === p.room) && (!who.open || ((await mqLoad()).live[p.room] || {}).tid === (who.t && who.t.id))) {
+    if (who && mqRooms(C).some((r) => r.id === p.room) && (who.admin || (MQ_LIVE = (await mqLoad()).live || {}, mqLiveOn(p.room, Date.now()) && MQ_LIVE[p.room].tid === who.t.id))) {
       const v = mqZoom(p.room, 0), mn = v && v.meetingNumber; if (mn) { ZAK.set(mn, await mqZak(mn)); await mqNoWaitRoom(mn); }
     }
     if (D1.size) await luu();
@@ -784,7 +787,7 @@ export async function mentorAi(c: Db, p: P) { return (await mentorMay(c)).mqWho(
 export async function mentor(p: P): Promise<TraLoi> {
   if (MQ_ADM_ACT.test(p.action) && !laQuanTri(p.key) && !(await mentorAi(db, p))) return SAI_KHOA;
   /* Xem cấu hình Zoom: hỏi Zoom vài lần nên không giữ khóa chung */
-  if (p.action === 'mentor_zoomget') { const M = await mentorMay(db); return (await M.mqWho(p)).admin ? { ok: true, zcf: await M.mqZoomXem() } : { ok: false, error: 'Chỉ quản trị xem được cấu hình Zoom.' }; }
+  if (p.action === 'mentor_zoomget') { const M = await mentorMay(db); return (await M.mqWho(p))?.admin ? { ok: true, zcf: await M.mqZoomXem() } : { ok: false, error: 'Chỉ quản trị xem được cấu hình Zoom.' }; }
   if (p.action === 'mentor_ping') { const M = await mentorMay(db), r = await M.mqHandle(p); if (M.D1.size) await M.luu(); return r; }
   if (p.action === 'mentor_state') { const M = await mentorMay(db), r = await M.mqStateQuick(p); if (r) { if (M.D1.size) await M.luu(); return r; } }
   const zak = new Map(); await (await mentorMay(db, zak)).truocZoom(p);

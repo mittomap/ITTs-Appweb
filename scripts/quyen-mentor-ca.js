@@ -113,4 +113,18 @@ exports.luong = async (goi, KEY, ok) => {
   const c2 = await nguoi(); await goi({ action: 'mentor_tk_cap', key: KEY, phone: c2.T.phone, id: 'capquyen02', kt: 'VSTEP', thang: 3, by: 'QT' }); r = await xep(c2); ok(r.error === 'goi', 'chỉ được cấp khóa app: chưa có Mentor', r.error);
   await goi(cfg({ ban: 0 })); r = await goi({ action: 'mentor_admin', key: KEY }); ok(r.ban === 1, 'bản admin khác gửi ban 0: không tự mở cửa lại', r.ban);
   await goi({ ...cfg({}), tatban: '1' }); r = await goi({ action: 'mentor_admin', key: KEY }); ok(r.ban === 0, 'tắt Đang bán thật thì thôi kiểm', r.ban); await goi({ action: 'mentor_live', key: KEY, room: 'p1', on: '0', cid: 'mayquyenmentor' });
+
+  /* Vé chủ trì chỉ cho Mentor đang trực đúng phòng đó (31/12/2026): không trực, trực phòng khác, vừa hết ca đều không có */
+  { const cu = (await goi({ action: 'mentor_team', key: KEY })).team || [], M = [['chutri1', 'MT-CHU-TRI-0001'], ['chutri2', 'MT-CHU-TRI-0002']], T = (L, codes) => goi({ action: 'mentor_teamset', key: KEY, team: JSON.stringify(L), codes: JSON.stringify(codes || {}) });
+    r = await T([...cu, ...M.map(([id]) => ({ id, name: id, on: true, rooms: [], shifts: [] }))], Object.fromEntries(M)); ok(r.ok, 'thêm hai Mentor để thử vé chủ trì', r.error);
+    const A = { key: M[0][1], cid: 'maychutri0001' }, B = { key: M[1][1], cid: 'maychutri0002' }, ve = (ai, room) => goi({ action: 'mentor_host', room, ...ai }), ca = (ai, room, on) => goi({ action: 'mentor_live', room, on, ...ai });
+    r = await ve(A, 'p1'); ok(!r.ok && !r.zoom, 'chưa vào ca: không có vé chủ trì');
+    r = await ca(A, 'p1', '1'); ok(r.ok, 'Mentor thứ nhất vào ca phòng 1', r.error); r = await ca(B, 'p2', '1'); ok(r.ok, 'Mentor thứ hai vào ca phòng 2', r.error);
+    r = await ve(A, 'p1'); ok(r.ok && r.zoom, 'đang trực phòng 1: có vé phòng 1', r.error); r = await ve(B, 'p2'); ok(r.ok && r.zoom, 'đang trực phòng 2: có vé phòng 2', r.error);
+    r = await ve(B, 'p1'); ok(!r.ok && !r.zoom, 'trực phòng 2: không có vé phòng 1'); r = await ve({ key: KEY }, 'p1'); ok(r.ok && r.zoom, 'quản trị: có vé', r.error);
+    r = await goi({ action: 'mentor_next', room: 'p1', ...B }); ok(!r.ok, 'trực phòng 2: không mời người vào phòng 1');
+    await goi({ action: 'mentor_finish', room: 'p1', brk: '1', ...B }); r = await goi({ action: 'mentor_admin', key: KEY }); ok(!((r.liveBy || {}).p1 || {}).pause, 'trực phòng 2: không cho phòng 1 tạm nghỉ được', (r.liveBy || {}).p1);
+    ok(!(await goi({ action: 'mentor_finish', room: 'p1', ...B })).ok, 'trực phòng 2: không kết thúc lượt của phòng 1');
+    { const L = { key: B.key, cid: A.cid }; r = await goi({ action: 'mentor_host', room: 'p1', live: 'p1', ...L }); ok(!r.ok && !r.zoom, 'gửi kèm mã máy của người khác: vẫn không có vé'); r = await ca(L, 'p1', '0'); ok(!r.ok, 'gửi kèm mã máy của người khác: không kết thúc ca giúp được'); r = await ve(A, 'p1'); ok(r.ok && r.zoom, 'phòng 1 vẫn của Mentor thứ nhất', r.error); }
+    await ca(A, 'p1', '0'); r = await ve(A, 'p1'); ok(!r.ok && !r.zoom, 'vừa kết thúc ca: hết vé'); await ca(B, 'p2', '0'); await T(cu); }
 };
