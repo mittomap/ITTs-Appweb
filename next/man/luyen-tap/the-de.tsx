@@ -15,6 +15,7 @@ export function TheDe({
   tour,
   hinh,
   loai,
+  gon,
   dang,
   goi,
   tt,
@@ -32,6 +33,7 @@ export function TheDe({
   tour?: string;
   hinh: ReactNode;
   loai: string;
+  gon?: boolean; /* Luyện tập (anh 31/12/2026: "bỏ hết mấy từ nghe, viết, nói, chỉ icon là đủ"): không viết loại đề, tên bài nằm cạnh biểu tượng; loại đề còn khi rê chuột và cho trình đọc màn hình */
   dang: boolean;
   goi?: boolean; /* đề nên làm trước: nhãn nhỏ thay chỗ trạng thái khi thẻ chưa có trạng thái nào */
   tt: string;
@@ -47,12 +49,23 @@ export function TheDe({
       data-tour-at={tour}
       {...(khoa && !tam ? { 'data-testbuy': ky, role: 'button', tabIndex: 0 } : {})}
     >
-      <div className="tc-top flex items-center gap-2 min-h-8">
-        {hinh}
-        <span className="text-13 font-semibold text-ink2 [min-width:min-content]">{loai}</span>
+      <div className={'tc-top flex items-center min-h-8 ' + (gon ? 'gon flex-wrap gap-x-2.5 gap-y-2' : 'gap-2')}>
+        {gon ? (
+          <>
+            <span role="img" aria-label={loai} title={loai}>
+              {hinh}
+            </span>
+            <h3 title={ten}>{ten}</h3>
+          </>
+        ) : (
+          <>
+            {hinh}
+            <span className="text-13 font-semibold text-ink2 [min-width:min-content]">{loai}</span>
+          </>
+        )}
         {tt ? <span className={'tc-st ' + (dang ? 'on' : 'ok')}>{tt}</span> : goi ? <span className="tc-st goi">{A.uiTx('hzTestK')}</span> : null}
       </div>
-      <h3 title={ten}>{ten}</h3>
+      {gon ? null : <h3 title={ten}>{ten}</h3>}
       {ta ? <p title={ta}>{ta}</p> : null}
       <div className="tc-facts flex flex-wrap mt-auto pt-2.5 text-13 font-semibold text-ink2 [&_span:has(+.tag)]:mr-2">
         {so.filter(Boolean).map((x, i) => (
@@ -122,7 +135,7 @@ export function NhomDe<T extends { id: string }>({
           {moTa}
         </p>
       ) : null}
-      {L.length ? <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{L.map(the)}</div> : null}
+      {L.length ? <div className="luoi g-auto grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]">{L.map(the)}</div> : null}
       {khach ? <Html h={A.guestMore(g.more, '', '', ky, !L.length)} /> : null}
       {khach ? null : them}
     </section>

@@ -1,4 +1,4 @@
-/* Giãn cách menu dọc (docs/10 mục 87): menu trái app, trang quản trị, Cổng Mentor theo một thang (--nav-* ở app.css). Đo: mọi mục con cao bằng nhau, cách đều nhau; mục cha cũng vậy;
+/* Giãn cách menu dọc (docs/10 mục 88): menu trái app, trang quản trị, Cổng Mentor theo một thang (--nav-* ở app.css). Đo: mọi mục con cao bằng nhau, cách đều nhau; mục cha cũng vậy;
    khoảng sau nhánh đang mở lớn hơn trong nhánh; biểu tượng mục con thẳng mép chữ mục cha; chữ không cắt; màn thường không phải cuộn, màn quá thấp chỉ mở một nhánh, mục đang mở luôn thấy.
    Cần máy chủ: python3 scripts/may-chu.py &   Chạy: node scripts/gian-cach-menu-test.js (~30 giây; ANH=/tmp/gc chụp từng ca, GOC=địa chỉ khác để đo bản cũ) */
 const { chromium } = require('./chu-thuong.js'), GOC = process.env.GOC || (process.env.ORIGIN || 'http://localhost:8765/'), ANH = process.env.ANH;

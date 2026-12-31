@@ -7,7 +7,7 @@ body.qtr{background:var(--bg)}
 .qtr-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;display:flex;flex-direction:column}
 .qtr-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
 .qtr-brand img{display:block;width:100%;max-width:156px;height:auto}.qtr-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
-/* Giãn cách: thang chung --nav-* ở app.css (docs/10 mục 87); số sau dấu phẩy dùng cho Quản trị web, nơi không nạp app.css */
+/* Giãn cách: thang chung --nav-* ở app.css (docs/10 mục 88); số sau dấu phẩy dùng cho Quản trị web, nơi không nạp app.css */
 .qtr-side>nav{display:flex;flex-direction:column;gap:var(--nav-g,4px)}.qtr-g0{display:flex;flex-direction:column;gap:var(--nav-g,4px)}.qtr-g.open:not(:last-child){margin-bottom:calc(var(--nav-gn,8px) - var(--nav-g,4px))}
 .qtr-gh{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--nav-cha,40px);border:0;background:none;cursor:pointer;font:inherit;font-size:15px;font-weight:500;color:var(--ink2);padding:0 14px;border-radius:12px;text-align:left}
 .qtr-gh:hover{background:var(--soft)}.qtr-gh svg{flex:none;color:currentColor}.qtr-g.open>.qtr-gh{font-weight:600;color:var(--ink)}.qtr-gh span{flex:1}

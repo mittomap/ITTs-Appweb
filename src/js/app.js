@@ -86,11 +86,11 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798700622';
+  A.LOGO = 'assets/logo.png?v=1798703402';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhTu = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
-  /* Màn quá thấp (data-cao có het, util.js): không đủ chỗ cho cả hai nhánh, chỉ mở một; ở trang module thì mở Module khác, chỗ khác mở Luyện tập. Bấm trên màn thấp chỉ nhớ trong lượt mở này (nhanhThap: tên nhánh đang mở, '' là gập hết), không ghi đè lựa chọn ở màn thường (docs/10 mục 87) */
+  /* Màn quá thấp (data-cao có het, util.js): không đủ chỗ cho cả hai nhánh, chỉ mở một; ở trang module thì mở Module khác, chỗ khác mở Luyện tập. Bấm trên màn thấp chỉ nhớ trong lượt mở này (nhanhThap: tên nhánh đang mở, '' là gập hết), không ghi đè lựa chọn ở màn thường (docs/10 mục 88) */
   let nhanhThap = null; const manThap = () => / het/.test(document.documentElement.dataset.cao || '');
   const nhanhMo = (k, hash) => !manThap() ? nhanhTu(k, hash) : nhanhThap !== null ? nhanhThap === k : nhanhTu(k, hash) && ((k === 'modules') === /^#\/module/.test(hash) || !nhanhTu(k === 'modules' ? 'practice' : 'modules', hash));
   document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; const k = n.dataset.navkho, mo = nhanhMo(k, A.loc.hash);

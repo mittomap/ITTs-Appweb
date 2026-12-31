@@ -34,7 +34,7 @@ p{margin:0}
 
 /* ---------- Khung ứng dụng ---------- */
 .shell{display:flex;min-height:calc(100vh * var(--vf, 1))}
-/* Thang giãn cách menu dọc (docs/10 mục 87): menu trái app, trang quản trị, Cổng Mentor cùng đọc 5 số này. Màn thấp thì đổi cả thang một lượt ở đây, không ép riêng một nhánh hay một mục.
+/* Thang giãn cách menu dọc (docs/10 mục 88): menu trái app, trang quản trị, Cổng Mentor cùng đọc 5 số này. Màn thấp thì đổi cả thang một lượt ở đây, không ép riêng một nhánh hay một mục.
    --nav-cha: cao mục cha; --nav-con: cao mục con; --nav-g: giữa hai mục cha; --nav-gc: giữa hai mục con, cha với con đầu; --nav-gn: từ mục con cuối tới mục cha kế. data-cao: A.applyUiZoom (util.js) */
 :root{--nav-cha:48px;--nav-con:40px;--nav-g:4px;--nav-gc:2px;--nav-gn:10px}
 [data-cao]{--nav-cha:44px;--nav-con:36px}
@@ -321,6 +321,7 @@ button.ses-h:hover{background:var(--soft2)}
 .tc-st.goi{background:var(--acT);color:var(--acI)}
 .test-card h3{font-size:17px;line-height:1.35;margin-top:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .test-card>p:not(.g-lock-l),.test-card.g-locked>p:not(.g-lock-l){font-size:14px;line-height:1.45;color:var(--mute);margin-top:4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.tc-facts span+span:not(.tag)::before{content:'·';margin:0 6px;color:var(--mute)}
+.tc-top.gon h3{margin-top:0;flex:1 1 90px;min-width:0;-webkit-line-clamp:3}.test-card>.tc-top.gon+p:not(.g-lock-l){margin-top:8px} /* Luyện tập: tên bài cạnh biểu tượng; có nhãn trạng thái mà thẻ hẹp thì nhãn xuống dòng, tên không bị ép */
 .test-card h3,.test-card p{overflow-wrap:anywhere}
 @media (max-width:640px){.test-card h3,.test-card>p:not(.g-lock-l),.test-card.g-locked>p:not(.g-lock-l){-webkit-line-clamp:unset}}
 .test-card .tc-acts,.test-card .g-lock-l{margin-top:12px;padding-top:0;min-height:40px}
@@ -958,7 +959,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .qty b{min-width:18px;text-align:center}
 .acc-opt input[type=checkbox]{accent-color:var(--red);width:18px;height:18px;flex:none}
 /* Bảng mua gọn */
-.dlg-shop{width:min(460px,100%);text-align:left;align-items:stretch;background:linear-gradient(180deg,var(--redT),var(--card) 30%)}
+.dlg-shop{width:min(460px,100%);text-align:left;align-items:stretch;background:var(--card)}
 .sh-list{display:flex;flex-direction:column;gap:8px}
 .sh-opt{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer}
 .sh-opt.on{border-color:transparent;background:var(--redT)}
@@ -4117,6 +4118,8 @@ span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--so
 .k1-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k1-g button{text-align:left;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);font:inherit;color:inherit;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:12px;row-gap:2px;cursor:pointer;min-width:0}.k1-ic{grid-row:1/3;align-self:center;width:34px;height:34px;border-radius:10px;background:var(--card);color:var(--redI);display:grid;place-items:center}.k1-g b{font-size:15px}.k1-g small{font-size:13px;color:var(--mute)}
 .k1-g button[aria-checked=true]{background:var(--ac);color:#fff}.k1-g button[aria-checked=true] :is(b,small){color:#fff}.k1-g button[aria-checked=true] .k1-ic{background:rgba(255,255,255,.2);color:#fff}
 @media (hover:hover){.k1-g button:hover{background:var(--soft)}.k1-g button[aria-checked=true]:hover{background:var(--ac)}}
+/* Cửa sổ Chọn gói, Mua thêm: mỗi mục đang chọn một màu riêng (ô mau của mục, A.k1Mau), chữ và biểu tượng trắng (anh 31/12/2026, docs/10 mục 72) */
+.k1-hop .k1-g button[aria-checked=true],.k1-hop .k1-g button[aria-checked=true]:hover{background:var(--k1m,var(--ac))}
 /* Trang Giáo viên 1-1: mục đang chọn nền hồng nhạt, chữ đậm, để nút Liên hệ là chỗ đỏ duy nhất (anh 31/12/2026, ngoại lệ của docs/10 mục 72) */
 .k1[data-nguoi=gv] .k1-g button[aria-checked=true],.k1[data-nguoi=gv] .k1-g button[aria-checked=true]:hover{background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--ink)}
 .k1[data-nguoi=gv] .k1-g button[aria-checked=true] b{color:var(--acI)}.k1[data-nguoi=gv] .k1-g button[aria-checked=true] small{color:var(--ink)}
