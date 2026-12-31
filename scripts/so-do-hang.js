@@ -19,6 +19,7 @@ const HANG = {
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,
   'Nội dung bài, đề, thêm bài học': /^src\/js\/(de-luyen|nguon|qt|qt-them|rich|rl|sessionsload|examclock|timing|ghi-am|soan-noi)\.js$|^src\/js\/data\/(sessions-|the-hinh|mock-|practice-|courses|roadmap|syllabus|vstep|toeic|chep|vtopics|wordpics|extra|nguon)|^src\/js\/views\/(lesson|practice|mix|mock|mock-a2|mock-sets|qbank|wbook|mistakes|tools|tvideo)\.js$|^scripts\/olms\/|^src\/admin\/(studio|toeic|qt-them|import-parse|kho)\.js$|^next\/man\/quan-tri\/(soan|kho)/,
+  'Nhân viên, chức danh, chờ duyệt': /nhan-vien|\/nv\.gs$|cho-duyet/,
   'Tài liệu, bài thầy giao': /homework\.js$|\/bai\.gs$|^next\/lib\/may-chu\/bai\.ts$|BaiGiao|bai-nop/,
   'Đăng ký thi': /examregs?\.js$|\/thi\.gs$|^next\/lib\/may-chu\/thi\.ts$|^next\/man\/thi\/|dang-ky-thi/,
   'Trợ lý bé, thư viện kiến thức': /assist|\/hoi\.(gs|ts)$|tro-ly/,
