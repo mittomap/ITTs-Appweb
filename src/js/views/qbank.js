@@ -13,7 +13,7 @@
     talk: { name: 'Bài nói dài', skill: 'listening', tip: 'Bạn chú ý các từ báo hiệu ý chính như the most important, first, finally, my conclusion is…' }
   };
   /* Chữ sửa được ở admin › Trải nghiệm học viên › Chữ trên app (A.UI_TEXT), {x} là chỗ app tự điền */
-  A.uiTx = A.uiTx || ((k, v) => A.dien(A.uiRaw(k), v));
+  A.uiTx = A.uiTx || ((k, v) => { const t = A.uiRaw(k); return String(t || '').includes('{') ? A.dien(t, Object.assign(A.hanV(A.TUTOR, A.PAYMENT), v)) : A.dien(t, v); });
   const ST = () => { const s = store.get(); s.qstat = s.qstat || {}; s.qlog = s.qlog || {}; s.qseen = s.qseen || {}; s.daily = s.daily || {}; s.pvocab = s.pvocab || {}; return s; };
 
   /* Dạng câu: lấy t có sẵn, không có thì đoán từ nội dung câu hỏi */

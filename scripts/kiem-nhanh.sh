@@ -9,7 +9,7 @@ command -v timeout >/dev/null && export HAN='timeout -k 10 35m' || export HAN=
 # Danh sách bài con lấy thẳng từ smoke-test.js, thêm bài ở đó là ở đây tự có
 L="smoke-test.js $(grep -o "'[a-z/-]*-test\.js'" scripts/smoke-test.js | tr -d "'" | sort -u | grep -v '^smoke-test') ../test/tich-hop/bam-het.cjs ../test/tich-hop/sua-truc-tiep.cjs ../test/tich-hop/don-hang.cjs"
 # PHAN=2/4 (CI dùng): chỉ chạy phần 2 trong 4 phần. Bài dài đứng đầu để chia đều; bốn phần cộng lại luôn đủ mọi bài
-NANG="smoke-test.js mot-cau-test.js ../test/tich-hop/bam-het.cjs nhom-viec-test.js bam-test.js bo-cuc-test.js ngat-dong-test.js link-test.js"
+NANG="smoke-test.js mot-cau-test.js ../test/tich-hop/bam-het.cjs nhom-viec-test.js noi-gia-test.js bam-test.js bo-cuc-test.js ngat-dong-test.js link-test.js"
 if [ -n "${PHAN:-}" ]; then
   L=$({ for t in $NANG; do case " $(echo $L) " in *" $t "*) echo "$t";; esac; done; for t in $L; do case " $NANG " in *" $t "*) ;; *) echo "$t";; esac; done; } | awk -v i="${PHAN%/*}" -v n="${PHAN#*/}" 'NR % n == i % n')
   [ -n "$L" ] || { echo "PHAN=$PHAN không có bài nào"; exit 1; }
