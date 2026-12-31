@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 03dde16758540859 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu fe1cfba10038f15e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3776,7 +3776,7 @@
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ra", "data-tour-at": "gd-start", children: [
           A.tour ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-a": "admtour", "data-pg": "main", children: "Xem lại tour chính" }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-a": "admtourreset", children: "Hiện lại mọi hướng dẫn" })
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-a": "admtourreset", children: "Hiện lại hướng dẫn lần đầu" })
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("section", { className: "qtr-card border-[#F2C46D] bg-[#FFF8EA] text-14", "data-tour-at": "gd-limits", children: [

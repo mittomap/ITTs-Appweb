@@ -25,7 +25,7 @@
     S('main', 'help', 'Cần xem lại?', 'Khi cần xem lại hướng dẫn của trang đang mở, bạn bấm nút dấu hỏi. Chúc bạn làm việc suôn sẻ!', 'win'),
 
     /* Sổ tay công việc */
-    S('guide', 'gd-start', 'Bắt đầu từ đây', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại mọi hướng dẫn để Tổng quan chạy lại hướng dẫn một lần.', 'hi'),
+    S('guide', 'gd-start', 'Bắt đầu từ đây', 'Bạn xem lại tour chính ở đây. Khi bàn giao cho người mới, bạn bấm Hiện lại hướng dẫn lần đầu để Tổng quan chạy lại hướng dẫn một lần.', 'hi'),
     S('guide', 'gd-limits', 'Giới hạn hiện tại', 'Bản nháp chỉ nằm trên trình duyệt đang dùng. Bạn đọc kỹ phần này trước khi làm việc thật nhé.', 'sad'),
     S('guide', 'gd-tasks', 'Từng việc, từng bước', 'Bạn bấm vào một việc để xem các bước. Nút Mở trang đưa bạn tới đúng chỗ, còn nút Chỉ tôi làm chạy hướng dẫn ngay trên trang đó.', 'think'),
 

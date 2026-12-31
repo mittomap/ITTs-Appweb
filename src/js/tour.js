@@ -142,10 +142,10 @@
     Object.values(o.pages).forEach((v) => { if (v && Array.isArray(v.ids)) v.ids = v.ids.map(fixSel); }); /* trạng thái đã xem lưu theo bộ chọn cũ */
     return o; };
   /* Bộ nhớ trình duyệt đầy (nháp trang quản trị lớn) thì không ghi được: để lại dấu ở cookie, không thì lần nào vào cũng hiện */
-  const DAU = STATE + '=1', coDau = () => ADM && document.cookie.split('; ').includes(DAU);
-  const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { if (ADM) document.cookie = DAU + '; path=/; max-age=31536000; samesite=lax'; } };
+  const DAU = STATE + '=1', coDau = () => { try { return ADM && document.cookie.split('; ').includes(DAU); } catch (e) { return false; /* khung bị chặn cookie */ } };
+  const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { if (ADM) try { document.cookie = DAU + '; path=/; max-age=31536000; samesite=lax'; } catch (x) { /* chặn cả hai: đành thôi */ } } };
   const daHien = (pg) => { const o = stGet(), P = o.pages[pg] = o.pages[pg] || {}; P.tries = (P.tries || 0) + 1; stSet(o); };
-  A.tourLai = () => { localStorage.removeItem(STATE); document.cookie = STATE + '=; path=/; max-age=0'; }; /* nút Hiện lại mọi hướng dẫn */
+  A.tourLai = () => { try { localStorage.removeItem(STATE); document.cookie = STATE + '=; path=/; max-age=0'; } catch (e) { /* bị chặn */ } }; /* nút Hiện lại hướng dẫn lần đầu */
   /* Bộ chọn lưu từ trước 16/12/2026 còn tiền tố cũ ad- (đã đổi sang qtr- vì tiện ích chặn quảng cáo ẩn ad-, docs/10 mục 15): tự đổi khi dùng */
   const fixSel = A.fixSel = (q) => (typeof q === 'string' ? q.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : q);
   const sid = (s) => (s.page || HOME) + ':' + (fixSel(s.sel) || s.at);
