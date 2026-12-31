@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 683175a163829816 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e67856d2da7408a7 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5040,7 +5040,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var Dl = qua("doLuongQt");
   var O_MA = ({ k, ten, vd, nho }) => {
     var _a, _b;
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "qtr-f", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "qtr-f mt-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: ten }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(O, { className: "qtr-in", "data-dl": k, value: (_b = (_a = Dl.go[k]) != null ? _a : Dl.lay()[k]) != null ? _b : "", placeholder: vd, maxLength: 300, spellCheck: false, autoComplete: "off", "aria-invalid": Dl.loi[k] ? true : void 0 }),
       Dl.loi[k] ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "er-err", role: "alert", children: Dl.loi[k] + " Chưa lưu." }) : null,
@@ -5066,7 +5066,12 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: "Đếm lượt xem trang, bấm gọi hoặc Zalo, tạo tài khoản. Chỉ chạy khi người xem đồng ý cookie." }),
         /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(O_MA, { k: "pixel", ten: "Mã Pixel", vd: "1234567890123456", nho: "Web giới thiệu lấy theo mã này và công tắc này trong lần cập nhật kế tiếp." }),
-        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: "Máy chủ cũng gửi các sự kiện này cho Facebook (Conversions API). Khóa của phần đó là bí mật nên nằm trên máy chủ, không có ở đây. Đổi sang Pixel khác thì bạn nhờ người phụ trách kỹ thuật đổi khóa theo." })
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: "Máy chủ cũng gửi các sự kiện này cho Facebook (Conversions API). Khóa của phần đó là bí mật nên nằm trên máy chủ, không có ở đây. Đổi sang Pixel khác thì bạn nhờ người phụ trách kỹ thuật đổi khóa theo." }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "mt-top mt-4", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("b", { children: "Hỏi gửi số điện thoại" }),
+          /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(Bat, { k: "sdtOn", on: d.sdtOn === true })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "qtr-help", children: "Thêm một ô không bắt buộc ở form tạo tài khoản và form tư vấn trên web, để trống sẵn. Ai tích thì máy chủ mới gửi số đã mã hóa cho Facebook. Web đổi theo trong lần cập nhật kế tiếp." })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("section", { className: "qtr-card", children: [
         /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("div", { className: "mt-top", children: [
