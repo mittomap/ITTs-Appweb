@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f8cdcb426b71d89e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu be19763eedfd3c8e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1435,7 +1435,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute", children: "Mentor gặp học viên ở Cổng Mentor, còn trang này để bạn theo dõi. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa." })
       ] }) }),
       mqServer(),
-      mqZoomCard(),
+      A.nvQt.han() ? null : mqZoomCard(),
       iss ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("section", { className: "qtr-card mqh-held", role: "status", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("b", { children: chuoi`${iss} sự cố Mentor báo chưa xử lý.` }),
         " ",
@@ -4455,7 +4455,7 @@
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_react7.Fragment, { children: [
             /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(doc ? s.ic || g.ic : g.ic), "aria-current": on ? "page" : void 0, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[s.ic || g.ic] }),
-              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.name }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.menu || s.name }),
               ch ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "qtr-dot", title: "Có thay đổi chưa xuất bản" }) : null,
               nr ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { className: "min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none", title: mn ? mn.t : Qt.TODO_N[s.id] || "", children: nr }) : null
             ] }),

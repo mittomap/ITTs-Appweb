@@ -137,7 +137,7 @@
     S('mentorcfg', 'mq-text', 'Mới: chữ trên trang Hỏi Mentor', 'Bạn bấm để mở toàn bộ chữ của trang Hỏi Mentor. Mỗi dòng có nhãn cho biết chữ đó hiện ở đâu. Bạn giữ nguyên {n}, {time}, {room} vì app tự điền số, giờ và tên phòng.', 'hi'),
 
     /* Học viên */
-    Object.assign(C('taitro', "[data-tta='addclub']", 'Thêm câu lạc bộ', 'Điền trường, câu lạc bộ, trưởng nhóm, chọn đợt và số suất trong một ô nhập. Lưu xong có sẵn lời nhắn để gửi trưởng nhóm.', 'think'), { srv: 1 }), /* nút chỉ có khi máy chủ trả danh sách: afi-test.js kiểm */
+    Object.assign(C('taitro', "[data-tta='addng']", 'Thêm trưởng nhóm', 'Điền tên, nhóm phụ trách và số suất. Lưu xong có mã trưởng nhóm và lời nhắn để gửi. Mã này chỉ mở trang trưởng nhóm, không vào được trang quản trị.', 'think'), { srv: 1 }), /* nút chỉ có khi máy chủ trả danh sách: afi-test.js kiểm */
     C('taitro', '.qtr-tabs', 'Các thẻ của mục này', 'Đợt tài trợ: tặng khóa nào, mấy tháng, kèm gì. Mã đã phát: ai dùng mã nào, đang có gói nào, từ đó mở được tài khoản của người đó.', 'win'),
     S('hocvien', 'hv-loc', 'Danh sách học viên', 'Mọi tài khoản học viên nằm ở đây. Gõ số điện thoại hoặc tên để tìm, bấm vào một người để xem lộ trình, khóa đã mua, Mentor còn lại.', 'think'),
 
@@ -199,10 +199,10 @@
       'Mở Bán hàng › Trang chọn lộ trình › nhóm Bảng giá theo tháng.', 'Gõ giá mới vào ô của số tháng cần đổi.', 'Giá Mentor: Bán hàng › Bảng giá, thẻ Mentor và thẻ Mentor 1-1, Giáo viên 1-1.', 'Lưu, mở app xem trang thanh toán, rồi xuất bản.'], '#/chon-lo-trinh', 'goalcfg'),
     G('Bán hàng', 'Tạo mã giới thiệu', 'Khi chạy ưu đãi hoặc cho học viên nội bộ.', [
       'Mở Bán hàng › Mã giới thiệu, bấm Thêm mã.', 'Điền mã, tên, Giảm % hoặc Giảm thêm (số tiền), Hạn dùng.', 'Bật Đang nhận mã. Muốn ngừng thì tắt, không cần xóa.', 'Lưu và xuất bản.'], '#/ma-gioi-thieu', 'promos'),
-    G('Bán hàng', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
-      'Mở Bán hàng › Tài trợ thành viên, bấm Thêm câu lạc bộ.', 'Điền trường, tên câu lạc bộ, trưởng nhóm, chọn đợt tài trợ và số suất, rồi lưu.', 'Bấm Chép lời nhắn, gửi riêng cho trưởng nhóm. Trong đó có link và mã đăng nhập của họ.', 'Trưởng nhóm tự lấy mã, gửi voucher cho từng người. Người nhận mở link, tạo tài khoản là vào học.', 'Thẻ Mã đã phát: xem ai đã dùng mã nào, sửa gói, thu hồi, mở tài khoản của người đó.'], '#/tai-tro', ''),
-    G('Bán hàng', 'Cho cả nhóm học bằng một mã', 'Khi muốn nhân viên hoặc một nhóm người tự tạo tài khoản và có gói học ngay.', [
-      'Mở Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro-gioi-thieu', ''),
+    G('Quản lý tài trợ', 'Tài trợ khóa học cho câu lạc bộ', 'Khi muốn trưởng câu lạc bộ tự cấp khóa học cho thành viên, trong số suất trung tâm đặt.', [
+      'Mở Quản lý tài trợ, bấm Thêm trưởng nhóm.', 'Điền họ tên, số điện thoại, chọn trường và nhóm phụ trách, điền số suất, rồi lưu.', 'Bấm Chép lời nhắn, gửi riêng cho trưởng nhóm. Trong đó có link và mã trưởng nhóm của họ. Mã này chỉ mở trang trưởng nhóm, không vào được trang quản trị.', 'Trưởng nhóm tự lấy mã, gửi voucher cho từng người. Người nhận mở link, tạo tài khoản là vào học.', 'Thẻ Mã đã phát: xem ai đã dùng mã nào, sửa gói, thu hồi, mở tài khoản của người đó.'], '#/tai-tro', ''),
+    G('Quản lý tài trợ', 'Cho cả nhóm học bằng một mã', 'Khi muốn nhân viên hoặc một nhóm người tự tạo tài khoản và có gói học ngay.', [
+      'Mở Quản lý tài trợ, thẻ Mã giới thiệu. Chưa có mã cần dùng thì bấm Thêm mã.', 'Bấm Chép link rồi gửi cho nhóm. Người nhận mở link, điền tên, số điện thoại, mật khẩu là vào học. Muốn gõ tay thì bấm dòng Có mã giới thiệu? ở hộp Tạo tài khoản.', 'Bấm Sửa để đổi số người tối đa, ngày cuối nhập mã, số tháng học, số tháng Mentor.', 'Bấm Ai đã dùng để xem từng người, bấm Xem, thu hồi khi cần đóng gói của một người.', 'Đủ người rồi thì bấm Tắt mã. Người đã nhận vẫn học tới hết hạn.'], '#/tai-tro-gioi-thieu', ''),
     G('Bán hàng', 'Đổi gợi ý học tiếp (khi bán lẻ khóa)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
@@ -216,9 +216,9 @@
     G('Bán hàng', 'Thu hồi gói, tạm khóa tài khoản', 'Khi đã hoàn tiền, cấp nhầm, hoặc tài khoản vi phạm điều khoản.', [
       'Mở Học viên ở menu, bấm vào tên học viên.', 'Thu hồi: bấm Thu hồi ở dòng gói cần đóng, ghi lý do. Học viên đọc được lý do này.', 'Gói đóng khi app của học viên mở và có mạng. Tiến độ học vẫn còn.', 'Gói từ mã tài trợ: muốn trả lại suất thì thu hồi ở mục Tài trợ thành viên, thẻ Mã đã phát.', 'Tạm khóa: bấm Tạm khóa ở mục Tài khoản, ghi lý do. Muốn cho học lại thì bấm Mở khóa.'], '#/hoc-vien', ''),
     G('Nhân sự', 'Thêm nhân viên mới', 'Khi có người mới vào làm hoặc đổi việc.', [
-      'Mở Nhân sự › Nhân viên, bấm Thêm nhân viên.', 'Điền tên, số điện thoại, chọn chức danh và người quản lý. Dưới ô chức danh có ghi người đó làm được gì.', 'Bấm Lưu, rồi bấm Chép tin nhắn và gửi riêng cho người đó. Đóng hộp là không xem lại được mật khẩu.', 'Người đó mở trang quản trị, đăng nhập bằng số điện thoại. Mentor thì vào Cổng Mentor.', 'Quên mật khẩu thì bấm Mật khẩu mới. Nghỉ làm thì bấm Khóa, máy của người đó thoát ngay.'], 'nhan-vien'),
+      'Mở Nhân sự › Nhân viên, bấm Thêm nhân viên.', 'Điền tên, số điện thoại, chọn chức danh và người quản lý. Dưới ô chức danh có ghi người đó làm được gì.', 'Bấm Lưu, rồi bấm Chép tin nhắn và gửi riêng cho người đó. Đóng hộp là không xem lại được mật khẩu.', 'Người đó mở trang quản trị, đăng nhập bằng số điện thoại. Mentor thì vào Cổng Mentor.', 'Quên mật khẩu thì bấm Mật khẩu mới. Nghỉ làm thì bấm Khóa, máy của người đó thoát ngay.'], '#/nhan-vien', 'nhanvien'),
     G('Nhân sự', 'Duyệt chính sách leader gửi', 'Khi mục Chờ duyệt có số đỏ.', [
-      'Mở Nhân sự › Chờ duyệt.', 'So cột Đang chạy với cột Xin đổi thành.', 'Bấm Duyệt, hoặc Từ chối kèm lý do. Người soạn đọc được lý do này.', 'Duyệt xong có hộp nhắc Xuất bản thì bạn mở trang Xuất bản, học viên mới thấy.'], 'cho-duyet'),
+      'Mở Nhân sự › Chờ duyệt.', 'So cột Đang chạy với cột Xin đổi thành.', 'Bấm Duyệt, hoặc Từ chối kèm lý do. Người soạn đọc được lý do này.', 'Duyệt xong có hộp nhắc Xuất bản thì bạn mở trang Xuất bản, học viên mới thấy.'], '#/cho-duyet', 'choduyet'),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
@@ -373,7 +373,7 @@
     mentorq: { name: 'Mentor › Đang trực', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },
     mteam: { name: 'Mentor › Tài khoản', re: R('mentor-phan-ca'), go: () => '#/mentor-phan-ca' },
     mentorcfg: { name: 'Mentor › Khung giờ & phòng', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
-    taitro: { name: 'Tài trợ thành viên', re: R('tai-tro'), go: () => '#/tai-tro' },
+    taitro: { name: 'Quản lý tài trợ', re: R('tai-tro(-nguoi)?'), go: () => '#/tai-tro-nguoi' },
     hocvien: { name: 'Học viên', re: R('hoc-vien'), go: () => '#/hoc-vien' },
     nhanvien: { name: 'Nhân viên', re: R('nhan-vien'), go: () => '#/nhan-vien' },
     choduyet: { name: 'Chờ duyệt', re: R('cho-duyet'), go: () => '#/cho-duyet' },

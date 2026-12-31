@@ -9,8 +9,8 @@ const MT = { width: 1366, height: 820 }, DT = { width: 390, height: 844 };
 /* Đáp án viết trước: chức danh → [tên, mục menu, trang phải chặn] */
 const VAI = {
   director: ['Trần Giám Đốc', null, []], admin: ['Lê Quản Trị', null, []],
-  'sales+': ['Phạm Trưởng Sale', 'hocvien consults examregs CAMPS EARLY PROMOS taitro choduyet', ['don-chuyen-khoan', 'nhan-vien', 'xuat-ban', 'tai-tro-ma', 'thanh-toan', 'soan/khoa-hoc']], sales: ['Ngô Tư Vấn', 'hocvien consults examregs', ['don-chuyen-khoan', 'tai-tro', 'chien-dich', 'cho-duyet']],
-  'sponsorship+': ['Võ Tài Trợ', 'taitro choduyet', ['hoc-vien', 'tai-tro-gioi-thieu', 'chien-dich']], 'mentor+': ['Đỗ Trưởng Mentor', 'mentorq baitap mtiss', ['hoc-vien', 'khung-gio-mentor', 'bai-nop-chu']], teacher: ['Hồ Giáo Viên', 'baitap', ['hoc-vien', 'hang-cho-mentor']],
+  'sales+': ['Phạm Trưởng Sale', 'hocvien consults examregs CAMPS EARLY PROMOS ttnguoi choduyet', ['don-chuyen-khoan', 'nhan-vien', 'xuat-ban', 'tai-tro-ma', 'thanh-toan', 'soan/khoa-hoc']], sales: ['Ngô Tư Vấn', 'hocvien consults examregs', ['don-chuyen-khoan', 'tai-tro', 'chien-dich', 'cho-duyet']],
+  'sponsorship+': ['Võ Tài Trợ', 'ttnguoi choduyet', ['hoc-vien', 'tai-tro-gioi-thieu', 'chien-dich']], 'mentor+': ['Đỗ Trưởng Mentor', 'mentorq baitap mtiss', ['hoc-vien', 'khung-gio-mentor', 'bai-nop-chu']], teacher: ['Hồ Giáo Viên', 'baitap', ['hoc-vien', 'hang-cho-mentor']],
   'marketing+': ['Bùi Trưởng Mar', 'magt CAMPS doluong choduyet', ['tai-tro', 'hoc-vien', 'early-bird']], marketing: ['Lý Marketing', 'magt', ['chien-dich', 'do-luong', 'hoc-vien']]
 };
 const TK = {};

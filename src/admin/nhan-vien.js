@@ -7,8 +7,8 @@
   const ls = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { /* bỏ qua */ } return ''; };
   /* Chức danh nào mở trang nào. menu: mục hiện ở menu; them: thẻ con, mở được mà không đứng riêng. Không có tên ở đây là mở mọi trang (Giám đốc, Admin, mật khẩu máy chủ) */
   const TRANG = {
-    'sales+': { menu: ['hocvien', 'consults', 'examregs', 'CAMPS', 'EARLY', 'PROMOS', 'taitro', 'choduyet'], them: ['ttdot'] }, sales: { menu: ['hocvien', 'consults', 'examregs'] },
-    'sponsorship+': { menu: ['taitro', 'choduyet'], them: ['ttnguoi', 'ttdot', 'ttma', 'ttcai'] },
+    'sales+': { menu: ['hocvien', 'consults', 'examregs', 'CAMPS', 'EARLY', 'PROMOS', 'ttnguoi', 'choduyet'], them: ['taitro', 'ttdot'] }, sales: { menu: ['hocvien', 'consults', 'examregs'] },
+    'sponsorship+': { menu: ['ttnguoi', 'choduyet'], them: ['taitro', 'ttdot', 'ttma', 'ttcai'] },
     'mentor+': { menu: ['mentorq', 'baitap', 'mtiss'], them: ['mteam'] }, teacher: { menu: ['baitap'] }, mentor: { menu: [] },
     'marketing+': { menu: ['magt', 'CAMPS', 'doluong', 'choduyet'] }, marketing: { menu: ['magt'] }
   };

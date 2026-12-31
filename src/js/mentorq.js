@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu f8cdcb426b71d89e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu be19763eedfd3c8e */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1508,6 +1508,7 @@
     const t0 = Date.now();
     const pr = fetch(u, { method: "POST", body, signal: ac2 ? ac2.signal : void 0 }).then((r) => r.json()).then((res) => {
       if (res && typeof res === "object") Object.defineProperty(res, "_t0", { value: t0, enumerable: false });
+      if (res && res.error === "quyen") res.error = "Việc này ngoài phần việc của bạn. Cần thì bạn nhờ Admin.";
       if (res && res.state && seq < SEQ.mut) {
         RS.busy = Math.max(0, (RS.busy || 0) - 1);
         RS.lastPoll = Date.now();
