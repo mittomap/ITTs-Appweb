@@ -417,6 +417,15 @@ export function bam(a: string, b: any) {
     A.mq.devNoti().then(() => K.rerender());
     return;
   }
+  if (a === 'mpsdt') {
+    const NV = (A as any).nvQt;
+    NV.mpSdt = !NV.mpSdt;
+    S.MEERR = '';
+    K.render();
+    const i = K.root.querySelector<any>(NV.mpSdt ? '#mp-sdt' : '#mp-code');
+    if (i) i.focus();
+    return;
+  }
   if (a === 'mptokfill') {
     const i = K.root.querySelector<any>('#mp-code');
     if (i) {

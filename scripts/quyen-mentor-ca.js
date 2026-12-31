@@ -126,5 +126,7 @@ exports.luong = async (goi, KEY, ok) => {
     await goi({ action: 'mentor_finish', room: 'p1', brk: '1', ...B }); r = await goi({ action: 'mentor_admin', key: KEY }); ok(!((r.liveBy || {}).p1 || {}).pause, 'trực phòng 2: không cho phòng 1 tạm nghỉ được', (r.liveBy || {}).p1);
     ok(!(await goi({ action: 'mentor_finish', room: 'p1', ...B })).ok, 'trực phòng 2: không kết thúc lượt của phòng 1');
     { const L = { key: B.key, cid: A.cid }; r = await goi({ action: 'mentor_host', room: 'p1', live: 'p1', ...L }); ok(!r.ok && !r.zoom, 'gửi kèm mã máy của người khác: vẫn không có vé'); r = await ca(L, 'p1', '0'); ok(!r.ok, 'gửi kèm mã máy của người khác: không kết thúc ca giúp được'); r = await ve(A, 'p1'); ok(r.ok && r.zoom, 'phòng 1 vẫn của Mentor thứ nhất', r.error); }
-    await ca(A, 'p1', '0'); r = await ve(A, 'p1'); ok(!r.ok && !r.zoom, 'vừa kết thúc ca: hết vé'); await ca(B, 'p2', '0'); await T(cu); }
+    /* Một người mở cả trang quản trị lẫn Cổng Mentor trên một máy: nhịp của trang quản trị không được lấy mất ca của Mentor */
+    await goi({ action: 'mentor_admin', key: KEY, cid: A.cid, live: 'p1' }); r = await ve(A, 'p1'); ok(r.ok && r.zoom, 'quản trị mở cùng máy: Mentor vẫn giữ phòng', r.error); r = await ca(A, 'p1', '1'); ok(r.ok, 'quản trị mở cùng máy: Mentor vẫn bấm được việc của phòng', r.error);
+    r = await ca(A, 'p1', '0'); ok(r.ok && !((r.state || r).live || []).includes('p1'), 'quản trị mở cùng máy: Mentor kết thúc được ca', r.error); r = await ve(A, 'p1'); ok(!r.ok && !r.zoom, 'vừa kết thúc ca: hết vé'); await ca(B, 'p2', '0'); await T(cu); }
 };

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 86f58dce107797ef */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu d6a0be00c3c413d0 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1486,6 +1486,7 @@
         { action: "mentor_" + act },
         ADM ? Object.assign(
           { key: ls(AKEY) },
+          PORTAL ? { cong: "1" } : {},
           HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: "1" } : {}) : {},
           HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(",") }, ZK.tr ? { zr: "1" } : {}) : {}
         ) : Object.assign(
@@ -1507,6 +1508,7 @@
     const t0 = Date.now();
     const pr = fetch(u, { method: "POST", body, signal: ac2 ? ac2.signal : void 0 }).then((r) => r.json()).then((res) => {
       if (res && typeof res === "object") Object.defineProperty(res, "_t0", { value: t0, enumerable: false });
+      if (res && res.error === "quyen") res.error = "Việc này ngoài phần việc của bạn. Cần thì bạn nhờ Admin.";
       if (res && res.state && seq < SEQ.mut) {
         RS.busy = Math.max(0, (RS.busy || 0) - 1);
         RS.lastPoll = Date.now();
@@ -1574,6 +1576,8 @@
     return busy || d.list.some((x) => x.status === "wait" && (!x.room || x.room === HB));
   };
   var poll = (force) => {
+    const nv = A.nvQt;
+    if (nv && !nv.duoc("mentorq")) return;
     if (api() && PROBE.st !== "ok") return;
     if (force && RS.busy) {
       RS.want = true;

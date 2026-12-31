@@ -949,7 +949,7 @@ export function editPage(key?: any, path?: any) {
         {' Xóa'}
       </button>
     </div>
-  ) : !path.length && !Qt.isScalar(v) && (key in Qt.DRAFT || key in Qt.PUB || !Qt.same(Qt.W[key], Qt.DEF[key])) ? (
+  ) : !path.length && !Qt.isScalar(v) && !A.nvQt.han() && (key in Qt.DRAFT || key in Qt.PUB || !Qt.same(Qt.W[key], Qt.DEF[key])) ? (
     <div className="qtr-acts2">
       <button className="qtr-btn ghost sm" data-a="reset" data-k={key}>
         <Html h={Qt.IC.undo} />

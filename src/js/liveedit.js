@@ -36,7 +36,7 @@
   };
   A.editRoute = (key, path, item) => { const r = A.EDIT_ROUTES[key]; try { return typeof r === 'function' ? r(path || [], item) : r || '#/'; } catch (e) { return '#/'; } };
   /* Mục chỉ có ở trang quản trị, Cổng Mentor: không có màn nào trên app để xem */
-  A.EDIT_NOAPP = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES'];
+  A.EDIT_NOAPP = ['ADMIN_TOUR', 'MENTOR_TOUR', 'ADMIN_GUIDES', 'NHAN_SU'];
   /* Tên ngắn của từng nhóm nội dung (hiện trong hộp chọn khi một chữ có ở nhiều chỗ) */
   A.KEY_LABEL = { ASSIST: 'Trợ lý bé', GOAL: 'Trang chọn lộ trình', COURSES: 'Khóa học', COURSE_INFO: 'Giới thiệu khóa', SYLLABUS: 'Lộ trình bài học', VSTEP_SESSIONS: 'Nội dung bài học', COURSE_SESSIONS: 'Nội dung bài học', EXAMS: 'Kỳ thi', PATHS: 'Lộ trình theo kỳ thi',
     VSTEP_FORMAT: 'Cấu trúc đề VSTEP', APTIS_FORMAT: 'Cấu trúc đề APTIS', TOEIC_FORMAT: 'Cấu trúc đề TOEIC', VSTEP_LEVELS: 'Quy đổi điểm VSTEP', PRACTICE: 'Đề luyện tập', MOCKS: 'Đề thi thử', QTYPES: 'Dạng câu hỏi', VTOPICS: 'Bộ sưu tập từ vựng', VOCAB_TOPICS: 'Từ theo chủ đề',
@@ -45,7 +45,7 @@
     EXAM_CENTERS: 'Đơn vị tổ chức thi', EXAM_REG: 'Đơn đăng ký thi', RULES: 'Quy tắc học', DISPLAY: 'Cỡ hiển thị', PAYMENT: 'Thanh toán', LESSON_RANKS: 'Danh hiệu cuối phần', COURSE_TITLES: 'Danh hiệu sưu tầm', UI_TEXT: 'Trang chủ',
     TOUR: 'Tour học viên', HINTS: 'Mẹo lần đầu', DIFFS: 'Nhãn độ khó', REPORT_REASONS: 'Lý do phản ánh', REG_PURPOSES: 'Mục đích thi', CONTACT: 'Thông tin trung tâm', UI_EDITS: 'Chữ & ảnh sửa trên app',
     COURSE_MAP: 'Sơ đồ lộ trình', LEVEL_COLORS: 'Màu trình độ', WORD_PIC: 'Hình từ vựng', TOPIC_ART: 'Hình chủ đề', POS: 'Loại từ', MAIN_COURSE: 'Khóa chính',
-    ADMIN_TOUR: 'Tour quản trị', MENTOR_TOUR: 'Tour Cổng Mentor', ADMIN_GUIDES: 'Sổ tay công việc' };
+    ADMIN_TOUR: 'Tour quản trị', MENTOR_TOUR: 'Tour Cổng Mentor', ADMIN_GUIDES: 'Sổ tay công việc', NHAN_SU: 'Mô tả chức danh' };
 
   if (window.ITTS_ADMIN) return;
   const norm = (t) => String(t == null ? '' : t).toLowerCase().replace(/[*_`]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -120,7 +120,7 @@
   if (window.ITTS_PV) return; /* khung xem trước của trình soạn: chỉ cần áp chữ, không có nút chọn */
 
   /* ---------- 2. Chọn chỗ để sửa ---------- */
-  const SKIP = ['UI_EDITS', 'ADMIN_TOUR', 'ADMIN_GUIDES'];
+  const SKIP = ['UI_EDITS', 'ADMIN_TOUR', 'ADMIN_GUIDES', 'NHAN_SU'];
   /* Mọi chữ trong nội dung admin: { key, path, v } */
   function leaves() {
     const out = [];

@@ -35,7 +35,7 @@ const tuongPhan = (a, b) => { const [x, y] = [sang(a), sang(b)].sort((m, n) => n
     (async () => { if (ANH) return; const p = await mo(1440, 900, '', 1, 1), L = await doc(p, MUC); ok(L[0].mau === 'rgb(18, 52, 86)', 'Đổi màu Trang chủ trong admin: menu theo màu mới'); ok(L.every((x) => x.bien), 'Bản lưu thiếu màu các mục khác: tự lấy màu mặc định'); })()
   ]);
   /* Trang quản trị, Cổng Mentor: mỗi mục, mỗi nhóm một màu (DISPLAY.navMauQt) */
-  if (!GOC.includes('8766')) await Promise.all([['admin', 1440, 'admin.html', 13], ['admin', 390, 'admin.html', 13], ['mentor', 1440, 'mentor.html', 6], ['mentor', 390, 'mentor.html', 6]].map(async ([ai, w, tr, so]) => {
+  if (!GOC.includes('8766')) await Promise.all([['admin', 1440, 'admin.html', 14], ['admin', 390, 'admin.html', 14], ['mentor', 1440, 'mentor.html', 6], ['mentor', 390, 'mentor.html', 6]].map(async ([ai, w, tr, so]) => {
     const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: w, height: 900 }, isMobile: w < 760, hasTouch: w < 760, deviceScaleFactor: ANH ? 2 : 1 }); await M.noi(c);
     await c.addInitScript((k) => { try { if (k) localStorage.setItem('itts-mq-key', k); /* đủ mục: cua.js */ localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } }, ai === 'admin' ? M.KEY : '');
     const p = await c.newPage(); await p.goto(GOC + tr); if (ai === 'mentor') { await p.fill('#mp-code', 'MT-THU-TEST-0001'); await p.press('#mp-code', 'Enter'); } await p.waitForSelector('.qtr-side', { state: 'attached' }); if (w < 760) await p.click('.qtr-menu'); await p.waitForTimeout(700); await chup(p, `${ai}-${w}`);

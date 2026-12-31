@@ -33,9 +33,11 @@ export function mentorTeam() {
           <i />
           <span>{m.on !== false ? 'Đang dùng' : 'Tạm khóa'}</span>
         </label>
-        <button className="qtr-ib danger" data-a="mtdel" data-i={i} aria-label={chuoi`Xóa Mentor ${m.name}`}>
-          <Html h={Qt.IC.trash} />
-        </button>
+        {A.nvQt.han() ? null : (
+          <button className="qtr-ib danger" data-a="mtdel" data-i={i} aria-label={chuoi`Xóa Mentor ${m.name}`}>
+            <Html h={Qt.IC.trash} />
+          </button>
+        )}
       </div>
       <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]">
         <span className="text-13 font-semibold text-mute pt-1.5 max-900:pt-0">Mã đăng nhập</span>
@@ -47,9 +49,11 @@ export function mentorTeam() {
           ) : (
             <span className="tag">Chưa có mã</span>
           )}{' '}
-          <button className="qtr-btn ghost sm" data-a="mtcode" data-i={i} data-tour-at={i ? '' : 'mt-code'}>
-            {m.hasCode ? 'Tạo mã mới (mã cũ hết dùng)' : 'Tạo mã đăng nhập'}
-          </button>
+          {A.nvQt.han() ? null : (
+            <button className="qtr-btn ghost sm" data-a="mtcode" data-i={i} data-tour-at={i ? '' : 'mt-code'}>
+              {m.hasCode ? 'Tạo mã mới (mã cũ hết dùng)' : 'Tạo mã đăng nhập'}
+            </button>
+          )}
         </span>
       </div>
       <div className="grid grid-cols-[170px_minmax(0,1fr)] gap-2.5 [align-items:start] max-900:grid-cols-[1fr]">
@@ -94,10 +98,12 @@ export function mentorTeam() {
           </p>
         </div>
         <div className="qtr-ra">
-          <button className="qtr-btn ghost" data-a="mtadd">
-            <Html h={Qt.IC.plus} />
-            {' Thêm Mentor'}
-          </button>
+          {A.nvQt.han() ? null : (
+            <button className="qtr-btn ghost" data-a="mtadd">
+              <Html h={Qt.IC.plus} />
+              {' Thêm Mentor'}
+            </button>
+          )}
           <button className="qtr-btn pri" data-a="mtsave" disabled={!(Qt.teamDirty || Object.keys(Qt.teamCodes).length)}>
             Lưu thay đổi
           </button>
@@ -464,7 +470,7 @@ export function mqWatch() {
         </div>
       </div>
       {mqServer()}
-      {mqZoomCard()}
+      {A.nvQt.han() ? null : mqZoomCard()}
       {iss ? (
         <section className="qtr-card mqh-held" role="status">
           <p>

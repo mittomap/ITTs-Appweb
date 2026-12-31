@@ -31,7 +31,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 - Mã giới thiệu lúc tạo tài khoản (thẻ Mã giới thiệu của mục Quản lý tài trợ, `#/tai-tro-gioi-thieu`): `src/admin/ma-gioi-thieu.js` (máy chủ, hộp thoại, dùng chung `send`, `hop`, `o` của `A.hvQt`), giao diện `next/man/quan-tri/ma-gioi-thieu.tsx`; máy chủ `ma.gs`, `next/lib/may-chu/ma-gioi-thieu.ts`. Luật: docs/luong/nen-chung.md. Kiểm: `ma-gioi-thieu-test.js`.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
-- **Cửa vào (anh, 31/12/2026):** mật khẩu máy chủ chỉ hỏi ở màn đăng nhập (`admLogin` trong `khung.tsx`), máy nhớ ở `itts-mq-key`; bên trong không trang nào hỏi hay mời đăng nhập lại. Luật nằm trọn ở `src/admin/cua.js`: `KHOA` là các mục có dữ liệu học viên, `dung(id)` là lúc phải ra cửa, `vao(pw)` là đăng nhập. Máy chủ từ chối mật khẩu đang nhớ (vừa đổi) thì cua.js tự đưa ra cửa, phần đang sửa còn nguyên. Vào bằng mật khẩu dùng chung thì cửa hỏi mật khẩu máy chủ, hoặc bấm Chỉ soạn nội dung: menu bỏ các mục `KHOA`, cuối menu có Mở đủ mọi mục. Trang mới cần dữ liệu học viên: thêm mã trang vào `KHOA`, đừng thêm ô mật khẩu, nút Đăng nhập lại. Tắt hẳn mật khẩu dùng chung: `LOI_CHUNG` ở `auth.js`, chờ anh báo đã vào được bằng mật khẩu máy chủ. Kiểm: `cua-qt-test.js`.
+- **Cửa vào (anh, 31/12/2026):** mật khẩu máy chủ chỉ hỏi ở màn đăng nhập (`admLogin` trong `khung.tsx`), máy nhớ ở `itts-mq-key`; bên trong không trang nào hỏi hay mời đăng nhập lại. Luật nằm trọn ở `src/admin/cua.js`: `KHOA` là các mục có dữ liệu học viên, `dung(id)` là lúc phải ra cửa, `vao(pw)` là đăng nhập. Máy chủ từ chối mật khẩu đang nhớ (vừa đổi) thì cua.js tự đưa ra cửa, phần đang sửa còn nguyên. Nhân viên gõ số điện thoại ở cùng cửa này: `nhan-vien.js` `vao()` đăng nhập, khóa phiên `nv1...` nằm đúng chỗ `itts-mq-key` nên tính là đủ, menu theo chức danh; bị khóa hay đổi mật khẩu thì cua.js đăng xuất hẳn. Vào bằng mật khẩu dùng chung thì cửa hỏi mật khẩu máy chủ, hoặc bấm Chỉ soạn nội dung: menu bỏ các mục `KHOA`, cuối menu có Mở đủ mọi mục. Trang mới cần dữ liệu học viên: thêm mã trang vào `KHOA`, đừng thêm ô mật khẩu, nút Đăng nhập lại. Tắt hẳn mật khẩu dùng chung: `LOI_CHUNG` ở `auth.js`, chờ anh báo đã vào được bằng mật khẩu máy chủ. Kiểm: `cua-qt-test.js`.
 
 ## Cách làm
 
@@ -62,14 +62,18 @@ Anh yêu cầu tạo nhân viên theo vai trò, có Giám đốc, có leader; gi
 | Leader Mentor | Hàng chờ, phòng, ca trực của Mentor đang có; bài đã chấm; phản ánh | Thêm, bỏ Mentor, đặt mã Cổng Mentor; số điện thoại; tiền |
 | Giáo viên | Chấm bài; vào Cổng Mentor nếu đã nối tên Mentor | Số điện thoại, tiền |
 | Mentor | Cổng Mentor | Trang quản trị |
-| Leader Marketing | Mã giới thiệu; soạn chiến dịch ưu đãi (`CAMPS`), chờ duyệt | Tên, số điện thoại học viên |
+| Leader Marketing | Xem mã giới thiệu, đo lường quảng cáo; soạn chiến dịch ưu đãi (`CAMPS`), chờ duyệt | Tạo, sửa mã giới thiệu (mã mở gói miễn phí); tên, số điện thoại học viên |
 | Marketing | Xem mã giới thiệu, số lượt dùng | Sửa mã, ai đã dùng |
 
+- **Giao diện:** `src/admin/nhan-vien.js` (`A.nvQt`: chức danh đang vào `vt()`, bị giới hạn trang `han()`, mở được trang `duoc(id)`, bảng `TRANG`, `GIAM`; gọi máy chủ; cây nhân sự; gửi, duyệt) và màn vẽ `next/man/quan-tri/nhan-vien.tsx` (Nhân viên, Quyền từng chức danh, Chờ duyệt). Chữ mô tả từng chức danh: `src/js/data/nhan-su.js` (`NHAN_SU`, sửa ở thẻ Sửa mô tả, chỉ là chữ). **Đổi quyền thì sửa đủ bốn chỗ:** `NV_VIEC`, `VIEC`, `TRANG`, chữ ở `nhan-su.js`; thêm mục menu mới thì xem chức danh nào cần thấy rồi thêm id vào `TRANG`.
+- **Nút trong trang dùng chung:** chức danh không làm được thì ẩn bằng `A.nvQt.han()` / `duoc(id)`, đừng để bấm rồi mới báo lỗi. Việc trang tự hỏi máy chủ ngầm (số đỏ, hàng chờ) cũng phải hỏi `duoc` trước.
+- **Đăng nhập:** nhân viên gõ số điện thoại và mật khẩu ở ô đăng nhập trang quản trị; Mentor bị đưa sang Cổng Mentor, hoặc vào thẳng cổng bằng nút Vào bằng số điện thoại. Chức danh `mentor` bắt buộc nối tên trong lịch trực (lỗi `canmt`).
+- **Yêu cầu tư vấn** chưa cho Sale, Leader tư vấn: trang này mới đọc được yêu cầu trên máy đang mở (docs/04).
 - **Chờ duyệt:** chính sách cũ vẫn chạy tới khi được duyệt. Tài trợ: duyệt xong máy chủ chạy đúng lệnh đã soạn; thứ sắp đổi mà đã khác lúc soạn thì báo soạn lại (`LECH` ở `afi-luat.gs`). Giảm giá: bản PostgreSQL xuất bản luôn (`xb: 1`), bản Google Sheet chỉ ghi dấu (`xb: 0`), người duyệt xuất bản như thường. Không ai tự duyệt bản mình soạn vì Leader không có quyền duyệt.
 - **Hồ sơ đăng ký thi** chia theo số điện thoại trong hồ sơ: số chưa có tài khoản thì Leader tư vấn, Admin, Giám đốc thấy.
 - **Nghỉ việc:** khóa chứ không xóa. Tài khoản học của người đó vẫn dùng được như học viên; lúc đó mật khẩu lại cấp ở trang Học viên.
 - **Chưa chặn dò mật khẩu nhân viên ở bản PostgreSQL** (chờ phương án chung của anh, docs/04). Bản Google Sheet: sai 10 lần thì số đó chờ 15 phút.
-- **Kiểm:** `node scripts/nhan-vien-test.js` (ca chung `scripts/nhan-vien-ca.js`), `cd next && npm run kiem-api` chạy cùng các ca đó trên PostgreSQL rồi so từng câu trả lời.
+- **Kiểm:** `node scripts/nhan-vien-ui-test.js` (từng chức danh trên trình duyệt), `node scripts/nhan-vien-test.js` (ca chung `scripts/nhan-vien-ca.js`), `cd next && npm run kiem-api` chạy cùng các ca đó trên PostgreSQL rồi so từng câu trả lời.
 
 ## Thêm việc cho luồng khác
 

@@ -28,6 +28,7 @@ export const MQ_CFG_KEYS = [
 ];
 export const mqCfgSync = () => {
   if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return; /* Cổng Mentor không gửi cài đặt (việc của quản trị) */
+  if ((A as any).nvQt && (A as any).nvQt.han()) return; /* chức danh không có quyền cài đặt: gửi là máy chủ từ chối, hiện báo lỗi vô cớ */
   const C = A.mq.cfg(),
     o: Record<string, any> = {};
   MQ_CFG_KEYS.forEach((k) => {

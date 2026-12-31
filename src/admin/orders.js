@@ -14,7 +14,7 @@
     const body = new URLSearchParams({ action: 'mentor_ord_' + act, key: key() }); Object.keys(p || {}).forEach((k) => body.set(k, String(p[k])));
     return fetch(u, { method: 'POST', body }).then((r) => r.json()).catch(() => ({ ok: false, error: 'net' }));
   };
-  const load = (force) => { if (!key() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
+  const load = (force) => { if (!key() || !A.nvQt.duoc('orders') || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
     X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); } if (U() && U().route() === 'dash') U().rerender(); }); };
   const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'bad' ? 'Máy chủ không nhận thao tác này. Bấm Tải lại rồi xem lại đơn.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
   const ST = { wait: ['er-t-amb', 'Chưa xác nhận tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };

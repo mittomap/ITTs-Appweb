@@ -9,7 +9,7 @@ var NV_VAI = { director: 'Giám đốc', admin: 'Admin', sales: 'Sale', sponsors
 function nvViec(s) { return new RegExp('^mentor_(' + s + ')$'); }
 var NV_SALE = 'tk_(ds|xem)|thi_(list|idno|set)', NV_CHO = 'nv_(gui|cho|rut)', NV_BAI = 'bai_(list|img|grade)';
 var NV_VIEC = {
-  sales: nvViec(NV_SALE), 'sales+': nvViec(NV_SALE + '|afi_(?!nhatky)\\w+|' + NV_CHO + '|nv_(sale|chia)'), 'sponsorship+': nvViec('afi_\\w+|' + NV_CHO), teacher: nvViec(NV_BAI), marketing: nvViec('tk_mads'), 'marketing+': nvViec('tk_(mads|maghi)|' + NV_CHO),
+  sales: nvViec(NV_SALE), 'sales+': nvViec(NV_SALE + '|afi_(?!nhatky)\\w+|' + NV_CHO + '|nv_(sale|chia)'), 'sponsorship+': nvViec('afi_\\w+|' + NV_CHO), teacher: nvViec(NV_BAI), marketing: nvViec('tk_mads'), 'marketing+': nvViec('tk_mads|' + NV_CHO),
   'mentor+': nvViec(NV_BAI + '|admin|pause|next|callto|remove|finish|answer|host|live|turnnote|me|issue|issuedone|team|teamset|kick')
 };
 /* Giảm giá: leader nào soạn được khóa nội dung nào */
@@ -60,7 +60,7 @@ function nvAfi(p) {
 var NV_SDT = /(?<![\dA-Za-z])(?:\+?84|0)(?:[ .\-()]*\d){9,10}(?![\dA-Za-z])/g;
 function nvChe3(x) { return '•••' + x.replace(/\D/g, '').slice(-3); }
 function nvCheSo(r, k) {
-  if (typeof r === 'string') return r && /^(phone|sdt|ph)$/.test(k || '') ? nvChe3(r) : r.replace(NV_SDT, function (x) { return nvChe3(x); });
+  if (typeof r === 'string') return /^https:\/\/([\w-]+\.)*zoom\.us\//.test(r) || /^(num|mn)$/.test(k || '') ? r /* mã phòng Zoom có mã bắt đầu 84 hoặc 0, che là hỏng link */ : r && /^(phone|sdt|ph)$/.test(k || '') ? nvChe3(r) : r.replace(NV_SDT, function (x) { return nvChe3(x); });
   if (Array.isArray(r)) return r.map(function (x) { return nvCheSo(x, k); }); if (!r || typeof r !== 'object') return r;
   var o = {}; Object.keys(r).forEach(function (n) { o[n] = nvCheSo(r[n], n); }); return o;
 }
@@ -157,6 +157,7 @@ function nvRoute(p) {
   if (act !== 'luu') return tkErr('action');
   var ten = ordTkStr(p.ten, 80), vt = NV_VAI.hasOwnProperty(p.vt) ? p.vt : '', ld = vt === 'sponsorship' || (p.ld === '1' && /^(sales|mentor|marketing)$/.test(vt)) ? 1 : 0, ql = vt === 'sponsorship' ? '' : String(p.ql || ''), phone = tkPhone(p.phone), mt = /^(mentor|teacher)$/.test(vt) ? ordTkStr(p.mt, 24) : '', L = nvDs();
   if (!ten || !vt || !nvNgay(p.ngay) || (!p.id && !phone)) return tkErr('bad'); if (nvCanLon(vt, ld) && !lon) return tkErr('chu');
+  if (vt === 'mentor' && !ld && !mt) return tkErr('canmt'); /* Mentor chỉ vào được Cổng Mentor, chưa nối thì không vào được đâu */
   if (ql) { var Q = L.filter(function (x) { return x.id === ql; })[0]; if (!Q || !Q.on || Q.id === p.id || !nvQuan(Q, vt, ld)) return tkErr('ql'); }
   if (mt) { if (!mqTeam().some(function (m) { return m.id === mt; })) return tkErr('mt'); if (L.some(function (x) { return x.mt === mt && x.id !== p.id; })) return tkErr('mttrung'); }
   if (p.id) {

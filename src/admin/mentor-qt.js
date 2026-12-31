@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 86f58dce107797ef */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu d6a0be00c3c413d0 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -439,6 +439,7 @@
   ];
   var mqCfgSync = () => {
     if (PORTAL || !A.mq || !A.mq.api() || !localStorage.getItem(A.mq.AKEY)) return;
+    if (A.nvQt && A.nvQt.han()) return;
     const C = A.mq.cfg(), o2 = {};
     MQ_CFG_KEYS.forEach((k) => {
       if (C[k] != null) o2[k] = C[k];
@@ -710,7 +711,7 @@
         if (cu === S.MEERR && K.root.querySelector("#mp-code")) return;
       }
       const was = document.querySelector(".mp-login, .mp-boot");
-      K.render();
+      veGiu();
       if (was && S.ME && A.tourCheck) setTimeout(A.tourCheck, 200);
     });
   };
@@ -749,8 +750,31 @@
     return L && L.mine;
   });
   var mpTok = () => mpDemo() ? String(S.TEAMDEMO.tok || "") : String((A.mq.net() || {}).tok || "");
+  var veGiu = () => {
+    const O2 = ["mp-sdt", "mp-code"].map((id) => [id, (K.root.querySelector("#" + id) || {}).value || ""]), o2 = document.activeElement && document.activeElement.id;
+    K.render();
+    O2.forEach(([id, v]) => {
+      const i = K.root.querySelector("#" + id);
+      if (i && v) i.value = v;
+      if (i && id === o2) i.focus();
+    });
+  };
   var mpTokGo = () => {
-    const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim();
+    const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim(), NV = A.nvQt;
+    if (NV.mpSdt) {
+      const u = K.root.querySelector("#mp-sdt"), sdt = String((u || {}).value || "");
+      const xong = (loi2) => {
+        S.MEERR = loi2;
+        if (!loi2) mpLoad(true);
+        K.render();
+        const i = K.root.querySelector("#mp-sdt");
+        if (loi2 && i) i.value = sdt;
+      };
+      return A.busyBtn(
+        NV.vao(sdt, v).then(xong, () => xong("Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.")),
+        K.root.querySelector(".mp-go")
+      );
+    }
     if (v.length < 8) {
       S.MEERR = A.mq.tx("mpTokShort");
       K.render();
@@ -775,7 +799,7 @@
       N2.pinging = false;
       if (typeof N2.tok !== "string") N2.tok = "";
       if (first && !S.ME) {
-        if (document.querySelector(".mp-login, .mp-boot")) K.render();
+        if (document.querySelector(".mp-login, .mp-boot")) veGiu();
       }
     });
   };
@@ -821,9 +845,9 @@
       const s = A.mq.srv() + (S.ME ? 1 : 0);
       if (s !== S.mpSrvSeen) {
         S.mpSrvSeen = s;
-        if (!(document.activeElement && document.activeElement.id === "mp-code")) {
+        if (!(document.activeElement && /^mp-(code|sdt)$/.test(document.activeElement.id))) {
           mpLoad();
-          K.render();
+          veGiu();
         }
       }
       if (S.ME && K.route === "mhome" && !document.querySelector(".dlg-back")) {
@@ -1713,6 +1737,15 @@
       b.disabled = true;
       b.dataset.tat = "1";
       A.mq.devNoti().then(() => K.rerender());
+      return;
+    }
+    if (a === "mpsdt") {
+      const NV = A.nvQt;
+      NV.mpSdt = !NV.mpSdt;
+      S.MEERR = "";
+      K.render();
+      const i = K.root.querySelector(NV.mpSdt ? "#mp-sdt" : "#mp-code");
+      if (i) i.focus();
       return;
     }
     if (a === "mptokfill") {

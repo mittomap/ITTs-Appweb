@@ -21,7 +21,7 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 
 Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và theo tháng đều chỉ dùng khi đang có app, anh chốt 30/12/2026; `A.mq.right().cho` = còn gói Mentor mà app hết hạn; Mentor 1-1, Giáo viên 1-1 không cần app và không đi qua hàng chờ; `A.MENTOR` hiện trống, gói chấm 10 bài bỏ 29/12/2026) thuộc `luong/ban-khoa.md`.
 
-**Quyền theo phòng (31/12/2026).** Ở cả hai máy chủ, vé chủ trì phòng Zoom, mời người, xong lượt, cho phòng tạm nghỉ chỉ nhận từ Mentor đang trực đúng phòng đó hoặc quản trị: hàm `phongToi` trong `mentor.gs`, `mentor.ts`. Đang trực là ca còn nhịp trong 3 phút, đúng người và đúng máy (`mine`). Thêm việc mới theo phòng thì gọi hàm này. Kiểm: ca cuối của `scripts/quyen-mentor-ca.js`.
+**Quyền theo phòng (31/12/2026).** Ở cả hai máy chủ, vé chủ trì phòng Zoom, mời người, xong lượt, cho phòng tạm nghỉ chỉ nhận từ Mentor đang trực đúng phòng đó hoặc quản trị: hàm `phongToi` trong `mentor.gs`, `mentor.ts`. Đang trực là ca còn nhịp trong 3 phút, đúng người và đúng máy (`mine`). Quản trị mở cùng máy với Mentor thì nhịp của quản trị không đổi người trực. Thêm việc mới theo phòng thì gọi hàm này. Kiểm: ca cuối của `scripts/quyen-mentor-ca.js`.
 
 **Máy chủ kiểm gói Mentor (30/12/2026).** Chỉ kiểm sau khi admin xuất bản Đang bán thật (cài đặt hàng chờ có `ban: 1`); trước đó đội ngũ thử bằng tài khoản mẫu như cũ. Đã bật thì bản admin khác không tự tắt được, chỉ tắt bằng chính công tắc đó. Xếp hàng, hỏi, hỏi tiếp, lấy vé, vào phòng đều phải có tài khoản đăng nhập và gói còn hạn. Máy chủ tự ghi ngày đã dùng, mỗi ngày trừ một lần. Hạn gói app chỉ app kiểm.
 

@@ -34,6 +34,7 @@ export function nav() {
         const ch = [
           'orders',
           'hocvien',
+          'choduyet',
           'moban',
           'doluong',
           'baitap',
@@ -60,7 +61,7 @@ export function nav() {
           <Fragment key={iK}>
             <a href={Qt.secHref(s.id === 'mentorq' && A.cuaQt.an(s.id) ? 'MENTOR_ROOM' : s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
-              <span>{s.name}</span>
+              <span>{s.menu || s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
               {nr ? (
                 <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none" title={mn ? mn.t : Qt.TODO_N[s.id] || ''}>
@@ -89,6 +90,7 @@ export function nav() {
         );
       }),
     );
+    if (!g.items.some(Qt.shown)) return null; /* chức danh này không có mục nào trong nhóm */
     if (doc)
       return (
         <div key={gi} className="qtr-g qtr-g0">
@@ -142,7 +144,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
   return (
     <>
       <aside className="qtr-side" id="qtr-side" data-tour-at="nav">
-        <a className="qtr-brand" href={Qt.secHref('dash')}>
+        <a className="qtr-brand" href={Qt.secHref(A.nvQt.dau() || 'dash')}>
           <img src="assets/logo.png" alt="The Tutors, về Tổng quan" width={320} height={164} />
         </a>
         <nav aria-label="Mục quản trị">{nav()}</nav>
@@ -176,7 +178,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
               aria-label="Tìm học viên, đơn, trang, nội dung"
             />
           </label>
-          {Qt.APP_URL ? null : (
+          {Qt.APP_URL || A.nvQt.han() ? null : (
             <label className="flex items-center gap-2 text-[13.5px] font-semibold text-ink2 ml-auto cursor-pointer whitespace-nowrap [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--red)]" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp">
               <O type="checkbox" data-a="preview" checked={!!(localStorage.getItem(Qt.PK) !== '0')} />
               <span className="max-640:hidden">Xem trước bản nháp</span>
@@ -208,7 +210,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
           <div className="qtr-save" data-tour-at="savebar" role="region" aria-label="Thay đổi chưa lưu">
             <span>
               <b>{dk.length}</b>
-              {chuoi` mục có thay đổi chưa lưu: ${dk.map((k?: any) => Qt.KEY_NAME[k] || k).join(', ')}`}
+              {chuoi` mục có thay đổi chưa ${A.nvQt.han() ? 'gửi duyệt' : 'lưu'}: ${dk.map((k?: any) => Qt.KEY_NAME[k] || k).join(', ')}`}
             </span>
             <div>
               <button className="qtr-btn ghost" data-a="revert">
@@ -216,7 +218,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
                 {' Hoàn tác'}
               </button>
               <button className="qtr-btn pri" data-a="save">
-                Lưu thay đổi
+                {A.nvQt.han() ? 'Gửi duyệt' : 'Lưu thay đổi'}
               </button>
             </div>
           </div>
@@ -241,11 +243,13 @@ export function admLogin() {
         <p className="qtr-mute">
           {b2 && C.doi()
             ? 'Mật khẩu máy chủ vừa đổi. Bạn nhập mật khẩu mới, nội dung đang soạn vẫn còn.'
-            : 'Đăng nhập bằng mật khẩu máy chủ một lần. Máy này nhớ, vào trong mọi mục mở thẳng.'}
+            : b2
+              ? 'Nhập một lần, máy này nhớ. Vào trong mọi mục mở thẳng.'
+              : 'Nhân viên dùng số điện thoại và mật khẩu của mình. Quản lý dùng tài khoản admin và mật khẩu máy chủ.'}
         </p>
         <label className="qtr-f" hidden={b2}>
-          <span>Tài khoản</span>
-          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value="admin" />
+          <span>Tài khoản hoặc số điện thoại</span>
+          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value={b2 ? 'admin' : ''} />
         </label>
         <label className="qtr-f">
           <span>{b2 ? 'Mật khẩu máy chủ' : 'Mật khẩu'}</span>

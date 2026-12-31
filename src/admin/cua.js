@@ -3,10 +3,11 @@
    - đủ: máy đang nhớ mật khẩu máy chủ, mọi mục mở thẳng. Máy chủ vẫn kiểm mật khẩu ở từng lượt gọi.
    - ở cửa (A.cuaQt.dung): chưa có mật khẩu, hoặc máy chủ vừa từ chối mật khẩu đang nhớ. Admin.js vẽ màn đăng nhập thay cho trang, phần đang sửa vẫn còn.
    - chỉ soạn nội dung (A.cuaQt.thieu): vào bằng mật khẩu dùng chung rồi chọn "Chỉ soạn nội dung". Các mục có dữ liệu học viên (KHOA) không nằm trên menu; mở bằng link thì về cửa.
+   Nhân viên (nhan-vien.js) vào bằng số điện thoại: khóa phiên nv1... nằm đúng chỗ mật khẩu máy chủ nên tính là đủ; menu thì theo chức danh.
    Trang mới cần dữ liệu học viên: thêm mã trang vào KHOA là xong. Bỏ hẳn lối mật khẩu dùng chung: LOI_CHUNG = false ở src/js/auth.js. */
 (function (A) {
   const SOAN = 'itts-ad-soan', DOI = 'itts-ad-doi', PORTAL = !!window.ITTS_PORTAL, EMBED = /[?&]embed=1\b/.test(location.search);
-  const KHOA = ['hocvien', 'orders', 'baitap', 'examregs', 'mtiss', 'mentorq', 'mteam', 'taitro', 'ttnguoi', 'ttdot', 'ttma', 'magt', 'ttcai'];
+  const KHOA = ['hocvien', 'nhanvien', 'choduyet', 'orders', 'baitap', 'examregs', 'mtiss', 'mentorq', 'mteam', 'taitro', 'ttnguoi', 'ttdot', 'ttma', 'magt', 'ttcai'];
   const K = () => (A.mq && A.mq.AKEY) || 'itts-mq-key', key = () => localStorage.getItem(K()) || '', api = () => (A.afi && A.afi.api ? A.afi.api() : '');
   /* Máy chạy bài kiểm, máy chụp ảnh: coi như đã chọn Chỉ soạn nội dung; bài kiểm chính cái cửa thì đặt sessionStorage 'itts-ad-cua' */
   const may = () => !!navigator.webdriver && sessionStorage.getItem('itts-ad-cua') !== '1';
@@ -31,6 +32,6 @@
   /* Máy chủ từ chối đúng mật khẩu máy đang nhớ (trung tâm vừa đổi mật khẩu): quên nó, đưa về cửa. Nghe ở một chỗ này nên mọi mục, kể cả mục thêm sau, đều theo */
   const keyOf = (b) => { try { return b instanceof URLSearchParams ? b.get('key') : typeof b === 'string' && b[0] === '{' ? JSON.parse(b).key : ''; } catch (e) { return ''; } };
   window.fetch = (u, o) => { const p = f0(u, o), k = u === api() && o && o.body && key() ? keyOf(o.body) : '';
-    if (k && k === key()) p.then((r) => r.clone().text()).then((t) => { if (t.length > 300) return; const j = JSON.parse(t); if (j && j.ok === false && j.error === 'key' && k === key()) { localStorage.removeItem(K()); localStorage.removeItem(SOAN); sessionStorage.setItem(DOI, '1'); setTimeout(() => { if (A.cuaVe) A.cuaVe(); }, 0); } }).catch(() => { /* không phải JSON, mất mạng: chỗ gọi tự báo */ });
+    if (k && k === key()) p.then((r) => r.clone().text()).then((t) => { if (t.length > 300) return; const j = JSON.parse(t); if (j && j.ok === false && j.error === 'key' && k === key()) { if (/^nv1\./.test(k) && A.nvQt) { A.nvQt.ra(); A.auth.logout(); return; } /* nhân viên bị khóa, đổi mật khẩu: về màn đăng nhập bằng số điện thoại */ localStorage.removeItem(K()); localStorage.removeItem(SOAN); sessionStorage.setItem(DOI, '1'); setTimeout(() => { if (A.cuaVe) A.cuaVe(); }, 0); } }).catch(() => { /* không phải JSON, mất mạng: chỗ gọi tự báo */ });
     return p; };
 })(window.App = window.App || {});

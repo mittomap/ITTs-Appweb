@@ -16,7 +16,7 @@ const MOI = /đăng nhập lại|đăng xuất rồi|mật khẩu dùng chung|c�
   const quet = async (p, ten, khoa) => { const ids = await p.evaluate(() => Object.keys(App.qtr.SEC).filter((x) => !/^#\/soan/.test(App.qtr.SEC[x].href || ''))); const xau = [], cua = [];
     for (const id of ids) { await p.evaluate((x) => { App.loc.hash = App.qtr.secHref(x); }, id); await p.waitForTimeout(170); const r = await p.evaluate(() => ({ cua: !!document.querySelector('.mp-login'), pw: !!document.querySelector('#qtr-content input[type=password]'), t: document.getElementById('admin').innerText })); if (r.cua) cua.push(id); else if (r.pw || MOI.test(r.t)) xau.push(id + ': ' + ((r.t.match(MOI) || [''])[0] || 'ô mật khẩu')); }
     ok(ids.length > 50 && !xau.length, `${ten}: ${ids.length} trang, không trang nào mời đăng nhập`, xau); ok(khoa ? cua.length === khoa.length && cua.every((x) => khoa.includes(x)) : !cua.length, `${ten}: ` + (khoa ? 'chỉ mục có dữ liệu học viên về màn đăng nhập' : 'không trang nào đưa ra màn đăng nhập'), cua); };
-  const KH = ['hocvien', 'orders', 'baitap', 'examregs', 'mtiss', 'mentorq', 'mteam', 'taitro', 'ttnguoi', 'ttdot', 'ttma', 'magt', 'ttcai'];
+  const KH = ['hocvien', 'nhanvien', 'choduyet', 'orders', 'baitap', 'examregs', 'mtiss', 'mentorq', 'mteam', 'taitro', 'ttnguoi', 'ttdot', 'ttma', 'magt', 'ttcai'];
   await Promise.all([
     (async () => { /* 1. Mật khẩu máy chủ: hỏi một lần, đi hết mọi trang, đóng mở lại vẫn vào thẳng */
       const p = await mo({ at: 'don-chuyen-khoan' }); await anh(p, '1-cua-mt'); await go(p, 'sai-mat-khau-1', 'admin'); await p.waitForSelector('.mq-err'); ok(!(await nho(p)) && await p.$('.mp-login'), 'mật khẩu sai: không vào, không lưu');
