@@ -1,7 +1,7 @@
 /* Đo lường: Meta Pixel, Google Tag Manager, thanh đồng ý cookie (docs/luong/nen-chung.md mục "Đo lường quảng cáo"). Mã và công tắc: A.RULES.doLuong, sửa ở admin › Cài đặt › Đo lường quảng cáo.
    Luật:
    - Pixel chỉ tải khi người xem bấm Đồng ý. Tag Manager tải ở chế độ từ chối (Consent Mode) tới khi bấm Đồng ý, như web giới thiệu.
-   - Tag Manager chỉ chạy ở app.thetutors.edu.vn; bản GitHub Pages là bản thử nên không lẫn vào số liệu thật. Máy lập trình, khung xem trước, trang quản trị, Cổng Mentor, tài khoản quản trị: không tải gì.
+   - Tag Manager chỉ chạy ở app.thetutors.edu.vn, bản GitHub Pages không có. Pixel thì chạy ở cả hai bản (anh dặn 31/12/2026): trong Facebook, lọc theo tên miền để bỏ lượt của đội ngũ. Máy lập trình, khung xem trước, trang quản trị, Cổng Mentor, tài khoản quản trị: không tải gì.
    - Link có vé tài trợ (?ve=) hay mã thành viên (/<trường>/<mã>) KHÔNG BAO GIỜ được có mặt trong một trang đã tải Pixel, Tag Manager, vì hai thứ đó tự đọc thanh địa chỉ:
      mở thẳng link đó thì trang ấy không tải (cam); đang ở trang đã tải mà bấm sang link đó thì A.loc.chan (duong-dan.js) cho tải lại cả trang.
    - Không gửi tên, số điện thoại, email, bài làm. Số điện thoại chỉ đi qua máy chủ, đã băm, khi người học tự tích ô (next/lib/may-chu/meta.ts). */
@@ -26,7 +26,7 @@
   A.loc.chan = (u) => { if (sach(u)) return false; if (daTai) return true; cam = true; return false; };
 
   /* ---------- Lựa chọn cookie: 'y', 'n', '' chưa chọn. Cookie chung tên miền để web giới thiệu và app chỉ hỏi một lần */
-  const doc = () => { let v = ''; try { v = localStorage.getItem('itts-ck') || ''; } catch (e) { /* bỏ qua */ } return v || (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; };
+  const doc = () => { let v = (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; if (!v) try { v = localStorage.getItem('itts-ck') || ''; } catch (e) { /* bỏ qua */ } return v; }; /* cookie trước: đổi ý ở web thì app theo, và ngược lại */
   let CK = doc();
   const ghi = (v) => { CK = v; try { localStorage.setItem('itts-ck', v); } catch (e) { /* chỉ áp cho lần xem này */ } document.cookie = 'itts-ck=' + v + ';path=/;max-age=15552000;SameSite=Lax' + (/(^|\.)thetutors\.edu\.vn$/.test(L.hostname) ? ';domain=.thetutors.edu.vn;Secure' : ''); };
 
@@ -39,10 +39,14 @@
   const fbc = () => { const c = new URLSearchParams(A.loc.vao || '').get('fbclid'); if (c && /^[\w-]{10,400}$/.test(c) && !/(?:^|; )_fbc=/.test(document.cookie)) document.cookie = `_fbc=fb.1.${Date.now()}.${c};path=/;max-age=7776000;SameSite=Lax` + (/(^|\.)thetutors\.edu\.vn$/.test(L.hostname) ? ';domain=.thetutors.edu.vn' : ''); };
   const taiPx = () => { const id = px(); if (!id || cam || CK !== 'y' || window.fbq) return; daTai = true; fbc();
     const n = window.fbq = function () { if (n.callMethod) n.callMethod.apply(n, arguments); else n.queue.push(arguments); }; window._fbq = window._fbq || n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    n.disablePushState = true; /* app tự báo lượt xem trang */ nap('https://connect.facebook.net/en_US/fbevents.js');
+    n.disablePushState = true; n.allowDuplicatePageViews = true; /* app tự báo lượt xem trang; thiếu cờ sau thì Facebook lặng lẽ bỏ mọi PageView từ trang thứ hai */ nap('https://connect.facebook.net/en_US/fbevents.js');
     n('set', 'autoConfig', false, id); /* không tự gửi chữ trên nút, nội dung trang, ô đã điền */ n('init', id); xem = ''; };
   /* Mỗi trang một lượt xem; đổi phần trong bài, đổi tham số không tính */
-  const luot = () => { if (!window.fbq || cam || CK !== 'y') return; const p = A.loc.hash.split('?')[0]; if (p === xem) return; xem = p; window.fbq('track', 'PageView'); };
+  const luot = () => { const p = A.loc.hash.split('?')[0]; luotGa(p); if (!window.fbq || cam || CK !== 'y') return; if (p === xem) return; xem = p; window.fbq('track', 'PageView'); };
+  /* Google Analytics tự đếm trang đầu, còn đổi trang trong app thì nó không thấy (duong-dan.js đổi địa chỉ không qua history mà nó theo dõi): báo tay, đợi tên trang đổi xong */
+  let xemGa = null, cho = null;
+  const guiGa = () => { if (!cho) return; clearTimeout(cho.t); if (!cam) g('event', 'page_view', { page_location: cho.u, page_title: document.title }); cho = null; };
+  const luotGa = (p) => { if (!window.ITTS_GTM || p === xemGa) return; guiGa(); if (cam) return; const dau = xemGa == null; xemGa = p; if (!dau) cho = { u: L.href, t: setTimeout(guiGa, 400) }; };
 
   /* ---------- Sự kiện: trình duyệt và máy chủ gửi cùng mã id để Meta gộp làm một. Máy chủ: next/app/api/do-luong */
   const may = () => dungNoi() && !!px() && !!window.ITTS_NEXT;
@@ -52,8 +56,8 @@
   const qc = () => { if (!hoiSdt()) return false; const q = A.store && A.store.get().qc; return !!(q && q.y); };
   const bao = (ev, ten) => { if (!dungNoi() || !px() || cam || !(CK === 'y' || qc())) return; const id = ma();
     if (window.fbq && CK === 'y') window.fbq('track', ev, ten ? { content_name: ten } : {}, { eventID: id });
-    if (!may()) return; const y = CK === 'y', sdt = qc() && A.auth && !A.auth.guest ? String((A.store.get().profile || {}).phone || '').replace(/\D/g, '') : '';
-    try { fetch(A.loc.root + 'api/do-luong', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev, id, px: px(), url: L.origin + L.pathname, ck: y ? 1 : 0, fbp: y ? cookie('_fbp') : '', fbc: y ? cookie('_fbc') : '', ten: ten || '', sdt }) }).catch(() => {}); } catch (e) { /* bỏ qua */ } };
+    if (!may()) return; const y = CK === 'y', tk = qc() && A.auth && !A.auth.guest && A.tk && A.tk.kem ? A.tk.kem() : null; if (!y && !(tk && tk.pk)) return; /* số điện thoại: máy chủ đối chiếu tài khoản rồi mới băm */
+    try { fetch(A.loc.root + 'api/do-luong', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev, id, px: px(), url: L.origin + L.pathname, ck: y ? 1 : 0, fbp: y ? cookie('_fbp') : '', fbc: y ? cookie('_fbc') : '', ten: ten || '', ...(tk && tk.pk ? { tk } : {}) }) }).catch(() => {}); } catch (e) { /* bỏ qua */ } };
   document.addEventListener('click', (e) => { const a = e.target && e.target.closest && e.target.closest('a[href^="tel:"],a[href*="zalo.me/"]'); if (a) bao('Contact', a.getAttribute('href')[0] === 't' ? 'app_goi' : 'app_zalo'); }, true);
 
   /* ---------- Tạo tài khoản: login.js gọi truoc() ngay trước khi tạo; trang tải lại rồi mới báo, vì lúc đó mới chắc là đã tạo */

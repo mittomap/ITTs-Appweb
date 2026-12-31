@@ -19,15 +19,16 @@ const maFb = (v: unknown) => (/^fb\.\d\.\d{6,16}\.[\w.-]{4,500}$/.test(String(v 
 /* Facebook băm số có mã nước, không dấu + */
 export const bamSo = (p: unknown) => (/^0\d{9}$/.test(String(p || '')) ? sha('84' + String(p).slice(1)) : '');
 
-/* ck: đã đồng ý cookie (mới gửi mã trình duyệt, IP). sdt: chỉ có khi người học tích ô đồng ý, gửi dạng băm. Không đồng ý gì thì không có sự kiện */
-export function suKien(b: Record<string, unknown>, m: { host: string; ip: string; ua: string }) {
+/* ck: đã đồng ý cookie (mới gửi mã trình duyệt, IP). sdt: số đăng nhập ĐÃ đối chiếu mật khẩu (route.ts), chỉ có khi người học tích ô đồng ý, gửi dạng băm. Không bao giờ lấy số từ thân yêu cầu.
+   Chỉ tích ô số điện thoại, không đồng ý cookie: Facebook đòi sự kiện 'website' phải kèm thông tin trình duyệt, nên gửi dạng 'system_generated', không kèm link trang. Không đồng ý gì thì không có sự kiện */
+export function suKien(b: Record<string, unknown>, m: { host: string; ip: string; ua: string; sdt?: string }) {
   if (!SK.includes(String(b.ev)) || !/^[\w-]{8,64}$/.test(String(b.id || ''))) return null;
-  const u: Record<string, unknown> = {}, ck = b.ck === 1, ph = bamSo(b.sdt);
+  const u: Record<string, unknown> = {}, ck = b.ck === 1, ph = bamSo(m.sdt);
   if (ck) { if (m.ip) u.client_ip_address = m.ip; if (m.ua) u.client_user_agent = m.ua.slice(0, 500); if (maFb(b.fbp)) u.fbp = b.fbp; if (maFb(b.fbc)) u.fbc = b.fbc; }
   if (ph) u.ph = [ph];
   if (!Object.keys(u).length) return null;
   const ten = /^[a-z_]{3,40}$/.test(String(b.ten || '')) ? String(b.ten) : '';
-  return { event_name: String(b.ev), event_time: Math.floor(Date.now() / 1000), event_id: String(b.id), action_source: 'website', event_source_url: linkSach(b.url, m.host), user_data: u, ...(ten ? { custom_data: { content_name: ten } } : {}) };
+  return { event_name: String(b.ev), event_time: Math.floor(Date.now() / 1000), event_id: String(b.id), ...(ck ? { action_source: 'website', event_source_url: linkSach(b.url, m.host) } : { action_source: 'system_generated' }), user_data: u, ...(ten ? { custom_data: { content_name: ten } } : {}) };
 }
 export const bat = (px: unknown) => !!process.env.META_CAPI_ACCESS_TOKEN && /^\d{5,20}$/.test(process.env.META_DATASET_ID || '') && String(px) === process.env.META_DATASET_ID;
 export async function gui(e: NonNullable<ReturnType<typeof suKien>>, goi: typeof fetch = fetch) {

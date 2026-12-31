@@ -11,7 +11,7 @@
   const luu = (k, v, viec) => { const R = (U().W.RULES = U().W.RULES || {}); R.doLuong = Object.assign(lay(), { [k]: v });
     if (U().saveKeys(['RULES']) < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } U().log(viec); A.toast('Đã lưu. Bạn nhớ xuất bản nhé.', 'ok'); };
   document.addEventListener('change', (e) => { const t = e.target, k = t.dataset && t.dataset.dl; if (!k) return;
-    if (t.type === 'checkbox') { luu(k, t.checked, (t.checked ? 'Bật ' : 'Tắt ') + (k === 'pixelOn' ? 'Meta Pixel' : 'Tag Manager')); return U().rerender(); }
+    if (t.type === 'checkbox') { luu(k, t.checked, (t.checked ? 'Bật ' : 'Tắt ') + ({ pixelOn: 'Meta Pixel', gtmOn: 'Tag Manager', sdtOn: 'ô hỏi gửi số điện thoại cho Facebook' }[k])); return U().rerender(); }
     let v = t.value.trim(); if (/Verify$/.test(k)) { const m = v.match(/content=["']([^"']+)["']/i); if (m) v = m[1].trim(); } if (k === 'gtm') v = v.toUpperCase();
     if (v && !MAU[k].test(v)) { loi[k] = SAI[k]; go[k] = t.value; return U().rerender(); }
     delete loi[k]; delete go[k]; if (v !== lay()[k]) luu(k, v, 'Sửa ' + { pixel: 'mã Meta Pixel', gtm: 'mã Tag Manager', fbVerify: 'mã xác minh Facebook', ggVerify: 'mã Search Console' }[k]); U().rerender(); });
