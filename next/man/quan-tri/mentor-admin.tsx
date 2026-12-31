@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { lyDoLai, nutLai, qtrBusy } from './chung';
+import { qtrBusy } from './chung';
 import { mqTurns } from './mentor-phong';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, noi, O, Qt, rong } from './nen';
@@ -115,9 +115,7 @@ export function mentorTeam() {
             <b>{A.mq.api() && A.mq.srv() === 'ok' ? 'Máy chủ chưa xác nhận đăng nhập:' : 'Bản demo:'}</b>{' '}
             {A.mq.api() && A.mq.srv() === 'ok' ? (
               <>
-                {'đăng nhập lại ở thẻ '}
-                <a href={Qt.secHref('mentorq')}>Đang trực</a>
-                {' để lưu danh sách Mentor lên máy chủ.'}
+                trang tự thử lại, chưa xác nhận thì danh sách chỉ lưu trên máy này.
               </>
             ) : (
               <>chưa nối máy chủ nên danh sách chỉ lưu trên máy này để thử. Mã tạo ở bản demo không đăng nhập được Cổng Mentor thật.</>
@@ -261,7 +259,7 @@ export function mqServer() {
     N.net === false ? (
       <span className="tag er-t-red">Không kết nối được máy chủ</span>
     ) : N.err === 'key' ? (
-      <span className="tag er-t-red">Cần đăng nhập lại</span>
+      <span className="tag er-t-red">Mật khẩu máy chủ vừa đổi</span>
     ) : N.at ? (
       <>
         <span className="tag er-t-grn">Đã nối máy chủ</span> <span className="qtr-mute">{chuoi`cập nhật ${A.mq.hm(N.at)}`}</span>
@@ -285,16 +283,15 @@ export function mqServer() {
             <span className="tag er-t-grn">Zoom sẵn sàng</span>
           </>
         ) : null}
-        <span className="qtr-mute ml-auto text-[12.5px]">Đăng nhập, kết nối</span>
+        <span className="qtr-mute ml-auto text-[12.5px]">Kết nối</span>
       </summary>
       <div className="qtr-ra" style={css('justify-content:flex-start;flex-wrap:wrap')}>
-        {!key || N.err === 'key' ? nutLai() : null}
         <button className="qtr-btn ghost" data-a="mqping">
           Kiểm tra máy chủ
         </button>
       </div>
       <p className="qtr-mute">
-        {!key || N.err === 'key' ? lyDoLai(N.err === 'key') + ' ' : ''}Máy chủ nhận lần đăng nhập bằng mật khẩu máy chủ thì trang này xem được các phòng, mời Mentor ra và khóa, lưu
+        Trang này xem được các phòng, mời Mentor ra và khóa, lưu
         tài khoản Mentor, cộng bù. Cài đặt khung giờ, phòng, thời lượng lượt tự gửi lên máy chủ khi mở trang này.
       </p>
     </details>
@@ -307,7 +304,7 @@ export function mqZoomCard() {
     return (
       <section className="qtr-card" data-tour-at="mq-zoom">
         <h2 className="m-0">Phòng và tài khoản Zoom</h2>
-        <p className="qtr-mute mt-1.5">Đăng nhập lại ở ô phía trên để xem và đổi phòng, đổi tài khoản Zoom.</p>
+        <p className="qtr-mute mt-1.5">Nối máy chủ ở ô phía trên thì xem và đổi được phòng, tài khoản Zoom.</p>
       </section>
     );
   Qt.zoomTai();

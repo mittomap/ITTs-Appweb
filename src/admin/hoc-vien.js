@@ -14,13 +14,13 @@
   const redraw = () => { if (on()) U().rerender(); };
   const send = (act, p) => { const u = api(); if (!u) return Promise.resolve({ ok: false, error: 'noapi' });
     return fetch(u, { method: 'POST', body: new URLSearchParams(Object.assign({ action: 'mentor_tk_' + act, key: key() }, p)) }).then((r) => r.json()).then((r) => (r && typeof r === 'object' ? r : { ok: false, error: 'net' })).catch(() => ({ ok: false, error: 'net' })); };
-  const errText = (e) => (e === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : e === 'quyen' ? 'Học viên này do người khác phụ trách, hoặc chức danh của bạn không làm được việc này.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).' : e === 'action' ? 'Máy chủ chưa cập nhật phần này, bạn thử lại sau ít phút.' : e === 'nhan' ? 'App của học viên đã nhận rồi nên không rút lại được. Bạn dùng Thu hồi nhé.' : e === 'none' ? 'Chưa có tài khoản nào với số này.' : e === 'bad' ? 'Máy chủ không nhận. Bạn xem lại số đã nhập rồi thử lại.' : 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại.');
+  const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : e === 'quyen' ? 'Học viên này do người khác phụ trách, hoặc chức danh của bạn không làm được việc này.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).' : e === 'action' ? 'Máy chủ chưa cập nhật phần này, bạn thử lại sau ít phút.' : e === 'nhan' ? 'App của học viên đã nhận rồi nên không rút lại được. Bạn dùng Thu hồi nhé.' : e === 'none' ? 'Chưa có tài khoản nào với số này.' : e === 'bad' ? 'Máy chủ không nhận. Bạn xem lại số đã nhập rồi thử lại.' : 'Chưa kết nối được máy chủ. Bạn kiểm tra mạng rồi thử lại.');
   const LOC = [['tat', 'Tất cả'], ['co', 'Đang có gói'], ['het', 'Đã hết hạn'], ['chua', 'Chưa có gói'], ['cu', 'Chưa rõ hạn'], ['khoa', 'Đang tạm khóa']];
 
   /* ---------- Danh sách ---------- */
   let lan = 0;
   const tai = (them) => { if (!key()) return Promise.resolve(); const n = ++lan; X.busy = true; X.err = '';
-    return send('ds', { q: X.q.trim(), loc: X.loc, tu: them && X.ds ? X.ds.length : 0 }).then((r) => { if (n !== lan) return; /* đã gõ tiếp: bỏ câu trả lời cũ */ X.busy = false; X.at = Date.now(); if (r.ok) { X.ds = them && X.ds ? X.ds.concat(r.ds) : r.ds; X.dem = r.dem; X.tong = r.tong; } else X.err = r.error || 'net'; redraw(); }); };
+    return send('ds', { q: X.q.trim(), loc: X.loc, tu: them && X.ds ? X.ds.length : 0 }).then((r) => { if (n !== lan) return; /* đã gõ tiếp: bỏ câu trả lời cũ */ X.busy = false; X.at = Date.now(); if (r.ok && r.ds && r.dem) { X.ds = them && X.ds ? X.ds.concat(r.ds) : r.ds; X.dem = r.dem; X.tong = r.tong; } else X.err = r.error || 'net'; redraw(); }); };
   const moDs = () => { if (key() && !X.busy && X.err !== 'key' && (!X.ds ? !X.err : Date.now() - X.at > 60000)) tai(); };
 
   /* ---------- Một học viên ---------- */

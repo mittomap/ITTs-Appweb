@@ -11,7 +11,7 @@
   const TRANG = { taitro: 'tai-tro', ttnguoi: 'tai-tro-nguoi', ttdot: 'tai-tro-dot', ttma: 'tai-tro-ma', ttcai: 'tai-tro-cai-dat' }, at = () => { const p = String(U() ? U().route() : '').split('/'); try { return [TRANG[p[0]] || '', decodeURIComponent(p[1] || '')]; } catch (e) { return [TRANG[p[0]] || '', '']; } };
   const on = () => !!U() && /^(taitro|ttnguoi|ttdot|ttma|ttcai)(\/|$)/.test(U().route()), draw = () => { if (on()) U().rerender(); }, go = (h) => { X.f = null; if (A.loc.hash === '#/' + h) draw(); else A.loc.hash = '#/' + h; };
   const by = (k, id) => (X.d[k] || []).find((x) => x.id === id) || {}, live = (a) => a.from <= now() && (!a.to || a.to > now());
-  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Bạn đang vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi. Bạn đăng xuất rồi đăng nhập lại bằng mật khẩu máy chủ.' : r.error === 'quyen' ? 'Chức danh của bạn không làm được việc này. Bạn nhờ Admin nhé.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
+  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : r.error === 'quyen' ? 'Chức danh của bạn không làm được việc này. Bạn nhờ Admin nhé.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
   const key = () => localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '';
 
   /* ---------- Máy chủ ---------- */
@@ -257,7 +257,7 @@
   /* ---------- Gắn vào trang quản trị ---------- */
   /* Đổi trang trong mục: bỏ form đang mở. Mỗi địa chỉ một tên thẻ ở SECTIONS (admin.js) */
   let cu = ''; const trang = () => { const h = at().join('/'); if (h !== cu) { if (cu) T.leave(); cu = h; }
-    if (!key() || X.sai && !X.d) return head('Quản lý tài trợ') + '<section class="qtr-card"><p>Phần này cần mật khẩu máy chủ. Bạn đang vào bằng mật khẩu dùng chung nên chưa xem được.</p><div class="qtr-ra afa-act"><button type="button" class="qtr-btn pri" data-a="admlai">Đăng nhập lại</button></div></section>';
+    if (!key() || X.sai && !X.d) return head('Quản lý tài trợ') + '<section class="qtr-card"><p>Chưa nối máy chủ. Bạn điền địa chỉ ở mục Mentor › Khung giờ & phòng rồi mở lại trang này.</p></section>'; /* có máy chủ mà chưa đăng nhập thì cua.js đã chặn từ trước */
     return T.view(at()[0], at()[1]); };
   const ve = () => A.qtrMan.taiTro(trang());
   A.admPages = Object.assign(A.admPages || {}, { taitro: ve, ttnguoi: ve, ttdot: ve, ttma: ve, ttcai: ve });

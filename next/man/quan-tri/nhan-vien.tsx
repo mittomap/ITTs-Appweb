@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Html } from '../nen/html';
-import { qtrBusy, theLai } from './chung';
+import { chuaNoi, qtrBusy } from './chung';
 import { A, chuoi, Qt, qua } from './nen';
 
 /* Nhân sự › Nhân viên, Chờ duyệt. CHỈ GIAO DIỆN: dữ liệu, quyền, nút bấm ở src/admin/nhan-vien.js (nút mang data-nv="tên việc"); mô tả chức danh ở src/js/data/nhan-su.js */
@@ -8,8 +8,8 @@ const Nv = qua('nvQt'),
   Hv = qua('hvQt');
 const Tag = ({ m, t }: { m: string; t: string }) => <span className={'tag ' + m}>{t}</span>;
 
-function cho(err: string, viec: string) {
-  if (!Nv.key() || err === 'key') return theLai(viec, err === 'key');
+function cho(err: string) {
+  if (!Nv.key() || err === 'key') return chuaNoi();
   return (
     <section className="qtr-card">
       {err ? (
@@ -99,7 +99,7 @@ export function nhanVien() {
     return (
       <>
         {dau}
-        {cho(X.err, 'nhân viên')}
+        {cho(X.err)}
       </>
     );
   const khoa = X.ds.filter((r: any) => !r.on).length,
@@ -269,7 +269,7 @@ export function choDuyet() {
         ) : null}
       </div>
       {!C.ds || C.err ? (
-        cho(C.err, 'chính sách chờ duyệt')
+        cho(C.err)
       ) : (
         <>
           <div className="grid gap-4" data-tour-at="cd-ds">

@@ -1,7 +1,7 @@
 import { khoXuat } from './kho';
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { crumbHtml, descHtml, lyDoLai, nutLai, qtrBusy } from './chung';
+import { crumbHtml, descHtml, qtrBusy } from './chung';
 import { nav } from './khung';
 import { quick, table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, Qt, rong } from './nen';
@@ -364,7 +364,7 @@ export function todoRows() {
         )}
       </Fragment>
     ));
-  const is = Qt.TEAMISS.filter((x?: any) => x.st !== 'done')
+  const is = Qt.TEAMISS.filter((x?: any) => x.st !== 'done' && !A.cuaQt.an('mtiss'))
     .slice(-3)
     .reverse()
     .map((x: any, iK: number) => (
@@ -453,15 +453,12 @@ export function todoCard() {
       {!O.need && Qt.RP.err && A.zaloNum && A.zaloNum() ? (
         <p className="qtr-help">Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm.</p>
       ) : null}
-      {O.need ? (
+      {A.cuaQt.thieu() ? (
         <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
           <span className="exp-ic" aria-hidden="true">
             {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
           </span>
-          <p>
-            {lyDoLai(O.bad)} Đăng nhập lại bằng mật khẩu máy chủ để thấy đơn chuyển khoản, phản ánh, bài nộp và câu hỏi Mentor.
-          </p>
-          {nutLai()}
+          <p>Bạn đang ở phần chỉ soạn nội dung nên ở đây chưa có đơn, bài nộp, câu hỏi Mentor và phản ánh gửi từ máy học viên.</p>
         </div>
       ) : null}
     </section>
@@ -712,7 +709,6 @@ export function xbKhoi(n?: any, co?: boolean) {
       ) : (
         <p>Học viên thấy nội dung mới sau khoảng một phút, khi mở hoặc tải lại app.</p>
       )}
-      {Qt.XB.err === 'key' ? nutLai() : null}
       {co ? khoXuat() : null}
       {n || (Qt.XB.err && Qt.XB.err !== 'key') ? (
         <div className="qtr-row">
@@ -949,19 +945,7 @@ export function history() {
 
 export function rpNote() {
   if (Qt.RP.list && !Qt.RP.err) return null;
-  const S = A.ordAdmin ? A.ordAdmin.state() : {};
-  if (S.need)
-    return (
-      <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
-        <span className="exp-ic" aria-hidden="true">
-          <Html h={A.icon.info(18)} />
-        </span>
-        <p>
-          Danh sách bên dưới mới chỉ có phản ánh trên máy này. {lyDoLai(S.bad)} Đăng nhập lại bằng mật khẩu máy chủ để thấy phản ánh gửi từ máy học viên.
-        </p>
-        {nutLai()}
-      </div>
-    );
+  if (A.cuaQt.thieu()) return <p className="qtr-help">Danh sách này chỉ có phản ánh gửi từ máy này.</p>;
   if (!Qt.rpApi() || !Qt.RP.err) return Qt.RP.busy ? qtrBusy('Đang tải phản ánh…') : null;
   return (
     <div className="exp-note warn">
@@ -1621,15 +1605,6 @@ export function search() {
         <div>
           <h1>{chuoi`Kết quả tìm “${Qt.q}”`}</h1>
           <p className="qtr-mute">
-            {A.ordAdmin && A.ordAdmin.state().need && !Qt.PORTAL && !han ? (
-              <>
-                {'Chưa tìm trong đơn chuyển khoản, bạn đang vào bằng mật khẩu dùng chung. '}
-                <button type="button" className="qtr-btn ghost sm" data-a="admlai">
-                  Đăng nhập lại
-                </button>
-                <br />
-              </>
-            ) : null}
             {chuoi`${ppl.length ? chuoi`${ppl.length} học viên, đơn; ` : ''}${pages.length ? chuoi`${pages.length} trang, ` : ''}${out.length >= 80 ? 'hơn 80' : out.length} kết quả trong nội dung.`}
           </p>
         </div>

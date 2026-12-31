@@ -1,5 +1,5 @@
 import { Html } from '../nen/html';
-import { qtrBusy, theLai } from './chung';
+import { chuaNoi, qtrBusy } from './chung';
 import { form } from './form';
 import { search } from './trang';
 import { A, chuoi, css, O, OVan, rong, qua } from './nen';
@@ -8,7 +8,7 @@ import { A, chuoi, css, O, OVan, rong, qua } from './nen';
 const Bai = qua('baiQt');
 
 export function gate() {
-  if (!Bai.PORTAL && (!Bai.key() || Bai.X.err === 'key')) return theLai('bài nộp', Bai.X.err === 'key');
+  if (!Bai.PORTAL && (!Bai.key() || Bai.X.err === 'key')) return chuaNoi();
   if (Bai.X.list) return null;
   Bai.load();
   return Bai.X.err ? (
