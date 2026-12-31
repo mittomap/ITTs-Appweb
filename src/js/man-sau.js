@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 8e3a8f3b36aaae4a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 2279ddd7971996c0 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -315,6 +315,7 @@
   var import_jsx_runtime3 = __toESM(require_jsx_runtime());
   var KHOA = "itts-vocab";
   var nguon = (v) => v.topic ? "Chủ đề " + v.topic : "Bài " + v.sno;
+  var luuSet = () => new Set(Object.keys(import_app3.A.store.get().notebook || {}).map((w) => w.toLowerCase()));
   var thuoc = () => {
     const s = import_app3.A.store.get();
     return s.vocab = s.vocab || {};
@@ -328,13 +329,13 @@
   };
   function SoTayTu() {
     const ve3 = (0, import_man3.useDuLieu)(), giu = (0, import_man3.useGiuCho)(), [N] = (0, import_react2.useState)(nho);
-    const [loc2, setLoc] = (0, import_react2.useState)(N.filter || "all"), [tu, setTu] = (0, import_react2.useState)(N.src || "all"), [xem2, setXem] = (0, import_react2.useState)(N.mode || "list"), [so2, setSo] = (0, import_react2.useState)(N.idx || 0), [tim2, setTim] = (0, import_react2.useState)(""), [lat, setLat] = (0, import_react2.useState)(false);
+    const [loc2, setLoc] = (0, import_react2.useState)(N.filter || "all"), [tu, setTu] = (0, import_react2.useState)(() => N.src || (import_app3.A.vocabList().some((v) => luuSet().has(v.w.toLowerCase())) ? "luu" : "all")), [chon, setChon] = (0, import_react2.useState)(!!N.src), [xem2, setXem] = (0, import_react2.useState)(N.mode || "list"), [so2, setSo] = (0, import_react2.useState)(N.idx || 0), [tim2, setTim] = (0, import_react2.useState)(""), [lat, setLat] = (0, import_react2.useState)(false);
     (0, import_react2.useEffect)(() => {
-      sessionStorage.setItem(KHOA, JSON.stringify({ filter: loc2, src: tu, mode: xem2, idx: so2 }));
-    }, [loc2, tu, xem2, so2]);
-    const T2 = thuoc(), het = import_app3.A.vocabList(), k = het.filter((v) => T2[v.w]).length, pct = het.length ? Math.round(k / het.length * 100) : 0, q = tim2.toLowerCase();
-    const L = het.filter(
-      (v) => (tu === "all" || nguon(v) === tu) && (loc2 === "all" || loc2 === "known" === !!T2[v.w]) && (!q || (v.w + " " + v.m).toLowerCase().includes(q))
+      sessionStorage.setItem(KHOA, JSON.stringify({ filter: loc2, src: chon ? tu : void 0, mode: xem2, idx: so2 }));
+    }, [loc2, tu, chon, xem2, so2]);
+    const T2 = thuoc(), het = import_app3.A.vocabList(), LUU = luuSet(), tuLuu = (v) => LUU.has(v.w.toLowerCase()), nay = het.filter((v) => tu === "all" || (tu === "luu" ? tuLuu(v) : nguon(v) === tu)), k = nay.filter((v) => T2[v.w]).length, q = tim2.toLowerCase();
+    const L = nay.filter(
+      (v) => (loc2 === "all" || loc2 === "known" === !!T2[v.w]) && (!q || (v.w + " " + v.m).toLowerCase().includes(q))
     );
     const veDau = () => {
       setSo(0);
@@ -371,8 +372,8 @@
       )) }) }),
       /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "row v-tools gap-3 items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("div", { className: "filters", role: "group", "aria-label": "Lọc", children: [
-          ["all", "Tất cả", het.length],
-          ["learning", "Đang học", het.length - k],
+          ["all", "Tất cả", nay.length],
+          ["learning", "Đang học", nay.length - k],
           ["known", "Đã thuộc", k]
         ].map(([f, t9, n]) => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(
           "button",
@@ -402,10 +403,11 @@
                 const v = e.target.value;
                 giu(e.target, () => {
                   setTu(v);
+                  setChon(true);
                   veDau();
                 });
               },
-              children: ["all", ...new Set(het.map(nguon))].map((x) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: x, children: x === "all" ? "Tất cả nguồn" : x }, x))
+              children: ["all", ...tu === "luu" || het.some(tuLuu) ? ["luu"] : [], ...new Set(het.map(nguon))].map((x) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("option", { value: x, children: x === "all" ? "Tất cả nguồn" : x === "luu" ? "Từ bạn đã lưu" : x }, x))
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
@@ -491,6 +493,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("em", { children: "Bấm để xem nghĩa" })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("span", { className: "f-back", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { lang: "en", children: v.w }),
               /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("b", { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.NghiaThe, { m: v.m }) }),
               v.ex ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("small", { children: v.ex }) : null
             ] })
@@ -1390,8 +1393,8 @@
           ] }, w[1])) }),
           children: [
             /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn b-o", "data-act": "back", onClick: () => (0, import_man6.di)(GOC), children: "Danh sách bài" }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn b-o", "data-act": "again", onClick: lamLai, children: "Làm lại" }),
-            so2 + 1 < import_app6.A.PIC_SETS.length ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "btn b-r", "data-act": "nextset", onClick: baiSau, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "btn " + (n < 5 ? "b-r" : "b-o"), "data-act": "again", onClick: lamLai, children: "Làm lại" }),
+            so2 + 1 < import_app6.A.PIC_SETS.length ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "btn " + (n < 5 ? "b-o" : "b-r"), "data-act": "nextset", onClick: baiSau, children: [
               "Bài tiếp ",
               /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(import_chung6.Icon, { ve: "next", s: 16 })
             ] }) : null
@@ -1622,7 +1625,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
           "button",
           {
-            className: "btn b-o",
+            className: "btn " + (n < 2 ? "b-r" : "b-o"),
             "data-act": "again",
             onClick: () => {
               setCau(0);
@@ -1631,7 +1634,7 @@
             children: "Luyện lại"
           }
         ),
-        so2 + 1 < import_app7.A.SHADOW.length ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: "btn b-r", "data-act": "nextset", onClick: baiSau, children: [
+        so2 + 1 < import_app7.A.SHADOW.length ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: "btn " + (n < 2 ? "b-o" : "b-r"), "data-act": "nextset", onClick: baiSau, children: [
           "Bài tiếp ",
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_chung7.Icon, { ve: "next", s: 16 })
         ] }) : null
@@ -1729,8 +1732,12 @@
     for (let i = 0; i < w.length; i += n) ra.push(w.slice(i, i + n).join(" "));
     return ra;
   };
+  var tran = (s) => {
+    const x = s.replace(/[.!?]$/, "");
+    return /^(I|I’\w+|I'\w+)\b/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1);
+  };
   var deMoi = (p2) => xao(p2).slice(0, SO_CAU).map(([mau2, nghia]) => {
-    const cum = chia(mau2);
+    const cum = chia(tran(mau2));
     return { mau: mau2, nghia, cum, kho: xao(cum.map((_, i) => i)) };
   });
   function DanhSach7() {
@@ -1805,8 +1812,8 @@
       };
       return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_chung8.CuoiBai, { dung, ten: `Ghép đúng ${dung}/4 câu`, moc: dung >= 3 ? ["win", "win"] : dung >= 2 ? ["ok", "ok"] : ["meh", "meh"], children: [
         /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "btn b-o", "data-act": "learn", onClick: xem2, children: "Xem lại câu mẫu" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "btn b-o", "data-act": "ex", onClick: lamLai, children: "Làm lại" }),
-        sau < import_app8.A.PHRASES.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: "btn b-r", "data-act": "nextset", onClick: baiSau, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "btn " + (dung < 2 ? "b-r" : "b-o"), "data-act": "ex", onClick: lamLai, children: "Làm lại" }),
+        sau < import_app8.A.PHRASES.length ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: "btn " + (dung < 2 ? "b-o" : "b-r"), "data-act": "nextset", onClick: baiSau, children: [
           "Nhóm tiếp ",
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_chung8.Icon, { ve: "next", s: 16 })
         ] }) : null
@@ -1814,7 +1821,7 @@
     }
     const c = de[i], cauGhep = ghep.map((k) => c.cum[k]).join(" ");
     const kiemTra = () => {
-      const ok = cauGhep === c.mau;
+      const ok = cauGhep === tran(c.mau);
       setRa(ok ? "ok" : "no");
       if (ok) setDung(dung + 1);
       (0, import_man8.tinhNgayHoc)();

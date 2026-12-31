@@ -673,7 +673,9 @@ button.ses-h:hover{background:var(--soft2)}
 .side-course .bar{height:6px}
 .side-course .sc-go{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ac)}
 .crumb nav{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px}
-.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
+.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis} /* thiếu chỗ thì lối về rút trước, tên trang giữ đủ */
+.crumb h1{flex:0 1 auto;min-width:0}.topbar.has-crumb:not(.g-top) .stats{flex:none}
+@media (min-width:760px) and (max-width:1439px){.topbar.has-crumb:not(.g-top) .crumb nav>:is(a,span){display:none}} /* laptop: nút ← đã là lối về, nhường chỗ cho tên trang */
 .crumb nav a:hover{color:var(--ac)}
 .crumb nav span{color:var(--line2);font-weight:700}
 @media (max-width:759px){.crumb nav a,.crumb nav span{display:none}}

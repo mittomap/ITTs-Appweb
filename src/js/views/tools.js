@@ -37,7 +37,7 @@
   const laTiengViet = (t) => { const w = String(t).split(/\s+/), v = w.filter((x) => /[ăđơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(x)).length; return v > 3 && v / w.length > 0.1; };
   A.copyTexts = () => {
     const out = [];
-    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: 'ex' + i, lv: 'short', title: v.w, sub: v.sno ? 'Bài ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
+    A.vocabList().filter((v) => v.ex).forEach((v, i) => out.push({ id: v.sno ? 'ex' + i : 'tu-' + v.w.toLowerCase().replace(/[^a-z0-9]+/g, '-') /* từ tự lưu: mã theo chính từ đó, lưu thêm từ khác thì kết quả cũ không nhảy sang câu khác */, lv: 'short', title: v.w, sub: v.sno ? 'Bài ' + v.sno : 'Topic ' + (v.topic || ''), text: v.ex }));
     A.VSTEP_SESSIONS.forEach((s) => s.parts.forEach((p) => p.pages.forEach((q, gi) => {
       if (q.kind === 'speak' && q.sample) out.push({ id: s.id + 'sp' + gi, lv: 'para', title: 'Đoạn nói mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
       if (q.kind === 'write' && q.sample) out.push({ id: s.id + 'wr' + gi, lv: 'essay', title: 'Bài viết mẫu', sub: 'Bài ' + s.no + ' · ' + s.title, text: q.sample });
