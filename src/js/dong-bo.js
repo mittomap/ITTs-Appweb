@@ -83,6 +83,9 @@
   /* ---------- Đăng nhập, tạo tài khoản, đổi mật khẩu (login.js) ---------- */
   /* Nút Nhắn Zalo trên thẻ báo thu hồi, tạm khóa (login.js dùng chung). Nằm trước A.tk vì khách chưa đăng nhập thì file dừng ngay sau đó */
   const hoiTT = () => (A.zaloNum && A.zaloNum() ? { action: { label: T('thuHoi', 'Nhắn Zalo'), fn: () => A.zaloGo(T('thuHoiChu', 'tài khoản học trên app'), [], '', { ask: T('thuHoiAsk', 'mình cần hỏi về tài khoản học trên app'), end: T('thuHoiEnd', 'Trung tâm xem giúp mình nhé.') }) } } : {});
+  const MA_SAI = /^ma(|tat|het|day)$/;
+  /* Câu báo mã giới thiệu không dùng được, chung cho ô ở hộp Tạo tài khoản và thẻ báo sau khi đăng nhập */
+  A.maErr = (e) => (e === 'matat' ? T('maTat', 'Mã này đã ngừng nhận.') : e === 'mahet' ? T('maHet', 'Mã này đã hết hạn nhập.') : e === 'maday' ? T('maDay', 'Mã này đã đủ số người dùng.') : e === 'net' ? T('maNet', 'Chưa kiểm tra được mã vì mạng trục trặc. Bạn thử lại nhé.') : T('maSai', 'Mã chưa đúng. Bạn xem lại hoặc để trống ô này.'));
   A.tk = { hoiTT: () => hoiTT(),
     mark,
     /* Tài khoản chưa có trên máy, hoặc mật khẩu khác bản trên máy: hỏi máy chủ. '' là vào được */
@@ -95,6 +98,8 @@
     /* Trước khi tạo tài khoản: số này đã có ai dùng chưa. '' là tạo được (kể cả khi mất mạng: máy này tạo trước, lần sau lưu bù) */
     async taken(phone, pw) { const pk = await mark(phone, pw), r = pk ? await send('get', { phone: dig(phone), pk }) : {}; return r.ok || /^(pass|lock|khoa)$/.test(r.error) ? 'co' : ''; },
     /* Trung tâm đang tạm khóa, máy này đã biết ở lần đồng bộ trước: đăng nhập phải hỏi máy chủ, không vào bằng bản trên máy */
+    /* Mã giới thiệu (ITTs...): hỏi trước khi tạo tài khoản. '' là dùng được, khác '' là tên lỗi (ma, matat, mahet, maday, net) */
+    async ma(v) { const r = await send('ma', { ma: v, xem: 1 }); return r.ok ? '' : MA_SAI.test(r.error) ? r.error : 'net'; },
     khoa(phone) { const u = JSON.parse(L.getItem('itts-accounts') || '[]').find((x) => dig(x.phone) === dig(phone)); return !!u && !!J(raw.getItem.call(L, 'itts-tk' + sfx(u.id))).khoa; },
     async pass(old, nw) { const u = au.user(); if (!u || !u.phone || !u.sk) return; /* chưa đưa lên máy chủ thì chỉ đổi trên máy này */ const pk = u.sk, nk = await mark(u.phone, nw); if (!nk) return; au.setSk(nk, pk); await fix(); const k = 'itts-tk' + sfx(au.who), m = J(raw.getItem.call(L, k)); if (m.tam || m.sai) { delete m.tam; delete m.sai; raw.setItem.call(L, k, JSON.stringify(m)); } if (A.rerenderView) A.rerenderView(); }
   };
@@ -105,7 +110,7 @@
   const fix = async () => { const u = au.user(); if (!u || !u.osk) return true; const r = await send('pass', { phone: u.phone, pk: u.osk, nk: u.sk }); if (r.ok || r.error === 'none' || r.error === 'pass') { au.setSk(u.sk, ''); return true; } return false; };
 
   /* ---------- Tự đồng bộ của người đang đăng nhập ---------- */
-  const me = au.user(); if (!me || au.sample || !me.phone) return;
+  const me = au.user(); if (au.sample) try { sessionStorage.removeItem('itts-ma-cho'); } catch (e) { /* bỏ qua */ } if (!me || au.sample || !me.phone) return;
   const MK = 'itts-tk' + sfx(au.who), meta = () => J(raw.getItem.call(L, MK)), setMeta = (m) => { try { raw.setItem.call(L, MK, JSON.stringify(m)); } catch (e) { /* đầy */ } };
   let busy = null, again = false, upAt = 0, hoi = 0;
   /* Trang Học viên ở admin đọc câu này để lọc còn hạn, hết hạn (tk.gs tkTinh, hoc-vien.ts tinhTrang tìm ngày dạng 30/06/2027 và "Mentor 3 ngày"): đổi cách viết thì đổi cả hai nơi đó */
@@ -127,12 +132,26 @@
   const bad = (r) => { if (r.error === 'khoa') { /* trung tâm tạm khóa: đăng xuất, bài chưa gửi vẫn nằm trên máy. Đang làm bài thì đợi xong */ if (inWork()) return; setMeta(Object.assign(meta(), { khoa: 1 })); thoat.call(au); try { sessionStorage.setItem('itts-bye', 'khoa'); sessionStorage.setItem('itts-bye-ly', lyGon(r.ly)); } catch (e) { /* bỏ qua */ } return; } if (r.error === 'dev') { /* tài khoản đã đăng nhập ở 3 thiết bị khác: đăng xuất máy này, bài chưa gửi vẫn nằm trên máy, đăng nhập lại là gộp. Đang làm bài thì đợi xong */ if (inWork()) return; thoat.call(au); try { sessionStorage.setItem('itts-bye', 'dev'); } catch (e) { /* bỏ qua */ } return; } const m = meta(), l0 = m.loi || ''; m.loi = r.error === 'pass' || r.error === 'lock' || r.error === 'big' ? r.error : ''; if (r.error === 'pass') m.sai = (au.user() || {}).sk; if (m.loi !== l0) { setMeta(m); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); } };
   /* Trung tâm cấp khóa, ngày Mentor từ trang quản trị (tk.gs act cap): mỗi mã nhận một lần, ghi nhớ ở store.caps nên máy thứ hai không cộng lần nữa. Giờ cấp lấy của máy chủ để hai máy ra cùng một hạn */
   const nhanCap = (L) => {
-    const st = A.store.get(), co = st.caps || {}, laThu = (c) => !!(c.thu && (c.thu.loai === 'mentor' || A.packPath(c.thu.kt).length)), moi = (Array.isArray(L) ? L : []).filter((c) => c && c.id && !co[c.id] && (laThu(c) || (!(+c.thang > 0) || A.packPath(c.kt).length) && (+c.thang > 0 || +c.ngay > 0))).sort((a, b) => a.at - b.at); if (!moi.length || !A.afi || !A.afi.moCap) return false;
+    const st = A.store.get(), co = st.caps || {}, laThu = (c) => !!(c.thu && (c.thu.loai === 'mentor' || A.packPath(c.thu.kt).length)), moi = (Array.isArray(L) ? L : []).filter((c) => c && c.id && !co[c.id] && (laThu(c) || (!(+c.thang > 0) || A.packPath(c.kt).length) && (+c.thang > 0 || +c.ngay > 0 || +c.mm > 0))).sort((a, b) => a.at - b.at); if (!moi.length || !A.afi || !A.afi.moCap) return false;
     moi.forEach((c) => { st.caps = Object.assign({}, st.caps, { [c.id]: +c.at || 1 }); if (c.thu) A.thuHoi(c); else A.afi.moCap(c); }); A.store.save();
     if (moi.some((c) => c.thu)) document.querySelectorAll('.toast').forEach((x) => { if (x._key === 'cap') x._close(true); }); /* thẻ "vừa mở cho bạn" còn trên màn thì gỡ */
     moi.filter((c) => c.thu).forEach((c) => A.toast(A.uiTx('thuGot', { gi: A.thuTen(c.thu), ly: lyGon(c.ly) }), Object.assign({ type: 'warn', sticky: true, key: 'thu-' + c.thu.loai }, hoiTT())));
-    const cap = moi.map((c, i) => { const bo = (l) => moi.slice(i + 1).some((x) => x.thu && x.thu.loai === l && (l === 'mentor' || A.packOf(x.thu.kt).includes(c.kt))); return Object.assign({}, c, { thang: bo('app') ? 0 : c.thang, ngay: bo('mentor') ? 0 : c.ngay }); }).filter((c) => !c.thu && (+c.thang > 0 || +c.ngay > 0)) /* cấp rồi thu hồi luôn trong cùng lượt nhận: chỉ báo thu hồi */, c = cap[cap.length - 1] || {}, G = [+c.thang > 0 ? T('capApp', '{thang} tháng học {goi}').replace('{thang}', c.thang).replace('{goi}', A.packName(c.kt)) : '', +c.ngay > 0 ? T('capMt', '{ngay} ngày Mentor').replace('{ngay}', c.ngay) : ''].filter(Boolean).join(', ');
+    const cap = moi.map((c, i) => { const bo = (l) => moi.slice(i + 1).some((x) => x.thu && x.thu.loai === l && (l === 'mentor' || A.packOf(x.thu.kt).includes(c.kt))); return Object.assign({}, c, { thang: bo('app') ? 0 : c.thang, ngay: bo('mentor') ? 0 : c.ngay, mm: bo('mentor') ? 0 : c.mm }); }).filter((c) => !c.thu && (+c.thang > 0 || +c.ngay > 0 || +c.mm > 0)) /* cấp rồi thu hồi luôn trong cùng lượt nhận: chỉ báo thu hồi */, c = cap[cap.length - 1] || {}, G = [+c.thang > 0 ? T('capApp', '{thang} tháng học {goi}').replace('{thang}', c.thang).replace('{goi}', A.packName(c.kt)) : '', +c.mm > 0 ? T('capMm', '{thang} tháng Mentor').replace('{thang}', c.mm) : '', +c.ngay > 0 ? T('capMt', '{ngay} ngày Mentor').replace('{ngay}', c.ngay) : ''].filter(Boolean).join(', ');
     if (cap.length) A.toast(T('capGot', 'The Tutors vừa mở cho bạn {gi}.').replace('{gi}', G), { type: 'ok', sticky: true, key: 'cap' }); if (!inWork() && A.rerenderView && !document.querySelector('.dlg-back')) A.rerenderView(); return true;
+  };
+  /* Mã giới thiệu nhập ở hộp Tạo tài khoản, hoặc mở link ?ma= khi đã đăng nhập: chờ tài khoản lên máy chủ rồi xin mở gói. Mất mạng thì giữ, lần sau xin tiếp. Máy chủ tự kiểm mã, mỗi số một lần (ma.gs) */
+  const MAK = 'itts-ma' + sfx(au.who), maCho = () => raw.getItem.call(L, MAK) || '';
+  try { const v = sessionStorage.getItem('itts-ma-cho'); if (v) { raw.setItem.call(L, MAK, v); sessionStorage.removeItem('itts-ma-cho'); } sessionStorage.removeItem('itts-ma-mo'); } catch (e) { /* bỏ qua */ }
+  const dongMa = () => document.querySelectorAll('.toast').forEach((x) => { if (x._key === 'cap' || x._key === 'ma') x._close(true); });
+  /* Chưa xin được (mất mạng ở bất kỳ bước nào): mỗi lần mở app báo một lần, có nút thử lại */
+  let daBao = false; const treoMa = () => { if (!maCho() || daBao) return; daBao = true; dongMa(); A.toast(T('maLau', 'Chưa mở được khóa theo mã {ma}. App tự thử lại khi có mạng.').replace('{ma}', maCho()), { type: 'warn', sticky: true, key: 'ma', action: { label: T('maThuLai', 'Thử lại'), fn: () => { daBao = false; dangMo(); sync(); } } }); };
+  const dangMo = () => A.toast(T('maDang', 'App đang mở khóa theo mã {ma}…').replace('{ma}', maCho()), { type: 'info', sticky: true, key: 'cap' });
+  const nhanMa = async (u) => {
+    const v = maCho(); if (!v) return false; const r = await send('ma', { phone: u.phone, pk: u.sk, ma: v }); if (!r.ok && /^(net|busy)$/.test(r.error)) return false;
+    raw.removeItem.call(L, MAK); dongMa(); if (r.ok && nhanCap(r.cap)) return true;
+    if (r.ok) { if (r.roi) A.toast(T('maRoi', 'Tài khoản này đã dùng mã {ma} rồi. Mỗi tài khoản dùng một lần.').replace('{ma}', v), { type: 'warn', key: 'ma' }); }
+    else A.toast(MA_SAI.test(r.error) ? A.maErr(r.error) : T('maHong', 'Chưa mở được khóa theo mã {ma}. Bạn nhắn trung tâm để được hỗ trợ.').replace('{ma}', v), Object.assign({ type: 'warn', sticky: true, key: 'ma' }, hoiTT()));
+    return false;
   };
   const run = async (keep) => {
     const u = au.user(); if (!url() || !u || !u.sk || meta().sai === u.sk) return;
@@ -147,17 +166,19 @@
       s = pack(au.who); const r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), nhan: Object.keys(A.store.get().caps || {}).slice(-60).join(','), data: await nen(s) }, keep);
       if (r.ok) { m.rev = r.rev; m.sig = h32(s); Object.assign(m, moc(J(s).k)); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); if (nhanCap(r.cap)) { again = true; dirty = true; continue; } break; }
       if (r.error === 'old') { const D = await mo(r.data); if (D.loi) return; adopt(D, true, m); m.rev = r.rev; Object.assign(m, moc(D.k)); setMeta(m); continue; }
-      bad(r); break;
+      bad(r); return;
     }
+    if (!keep && maCho() && await nhanMa(u)) again = true; /* gửi ngay phần vừa mở lên máy chủ */
   };
   /* Đang gửi dở mà gọi tiếp: xong lượt này chạy thêm lượt nữa, ai gọi cũng chờ tới lượt cuối */
-  const sync = (keep) => { if (busy) { again = true; return busy; } busy = (async () => { try { do { again = false; await run(keep); } while (again); } finally { busy = null; } })(); return busy; };
+  const sync = (keep) => { if (busy) { again = true; return busy; } busy = (async () => { try { do { again = false; await run(keep); } while (again); if (!keep) treoMa(); } finally { busy = null; } })(); return busy; };
   /* Kèm theo câu hỏi, lượt xếp hàng gặp Mentor: máy chủ xem tài khoản này có gói Mentor hay không (mentor.gs mqQuyen). Khách, tài khoản mẫu: không có gì để gửi */
   A.tk.kem = () => { const u = au.user(); return url() && u && u.sk ? { phone: u.phone, pk: u.osk || u.sk /* đổi mật khẩu lúc mất mạng: máy chủ còn biết dấu cũ */, dev: may(), dv: 1 } : {}; };
   A.tk.sync = sync;
   A.tk.savedAt = () => +meta().luc || 0;
   const dirtyNow = () => h32(pack(au.who)) !== meta().sig;
-  setTimeout(() => { sync(); }, 1500);
+  if (maCho() && url() && me.sk) setTimeout(dangMo, 100);
+  setTimeout(() => { sync(); }, maCho() ? 200 : 1500);
   setInterval(() => { if (!document.hidden && Date.now() - upAt > 12e4 && dirtyNow()) sync(); }, 6e4);
   document.addEventListener('visibilitychange', () => { if (document.hidden) { if (Date.now() - upAt > 15e3 && dirtyNow()) sync(true); } else if (Date.now() - hoi > 6e4) sync(); /* mở lại app liên tục thì không hỏi máy chủ mỗi lần */ });
   /* Rời một buổi học, một đề: lưu ngay */

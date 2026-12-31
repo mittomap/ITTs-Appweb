@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.
 - [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
 
 ## 30/12/2026

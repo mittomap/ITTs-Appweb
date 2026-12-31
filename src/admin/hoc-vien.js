@@ -45,13 +45,13 @@
     return { mua: !!cid, cid: cid ? A.changTen(nay) : '', on, ky, nay: nay.exam || '', bai: s ? `Bài ${s.no}: ${s.title}` : '', thi: thi ? A.fmtDate(thi + 'T00:00:00') : '', con, kip: Q && !Q.hoiChang && !Q.sapMo ? KIP[Q.st] : null, lich: `${L.gio(L.phut())} mỗi ngày, ${L.P().wd.length} ngày mỗi tuần`, tuChon: +(H.lo.plan || {}).mins > 0,
       de: de.length, deCuoi: de[0] ? { t: de[0].title, d: de[0].score10, at: A.fmtDate(de[0].date) } : null }; };
   const ma = (c) => (A.afi && A.afi.show ? A.afi.show(c) : 'TV-' + c);
-  const capGoi = (c) => (c.thu ? (c.thu.loai === 'mentor' ? 'gói Mentor' : 'Gói ' + A.packName(c.thu.kt)) : [+c.thang > 0 ? `${c.thang} tháng ${A.packName(c.kt)}` : '', +c.ngay > 0 ? `${c.ngay} ngày Mentor` : ''].filter(Boolean).join(', '));
+  const capGoi = (c) => (c.thu ? (c.thu.loai === 'mentor' ? 'gói Mentor' : 'Gói ' + A.packName(c.thu.kt)) : [+c.thang > 0 ? `${c.thang} tháng ${A.packName(c.kt)}` : '', +c.mm > 0 ? `${c.mm} tháng Mentor` : '', +c.ngay > 0 ? `${c.ngay} ngày Mentor` : ''].filter(Boolean).join(', '));
   /* Suất cả lộ trình (lt) thì gọi tên gói, lẻ chặng mới kể từng chặng */
   const tenCid = (g) => ((g.lt || []).length ? [...new Set(g.lt.map((x) => A.packName(x)))].join(', ') : A.afi.names(g.cids, g.pct));
   const THEM = { md: (n) => `${n} ngày Mentor`, mm: (n) => `${n} tháng Mentor`, m1: (n) => `${n} buổi Mentor 1-1`, g1: (n) => `${n} buổi Giáo viên 1-1` };
   const tinh = (r) => {
     const H = r.hoc || {}, L = []; /* L: lịch sử, mỗi việc một dòng */
-    (r.cap || []).forEach((c) => L.push({ at: +c.at, k: c.thu ? 'thu' : 'cap', t: capGoi(c), ly: c.ly, by: c.by, app: c.thu ? c.thu.loai === 'app' : +c.thang > 0, mt: c.thu ? c.thu.loai === 'mentor' : +c.ngay > 0, cho: !c.nhan, id: c.id }));
+    (r.cap || []).forEach((c) => L.push({ at: +c.at, k: c.thu ? 'thu' : 'cap', t: capGoi(c), ly: c.ly, by: c.by, app: c.thu ? c.thu.loai === 'app' : +c.thang > 0, mt: c.thu ? c.thu.loai === 'mentor' : +c.ngay > 0 || +c.mm > 0, cho: !c.nhan, id: c.id }));
     (r.don || []).forEach((o) => L.push({ at: +o.at, k: 'don', t: o.what, tien: o.total, ma: o.ref || o.id, st: o.st, by: o.by, got: +o.got || 0, app: o.st === 'paid', mt: o.st === 'paid' && /Mentor/.test(o.what) }));
     const co = new Set((r.don || []).map((o) => o.id)); /* đơn 0 đồng (mã giảm 100%) không qua máy chủ, chỉ app giữ */
     (H.orders || []).forEach((o) => { if (!/^(TV|CAP)/.test(o.id) && !co.has(o.oid || o.id) && !o.demo) L.push({ at: +o.at, k: 'don', t: (o.lines || []).map((x) => x.name + (x.course ? ' ' + x.course : '')).join(', '), tien: +o.total || 0, ma: o.ref || o.id, st: 'paid', app: true, mt: (o.lines || []).some((x) => /^mentor/.test(x.k)) }); });
@@ -59,7 +59,7 @@
     L.sort((a, b) => b.at - a.at);
     const D = { ls: L, goi: [], buoi: [], lt: null, mt: null }; if (!r.hoc) return D;
     /* Nguồn của gói đang có: những lần mở từ sau lần thu hồi gần nhất */
-    const nguon = (k, dong) => [...new Set(L.filter((x) => x[k] && x.k !== 'thu' && !x.cho && !x.off && x.at > (dong || 0)).map((x) => (x.k === 'afi' ? `Mã tài trợ ${x.ma}` : x.k === 'cap' ? 'Trung tâm cấp' : 'Mua trên app')))];
+    const nguon = (k, dong) => [...new Set(L.filter((x) => x[k] && x.k !== 'thu' && !x.cho && !x.off && x.at > (dong || 0)).map((x) => (x.k === 'afi' ? `Mã tài trợ ${x.ma}` : x.k === 'cap' ? (/^Mã giới thiệu /.test(x.ly || '') ? x.ly : 'Trung tâm cấp') : 'Mua trên app')))];
     try { muon(H, r.bu, () => { const thuCho = (loai, ex) => L.find((x) => x.k === 'thu' && x.cho && (loai === 'mentor' ? x.mt : x.app && (r.cap.find((c) => c.id === x.id).thu || {}).kt && A.packOf(ex).includes(r.cap.find((c) => c.id === x.id).thu.kt)));
       A.units().forEach((u) => { const ex = (u.exams || [])[0] || (A.findCourse(u.cid) || {}).exam; D.goi.push({ k: 'app', ex, t: u.bundle ? u.title : 'Khóa ' + u.short, het: u.left <= 0, han: A.endTx(u), con: u.wait ? '' : u.left, dong: u.left <= 0 && +u.dong || 0, ng: u.left > 0 ? nguon('app', u.dong) : [], cho: thuCho('app', ex) }); });
       const M = A.mentor(), cho = thuCho('mentor'), ng = nguon('mt', (H.mentor || {}).dong).concat(M.bonus > 0 ? ['Cộng bù'] : []);
@@ -74,7 +74,7 @@
     return D;
   };
 
-  A.hvQt = { X, LOC, U, key, api, errText, so, moDs, moHv, when: (t) => U().dtx(t), get kyGoi() { return kyGoi; } };
+  A.hvQt = { X, LOC, U, key, api, errText, so, moDs, moHv, when: (t) => U().dtx(t), get kyGoi() { return kyGoi; }, /* src/admin/ma-gioi-thieu.js dùng chung */ send, get hop() { return hop; }, get o() { return o; }, get ten() { return ten; } };
   A.admPages = Object.assign(A.admPages || {}, { hocvien: (c1) => { if (moLink()) setTimeout(() => mo(nho()), 0); return c1 ? A.qtrMan.hocVienXem() : A.qtrMan.hocVien(); } });
   const kyGoi = () => { const S = []; A.examList().forEach((x) => { if (!S.some((y) => A.packOf(y).includes(x))) S.push(x); }); return S; };
 
