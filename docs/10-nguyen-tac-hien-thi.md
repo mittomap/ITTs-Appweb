@@ -835,7 +835,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 - Hàng nút chọn (`.seg`: số phút ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
 - **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
-- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor vẫn đỏ. **Cửa sổ Chọn gói, Mua thêm** (tab Mentor theo buổi, tab Giáo viên 1-1): mỗi mục đang chọn một màu riêng, chữ và biểu tượng trắng (31/12/2026, anh: "đổi lại màu các nút active trong form các màu khác nhau và icon màu trắng khi active, bỏ luôn gradient đỏ ở thẻ này"). Màu ở ô `mau` từng mục (`A.TUTOR.goi`), không dùng đỏ vì đỏ là của nút chính; nền cửa sổ trơn, không chuyển màu đỏ. Tab, thanh kéo và ô chọn một giữ như cũ.
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
@@ -889,7 +889,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đỏ để dành cho nút chính (Liên hệ tư vấn viên, Xem gói gợi ý). Hàng tab Gợi ý, Tốc độ, Chi tiết là chỗ xem, không phải câu trả lời: ô đang mở nền xám nhạt, chữ đậm.
 - Cùng một câu thì cùng màu ở mọi nơi: form trong tài khoản, từng câu của khách, thẻ Tính toán lộ trình ở màn mở đầu, hàng tóm tắt trên điện thoại, và form tư vấn trên web.
 - Ba màu sửa ở admin › Cỡ hiển thị (`DISPLAY.tvMau`). CSS: biến `--tvM`, `--tvD`, `--tvG`, câu nào nhận màu nào gom một chỗ ở cuối `app.css` (`--oc`).
-- Mentor và các hàng chọn khác giữ ô đỏ theo mục 72; mục quan tâm ở trang Giáo viên 1-1 nền hồng (ngoại lệ ghi ở mục 72).
+- Mentor và các hàng chọn khác giữ ô đỏ theo mục 72; mục quan tâm ở trang Giáo viên 1-1 nền hồng, ở cửa sổ Chọn gói mỗi mục một màu (ngoại lệ ghi ở mục 72).
 - Kiểm: `scripts/mau-menu-test.js` (đủ ba màu, không màu nào là đỏ của nút, chữ trắng đọc rõ).
 
 ## 78. Thẻ lộ trình cạnh câu hỏi tư vấn (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại màu sắc của lộ trình ở trang tư vấn lộ trình")
@@ -973,3 +973,14 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đã loại: Lato, Figtree, DM Sans, Poppins, Outfit, Rubik, Atkinson Hyperlegible Next vì bản Google Fonts không có bộ chữ tiếng Việt; Lexend vì anh vừa đổi khỏi phông này.
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
+
+
+## 87. Thanh đầu trang không ngợp: ít mục, có khoảng thở, trang tách khỏi phần trong trang (31/12/2026, anh: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm")
+
+- **Ý ban đầu của web, giữ khi thiết kế lại:** bấm tên khóa (Luyện thi VSTEP, Luyện thi APTIS) là vào trang riêng của khóa đó; Tư vấn lộ trình, Học phí, Học cùng Mentor, Giáo viên 1-1, Hỏi đáp là các phần trang khóa nào cũng có, bấm thì nhảy tới phần đó của trang đang xem. Hai loại phải nhìn ra là hai loại, không xếp ngang hàng một dãy.
+- **Con số**, giữ một chỗ ở `LUAT` trong `scripts/thanh-dau-do.js`: một hàng nhiều nhất 6 mục chữ (menu con tính là một), 8 thứ kể cả nút; chữ hai mục cách nhau ít nhất 24px (màn hẹp hơn 1280px thì 12px); logo cách mục đầu ít nhất 28px; một nút nền màu nhấn; không tràn.
+- **Đếm cả nút chỉ người quản trị thấy** (bánh răng). Thanh cũ của web vừa khít với khách, thêm bánh răng là tràn.
+- Muốn thêm mục thì bỏ hoặc gom một mục khác trước. Không thu cỡ chữ, không bóp khoảng cách để nhét thêm.
+- Mục anh đã chốt (Học cùng Mentor, Giáo viên 1-1, nút Zalo xanh có logo) không tự bỏ, tự giấu: dựng thử rồi hỏi.
+- Thanh khách của app chưa đạt: 5 mục cộng 5 nút, đang chờ anh quyết. Bài kiểm giữ mức hiện tại ở `CHO`, chỉ được tốt hơn; sửa xong thì xóa `CHO`.
+- Kiểm: `scripts/thanh-dau-test.js` (app), `scripts/kiem-tra-thanh-dau.js` (web), chung thước `scripts/thanh-dau-do.js`.
