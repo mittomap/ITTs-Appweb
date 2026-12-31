@@ -1041,11 +1041,11 @@ gtWrong: 'Xem {n} câu sai', gtPicked: 'Bạn chọn:', gtRight: 'Đáp án đú
   };
 
   /* Tour hướng dẫn dùng app (src/js/tour.js). page: trang có tour (A.TOUR_PAGES): tour Trang chủ là tour chính, tự chạy lần đầu vào app;
-     tour các trang khác ngắn 2–3 bước, tự chạy lần đầu vào trang đó. Nút Hướng dẫn trên thanh trên cùng mở lại tour của trang đang xem.
+     tour các trang khác ngắn 2–3 bước, chỉ mở bằng nút. Nút Hướng dẫn trên thanh trên cùng mở lại tour của trang đang xem.
      22/12/2026: chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản, gồm 4 bước; các bước on: false và tour trang khác chỉ mở khi bấm Hướng dẫn.
      at: chỗ chỉ vào (mã trong A.TOUR_AT, gắn bằng data-tour-at trên giao diện). Chỗ không có trên màn hình đang dùng thì bước đó tự bỏ qua.
      Trong lời: {be} = tên bé đang chọn, {pct} = mốc mở khóa. */
-  /* Trang của tính năng mới: tour trang tự chạy một lần kể cả khi học viên đã bỏ qua tour chính (src/js/tour.js). Bước mới thêm vào trang đã xem thì tự chạy riêng bước mới. */
+  /* Trang của tính năng mới: bước mới được thêm vào bản tour đã lưu trong admin; không tự chạy lại với người đã xem (src/js/tour.js). */
   A.TOUR_NEW = ['progress:weak', 'mentor', 'home:home-mentor', 'lesson:ask-mentor', 'mentor:mq-rooms', 'lesson:ask-mentor-self', 'lesson:homework', 'mistakes', 'mentor:mq-dev', 'courses:ctabs', 'courses:kh-list', 'courses:goalplan', 'courses:cindex', 'practice:mix', 'practice:kho', 'mock:kho', 'home:tutor']; /* mã trang, hoặc trang:chỗ chỉ của một bước mới (bản tour đã lưu trong admin tự được thêm bước này) */
   A.TOUR = [
     { page: 'home', at: 'pick', title: 'Chọn một bé học cùng bạn', text: 'Mỗi bé có tính cách và màu riêng. Bạn bấm vào bé để xem thử, sau này muốn đổi lúc nào cũng được.', mood: 'hi', on: true },

@@ -134,14 +134,18 @@
   const pageNow = () => { const h = A.loc.hash || '#/', P = PAGES(); return Object.keys(P).find((k) => P[k].re.test(h)) || null; };
   A.tourHere = () => !!pageNow(); /* trang đang mở có tour riêng không (hộp Hướng dẫn ghi tên nút theo đó) */
   /* Trạng thái tour trên máy này (localStorage 'itts-tour-state'):
-     pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: số lần tự chạy mà bị cắt ngang }, quiet: đã bỏ qua tour chính.
-     Mã bước = trang + chỗ chỉ (không gồm lời), nên admin sửa lời không làm học viên xem lại; thêm bước ở chỗ mới thì lần sau vào trang chỉ chạy các bước mới. */
+     pages[pg] = { done: đã xem xong hoặc đã đóng, ids: mã các bước đã gặp, tries: đã hiện (tự chạy, hoặc mở bằng nút) lúc nào chưa }, quiet: đã bỏ qua tour chính.
+     Mã bước = trang + chỗ chỉ (không gồm lời), nên sửa lời không làm ai xem lại. Tự hiện đúng một lần (anh, 31/12/2026): vừa hiện là ghi, dù sau đó bỏ qua, tải lại hay rời trang. */
   const STATE = MP ? 'itts-mptour-state' : ADM ? 'itts-admtour-state' : 'itts-tour-state';
   const stGet = () => { let o = {}; try { o = JSON.parse(localStorage.getItem(STATE) || '{}') || {}; } catch (e) { o = {}; } o.pages = o.pages || {};
     if (!ADM && localStorage.getItem(SEEN) === '1' && !o.pages.home) o.pages.home = { done: 1, ids: steps('home').map(sid) }; /* bản đầu chỉ lưu cờ đã xem */
     Object.values(o.pages).forEach((v) => { if (v && Array.isArray(v.ids)) v.ids = v.ids.map(fixSel); }); /* trạng thái đã xem lưu theo bộ chọn cũ */
     return o; };
-  const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { /* bộ nhớ đầy */ } };
+  /* Bộ nhớ trình duyệt đầy (nháp trang quản trị lớn) thì không ghi được: để lại dấu ở cookie, không thì lần nào vào cũng hiện */
+  const DAU = STATE + '=1', coDau = () => ADM && document.cookie.split('; ').includes(DAU);
+  const stSet = (o) => { try { localStorage.setItem(STATE, JSON.stringify(o)); } catch (e) { if (ADM) document.cookie = DAU + '; path=/; max-age=31536000; samesite=lax'; } };
+  const daHien = (pg) => { const o = stGet(), P = o.pages[pg] = o.pages[pg] || {}; P.tries = (P.tries || 0) + 1; stSet(o); };
+  A.tourLai = () => { localStorage.removeItem(STATE); document.cookie = STATE + '=; path=/; max-age=0'; }; /* nút Hiện lại mọi hướng dẫn */
   /* Bộ chọn lưu từ trước 16/12/2026 còn tiền tố cũ ad- (đã đổi sang qtr- vì tiện ích chặn quảng cáo ẩn ad-, docs/10 mục 15): tự đổi khi dùng */
   const fixSel = A.fixSel = (q) => (typeof q === 'string' ? q.replace(/\bad-(?=[a-zA-Z0-9])/g, 'qtr-') : q);
   const sid = (s) => (s.page || HOME) + ':' + (fixSel(s.sel) || s.at);
@@ -312,7 +316,7 @@
   /* how: 'done' xem hết, 'closed' học viên đóng (Bỏ qua, ×, Esc), 'cut' bị cắt ngang (chuyển trang bằng nút quay lại...).
      Xem hết hoặc đóng: ghi đã xem cùng mọi bước của trang (kể cả bước bị bỏ qua vì không hiện trên màn hình này).
      Đóng tour chính khi chưa qua nửa: coi như không muốn xem tour, các trang khác không tự chạy tour nữa (vẫn mở được ở nút Hướng dẫn).
-     Bị cắt ngang: chưa ghi đã xem, lần sau vào trang chạy lại, tối đa 2 lần tự chạy. */
+     Bị cắt ngang: nút Hướng dẫn còn chấm chưa xem, nhưng không tự chạy lại. */
   function finish(how) {
     if (!root) return;
     const done = how === 'done';
@@ -379,6 +383,7 @@
     if (!list.length) return;
     curPage = pg;
     document.querySelectorAll('.dlg-back').forEach((d) => d.remove());
+    if (ADM) daHien(pg); /* mở bằng nút cũng tính là đã hiện */
     build(); go(0);
   };
 
@@ -390,19 +395,14 @@
   const Q = new URLSearchParams(location.search), forced = { v: Q.get('tour') };
   if (Q.get('hints')) localStorage.removeItem('itts-hints-seen');
   /* Thứ tự ưu tiên khi tự chạy (mỗi lần chỉ một tour; không chạy khi đang có hộp thoại, ngăn soạn admin, đang chọn chỗ thêm bước):
-     - Trang chưa xem: chạy cả tour của trang. Tour các trang khác không tự chạy nếu học viên đã bỏ qua tour chính (quiet).
-     - Trang đã xem mà admin vừa thêm bước ở chỗ mới: chỉ chạy các bước mới (ghi "Mới cập nhật").
-     - Bị cắt ngang 2 lần thì thôi tự chạy. Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
+     - Chỉ trang chính tự chạy, đúng một lần cho mỗi tài khoản trên máy. Thêm bước mới, bị cắt ngang, đăng nhập lại, app lên bản mới đều không làm hiện lại (anh, 31/12/2026).
+     - Mẹo lần đầu nằm ngay trong câu hỏi, không che màn hình, nên đi cùng tour được. */
   const plan = (pg) => {
     if (TAT()) return null;
     const o = stGet(), P = o.pages[pg] || {};
     /* App học viên (22/12/2026: "quá nhiều tour"): chỉ tour Trang chủ tự chạy, một lần cho mỗi tài khoản (itts-tour-state đồng bộ, dong-bo.js); đóng hay xem xong thì thôi. Trang khác mở ở nút Hướng dẫn */
     /* Trang quản trị, Cổng Mentor (23/12/2026: một buổi làm việc bật 9 tour, chặn đúng nút đang bấm): cũng chỉ Tổng quan tự chạy; trang khác có chấm ở nút Hướng dẫn (admTourBtn) */
-    if (ADM && pg !== HOME) return null;
-    if (!ADM) return pg !== HOME || P.done || (P.tries || 0) >= 2 || !usable(steps(pg)).length ? null : 'all';
-    if (P.done) { const fresh = usable(steps(pg)).filter((s) => !(P.ids || []).includes(sid(s))).map(sid); return fresh.length ? fresh : null; }
-    if ((P.tries || 0) >= 2) return null;
-    return usable(steps(pg)).length ? 'all' : null;
+    return pg !== HOME || P.done || P.tries || coDau() || !usable(steps(pg)).length ? null : 'all';
   };
   A.tourPlan = plan;
   A.tourWait = () => { if (A.ordSaid && A.ordSaid()) return true; if (A.ordOffs && A.ordOffs().length) return true; const S = A.store.get(), o = (S.orders || [])[0]; return !!(o && Date.now() - (+o.at || 0) < 2 * 864e5 && !Object.values(S.lessons || {}).some((L) => Object.values((L && L.parts) || {}).some(A.phanCoBai))); };
@@ -427,11 +427,10 @@
       if (root || pageNow() !== pg || ((MP || ADM) && document.querySelector(CHUA)) || document.querySelector('.dlg-back') || document.body.classList.contains('adm-drawer-on') || document.querySelector('.st-modal') || picking) return;
       const how = force ? 'all' : plan(pg); if (!how) return;
       if (force) forced.v = null;
-      const o = stGet(), P = o.pages[pg] = o.pages[pg] || {};
-      if (how === 'all' && !force) { P.tries = (P.tries || 0) + 1; stSet(o); }
+      if (!ADM && !force) daHien(pg);
       /* Học viên: mời xem, không tự phủ màn (vòng chấm 7: tour bật ở ngày thứ hai, chắn đúng nút Học tiếp) */
       if (!ADM && !MP && !force) { if (pg !== 'home') return; addEventListener('hashchange', () => document.querySelectorAll('.toast').forEach((x) => { if (x._key === 'tour-moi') x._close(true); }), { once: true }); /* rời Trang chủ thì cất lời mời */ A.toast(A.uiTx('tourMoi'), { key: 'tour-moi', type: 'info', ms: 15000, action: { label: A.uiTx('tourMoiB'), fn: () => A.tour(pg) } }); return; }
-      A.tour(pg, how === 'all' ? null : how);
+      A.tour(pg);
     }, 900);
   };
   addEventListener('hashchange', auto);
