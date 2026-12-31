@@ -1,7 +1,7 @@
 /* Đo lường: Meta Pixel, Google Tag Manager, thanh đồng ý cookie (docs/luong/nen-chung.md mục "Đo lường quảng cáo"). Mã và công tắc: A.RULES.doLuong, sửa ở admin › Cài đặt › Đo lường quảng cáo.
    Luật:
    - Pixel chỉ tải khi người xem bấm Đồng ý. Tag Manager tải ở chế độ từ chối (Consent Mode) tới khi bấm Đồng ý, như web giới thiệu.
-   - Tag Manager chỉ chạy ở app.thetutors.edu.vn; bản GitHub Pages là bản thử nên không lẫn vào số liệu thật. Máy lập trình, khung xem trước, trang quản trị, Cổng Mentor, tài khoản quản trị: không tải gì.
+   - Tag Manager chỉ chạy ở app.thetutors.edu.vn, bản GitHub Pages không có. Pixel thì chạy ở cả hai bản (anh dặn 31/12/2026): trong Facebook, lọc theo tên miền để bỏ lượt của đội ngũ. Máy lập trình, khung xem trước, trang quản trị, Cổng Mentor, tài khoản quản trị: không tải gì.
    - Link có vé tài trợ (?ve=) hay mã thành viên (/<trường>/<mã>) KHÔNG BAO GIỜ được có mặt trong một trang đã tải Pixel, Tag Manager, vì hai thứ đó tự đọc thanh địa chỉ:
      mở thẳng link đó thì trang ấy không tải (cam); đang ở trang đã tải mà bấm sang link đó thì A.loc.chan (duong-dan.js) cho tải lại cả trang.
    - Không gửi tên, số điện thoại, email, bài làm. Số điện thoại chỉ đi qua máy chủ, đã băm, khi người học tự tích ô (next/lib/may-chu/meta.ts). */
@@ -26,7 +26,7 @@
   A.loc.chan = (u) => { if (sach(u)) return false; if (daTai) return true; cam = true; return false; };
 
   /* ---------- Lựa chọn cookie: 'y', 'n', '' chưa chọn. Cookie chung tên miền để web giới thiệu và app chỉ hỏi một lần */
-  const doc = () => { let v = ''; try { v = localStorage.getItem('itts-ck') || ''; } catch (e) { /* bỏ qua */ } return v || (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; };
+  const doc = () => { let v = (document.cookie.match(/(?:^|; )itts-ck=([yn])/) || [])[1] || ''; if (!v) try { v = localStorage.getItem('itts-ck') || ''; } catch (e) { /* bỏ qua */ } return v; }; /* cookie trước: đổi ý ở web thì app theo, và ngược lại */
   let CK = doc();
   const ghi = (v) => { CK = v; try { localStorage.setItem('itts-ck', v); } catch (e) { /* chỉ áp cho lần xem này */ } document.cookie = 'itts-ck=' + v + ';path=/;max-age=15552000;SameSite=Lax' + (/(^|\.)thetutors\.edu\.vn$/.test(L.hostname) ? ';domain=.thetutors.edu.vn;Secure' : ''); };
 
@@ -56,8 +56,8 @@
   const qc = () => { if (!hoiSdt()) return false; const q = A.store && A.store.get().qc; return !!(q && q.y); };
   const bao = (ev, ten) => { if (!dungNoi() || !px() || cam || !(CK === 'y' || qc())) return; const id = ma();
     if (window.fbq && CK === 'y') window.fbq('track', ev, ten ? { content_name: ten } : {}, { eventID: id });
-    if (!may()) return; const y = CK === 'y', sdt = qc() && A.auth && !A.auth.guest ? String((A.store.get().profile || {}).phone || '').replace(/\D/g, '') : '';
-    try { fetch(A.loc.root + 'api/do-luong', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev, id, px: px(), url: L.origin + L.pathname, ck: y ? 1 : 0, fbp: y ? cookie('_fbp') : '', fbc: y ? cookie('_fbc') : '', ten: ten || '', sdt }) }).catch(() => {}); } catch (e) { /* bỏ qua */ } };
+    if (!may()) return; const y = CK === 'y', tk = qc() && A.auth && !A.auth.guest && A.tk && A.tk.kem ? A.tk.kem() : null; if (!y && !(tk && tk.pk)) return; /* số điện thoại: máy chủ đối chiếu tài khoản rồi mới băm */
+    try { fetch(A.loc.root + 'api/do-luong', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ev, id, px: px(), url: L.origin + L.pathname, ck: y ? 1 : 0, fbp: y ? cookie('_fbp') : '', fbc: y ? cookie('_fbc') : '', ten: ten || '', ...(tk && tk.pk ? { tk } : {}) }) }).catch(() => {}); } catch (e) { /* bỏ qua */ } };
   document.addEventListener('click', (e) => { const a = e.target && e.target.closest && e.target.closest('a[href^="tel:"],a[href*="zalo.me/"]'); if (a) bao('Contact', a.getAttribute('href')[0] === 't' ? 'app_goi' : 'app_zalo'); }, true);
 
   /* ---------- Tạo tài khoản: login.js gọi truoc() ngay trước khi tạo; trang tải lại rồi mới báo, vì lúc đó mới chắc là đã tạo */

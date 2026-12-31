@@ -47,6 +47,14 @@ export function page() {
           Máy chủ cũng gửi các sự kiện này cho Facebook (Conversions API). Khóa của phần đó là bí mật nên nằm trên máy chủ, không có ở đây. Đổi sang Pixel
           khác thì bạn nhờ người phụ trách kỹ thuật đổi khóa theo.
         </p>
+        <div className="mt-top mt-4">
+          <b>Hỏi gửi số điện thoại</b>
+          <Bat k="sdtOn" on={d.sdtOn === true} />
+        </div>
+        <p className="qtr-help">
+          Thêm một ô không bắt buộc ở form tạo tài khoản và form tư vấn trên web, để trống sẵn. Ai tích thì máy chủ mới gửi số đã mã hóa cho Facebook. Web đổi
+          theo trong lần cập nhật kế tiếp.
+        </p>
       </section>
       <section className="qtr-card">
         <div className="mt-top">

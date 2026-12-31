@@ -49,6 +49,7 @@
       r.tests = uni(a.tests, b.tests, (x) => (x && x.date) + '|' + (x && x.id)).sort((x, y) => (String(x.date) < String(y.date) ? 1 : -1)).slice(0, 50);
       r.activity = {}; Object.keys(Object.assign({}, a.activity, b.activity)).forEach((d) => { r.activity[d] = Math.max(+(a.activity || {})[d] || 0, +(b.activity || {})[d] || 0); });
     }
+    if (a.qc || b.qc) r.qc = (+(a.qc || {}).luc || 0) >= (+(b.qc || {}).luc || 0) ? a.qc : b.qc; /* đồng ý gửi số điện thoại: lần chọn sau cùng thắng, rút lại ở một máy là rút ở mọi máy */
     delete r.xp; if (r.profile) delete r.profile.dailyGoal; /* bản lưu trước 24/12/2026 còn điểm kinh nghiệm */
     if (a.account || b.account) r.account = Object.assign({}, r.account, { items: items((a.account || {}).items, (b.account || {}).items, ((g || {}).account || {}).items) });
     /* Ngày Mentor trung tâm cấp: có ở một máy là giữ, vì mã đã đánh dấu nhận rồi thì không cấp lại */
