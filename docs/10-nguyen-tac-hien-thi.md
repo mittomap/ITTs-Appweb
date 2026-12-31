@@ -127,7 +127,6 @@ Anh đã nói nhiều lần là không thích viền màu. Ghi rõ để không 
     - `.stk-d.today`
     - `.rl-pass p.rl-hi` (vạch vàng)
     - `.sq.cur`
-    - `.pg-ctabs`
     - `.mq-call`, `.mq-callbar`, `.dlg-mqcall`
   - Đã bỏ (22/12/2026): câu đang làm `.eq.rl-cur` và đoạn đang dò `.rl-hi` (Luyện tập, Thi thử, Tổng hợp), thẻ chọn bé `.bd-card.on`, `.tp-bd.on`, từ đã lưu `.vt-table tr.on` trên điện thoại: chỉ còn nền nhạt. `smoke-test.js` chặn viền màu ở câu đang làm.
   - Đã bỏ (17/12/2026, thread Ngôi sao gợi ý): mọi trạng thái "đang chọn" của nút, dòng, chip chỉ còn nền nhạt và màu chữ: `.course-card.on`, `.course-card.reco` (đã có khối chữ `.c-reco`), `.course-card.bundle` (đã có nhãn Tiết kiệm), `.course-card.offer` (viền đứt đỏ; đã có nhãn Ưu đãi riêng và nền nhạt), `.fc.on` (giữ chữ nghĩa nền xanh), `.tt-card.on` (nền xanh nhạt + nhãn Đang đeo), `.cd-step.on`, `.er-opt[aria-pressed]`, `.sh-opt.on`, `.sh-opt.hero`, `.acc-opt:has(:checked)`, `.filters button[aria-pressed=true]`, `.sections button[aria-pressed]`, `.er-s[aria-pressed]`, `.vt-plus.on`, `.ws-chip[aria-pressed]`; admin.css `.qtr-chip[aria-pressed]`, đáp án đúng đang chọn trong trình soạn `.qtr-opts … :checked>.qtr-in`; web: `.sh-seg` đang chọn, `.sh-opt.on`, `.lp-tiles .tile[aria-checked]`, `.demo-tabs` đang chọn.
@@ -547,7 +546,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Không đặt chỗ chọn ở góc phải** của tiêu đề, của thẻ. Màn rộng, người ta đọc từ trái, không nhìn tới.
 - **Bấm là thấy đổi trong màn.** Phần đổi nằm quá dưới thì kéo nó lên gần chỗ chọn, đừng tự cuộn trang.
 - **Mở đầu trang học viên** dùng `A.hz({...})` (`util.js`, CSS `.hz`): một câu nói việc tiếp theo của chính người đó, một nút chính, bé đứng bên phải. Trang mà nội dung là danh sách để bấm ngay thì không cần khối nào (mục 7). Mỗi trang chỉ một trong hai.
-- **Con đường đã đi, còn đi** dùng `DuongTo`; các bước trong một bài dùng `DuongNho` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó. Xanh lá là đã học xong, chấm to có số hoặc nền cam nhạt là đang học; không đặt hình bé lên hàng số bài hay bậc chặng vì bé che chữ (Team academic góp ý 30/12/2026).
+- **Con đường đã đi, còn đi** dùng `DuongTo` (`next/man/nen/duong.tsx`). Bấm vào chặng là mở đúng bài đó. Xanh lá là đã học xong, chấm to có số hoặc nền cam nhạt là đang học; không đặt hình bé lên hàng số bài hay bậc chặng vì bé che chữ (Team academic góp ý 30/12/2026).
 - Cùng hệ hình ảnh với khách (mục 49): nút chính đặc màu có bóng dưới, nền xám nhạt (quầng màu chỉ nằm trong thẻ đầu trang), chữ to ít bậc.
 - **Trong admin:** việc cần làm và danh sách đứng đầu, phần kỹ thuật (máy chủ, mã, link) gập ở cuối. Cột đầu của bảng là tên người đọc hiểu, mã để cột cuối.
 - Kiểm bằng `node scripts/bo-cuc.js` và người chấm chỉ nhìn ảnh (docs/14 mục 4).
@@ -949,7 +948,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 
 ## 84. Biểu đồ ở Tiến độ (31/12/2026, Team academic gửi hình mẫu: "Thiết kế giao diện tiến độ như hình")
 
-- Hai khối đầu trang: Thống kê & Biểu đồ tiến độ (vòng bài học, cột phút học theo ngày, đường điểm theo tuần) và Kỹ năng của bạn (hàng ô điểm, đường nối các kỹ năng). Phần cũ của trang giữ nguyên, xếp bên dưới.
+- Hai khối đầu trang: Thống kê & Biểu đồ tiến độ (vòng bài học, cột phút học theo ngày, đường điểm theo tuần) và Kỹ năng của bạn (hàng ô điểm, đường nối các kỹ năng). Các phần khác của trang xếp bên dưới. **Không có thẻ chặng** (bé, con đường, nút Học tiếp): anh bỏ 31/12/2026, Trang chủ đã có. Người có từ hai chặng thì ô chọn chặng nằm cạnh tiêu đề đầu trang, đổi mọi khối bên dưới.
 - **Chấm, cột phải nằm đúng trị số trên trục.** Phần trăm làm tròn mà cộng lại vẫn đủ 100. Hai biểu đồ điểm cùng một đơn vị: điểm trên 100.
 - Nhãn không đè số trục, không đè nhau, không đè vạch mục tiêu: số chạm vạch thì vào trong cột, cột thấp quá thì nhấc lên trên vạch. Màn hẹp thì nhãn chỉ còn con số.
 - Màu kỹ năng lấy ở `A.skMeta`, không đặt màu mới. Core chỉ hiện khi chặng đang xem là APTIS (30/12/2026). Nhãn hai tuần chạm nhau thì tự bỏ chữ "điểm", đo thật trên máy người dùng. Kỹ năng chưa có điểm thì ghi "–", không vẽ thành 0.

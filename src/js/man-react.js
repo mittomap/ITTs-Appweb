@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b6f966ae6d8be9b6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 9c8e2a8e0e0b2eae */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -1413,13 +1413,6 @@
   var import_react10 = __toESM(require_react());
 
   // man/nen/duong.tsx
-  var duong_exports = {};
-  __export(duong_exports, {
-    BacThang: () => BacThang,
-    DuongNho: () => DuongNho,
-    DuongTo: () => DuongTo,
-    bacCua: () => bacCua
-  });
   var import_react9 = __toESM(require_react());
   var import_react_dom3 = __toESM(require_react_dom());
   var import_jsx_runtime11 = __toESM(require_jsx_runtime());
@@ -1530,33 +1523,6 @@
         ] }) })
       ] }),
       dong
-    ] });
-  }
-  function DuongNho({ c, cur, chu: chu2, anChu, khoa }) {
-    useDuLieu();
-    const S = A.sessionsOf(c.id), N = Math.max(A.courseTotalN(c) || 0, S.length), d = S.filter(laXong).length, n = N + 1, cot = (max) => Math.ceil(n / Math.ceil(n / max)), W = cot(28), W2 = cot(14), ci = cur ? S.findIndex((x) => x.id === cur.id) : -1;
-    const luoi = (w) => {
-      const k = ci < 0 ? 0 : cho(ci, w, n).c, m = (x) => x > 0 ? `repeat(${x},minmax(0,1fr)) ` : "";
-      return k ? m(k - 1) + "42px " + m(w - k) : m(w);
-    };
-    const duoi = anChu ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { children: chu2 });
-    const ol = (0, import_react9.useRef)(null);
-    (0, import_react9.useLayoutEffect)(() => {
-      if (ol.current && !ol.current.contains(document.activeElement))
-        ol.current.querySelectorAll("a").forEach((a) => a.tabIndex = a.dataset.rds === (S[Math.max(0, ci)] || {}).id ? 0 : -1);
-    });
-    if (N > 40)
-      return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", role: "img", "aria-label": chu2, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "bar", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "bg-grn", style: { width: Math.round(d / N * 100) + "%" } }) }),
-        duoi
-      ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "hz-st [container-type:inline-size] w-full max-w-[700px] flex flex-col gap-2", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("ol", { className: "rs", style: kieu2({ "--w": luoi(W), "--w2": luoi(W2) }), "aria-label": chu2, ref: ol, children: [...Array(n)].map((_, i) => {
-        const s = S[i], nay = i === ci, tt = i === N ? "" : A.rdTen(s, i, nay);
-        const ruot = nay ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { children: s.no }) : null;
-        return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ODuong, { cls: `rs-n${laXong(s) ? " on" : ""}${nay ? " cur" : ""}${i === N ? " dich" : ""}`, a: cho(i, W, n), b: cho(i, W2, n), children: i === N ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(LogoDich, { s: 18 }) }) : s && !khoa ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { href: A.url.lesson(s.id), tabIndex: i === Math.max(0, ci) ? 0 : -1, "aria-label": tt, "data-rds": s.id, "aria-current": nay ? "step" : void 0, children: ruot }) : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { "data-rds": s ? s.id : void 0, "data-rdt": s ? void 0 : tt, children: ruot }) }, i);
-      }) }),
-      duoi
     ] });
   }
   function bacCua(G3) {
@@ -6731,5 +6697,5 @@
   });
 
   // <stdin>
-  window.ITTS_MAN = { "nen/app": app_exports, "nen/html": html_exports, "nen/man": man_exports, "nen/chung": chung_exports, "nen/TheChan": TheChan_exports, "nen/DongKyThi": DongKyThi_exports, "lo-trinh/manh": manh_exports, "nen/duong": duong_exports };
+  window.ITTS_MAN = { "nen/app": app_exports, "nen/html": html_exports, "nen/man": man_exports, "nen/chung": chung_exports, "nen/TheChan": TheChan_exports, "nen/DongKyThi": DongKyThi_exports, "lo-trinh/manh": manh_exports };
 })();
