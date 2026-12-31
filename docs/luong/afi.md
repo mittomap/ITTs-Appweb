@@ -11,7 +11,7 @@ Anh chốt 22/12/2026: quản lý ở web để dùng thật ngay; kích hoạt 
 3. Tạo tài khoản hoặc đăng nhập xong: `A.afi.takeGo` → `activate` → máy chủ web `act` → khóa mở. Đổi số lúc tạo tài khoản thì mã ghi theo số mới. Số đã có tài khoản thì hộp tự sang thẻ Đăng nhập.
 4. Link cũ `.../ITTs-Appweb/thanh-vien-dac-biet/...` (voucher, QR đã gửi) chưa có vé thì chuyển sang web; người đã đăng nhập mở khóa ngay trong app. Trang trưởng nhóm cũ, mục admin cũ đều dẫn sang web.
 
-**Hộp Tạo tài khoản không có ô nhập mã** (anh bỏ 27/12/2026). Mã vào từ: link, QR voucher (tự mở hộp Tạo tài khoản, không hỏi mã), ô mã trang thanh toán (`A.afi.isCode`), Hồ sơ › Lịch sử mua › Nhập mã kích hoạt.
+**Hộp Tạo tài khoản không có ô nhập mã tài trợ** (anh bỏ 27/12/2026). Dòng "Có mã giới thiệu?" (31/12/2026, anh đồng ý, `AFI.oMa` bật tắt), bấm mới mở ô, là mã dùng chung như ITTs, máy chủ `ma.gs`, không phải mã TV-...; mở từ trang voucher thì ô này ẩn. Khối quản lý nằm đầu trang admin Tài trợ thành viên (docs/luong/quan-tri.md). Mã vào từ: link, QR voucher (tự mở hộp Tạo tài khoản, không hỏi mã), ô mã trang thanh toán (`A.afi.isCode`), Hồ sơ › Lịch sử mua › Nhập mã kích hoạt.
 
 ## Luật phía app
 

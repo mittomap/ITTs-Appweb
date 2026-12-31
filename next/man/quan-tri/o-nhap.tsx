@@ -4,6 +4,7 @@ import { crumbHtml, descHtml, varChips } from './chung';
 import { nav } from './khung';
 import { search } from './trang';
 import { form } from './form';
+import { MaGioiThieu } from './ma-gioi-thieu';
 import { A, Chon, chuoi, css, Muc, noi, O, OVan, Qt, rong, Song } from './nen';
 
 /* Trang sửa dữ liệu: ô nhập theo kiểu giá trị, bảng, nhóm ô, trang của một khóa dữ liệu */
@@ -1049,6 +1050,7 @@ export function editPage(key?: any, path?: any) {
         {acts}
       </div>
       {key === 'APP_PLANS' && !path.length ? moPrice() : null}
+      {key === 'AFI' && !path.length ? <MaGioiThieu /> : null}
       <div data-tour-at="ed-form">
         {key === 'APP_PLANS' && !path.length && moPrice() ? (
           <details className="qtr-pvs mt-2.5 [&>summary]:inline-flex [&>summary]:[list-style:none] [&>summary]:cursor-pointer qtr-old">

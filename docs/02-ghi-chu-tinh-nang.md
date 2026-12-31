@@ -2004,3 +2004,12 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - Dữ liệu: nhớ ở máy (`localStorage` `itts-co-chu`, `itts-co-chu-k` cho màn chờ), không lên tài khoản; thêm khóa trong nội dung `DISPLAY`, `UI_TEXT`, không thêm bảng, cột.
 - Vá kèm ở màn 320px: nhãn vòng tiến độ ra khỏi thẻ, hàng chọn bé của khách ra khỏi màn.
 - Mã: `src/js/co-chu.js`. Cách tính: docs/10 mục 85. Kiểm: `node scripts/co-chu-test.js`.
+
+## Mã giới thiệu lúc tạo tài khoản (31/12/2026, anh: nhân viên tự tạo tài khoản, nhập mã ITTs, đủ khóa và add-on 1 tháng)
+
+- **Người dùng:** mở link có `?ma=ITTs` thì hộp Tạo tài khoản tự mở, mã điền sẵn; hoặc bấm dòng nhỏ **Có mã giới thiệu?** cuối hộp Tạo tài khoản để mở ô rồi gõ, hoa hay thường đều được. Anh bỏ ô nhập mã 27/12, đồng ý mở lại ở dạng dòng nhỏ 31/12; tắt dòng này: admin › Tài trợ thành viên (`AFI.oMa`), link kèm mã vẫn chạy. Tạo xong app mở 1 tháng VSTEP và APTIS (mọi chặng, mọi đề) và 1 tháng Mentor. Vẫn là học viên thường. Đã có tài khoản thì mở link rồi đăng nhập. Mỗi số điện thoại một lần. Hết hạn thì khóa lại, bài đã làm còn.
+- **Khác mã giảm giá ITTs** (`PROMOS`, admin › Bán hàng › Mã giới thiệu): mã đó nhập ở trang thanh toán, giảm 100% cho đơn mua. Hai mã trùng tên, lưu và bật tắt riêng, ô nào chỉ đọc danh sách của ô đó.
+- **Không gồm** buổi Mentor 1-1, Giáo viên 1-1 (người dạy thật phải xếp lịch) và TOEIC (đang ẩn).
+- **Mã không dùng được:** sai, đang tắt, hết hạn nhập, hết lượt, mất mạng: báo ngay dưới ô mã, chưa tạo tài khoản, chữ đã gõ còn nguyên. Để trống ô mã thì tạo như thường.
+- **Quản lý:** admin › Bán hàng › Tài trợ thành viên, khối Mã giới thiệu lúc tạo tài khoản: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
+- **Chữ:** `UI_TEXT` `signupMa`, `signupMaLead`, `loginMa`, `ma*`, `capMm`. **Kiểm:** `node scripts/ma-gioi-thieu-test.js`.

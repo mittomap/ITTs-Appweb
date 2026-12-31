@@ -149,6 +149,7 @@
   "src/admin/homework.js",
   "src/admin/orders.js",
   "src/admin/hoc-vien.js",
+  "src/admin/ma-gioi-thieu.js",
   "src/admin/examregs.js",
   "src/admin/mo-ban.js",
   "src/admin/import-parse.js",
