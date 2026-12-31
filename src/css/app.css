@@ -4556,7 +4556,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .ts-score b{font-size:34px;line-height:1.2}
 .ts-score p{font-size:14px;margin:4px 0 0}
 @media (max-width:860px){.ts-two{grid-template-columns:minmax(0,1fr)}}
-.tv-pic{margin:2px 0 4px}.tv-pic>div{width:min(320px,100%)}
+.tv-nghe{align-self:flex-start;margin:2px 0 6px}.tv-pic{margin:2px 0 4px}.tv-pic>div{width:min(320px,100%)}
 /* Màn mở đầu: câu dẫn ngắn trên điện thoại để cảnh app lên cao */
 .gx-ol-s{display:none}
 @media (max-width:600px){.gx-ol-l{display:none}.gx-ol-s{display:inline}}

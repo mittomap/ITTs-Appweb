@@ -1,0 +1,1106 @@
+{
+ "ra": "assets/toeic/nen-b1/",
+ "file": {
+  "k1b1-01.mp3": {
+   "cau": [
+    [
+     0,
+     "Hello. I'm Hana."
+    ],
+    [
+     6,
+     "Hi! I'm Marco."
+    ],
+    [
+     8,
+     "Hi, I'm Karim."
+    ]
+   ],
+   "nghi": 0.8
+  },
+  "k1b1-02.mp3": {
+   "cau": [
+    [
+     2,
+     "Hello. I'm Laura. What's your name?"
+    ],
+    [
+     6,
+     "Hi, Laura. My name is Daniel."
+    ],
+    [
+     2,
+     "Nice to meet you, Daniel."
+    ],
+    [
+     6,
+     "Nice to meet you."
+    ],
+    [
+     2,
+     "You're in Room 3."
+    ],
+    [
+     6,
+     "Thank you."
+    ],
+    [
+     2,
+     "Bye, Daniel! See you on Monday."
+    ],
+    [
+     6,
+     "Goodbye."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "k1b1-03.mp3": {
+   "cau": [
+    [
+     7,
+     "Hello. Are you Emma Brown?"
+    ],
+    [
+     0,
+     "No, I'm not. I'm Emma Clark."
+    ],
+    [
+     7,
+     "Sorry, Ms. Clark!"
+    ],
+    [
+     0,
+     "Am I in Room 5?"
+    ],
+    [
+     7,
+     "No, you aren't. You're in Room 9."
+    ],
+    [
+     0,
+     "Room 9. Thank you."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "k1b1-17.mp3": {
+   "cau": [
+    [
+     3,
+     "Hello!"
+    ],
+    [
+     8,
+     "Hi. A coffee, please."
+    ],
+    [
+     3,
+     "OK. What's your name?"
+    ],
+    [
+     8,
+     "I'm Omar."
+    ],
+    [
+     3,
+     "Thank you, Omar. You're number 7."
+    ],
+    [
+     3,
+     "Number 7! Are you Omar?"
+    ],
+    [
+     8,
+     "Yes, I am."
+    ],
+    [
+     3,
+     "Your coffee."
+    ],
+    [
+     8,
+     "Thank you. Goodbye."
+    ],
+    [
+     3,
+     "Bye! See you tomorrow."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "k1b1-04a.mp3": {
+   "cau": [
+    [
+     7,
+     "Hello. Are you Emma Brown?"
+    ]
+   ]
+  },
+  "k1b1-04a-mau.mp3": {
+   "cau": [
+    [
+     0,
+     "No, I'm not. I'm Emma Clark."
+    ]
+   ]
+  },
+  "k1b1-04b.mp3": {
+   "cau": [
+    [
+     7,
+     "Sorry, Ms. Clark!"
+    ]
+   ]
+  },
+  "k1b1-04b-mau.mp3": {
+   "cau": [
+    [
+     0,
+     "Am I in Room 5?"
+    ]
+   ]
+  },
+  "k1b1-04c.mp3": {
+   "cau": [
+    [
+     7,
+     "No, you aren't. You're in Room 9."
+    ]
+   ]
+  },
+  "k1b1-04c-mau.mp3": {
+   "cau": [
+    [
+     0,
+     "Room 9. Thank you."
+    ]
+   ]
+  },
+  "k1b1-05.mp3": {
+   "cau": [
+    "I am Laura.",
+    "I'm Laura.",
+    "You are in Room 3.",
+    "You're in Room 3.",
+    "I am not Ellen.",
+    "I'm not Ellen.",
+    "You are not in Room 2.",
+    "You aren't in Room 2.",
+    [
+     2,
+     "Are you Ben?"
+    ],
+    [
+     6,
+     "Yes, I am."
+    ],
+    [
+     2,
+     "Are you Ben?"
+    ],
+    [
+     6,
+     "No, I'm not."
+    ],
+    [
+     6,
+     "Am I in Room 5?"
+    ],
+    [
+     2,
+     "Yes, you are."
+    ],
+    [
+     6,
+     "Am I in Room 5?"
+    ],
+    [
+     2,
+     "No, you aren't."
+    ]
+   ],
+   "nghi": 1.2,
+   "sid": 2
+  },
+  "k1b1-06.mp3": {
+   "cau": [
+    "Zero.",
+    "Zero.",
+    "One.",
+    "One.",
+    "Two.",
+    "Two.",
+    "Three.",
+    "Three.",
+    "Four.",
+    "Four.",
+    "Five.",
+    "Five.",
+    "Six.",
+    "Six.",
+    "Seven.",
+    "Seven.",
+    "Eight.",
+    "Eight.",
+    "Nine.",
+    "Nine.",
+    "Ten.",
+    "Ten."
+   ],
+   "nghi": 0.9,
+   "sid": 2
+  },
+  "k1b1-07-1.mp3": {
+   "cau": [
+    "Five."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-07-2.mp3": {
+   "cau": [
+    "Three."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-07-3.mp3": {
+   "cau": [
+    "Eight."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-07-4.mp3": {
+   "cau": [
+    "Nine."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-07-5.mp3": {
+   "cau": [
+    "Seven."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-08-1.mp3": {
+   "cau": [
+    "Room four one six."
+   ],
+   "lap": 2,
+   "sid": 6
+  },
+  "k1b1-08-2.mp3": {
+   "cau": [
+    "Room nine oh three."
+   ],
+   "lap": 2,
+   "sid": 6
+  },
+  "k1b1-08-3.mp3": {
+   "cau": [
+    "My number is five five five, oh one two eight."
+   ],
+   "lap": 2,
+   "sid": 6
+  },
+  "k1b1-09.mp3": {
+   "cau": [
+    "Monday.",
+    "Monday.",
+    "Tuesday.",
+    "Tuesday.",
+    "Wednesday.",
+    "Wednesday.",
+    "Thursday.",
+    "Thursday.",
+    "Friday.",
+    "Friday.",
+    "Saturday.",
+    "Saturday.",
+    "Sunday.",
+    "Sunday."
+   ],
+   "nghi": 1,
+   "sid": 2
+  },
+  "k1b1-10-1.mp3": {
+   "cau": [
+    "See you on Thursday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-10-2.mp3": {
+   "cau": [
+    "Today is Saturday."
+   ],
+   "lap": 2,
+   "sid": 6
+  },
+  "k1b1-10-3.mp3": {
+   "cau": [
+    "Are you free on Tuesday?"
+   ],
+   "lap": 2,
+   "sid": 3
+  },
+  "k1b1-11.mp3": {
+   "cau": [
+    "Hello.",
+    "House.",
+    "Hotel.",
+    "Five.",
+    "Nine.",
+    "My.",
+    "Three.",
+    "Meet.",
+    "Tea."
+   ],
+   "nghi": 1.1,
+   "sid": 2
+  },
+  "k1b1-12-1.mp3": {
+   "cau": [
+    "Nine."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-12-2.mp3": {
+   "cau": [
+    "Meet."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-12-3.mp3": {
+   "cau": [
+    "Five."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-13.mp3": {
+   "cau": [
+    "Hi, Hana. Nice to meet you.",
+    "I'm in Room nine.",
+    "Five teas, please."
+   ],
+   "nghi": 1,
+   "sid": 2
+  },
+  "k1b1-14.mp3": {
+   "cau": [
+    "Hello. I'm Sofia.",
+    "What's your name?",
+    "Nice to meet you.",
+    "See you tomorrow. Bye!"
+   ],
+   "nghi": 1,
+   "sid": 3
+  },
+  "k1b1-15a.mp3": {
+   "cau": [
+    [
+     2,
+     "Hello. I'm Laura. What's your name?"
+    ]
+   ]
+  },
+  "k1b1-15a-mau.mp3": {
+   "cau": [
+    [
+     3,
+     "Hi, Laura. I'm Sofia."
+    ]
+   ]
+  },
+  "k1b1-15b.mp3": {
+   "cau": [
+    [
+     2,
+     "Nice to meet you."
+    ]
+   ]
+  },
+  "k1b1-15b-mau.mp3": {
+   "cau": [
+    [
+     3,
+     "Nice to meet you."
+    ]
+   ]
+  },
+  "k1b1-15c.mp3": {
+   "cau": [
+    [
+     2,
+     "Are you in Room 5?"
+    ]
+   ]
+  },
+  "k1b1-15c-mau.mp3": {
+   "cau": [
+    [
+     3,
+     "No, I'm not. I'm in Room 2."
+    ]
+   ]
+  },
+  "k1b1-15d.mp3": {
+   "cau": [
+    [
+     2,
+     "OK. See you tomorrow!"
+    ]
+   ]
+  },
+  "k1b1-15d-mau.mp3": {
+   "cau": [
+    [
+     3,
+     "See you tomorrow. Bye!"
+    ]
+   ]
+  },
+  "k1b1-16.mp3": {
+   "cau": [
+    [
+     2,
+     "Hello. I'm Laura. What's your name?"
+    ],
+    [
+     3,
+     "Hi, Laura. I'm Sofia."
+    ],
+    [
+     2,
+     "Nice to meet you."
+    ],
+    [
+     3,
+     "Nice to meet you."
+    ],
+    [
+     2,
+     "Are you in Room 5?"
+    ],
+    [
+     3,
+     "No, I'm not. I'm in Room 2."
+    ],
+    [
+     2,
+     "OK. See you tomorrow!"
+    ],
+    [
+     3,
+     "See you tomorrow. Bye!"
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "k1b1-18-1.mp3": {
+   "cau": [
+    "You're in Room two oh five."
+   ],
+   "lap": 2,
+   "sid": 7
+  },
+  "k1b1-18-2.mp3": {
+   "cau": [
+    "See you on Wednesday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-19.mp3": {
+   "cau": [
+    "B.",
+    "C.",
+    "D.",
+    "E.",
+    "G.",
+    "P.",
+    "T.",
+    "V.",
+    "Z.",
+    "F.",
+    "L.",
+    "M.",
+    "N.",
+    "S.",
+    "X.",
+    "A.",
+    "H.",
+    "J.",
+    "K.",
+    "I.",
+    "Y.",
+    "Q.",
+    "U.",
+    "W.",
+    "O.",
+    "R."
+   ],
+   "nghi": 0.6,
+   "sid": 2
+  },
+  "k1b1-20-1.mp3": {
+   "cau": [
+    "E."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-20-2.mp3": {
+   "cau": [
+    "J."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-20-3.mp3": {
+   "cau": [
+    "I."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-20-4.mp3": {
+   "cau": [
+    "G."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-20-5.mp3": {
+   "cau": [
+    "A."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-x1.mp3": {
+   "cau": [
+    [
+     0,
+     "Hello. I'm Nora. What's your name?"
+    ],
+    [
+     6,
+     "Hi, Nora. I'm Tom."
+    ],
+    [
+     0,
+     "You're in Room 6."
+    ],
+    [
+     6,
+     "Thank you."
+    ],
+    [
+     0,
+     "Bye, Tom! See you on Friday."
+    ],
+    [
+     6,
+     "Goodbye."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-x2.mp3": {
+   "cau": [
+    [
+     3,
+     "Hi. I'm Diana. Nice to meet you."
+    ],
+    [
+     7,
+     "Nice to meet you. My name is Leo."
+    ],
+    [
+     3,
+     "You're in Room 10."
+    ],
+    [
+     7,
+     "Thank you."
+    ],
+    [
+     3,
+     "Goodbye, Leo! See you on Sunday."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-y1.mp3": {
+   "cau": [
+    [
+     2,
+     "Hi. Are you David Lee?"
+    ],
+    [
+     8,
+     "No, I'm not. I'm David Long."
+    ],
+    [
+     2,
+     "Sorry, Mr. Long!"
+    ],
+    [
+     8,
+     "Am I in Room 3?"
+    ],
+    [
+     2,
+     "No, you aren't. You're in Room 8."
+    ],
+    [
+     8,
+     "Room 8. Thank you."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-y2.mp3": {
+   "cau": [
+    [
+     6,
+     "Hello. Are you Sofia King?"
+    ],
+    [
+     4,
+     "No, I'm not. I'm Sofia Hall."
+    ],
+    [
+     6,
+     "Sorry, Ms. Hall!"
+    ],
+    [
+     4,
+     "Am I in Room 4?"
+    ],
+    [
+     6,
+     "No, you aren't. You're in Room 7."
+    ],
+    [
+     4,
+     "Room 7. Thank you."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-z1.mp3": {
+   "cau": [
+    [
+     6,
+     "Hello!"
+    ],
+    [
+     0,
+     "Hi. A tea, please."
+    ],
+    [
+     6,
+     "OK. What's your name?"
+    ],
+    [
+     0,
+     "I'm Rosa."
+    ],
+    [
+     6,
+     "Thank you, Rosa. You're number 4."
+    ],
+    [
+     0,
+     "Thank you."
+    ],
+    [
+     6,
+     "Your tea, Rosa. Bye! See you on Monday."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-z2.mp3": {
+   "cau": [
+    [
+     2,
+     "Hi!"
+    ],
+    [
+     7,
+     "Hello. Two coffees, please."
+    ],
+    [
+     2,
+     "OK. What's your name?"
+    ],
+    [
+     7,
+     "I'm Ben."
+    ],
+    [
+     2,
+     "Thank you, Ben. You're number 6."
+    ],
+    [
+     2,
+     "Number 6! Your coffees."
+    ],
+    [
+     7,
+     "Thank you."
+    ],
+    [
+     2,
+     "Goodbye! See you on Saturday."
+    ]
+   ],
+   "nghi": 0.6
+  },
+  "tt-w.mp3": {
+   "cau": [
+    [
+     0,
+     "Hi. I'm Nina."
+    ],
+    [
+     6,
+     "Hello! I'm Leo."
+    ],
+    [
+     3,
+     "Hi, I'm Yuki."
+    ]
+   ],
+   "nghi": 0.8
+  },
+  "tt-so6.mp3": {
+   "cau": [
+    "Six."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so10.mp3": {
+   "cau": [
+    "Ten."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p5.mp3": {
+   "cau": [
+    "Room five."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-n9.mp3": {
+   "cau": [
+    "Number nine."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so5.mp3": {
+   "cau": [
+    "Five."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so2.mp3": {
+   "cau": [
+    "Two."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so3.mp3": {
+   "cau": [
+    "Three."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so1.mp3": {
+   "cau": [
+    "One."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so8.mp3": {
+   "cau": [
+    "Eight."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so9.mp3": {
+   "cau": [
+    "Nine."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-so7.mp3": {
+   "cau": [
+    "Seven."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p253.mp3": {
+   "cau": [
+    "Room two five three."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p718.mp3": {
+   "cau": [
+    "Room seven one eight."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p605.mp3": {
+   "cau": [
+    "Room six oh five."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p801.mp3": {
+   "cau": [
+    "Room eight oh one."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-dt1.mp3": {
+   "cau": [
+    "My number is five five five, oh one six four."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-dt2.mp3": {
+   "cau": [
+    "My number is five five five, oh one three nine."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t3.mp3": {
+   "cau": [
+    "See you on Tuesday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t5.mp3": {
+   "cau": [
+    "Today is Thursday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t8.mp3": {
+   "cau": [
+    "Today is Sunday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t7.mp3": {
+   "cau": [
+    "See you on Saturday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t4.mp3": {
+   "cau": [
+    "Are you free on Wednesday?"
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-t6.mp3": {
+   "cau": [
+    "Are you free on Friday?"
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-me.mp3": {
+   "cau": [
+    "Me."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-teas.mp3": {
+   "cau": [
+    "Teas."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p307.mp3": {
+   "cau": [
+    "You're in Room three oh seven."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-p904.mp3": {
+   "cau": [
+    "You're in Room nine oh four."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-hen6.mp3": {
+   "cau": [
+    "See you on Friday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-hen5.mp3": {
+   "cau": [
+    "See you on Thursday."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-cb.mp3": {
+   "cau": [
+    "B."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-ce.mp3": {
+   "cau": [
+    "E."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-ck.mp3": {
+   "cau": [
+    "K."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-cj.mp3": {
+   "cau": [
+    "J."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-cy.mp3": {
+   "cau": [
+    "Y."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-ci.mp3": {
+   "cau": [
+    "I."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-cp.mp3": {
+   "cau": [
+    "P."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-cg.mp3": {
+   "cau": [
+    "G."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-ch.mp3": {
+   "cau": [
+    "H."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "tt-ca.mp3": {
+   "cau": [
+    "A."
+   ],
+   "lap": 2,
+   "sid": 2
+  },
+  "k1b1-tu-1-4.mp3": {
+   "cau": [
+    "Hello.",
+    "Hello.",
+    "Hello, Anna! Hi, Ben!",
+    "Name.",
+    "Name.",
+    "My name is Anna. I'm Anna.",
+    "Nice to meet you.",
+    "Nice to meet you.",
+    "Hi, I'm Ben. Nice to meet you.",
+    "Thank you.",
+    "Thank you.",
+    "Thank you! Thanks for the coffee."
+   ],
+   "nghi": 1.3,
+   "sid": 2
+  },
+  "k1b1-tu-5-8.mp3": {
+   "cau": [
+    "Please.",
+    "Please.",
+    "A coffee, please. One coffee.",
+    "Sorry.",
+    "Sorry.",
+    "Sorry! I'm late.",
+    "Goodbye.",
+    "Goodbye.",
+    "Goodbye, Anna! Bye, Ben!",
+    "See you tomorrow.",
+    "See you tomorrow.",
+    "Today is Monday. See you tomorrow, on Tuesday."
+   ],
+   "nghi": 1.3,
+   "sid": 2
+  },
+  "k1b1-01b.mp3": {
+   "cau": [
+    "I'm Emma. I'm like Marco. I meet guests at work.",
+    "I mix up five and nine.",
+    "I'm shy."
+   ],
+   "nghi": 0.9,
+   "sid": 1
+  }
+ }
+}

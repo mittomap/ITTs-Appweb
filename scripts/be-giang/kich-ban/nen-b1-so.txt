@@ -1,0 +1,216 @@
+# Khóa nền A1–A2, Buổi 1, Phần 5 và 6: số 0–10, thứ trong tuần. Nội dung lấy từ handout khoa1-buoi-01; câu dừng hỏi s1, s2, s3, s6 do người soạn viết thêm.
+# Cách dạy: nghe và đọc theo, so sánh hai số dễ nhầm, đoán nghĩa từ ví dụ, xem tờ lịch.
+video: be-nen-b1-so
+giảng viên: đào
+
+== s1 | Số từ 0 đến 10
+bảng: Bạn gặp số ở đâu?
+hình: 🚪 📞 💵
+đào chào: Chào bạn. Bé Đào đây. Bạn cần biết số để nói số phòng, số điện thoại và giá tiền. Mình đọc từng số, bạn đọc to theo mình nhé.
+bảng: 0, 1, 2, 3
++ 0 {k:zero} · 1 {k:one}
++ 2 {k:two} · 3 {k:three}
+đào: [[Zero.]]
+nghỉ: 1.3
+đào: [[One.]]
+nghỉ: 1.3
+đào: [[Two.]]
+nghỉ: 1.3
+đào: [[Three.]]
+nghỉ: 1.3
+bảng: 4, 5, 6, 7
++ 4 {k:four} · 5 {k:five}
++ 6 {k:six} · 7 {k:seven}
+đào: [[Four.]]
+nghỉ: 1.3
+đào: [[Five.]]
+nghỉ: 1.3
+đào: [[Six.]]
+nghỉ: 1.3
+đào: [[Seven.]]
+nghỉ: 1.3
+bảng: 8, 9, 10
++ 8 {k:eight} · 9 {k:nine}
++ 10 {k:ten}
+đào: [[Eight.]]
+nghỉ: 1.3
+đào: [[Nine.]]
+nghỉ: 1.3
+đào: [[Ten.]]
+nghỉ: 1.3
+bảng: Bạn nghe số mấy?
+hình: 👂
+đào nghĩ: Giờ bạn nghe một số, rồi cho mình biết đó là số mấy nhé. [[Seven.]]
+nghỉ: 0.5
+đào: [[Seven.]]
+
+== s1a | Seven là 7 | ok | Bạn chọn đúng
+bảng: Seven
++v 7 {k:seven}
+đào mừng: [[Exactly right!]] Bạn nghe ra số 7. Từ [[seven]] có hai tiếng, nên nghe dài hơn các số khác.
+
+== s1b | Nghe lại ba số | no | Bạn chọn chưa đúng
+bảng: Ba số dễ nhầm
++ 6 {k:six}
++v 7 {k:seven}
++ 10 {k:ten}
+đào: [[Good try! Let's look at it again.]] Bạn nghe lại ba số nhé. Số 6 là [[six.]] Số 7 là [[seven.]] Số 10 là [[ten.]] Số lúc nãy dài hơn hai số kia, là [[seven.]]
+
+== s2 | Phân biệt five và nine
+bảng: Hai số hay nhầm
++ 5 {k:five}
++ 9 {k:nine}
+đào: Bạn vừa đọc hết các số từ 0 đến 10. Giờ chúng ta sẽ phân biệt hai số hay bị nhầm nhất, là số 5 và số 9.
+đào: [[Five.]]
+nghỉ: 0.5
+đào: [[Nine.]]
+nghỉ: 0.5
+bảng: Âm đầu và âm cuối
++ {k:f}i{k:ve} → chạm môi
++ {k:n}i{k:ne} → chạm lợi
+đào: Hai số này có âm ở giữa giống nhau, nên nghe nhanh rất dễ nhầm. Bạn để ý âm đầu và âm cuối nhé. Khi đọc [[five,]] cả hai lần răng trên chạm nhẹ vào môi dưới. Khi đọc [[nine,]] cả hai lần lưỡi chạm vào lợi trên.
+đào: Người Việt mình hay bỏ âm cuối, nên bạn nhớ đọc trọn cả từ. Bạn đọc theo mình nhé. [[Five.]]
+nghỉ: 1.6
+đào: [[Nine.]]
+nghỉ: 1.6
+bảng: Năm hay chín?
+hình: 👂
+đào nghĩ: Giờ bạn nghe thật kỹ nhé. Đây là phòng số mấy? [[Room nine.]]
+nghỉ: 0.5
+đào: [[Room nine.]]
+
+== s2a | Nine là 9 | ok | Bạn chọn đúng
+bảng: Phòng 9
++v 9 {k:n}i{k:ne}
+đào mừng: [[Well done!]] Bạn phân biệt được hai số dễ nhầm. Đây là phòng 9.
+
+== s2b | Nghe lại hai số | no | Bạn chọn chưa đúng
+bảng: Nghe lại hai số
++ 5 {k:f}i{k:ve}
++v 9 {k:n}i{k:ne}
+đào: [[That's a common mistake.]] Hai số này rất dễ nhầm. Bạn nghe lại nhé. [[Five.]] [[Nine.]] Lúc nãy là [[Room nine,]] tức là phòng 9.
+
+== s3 | Oh trong số phòng
+bảng: Số phòng đọc thế nào?
++ 416 → {k:four one six}
+đào: Bạn vừa phân biệt được số 5 và số 9. Giờ chúng ta sẽ đọc số phòng. Ví dụ, phòng này là bốn một sáu. Người ta đọc từng số một: [[four one six.]]
++ 405 → {k:four oh five}
+đào nghĩ: Còn đây là một phòng khác. [[Four oh five.]] Trong số này có một từ mới, là [[oh.]] Theo bạn, [[oh]] là số mấy?
+
+== s3a | Oh là số 0 | ok | Bạn chọn đúng
+bảng: Oh là số 0
++v 4 {k:0} 5: four {k:oh} five
+đào mừng: [[You've got it!]] Bạn nhìn số phòng rồi tự đoán ra. Trong số phòng và số điện thoại, số 0 thường đọc là [[oh.]]
+
+== s3b | So chữ với số | no | Bạn chọn chưa đúng
+bảng: So từng số
++ 4 four
++v 0 {k:oh}
++ 5 five
+đào: [[Not quite.]] Bạn so từng số với mình nhé. Số 4 là [[four.]] Số 5 là [[five.]] Vậy [[oh]] ở giữa là số 0. Trong số phòng và số điện thoại, số 0 thường đọc là [[oh.]]
+
+== s4 | Bảy thứ trong tuần
+bảng: Vừa học
++v Số 0 đến 10
++v Số phòng
++ {k:Thứ trong tuần}
+đào: Bạn vừa học xong phần số. Giờ chúng ta sẽ học bảy thứ trong tuần, để bạn hẹn gặp người khác. Bạn đọc to theo mình nhé.
+bảng: Thứ Hai đến thứ Năm
++ {k:Monday} thứ Hai
++ {k:Tuesday} thứ Ba
++ {k:Wednesday} thứ Tư
++ {k:Thursday} thứ Năm
+đào: [[Monday.]]
+nghỉ: 1.6
+đào: [[Tuesday.]]
+nghỉ: 1.6
+đào: [[Wednesday.]]
+nghỉ: 1.6
+đào: [[Thursday.]]
+nghỉ: 1.6
+bảng: Thứ Sáu đến Chủ Nhật
++ {k:Friday} thứ Sáu
++ {k:Saturday} thứ Bảy
++ {k:Sunday} Chủ Nhật
+đào: [[Friday.]]
+nghỉ: 1.6
+đào: [[Saturday.]]
+nghỉ: 1.6
+đào: [[Sunday.]]
+nghỉ: 1.6
+bảng: Hai điều cần để ý
++ We{s:d}nesday
++ Tên thứ không có số
+đào: Có hai điều cần để ý. Một là [[Wednesday.]] Từ này viết có hai chữ d, nhưng chữ d thứ nhất không đọc. Hai là tên các thứ trong tiếng Anh không có số như tiếng Việt, nên bạn đừng dịch theo số. Ví dụ, thứ Hai là [[Monday.]]
+đào nghĩ: Vậy thứ Ba là ngày nào?
+
+== s4a | Thứ Ba là Tuesday | ok | Bạn chọn đúng
+bảng: Thứ Ba
++v {d:Tuesday} thứ Ba
++ Thursday thứ Năm
+đào mừng: [[That's right!]] Thứ Ba là [[Tuesday,]] âm đầu giống [[two.]] Còn [[Thursday]] là thứ Năm, âm đầu giống [[three.]] Bạn nghe âm đầu thì sẽ không nhầm.
+
+== s4b | Tuesday và Thursday dễ nhầm | no | Bạn chọn chưa đúng
+bảng: Đọc theo thứ tự
++ Monday thứ Hai
++v {d:Tuesday} thứ Ba
++ Wednesday thứ Tư
++ Thursday thứ Năm
+đào: [[Good try! Let's look at it again.]] Bạn đọc lại từ đầu tuần nhé. [[Monday]] là thứ Hai. Ngay sau đó là [[Tuesday,]] tức là thứ Ba. Rồi tới [[Wednesday,]] và [[Thursday]] là thứ Năm. Khi nghe, bạn để ý âm đầu. [[Tuesday]] giống [[two,]] còn [[Thursday]] giống [[three.]]
+
+== s5 | Cách viết tên thứ
+bảng: Cách viết tên thứ
++ See you on {k:M}onday.
++ Today is {k:S}unday.
+đào: Bạn vừa học cách đọc tên các thứ. Giờ chúng ta xem cách viết. Bạn nhìn hai câu này, để ý chữ được tô màu. [[See you on Monday.]] Hẹn gặp bạn thứ Hai. [[Today is Sunday.]] Hôm nay là Chủ Nhật.
+đào nghĩ: Vậy thứ Sáu viết thế nào mới đúng?
+
+== s5a | Viết hoa chữ đầu | ok | Bạn chọn đúng
+bảng: Viết hoa chữ đầu
++v {d:F}riday
+đào mừng: [[Exactly right!]] Tên thứ luôn viết hoa chữ đầu, kể cả khi đứng giữa câu.
+
+== s5b | Chỉ viết hoa chữ đầu | no | Bạn chọn chưa đúng
+bảng: Viết hoa chữ đầu
++x {s:f}riday
++x Fri{s:D}ay
++v {d:F}riday
+đào: [[You're close!]] Tên thứ luôn viết hoa chữ đầu, và chỉ chữ đầu thôi. Câu nào cũng vậy, kể cả khi tên thứ đứng giữa câu.
+
+== s6 | Hôm nay, ngày mai, cuối tuần
+bảng: Hôm nay và ngày mai
++ {k:Today} hôm nay
++ {k:Tomorrow} ngày mai
+đào: Bạn vừa biết đọc và viết tên các thứ. Giờ chúng ta học thêm ba từ chỉ ngày. [[Today]] là hôm nay. [[Tomorrow]] là ngày mai.
+bảng: Ví dụ
++ {k:Today} is Monday.
++v {k:Tomorrow} is Tuesday.
+đào: Ví dụ, [[Today is Monday.]] Hôm nay là thứ Hai. Còn từ [[is,]] buổi sau bạn sẽ học kỹ. Vậy ngày mai là thứ Ba. [[Tomorrow is Tuesday.]]
+bảng: Cuối tuần
++ {k:The weekend} cuối tuần
++v Saturday, Sunday
+đào vui: Còn [[the weekend]] là cuối tuần, gồm [[Saturday]] và [[Sunday.]]
+bảng: Tới lượt bạn
++ Today is {k:Tuesday}.
++ Tomorrow is … ?
+đào nghĩ: Giờ tới lượt bạn. [[Today is Tuesday.]] Vậy ngày mai là thứ mấy?
+
+== s6a | Sau Tuesday là Wednesday | ok | Bạn chọn đúng
+bảng: Hôm nay và ngày mai
++ Today is Tuesday.
++v Tomorrow is {d:Wednesday}.
+đào mừng: [[You've got it!]] Hôm nay là thứ Ba, nên ngày mai là thứ Tư. [[Tomorrow is Wednesday.]]
+
+== s6b | Đếm thêm một ngày | no | Bạn chọn chưa đúng
+bảng: Hôm nay và ngày mai
++ Today is Tuesday.
++v Tomorrow is {d:Wednesday}.
+đào: [[Good try!]] [[Tomorrow]] là ngày mai, nên bạn đếm thêm một ngày. Sau [[Tuesday,]] thứ Ba, là [[Wednesday,]] thứ Tư.
+
+== s7 | Nhắc lại về số và thứ
+bảng: Nhớ khi nghe và nói
++v {k:oh} là số 0
++v Đọc rõ âm cuối: five, nine
++v {k:M}onday: viết hoa chữ đầu
+đào tự tin: Vậy là bạn đã học xong số và thứ. Mình nhắc lại nhé. Trong số phòng, [[oh]] là số 0. Khi đọc [[five]] và [[nine,]] bạn đọc rõ cả âm đầu và âm cuối. Tên thứ thì viết hoa chữ đầu.
+đào chào: Phần sau, bạn sẽ nghe và viết số, rồi nghe ngày hẹn. Hẹn gặp bạn nhé.

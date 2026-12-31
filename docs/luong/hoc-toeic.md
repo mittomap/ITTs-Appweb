@@ -163,3 +163,27 @@ Bài giảng viết lại ngày 29/12/2026 theo góp ý của anh (bản cũ dà
 Trường mới của câu hỏi, dùng được cho mọi khóa: `goiY: []` gợi ý mở từng tầng, `mau` file nghe bài mẫu chỉ hiện sau khi làm, `thi: 1` không có chỗ soạn trước khi nói, `ck1: 1` tự chấm chọn một mức, `alt: []` mô tả ảnh, `nho: 1` ảnh nhỏ, `who` nhãn trên câu nói. `dung.js --anh` gom mọi bảng quá chữ vào một lượt.
 
 Trước khi đưa lên app: thêm khóa vào `courses.js`, `dev.html`, admin sửa được các trường mới (kể cả `tt`), chạy đủ bộ kiểm.
+
+## Bản thử khóa nền A1–A2, Buổi 1 (31/12/2026, CHƯA lên app, chờ anh và Academic duyệt)
+
+Chuyển handout "khoa1-buoi-01" (Hello, I'm Hana. Are you Ben?) thành bài học, theo đúng các quy tắc của bản thử S+W 2 ở trên. Chỉ nằm ở nhánh `claude/project-thread-pn3plo`; `dev.html` chưa nạp.
+
+| Việc | File, lệnh |
+|---|---|
+| Dữ liệu bài | `src/js/data/sessions-toeic-nen.js`, khóa tạm `toeic-nen`, bài `nens1`, 13 phần. `TT` câu tương tự, `KHEN`, `HET`, `NOI` ở cuối file |
+| Lời giảng hai video | `scripts/be-giang/kich-ban/nen-b1-am.txt` (I am, you are; Bé Cam) và `nen-b1-so.txt` (số, thứ; Bé Đào) |
+| File nghe | chữ ở `scripts/be-giang/bai-nghe/nen-b1.json`; cuộc nói chuyện nhiều người viết `[số giọng, "lời"]` trong `cau` |
+| Ảnh | `assets/toeic/nen-b1/*.jpg`, lấy từ handout (Pexels, dùng miễn phí) |
+| Đóng bản xem thử | `sh scripts/be-giang/ban-thu.sh <thư mục> nen` (tham số sau là bài mở ra đầu tiên: `nen` hoặc `sw2`) |
+
+**Mỗi mảng một cách trình bày** (anh hỏi 31/12/2026 về sự đa dạng): hoạt cảnh rồi tự tìm quy tắc (am, are); xây câu từng bước (I, I am, I am Ben, I'm Ben); đảo từ (You are Ben thành Are you Ben); soi lỗi đúng sai; nghe rồi đọc theo có khoảng nghỉ (số, thứ); đoán nghĩa từ ví dụ (oh là số 0); nghe tìm thông tin; đóng vai từng câu.
+
+**Riêng cho A1:** câu khen tiếng Anh chỉ dùng câu rất ngắn (Exactly right!, Well done!, You've got it!) và luôn có câu Việt đi kèm; không dùng "structure", "observation", "vocabulary" với học viên. Câu tương tự chỉ dùng từ và cấu trúc đã học trong buổi (chưa có he, she, we, is). Dòng sai trên bảng gạch vào chỗ thiếu ("I" Laura), không gạch vào từ đúng.
+
+Bộ đọc lời (`doc.py`) coi 8, eight và tám là một khi so với lời máy nghe lại; trước đó câu có số bị coi là đọc sai nên thu lại nhiều lần.
+
+Hai trường mới: `audio` ở câu hỏi trong video (thường là câu tương tự, vì học viên không còn nghe thầy đọc) thì hiện nút Bấm để nghe; `doan: 'câu nói'` ở một phần nghĩa là kiểm tra đầu buổi, làm sai không bị khuyên đạt 90% và không trao danh hiệu.
+
+Thu giọng nhiều câu: chạy song song 4 tiến trình `doc.py` với `LUONG=1`, nhanh hơn khoảng 10 lần so với mỗi tiến trình mở 4 luồng.
+
+Thẻ từ (`cards`) nay có trường `audio` ở cả bộ: ô nghe hiện trên các thẻ. File nghe nằm sẵn trong app (`assets/...`) nay được nhận là file (`A.qt.isUrl`), trước đó nút Xem lời thoại có thể in ra đường dẫn. Demo: https://claude.ai/artifact/HqBDn6ZpUrhzbcMhySc4oB. Tài liệu 4 phần và Teacher script: https://claude.ai/artifact/YBa5uzTduUbzTfQCQKbUSF

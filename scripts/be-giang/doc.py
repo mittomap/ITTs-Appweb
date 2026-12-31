@@ -4,6 +4,7 @@ Mỗi câu đọc thử tối đa 5 lần rồi giữ lần máy nghe lại đú
 Dùng: python3 doc.py viec.json ket-qua.json   ; viec.json = [{"text", "lang": "vi"|"en", "sid", "cao": nửa cung, "nhanh": 1.0, "out": "a.wav"}]"""
 import difflib, glob, hashlib, json, os, re, shutil, subprocess, sys
 import numpy as np, sherpa_onnx as so, soundfile as sf
+LUONG = int(os.environ.get('LUONG', 4))  # chạy nhiều tiến trình cùng lúc thì đặt LUONG=1, kẻo tranh nhân máy
 
 M = os.environ.get('GIONG', os.path.expanduser('~/tts'))
 KHO = os.path.expanduser('~/.cache/be-giang')  # câu đã đọc thì dùng lại
@@ -23,7 +24,7 @@ _m = {}
 def tts():
     if 'tts' not in _m:
         s = so.OfflineTtsSupertonicModelConfig(*[tim(x) for x in ('duration_predictor.int8.onnx', 'text_encoder.int8.onnx', 'vector_estimator.int8.onnx', 'vocoder.int8.onnx', 'tts.json', 'unicode_indexer.bin', 'voice.bin')])
-        _m['tts'] = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=s, num_threads=4)))
+        _m['tts'] = so.OfflineTts(so.OfflineTtsConfig(model=so.OfflineTtsModelConfig(supertonic=s, num_threads=LUONG)))
     return _m['tts']
 
 
@@ -31,9 +32,9 @@ def tai(lang):
     if lang not in _m:
         if lang == 'vi':
             e, d, j = (tim('%s-epoch-12-avg-8.onnx' % x) for x in ('encoder', 'decoder', 'joiner'))
-            _m[lang] = so.OfflineRecognizer.from_transducer(encoder=e, decoder=d, joiner=j, tokens=os.path.join(os.path.dirname(e), 'tokens.txt'), num_threads=4)
+            _m[lang] = so.OfflineRecognizer.from_transducer(encoder=e, decoder=d, joiner=j, tokens=os.path.join(os.path.dirname(e), 'tokens.txt'), num_threads=LUONG)
         else:
-            _m[lang] = so.OfflineRecognizer.from_whisper(encoder=tim('small-encoder.int8.onnx'), decoder=tim('small-decoder.int8.onnx'), tokens=tim('small-tokens.txt'), language='en', num_threads=4)
+            _m[lang] = so.OfflineRecognizer.from_whisper(encoder=tim('small-encoder.int8.onnx'), decoder=tim('small-decoder.int8.onnx'), tokens=tim('small-tokens.txt'), language='en', num_threads=LUONG)
     return _m[lang]
 
 
@@ -43,7 +44,15 @@ def nghe(w, sr, lang):
     return s.result.text
 
 
-chu = lambda t: re.sub(r'[^\w ]', ' ', t.lower().replace('-', ' ')).split()
+SO = {'en': 'zero one two three four five six seven eight nine ten'.split(), 'vi': 'không một hai ba bốn năm sáu bảy tám chín mười'.split()}
+MOT = {'r': 'are', 'm': 'am', 'i\'m': 'am', 'for': 'four', 'to': 'two', 'too': 'two', 'won': 'one', 'ate': 'eight', 'jay': 'j', 'why': 'y', 'be': 'b', 'pea': 'p', 'gee': 'g', 'eye': 'i', 'hey': 'a', 'oh': 'o'}
+
+
+def chu(t, lang='en'):
+    """Tách từ để so lời đọc với lời máy nghe lại. Số viết bằng chữ số đổi thành chữ (8 = eight = tám), vì máy nghe hay ghi bằng chữ số; câu chỉ có một từ thì nhận cả từ đồng âm."""
+    t = re.sub(r'\d+', lambda m: ' ' + (SO[lang][10] if m[0] == '10' else ' '.join(SO[lang][int(c)] for c in m[0])) + ' ', t.lower())
+    w = re.sub(r'[^\w ]', ' ', t.replace('-', ' ')).split()
+    return [MOT.get(w[0], w[0])] if lang == 'en' and len(w) == 1 else w
 
 
 def cat(w, sr):
@@ -79,7 +88,7 @@ def doc(x):
         for lan in range(5):
             g = so.GenerationConfig(); g.sid = x['sid']; g.num_steps = 16; g.speed = x.get('nhanh', 1); g.extra = {'lang': x['lang']}
             a = tts().generate(x['text'], g); w = cat(np.array(a.samples), a.sample_rate); nghet = nghe(w, a.sample_rate, x['lang'])
-            d = difflib.SequenceMatcher(None, ''.join(chu(x['text'])), ''.join(chu(nghet))).ratio()
+            d = difflib.SequenceMatcher(None, ''.join(chu(x['text'], x['lang'])), ''.join(chu(nghet, x['lang']))).ratio()
             if hay is None or d > hay[0]:
                 hay = (d, w, a.sample_rate, nghet)
             if d > 0.97:

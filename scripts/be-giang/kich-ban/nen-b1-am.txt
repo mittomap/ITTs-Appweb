@@ -1,0 +1,255 @@
+# Khóa nền A1–A2, Buổi 1, Phần 4: I am và you are. Ví dụ, câu hỏi lấy từ handout khoa1-buoi-01; câu dừng hỏi ở đoạn a1, a6m, a7 và lời thoại do người soạn viết thêm.
+# Cách dạy: xem hai người nói chuyện, tự tìm ra am / are, xây câu từng bước, thêm not, đưa are lên đầu, rồi soi lỗi hay gặp.
+video: be-nen-b1-am
+giảng viên: cam
+
+== a1 | Hai người gặp nhau lần đầu
+bảng: Hôm nay mình học
++ Nói tên mình
++ Hỏi: bạn là … phải không?
+cam chào: Chào bạn. Trong bài này, bạn sẽ học cách nói tên mình, và hỏi một người xem có đúng là người mình đang tìm không. Trước hết, bạn xem hai người gặp nhau nhé.
+cảnh: văn phòng
+dâu vui: [[Hello. Are you Ben?]] = Xin chào. Bạn là Ben phải không?
+đào: [[No, I'm not. I'm Daniel.]] = Không phải. Tôi là Daniel.
+dâu: [[Sorry, Daniel! You're in Room 3.]] = Xin lỗi Daniel! Bạn ở phòng 3.
+cảnh: lớp
+bảng: Nhìn từ đứng sau I và You
++ I {k:am} Ben.
++ I {k:am} Laura.
++ You {k:are} Rosa.
++ You {k:are} in Room 3.
+cam: Mình viết lên bảng bốn câu giống kiểu hai bạn vừa nói.
+cam nghĩ: Bạn nhìn từ được tô màu nhé. Sau [[I]] là [[am.]] Vậy [[You]] đi với từ nào?
+
+== a1a | I đi với am, you đi với are | ok | Bạn chọn đúng
+bảng: Mỗi người một từ
++v I {k:am}
++v You {k:are}
+cam mừng: [[Exactly right!]] Bạn nhìn bảng rồi tự tìm ra. [[I]] là tôi, đi với [[am.]] [[You]] là bạn, đi với [[are.]]
+
+== a1b | Xem lại từ đứng sau You | no | Bạn chọn chưa đúng
+bảng: Mỗi người một từ
++v I {k:am}
++v You {k:are}
+cam: [[Good try! Let's look at it again.]] Trong câu [[You are Rosa,]] từ đứng sau [[You]] là [[are.]] Còn [[am]] chỉ đi với [[I.]]
+
+== a2 | Nói tên mình: I am, rồi nói ngắn I’m
+bảng: Tôi là Ben
+cam: Giờ chúng ta sẽ dùng [[am]] để nói tên mình. Ví dụ, mình muốn nói: tôi là Ben.
++ I
+cam: Đầu tiên là [[I,]] nghĩa là tôi.
+bảng: Tôi là Ben
++ I {k:am}
+cam: Rồi mình thêm [[am.]]
+bảng: Tôi là Ben
++ I {k:am} Ben.
+cam: Cuối cùng là tên. [[I am Ben.]]
++v {d:I’m} Ben.
+cam vui: Khi nói chuyện, người ta hay nói ngắn lại, thành [[I'm Ben.]] Bạn đọc theo mình nhé. [[I'm Ben.]]
+nghỉ: 1.8
+cam nghĩ: Giờ bạn thử nói: tôi là Daniel.
+
+== a2a | I’m Daniel | ok | Bạn chọn đúng
+bảng: Tôi là Daniel
++v {d:I’m} Daniel.
+cam mừng: [[You've got it!]] Bạn nhớ có [[am]] trong câu. Nói đủ là [[I am Daniel,]] nói ngắn là [[I'm Daniel.]]
+
+== a2b | Câu này cần có am | no | Bạn chọn chưa đúng
+bảng: Tôi là Daniel
++x {s:I} Daniel.
++v {d:I’m} Daniel.
+cam: [[Not quite.]] Mình đang nói về tôi, nên bắt đầu bằng [[I.]] Sau [[I]] phải có [[am.]] Vì vậy, câu đúng là [[I'm Daniel.]]
+
+== a3 | Nói với người kia: You are, nói ngắn You’re
+bảng: Vừa học
++v I am Ben. → I’m Ben.
++ {k:You are …}
+cam: Bạn vừa học cách nói tên mình. Giờ chúng ta sẽ nói về người đang nói chuyện với mình.
+bảng: Bạn ở phòng 3
++ You {k:are} in Room 3.
+cam: Ví dụ, mình muốn nói: bạn ở phòng 3. [[You are in Room 3.]] [[Room]] là phòng, [[in Room 3]] là ở phòng 3.
++v {d:You’re} in Room 3.
+cam vui: Nói ngắn là [[You're in Room 3.]] Bạn đọc theo mình nhé. [[You're in Room 3.]]
+nghỉ: 2
+cam nghĩ: Nếu người kia ở phòng 6 thì bạn nói thế nào?
+
+== a3a | You’re in Room 6 | ok | Bạn chọn đúng
+bảng: Bạn ở phòng 6
++v {d:You’re} in Room 6.
+cam mừng: [[Exactly right!]] Bạn dùng đúng [[are]] với [[You.]] [[You're in Room 6.]]
+
+== a3b | Sau You phải có are | no | Bạn chọn chưa đúng
+bảng: Bạn ở phòng 6
++x {s:You} in Room 6.
++x {s:I} in Room 6.
++v {d:You’re} in Room 6.
+cam: [[You're close!]] Mình đang nói về người kia, nên câu bắt đầu bằng [[You.]] Sau [[You]] phải có [[are,]] dù tiếng Việt chỉ nói bạn ở phòng 6. Vì vậy, câu đúng là [[You're in Room 6.]]
+
+== a4 | Nói không phải: thêm not
+bảng: Vừa học
++v I’m …
++v You’re …
++ {k:not}
+cam: Bạn vừa nói được hai kiểu câu, với [[I'm]] và [[You're.]] Nhưng nếu người ta gọi nhầm tên bạn thì sao? Chúng ta sẽ học cách nói không phải.
+bảng: Tôi không phải là Ellen
++ I’m Ellen.
++v I’m {k:not} Ellen.
+cam: Bạn so hai câu này. [[I'm Ellen]] là tôi là Ellen. [[I'm not Ellen]] là tôi không phải là Ellen. Mình chỉ thêm một từ, là [[not.]]
+cam nghĩ: Giờ có người gọi bạn là Diana. Bạn không phải là Diana, bạn nói thế nào?
+
+== a4a | I’m not Diana | ok | Bạn chọn đúng
+bảng: Tôi không phải là Diana
++v {d:I’m not} Diana.
+cam mừng: [[That's right!]] Bạn giữ [[I'm,]] rồi thêm [[not.]] [[I'm not Diana.]]
+
+== a4b | Giữ I’m, rồi thêm not | no | Bạn chọn chưa đúng
+bảng: Tôi không phải là Diana
++x {s:I not} Diana.
++x {s:I aren’t} Diana.
++v {d:I’m not} Diana.
+cam: [[Let's look at it again.]] Câu [[I not Diana]] thì thiếu [[am.]] Còn [[aren't]] là từ [[are not,]] mà [[are]] chỉ đi với [[You.]] Vì vậy, bạn giữ [[I'm,]] rồi thêm [[not.]] [[I'm not Diana.]]
+
+== a4m | Với you: You aren’t
+bảng: Bạn không ở phòng 2
++ You are {k:not} in Room 2.
++v You {d:aren’t} in Room 2.
+cam: Với [[You]] cũng vậy, mình thêm [[not]] sau [[are.]] [[You are not in Room 2.]] Khi nói ngắn, [[are not]] thành [[aren't.]] [[You aren't in Room 2.]]
+nghỉ: 1
+cam nghĩ: Bạn thử nói với người kia: bạn không ở phòng 7.
+
+== a4c | You aren’t in Room 7 | ok | Bạn chọn đúng
+bảng: Bạn không ở phòng 7
++v You {d:aren’t} in Room 7.
+cam mừng: [[You've got it!]] Câu của bạn có đủ [[are]] và [[not.]] [[You aren't in Room 7.]]
+
+== a4d | You đi với are, rồi thêm not | no | Bạn chọn chưa đúng
+bảng: Bạn không ở phòng 7
++x {s:You not} in Room 7.
++x {s:You’m} not in Room 7.
++v You {d:aren’t} in Room 7.
+cam: [[Not quite.]] Câu này phải có [[are,]] vì [[am]] chỉ đi với [[I.]] Rồi mình thêm [[not,]] nói ngắn là [[aren't.]] [[You aren't in Room 7.]]
+
+== a5 | Hỏi: đưa are lên đầu
+bảng: Vừa học
++v I’m … · You’re …
++v I’m not … · You aren’t …
++ {k:Are you … ?}
+cam: Vậy là bạn đã biết nói phải và nói không phải. Giờ chúng ta sẽ học cách hỏi.
+bảng: Câu nói thành câu hỏi
++ You {k:are} Ben.
+cam: Đây là câu nói bình thường. [[You are Ben.]] Bạn là Ben.
++v {k:Are} you Ben?
+cam: Muốn hỏi, mình đưa [[are]] lên đầu câu. [[Are you Ben?]] Bạn là Ben phải không? Khi viết, cuối câu có dấu hỏi.
+cam vui: Bạn đọc theo mình nhé. [[Are you Ben?]]
+nghỉ: 1.8
+cam nghĩ: Bạn gặp một người, và đoán người đó là Rosa. Bạn hỏi thế nào?
+
+== a5a | Are you Rosa? | ok | Bạn chọn đúng
+bảng: Bạn là Rosa phải không?
++v {d:Are} you Rosa?
+cam mừng: [[Well done!]] Bạn đưa [[are]] lên đầu. [[Are you Rosa?]]
+
+== a5b | Câu hỏi bắt đầu bằng Are | no | Bạn chọn chưa đúng
+bảng: Bạn là Rosa phải không?
++ You {k:are} Rosa.
++v {d:Are} you Rosa?
+cam: [[Good try! Let's look at it again.]] [[You]] đi với [[are,]] và câu hỏi thì [[are]] đứng đầu. Vì vậy, bạn hỏi là [[Are you Rosa?]]
+
+== a6 | Trả lời khi người ta hỏi bạn
+bảng: Vừa học
++v Are you Ben?
++ {k:Yes, …}
++ {k:No, …}
+cam: Bạn vừa học cách hỏi. Giờ chúng ta xem người kia trả lời thế nào.
+cảnh: văn phòng
+dâu: [[Are you Ben?]] = Bạn là Ben phải không?
+đào vui: [[Yes, I am.]] = Đúng vậy.
+dâu: [[Are you in Room 5?]] = Bạn ở phòng 5 phải không?
+đào: [[No, I'm not.]] = Không phải.
+cảnh: lớp
+bảng: Hỏi you, đáp I
++ {k:Are you} in Room 5?
++v No, {d:I’m not}.
+cam: Người ta hỏi [[Are you,]] tức là hỏi bạn, nên bạn trả lời bằng [[I.]] Nếu không đúng thì bạn nói [[No, I'm not.]]
+cam nghĩ: Còn nếu đúng thì sao? Giờ có người hỏi bạn: [[Are you in Room 4?]] Bạn đang ở phòng 4. Bạn trả lời thế nào?
+
+== a6a | Yes, I am | ok | Bạn chọn A
+bảng: Are you in Room 4?
++v Yes, {d:I am}.
+cam mừng: [[Exactly right!]] Người ta hỏi bạn nên bạn đáp bằng [[I,]] và sau [[Yes]] bạn nói đủ [[I am.]]
+
+== a6b | Sau Yes nói đủ I am | no | Bạn chọn B
+bảng: Are you in Room 4?
++x Yes, {s:I’m}.
++v Yes, {d:I am}.
+cam: [[That's a common mistake.]] Lỗi này nhiều bạn gặp lắm. [[I'm]] chỉ dùng khi phía sau còn chữ, ví dụ [[I'm Ben.]] Nếu câu dừng ở đó thì bạn nói đủ: [[Yes, I am.]]
+
+== a6c | Người ta hỏi bạn, bạn đáp bằng I | no | Bạn chọn C
+bảng: Are you in Room 4?
++x Yes, {s:you are}.
++v Yes, {d:I am}.
+cam: [[Good try!]] Người ta đang hỏi về bạn. Bạn nói về mình thì dùng [[I,]] nên câu trả lời là [[Yes, I am.]]
+
+== a6m | Hỏi về chính mình: Am I …?
+bảng: Hỏi về mình
++ I {k:am} in Room 5.
++v {k:Am} I in Room 5?
+cam: Bạn vừa trả lời khi người ta hỏi về bạn. Giờ chúng ta học cách hỏi về chính mình. Ví dụ, bạn tới khách sạn, và muốn hỏi mình ở phòng 5 phải không. Bạn đưa [[am]] lên đầu. [[Am I in Room 5?]]
+cảnh: quầy
+dâu: [[Am I in Room 5?]] = Tôi ở phòng 5 phải không?
+đào: [[No, you aren't. You're in Room 9.]] = Không phải. Bạn ở phòng 9.
+cảnh: lớp
+bảng: Hỏi I, đáp you
++ {k:Am I} in Room 5?
++v Yes, {d:you are}.
++v No, {d:you aren’t}.
+cam: Người trả lời đang nói với bạn, nên họ dùng [[you.]] [[Yes, you are,]] hoặc [[No, you aren't.]]
+cam nghĩ: Giờ bạn muốn hỏi: tôi ở phòng 2 phải không? Bạn hỏi thế nào?
+
+== a6d | Am I in Room 2? | ok | Bạn chọn đúng
+bảng: Tôi ở phòng 2 phải không?
++v {d:Am} I in Room 2?
+cam mừng: [[Well done!]] Bạn hỏi về mình nên dùng [[am,]] và đưa [[am]] lên đầu. [[Am I in Room 2?]]
+
+== a6e | Hỏi về mình thì dùng Am I | no | Bạn chọn chưa đúng
+bảng: Tôi ở phòng 2 phải không?
++ I {k:am} in Room 2.
++v {d:Am} I in Room 2?
+cam: [[Let's look at it again.]] Bạn đang hỏi về mình, nên dùng [[I]] và [[am.]] Câu hỏi thì [[am]] đứng đầu. [[Am I in Room 2?]]
+
+== a7 | Ba lỗi người Việt hay mắc
+bảng: Lỗi hay mắc (1)
++x {s:I} Laura.
++v {d:I’m} Laura.
+cam: Bạn vừa học đủ cách nói, cách hỏi và cách trả lời. Giờ chúng ta xem ba lỗi mà người Việt mình hay mắc. Tiếng Việt nói tôi tên Laura, không cần chữ là. Tiếng Anh thì phải có [[am.]] [[I'm Laura.]]
+bảng: Lỗi hay mắc (2)
++x {s:You} in Room 3.
++v {d:You’re} in Room 3.
+cam: Tiếng Việt nói bạn ở phòng 3. Tiếng Anh thì cần thêm [[are.]] [[You're in Room 3.]]
+bảng: Lỗi hay mắc (3)
++x I’m {s:no} Ben.
++v I’m {d:not} Ben.
+cam: [[No]] chỉ đứng ở đầu câu trả lời, ví dụ [[No, I'm not.]] Còn sau [[I'm]] thì bạn dùng [[not.]] [[I'm not Ben.]]
+bảng: Câu nào đúng?
+cam nghĩ: Giờ bạn tự soi lỗi nhé. Trong ba câu sau, câu nào đúng?
+
+== a7a | Câu đúng có đủ are và not | ok | Bạn chọn đúng
+bảng: Bạn không ở phòng 9
++v You {d:aren’t} in Room 9.
+cam mừng: [[You've got it!]] Bạn nhìn ra câu có đủ [[are]] và [[not.]]
+
+== a7b | Soi lại ba câu | no | Bạn chọn chưa đúng
+bảng: Soi từng câu
++x {s:I} Rosa.
++x I’m {s:no} Rosa.
++v You {d:aren’t} in Room 9.
+cam: [[Let's look at it again.]] [[I Rosa]] thiếu [[am.]] [[I'm no Rosa]] thì phải đổi [[no]] thành [[not.]] Câu đúng là [[You aren't in Room 9.]]
+
+== a8 | Bốn điều cần nhớ
+bảng: Bốn điều cần nhớ
++v {k:I am} Ben. · {k:You are} Rosa.
++v I’m {k:not} Ben.
++v {k:Are you} Rosa?
++v {k:Yes, I am}. · {k:No, I’m not}.
+cam tự tin: Vậy là bạn đã học xong [[I am]] và [[you are.]] Mình nhắc lại nhé. [[I]] đi với [[am,]] [[you]] đi với [[are.]] Nói không phải thì thêm [[not.]] Hỏi thì đưa [[are]] hoặc [[am]] lên đầu. Trả lời thì nói [[Yes, I am,]] hoặc [[No, I'm not.]]
+cam chào: Phần sau, bạn sẽ tự điền và tự viết những câu này. Hẹn gặp bạn ở phần sau nhé.
