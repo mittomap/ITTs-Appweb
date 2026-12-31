@@ -29,6 +29,7 @@
 | Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, danh hiệu, **màn hình rộng, cỡ hiển thị, nút Cỡ chữ** (luật: docs/10 mục 63, 85), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
 | **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database (tài khoản, dữ liệu học, đơn, Mentor), **kho bài tập, đề từng kỳ thi**, nâng cấp database, sơ đồ database (`docs/so-do-database/`), chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
+| **App, trang quản trị, Cổng Mentor có những trang nào, ai xem, địa chỉ gì** | `docs/so-do-trang.md` (máy dựng, `scripts/so-do-trang.js`); web: file cùng tên ở repo web |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.
 

@@ -55,7 +55,7 @@ const boChuThich = (s) => s.replace(/\/\*[\s\S]*?\*\//g, (x) => x.replace(/[^\n]
   if (WEB) { const l = C.docsLech(ROOT, ['CLAUDE.md', 'docs/00-so-do-tri-thuc.md', 'docs/checklist-dong-bo.md', ...fs.readdirSync(path.join(ROOT, 'docs/luong')).map((f) => 'docs/luong/' + f)], goc); check(!l.length, 'sơ đồ tri thức: mọi file được nhắc tới còn thật', l); }
 
   /* 5b. Bản đồ, bảng "đổi cái này" có theo kịp code. Trên GitHub việc "Bản đồ tri thức" của ci.yml báo ✗ riêng, ở đây chỉ in để không chặn đưa app lên */
-  { const S = require('./so-do-test.js'), k = S.kiem(), l = [...k.mat, ...k.thieu, ...S.bang(), ...S.lienKet()], t = 'bản đồ tri thức theo kịp code: file, trang nào cũng có người nhắc và thuộc một hàng của bảng (so-do-test.js)'; if (process.env.GITHUB_ACTIONS && l.length) console.log(`XEM  ${t}:\n       ` + l.join('\n       ')); else check(!l.length, t, l);
+  { const S = require('./so-do-test.js'), k = S.kiem(), l = [...k.mat, ...k.thieu, ...S.bang(), ...S.lienKet(), ...S.soDoTrang()], t = 'bản đồ tri thức theo kịp code: file, trang nào cũng có người nhắc và thuộc một hàng của bảng (so-do-test.js)'; if (process.env.GITHUB_ACTIONS && l.length) console.log(`XEM  ${t}:\n       ` + l.join('\n       ')); else check(!l.length, t, l);
     if (WEB && fs.existsSync(path.join(WEB, 'scripts/so-do-test.js'))) { const c = (f) => fs.readFileSync(f, 'utf8'); canh(c(path.join(WEB, 'scripts/so-do-test.js')) === c(path.join(ROOT, 'scripts/so-do-test.js')) ? [] : ['chép scripts/so-do-test.js sang repo web'], 'so-do-test.js ở hai repo giống nhau'); } }
 
   /* 6. Ảnh, clip ở phần khách của app (màn mở đầu, Học thử): đêm 23/12 đổi "Buổi" thành "Bài" mà clip màn mở đầu vẫn chiếu "Buổi 1" */

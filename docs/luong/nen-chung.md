@@ -10,6 +10,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 |---|---|
 | `src/thu-tu-ma.json` | Thứ tự nạp mã của app (`app`) và trang quản trị (`quanTri`); thêm file JS thì thêm dòng ở đây |
 | `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
+| `scripts/so-do-trang.js` | Dựng `docs/so-do-trang.md`: app, trang quản trị, Cổng Mentor có trang nào, ai xem (`build.sh` tự gọi). Thêm trang thì thêm một dòng vào `TRANG`, quên thì `so-do-test.js` báo |
 | `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`) |
 | `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi. Không đẩy thẳng main sang nhánh đó, không gộp nhánh đó về main |
 | `scripts/tach-artifact.sh` | Tách gói admin quá 32 MiB thành hai nửa cho bản sao đăng artifact (docs/03 mục 5) |

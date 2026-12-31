@@ -62,6 +62,8 @@ printf '{"v":"%s"}\n' "$V" > version.json
 node scripts/trang-goi.js $V
 # Trang tĩnh cho đường dẫn không dấu # (luyen-tap/index.html, admin/, 404.html...) và thẻ chia sẻ của index.html
 node scripts/trang-tinh.js
+# Sơ đồ trang cho người tra (docs/so-do-trang.md); thiếu dòng thì chỉ nhắc, so-do-test.js mới báo lỗi
+node scripts/so-do-trang.js || true
 # Màn mở đầu có sẵn trong index.html: chụp lại từ app vừa dựng, khác bản cũ thì ghi lại trang (không có Playwright thì giữ bản đã lưu)
 [ "$(node scripts/man-dau.js)" = "đổi" ] && node scripts/trang-goi.js $V && node scripts/trang-tinh.js || true
 echo "build $V: $(wc -c < dist/hv-$V.js) B js học viên (+ $(cat dist/hoc-$V.js dist/sau-$V.js dist/de-$V.js dist/react-$V.js dist/man-$V.js dist/bai-*-$V.js | wc -c) B tải sau), $(wc -c < dist/app-$V.js) B js admin, $(wc -c < dist/app-$V.css) B css"
