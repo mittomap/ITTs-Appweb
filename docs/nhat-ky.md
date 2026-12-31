@@ -4,7 +4,9 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
-- [app][web] **Học thử không chen vào luồng tư vấn** (anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ"): bỏ lời mời ở trang chủ khách, đầu chặng, cạnh Chọn lộ trình, người hết hạn; trên web bỏ dưới video, popup chặng, khối Đăng ký, landing. Mục Học thử trên menu web chờ anh chốt thanh đầu trang. docs/10 mục 88.
+- [app][web] **Học thử không chen vào luồng tư vấn** (anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ"): bỏ lời mời ở trang chủ khách, đầu chặng, cạnh Chọn lộ trình, người hết hạn; trên web bỏ dưới video, popup chặng, khối Đăng ký, landing. Mục Học thử trên menu web chờ anh chốt thanh đầu trang. docs/10 mục 89.
+- [app] **Cỡ chữ và phông đi theo tài khoản** (Team academic yêu cầu), bỏ dòng "Chỉ đổi trên máy này"; đăng nhập máy nào cũng thấy lựa chọn cũ. Không thêm bảng, cột. Vá kèm: bố cục khi phông chưa tải tới (biểu đồ kỹ năng, thẻ khóa, ô trình độ TOEIC), bảng Thêm câu trong trình soạn tự đóng khi trang vừa cuộn. docs/02 mục cuối, docs/10 mục 85, 86.
+- [app] **Menu trái có một thang giãn cách** (Team academic: menu chật): app, trang quản trị, Cổng Mentor dùng chung; laptop thấp chỉ mở một nhánh. docs/10 mục 88, bài kiểm `scripts/gian-cach-menu-test.js`.
 - [app] **Nút trên thanh đầu trang đều nhau** (Team academic yêu cầu): cùng cao, bo góc, cỡ chữ, cỡ hình, khoảng cách ở app, màn làm bài, trang quản trị, Cổng Mentor; bài kiểm `nut-dau-trang-test.js`. docs/10 mục 87.
 - [app][web] **Nguyên tắc và bài kiểm cho thanh đầu trang** (anh yêu cầu): số mục, khoảng thở, trang khóa tách khỏi phần trong trang. Web, app chưa đổi giao diện, anh tạm ngưng để cân nhắc. docs/10 mục 87.
 - [app] **Cỡ hiển thị sẵn trên máy tính từ 90% lên 100%** (anh duyệt); nút Cỡ chữ đổi từ ba nút sang thanh kéo có điểm Mặc định, Lớn, Rất lớn (Team academic yêu cầu). Web giới thiệu theo cùng cỡ. docs/02 mục cuối, docs/10 mục 1, 2, 63, 85.

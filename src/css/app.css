@@ -34,10 +34,18 @@ p{margin:0}
 
 /* ---------- Khung ứng dụng ---------- */
 .shell{display:flex;min-height:calc(100vh * var(--vf, 1))}
+/* Thang giãn cách menu dọc (docs/10 mục 88): menu trái app, trang quản trị, Cổng Mentor cùng đọc 5 số này. Màn thấp thì đổi cả thang một lượt ở đây, không ép riêng một nhánh hay một mục.
+   --nav-cha: cao mục cha; --nav-con: cao mục con; --nav-g: giữa hai mục cha; --nav-gc: giữa hai mục con, cha với con đầu; --nav-gn: từ mục con cuối tới mục cha kế. data-cao: A.applyUiZoom (util.js) */
+:root{--nav-cha:48px;--nav-con:40px;--nav-g:4px;--nav-gc:2px;--nav-gn:10px}
+[data-cao]{--nav-cha:44px;--nav-con:36px}
+[data-cao~=thap]{--nav-cha:40px;--nav-con:34px;--nav-gn:8px}
+[data-cao~=lun]{--nav-cha:36px;--nav-con:32px}
+[data-cao~=het]{--nav-g:3px;--nav-gn:6px}
 .side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow-y:auto;overscroll-behavior:contain;width:248px;flex:none;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--ink)}
 .brand b{font-size:18px;font-weight:700;display:block;line-height:1.1;white-space:nowrap}.brand small{font-size:12px;color:var(--mute);white-space:nowrap}
-.nav-a{display:flex;align-items:center;gap:12px;height:48px;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
+.side>nav{gap:var(--nav-g)}
+.nav-a{display:flex;align-items:center;gap:12px;height:var(--nav-cha);flex:none;padding:0 14px;border-radius:12px;color:var(--ink2);text-decoration:none;font-weight:500;font-size:15px}
 .nav-a:hover{background:var(--soft)}
 .nav-a[aria-current=page]{background:var(--acT);color:var(--acI);font-weight:600}
 .nav-a svg{flex:none}
@@ -57,14 +65,13 @@ p{margin:0}
 }
 /* Nhánh Luyện tập, Module khác ở menu trái (app.js tach): hàng cha có mũi tên, hàng con thụt vào, nối bằng một đường mảnh như cây thư mục. Menu chỉ có biểu tượng giữ một mục Luyện tập */
 .nav-a.nav-gon{display:none}
-.nav-cay{display:flex;flex-direction:column;gap:2px}
+.nav-cay{display:flex;flex-direction:column;gap:var(--nav-gc)}.nav-cay:has(.nav-con):not(:last-child){margin-bottom:calc(var(--nav-gn) - var(--nav-g))}
 .nav-cha{width:100%;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}.nav-cha.trong{color:var(--ink);font-weight:600}.nav-cha[aria-current=true]{background:var(--acT);color:var(--acI)}
 .nav-cha .chev{display:flex;flex:none;margin-left:auto;color:var(--mute);transition:transform .2s}.nav-cha .nav-n+.chev{margin-left:0}.nav-cha[aria-expanded=true] .chev{transform:rotate(180deg)}
-.nav-con{display:flex;flex-direction:column;gap:2px;margin-left:23px;padding-left:13px;border-left:1px solid var(--line2)}
-.nav-con .nav-a{height:38px;padding:0 12px;font-size:14.5px;gap:8px}.nav-con .nav-a svg{flex:none}
-[data-nhanh=modules] .nav-con .nav-a{padding:0 6px 0 12px}[data-cao] .side:has([data-nhanh=modules] .nav-con) .side-course{display:none}@media (max-height:1080px){.side:has([data-nhanh=modules] .nav-con) .side-course{display:none}} /* màn không đủ cao cho cả nhánh dài lẫn thẻ Tiếp tục học: gập nhánh là thẻ hiện lại */
+.nav-con{display:flex;flex-direction:column;gap:var(--nav-gc);margin-left:23px;padding-left:10px;border-left:1px solid var(--line2)} /* 23 + 1 + 10 + 12: biểu tượng mục con thẳng mép chữ mục cha */
+.nav-con .nav-a{height:var(--nav-con);padding:0 8px 0 12px;font-size:14.5px;gap:8px}
+[data-cao] .side:has([data-nhanh=modules] .nav-con) .side-course{display:none}@media (max-height:1180px){.side:has([data-nhanh=modules] .nav-con) .side-course{display:none}} /* màn không đủ cao cho cả nhánh dài lẫn thẻ Tiếp tục học: gập nhánh là thẻ hiện lại */
 @media (max-width:1023px){.nav-a.nav-gon{display:flex}.nav-cay{display:none}}
-@media (min-width:1024px){[data-cao] .side:has(.nav-cay) .nav-a{height:41px}[data-cao] .side .nav-con .nav-a{height:34px}} /* data-cao: A.applyUiZoom (util.js) */
 @media (max-width:759px){
   .side{display:none}
   .topbar .brand{display:flex}
@@ -503,7 +510,7 @@ button.ses-h:hover{background:var(--soft2)}
 
 /* ---------- Thương hiệu The Tutors (logo trắng trên nền đỏ) ---------- */
 .brand{padding:0 0 14px}
-@media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}}
+@media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}.side{--nav-cha:48px}}
 @media (max-width:759px){.topbar .brand{padding:0}.topbar .brand-logo{padding:6px 10px;border-radius:10px;box-shadow:0 2px 0 var(--redD)}.topbar .brand-logo img{width:auto;height:30px;max-width:none}}
 @media (max-width:1023px){.side .brand .brand-logo{display:flex}}
 .prog-card{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:12px 18px}
@@ -674,7 +681,9 @@ button.ses-h:hover{background:var(--soft2)}
 .side-course .bar{height:6px}
 .side-course .sc-go{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;color:var(--ac)}
 .crumb nav{display:flex;align-items:center;gap:8px;min-width:0;font-size:15px}
-.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap}
+.crumb nav a{color:var(--mute);text-decoration:none;font-weight:600;white-space:nowrap;flex:0 1000 auto;min-width:0;overflow:hidden;text-overflow:ellipsis} /* thiếu chỗ thì lối về rút trước, tên trang giữ đủ */
+.crumb h1{flex:0 1 auto;min-width:0}.topbar.has-crumb:not(.g-top) .stats{flex:none}
+@media (min-width:760px) and (max-width:1439px){.topbar.has-crumb:not(.g-top) .crumb nav>:is(a,span){display:none}} /* laptop: nút ← đã là lối về, nhường chỗ cho tên trang */
 .crumb nav a:hover{color:var(--ac)}
 .crumb nav span{color:var(--line2);font-weight:700}
 @media (max-width:759px){.crumb nav a,.crumb nav span{display:none}}
@@ -870,7 +879,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .b-g{background:var(--grnI);box-shadow:0 4px 0 color-mix(in srgb,var(--grnI) 70%,#000)}
 
 /* Module khác: Luyện gõ nhanh + Nhìn tranh gõ từ */
-.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:linear-gradient(135deg,var(--mt),var(--card));border-bottom:1px solid var(--line);color:var(--mc)}
+.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--mc)}
 .mod-art small{font-size:13px;font-weight:600;color:var(--mute)}
 .pic-set{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;cursor:pointer;color:var(--ink);font:inherit}
 .pic-row span{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px}
@@ -2471,6 +2480,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 /* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
 .gl-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:stretch}
 .gl-cards button{display:flex;flex-direction:column;justify-content:center;width:100%}
+@media (min-width:760px){.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"] button{padding-left:8px;padding-right:8px}} /* năm ô chữ dài trong cột hẹp: hai hàng, không ép mỗi ô ba dòng */
 .gl-cards button:disabled{opacity:1;background:var(--soft2,var(--bg));color:var(--faint);border-color:transparent}
 .gl-cards button:disabled small{color:var(--faint)}
 @media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
@@ -3664,8 +3674,9 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
 /* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
 [data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
-@media (min-width:1024px){[data-cao~=thap] .side:has(.nav-cay) .nav-a{height:38px}[data-cao~=thap] .side .nav-con .nav-a{height:32px}[data-cao~=lun] .side:has(.nav-cay) .nav-a{height:35px}[data-cao~=lun] .side .nav-con .nav-a{height:30px}[data-cao~=lun] .side{padding-block:12px}
-[data-cao~=thap] .side:has([data-nhanh=modules] .nav-con){padding-bottom:0}[data-cao~=thap] [data-nhanh=modules] .nav-con{gap:1px}[data-cao~=thap] .side [data-nhanh=modules] .nav-con .nav-a{height:27px}[data-cao~=thap] .side:has(.nav-cay) [data-nhanh=modules]:has(.nav-con)~.nav-a{height:34px}[data-cao~=lun] .side [data-nhanh=modules] .nav-con .nav-a{height:26px}[data-cao~=lun] .side:has(.nav-cay) [data-nhanh=modules]:has(.nav-con)~.nav-a{height:30px}} /* mở nhánh Module khác: chỉ mục con và các mục bên dưới sát lại, mục phía trên đứng yên */
+@media (min-width:1024px){[data-cao~=thap] .side{padding-block:14px}[data-cao~=thap] .side .brand{padding-bottom:10px}[data-cao~=lun] .side{padding-block:12px}[data-cao~=lun] .side .brand{padding-bottom:6px}[data-cao~=het] .side{padding-block:8px}[data-cao~=het] .side .brand-logo img{max-width:88px}[data-cao~=het] .side .brand{padding:0 8px 2px}}
+/* Menu dài hơn màn: dải mờ báo còn mục (data-con) nằm sát mép dưới màn, trừ phần đệm của menu; không thì nó phủ mờ mục ở giữa */
+:is(.side,.qtr-side)[data-con]::after{bottom:-18px;height:40px;margin-top:-40px}
 @media (max-width:759px){.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar button.tab{font-size:10.5px}}
 /* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */
@@ -3905,6 +3916,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g .rd-box .rd{padding-top:12px;padding-bottom:8px}.hz-g .rd{--rg:8px}
   .hz-g .rd-i{margin-bottom:8px;padding:5px 6px 5px 12px;flex-wrap:wrap;gap:4px 10px}.hz-g .rd-i>span{flex:1 1 130px}.hz-g .rd-i b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} /* tên đầy đủ đã có ở đầu thẻ */
   .g-own1 .g-own-info{padding-left:12px;padding-right:12px}.g-own1 .g-own-st .gl-ci{padding:5px 10px}
+  .g-own1 .g-own-l{gap:8px 16px}
   .g-own1 .g-own-l2{gap:4px 14px}.g-own1 .g-own-l2 small{font-size:12.5px}.g-own1 .g-own-l2 b{font-size:14px}.g-own1 .g-own-l2>span:not(.g-own-l){gap:5px}
 }
 @media (min-width:1200px){ /* đủ rộng chắc chắn mới đưa dòng chặng lên cạnh nhãn, hẹp hơn thì giữ dưới tên bài */
@@ -3912,6 +3924,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g.hz-ngan .hz-s{order:1}.hz-g.hz-ngan .hz-t{order:2;flex:1 1 100%}.hz-g.hz-ngan .hz-a{order:3;flex:1 1 100%}
 }
 /* máy tính bảng dọc: tên bài nhỏ một nấc để vừa một dòng; bớt khoảng trên dưới để tên bài dài hai dòng thẻ vẫn không quá 500px */
+@media (min-width:901px) and (max-width:1199px){.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px;gap:6px}.g-own1 .g-own-st .gl-ci{min-height:42px;padding:3px 12px}}
 @media (min-width:760px) and (max-width:900px){.hz-g.hz-rs .hz-t{font-size:19px}.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g.hz-rs .hz-be{padding-right:20px;padding-left:12px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px}.g-own1 .g-own-st .gl-ci{padding:3px 10px;gap:6px}.g-own1 .g-own-st .gl-cit small{font-size:12.5px}}
 @media (min-width:760px) and (max-width:900px){.g-own1 .g-own-l2{column-gap:16px}.g-own1 .g-own-l2 .g-own-l{column-gap:12px}.g-own1 .g-own-l2 b{font-size:14px}}
 
@@ -4433,7 +4446,6 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .cc-hang{display:flex;align-items:flex-start;gap:6px}.cc-hang>div{flex:1;min-width:0}.cc-hang>span{flex:none;width:18px;text-align:center;font-weight:700;color:var(--mute);line-height:32px;font-size:13px}.cc-hang>span:last-child{font-size:20px}
 .cc-moc{position:relative;height:40px;margin:-4px 13px 0}.cc-moc button{position:absolute;top:0;transform:translateX(-50%);min-width:44px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;cursor:pointer}
 .cc-moc button.l{transform:translateX(-13px)}.cc-moc button.r{transform:translateX(calc(-100% + 13px))}.cc-moc button[aria-pressed=true]{font-weight:700;color:var(--ink);background:var(--soft2)}@media (hover:hover){.cc-moc button:hover{background:var(--soft)}}
-.cc-cho small{font-size:13px;color:var(--mute)}
 @media (max-width:759px){.cc-hop .cc-cho{width:auto}}
 /* Màn phải trọn một khung hình và menu trái: A.applyUiZoom tính --vk, --vs */
 .shell:has(.g-top) .content,.shell:has(.tv-trang) .content{zoom:var(--vk,1);--vf:var(--vfk,1)}
