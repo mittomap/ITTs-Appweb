@@ -713,6 +713,7 @@ Nút trong dải báo dùng đúng `.btn.btn-sm` kèm kiểu màu có thật (`b
 
 - **Phóng cả giao diện theo cửa sổ**, không chỉ nới khối nội dung: chữ, thẻ, nút, menu lớn cùng tỉ lệ, màn nào cũng đầy như trên laptop. Chuẩn là 1680 × 860 px trang; cửa sổ nhỏ hơn thì giữ cỡ đặt trong admin (100%). Màn 1920 không đổi so với lúc cỡ sẵn còn là 90%, chỉ laptop thấy chữ to lên. `A.rongZoom`, `A.applyUiZoom` trong `src/js/util.js`.
 - **Hai lề bằng nhau, vừa đủ cho bé nổi** (96px trang, từ cửa sổ 1360px): bé không đè lên viền thẻ, nội dung không lệch về phía menu ("vẫn cần cân đối"). Thanh trên thẳng mép nội dung. Cửa sổ 760 đến 1359px không đủ chỗ cho lề đó: bé nhỏ 44px, áp sát mép phải như trên điện thoại, lề 52px (máy tính bảng dưới 1024px: bé 36px, lề 40px).
+- **Tên trang trên thanh trên không bị cắt trước cụm nút** (31/12/2026): cửa sổ 760 đến 1439px ẩn lối về bằng chữ (nút ← đã là lối về); cụm nút bên phải không bao giờ co lại, trước đó số ngày học bị đè.
 - Trình duyệt thu nhỏ thì app vẫn đầy; phóng to (Ctrl/Cmd +) thì chữ to lên thật.
 - Trang mới dùng `.content`, lưới `.g-auto`; không đặt bề rộng riêng cho cả trang. Khối theo chiều cao màn thì dựa vào `html[data-cao]` (cộng dồn `vua thap lun het`, viết `[data-cao~=thap]`; menu và thẻ Tiếp tục học gọn dần, trang dưới 785px mới ẩn thẻ), không dùng `@media (max-height)` vì trang đã phóng.
 - Áp cho app học viên, trang khách (khách giữ khung 1200px), trang quản trị, trình soạn và Cổng Mentor (`.qtr-content` rộng tới 1720px). Tắt: admin › Cỡ hiển thị › Màn hình rộng (`DISPLAY.uiFill`).
@@ -785,6 +786,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Hộp Liên hệ, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
 - **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Chỗ khác cần hình nhóm thì dùng lại đúng hình, màu của menu (`mau` ở `next/man/quan-tri/khung.tsx`). Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
+- Màu riêng chỉ nằm ở biểu tượng; mảng nền lớn sau biểu tượng để xám trơn, không chuyển màu theo từng mục (anh, 31/12/2026, trang Module khác).
 
 ## 68. Ô chọn xổ xuống: một kiểu cho mọi nơi, chữ không bị cắt (30/12/2026, Team academic gửi ảnh ô chọn chặng ở Tiến độ: "bị che mất chữ và các dropdown bị xấu")
 
@@ -961,19 +963,19 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Mã JS hỏi bề rộng màn để chọn bố cục thì dùng `A.khopMan('(max-width:700px)')`, `A.rongMan()`**, không dùng `matchMedia`, `innerWidth`: hai cái đó không biết cỡ chữ đã chọn. Đo vị trí thì vẫn `innerWidth` và `A.zf()` như mục 63.
 - Khối dùng `100vw`, `100vh` thì viết `calc(100vw * var(--vf,1))`.
 - Điện thoại dừng ở mức trang còn rộng 320px: máy 390 tới 121%, máy 375 tới 117%, máy 360 tới 112%, thanh kéo dừng ở đó; máy 320 không có nút. Bản 320px của app phải luôn đúng, vì người chọn chữ lớn trên điện thoại thấy đúng bản đó.
-- Thả tay là đổi ngay, vẫn ở đoạn đang đọc, bài đang làm giữ nguyên. Nhớ theo máy, không theo tài khoản: máy tính và điện thoại cần cỡ khác nhau.
+- Thả tay là đổi ngay, vẫn ở đoạn đang đọc, bài đang làm giữ nguyên. **Đi theo tài khoản** (Team academic 31/12/2026, thay cách nhớ theo máy của bản đầu): đăng nhập máy nào cũng thấy cỡ chữ, phông đã chọn. Lưu đúng số đã chọn; màn không tới được mức đó thì dừng ở mức gần nhất (90% ở máy tính là 100% trên điện thoại, 140% là 121% trên máy 390) và không sửa số đã lưu. Khách, tài khoản mẫu, trang quản trị, Cổng Mentor không có tài khoản riêng để lưu nên nhớ trên máy. Khách đã chọn rồi mới đăng nhập: tài khoản có lựa chọn thì theo tài khoản, chưa có thì nhận lựa chọn của khách, nhưng chỉ sau khi hỏi máy chủ. Tài khoản mẫu, trang quản trị có ô nhớ riêng, không lẫn sang học viên. Đăng xuất thì máy về cỡ của khách. Hộp không ghi dòng giải thích.
 - **Màn phải vừa một khung (mục 71) thu riêng phần thân, không thu cả trang:** `--vk` (`A.applyUiZoom`) giữ thân trang khách và Tư vấn lộ trình ở cỡ cũ khi cỡ sẵn là 100%; `--vs` thu nhẹ menu trái khi chỉ thiếu một chút là đủ chỗ cho thẻ Tiếp tục học. Người dùng tự kéo lớn thì mọi thứ cùng lớn, trang được phép cuộn. Màn chờ (`scripts/trang-goi.js`) dùng cùng công thức, sửa thì sửa cả hai.
 - Kiểm: `scripts/co-chu-test.js`.
 - **Nút hiện ra giữa chừng không được làm thanh trên xuống hàng.** Thanh đầu bài học luôn một hàng, tên bài dài thì rút gọn; màn dưới 1440 ẩn chữ "Xong x/y phần" (còn vòng %). Lỗi thật 31/12: câu sai đầu tiên làm hiện nút Câu sai, cả trang tụt 60px đúng lúc xem lời giải. Thanh trang khách khi có nút giỏ (mở bán) vẫn giữ đủ mọi nút: bớt lề, thu logo, không ẩn nút nào. Kiểm: `bam-test.js`, `smoke-test.js`.
 
 ## 86. Người học tự chọn phông, phông mặc định giữ nguyên (31/12/2026, Team academic: "sẵn cho chọn font chữ luôn, chọn những font nổi bật và hỗ trợ tiếng việt chuẩn làm chung cái này")
 
-- Nằm trong hộp Cỡ chữ (`src/js/phong.js`). **Mặc định vẫn là Plus Jakarta Sans** (mục 69, anh xác nhận 31/12); ai tự chọn thì chỉ máy đó thấy phông khác. Trang quản trị, Cổng Mentor, web, hợp đồng, ảnh danh hiệu luôn dùng phông mặc định.
+- Nằm trong hộp Cỡ chữ (`src/js/phong.js`). **Mặc định vẫn là Plus Jakarta Sans** (mục 69, anh xác nhận 31/12); ai tự chọn thì chỉ người đó thấy phông khác, đi theo tài khoản như cỡ chữ. Trang quản trị, Cổng Mentor, web, hợp đồng, ảnh danh hiệu luôn dùng phông mặc định.
 - Ba phông thêm, đều miễn phí (giấy phép OFL), có đủ dấu tiếng Việt: **Nunito** (tròn, mềm), **Be Vietnam Pro** (người Việt vẽ, dấu cân), **Andika** (SIL làm cho người mới học đọc: I, l, 1 khác hẳn nhau). Không quá ba phông thêm: nhiều hơn thì người học phân vân, mỗi phông lại phải soi bố cục.
 - Đã loại: Lato, Figtree, DM Sans, Poppins, Outfit, Rubik, Atkinson Hyperlegible Next vì bản Google Fonts không có bộ chữ tiếng Việt; Lexend vì anh vừa đổi khỏi phông này.
+- **Bố cục phải đúng cả khi phông chưa tải tới** (mạng chậm, bị chặn: máy dùng phông có sẵn, có máy rộng hơn 15%). Bộ kiểm trên GitHub gặp đúng cảnh này 31/12/2026: nhãn biểu đồ đè nhau, thẻ khóa cao quá, ô chữ bị ép ba dòng. Chỗ dễ vỡ thì đo thật (`useGon` ở `BieuDo.tsx`) hoặc cho thêm hàng, không ép ô.
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
-
 
 ## 87. Thanh đầu trang không ngợp: ít mục, có khoảng thở, trang tách khỏi phần trong trang (31/12/2026, anh: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm")
 
@@ -985,3 +987,24 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Mục anh đã chốt (Học cùng Mentor, Giáo viên 1-1, nút Zalo xanh có logo) không tự bỏ, tự giấu: dựng thử rồi hỏi.
 - Thanh khách của app chưa đạt: 5 mục cộng 5 nút, đang chờ anh quyết. Bài kiểm giữ mức hiện tại ở `CHO`, chỉ được tốt hơn; sửa xong thì xóa `CHO`.
 - Kiểm: `scripts/thanh-dau-test.js` (app), `scripts/kiem-tra-thanh-dau.js` (web), chung thước `scripts/thanh-dau-do.js`.
+
+## 88. Menu dọc: một thang giãn cách, không ép riêng một nhánh (31/12/2026, Team academic gửi ảnh menu trái: "chưa có bộ quy tắc giãn cách, nhìn chật chội quá")
+
+- **Lỗi cũ:** mở Module khác thì riêng năm mục con bị ép còn 26px, cách nhau 1px, các mục bên dưới còn 30px, trong khi VSTEP, APTIS ngay trên cao 30px, cách 2px. Mỗi lần thiếu chỗ lại ép thêm một chỗ nên cùng một menu có bốn nhịp.
+- **Thang chung** là năm biến ở đầu `src/css/app.css`; menu trái app, trang quản trị, Cổng Mentor cùng đọc:
+
+| Biến | Là gì | Màn rất cao (trên 1000) | 960 đến 1000 | 840 đến 960 | 785 đến 840 (laptop) | Dưới 785 (laptop thấp) |
+|---|---|---|---|---|---|---|
+| `--nav-cha` | Cao mục cha | 48 | 44 | 40 | 36 | 36 |
+| `--nav-con` | Cao mục con | 40 | 36 | 34 | 32 | 32 |
+| `--nav-gc` | Giữa hai mục con, cha tới con đầu | 2 | 2 | 2 | 2 | 2 |
+| `--nav-g` | Giữa hai mục cha | 4 | 4 | 4 | 4 | 3 |
+| `--nav-gn` | Mục con cuối tới mục cha kế | 10 | 10 | 8 | 8 | 6 |
+
+  Chiều cao tính theo px của trang sau khi phóng (`data-cao`, `A.applyUiZoom`), nên đúng cả khi người học kéo Cỡ chữ.
+- **Thiếu chỗ thì đổi cả thang một nấc, không ép riêng mục nào.** Mục con không dưới 32px, mục cha không dưới 36px. Vẫn thiếu thì theo thứ tự: ẩn thẻ Tiếp tục học, chỉ mở một nhánh và thu nhỏ logo (dưới 785; bấm mở, gập lúc này không đè lựa chọn ở màn thường), cuối cùng mới cuộn riêng menu, có dải mờ ở mép dưới thấp hơn một mục và mục đang mở luôn nằm trong khung.
+- **Khoảng cách nói lên quan hệ:** trong nhánh hẹp hơn giữa hai mục cha, sau nhánh rộng gấp đôi giữa hai mục cha.
+- **Trục:** biểu tượng mục con thẳng mép chữ mục cha; đường nối nằm dưới biểu tượng mục cha. Nền mục đang mở cách chữ ít nhất 6px mỗi bên.
+- Menu chỉ còn biểu tượng (dưới 1024px): ô bấm luôn 48px, không theo nấc.
+- Thêm menu dọc mới thì đọc năm biến này, không ghi số riêng. Quản trị web chép `admin.css` nên theo cùng thang laptop vừa (40, 34).
+- Kiểm: `scripts/gian-cach-menu-test.js`.

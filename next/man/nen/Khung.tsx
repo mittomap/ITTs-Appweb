@@ -255,7 +255,7 @@ function Khung({ v, hash, lan }: { v: Man; hash: string; lan: number }) {
     <div className="shell">
       <aside className="side" aria-label="Điều hướng chính">
         <Logo />
-        <nav className="stack" style={{ gap: 4 }} data-tour-at="nav">
+        <nav className="stack" data-tour-at="nav">
           <Menu L={M.trai} lop="nav-a" />
         </nav>
         <TheHoc />
@@ -298,4 +298,14 @@ A.khung = (o, v, hash, moi) => {
       <div key={lan} id="full" data-re="" />
     </>
   ) : <Khung v={v} hash={hash} lan={lan} />));
+  /* Menu trái dài hơn màn: cuộn riêng menu cho mục đang mở nằm trọn trong khung, trang đứng yên */
+  const s = moi ? o.querySelector<HTMLElement>('.side') : null,
+    d = s && s.scrollHeight > s.clientHeight + 1 ? [...s.querySelectorAll<HTMLElement>('[aria-current=page],[aria-current=true]')].find((x) => x.offsetHeight) : null;
+  if (s && d) {
+    const r = s.getBoundingClientRect(),
+      m = d.getBoundingClientRect(),
+      z = r.height / s.clientHeight || 1;
+    if (m.bottom > r.bottom - 16 * z) s.scrollTop += (m.bottom - r.bottom) / z + 16;
+    else if (m.top < r.top + 16 * z) s.scrollTop -= (r.top - m.top) / z + 16;
+  }
 };

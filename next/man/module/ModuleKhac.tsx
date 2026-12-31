@@ -11,7 +11,7 @@ function The({ id, hinh, nhan, dau }: { id: MaModule; hinh: string; nhan: string
       className="card mod-card flex flex-col overflow-hidden p-0"
       data-mod={id}
       data-tour-at={dau ? 'mod-mua' : undefined}
-      style={kieu({ '--mc': M.color, '--mt': M.tint })}
+      style={kieu({ '--mc': M.color })}
     >
       <div className="mod-art [&_span]:text-44 [&_span]:font-extrabold [&_span]:leading-none [&_span]:grid [&_span]:place-items-center">
         <span>

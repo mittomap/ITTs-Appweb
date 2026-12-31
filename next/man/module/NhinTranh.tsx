@@ -125,11 +125,11 @@ function LamBai({ so }: { so: number }) {
           <button className="btn b-o" data-act="back" onClick={() => di(GOC)}>
             Danh sách bài
           </button>
-          <button className="btn b-o" data-act="again" onClick={lamLai}>
+          <button className={'btn ' + (n < 5 ? 'b-r' : 'b-o')} data-act="again" onClick={lamLai}>
             Làm lại
           </button>
           {so + 1 < A.PIC_SETS.length ? (
-            <button className="btn b-r" data-act="nextset" onClick={baiSau}>
+            <button className={'btn ' + (n < 5 ? 'b-o' : 'b-r')} data-act="nextset" onClick={baiSau}>
               {'Bài tiếp '}
               <Icon ve="next" s={16} />
             </button>
