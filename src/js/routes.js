@@ -34,9 +34,10 @@
     /* Sổ câu sai riêng của Luyện tập và của Thi thử */
     practiceWrong: () => '#/luyen-tap/so-cau-sai',
     mockWrong: () => '#/thi-thu/so-cau-sai',
+    /* untimed: true không bấm giờ, false có bấm giờ, bỏ trống: chưa chọn, bấm link thì hiện hộp chọn (views/practice.js) */
     exam: (id, untimed) => {
       const T = (A.PRACTICE || []).find((x) => x.id === id), sk = T ? T.skill : String(id).split('-')[0];
-      return '#/luyen-tap/' + (SK[sk] || sk) + '/' + deOf(id, sk) + (untimed ? '/khong-bam-gio' : '');
+      return '#/luyen-tap/' + (SK[sk] || sk) + '/' + deOf(id, sk) + (untimed == null ? '' : untimed ? '/khong-bam-gio' : '/bam-gio');
     },
     /* Xem lại bài luyện đã nộp gần nhất của một đề (A.lastResult) */
     result: (id) => A.url.exam(id) + '/ket-qua',
@@ -80,7 +81,7 @@
     [/^#\/course\/([\w-]+)$/, (m) => U.course(m[1])],
     [/^#\/learn\/(\w+)$/, (m) => U.lesson(m[1])],
     [/^#\/practice$/, () => U.practice()],
-    [/^#\/exam\/([\w-]+)(\/luyen)?$/, (m) => U.exam(m[1], !!m[2])],
+    [/^#\/exam\/([\w-]+)(\/luyen)?$/, (m) => U.exam(m[1], m[2] ? true : undefined)],
     [/^#\/drill\/(\w+)$/, (m) => U.drill(m[1])],
     [/^#\/mock$/, () => U.mocks()],
     [/^#\/mock\/([\w-]+)$/, (m) => U.mock(m[1])],

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu c42bffe9b350ed82 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2e90356e41c26004 */
 *,
 ::before,
 ::after {
@@ -1066,6 +1066,9 @@
 }
 .flex-row {
   flex-direction: row;
+}
+.flex-nowrap\! {
+  flex-wrap: nowrap !important;
 }
 .flex-wrap {
   flex-wrap: wrap;
@@ -2362,10 +2365,6 @@
 .outline-none {
   --tw-outline-style: none;
   outline-style: none;
-}
-.select-none {
-  -webkit-user-select: none;
-  user-select: none;
 }
 .\[--thB\:\#E4E7ED\] {
   --thB: #E4E7ED;
@@ -4257,9 +4256,6 @@
 .\[\&_input\]\:h-0\.25 input {
   height: calc(4px * 0.25);
 }
-.\[\&_input\]\:h-4 input {
-  height: calc(4px * 4);
-}
 .\[\&_input\]\:h-4\.5 input {
   height: calc(4px * 4.5);
 }
@@ -4268,9 +4264,6 @@
 }
 .\[\&_input\]\:w-0\.25 input {
   width: calc(4px * 0.25);
-}
-.\[\&_input\]\:w-4 input {
-  width: calc(4px * 4);
 }
 .\[\&_input\]\:w-4\.5 input {
   width: calc(4px * 4.5);
@@ -4283,9 +4276,6 @@
 }
 .\[\&_input\]\:flex-none input {
   flex: none;
-}
-.\[\&_input\]\:\[accent-color\:var\(--ac\)\] input {
-  accent-color: var(--ac);
 }
 .\[\&_input\]\:\[accent-color\:var\(--red\)\] input {
   accent-color: var(--red);

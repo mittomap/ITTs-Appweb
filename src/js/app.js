@@ -47,7 +47,7 @@
     [/^#\/luyen-tap\/luyen-nhanh$/, () => A.views.drill('daily')],
     [/^#\/luyen-tap\/dang-cau\/([\w-]+)$/, (m) => A.views.drill(ID.drill(m[1]))],
     [/^#\/luyen-tap\/bai-mentor\/([^/]+)$/, (m) => A.views.drill('', D(m[1]))],
-    [/^#\/luyen-tap\/(core|doc|nghe|viet|noi|tong-hop)\/([^/]+)(\/khong-bam-gio|\/ket-qua)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), m[3] === '/ket-qua' ? 'xem' : m[3] ? 'luyen' : undefined)],
+    [/^#\/luyen-tap\/(core|doc|nghe|viet|noi|tong-hop)\/([^/]+)(\/khong-bam-gio|\/bam-gio|\/ket-qua)?$/, (m) => A.views.exam(ID.exam(m[1], m[2]), { '/ket-qua': 'xem', '/bam-gio': 'gio', '/khong-bam-gio': 'luyen' }[m[3]])],
     [/^#\/thi-thu(?:\/kho-de-([\w-]+))?$/, (m) => A.views.mocks(m[1])],
     [/^#\/thi-thu\/([^/]+)$/, (m) => A.views.mock(ID.mock(m[1]))],
     [/^#\/module$/, () => (A.views.more ? A.views.more() : null)], /* khách không tải gói này: rẽ sang trang Học thử ở dưới */
@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798698183';
+  A.LOGO = 'assets/logo.png?v=1798699940';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };

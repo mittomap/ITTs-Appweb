@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 1e0a0d8fe2601028 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu fa3fb971845534a2 */
 *,
 ::before,
 ::after {
@@ -1303,6 +1303,9 @@
 }
 .flex-nowrap {
   flex-wrap: nowrap;
+}
+.flex-nowrap\! {
+  flex-wrap: nowrap !important;
 }
 .flex-wrap {
   flex-wrap: wrap;
@@ -5022,9 +5025,6 @@
 }
 .\[\&_input\]\:\[accent-color\:\#16181D\] input {
   accent-color: #16181D;
-}
-.\[\&_input\]\:\[accent-color\:var\(--ac\)\] input {
-  accent-color: var(--ac);
 }
 .\[\&_input\]\:\[accent-color\:var\(--grn\)\] input {
   accent-color: var(--grn);
