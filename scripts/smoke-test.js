@@ -27,10 +27,8 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
       if (vp.width > 1000) check(!skew.length, `${vp.width}px ${r}: nút đáy thẻ cùng hàng thẳng nhau${skew.length ? ': ' + skew.join(' ; ') : ''}`);
       /* Khối đầu trang gọn (docs/10 mục 7): trang dùng A.pageHead (.ph) thì khối này không cao quá 110px trên máy tính, 160px trên điện thoại,
          và những trang chính dưới đây phải dùng nó (không tự làm khối đầu trang kiểu riêng, to, có nhãn lặp tên trang) */
-      const PH_PAGES = [/* Luyện tập, Thi thử, Module khác và các trang con không có khối đầu trang (anh 30/12/2026) */ '#/dang-ky-thi', '#/ho-so/dang-ky-thi'];
       const ph = await p.evaluate(() => [...document.querySelectorAll('#app .ph')].filter((e) => e.getClientRects().length).map((e) => Math.round(e.getBoundingClientRect().height)));
       const phMax = vp.width > 1000 ? 110 : 160; /* điện thoại: có nút chính thì nút xuống hàng riêng */
-      if (PH_PAGES.includes(r)) { const hz = await p.locator('#view > * .hz:visible, #view > .hz:visible, #view .hz-c:visible').count(); check(ph.length + (ph.length ? 0 : hz) === 1, `${vp.width}px ${r}: có đúng 1 khối đầu trang dùng chung (.ph hoặc khối mở đầu .hz), có ${ph.length} .ph, ${hz} .hz`); };
       if (ph.length) check(ph.every((h) => h <= phMax), `${vp.width}px ${r}: khối đầu trang cao ${ph.join(', ')}px, tối đa ${phMax}px`);
       /* Thanh trên cùng chỉ có đúng 1 nút bánh răng Quản trị (gộp Vào trang quản trị + Sửa trực tiếp), không lặp khi gộp code */
       const [nAdm, hasBar] = await p.evaluate(() => [document.querySelectorAll('.chip-adm').length, !!document.querySelector('.topbar')]);

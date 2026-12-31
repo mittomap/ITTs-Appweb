@@ -54,7 +54,7 @@ const TRANG = {
   'module/cau-mau': ['Module luyện thêm', MOI, 'Câu mẫu để viết thư, viết luận'],
 
   'hoi-mentor': ['Hỗ trợ và tài khoản', HV, 'Xếp hàng, gọi video với Mentor'],
-  'dang-ky-thi': ['Hỗ trợ và tài khoản', HV, 'Các lần đã đăng ký thi'],
+  'dang-ky-thi': ['Hỗ trợ và tài khoản', HV, 'Chưa gửi lần nào thì là biểu mẫu; đã gửi thì là danh sách các lần đăng ký'],
   'dang-ky-thi/moi': ['Hỗ trợ và tài khoản', HV, 'Gửi thông tin và tuần muốn thi', 'Đăng ký thi mới'],
   'dang-ky-thi/[ma]': ['Hỗ trợ và tài khoản', HV, 'Xem một lần đăng ký', 'Một lần đăng ký thi', 'dang-ky-thi/x'],
   'dang-ky-thi/[ma]/sua': ['Hỗ trợ và tài khoản', HV, 'Sửa thông tin đã gửi', 'Sửa một lần đăng ký thi', 'dang-ky-thi/x/sua'],

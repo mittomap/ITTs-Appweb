@@ -3457,7 +3457,7 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .gl-q .gl-optrow{margin-top:10px}
 /* Trang chưa có dữ liệu: bày việc làm được thay cho khoảng trống */
 .hz-sk .hz-n .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;margin-bottom:6px}
-.hz-sk .hz-n .bar{display:block;height:8px;margin:8px 0 4px;border-radius:9px;background:var(--soft2)}.hz-sk .hz-n small{margin-top:6px;display:inline-flex;align-items:center;gap:4px}.er-3 .hz-n{flex-direction:row;align-items:center;gap:14px}
+.hz-sk .hz-n .bar{display:block;height:8px;margin:8px 0 4px;border-radius:9px;background:var(--soft2)}.hz-sk .hz-n small{margin-top:6px;display:inline-flex;align-items:center;gap:4px}
 /* Đề thi thử TOEIC: bộ câu (views/mock-sets.js) */ /* điện thoại: thanh đầu bài thi cao thấp tùy phần, thanh này không ghim để khỏi bị che */
 .ts-h{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .ts-h h4{display:none}

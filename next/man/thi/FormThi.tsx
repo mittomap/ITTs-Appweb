@@ -3,9 +3,9 @@ import { A, type DangKy, type NhapThi, type ThongTin } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, useDuLieu } from '../nen/man';
-import { DayBuoc, X } from './chung';
+import { DayBuoc, DongRieng, X } from './chung';
 
-/* Biểu mẫu Đăng ký thi 3 bước: kỳ thi, thời gian; thông tin cá nhân; xem lại và gửi. Mở từ /dang-ky-thi/moi và /dang-ky-thi/<mã>/sua.
+/* Biểu mẫu Đăng ký thi 3 bước: kỳ thi, thời gian; thông tin cá nhân; xem lại và gửi. Mở từ /dang-ky-thi (chưa gửi lần nào), /dang-ky-thi/moi và /dang-ky-thi/<mã>/sua.
    Đang điền thì lưu nháp trên máy sau mỗi lần gõ; gửi hỏng vẫn còn nháp. */
 const BUOC = ['Kỳ thi, thời gian', 'Thông tin cá nhân', 'Xem lại và gửi'];
 const NAM = 365.25 * 864e5;
@@ -40,7 +40,7 @@ type Mau = {
 };
 const khoaNhap = (cu: DangKy | null) => A.thi.DK0 + (cu ? '-' + cu.id : '');
 const tuoi = (dob: string) => (new Date(A.thi.today()).getTime() - new Date(dob).getTime()) / NAM;
-const dangGui = () => /^#\/dang-ky-thi\/.*(moi|sua)$/.test(A.loc.hash);
+const dangGui = () => /^#\/dang-ky-thi(\/moi|\/.*sua)?$/.test(A.loc.hash);
 
 /* Kỳ thi này đang có đăng ký chưa xong thì không mở thêm */
 const daCo = (ky: string, cu: DangKy | null) =>
@@ -135,7 +135,7 @@ const TuyY = () => (
   </>
 );
 
-function FormThi({ cu }: { cu: DangKy | null }) {
+export function FormThi({ cu, onDung }: { cu: DangKy | null; onDung?: () => void }) {
   const ve = useDuLieu(),
     T = A.thi,
     ref = useRef<Mau>(null),
@@ -175,6 +175,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
   /* Mọi thay đổi trên form đi qua đây */
   const doi = (lam: () => void) => {
     M.dung = true;
+    onDung?.();
     lam();
     luuNhap();
     ve();
@@ -600,6 +601,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
         </div>
       ) : null}
       {step ? <p className="muted m-0 text-15">{X(step === 1 ? 'erTip2' : 'erTip3')}</p> : null}
+      {step === 1 ? <DongRieng /> : null}
       {[buocThoiGian, buocCaNhan, buocXem][step]()}
       {step === 0 && !F.exam ? null : (
         <div className="row er-nav [border-top:1px_solid_var(--line)] pt-4">
@@ -621,10 +623,11 @@ function FormThi({ cu }: { cu: DangKy | null }) {
 dangKy('examRegNew', (id) => {
   const cu = id ? A.examRegs.find(id) || null : null;
   if (id && (!cu || !A.thi.OPEN.includes(cu.status))) return () => A.views.examRegDetail(id); /* trung tâm đã đăng ký xong: chỉ xem */
+  const co = A.examRegs.all().length > 0; /* chưa gửi lần nào: đây cũng là trang Đăng ký thi, không có gì để quay về */
   return {
-    title: cu ? 'Sửa đăng ký thi' : 'Đăng ký thi',
+    title: cu ? 'Sửa đăng ký thi' : co ? 'Đăng ký mới' : 'Đăng ký thi',
     edit: () => (document.querySelector('.er-wsteps li:nth-child(2).cur') ? '#/chu-giao-dien/reg-purposes' : '#/don-dang-ky-thi'),
-    crumb: [A.url.examRegs(), 'Đăng ký thi'],
+    crumb: co ? [A.url.examRegs(), 'Đăng ký thi'] : undefined,
     than: <FormThi cu={cu} />,
   };
 });

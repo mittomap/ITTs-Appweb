@@ -301,7 +301,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module (mở cho mọi người) |
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh`, `#/ho-so/danh-hieu` | Hồ sơ, Bạn đồng hành, Bộ sưu tập danh hiệu |
-| `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
+| `#/dang-ky-thi` (chưa gửi thì là biểu mẫu, đã gửi thì là danh sách), `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
 | `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán, biên nhận đơn, giỏ hàng |
 
 Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, `#/hang-cho-mentor`, `#/lich-ca`, `#/hoc-vien-da-gap`, `#/bao-su-co`. Admin quản lý Mentor ở `#/mentor-phan-ca`.
