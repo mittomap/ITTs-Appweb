@@ -7,6 +7,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - [app][web] **Sơ đồ trang** (Team academic yêu cầu): mọi trang của app, web, hai trang quản trị, Cổng Mentor, kèm ai xem. Máy dựng `docs/so-do-trang.md` ở từng repo, thêm trang mà quên ghi thì `so-do-test.js` báo.
 - [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu): Vừa, Lớn, Rất lớn; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
 - [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
+- [app] **Tách nút Hướng dẫn riêng khỏi Liên hệ trung tâm** (Team academic yêu cầu): Liên hệ có Zalo, hotline, Hỏi Mentor; Hướng dẫn có Xem hướng dẫn trang này, Hỏi bé. docs/02 mục Nút Hướng dẫn, docs/10 mục 73.
 
 ## 30/12/2026
 
