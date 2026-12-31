@@ -452,7 +452,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 - **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
 - **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
 - **Không có trang cụt:** link sai, link của tài khoản khác, chưa đăng nhập đều nói vì sao và có nút đi tiếp (`A.views.notFound`, `GUEST_WALL`).
-- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; trên thanh trên cùng có nút Hướng dẫn (xem hướng dẫn, hỏi bé) và nút Liên hệ trung tâm (mục 73).
+- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; trên thanh trên cùng có nút Hướng dẫn (xem hướng dẫn, hỏi bé) và nút Liên hệ (mục 73).
 - Kiểm tự động: `scripts/ux-test.js`.
 
 ## 41. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
@@ -602,6 +602,12 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Hai nút đứng cạnh nhau cao bằng nhau, thẳng hàng.** Không để một nút `btn`, một nút `btn-sm` trong cùng hàng. Kiểm: `NUT=1 node scripts/bo-cuc.js`.
 - **Nút mở Zalo luôn dùng `A.icon.zalo`** (web: `ic('zalo')`), không dùng bong bóng chat. Bong bóng chat để cho Hỏi Mentor.
 - **Nút mở Zalo màu xanh, nút tư vấn màu chính** (anh, 30/12/2026): `A.icon.zalo` là logo Zalo thật, `.btn` có logo này tự thành xanh nhờ `.btn:has(.ic-zl)` ở `app.css`, `site.css` (nút chính nền #0068FF, `b-o` nền xanh nhạt). Chỉ nút mở Zalo, nhắn Zalo dùng logo này. Nút Tư vấn lộ trình, Hỏi tư vấn viên, Liên hệ tư vấn viên theo màu nút chính (`b-r`, web `b-f`), biểu tượng `chat`. Dạng link chữ có logo thì logo xanh, chữ giữ màu chính. Không tự tô màu ở từng nút.
+- **Logo, màu của kênh nào chỉ dùng cho nút dẫn tới đúng kênh đó** (anh, 31/12/2026: "Tính đồng bộ trong thiết kế bị bỏ sót", "nút này bản chất mở ra nhiều hình thức tư vấn, sao e chọn hiển thị logo zalo"). Tra theo chữ trên nút:
+  - Chữ có "Zalo" (Tư vấn qua Zalo, Hỏi lịch mở qua Zalo): logo Zalo, màu xanh ở **mọi chỗ**, kể cả nút mở khung chép tin trước (anh chốt 22/12/2026) và nút trên thanh đầu trang. Trên thanh đầu trang và cạnh nút chính màu đỏ thì nền xanh nhạt, để mỗi màn chỉ một nút đậm; là nút chính của khối (Hỏi lịch mở, Mở Zalo và dán tin) thì nền xanh đậm.
+  - Chữ chỉ nói tư vấn, liên hệ: icon `chat`, màu nút chính, không logo Zalo.
+  - Nút mở nhiều cách liên hệ (nút Tư vấn nổi của web, nút Liên hệ trên thanh của app): icon `chat`; logo Zalo, Messenger, icon điện thoại nằm ở từng dòng bên trong. Icon điện thoại chỉ cho nút bấm là gọi.
+  - Đừng đặt icon, màu theo từng chỗ: web dùng `nutCls`, `nutIc` (`render.js`), app dùng `NutZalo` (`khach/chung.tsx`), cả hai tự chọn theo chữ nên đổi chữ trong quản trị thì icon theo.
+  - Máy bắt: thước `scripts/nut-kenh-do.js`, chạy trong `nhom-viec-test.js` (app, admin, Cổng Mentor) và `kiem-tra-nut.js` (web).
 - **"Bài", không phải "buổi" (anh chốt 23/12/2026).** Trong app, admin, web: "Bài 5", "24 bài", "bài học". "Buổi" chỉ dùng cho giờ gặp người thật (Mentor, học 1-1, lớp có giáo viên) và giờ trong ngày (buổi tối). Chỗ dễ lẫn với bài tập, bài nộp thì viết đủ "bài học".
 - **Chữ "Buổi" trong nội dung kéo từ OLMS giữ nguyên ở file dữ liệu**, lúc đóng gói `scripts/chu-bai.js` mới đổi thành "Bài học". Đừng sửa tay file dữ liệu: lần kéo sau sẽ tưởng bài đã đổi và mất tiến độ của học viên.
 - **Tư vấn và chỗ bán ghi số bài học, số đề thi thử và số giờ tối thiểu.**
@@ -775,7 +781,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
-- **Hộp Liên hệ trung tâm, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
+- **Hộp Liên hệ, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
 - **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Chỗ khác cần hình nhóm thì dùng lại đúng hình, màu của menu (`mau` ở `next/man/quan-tri/khung.tsx`). Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 

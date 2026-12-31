@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 47af9e4ad86a8b2d */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 5ce508e65696a2dc */
 *,
 ::before,
 ::after {
@@ -2691,11 +2691,6 @@
   }
   .min-1024\:text-mute {
     color: var(--mute);
-  }
-}
-@media (min-width: 1100px) {
-  .min-1100\:hidden {
-    display: none;
   }
 }
 @media (min-width: 1360px) {

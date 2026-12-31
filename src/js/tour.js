@@ -34,7 +34,7 @@
     profile: { name: 'Thanh trên: Hồ sơ' },
     admin: { name: 'Thanh trên: bánh răng Quản trị (Vào trang quản trị / Sửa trực tiếp)' },
     tutor: { name: 'Góc dưới: bé (đã đăng nhập thì bé ẩn, bước tự bỏ qua; dùng chỗ Hướng dẫn, Liên hệ ở thanh trên)', side: 'left' },
-    help: { name: 'Thanh trên: nút Hướng dẫn và nút Liên hệ trung tâm', all: true },
+    help: { name: 'Thanh trên: nút Hướng dẫn và nút Liên hệ', all: true },
     'kh-list': { name: 'Khóa học: hàng Khóa học của bạn (bấm vào trang khóa)' },
     ctabs: { name: 'Khóa học: khối Tư vấn đạt mục tiêu mới (trên cùng, khi đã có khóa)' },
     goalplan: { name: 'Khóa học: nút Bắt đầu tư vấn / bộ Tư vấn đạt mục tiêu (chọn lộ trình từ đầu ra, ngày thi)' },
@@ -121,10 +121,10 @@
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
   A.admTourBtn = (st) => TAT() ? '' : `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;
-  /* Hai nút Hướng dẫn, Liên hệ trung tâm (Team academic 31/12/2026). Khách và màn hẹp ghi chữ ngắn; màn hẹp thì chữ nhỏ dưới biểu tượng như nút Sổ tay (.chip-help, .chip-guide ở app.css) */
-  A.tourBtn = () => { const x = (k) => A.esc(A.uiTx(k)), t = x('hbHelpT'), G = !!(A.auth && A.auth.guest), nut = (hub, lop, ic, h, chu) => `<button type="button" class="chip-stat chip-btn ${lop} text-ink flex-none" data-hub="${hub}" data-tour-at="help" title="${h}" aria-label="${h}" aria-haspopup="dialog">${ic}${chu}</button>`;
+  /* Hai nút Hướng dẫn, Liên hệ (Team academic 31/12/2026). Anh rút "Liên hệ trung tâm" còn "Liên hệ" cùng ngày, mọi cỡ màn một chữ; màn hẹp thì chữ nhỏ dưới biểu tượng như nút Sổ tay (.chip-help, .chip-guide ở app.css) */
+  A.tourBtn = () => { const x = (k) => A.esc(A.uiTx(k)), t = x('hbHelpT'), nut = (hub, lop, ic, h, chu) => `<button type="button" class="chip-stat chip-btn ${lop} text-ink flex-none" data-hub="${hub}" data-tour-at="help" title="${h}" aria-label="${h}" aria-haspopup="dialog">${ic}${chu}</button>`;
     return nut('guide', 'chip-guide', A.icon.guide(18), x('hbGuideT') + ': ' + x('hbGuideS'), `<span class="whitespace-nowrap">${x('hbGuideT')}</span>`)
-      + nut('help', 'chip-help', A.icon.chat(18), t + ': ' + x('hbHelpS'), `${G ? '' : `<span class="lh-d whitespace-nowrap max-1099:hidden">${t}</span>`}<span class="lh-n whitespace-nowrap${G ? '' : ' min-1100:hidden'}">${x('hbHelpN')}</span>`); };
+      + nut('help', 'chip-help', A.icon.chat(18), t + ': ' + x('hbHelpS'), `<span class="whitespace-nowrap">${t}</span>`); };
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const narrow = () => A.rongMan() < 640;
@@ -416,7 +416,7 @@
     if (!ADM && !MP && !force && A.auth && A.auth.guest) return; /* khách (chưa đăng nhập): màn khách gọn, không tự chạy tour; đăng nhập rồi mới chạy */
     /* Đơn đang chờ xác nhận hoặc vừa mua (2 ngày) mà chưa học bài nào: để học viên lo xong đơn, vào học rồi tour mới chạy */
     if (!ADM && !MP && !force && A.tourWait && A.tourWait()) return;
-    /* Chưa học bài nào thì không phủ Trang chủ (vòng chấm 5): học viên vừa đăng nhập hay quay lại hôm sau phải thấy ngay nút học. Làm xong vài câu rồi tour mới tự chạy một lần; muốn xem sớm thì mở ở nút Liên hệ trung tâm */
+    /* Chưa học bài nào thì không phủ Trang chủ (vòng chấm 5): học viên vừa đăng nhập hay quay lại hôm sau phải thấy ngay nút học. Làm xong vài câu rồi tour mới tự chạy một lần; muốn xem sớm thì mở ở nút Liên hệ */
     if (!ADM && !MP && !force && !daHoc()) return;
     if (navigator.webdriver && !Q.has('tour')) return;
     const t0 = Date.now();

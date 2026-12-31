@@ -38,6 +38,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `scripts/chu-thuong.js` | Mở trình duyệt cho bài kiểm. Bài có vai học viên TOEIC thêm `.hienThu()` để thấy như lúc kỳ thi đang ẩn đã mở lại; máy chụp ảnh, quay clip đặt `sessionStorage['itts-nhu-hv']` để tài khoản quản trị nhìn như học viên |
 | `o-chon.js` | Danh sách xổ xuống của mọi thẻ `<select>` (docs/10 mục 68); màn mới không phải khai báo gì. Kiểu ở phần `o-chon` cuối `app.css`. Web chép cả hai khi đồng bộ. Test `o-chon-test.js` |
 | `scripts/can-doi-do.js`, `can-doi-test.js` | Thước đo bố cục (docs/10 mục 66), web chép nguyên `can-doi-do.js`; màn mẫu kém và mẫu gọn ở `test/mau/bo-cuc.js`. Không đo hộp thoại, điện thoại |
+| `scripts/nut-kenh-do.js` | Thước đo logo, màu nút theo kênh Zalo, gọi, tư vấn (docs/10 mục 52b); `nhom-viec-test.js` dùng, web chép nguyên |
 | `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, tối đa 3 thiết bị (lỗi `dev`), thẻ nhắc `A.tkNote` (lời mời lưu của tài khoản cũ chỉ ở Hồ sơ; lỗi lưu, sai mật khẩu, mật khẩu tạm hiện cả Trang chủ). Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
@@ -69,7 +70,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
-| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ trung tâm (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |

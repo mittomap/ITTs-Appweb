@@ -2966,7 +2966,7 @@ html:has(.g-top),body:has(.g-top),.shell:has(.g-top){background:var(--card)}
 .sn-done summary::-webkit-details-marker{display:none}.sn-done summary b{flex:1}.sn-done summary svg{flex:none;color:var(--ink2)}.sn-done[open] summary svg:last-child{transform:rotate(90deg)}
 .sn-done summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;min-height:32px}.sn-done .sn-read{margin-top:10px;font-size:16px}
 
-/* Lối đi chung (views/hub.js, 22/12/2026): hàng bấm được trong hộp Liên hệ trung tâm, hộp Thêm, trang Bài thầy giao; thanh chọn sổ câu sai */
+/* Lối đi chung (views/hub.js, 22/12/2026): hàng bấm được trong hộp Liên hệ, hộp Thêm, trang Bài thầy giao; thanh chọn sổ câu sai */
 .hb-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border:0;border-radius:12px;background:var(--soft2);color:var(--ink);font:inherit;text-align:left;text-decoration:none;cursor:pointer}
 .hb-row>svg{flex:none;color:var(--mute)}.hb-tx{flex:1;min-width:0;display:flex;flex-direction:column}.hb-row .hb-tx b{color:var(--ink);display:flex;align-items:center;gap:8px;font-size:15px}.hb-tx small{color:var(--mute);font-size:13px;line-height:1.4}
 @media (hover:hover){.hb-row:hover{background:var(--soft)}}
@@ -4286,7 +4286,6 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .lt-c:nth-child(1){--lt:color-mix(in srgb,var(--tvL) 88%,#fff)}.lt-c:nth-child(3){--lt:color-mix(in srgb,var(--tvL) 84%,#000)}.lt-c:nth-child(n+4){--lt:color-mix(in srgb,var(--tvL) 68%,#000)}
 .lt-so{background:var(--lt)}.lt-c:not(:last-child)::before{content:"";position:absolute;left:18px;top:calc(50% + 22px);height:calc(100% + 12px - 44px);border-left:2px dashed color-mix(in srgb,var(--tvL) 60%,var(--card))}
 /* Nút Hướng dẫn, Liên hệ (docs/10 mục 73). Thanh bài học: luôn chữ ngắn. Chỗ hẹp: chữ nhỏ dưới biểu tượng, cùng dáng nút Sổ tay, không đẩy thanh thành hai hàng */
-.l-top .chip-help .lh-d{display:none}.l-top .chip-help .lh-n{display:inline}
 .g-top :is(.chip-help,.chip-guide):is(.chip-help,.chip-guide){flex-direction:column;justify-content:center;gap:2px;height:44px;min-width:50px;padding:0 5px;border-radius:12px;font-size:11px;line-height:1.1}.g-top :is(.chip-help,.chip-guide) svg{width:16px;height:16px}
 @media (max-width:1099px){.l-top :is(.chip-help,.chip-guide):is(.chip-help,.chip-guide){flex-direction:column;justify-content:center;gap:2px;height:44px;min-width:50px;padding:0 5px;border-radius:12px;font-size:11px;line-height:1.1}.l-top :is(.chip-help,.chip-guide) svg{width:16px;height:16px}}
 @media (max-width:899px){.topbar :is(.chip-help,.chip-guide):is(.chip-help,.chip-guide){flex-direction:column;justify-content:center;gap:2px;height:44px;min-width:50px;padding:0 5px;border-radius:12px;font-size:11px;line-height:1.1}.topbar :is(.chip-help,.chip-guide) svg{width:16px;height:16px}}@media (max-width:640px){.l-top .chip-help.chip-help{display:none}} /* trong bài học trên điện thoại: Liên hệ, Cỡ chữ là dòng trong hộp Hướng dẫn */
