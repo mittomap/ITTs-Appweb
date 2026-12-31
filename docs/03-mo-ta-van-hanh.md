@@ -292,7 +292,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa; trang khóa của kỳ thi, mở sẵn chặng trong mã (`vstep-b1`, `aptis-b2`...), mã kỳ thi (`aptis`) thì mở chặng đang học |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
-| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
+| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/bam-gio, /khong-bam-gio]` | Luyện tập, một đề |
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
@@ -344,7 +344,6 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 |---|---|---|
 | `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `next/man/luyen-tap/may.ts` |
 | `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `next/man/thi-thu/mayVstep.ts`, `mayNhieuPhan.ts` |
-| `itts-timer-per` | Đề nào bật bấm giờ | `next/man/luyen-tap/LuyenTap.tsx` |
 | `itts-exam-regs` | Đăng ký thi, bản sao từ máy chủ, số giấy tờ đã che | `examreg.js` |
 | `itts-exam-reg-draft[-<mã>]` | Đơn đăng ký thi đang điền dở (**có số giấy tờ**, gửi xong tự xóa) | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |

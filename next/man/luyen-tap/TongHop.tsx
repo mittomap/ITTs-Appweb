@@ -1,10 +1,10 @@
 import { useLayoutEffect, useRef } from 'react';
-import { A } from '../nen/app';
+import { A, chu } from '../nen/app';
 import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
-import { cot } from '../nen/lam-bai';
+import { GioLam, cot } from '../nen/lam-bai';
 import { useMay, useNhip } from '../nen/may';
-import { MotDe } from './MotDe';
+import { ChoBatDau, MotDe } from './MotDe';
 import { daVao, type MayTongHop } from './mayTongHop';
 
 const t = A.uiTx;
@@ -23,7 +23,7 @@ function Thanh({ H }: { H: MayTongHop }) {
     <header className="exam-bar mx-bar max-900:flex-wrap">
       <div className="row" style={{ gap: 12 }}>
         {at < 0 ? (
-          <a className="ib" href={A.url.kho(A.examOf(P))} aria-label="Thoát bài luyện">
+          <a className="ib" href={A.url.kho(A.examOf(P))} aria-label="Thoát bài luyện" data-guard={H.dongHo && H.started ? t('cgThoat') : undefined}>
             <Icon ve="back" />
           </a>
         ) : (
@@ -36,7 +36,7 @@ function Thanh({ H }: { H: MayTongHop }) {
           <b>{P.title}</b>
         </div>
       </div>
-      {at < 0 && !Object.keys(H.bai().p).length ? null : (
+      {H.started && !(at < 0 && !Object.keys(H.bai().p).length) ? (
         <nav className="mk-steps flex items-center gap-1.5 flex-wrap ml-auto mr-3 max-860:order-3 max-860:w-full max-860:m-0 max-480:[&:has(>.mk-step:nth-of-type(5))]:gap-1 max-480:[&:has(>.mk-step:nth-of-type(5))]:flex-nowrap max-480:[&:has(>.mk-step:nth-of-type(5))]:overflow-x-auto max-480:[&:has(>.mk-step:nth-of-type(5))]:[scrollbar-width:none] max-480:[&:has(>.mk-step:nth-of-type(5))]:min-w-0" aria-label="Các phần của đề" ref={day}>
           {B.map((b, i) => {
             const xong = H.xong(i) && !H.boQua(i);
@@ -55,7 +55,8 @@ function Thanh({ H }: { H: MayTongHop }) {
             );
           })}
         </nav>
-      )}
+      ) : null}
+      {H.dongHo && H.started ? <GioLam M={H} con={() => H.left} thap={60} tong={P.mins * 60} chu={chu('mkConLai1', 'còn lại')} /> : null}
       <Html
         h={A.reportBtn(
           { where: P.title + (at < 0 ? '' : ' · ' + H.nhan(at)), ...A.duongDe(at < 0 ? P : A.mixPart(P, at)) },
@@ -69,7 +70,7 @@ function Thanh({ H }: { H: MayTongHop }) {
 function DanhSachPhan({ H }: { H: MayTongHop }) {
   const { P, B } = H,
     EX = A.examOf(P),
-    het = H.hetPhan(),
+    het = H.hetPhan() && !H.gio /* có bấm giờ: xong là sang màn kết quả */,
     ke = H.ke(),
     { r, n } = H.tong(),
     tl = (i: number) => {
@@ -114,10 +115,12 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
           {het ? null : (
             <>
               <div className="row" style={{ gap: 8 }}>
-                <span className="tag t-gray">
-                  <Icon ve="clock" s={13} />
-                  {' ' + t('mixAbout', { phut: P.mins })}
-                </span>
+                {H.dongHo ? null : (
+                  <span className="tag t-gray">
+                    <Icon ve="clock" s={13} />
+                    {' ' + t('mixAbout', { phut: P.mins })}
+                  </span>
+                )}
                 <Html h={A.diffTag(P.level)} />
               </div>
               <h2>{P.title}</h2>
@@ -134,7 +137,9 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
               const m = A.skMeta(b.skill),
                 s = H.diem(i);
               /* chưa làm thì không gắn nhãn, như thẻ đề */
-              const nhan: [string, string] | null = H.xong(i)
+              const nhan: [string, string] | null = H.gio && H.xong(i)
+                ? ['t-gray', t('mixSelf')]
+                : H.xong(i)
                 ? s
                   ? [s.r / s.n < 0.7 ? 't-amb' : 't-grn', t('mixOkOf', { dung: s.r, tong: s.n })]
                   : ['t-gray', t(H.boQua(i) ? 'mixSkip' : 'mixSelf')]
@@ -158,7 +163,7 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
           {het ? null : (
             <p className="muted flex gap-2 text-14 m-0 [&_svg]:flex-none [&_svg]:mt-0.5">
               <Icon ve="info" s={15} />
-              <span>{t('mixNote') + (tuCham ? ' ' + t(B.every((b) => b.skill === 'writing') ? 'mixNoteViet' : B.every((b) => b.skill === 'speaking') ? 'mixNoteNoi' : 'mixNoteOwn') : '')}</span>
+              <span>{H.gio ? t('mixNoteGio') : t('mixNote') + (tuCham ? ' ' + t(B.every((b) => b.skill === 'writing') ? 'mixNoteViet' : B.every((b) => b.skill === 'speaking') ? 'mixNoteNoi' : 'mixNoteOwn') : '')}</span>
             </p>
           )}
           <div className="row mx-acts gap-2.5 flex-wrap justify-end">
@@ -177,9 +182,9 @@ function DanhSachPhan({ H }: { H: MayTongHop }) {
                   </button>
                 ) : null}
               </>
-            ) : (
+            ) : ke < 0 ? null : (
               <button className="btn b-r" data-mix={ke} onClick={() => H.toi(ke)}>
-                {t(A.mixState(P).on ? 'mixGoPart' : 'mixStart', { phan: H.nhan(ke) }) + ' ›'}
+                {t(H.dangDo() ? 'mixGoPart' : 'mixStart', { phan: H.nhan(ke) }) + ' ›'}
               </button>
             )}
           </div>
@@ -203,7 +208,7 @@ function ChanPhan({ H }: { H: MayTongHop }) {
 }
 export function TongHop({ H }: { H: MayTongHop }) {
   const khung = useMay(H),
-    { at, phan, B } = H,
+    { at, phan, B, P } = H,
     b = B[at];
   return (
     <div ref={khung.ref} className={phan ? 'mx-run' : 'lesson'}>
@@ -239,7 +244,7 @@ export function TongHop({ H }: { H: MayTongHop }) {
       ) : (
         <>
           <Thanh H={H} />
-          <DanhSachPhan H={H} />
+          {H.started ? <DanhSachPhan H={H} /> : <ChoBatDau T={P} nhan={A.skMeta(P.kn || P.skill)} phu={`${t('mixParts', { n: B.length })} · ${t('tcMins', { phut: P.mins })}`} batDau={H.batDau} />}
         </>
       )}
     </div>

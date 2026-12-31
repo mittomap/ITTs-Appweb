@@ -1,6 +1,6 @@
-/* Đề luyện Tổng hợp (#/luyen-tap/tong-hop/<đề>): một đề trộn nhiều dạng bài, làm từng phần, không bấm giờ, xem đáp án ngay.
+/* Đề luyện Tổng hợp (#/luyen-tap/tong-hop/<đề>): một đề trộn nhiều dạng bài, làm từng phần. Không bấm giờ thì xem đáp án ngay từng câu; có bấm giờ thì một đồng hồ cho cả đề, xong cả đề mới xem đáp án.
    Mỗi phần chạy như một đề một kỹ năng qua một "đề con" (A.mixPart). Màn làm đề, chuyển phần, kết quả cả đề: next/man/luyen-tap/TongHop.tsx, mayTongHop.ts.
-   Bài làm giữ ở hồ sơ học viên: S.mix[<mã đề>] = { p: { <phần>: bài làm }, fin: đã ghi kết quả cả đề }. Dữ liệu mẫu: data/practice-mix.js. */
+   Bài có bấm giờ đang làm nằm ở sessionStorage của tab, xong cả đề mới chép vào hồ sơ. Bài không bấm giờ giữ ở hồ sơ học viên: S.mix[<mã đề>] = { p: { <phần>: bài làm }, fin: đã ghi kết quả cả đề }. Dữ liệu mẫu: data/practice-mix.js. */
 (function (A) {
   const { store } = A;
   const bag = () => { const s = store.get(); return (s.mix = s.mix || {}); };

@@ -744,7 +744,7 @@ export interface AppCu {
     mistakes(khoa: string): string;
     lesson(bai: string, phan?: number): string;
     course(ma: string): string;
-    exam(de: string, khongBamGio?: boolean): string;
+    exam(de: string, khongBamGio?: boolean): string; /* bỏ trống: bấm link thì hỏi có bấm giờ không */
     kho(ky: string): string;
     khoThi(ky: string): string;
     result(de: string): string;
@@ -1295,6 +1295,8 @@ export interface AppCu {
   testKinds(k: string[]): string;
   testBest(d: number): string;
   practiceDraft(T: DeLuyen): { n: number; tot: number } | null;
+  dangGio(T: DeLuyen): boolean;
+  chonGio(de: string, o?: { lai?: () => void }): void;
   mixState(T: DeLuyen): { n: number; tot: number; on: boolean };
   mixPart(T: DeLuyen, i: number): DeLuyen;
   lastResult(id: string): KetQuaCu | null;
