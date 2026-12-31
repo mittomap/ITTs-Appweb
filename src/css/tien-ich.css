@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2e90356e41c26004 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu af0d3bd1ed06306d */
 *,
 ::before,
 ::after {
@@ -1007,11 +1007,11 @@
 .grid-cols-\[repeat\(auto-fill\,minmax\(240px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
 }
-.grid-cols-\[repeat\(auto-fill\,minmax\(260px\,1fr\)\)\] {
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-}
 .grid-cols-\[repeat\(auto-fill\,minmax\(280px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.grid-cols-\[repeat\(auto-fill\,minmax\(min\(260px\,100\%\)\,1fr\)\)\] {
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
 }
 .grid-cols-\[repeat\(auto-fit\,minmax\(130px\,1fr\)\)\] {
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
