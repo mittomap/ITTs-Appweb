@@ -160,7 +160,7 @@ function NutGio() {
   if (!A.muaOn()) return null; /* tạm tắt mua trên app: ẩn giỏ hàng */
   const n = A.cart.count();
   return (
-    <a className="chip-stat chip-cart relative no-underline text-ink max-820:px-2.5 max-820:py-0" data-tour-at="cart" href={A.url.cart()} title="Giỏ hàng" aria-label={'Giỏ hàng' + (n ? `, ${n} khóa` : '')}>
+    <a className="chip-stat chip-cart relative no-underline text-ink" data-tour-at="cart" href={A.url.cart()} title="Giỏ hàng" aria-label={'Giỏ hàng' + (n ? `, ${n} khóa` : '')}>
       <Icon ve="cart" s={18} />
       {n ? <i className="not-italic absolute -top-1 -right-1 min-w-5 h-5 px-1.25 py-0 rounded-full bg-red text-white text-12 font-bold grid place-items-center border-2 border-card">{n}</i> : null}
     </a>
@@ -173,7 +173,7 @@ function NutFanpage() {
   const link = [A.CONTACT.facebook2, A.CONTACT.facebook].find((u) => /^https?:\/\//.test(u || '')),
     ten = U('followFb', 'Theo dõi fanpage');
   return link ? (
-    <a className="chip-stat chip-btn chip-fb no-underline px-2.25 py-0" href={link} target="_blank" rel="noopener" title={ten} aria-label={ten}>
+    <a className="chip-stat chip-btn chip-fb no-underline" href={link} target="_blank" rel="noopener" title={ten} aria-label={ten}>
       <Icon ve="fb" s={20} />
     </a>
   ) : null;

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu f2c4e22631c8cfce */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 63b9d274b024b22a */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3678,6 +3678,7 @@
     tour,
     hinh,
     loai: loai2,
+    gon: gon2,
     dang,
     goi,
     tt,
@@ -3694,12 +3695,17 @@
         "data-tour-at": tour,
         ...khoa && !tam ? { "data-testbuy": ky, role: "button", tabIndex: 0 } : {},
         children: [
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "tc-top flex items-center gap-2 min-h-8", children: [
-            hinh,
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "text-13 font-semibold text-ink2 [min-width:min-content]", children: loai2 }),
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "tc-top flex items-center min-h-8 " + (gon2 ? "gon flex-wrap gap-x-2.5 gap-y-2" : "gap-2"), children: [
+            gon2 ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { role: "img", "aria-label": loai2, title: loai2, children: hinh }),
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { title: ten, children: ten })
+            ] }) : /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
+              hinh,
+              /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "text-13 font-semibold text-ink2 [min-width:min-content]", children: loai2 })
+            ] }),
             tt ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "tc-st " + (dang ? "on" : "ok"), children: tt }) : goi ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "tc-st goi", children: import_app19.A.uiTx("hzTestK") }) : null
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { title: ten, children: ten }),
+          gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("h3", { title: ten, children: ten }),
           ta ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { title: ta, children: ta }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "tc-facts flex flex-wrap mt-auto pt-2.5 text-13 font-semibold text-ink2 [&_span:has(+.tag)]:mr-2", children: [
             so2.filter(Boolean).map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: x }, i)),
@@ -3737,7 +3743,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "muted", style: { fontSize: 14 }, children: phu && ds.length === 1 ? phu.replace(/ · $/, "") : phu + ds.length + " đề" })
       ] }),
       moTa ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "muted", style: { margin: 0 }, children: moTa }) : null,
-      L.length ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]", children: L.map(the) }) : null,
+      L.length ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "luoi g-auto grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]", children: L.map(the) }) : null,
       khach2 ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(import_html13.Html, { h: import_app19.A.guestMore(g.more, "", "", ky, !L.length) }) : null,
       khach2 ? null : them
     ] });
@@ -3842,6 +3848,7 @@
           khoa: !k,
           hinh: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.Icon, { ve: m.icon, s: 18 }) }),
           loai: m.name,
+          gon: true,
           dang: !!k && k.dang,
           tt: k && k.dang ? t3("tcGoing") : "",
           ten: d.ten,
@@ -3872,7 +3879,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(NutSoSai, { loai: "p", ky })
         ] })
       ] }),
-      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "luoi g-auto grid-cols-[repeat(auto-fill,minmax(260px,1fr))]", children: ds.map(the) }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "card empty", children: [
+      ds.length ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("div", { className: "luoi g-auto grid-cols-[repeat(auto-fill,minmax(min(260px,100%),1fr))]", children: ds.map(the) }) : /* @__PURE__ */ (0, import_jsx_runtime20.jsxs)("div", { className: "card empty", children: [
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(import_chung23.Be, { mood: "think", s: 72 }),
         /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("p", { children: t3("ltTrong", { ky }) })
       ] })
@@ -3916,6 +3923,7 @@
           tam,
           hinh: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)("span", { className: "ico", style: { background: m.tint, color: m.color }, children: /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(import_chung24.Icon, { ve: m.icon, s: 18 }) }),
           loai: mx ? import_app21.A.testKinds([...new Set(x.blocks.map((y2) => y2.skill))]) : m.name,
+          gon: true,
           dang: on,
           goi: x === nen,
           tt: on ? gio2 || n && !n.tot ? t4("tcGoing") : t4("mixGoing", n ? { n: n.n, tong: n.tot } : { n: mx.n, tong: mx.tot }) : import_app21.A.testBest(b) || (xong ? t4("mixSelf") : ""),
@@ -13572,7 +13580,7 @@
   };
   function NutSo({ M }) {
     const { S } = M, h = import_app57.A.notesHas(S), sai = import_app57.A.mistakes ? import_app57.A.mistakes.count(S) : 0, dt = laDienThoai(), ten = h.vocab && h.grammar ? "Sổ tay" : h.vocab ? "Sổ từ vựng" : "Sổ ngữ pháp";
-    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", style: { gap: 12 }, "data-tour-at": "lesson-notes", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", "data-tour-at": "lesson-notes", children: [
       (h.vocab || h.grammar) && !(dt && sai) ? /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)(
         "button",
         {
@@ -13616,7 +13624,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(MuiXuong, {})
         ] })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", style: { gap: 12 }, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", children: [
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.coChuBtn("bai") }),
         import_app57.A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.tourBtn() }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(NutSo, { M }),
