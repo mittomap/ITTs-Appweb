@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 2bdd95b1b0348a46 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 4ee8e8107a850915 */
 *,
 ::before,
 ::after {
@@ -3597,6 +3597,9 @@
   }
   .max-759\:grow {
     flex-grow: 1;
+  }
+  .max-759\:basis-\[60\%\] {
+    flex-basis: 60%;
   }
   .max-759\:basis-\[calc\(50\%-3px\)\] {
     flex-basis: calc(50% - 3px);
