@@ -871,7 +871,7 @@ html::-webkit-scrollbar{width:8px}html::-webkit-scrollbar-thumb{border:2px solid
 .b-g{background:var(--grnI);box-shadow:0 4px 0 color-mix(in srgb,var(--grnI) 70%,#000)}
 
 /* Module khác: Luyện gõ nhanh + Nhìn tranh gõ từ */
-.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:linear-gradient(135deg,var(--mt),var(--card));border-bottom:1px solid var(--line);color:var(--mc)}
+.mod-art{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:130px;background:var(--soft);border-bottom:1px solid var(--line);color:var(--mc)}
 .mod-art small{font-size:13px;font-weight:600;color:var(--mute)}
 .pic-set{display:flex;flex-direction:column;gap:10px;text-align:left;padding:16px;cursor:pointer;color:var(--ink);font:inherit}
 .pic-row span{width:44px;height:44px;border-radius:12px;background:var(--soft);display:grid;place-items:center;font-size:26px}
