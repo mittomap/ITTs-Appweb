@@ -41,15 +41,32 @@
     const mine = opts.includes(said.v) ? (said.by !== 'self' && !whole && opts.indexOf(top) > opts.indexOf(said.v) ? top : said.v) : '', known = mine || top;
     return { opts, val: known || (opts.includes('B2') ? 'B2' : opts[0]), set: !!known, mine, exam: ex, label: scored(ex) ? ex : '' };
   };
-  /* Ô chọn mục tiêu ở Hồ sơ, Lộ trình: học nhiều kỳ thi thì mỗi kỳ thi một ô, có tên kỳ thi. attr: 'data-f' / 'data-pf' */
-  A.targetInputs = (id, attr, label, draft) => {
-    const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam, L = own.length ? own : [cur];
-    return L.map((e, i) => { const t = A.targetField(e), k = id + (i ? '-' + e.toLowerCase() : ''), sold = A.goalGoals && A.GOAL ? A.goalGoals(A.GOAL, A.goalData(), e).map((x) => String(x[0])) : t.opts, L2 = t.opts.filter((x) => sold.includes(x) || x === t.val || x === t.mine); /* chỉ mức đang có chặng để học (C1 chưa mở thì không mời), giữ mức đã đặt từ trước */ return `<div class="field"><label for="${k}">${esc(L.length > 1 ? 'Mục tiêu ' + e : label)}</label><select id="${k}" ${attr}="target:${esc(e)}">${t.set || ((draft || {})['target:' + e]) ? '' : `<option value="">${esc(A.uiTx('goalNone'))}</option>`}${L2.map((x) => `<option ${x === ((draft || {})['target:' + e] || (t.set ? t.val : '')) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`; }).join('');
+  /* Ngày thi của từng kỳ thi. profile.examDate là ngày của kỳ thi đang học (Lộ trình, Trang chủ, đếm ngược đều đọc ô này), profile.examOf ghi ngày đó là của kỳ nào,
+     ngày của các kỳ khác cất ở profile.examDates. Học sang kỳ thi khác thì A.examDateDoi đổi chỗ hai ô, gọi trước mỗi lần vẽ màn (app.js).
+     Chưa có khóa nào thì chỉ có một ngày, theo lần tư vấn; examOf vẫn ghi kỳ đã tư vấn để mua kỳ khác thì ngày không đi nhầm */
+  const coKhoa = () => (A.COURSES || []).some((c) => c && c.owned);
+  A.examDateDoi = () => {
+    if (!coKhoa()) return; const p = store.get().profile, ky = A.targetField().exam, cu = p.examOf || ((p.examDates || {})[ky] ? (p.focus || {}).ex : '') /* bản lưu trước 31/12/2026 chưa ghi examOf */; if (!ky || cu === ky) return;
+    if (cu) { const D = Object.assign({}, p.examDates, { [cu]: p.examDate || '' }); p.examDate = D[ky] || ''; delete D[ky]; p.examDates = D; } else if (!p.examDate && !(p.examDates || {})[ky]) return; /* chưa đặt ngày nào: không ghi gì */
+    else if (!p.examDate) p.examDate = p.examDates[ky];
+    p.examOf = ky; store.save();
   };
-  /* Học viên đổi thông tin ở Hồ sơ / Lộ trình. Mục tiêu (f = 'target' hoặc 'target:VSTEP') ghi theo kỳ thi, trang chọn lộ trình đang lưu cùng kỳ thi thì đổi theo */
+  A.examDateOf = (ex) => { A.examDateDoi(); const p = store.get().profile; return (A.targetField().exam === ex ? p.examDate : (p.examDates || {})[ex]) || ''; };
+  A.setExamDate = (ex, v) => {
+    A.examDateDoi(); const p = store.get().profile;
+    if (!coKhoa() || A.targetField().exam === ex) { p.examDate = v; p.examOf = ex; } else p.examDates = Object.assign({}, p.examDates, { [ex]: v });
+    store.save();
+  };
+  /* Ngày thi, mục tiêu ở Hồ sơ, Lộ trình: mỗi kỳ thi còn hạn một dòng (next/man/nen/DongKyThi.tsx). goal trống là chưa chọn mục tiêu */
+  A.examRows = () => {
+    const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam;
+    return (own.includes(cur) ? own : [cur].concat(own)).map((e) => { const t = A.targetField(e), sold = A.goalGoals && A.GOAL ? A.goalGoals(A.GOAL, A.goalData(), e).map((x) => String(x[0])) : t.opts;
+      return { ex: e, dang: e === cur, ngay: A.examDateOf(e), goal: t.set ? t.val : '', opts: t.opts.filter((x) => sold.includes(x) || x === t.val || x === t.mine) /* chỉ mức đang có chặng để học (C1 chưa mở thì không mời), giữ mức đã đặt từ trước */ }; });
+  };
+  /* Học viên đổi thông tin ở Hồ sơ / Lộ trình. Mục tiêu (f = 'target' hoặc 'target:VSTEP') ghi theo kỳ thi, ngày thi ('examDate', 'examDate:VSTEP') cũng vậy; trang chọn lộ trình đang lưu cùng kỳ thi thì đổi theo */
   A.setProfile = (f, v) => {
     const p = store.get().profile;
-    if (/^target\b/.test(f)) { const ex = f.split(':')[1] || A.targetField().exam, G = A.goalState; if (G && G.saved().exam === ex && String(G.get().goal) !== String(v)) G.set({ goal: G.fit(ex, v) }); (p.goals = p.goals || {})[ex] = { v: String(v), by: 'self' }; } else p[f] = v;
+    if (/^target\b/.test(f)) { const ex = f.split(':')[1] || A.targetField().exam, G = A.goalState; if (G && G.saved().exam === ex && String(G.get().goal) !== String(v)) G.set({ goal: G.fit(ex, v) }); (p.goals = p.goals || {})[ex] = { v: String(v), by: 'self' }; } else if (/^examDate\b/.test(f)) A.setExamDate(f.split(':')[1] || A.targetField().exam, v); else p[f] = v;
     store.save();
   };
   /* Đầu ra của chặng đang học trong một kỳ thi (khóa đang học), '' nếu chưa có khóa của kỳ thi đó. Học viên học dần A2, B1, B2 thì đề hợp chặng này lên trước */
@@ -171,8 +188,8 @@
     /* Chưa mua khóa nào: học thử các buổi đầu (RULES.trialSes) của khóa chính; học thử xong thì mời chọn khóa */
     const S = has ? A.sessionsOf(c.id) : [], trial = S.slice(0, Math.max(0, A.rule('trialSes')));
     const t1 = trial.find((s) => !A.sessionStats(s).done);
-    /* Tài khoản chưa chọn mục tiêu: không tự gán chặng, mời chọn trước; Buổi 1 học thử là nút phụ */
-    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1, pick: 1, alt: t1 ? { href: A.url.lesson(t1.id), btn: U('heroNoneBtnKy', { n: t1.no, ky: c.exam }) } : null };
+    /* Tài khoản chưa chọn mục tiêu: không tự gán chặng, mời chọn trước. Không kèm nút học thử (31/12/2026: không cắt luồng tư vấn) */
+    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1, pick: 1 };
     if (PL && PL.pend && !t1) return { note: U('heroPendDone'), href: '#/luyen-tap', btn: U('hzPrac'), c, none: 1, pick: 1 };
     if (PL && t1) { const leg = A.changTen(c); return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U(PL.pend ? 'heroPend' : PL.dau ? 'heroPlan' : 'heroTry', { chang: leg, kythi: c.exam, dau: PL.dau, tuan: PL.wk }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1, alt: PL.pend || !A.url.goal ? null : { href: A.url.goal(c.exam), btn: U(PL.dau ? 'gxHomeBuy' : 'heroPickBtn') } }); }
     if (t1) return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U('heroNone', { khoa: kh }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1 });
@@ -342,6 +359,6 @@
   const motTocDo = (c) => { const v0 = A.startOf ? A.startOf(c.exam) : '', v = (A.startThay && A.startThay(v0)) || v0, g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : (A.startThay && A.startThay(g.id)) /* chặng gốc chưa có bài: mục của tốc độ đang học được */ || cungNhip(g) || (A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id); return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
   const kyTD = () => { const K = A.xepKy(A.examList()), hang = (c) => (A.pathOf(c.exam) || []).indexOf(c.altOf || c.id); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam) || hang(a) - hang(b)); }; /* kỳ thi còn hạn trước, trong kỳ thi thì từ chặng thấp lên */
   /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
-  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js) */
-  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: () => A.TIEN_DO_MAU };
+  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js); bản Học thử tính từ dữ liệu của học viên mẫu (hoc-thu-mau.js) */
+  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: (cid) => (A.auth && A.auth.trial && A.hocThuBieuDo ? A.hocThuBieuDo(cid) : A.TIEN_DO_MAU) };
 })(window.App);

@@ -15,13 +15,13 @@ const hep = (w) => (w <= 359 ? 1 : 0), BOT = { 'khách': hep, 'khách, đang m�
 const RONG = [1440, 1280, 1200, 1024, 820, 760, 390, 360, 320];
 (async () => {
   const b = await chromium.launch(), viec = []; if (ANH) fs.mkdirSync(ANH, { recursive: true });
-  const ca = async (ai, w, cc) => {
-    const [dn, tr, thanh, cho, it] = AI[ai], dt = w < 700, T = `${ai}, ${w}px${cc ? ', chữ ' + cc + '%' : ''}`;
+  const ca = async (ai, w, cc, khongPhong) => {
+    const [dn, tr, thanh, cho, it] = AI[ai], dt = w < 700, T = `${ai}, ${w}px${cc ? ', chữ ' + cc + '%' : ''}${khongPhong ? ', phông chưa tải tới' : ''}`;
     const c = await b.newContext({ viewport: { width: w, height: 800 }, isMobile: dt, hasTouch: dt, deviceScaleFactor: ANH ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(20000);
     try {
-      await p.addInitScript(([dn, cc]) => { localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-admin-tour-off', '1'); sessionStorage.setItem('itts-login', dn); if (cc) localStorage.setItem('itts-co-chu', cc); }, [dn, cc]);
+      await p.addInitScript(([dn, cc]) => { localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-admin-tour-off', '1'); sessionStorage.setItem('itts-login', dn); if (cc) localStorage.setItem('itts-co-chu~khach', cc), localStorage.setItem('itts-co-chu', cc); }, [dn, cc]);
       if (/mở bán/.test(ai)) await p.addInitScript(() => { window.ITTS_MUA_THU = true; }); /* đang tắt mua: chỉ ca này có nút giỏ */
-      await p.goto(B + tr); await p.waitForSelector(thanh + ' [data-hub=guide],' + thanh + ' [data-tour-open]', { state: 'attached' }); await p.waitForTimeout(500);
+      if (khongPhong) await p.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort()); await p.goto(B + tr); await p.waitForSelector(thanh + ' [data-hub=guide],' + thanh + ' [data-tour-open]', { state: 'attached' }); await p.waitForTimeout(500);
       const r = await p.evaluate(([thanh, cho]) => {
         const t = document.querySelector(thanh), z = t.getBoundingClientRect().height / t.offsetHeight || 1, k = cho === ':scope' ? t : t.querySelector(cho);
         const N = [...k.querySelectorAll('.chip-stat,.l-notes,.qtr-btn')].filter((e) => e.offsetWidth && !e.closest('.cc-hop')).map((e) => { const s = e.getBoundingClientRect(), c = getComputedStyle(e), v = e.querySelector('svg'), h = v && v.getBoundingClientRect(); return { e, ten: (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 12), l: s.left / z, r: s.right / z, cao: Math.round(s.height / z), giua: Math.round((s.top + s.bottom) / 2 / z), bo: c.borderRadius, chu: c.fontSize, vien: c.borderTopWidth, hinh: h && Math.round(h.width / z), tran: e.scrollWidth - e.clientWidth }; });
@@ -35,7 +35,7 @@ const RONG = [1440, 1280, 1200, 1024, 820, 760, 390, 360, 320];
     } catch (e) { ok(false, T + ': dừng giữa chừng', e.message.split('\n')[0]); }
     await c.close();
   };
-  for (const ai of Object.keys(AI)) { for (const w of RONG) viec.push(() => ca(ai, w, '')); for (const w of [1440, 1024, 390]) viec.push(() => ca(ai, w, '125')); }
+  for (const ai of Object.keys(AI)) { for (const w of RONG) viec.push(() => ca(ai, w, '')); for (const w of [1440, 1024, 390]) viec.push(() => ca(ai, w, '125')); for (const w of [1440, 1280, 800, 360]) viec.push(() => ca(ai, w, '', 1)); }
   await Promise.all([0, 1, 2, 3].map(async (k) => { for (let i = k; i < viec.length; i += 4) await viec[i](); }));
   await b.close(); console.log(fail ? `CÒN ${fail} LỖI` : `Đạt hết (${dem} mục, ${viec.length} ca)`); process.exit(fail ? 1 : 0);
 })();

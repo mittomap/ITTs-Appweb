@@ -48,6 +48,7 @@ function DongY({ m }: { m: MayMentor }) {
   const [vuaTich, dat] = useState(false),
     co = Q.consent(),
     thieu = m.thieuDongY && !co;
+  if (A.auth?.trial) return <p className="muted m-0 mt-0.5 text-13">{A.uiTx('tryMqNote', {})}</p>;
   if (co && !vuaTich) return null;
   return (
     <>

@@ -341,7 +341,7 @@ export function TheMucTieu({ ex }: { ex: string }) {
     bac = hoi ? null : bacCua(LG);
   const sap = !het && !!best && !best.wait && best.left <= 14; /* sắp hết hạn mới nhắc gia hạn bằng nút; còn xa thì chỉ là một dòng link */
   const tenDich = thay(chu('ownGoal', 'Mục tiêu {kythi} {daura}'), { kythi: ex, daura: dich }),
-    thi = A.store.get().profile.examDate;
+    thi = A.examDateOf(ex);
   /* Có từ 2 kỳ thi (anh 23/12/2026: "background giống nhau nên nhìn ko phân biệt được"): mỗi kỳ thi một nền nhạt, họa tiết riêng theo màu kỳ thi, tên kỳ thi to ở đầu thẻ */
   const mau = (A.EXAMS[ex] || {}).color || '',
     nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;

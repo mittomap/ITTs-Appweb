@@ -128,9 +128,11 @@ node scripts/cuon-test.js          # khung cao hơn màn hình vẫn đọc hế
 node scripts/ghim-test.js          # thanh phần thi, số câu đứng yên khi cuộn: mọi phần của đề VSTEP, APTIS, Luyện tập, 5 cỡ màn (~1 phút; smoke-test tự gọi)
 node scripts/the-chang-test.js     # thẻ chặng ở Trang chủ (docs/10 mục 74): 11 tình trạng học viên, 4 cỡ, chữ và ô không đè nhau (~30 giây; smoke-test tự gọi)
 node scripts/bieu-do-tien-do-test.js                     # khi đụng biểu đồ đầu trang Tiến độ (BieuDo.tsx, tien-do-mau.js, A.tienDo.bieuDo): 6 ca số liệu, 5 cỡ màn, vẽ đúng trị số, nhãn không đè (~30 giây; ANH=/tmp/bd chụp từng ca); smoke-test tự gọi
+node scripts/dong-ky-thi-test.js                         # khi đụng ô ngày thi, mục tiêu ở Lộ trình, Hồ sơ (DongKyThi.tsx, A.examRows, A.examDateOf, A.setExamDate ở pages.js): mỗi kỳ thi một dòng, mỗi kỳ một ngày (~20 giây; ANH=/tmp/dk chụp từng ca); smoke-test tự gọi
 node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
 node scripts/nghe-do-test.js      # Thi thử: đang nghe mà tải lại trang, mất mạng thì nghe tiếp từ chỗ dở, không mất lượt, không nghe lại từ đầu (~20 giây; smoke-test tự gọi)
+node scripts/dung-tieng-test.js   # Rời câu, rời bài thì tiếng cũ dừng: file nghe, giọng trình duyệt kể cả giọng tải chậm (~45 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
@@ -303,7 +305,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/module`, `#/module/<tu-vung|luyen-go|nghe-chep|nhin-tranh|shadowing|cau-mau>[/...]` | Module (mở cho mọi người) |
 | `#/tien-do` | Tiến độ |
 | `#/ho-so`, `#/ho-so/ban-dong-hanh`, `#/ho-so/danh-hieu` | Hồ sơ, Bạn đồng hành, Bộ sưu tập danh hiệu |
-| `#/dang-ky-thi`, `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
+| `#/dang-ky-thi` (chưa gửi thì là biểu mẫu, đã gửi thì là danh sách), `/moi`, `/<mã>`, `/<mã>/sua` | Đăng ký thi |
 | `#/thanh-toan/<mã khóa>`, `#/thanh-toan`, `#/thanh-toan/don-hang/<mã đơn>`, `#/gio-hang` | Thanh toán, biên nhận đơn, giỏ hàng |
 
 Cổng Mentor `mentor.html` (tạo khi build từ admin.html): `#/trang-chinh`, `#/hang-cho-mentor`, `#/lich-ca`, `#/hoc-vien-da-gap`, `#/bao-su-co`. Admin quản lý Mentor ở `#/mentor-phan-ca`.
@@ -428,7 +430,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - Dữ liệu học viên (`itts-app-v1`, `itts-mock-*`, `itts-exam-*`, sổ câu sai, câu hỏi Mentor, tour đã xem...: biểu thức `USER` trong auth.js) được tách bằng hậu tố: khách `<khóa>~khach`, tài khoản tự tạo `<khóa>~u<mã>`; `demo`, `admin` dùng khóa gốc (dữ liệu mẫu như trước). Cách làm: auth.js vá `localStorage.getItem/setItem/removeItem` cho các khóa đó, nên code cũ không phải sửa. **Thêm khóa localStorage mới cho dữ liệu riêng học viên thì thêm vào `USER`.** Bản thật bỏ lớp vá này (docs/04).
 - `A.rule('demoAccount')` chỉ đúng với `demo`, `admin`: tài khoản tự tạo, khách không nhận dữ liệu mẫu (khóa đã mua, đơn, câu hỏi mẫu).
 - Đăng xuất (23/12/2026, anh báo bấm xong không thấy gì): `auth.js` `go('')` đưa về trang chủ khách `#/` thay vì tải lại trang đang đứng (Hồ sơ chỉ còn thẻ mời đăng nhập), cờ `sessionStorage 'itts-bye'` để `login.js` báo một dòng `UI_TEXT.logoutDone`. Trang quản trị, Cổng Mentor, Quản trị web vẫn về khung đăng nhập của chúng.
-- Tài khoản `demo` chọn kỳ thi đang sở hữu (23/12/2026): khung bắt buộc sau mỗi lần đăng nhập, dòng Đổi trong Hồ sơ; lưu `localStorage 'itts-demo-own'` (mảng kỳ thi, chung cho mọi tab trên máy), Mentor chọn kèm ở `'itts-demo-add'`, dấu phiên `sessionStorage 'itts-demo-tab'` (`hoi` = chưa chọn, `xong`; thiếu dấu này thì phiên demo không còn giá trị), giờ rời trang `itts-demo-out` (quay lại sau hơn 3 giây, tức mở lại tab đã đóng hoặc đi trang khác rồi về, thì phải đăng nhập lại). `itts-login-last` không bao giờ ghi `demo`. Trình duyệt tự động (Playwright) đặt thẳng `itts-login = demo` thì không cần dấu. Muốn xem lại từ đầu: xóa `itts-demo-own` thì lần sau mặc định đủ ba kỳ thi. Chi tiết: docs/02 mục Tài khoản mẫu.
+- **Bản học thử (31/12/2026)** không dùng tài khoản: phiên `thu` nằm trong `sessionStorage` của thẻ (`itts-thu|<khóa>` là lớp phủ lên `localStorage`, `itts-thu-kem` phần mua thêm đã chọn, `itts-thu-tour` tour tới bước nào, `itts-thu-truoc` phiên trước khi vào). Thoát thì dọn hết và trở lại phiên trước. Hộp đăng nhập từ chối `demo`; phiên `demo` cũ còn trên máy người dùng tự thành khách. Playwright đặt thẳng `sessionStorage itts-login = demo` vẫn chạy, chỉ để kiểm. Chi tiết: docs/02 mục Bản học thử.
 - Trang quản trị (`window.ITTS_ADMIN`) không tách dữ liệu; cổng Mentor giữ đăng nhập mã riêng.
 - **Kiểm thử tự động**: trình duyệt tự động (`navigator.webdriver`) chưa chọn tài khoản thì mặc định `admin`, để các bộ kiểm cũ và script chụp ảnh, quay clip của web giới thiệu giữ nguyên dữ liệu mẫu. Muốn thử vai khách: `addInitScript(() => sessionStorage.setItem('itts-login', ''))` (smoke-test có sẵn bộ kiểm khách, đăng nhập, admin.html).
 

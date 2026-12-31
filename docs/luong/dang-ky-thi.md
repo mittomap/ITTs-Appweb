@@ -3,7 +3,7 @@
 Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho chọn trường, ngày** (lịch từng nơi đổi liên tục, quét không chính xác). Học viên gửi đủ thông tin cá nhân kèm tuần, tháng muốn thi; trung tâm tìm lịch rồi liên hệ lại. Đừng thêm lại lịch thi cho học viên chọn.
 
 ## Đi từ đầu tới cuối
-1. Học viên mở Đăng ký thi, gửi đơn 3 bước: kỳ thi và thời gian, thông tin cá nhân, xem lại và gửi. Đang điền dở thì app giữ nháp trên máy.
+1. Học viên mở Đăng ký thi. **Chưa gửi lần nào thì vào thẳng biểu mẫu** (anh 31/12/2026, bỏ trang giới thiệu có bé và nút Gửi đăng ký thi; đừng thêm lại); đã gửi thì thấy danh sách, trạng thái, nút gửi thêm. Đơn cũ từ máy chủ về muộn: chưa gõ gì thì sang danh sách, đang gõ thì giữ biểu mẫu. Đơn 3 bước: kỳ thi và thời gian, thông tin cá nhân, xem lại và gửi. Đang điền dở thì app giữ nháp trên máy.
 2. Đơn vào máy chủ. Admin › Việc cần xử lý › **Đăng ký thi** có số đỏ. Đơn sắp tới tuần muốn thi có nhãn Gấp, nằm trên cùng.
 3. Nhân viên gọi hoặc nhắn Zalo, tra lịch ở link nguồn của Đơn vị tổ chức thi. Tìm được thì chọn "Chờ học viên chốt lịch", ghi nơi, ngày, lệ phí.
 4. Trang chủ học viên nhắc. Học viên bấm **Đồng ý lịch này**, admin thấy nhãn "Học viên đã đồng ý" và số đỏ tăng lại.
@@ -30,7 +30,7 @@ Anh đổi cách làm ngày 24/12/2026: app **không bày lịch thi, không cho
 - Xem hay chép số giấy tờ đầy đủ thì phải ghi tên, máy chủ giữ 20 lần xem gần nhất (`o.xem`).
 - **Số đỏ** đếm: đơn mới, đơn học viên đã đồng ý lịch, đơn đang tìm lịch mà Gấp.
 - **Tuần:** 1 đến 7, 8 đến 14, 15 đến 21, 22 đến cuối tháng. Tuần đã qua tự ẩn.
-- **Tài khoản mẫu** (demo) không có đăng ký sẵn, gửi thật lên máy chủ kèm `demo=1`, admin hiện nhãn Mẫu (anh 24/12/2026: tự test từ đầu tới cuối). Bước 2 có nút Điền thông tin mẫu. Thử xong thì Hủy rồi Xóa hẳn; đã sang "Đã đăng ký thi" thì xóa trong admin (nút thùng rác). Trong Sheet, tên có chữ (mẫu). **Dùng thử** thì đăng ký chỉ nằm trên máy. Khách thì phải đăng nhập.
+- **Tài khoản quản trị** không có đăng ký sẵn, gửi thật lên máy chủ kèm `demo=1`, admin hiện nhãn Mẫu (anh 24/12/2026: tự test từ đầu tới cuối). Bước 2 có nút Điền thông tin mẫu. Thử xong thì Hủy rồi Xóa hẳn; đã sang "Đã đăng ký thi" thì xóa trong admin (nút thùng rác). Trong Sheet, tên có chữ (mẫu). **Bản học thử** thì đăng ký chỉ là mẫu, không gửi đi. Khách thì phải đăng nhập.
 - **Không hứa** còn chỗ, giữ chỗ hay gọi lại trong bao lâu (giờ làm việc của tư vấn viên chưa chốt).
 - Ô nào kỳ thi nào cần: APTIS theo đơn ở aptistests.vn; VSTEP theo phiếu của Học viện Chính trị quốc gia và ĐH Quốc tế Hồng Bàng (có thêm nơi sinh, dân tộc). Mỗi trường VSTEP có phiếu riêng, trường nào hỏi thêm thì nhân viên hỏi học viên.
 - TOEIC chưa nhận. Muốn nhận thì thêm một dòng trong Đơn đăng ký thi (admin) và sửa `A.examRegFor`.

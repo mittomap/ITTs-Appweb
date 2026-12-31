@@ -27,6 +27,7 @@ export type Module = {
   desc: string;
   color: string;
   tint: string;
+  tips?: string[];
   menu?: boolean; /* có mục riêng dưới Module khác ở menu trái (admin) */
 };
 export type LuotChep = { acc: number; secs: number; hints: number; at: number };
@@ -112,7 +113,6 @@ export type HocTiep = {
   pct?: number;
   none?: 1;
   pick?: 1;
-  alt?: { href: string; btn: string } | null;
 };
 /* Câu trả lời ở Tư vấn (A.goalState). tk: câu học viên đã tự chọn; gf: câu khách đã trả lời ở #/tu-van; undo: lựa chọn trước khi bấm Theo gợi ý tối ưu */
 export type TraLoiTuVan = {
@@ -186,7 +186,8 @@ export type HoSo = {
   phone?: string;
   email?: string;
   examDate?: string;
-  examDates?: Record<string, string>; /* ngày thi cất lại của kỳ thi đang không theo */
+  examOf?: string; /* examDate là ngày thi của kỳ nào */
+  examDates?: Record<string, string>; /* ngày thi của các kỳ thi khác */
   bdTheme?: string;
   target?: string;
   examRes?: { d?: string; r: 'ok' | 'no' };
@@ -278,7 +279,8 @@ export type DuLieu = {
 };
 /* Lộ trình đến ngày thi: phần tính ở src/js/views/plan.js (A.loTrinh) */
 export type Viec = { key: string; kind: string; ic: string; title: string; mins: number; href: string; note?: string; manual?: boolean };
-export type NhapLoTrinh = { mins?: number; wd?: number[]; examDate?: string; goi?: 1; [target: `target:${string}`]: string };
+export type NhapLoTrinh = { mins?: number; wd?: number[]; goi?: 1; [ngay: `examDate:${string}`]: string; [target: `target:${string}`]: string };
+export type DongKy = { ex: string; dang: boolean; ngay: string; goal: string; opts: string[] };
 export type NgayHoc = { d: Date; rest: boolean; phut: number; L: Viec[] };
 /* ma: mã chặng, hoặc de (luyện đề), thi (thi thử), on (ôn tập). tu: số thứ tự của ngày đầu khúc */
 export type KhucLoTrinh = { ma: string; chang: string; tu: number; xong: boolean; ngay: NgayHoc[] };
@@ -655,7 +657,9 @@ export interface AppCu {
   mauNgay(d: number): { backgroundColor: string; color: string } | undefined; /* ô ngày trong tuần đang chọn (DISPLAY.ngayMau), 0 là Chủ nhật */
   mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
-  tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
+  tryHv(ky?: string): string;
+  thuGui?: () => boolean;
+  thuTour?: { tt(): string };
   adminToggle?: () => string;
   store: {
     lesson(bai: string): LamBuoi;
@@ -727,6 +731,7 @@ export interface AppCu {
     ok: boolean;
     play(t: string, xong?: (() => void) | null, cach?: unknown): boolean;
     stop(): void;
+    giu<T extends HTMLMediaElement>(el: T): T; /* tiếng phát ngoài: stop() tắt được */
     speedBtn(cls?: string): string;
     seekHTML(file: string): string;
     failed?: boolean;
@@ -762,6 +767,8 @@ export interface AppCu {
     sample?: boolean;
     guest?: boolean;
     trial?: boolean;
+    tryAi?: string;
+    tryKem?: { mt: string[]; mod: string[] };
     who?: string;
     canPass?: boolean;
     user(): { id: string; phone?: string } | null;
@@ -800,6 +807,9 @@ export interface AppCu {
   appActive(): boolean;
   startExam(): string;
   MODULES: Record<MaModule, Module>;
+  modTotal(id: string): number;
+  modGia(id: string): number; /* giá bán ở Bảng giá, 0: chưa có giá */
+  modCo(id: string): boolean; /* người đang xem có module này không */
   modDs(): Module[]; /* mọi module, đúng thứ tự */
   modHinh(id: string): string; /* biểu tượng của module, một chỗ cho menu, thẻ, Trang chủ */
   modSo(m: Module): string; /* dòng số bài trên thẻ */
@@ -1358,7 +1368,10 @@ export interface AppCu {
   wrongTabs(cur: string, khoa?: string): string;
   /* Hồ sơ */
   targetField(ky?: string): { set: boolean; exam: string; val: string };
-  targetInputs(id: string, attr: string, nhan: string, nhap?: NhapLoTrinh): string;
+  examRows(): DongKy[];
+  examDateOf(ky: string): string;
+  setExamDate(ky: string, ngay: string): void;
+  examDateDoi(): void;
   setProfile(f: string, v: string): void;
   hien(k: string): boolean;
   titles?: {
@@ -1374,7 +1387,6 @@ export interface AppCu {
     worn(): DanhHieuST | null;
     show(t: DanhHieuST): void;
   };
-  demoOwnAsk?: unknown;
   demoOwn(): string[];
   demoAdd(): { mt: string[] };
   demo?: { on(): boolean; seed(): void };

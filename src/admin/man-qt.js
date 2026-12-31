@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 12ae2fdecf3c6b53 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 960c013bb524cb95 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1003,7 +1003,7 @@
   }
   function multiPage(sec) {
     const extra = sec.id === "demo" ? /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "qtr-card", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-ch", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Bật tài khoản mẫu" }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-ch", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Bật bản học thử" }) }),
       /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-grid one", children: [
         field("RULES", ["demoAccount"], "demoAccount", (Qt.W.RULES || {}).demoAccount, Qt.fieldLabel("RULES", [], "demoAccount")),
         field("RULES", ["demoAll"], "demoAll", (Qt.W.RULES || {}).demoAll, Qt.fieldLabel("RULES", [], "demoAll")),
@@ -1030,6 +1030,14 @@
       extra,
       sec.keys.map((k, iK) => {
         const v = Qt.W[k], sc = Qt.isScalar(v), flat = !sc && !Array.isArray(v) && !Qt.isMap(k, []) && Object.values(v).every(Qt.isScalar);
+        if (sec.id === "giamod")
+          return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "qtr-card", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("div", { className: "qtr-ch", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("h2", { children: "Giá từng module (đồng)" }),
+              Qt.draftKeys().includes(k) ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("span", { className: "qtr-tag amb", children: "Bản nháp" }) : null
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "qtr-grid", children: Object.keys(v).map((m) => /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_react2.Fragment, { children: field(k, [m, "gia"], "gia", v[m].gia || 0, v[m].name) }, m)) })
+          ] }, iK);
         if (k === "MENTOR_UNITS")
           return /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(import_react2.Fragment, { children: [
             ["day", "week", "month"].filter((u) => v[u]).map((u, iK2) => /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)("section", { className: "qtr-card", children: [

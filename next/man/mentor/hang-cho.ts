@@ -477,6 +477,7 @@ export const right = () => {
 export const CONSENT = 'itts-mq-consent';
 export const CONSENT_V = 2; /* đổi câu chữ đồng ý về nội dung thì tăng số này để hỏi lại. 2 (23/12/2026): thêm mục tiêu, ngày thi */
 export const consentGet = () => {
+  if (A.auth && A.auth.trial) return { at: Date.now(), v: CONSENT_V }; /* bản học thử không gửi gì cho Mentor: không hỏi đồng ý, chỗ ô đồng ý là câu nhắc tryMqNote */
   try {
     const v = JSON.parse(localStorage.getItem(CONSENT) || 'null');
     return v && (v.v || 1) >= CONSENT_V ? v : null;
@@ -656,6 +657,33 @@ export const FAKE = [
   ['Võ Minh Khang', 'Ngữ pháp, từ vựng', 'Câu điều kiện loại 2 và 3 khác nhau thế nào khi viết thư?'],
   ['Đỗ Gia Linh', 'Đọc', 'Bài đọc 4 em làm không kịp giờ, nên đọc câu hỏi trước hay đọc bài trước?'],
 ];
+/* Bản Học thử (#/hoc-thu): câu học viên mẫu đã hỏi và Mentor đã trả lời, lúc nào mở cũng có, không chờ giờ trực. Chữ sửa ở admin › Chữ trên app (thuHoi…) */
+const seedThu = (d: HangCho) => {
+  const thu = d as HangCho & { thu?: number };
+  if (!(A.auth && A.auth.trial) || thu.thu) return false;
+  thu.thu = 1;
+  const ai = A.auth.tryAi || '',
+    L = ai === 'moi' ? [] : ai === 'aptis' ? ['A'] : ai === 'ca-hai' ? ['A', 'V'] : ['V'];
+  L.forEach((k, i) =>
+    d.asks.push({
+      id: nid(d, 'a'),
+      demo: true,
+      me: true,
+      name: meName(),
+      skill: k === 'V' ? 'Viết' : 'Nói',
+      text: A.uiTx('thuHoi' + k),
+      files: [],
+      at: Date.now() - (51 + i * 24) * 60 * MIN,
+      from: 'text',
+      status: 'ans',
+      seen: true,
+      answer: A.uiTx('thuTra' + k),
+      ansBy: 'Mentor',
+      ansAt: Date.now() - (47 + i * 24) * 60 * MIN,
+    }),
+  );
+  return L.length > 0;
+};
 export const seed = (d: HangCho) => {
   if (d.seeded || !isDemo() || api() || !nowSlot()) return false;
   d.seeded = true;
@@ -729,7 +757,7 @@ export const seed = (d: HangCho) => {
         noteBy: 'Mentor mẫu',
       });
   });
-  if (!d.asks.some((a: CauNhan) => a.demo)) {
+  if (!(A.auth && A.auth.trial) && !d.asks.some((a: CauNhan) => a.demo)) {
     d.asks.push({
       id: nid(d, 'a'),
       demo: true,
@@ -776,7 +804,7 @@ export const read = (auto?: boolean): HangCho => {
     return d;
   }
   const d = load();
-  const a = seed(d),
+  const a = [seedThu(d), seed(d)].some(Boolean),
     b = tick(d, auto == null ? isDemo() : auto);
   if (a || b || d.fresh) {
     delete d.fresh;
@@ -1090,7 +1118,7 @@ export const prof = () => {
       }));
     /* Mục tiêu: kỳ thi, đầu ra, ngày thi, tốc độ (bán theo đầu ra và tốc độ từ 23/12/2026), Mentor cần biết trước khi chữa bài */
     const tf = A.targetField ? A.targetField(c ? c.exam : undefined) : null,
-      xd = String((st.profile || {}).examDate || ''),
+      xd = String((tf && tf.exam ? A.examDateOf(tf.exam) : (st.profile || {}).examDate) || ''),
       sp = c && A.speedOf ? A.speedOf(c) : '',
       muc =
         tf && tf.exam

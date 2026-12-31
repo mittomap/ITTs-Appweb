@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
 import { CuoiBai, Icon, KetQuaCau, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Câu mẫu Writing: danh sách nhóm, xem 6 câu của nhóm, rồi ghép 4 câu bất kỳ. Dữ liệu: A.PHRASES; số câu ghép đúng cao nhất: store.phraseBest */
 const GOC = '#/module/cau-mau',
@@ -135,7 +136,14 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
     [ra, setRa] = useState<'ok' | 'no' | null>(null),
     hen = useRef(0);
   useChan(i < de.length && (i > 0 || ghep.length) ? 'Bạn đang làm dở bài ghép câu. Nếu thoát ra, lượt này sẽ không được tính.' : null);
-  useEffect(() => () => clearTimeout(hen.current), []);
+  /* Vào bài ghép, xem lại câu mẫu: câu mẫu đang đọc dừng theo */
+  useEffect(() => {
+    A.tts.stop();
+    return () => {
+      clearTimeout(hen.current);
+      A.tts.stop();
+    };
+  }, []);
   if (i >= de.length) {
     const sau = so + 1,
       baiSau = () => {
@@ -170,6 +178,7 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
   };
   const sangCau = () => {
     clearTimeout(hen.current);
+    A.tts.stop();
     setI(i + 1);
     setGhep([]);
     setRa(null);
@@ -242,6 +251,8 @@ function GhepCau({ de, so, xem, lamLai }: { de: Cau[]; so: number; xem: () => vo
 }
 
 dangKy('phrases', (id) => {
+  const khoa = khoaModule('phrase');
+  if (khoa) return khoa;
   const so = id ? A.PHRASES.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
   return so < 0

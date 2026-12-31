@@ -3,9 +3,9 @@ import { A, type DangKy, type NhapThi, type ThongTin } from '../nen/app';
 import { Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, useDuLieu } from '../nen/man';
-import { DayBuoc, X } from './chung';
+import { DayBuoc, DongRieng, X } from './chung';
 
-/* Biểu mẫu Đăng ký thi 3 bước: kỳ thi, thời gian; thông tin cá nhân; xem lại và gửi. Mở từ /dang-ky-thi/moi và /dang-ky-thi/<mã>/sua.
+/* Biểu mẫu Đăng ký thi 3 bước: kỳ thi, thời gian; thông tin cá nhân; xem lại và gửi. Mở từ /dang-ky-thi (chưa gửi lần nào), /dang-ky-thi/moi và /dang-ky-thi/<mã>/sua.
    Đang điền thì lưu nháp trên máy sau mỗi lần gõ; gửi hỏng vẫn còn nháp. */
 const BUOC = ['Kỳ thi, thời gian', 'Thông tin cá nhân', 'Xem lại và gửi'];
 const NAM = 365.25 * 864e5;
@@ -40,7 +40,7 @@ type Mau = {
 };
 const khoaNhap = (cu: DangKy | null) => A.thi.DK0 + (cu ? '-' + cu.id : '');
 const tuoi = (dob: string) => (new Date(A.thi.today()).getTime() - new Date(dob).getTime()) / NAM;
-const dangGui = () => /^#\/dang-ky-thi\/.*(moi|sua)$/.test(A.loc.hash);
+const dangGui = () => /^#\/dang-ky-thi(\/moi|\/.*sua)?$/.test(A.loc.hash);
 
 /* Kỳ thi này đang có đăng ký chưa xong thì không mở thêm */
 const daCo = (ky: string, cu: DangKy | null) =>
@@ -135,7 +135,7 @@ const TuyY = () => (
   </>
 );
 
-function FormThi({ cu }: { cu: DangKy | null }) {
+export function FormThi({ cu, onDung }: { cu: DangKy | null; onDung?: () => void }) {
   const ve = useDuLieu(),
     T = A.thi,
     ref = useRef<Mau>(null),
@@ -175,6 +175,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
   /* Mọi thay đổi trên form đi qua đây */
   const doi = (lam: () => void) => {
     M.dung = true;
+    onDung?.();
     lam();
     luuNhap();
     ve();
@@ -442,7 +443,11 @@ function FormThi({ cu }: { cu: DangKy | null }) {
               <Icon ve="info" s={18} />
             </span>
             <p>{X(M.hong)}</p>
-            {A.zaloNum() && M.hong !== 'erLateEdit' ? (
+            {M.hong === 'erOpen' && daCo(F.exam, cu) ? (
+              <a className="btn btn-sm b-o" href={A.url.examReg(daCo(F.exam, cu)!.id)}>
+                {X('erSeeOld')}
+              </a>
+            ) : A.zaloNum() && M.hong !== 'erLateEdit' ? (
               <button type="button" className="btn btn-sm b-o" data-er="zalo" onClick={() => T.zalo(nay())}>
                 <Icon ve="zalo" s={16} /> {X('erZalo')}
               </button>
@@ -459,7 +464,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
       can = (o: object, L: string[]) => L.forEach((k) => !gt(o, k).trim() && (E[k] = X('erNeedF'))),
       homNay = T.today();
     if (step === 0) {
-      if (!F.exam) return { exam: X('erNeedExam') };
+      if (!F.exam || daCo(F.exam, cu)) return { exam: X(F.exam ? 'erOpen' : 'erNeedExam') }; /* đơn cũ của kỳ này vừa về từ máy chủ */
       if (!F.month) E.month = X('erNeedMonth');
       else if (thang && !F.any && !F.weeks.length) E.weeks = X('erNeedWeek');
       can(F, ['level', 'city', ...((T.exCfg(F.exam).tests || []).length ? ['test'] : [])]);
@@ -600,6 +605,7 @@ function FormThi({ cu }: { cu: DangKy | null }) {
         </div>
       ) : null}
       {step ? <p className="muted m-0 text-15">{X(step === 1 ? 'erTip2' : 'erTip3')}</p> : null}
+      {step === 1 ? <DongRieng /> : null}
       {[buocThoiGian, buocCaNhan, buocXem][step]()}
       {step === 0 && !F.exam ? null : (
         <div className="row er-nav [border-top:1px_solid_var(--line)] pt-4">
@@ -621,10 +627,11 @@ function FormThi({ cu }: { cu: DangKy | null }) {
 dangKy('examRegNew', (id) => {
   const cu = id ? A.examRegs.find(id) || null : null;
   if (id && (!cu || !A.thi.OPEN.includes(cu.status))) return () => A.views.examRegDetail(id); /* trung tâm đã đăng ký xong: chỉ xem */
+  const co = A.examRegs.all().length > 0; /* chưa gửi lần nào: đây cũng là trang Đăng ký thi, không có gì để quay về */
   return {
-    title: cu ? 'Sửa đăng ký thi' : 'Đăng ký thi',
+    title: cu ? 'Sửa đăng ký thi' : co ? 'Đăng ký mới' : 'Đăng ký thi',
     edit: () => (document.querySelector('.er-wsteps li:nth-child(2).cur') ? '#/chu-giao-dien/reg-purposes' : '#/don-dang-ky-thi'),
-    crumb: [A.url.examRegs(), 'Đăng ký thi'],
+    crumb: co ? [A.url.examRegs(), 'Đăng ký thi'] : undefined,
     than: <FormThi cu={cu} />,
   };
 });

@@ -506,7 +506,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 - Không dùng câu đố, câu hỏi làm thử làm màn đầu: khách chưa thấy được lợi ích gì cho mình.
 - Bé đồng hành là nhân vật chính, nói lộ trình bằng giọng của mình. Đổi bé thì cả màn đổi màu và giọng.
 - Một nút chính (Học thử Bài 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
-- Lối phụ ở chân: chỉ Xem app của một bạn đang học (Trải nghiệm, Học phí đã có ở thanh điều hướng, không lặp).
+- Không đặt lối sang Học thử ở trang chủ khách, trang chặng, kết quả tư vấn (mục 89).
 - **Chọn trước, kết quả sau** (anh 22/12/2026: "chọn thường ở trên, tổng kết thường ở dưới, nhưng vừa vô lại thấy 7 Tuần???"): mọi chỗ tính cho riêng người dùng (màn đầu khách, Tư vấn, Chọn lộ trình của web) xếp lựa chọn ở trên, kết quả ở dưới, nút sau cùng. Người mới vào chưa chọn thì KHÔNG hiện số tuần, học phí, mức gợi ý như thể của họ; chỉ hiện một dòng chờ ("Chọn xong là thấy..."). Câu sau hiện khi câu trước đã chọn. Giá trị app tự đặt (vd giờ học mỗi ngày) phải đổi được ngay tại chỗ và ghi rõ là mức gợi ý.
 - **Lựa chọn quyết định nội dung không nằm ở góc** (anh 22/12/2026: "cẩn thận để ở góc người ta ko thấy"): lựa chọn đổi cả nội dung bên dưới (kỳ thi, khóa) đặt trong luồng đọc chính, bên trái, ngay trên phần nó quyết định, có nhãn ("Bạn thi gì?"); không đặt ở góc phải đầu trang hay đầu khối. Lối phụ cùng ý ("Chưa biết cần mấy tháng?") đặt sát chỗ chọn, một chỗ, không lặp ở cột bên.
 - Điện thoại: chọn xong câu cuối thì đưa kết quả vào tầm mắt (cuộn tới), câu ở trên không xê dịch.
@@ -534,12 +534,12 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Bố cục đầu trang:** hai cột trên máy tính. Trái: nhãn nhỏ (kỳ thi) → tiêu đề lớn 2 dòng → một câu nói rõ được gì → việc cần bấm. Phải: khung máy chiếu clip app thật. Điện thoại một cột: chữ và việc cần bấm trước, khung máy sau.
 - **Cỡ chữ:** tiêu đề đầu trang `clamp(32px, 4.1vw, 52px)` (điện thoại 30px), tiêu đề mục `.gx-h2`, câu hỏi 18–20px đậm, chữ thường 15–18px. Con số kết quả (số tuần) là chữ lớn nhất trong thẻ: 44–60px, không xuống dòng.
 - **Câu hỏi là thẻ to** (`.gx-big`): chữ lớn là lựa chọn, dòng nhỏ là nghĩa; 3 thẻ một hàng (điện thoại 4 mức thành 2 cột). Câu đã trả lời thu thành chip có bút (`.gx-ans`), bấm là hỏi lại. Chọn ở trên, kết quả ở dưới (mục 46).
-- **Một điểm nhấn mỗi vùng:** nút chính nền đặc `.btn.b-r.gx-solid`, rộng hết thẻ kết quả; việc phụ là link (`b-link`) dòng riêng bên dưới. Nút Mua ở Học phí cũng đặc.
+- **Một điểm nhấn mỗi vùng:** nút chính nền đặc `.btn.b-r.gx-solid`, rộng hết thẻ kết quả; việc phụ là link (`b-link`) dòng riêng bên dưới. Nút Mua ở Học phí cũng đặc. Nút chính ở đầu trang Học thử màu xanh lá như nút Tiếp tục (anh 31/12/2026: "đổi lại màu của nút học thử này màu xanh"); xanh dương để dành cho Zalo.
 - **Nền:** xám nhạt phẳng `--gxP` (= `--bg`, cùng nền phần đã đăng nhập), không quầng màu, không nền kem; trang không có khối đầu trang (Tư vấn, Liên hệ tư vấn viên...) thì cả trang nền này, thẻ trắng (anh 31/12/2026: "đổi lại khung background đằng sau màu xám nhạt ở tất cả các trang"); đổi bé không đổi màu nền; bóng thẻ màu xám trung tính; thẻ trắng bo 22px, bóng mềm. Không viền màu, không dải nền tối (khung máy tối là khung video, được phép theo mục 45).
 - **Cảnh app thật** (`stageOf(cảnh)` trong `guest.js`): cảnh cận dọc quay từ app thật bằng `node scripts/clip-khach.js` (Playwright 360×640, ra `assets/gioi-thieu/vd/<cảnh>.mp4` + `.webp` ảnh chờ, mỗi cảnh một khoảnh khắc: `be-cau` chọn sai bé giải thích, `video-hoi` video dừng hỏi, `so-cau-sai` làm lại câu sai, `lo-trinh` lộ trình tới ngày thi, `thi-thu-diem` điểm thi thử). Chữ trong khung phải đọc được ở cỡ thật; không thu nhỏ cả màn app vào khung. Mỗi trang một cảnh hợp việc của trang, màn mở đầu và Học phí không chung cảnh (mở đầu: cảnh đặc trưng nhất, không phải danh sách trắc nghiệm). Bé đứng cạnh khung và nói theo cảnh (`SAY` trong `guest.js`, chữ `gxSay_*`), bấm bé trên sân khấu là mở trợ lý; bé nổi ẩn khi sân khấu trong tầm mắt (`html.gx-stg-in`) trừ lúc bé đang nói. Clip chỉ chạy khi trong tầm mắt, tắt tiếng, lặp; giảm chuyển động, tiết kiệm dữ liệu, mạng 2G thì chỉ ảnh chờ. Đổi màn app có trong cảnh thì chạy lại `node scripts/clip-khach.js [tên cảnh]`. Không dùng hình vẽ minh họa thay cảnh app.
 - **Bé:** đứng DƯỚI khung máy, không đè lên clip; nói một câu theo bước khách đang ở (chưa chọn: mời chọn; xong: nói lộ trình). Đổi bé thì màu nhấn cả trang đổi. Chọn bé là một hàng chip nhỏ, không to hơn câu hỏi chính.
 - **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
-- **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (bấm sang Trải nghiệm) + dải nền nhạt "Xem app của một bạn đang học". Không thẻ làm thử một câu.
+- **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (ô Sổ câu sai chỉ để xem, không phải link). Dải "Xem app của một bạn đang học" chỉ còn ở trang Học thử (mục 89). Không thẻ làm thử một câu.
 
 ## 50. Chọn trước, kết quả sau; mở đầu trang học viên (22/12/2026, anh: "chọn thường ở trên, tổng kết thường ở dưới", "để ở góc người ta không thấy")
 
@@ -763,6 +763,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
 7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
 8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
+   - Form hỏi cùng một nhóm ô cho nhiều kỳ thi (ngày thi, mục tiêu): **mỗi kỳ thi một dòng**, các ô cùng loại thẳng cột, kể cả trên điện thoại; không thả ô nối đuôi nhau rồi để lưới tự rớt hàng (anh 31/12/2026: "mỗi kỳ thi 1 dòng mới đúng"). Dùng `next/man/nen/DongKyThi.tsx`.
 9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px: Điện thoại nhỏ (360px, còn 580px cao) cũng phải thấy nút chính lúc vừa mở, đo bằng bài kiểm chứ không căn vừa khít một cỡ: khách chưa tư vấn thì giá và nút đứng trước, "Học phí gồm" ở cuối thẻ; đang có thanh số tháng thì giá và nút bám đáy màn.
    - giá ghi một lần, ở dòng Tổng cộng ngay trên nút; chỉ khi có mua thêm món khác mới ghi riêng giá từng món;
    - điều đã có chỗ chọn ngay trên (kỳ thi) thì không ghi lại thành nhãn;
@@ -778,7 +779,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 ## 67. Biểu tượng menu: mỗi mục một màu (30/12/2026, Team academic: "Thêm màu cho các icon, mỗi icon dùng màu khác nhau")
 
 - **Ngoại lệ của luật icon một màu theo chữ:** chỉ menu chính của app học viên, tức menu trái, thanh dưới điện thoại (cả khách), bảng Thêm, và các ô ở Trang chủ. Cùng một mục thì cùng màu ở mọi chỗ. Icon ở nơi khác vẫn theo màu chữ.
-- **Các ô ở Trang chủ theo cùng bộ màu** (30/12/2026, Team academic: "màu của các icon Học thử miễn phí và module không trùng nhau"): Đề luyện tập, Đề thi thử, Hỏi Mentor, Học lại Bài 1, Sổ câu sai, bài thầy giao lấy đúng màu mục đó ở menu (`mauMuc` ở `next/man/nen/chung.tsx`, biến `--mi`). Sáu module mỗi cái một màu (`MODULES.*.color`, `tint`), khác nhau và khác mọi mục menu, vì nhánh Module khác ở menu trái mở ra thì chúng đứng cạnh nhau (Câu mẫu Writing từng gần giống Hỏi Mentor). Đổi một màu thì chạy bài kiểm: hai màu gần giống nhau cũng bị báo.
+- **Các ô ở Trang chủ theo cùng bộ màu** (30/12/2026, Team academic: "màu của các icon Học thử miễn phí và module không trùng nhau"): Đề luyện tập, Đề thi thử, Hỏi Mentor, Sổ câu sai, bài thầy giao lấy đúng màu mục đó ở menu (`mauMuc` ở `next/man/nen/chung.tsx`, biến `--mi`). Sáu module mỗi cái một màu (`MODULES.*.color`, `tint`), khác nhau và khác mọi mục menu, vì nhánh Module khác ở menu trái mở ra thì chúng đứng cạnh nhau (Câu mẫu Writing từng gần giống Hỏi Mentor). Đổi một màu thì chạy bài kiểm: hai màu gần giống nhau cũng bị báo.
 - Trong một menu không có hai mục trùng màu. Chữ của mục giữ màu chung; vẫn là line icon nét 2, không thêm ô nền màu.
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
@@ -841,7 +842,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 
 - **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
-- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột. Trang từng khóa thì nút này viền trắng, đứng cạnh nút đỏ Chọn lộ trình, và ô chặng, ô tốc độ đang chọn nền hồng nhạt, đều theo ảnh mẫu anh gửi 31/12/2026 (mục 89).
+- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột. Trang từng khóa thì nút này viền trắng, đứng cạnh nút đỏ Chọn lộ trình, và ô chặng, ô tốc độ đang chọn nền hồng nhạt, đều theo ảnh mẫu anh gửi 31/12/2026 (mục 91).
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
@@ -976,7 +977,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Nằm trong hộp Cỡ chữ (`src/js/phong.js`). **Mặc định vẫn là Plus Jakarta Sans** (mục 69, anh xác nhận 31/12); ai tự chọn thì chỉ người đó thấy phông khác, đi theo tài khoản như cỡ chữ. Trang quản trị, Cổng Mentor, web, hợp đồng, ảnh danh hiệu luôn dùng phông mặc định.
 - Ba phông thêm, đều miễn phí (giấy phép OFL), có đủ dấu tiếng Việt: **Nunito** (tròn, mềm), **Be Vietnam Pro** (người Việt vẽ, dấu cân), **Andika** (SIL làm cho người mới học đọc: I, l, 1 khác hẳn nhau). Không quá ba phông thêm: nhiều hơn thì người học phân vân, mỗi phông lại phải soi bố cục.
 - Đã loại: Lato, Figtree, DM Sans, Poppins, Outfit, Rubik, Atkinson Hyperlegible Next vì bản Google Fonts không có bộ chữ tiếng Việt; Lexend vì anh vừa đổi khỏi phông này.
-- **Bố cục phải đúng cả khi phông chưa tải tới** (mạng chậm, bị chặn: máy dùng phông có sẵn, có máy rộng hơn 15%). Bộ kiểm trên GitHub gặp đúng cảnh này 31/12/2026: nhãn biểu đồ đè nhau, thẻ khóa cao quá, ô chữ bị ép ba dòng. Chỗ dễ vỡ thì đo thật (`useGon` ở `BieuDo.tsx`) hoặc cho thêm hàng, không ép ô.
+- **Bố cục phải đúng cả khi phông chưa tải tới** (mạng chậm, bị chặn: máy dùng phông có sẵn, có máy rộng hơn 15%). Bộ kiểm trên GitHub gặp đúng cảnh này 31/12/2026: nhãn biểu đồ đè nhau, thẻ khóa cao quá, ô chữ bị ép ba dòng. Chỗ dễ vỡ thì đo thật (`useGon` ở `BieuDo.tsx`) hoặc cho thêm hàng, không ép ô. Phông chờ đặt là Arial, rộng gần bằng Plus Jakarta Sans (lệch dưới 3%), đứng trước `system-ui` vì phông máy có nơi rộng hơn 20% làm thanh đầu trang đè nhau; đừng đổi thứ tự này.
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
 
@@ -1012,7 +1013,24 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Thêm menu dọc mới thì đọc năm biến này, không ghi số riêng. Quản trị web chép `admin.css` nên theo cùng thang laptop vừa (40, 34).
 - Kiểm: `scripts/gian-cach-menu-test.js`.
 
-## 89. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")
+## 89. Học thử nằm ở menu, không chen vào luồng tư vấn, luồng mua (31/12/2026, Team academic: "đưa học thử lên menu, để học viên ko bị cắt luồng tư vấn, luồng mua")
+
+- Anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ". Đã bỏ, đừng thêm lại. App: dải Xem app của một bạn đang học ở trang chủ khách, nút Học thử Bài 1 đầu mỗi chặng, nút học thử cạnh Chọn lộ trình, thẻ học lại Bài 1 của người hết hạn. Web: nút dưới video, nút ở popup chi tiết chặng, link ở khối Đăng ký, nút dưới video của landing.
+- Vẫn giữ: mục Học thử ở menu và chân trang, trang Học thử, khối Học thử miễn phí của người có tài khoản chưa mua, nút Bắt đầu ở dòng Bài 1 trong danh sách bài, câu làm thử ngay trên web.
+- Việc làm ngay tại chỗ thì được, vì khách không rời trang. Làm xong, nút chính dẫn sang Tư vấn lộ trình.
+- Màn có nút tư vấn, mua hay gia hạn thì không đặt nút học thử cạnh nút đó.
+- Kiểm: app `scripts/loai-hv-test.js`, web `scripts/kiem-tra-hoc-thu.js`.
+
+## 90. Rời câu là im (31/12/2026, Team academic: "đã chuyển qua bài tiếp theo nhưng audio cũ vẫn chạy")
+
+- Sang câu, sang phần, Thoát, Back, đổi menu: tiếng của câu cũ dừng ngay. Mỗi lúc chỉ có một tiếng: bấm nghe cái mới thì cái cũ dừng.
+- Mọi tiếng đi qua `A.tts` (`src/js/util.js`). Màn có nút sang câu mà địa chỉ trang không đổi thì gọi `A.tts.stop()` trong hàm sang câu; phát bằng `new Audio` thì bọc `A.tts.giu(...)`.
+- Giọng trình duyệt tải qua mạng có thể bỏ qua lệnh dừng khi chưa kịp kêu, nên `A.tts` canh lúc câu đã dừng cất tiếng để dừng lần nữa. Không gọi thẳng `speechSynthesis` ở màn mới.
+- Ngoại lệ: các câu chung một đoạn nghe (màn học, Luyện tập, Thi thử) chuyển câu trong đoạn thì đoạn nghe chạy tiếp, không mất lượt.
+- Đáp án lặp lại (xếp từ vào nhóm) thì chấm xong không đọc: "food, food, food..." không giúp gì.
+- Kiểm: `scripts/dung-tieng-test.js`.
+
+## 91. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")
 
 - **Lựa chọn nhiều cấp thì mỗi cấp một hàng nút ngang**, cấp to ở trên: chặng, rồi tốc độ. Không xếp chồng ba khối dài để người học cuộn tìm. Mọi chặng luôn thấy đủ trong một màn.
 - **Bấm nút nào thì hàng nút đứng yên**, chỉ phần dưới và danh sách bài đổi. Dòng mô tả phía trên hàng nút phải giữ sẵn chỗ hai dòng.

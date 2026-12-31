@@ -13,7 +13,7 @@ const MOI = 'Mọi người', KHACH = 'Khách chưa đăng nhập', HV = 'Ngư�
 const TRANG = {
   '': ['Trước khi đăng ký', MOI, 'Khách thấy màn mở đầu, học viên thấy bài đang học', 'Trang chủ'],
   'tu-van': ['Trước khi đăng ký', KHACH, 'Trả lời vài câu để biết nên học gì, bao lâu. Đã đăng nhập thì chuyển sang trang Khóa học'],
-  'hoc-thu': ['Trước khi đăng ký', KHACH, 'Làm thử bài học, đề luyện, thi thử. Đã đăng nhập thì chuyển về Trang chủ'],
+  'hoc-thu': ['Trước khi đăng ký', KHACH, 'Vào thẳng app của học viên mẫu để xem thử. Đã đăng nhập thì chuyển về Trang chủ'],
   'khoa-hoc': ['Trước khi đăng ký', MOI, 'Khách thấy trang Học phí, học viên thấy các khóa của mình'],
   'chon-lo-trinh': ['Trước khi đăng ký', MOI, 'Chọn mục tiêu, trình độ, ngày thi để app tính lộ trình'],
   'chon-lo-trinh/[khoa]': ['Trước khi đăng ký', MOI, 'Chọn lộ trình cho một kỳ thi', 'Chọn lộ trình từng kỳ thi', 'chon-lo-trinh/vstep'],
@@ -54,7 +54,7 @@ const TRANG = {
   'module/cau-mau': ['Module luyện thêm', MOI, 'Câu mẫu để viết thư, viết luận'],
 
   'hoi-mentor': ['Hỗ trợ và tài khoản', HV, 'Xếp hàng, gọi video với Mentor'],
-  'dang-ky-thi': ['Hỗ trợ và tài khoản', HV, 'Các lần đã đăng ký thi'],
+  'dang-ky-thi': ['Hỗ trợ và tài khoản', HV, 'Chưa gửi lần nào thì là biểu mẫu; đã gửi thì là danh sách các lần đăng ký'],
   'dang-ky-thi/moi': ['Hỗ trợ và tài khoản', HV, 'Gửi thông tin và tuần muốn thi', 'Đăng ký thi mới'],
   'dang-ky-thi/[ma]': ['Hỗ trợ và tài khoản', HV, 'Xem một lần đăng ký', 'Một lần đăng ký thi', 'dang-ky-thi/x'],
   'dang-ky-thi/[ma]/sua': ['Hỗ trợ và tài khoản', HV, 'Sửa thông tin đã gửi', 'Sửa một lần đăng ký thi', 'dang-ky-thi/x/sua'],

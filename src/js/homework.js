@@ -93,7 +93,7 @@
     im.onload = () => { let out = ''; /* giới hạn theo chiều ngang: chữ trong ảnh dài vẫn đọc được */ for (const [m, q] of [[1400, .7], [1200, .65], [1100, .55], [900, .5], [800, .42], [700, .35]]) { const r = Math.min(1, m / im.width, 12000 / im.height), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * r)); c.height = Math.max(1, Math.round(im.height * r)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height); out = c.toDataURL('image/jpeg', q).split(',')[1] || ''; if (out && out.length <= 268000) break; } URL.revokeObjectURL(url); if (out && out.length <= 270000) ok(out); else no(new Error('long')); }; im.src = url; });
   const errOf = (r) => (r.error === 'net' ? tx('eNet') : /\s/.test(r.error || '') ? r.error : r.error === 'busy' ? tx('eNet') : tx('eOld'));
   const base = (S, t) => Object.assign(who(), { sid: S.id, cid: (A.courseOfSession && A.courseOfSession(S.id)) || '', bt: 'Bài ' + S.no + ' · ' + (S.title || ''), tid: t.id, tt: t.name });
-  const recv = (S, d) => { if (rec(S.id, d.id) || A.PV) return; send('recv', base(S, d)).then((r) => { if (r.ok && r.x) { put(r.x); redraw(); } else A.toast(tx('eDoc'), { type: 'err' }); }); };
+  const recv = (S, d) => { if (rec(S.id, d.id) || A.PV || (A.auth && A.auth.trial)) return; send('recv', base(S, d)).then((r) => { if (r.ok && r.x) { put(r.x); redraw(); } else A.toast(tx('eDoc'), { type: 'err' }); }); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hw]'); if (!b || !cur) return; const a = b.dataset.hw, S = cur, id = b.dataset.id, k = key(S.id, id);
     if (a === 'open' || a === 'recv') { const d = docs(S).find((x) => x.id === id); if (d) recv(S, d); return; } /* link vẫn mở thẻ mới như thường */
     e.preventDefault(); e.stopPropagation();
@@ -103,7 +103,7 @@
     if (a === 'rmpic') { PIC[b.dataset.k].splice(+b.dataset.i, 1); return redraw(); }
     if (a === 'send') { if (busy) return; const t = tasks(S).find((x) => x.id === id), D = draft(k), x = rec(S.id, id), P = PIC[k] || [], text = D.text.trim(), link = D.link.trim(), keep = !!(x && x.img && !P.length && !D.drop); if (!t) return;
       ERR[k] = !text && !link && !P.length && !keep ? tx('eEmpty') : link && !/^https?:\/\/\S+$/i.test(link) ? tx('eLink') : x && !P.length && !D.drop && text === (x.text || '').trim() && link === (x.link || '') ? tx('eSame') : ''; if (ERR[k]) return redraw();
-      if (A.PV) return A.toast('Đang xem trước, bài không được gửi.');
+      if (A.thuGui && A.thuGui()) return; if (A.PV) return A.toast('Đang xem trước, bài không được gửi.');
       busy = k; b.closest('.hw-form').querySelectorAll('textarea,input,.mq-fx').forEach((i) => { i.disabled = true; }); A.busyBtn(send('send', Object.assign(base(S, t), { de: t.text || '', text, link, imgs: P, keep: keep ? '1' : '' })).then((r) => { busy = ''; if (r.x && (r.ok || r.error === 'done')) { put(r.x); delete OPEN[k]; delete PIC[k]; if (r.ok) delete st().hwD[k]; else D.lost = 1; A.store.save(); if (r.ok) A.toast(tx('sentOk'), 'ok'); } else ERR[k] = errOf(r); redraw(); }), b); }
   }, true);
   document.addEventListener('input', (e) => { const d = e.target.dataset || {}; if (!d.hwf) return; draft(d.k)[d.hwf] = e.target.value; clearTimeout(hw._t); hw._t = setTimeout(() => A.store.save(), 400); });

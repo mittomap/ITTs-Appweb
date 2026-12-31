@@ -109,13 +109,13 @@ Thêm điểm chạm nhanh ở trang soạn: mở video, xem tới chỗ cần h
 
 ## Ẩn, mở lại cả kỳ thi TOEIC
 
-**30/12/2026 anh cho ẩn TOEIC** khỏi mọi màn của khách, học viên, tài khoản demo, và khỏi web giới thiệu, vì bài còn đang làm. Chỉ ẩn, không xóa bài, đề, giá, mã. Anh nói "public lại" thì làm trọn mục **Mở lại** dưới đây trong một lần, không hỏi từng chỗ.
+**30/12/2026 anh cho ẩn TOEIC** khỏi mọi màn của khách, học viên, bản học thử, và khỏi web giới thiệu, vì bài còn đang làm. Chỉ ẩn, không xóa bài, đề, giá, mã. Anh nói "public lại" thì làm trọn mục **Mở lại** dưới đây trong một lần, không hỏi từng chỗ.
 
 **Công tắc duy nhất:** admin › Kỳ thi › Thông tin kỳ thi › cột **Hiện trên app, trang bán** (`EXAMS.TOEIC.on`), rồi Lưu và Xuất bản. Mặc định trong mã: dòng `EXAMS.TOEIC` ở `src/js/data/toeic.js` (`on: false`). `dot` là đợt đổi mặc định: bản nháp, bản xuất bản cũ chưa có đợt này thì lấy mặc định mới một lần (`content.js`), sau đó anh chọn gì trong admin thì theo đó. Dùng được cho mọi kỳ thi.
 
 | Ai | Thấy gì khi đang ẩn |
 |---|---|
-| Khách, dùng thử, học viên, tài khoản demo | Không thấy TOEIC ở đâu. Người đã có khóa TOEIC: khóa tạm không hiện, bài đã học còn nguyên, Hồ sơ ghi khóa đang tạm đóng (`expAn`). Hạn học vẫn chạy theo ngày: lúc mở lại, ai có gói thật thì bù bằng Cấp khóa |
+| Khách, bản học thử, học viên | Không thấy TOEIC ở đâu. Người đã có khóa TOEIC: khóa tạm không hiện, bài đã học còn nguyên, Hồ sơ ghi khóa đang tạm đóng (`expAn`). Hạn học vẫn chạy theo ngày: lúc mở lại, ai có gói thật thì bù bằng Cấp khóa |
 | Đăng nhập app bằng tài khoản quản trị | Thấy đủ như cũ, mọi màn (`A.xemDu()`) |
 | Trang quản trị, trình soạn, khung xem trước | Đủ như cũ |
 

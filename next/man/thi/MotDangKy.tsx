@@ -73,6 +73,7 @@ function MotDangKy({ id }: { id: string }) {
     if (!(await hoi('Xóa hẳn đăng ký này?', 'Mọi thông tin bạn đã gửi trong đăng ký này sẽ bị xóa ở trung tâm và không lấy lại được.', 'Xóa hẳn')))
       return;
     const ve0 = () => {
+      A.toast(X('erDelOk'), 'ok');
       A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== id));
       if (A.loc.hash === A.url.examReg(id)) di('#/dang-ky-thi');
       else ve(); /* đã sang trang khác trong lúc chờ thì không kéo về */
@@ -84,9 +85,9 @@ function MotDangKy({ id }: { id: string }) {
     );
   };
   const theoNgay = () => {
-    ho.examDate = r.date;
-    A.store.save();
-    A.toast('Lộ trình đã được tính theo ngày thi này');
+    A.setExamDate(r.exam, r.date || '');
+    const dang = A.targetField().exam;
+    A.toast(r.exam === dang ? 'Lộ trình đã được tính theo ngày thi này' : A.uiTx('erNgayKhac', { kythi: r.exam, dang }));
     ve();
   };
   const hist = (r.hist || []).slice().reverse();
@@ -129,9 +130,9 @@ function MotDangKy({ id }: { id: string }) {
               {' ' + X('erZalo')}
             </button>
           ) : null}
-          {r.status === 'registered' && r.date && n! >= 0 && ho.examDate !== r.date ? (
+          {r.status === 'registered' && r.date && n! >= 0 && A.examDateOf(r.exam) !== r.date ? (
             <button className="btn b-o" data-er="setdate" onClick={theoNgay}>
-              Dùng ngày này cho lộ trình
+              {'Dùng ngày này cho lộ trình' + (r.exam === A.targetField().exam ? '' : ' ' + r.exam)}
             </button>
           ) : null}
           {mo ? (
