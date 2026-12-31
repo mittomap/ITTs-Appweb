@@ -50,9 +50,9 @@
       return { key, kind: 'mock', ic: 'timer', title: `Thi thử ${T.title}: ${k === 'm1' ? 'Nghe + Đọc' : 'Viết + Nói'}`, mins: k === 'm1' ? 100 : 75, href: A.url.mock(id), note: k === 'm1' ? 'Bạn làm liền 2 phần, nếu thoát giữa chừng thì bài vẫn được giữ' : 'Làm tiếp phần Viết và Nói của đề này',
         done: () => { const D = mockState(id); return k === 'm1' ? !!(D && D.sec >= 2) || tested(id) : tested(id); } };
     }
-    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: '#/luyen-tap/luyen-nhanh', note: store.streak() ? 'Giữ chuỗi ngày học' : 'Bắt đầu chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
+    if (k === 'q') return { key, kind: 'quick', ic: 'bolt', title: 'Luyện nhanh 5 phút', mins: 5, href: A.url.drill('daily'), note: store.streak() ? 'Giữ chuỗi ngày học' : 'Bắt đầu chuỗi ngày học', done: () => !!(store.get().daily || {})[A.today()] };
     if (k === 'd') { const t = A.QTYPES[id]; return t && { key, kind: 'drill', ic: 'test', title: `Luyện riêng dạng ${t.name} (${t.skill === 'reading' ? 'Đọc' : 'Nghe'})`, mins: 15, href: A.url.drill(id), manual: true }; }
-    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: '#/tien-do', note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
+    if (k === 'r') return { key, kind: 'rest', ic: 'book', title: 'Ôn nhẹ trước ngày thi: xem lại Sổ tay, câu mẫu Viết, mẹo từng dạng câu', mins: 30, href: A.url.progress(), note: 'Hôm nay bạn không cần làm đề mới, nhớ ngủ sớm nhé', manual: true };
     return null;
   }
   const legName = (id) => { const c = A.findCourse(id) || {}, ten = c.id ? A.changTen(c) : ''; return 'chặng ' + ten; };

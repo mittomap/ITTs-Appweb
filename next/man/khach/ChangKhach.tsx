@@ -58,7 +58,7 @@ export function ChangKhach({ c0, noi }: { c0: KhoaHoc; noi: { mo: string } }) {
     <>
       <section className="gx-paper gx-bleed gx-fhero" data-changkhach={c.id}>
         <div className="gx-in">
-          <a className="inline-flex items-center gap-1.5 min-h-11 text-15 font-semibold text-ink2 no-underline" href="#/khoa-hoc" onClick={() => A.setGuestExam(ex)}>
+          <a className="inline-flex items-center gap-1.5 min-h-11 text-15 font-semibold text-ink2 no-underline" href={A.url.courses()} onClick={() => A.setGuestExam(ex)}>
             <Icon ve="back" s={16} />
             {U('ckhVe', 'Học phí {kythi}', { kythi: ex })}
           </a>

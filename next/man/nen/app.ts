@@ -762,6 +762,23 @@ export interface AppCu {
     examRegNew(): string;
     examRegEdit(id: string): string;
     titles(): string;
+    home(): string;
+    plan(): string;
+    practice(): string;
+    mocks(): string;
+    more(): string;
+    progress(): string;
+    mentor(): string;
+    homework(): string;
+    buddy(): string;
+    buoi(khoa: string, no: number | string): string; /* bài chưa mở: chỉ có số thứ tự */
+    drill(loai: string): string;
+    mentorHw(khoa: string): string;
+    vocab(ma?: string): string;
+    notebook(): string;
+    pic(ma?: string): string;
+    shadow(ma?: string): string;
+    phrases(ma?: string): string;
   };
   auth?: {
     sample?: boolean;
@@ -774,6 +791,7 @@ export interface AppCu {
     user(): { id: string; phone?: string } | null;
     removeAccount(): void;
   };
+  doLuong?: { co(): boolean }; /* đo lường quảng cáo (src/js/do-luong.js): nơi này có dùng cookie không */
   UI_TEXT?: Record<string, string>;
   uiRaw(k: string): string | undefined;
   muaOn(): boolean;

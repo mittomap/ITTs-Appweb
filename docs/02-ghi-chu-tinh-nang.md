@@ -2037,6 +2037,11 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - **Quản lý:** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
 - **Chữ:** `UI_TEXT` `signupMa`, `signupMaLead`, `loginMa`, `ma*`, `capMm`. **Kiểm:** `node scripts/ma-gioi-thieu-test.js`.
 
+## Đo lường quảng cáo: Pixel, Tag Manager, Conversions API (31/12/2026, anh đưa mã)
+
+- Khách và học viên thấy thanh hỏi cookie một lần (mẫu của web giới thiệu), đổi lại ở chân trang hoặc Hồ sơ › Cài đặt cookie. Không hiện trong màn học, làm đề.
+- Form tạo tài khoản có thêm một ô không bắt buộc, để trống sẵn: gửi số điện thoại đã mã hóa cho Facebook. Chỉ hiện ở app.thetutors.edu.vn.
+- Admin › Cài đặt › Đo lường quảng cáo. Chi tiết: docs/luong/nen-chung.md mục "Đo lường quảng cáo".
 ### Bản học thử (31/12/2026)
 
 Anh yêu cầu: "tài khoản demo chuyển sang link /hoc-thu cho an toàn nha, và thiết kế dữ liệu học thử lại cho chuẩn, nhớ làm tour cho kỹ, link đăng nhập bình thường của học viên ko cho dùng tài khoản demo nữa". Sau đó về màn chọn lúc vào: "màn chọn đó cho người ta biết, là mấy cái đó phải mua", "phải có liên kết, để phù hợp với chính sách bán và giá bán cập nhật mới nhất".

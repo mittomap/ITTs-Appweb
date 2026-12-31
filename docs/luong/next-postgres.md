@@ -24,7 +24,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/app/(quan-tri)/` | `admin/page.tsx`, `mentor/page.tsx` |
 | `next/lib/trang.ts` | `theDau(p)`: metadata từng trang (tiêu đề, mô tả, canonical, og, robots); `conCua()`: các mã dựng sẵn |
 | `next/thanh-phan/` | Khung chung: `AppHocVien`, `AppQuanTri`, `goi.tsx` (nạp gói mã, chặn Next ghi đè lịch sử, giữ tiêu đề, dự phòng khi mã của Next hỏng), `NoiReact` (màn dùng chung React với Next) |
-| `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
+| `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/api/do-luong` (`next/app/api/do-luong/`, gửi sự kiện cho Facebook), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
 | `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `ma-gioi-thieu` ← `ma.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |

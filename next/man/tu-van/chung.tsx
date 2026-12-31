@@ -247,7 +247,7 @@ export function KhaNangDat({ R }: { R: KetQua }) {
 export const moNguoiDay = (gv?: boolean) => {
   if (!A.auth || !A.auth.guest) return A.showShop(gv ? 'gv' : 'mentor');
   if (gv && A.nguoiKy('gv').length) return void (A.loc.hash = '#/giao-vien-1-1');
-  A.loc.hash = '#/khoa-hoc';
+  A.loc.hash = A.url.courses();
   setTimeout(() => {
     const o = document.querySelector('[data-tour-at="mentor-giao-vien"]');
     if (o) scrollTo(0, o.getBoundingClientRect().top + scrollY - 76);

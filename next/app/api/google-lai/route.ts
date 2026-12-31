@@ -6,6 +6,7 @@ import { TRANG } from '../../../lib/may-chu/google';
 const khoa = (r: Request) => { try { return decodeURI(r.headers.get('x-khoa') || ''); } catch { return ''; } };
 export async function POST(req: Request) {
   if (!laQuanTri(khoa(req))) return Response.json({ ok: false }, { status: 403 });
+  revalidatePath('/'); /* trang chủ không lên Google nhưng mang thẻ xác minh tên miền */
   TRANG.forEach((p) => revalidatePath(p ? `/${p}/` : '/'));
   return Response.json({ ok: true, n: TRANG.length });
 }

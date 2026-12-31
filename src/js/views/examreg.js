@@ -95,6 +95,6 @@
   A.examRegCard = () => {
     if (!A.examRegFor()) return '';
     const L = A.examRegs.all().filter((r) => !['scored', 'cancelled'].includes(r.status)), last = L[L.length - 1];
-    return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${last ? A.esc(`${last.exam}: ${A.lowF(A.REG_STATUS.find((s) => s.id === last.status).name)}`) : A.esc(A.uiTx('erSub'))}</p></div><a class="btn b-r" href="#/dang-ky-thi">${last ? 'Xem đăng ký' : 'Đăng ký thi'}</a></section>`;
+    return `<section class="card pad row er-pcard"><div><h2 style="font-size:18px">Đăng ký thi VSTEP, APTIS</h2><p class="muted" style="font-size:14px">${last ? A.esc(`${last.exam}: ${A.lowF(A.REG_STATUS.find((s) => s.id === last.status).name)}`) : A.esc(A.uiTx('erSub'))}</p></div><a class="btn b-r" href="${A.url.examRegs()}">${last ? 'Xem đăng ký' : 'Đăng ký thi'}</a></section>`;
   };
 })(window.App);

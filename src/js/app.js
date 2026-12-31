@@ -90,7 +90,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798709041';
+  A.LOGO = 'assets/logo.png?v=1798709787';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhTu = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -153,7 +153,7 @@
   let shown = canon();
   const trail = [shown], scrollMem = {};
   /* Lối thoát khỏi bài học. Khách mở bài từ Học thử thì về Học thử, còn lại (link thẳng, tải lại trang) về trang chặng của bài; học viên: trang khóa */
-  A.loiRaBai = (cid, ten) => { if (!(A.auth && A.auth.guest)) return { href: '#/khoa-hoc/' + cid, ten: 'Quay lại khóa ' + (ten || 'khóa học') };
+  A.loiRaBai = (cid, ten) => { if (!(A.auth && A.auth.guest)) return { href: A.url.course(cid), ten: 'Quay lại khóa ' + (ten || 'khóa học') };
     const tu = [...trail].reverse().find((h) => !/\/buoi-\d/.test(h)) || '', ve = /^#\/hoc-thu\/?$/.test(tu) ? '#/hoc-thu' : '#/khoa-hoc/' + cid; return { href: ve, ten: ve === '#/hoc-thu' ? A.uiTx('lsVeThu') : A.uiTx('lsVeChang') }; };
   const guardMsg = () => { if (!cur) return null; if (cur.guard) return cur.guard(); const a = document.querySelector('a[data-guard]'); return a && a.dataset.guard ? a.dataset.guard : null; };
   A.guardMsg = guardMsg;

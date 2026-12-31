@@ -52,7 +52,7 @@ function GioHang() {
               <a className="btn b-r" href={A.url.goal()}>
                 {chu('gNavFind', 'Tư vấn lộ trình')}
               </a>
-              <a className="btn b-o" href="#/khoa-hoc">
+              <a className="btn b-o" href={A.url.courses()}>
                 {chu('cartFee', 'Xem học phí')}
               </a>
             </div>

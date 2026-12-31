@@ -5,7 +5,7 @@ import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 import { khoaModule } from './KhoaModule';
 
 /* Shadowing: nghe câu mẫu, ghi âm nói theo, nghe lại. Bài: A.SHADOW; số câu "Giống rồi" cao nhất: store.shadowBest. Bản ghi chỉ ở trên máy, rời câu là xóa */
-const GOC = '#/module/shadowing';
+const GOC = A.url.shadow();
 const diem = () => {
   const s = A.store.get();
   return (s.shadowBest = s.shadowBest || {});
@@ -283,5 +283,5 @@ dangKy('shadow', (id) => {
   if (khoa) return khoa;
   const so = id ? A.SHADOW.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
-  return { title: 'Shadowing', crumb: ['#/module', 'Module khác'], edit: () => '#/shadowing', than: so < 0 ? <DanhSach /> : <LamBai so={so} /> };
+  return { title: 'Shadowing', crumb: [A.url.more(), 'Module khác'], edit: () => '#/shadowing', than: so < 0 ? <DanhSach /> : <LamBai so={so} /> };
 });

@@ -63,7 +63,7 @@ export function khoaModule(id: MaModule): Mo | null {
               {" " + A.uiTx("modThemHoi", {})}
             </button>
           )}
-          <a className="btn b-o" href="#/module">
+          <a className="btn b-o" href={A.url.more()}>
             {A.uiTx("modThemVe", {})}
           </a>
         </div>
