@@ -2,7 +2,7 @@
    - A.wrongTabs(cur, cid): thanh chọn ba Sổ câu sai (Buổi học, Luyện tập, Thi thử), dùng ở mistakes.js và wbook.js.
    - A.todoTiles(): ô "việc của bạn" ở Trang chủ (câu sai, bài thầy giao), chỉ hiện khi có việc.
    - #/bai-giao: tài liệu và bài thầy giao của mọi buổi; bấm một dòng là tới đúng chỗ nộp trong buổi (A.hw.go).
-   - A.helpSheet(), A.moreSheet(): hộp Liên hệ trung tâm (nút trên thanh trên cùng) và hộp Thêm (thanh dưới điện thoại).
+   - A.helpSheet(), A.guideSheet(), A.moreSheet(): hộp Liên hệ trung tâm, hộp Hướng dẫn (hai nút trên thanh trên cùng) và hộp Thêm (thanh dưới điện thoại).
    Chữ: UI_TEXT hb* (admin › Chữ trên app). */
 (function (A) {
   if (window.ITTS_ADMIN) return;
@@ -51,18 +51,22 @@
     if (thieu && !(w.said > (+w.gotAt || 0))) return box(w, T('ordLackT', { tien: A.money(thieu) }), T('ordLackS', { co: A.money(w.got), tien: A.money(thieu) }), `<button type="button" class="btn btn-sm b-r" data-ordwait="${esc(w.oid)}">${T('ordLackGo')}</button>` + zalo(w));
     return box(w, T(late ? 'ordLateT' : 'ordWaitTitle'), `${T('ordSaidAt', { gio: p(d.getHours()) + ':' + p(d.getMinutes()), ngay: p(d.getDate()) + '/' + p(d.getMonth() + 1) })} ${late ? T('ordLateS') : esc(A.ordWhen())}`, `${zalo(w, late)}${late ? call : ''}${see}`); };
 
-  /* ---------- Hộp Liên hệ trung tâm, hộp Thêm ---------- */
+  /* ---------- Hộp Liên hệ trung tâm, hộp Hướng dẫn, hộp Thêm ---------- */
   /* mau: tên icon để lấy màu riêng của mục, giống menu trái (A.mauMuc) */
   const item = (href, ic, t, s, x, mau) => `<${href ? 'a' : 'button type="button"'} class="hb-row" ${href ? `href="${esc(href)}"${/^https/.test(href) ? ' target="_blank" rel="noopener"' : ''}` : ''} data-dlg="${x || 0}"${mau && A.mauMuc(mau) ? ` style="--mi:${A.mauMuc(mau)}"` : ''}><span class="hw-ic" aria-hidden="true">${ic}</span><span class="hb-tx"><b>${t}</b>${s ? `<small>${s}</small>` : ''}</span>${icon.next(16)}</${href ? 'a' : 'button'}>`;
   const sheet = (title, L) => A.dialog({ title, cls: 'dlg-hub', html: `<div class="flex flex-col gap-1.5 w-full">${L.filter(Boolean).join('')}</div>` });
   const contactRows = () => { const C = A.contact(), tel = String(C.hotline || '').replace(/[^\d+]/g, ''), z = String(C.zalo || '').replace(/\D/g, '');
     return [z ? item('', icon.zalo(18), T('hbZalo'), esc(C.zalo), 'zalo') : '', tel ? item('tel:' + tel, icon.phone ? icon.phone(18) : icon.user(18), T('hbCall'), esc(C.hotline), 0, 'phone') : '']; };
-  /* Cách liên hệ đứng đầu, rồi Hỏi Mentor, Hỏi bé (lối hỏi bé duy nhất của học viên đã đăng nhập), Xem hướng dẫn (Team academic 31/12/2026) */
+  /* Hai hộp (Team academic 31/12/2026: "có vài mục không phải là liên hệ mà là hướng dẫn, tách ra thành nút hướng dẫn riêng"): Liên hệ là gặp người thật; Hướng dẫn là tự xem, hỏi bé (lối hỏi bé duy nhất của học viên đã đăng nhập).
+     Nút nào đang không có chỗ trên thanh trên (điện thoại) thì hộp Hướng dẫn có dòng thay: Cỡ chữ, Liên hệ trung tâm */
+  const thay = (q) => [...document.querySelectorAll(q)].some((e) => e.getClientRects().length);
   A.helpSheet = () => { const ttl = document.title.split(' – ')[0].split(' · ')[0];
-    return sheet(T('hbHelpT'), contactRows().concat([guest() || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) ? '' : item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'), 0, 'mentor'), A.hoiBeCo && A.hoiBeCo() ? item('', icon.chat(18), T('hbHelpBe', { be: A.bName() }), T('hbHelpBeS'), 'be', 'chat') : '', document.querySelector('.lesson .cc-bai') && A.khopMan('(max-width:640px)') && A.coChuCo() ? item('', icon.coChu(18), T('ccT'), '', 'cochu') : '', item('', icon.play(18), T(A.tourHere() ? 'hbHelpTour' : 'hbHelpTourA'), T('hbHelpTourS'), 'tour', 'play')]))
-      .then((v) => { if (v === 'tour') A.tour(); else if (v === 'cochu') A.coChuDlg(); else if (v === 'be') A.hoiBe(); else if (v === 'zalo') A.zaloGo(A.uiTx('hbZaloTopic'), [A.uiTx('hbZaloPage', { trang: ttl })], '', { end: A.uiTx('hbZaloEnd') }); }); };
+    return sheet(T('hbHelpT'), contactRows().concat([guest() || (A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) ? '' : item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'), 0, 'mentor')]))
+      .then((v) => { if (v === 'zalo') A.zaloGo(A.uiTx('hbZaloTopic'), [A.uiTx('hbZaloPage', { trang: ttl })], '', { end: A.uiTx('hbZaloEnd') }); }); };
+  A.guideSheet = () => sheet(T('hbGuideT'), [item('', icon.play(18), T(A.tourHere() ? 'hbHelpTour' : 'hbHelpTourA'), T('hbHelpTourS'), 'tour', 'play'), A.hoiBeCo && A.hoiBeCo() ? item('', icon.smile(18), T('hbHelpBe', { be: A.bName() }), T('hbHelpBeS'), 'be', 'chat') : '', A.coChuCo && A.coChuCo() && !thay('.cc-menu') ? item('', icon.coChu(18), T('ccT'), '', 'cochu', 'grid') : '', !thay('.chip-help') ? item('', icon.chat(18), T('hbHelpT'), T('hbHelpS'), 'help', 'help') : ''])
+    .then((v) => { if (v === 'tour') A.tour(); else if (v === 'cochu') A.coChuDlg(); else if (v === 'be') A.hoiBe(); else if (v === 'help') A.helpSheet(); });
   A.moreSheet = () => { const W = wrongTop(), H = A.hwSum(), M = !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false), n = (x) => (x ? `<i class="ws-badge">${x}</i>` : '');
     return sheet(T('hbMore'), [H.any ? item('#/bai-giao', icon.pen(18), T('hbHwT') + n(H.todo), hwText(H), 0, 'pen') : '', A.hien('tiendo') ? item(W.url, icon.redo(18), T('hbWrongT') + n(W.n), T('hbWrongS'), 0, 'redo') : '', A.hien('lotrinh') ? item('#/lo-trinh', icon.flag(18), T('hbPlan'), T('hbPlanS'), 0, 'flag') : '', A.hien('tiendo') ? item('#/tien-do', icon.chart(18), T('hbProg'), T('hbProgS'), 0, 'chart') : '', M ? item('#/hoi-mentor', icon.mentor(18), T('hbHelpMentor'), T('hbHelpMentorS'), 0, 'mentor') : '',
-      item('#/module', icon.grid(18), T('hbMod'), T('hbModS'), 0, 'grid'), !A.examRegFor || A.examRegFor() ? item('#/dang-ky-thi', icon.reg(18), T('hbReg'), T('hbRegS'), 0, 'reg') : '', item('#/ho-so', icon.user(18), T('hbProf'), T('hbProfS'), 0, 'user'), item('', icon.phone(18), T('hbHelpT'), T('hbHelpS'), 'help', 'help')]).then((v) => { if (v === 'help') A.helpSheet(); }); };
-  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hub]'); if (!b) return; e.preventDefault(); e.stopPropagation(); A[b.dataset.hub === 'more' ? 'moreSheet' : 'helpSheet'](); }, true);
+      item('#/module', icon.grid(18), T('hbMod'), T('hbModS'), 0, 'grid'), !A.examRegFor || A.examRegFor() ? item('#/dang-ky-thi', icon.reg(18), T('hbReg'), T('hbRegS'), 0, 'reg') : '', item('#/ho-so', icon.user(18), T('hbProf'), T('hbProfS'), 0, 'user'), item('', icon.guide(18), T('hbGuideT'), T('hbGuideS'), 'guide', 'play'), item('', icon.chat(18), T('hbHelpT'), T('hbHelpS'), 'help', 'help')]).then((v) => { if (v === 'help') A.helpSheet(); else if (v === 'guide') A.guideSheet(); }); };
+  document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-hub]'); if (!b) return; e.preventDefault(); e.stopPropagation(); A[{ more: 'moreSheet', guide: 'guideSheet' }[b.dataset.hub] || 'helpSheet'](); }, true);
 })(window.App);
