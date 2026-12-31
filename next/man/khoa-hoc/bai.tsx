@@ -1,292 +1,294 @@
-import { Fragment, type ReactNode } from 'react';
-import { A, type Bai, type KhoaHoc } from '../nen/app';
+import { useState, type ReactNode } from 'react';
+import { A, type Bai, type DongLoTrinh, type KhoaHoc } from '../nen/app';
 import { Icon, kieu } from '../nen/chung';
 import { Html } from '../nen/html';
 
-/* Hàng một bài và phần thông tin của một chặng, trong trang khóa (MotKhoa.tsx). Quyền vào bài: A.sessionOpen, A.sessionUnlocked (src/js/views/pages.js) */
+/* Các phần của một chương trình (chặng + tốc độ) trong trang khóa (MotKhoa.tsx): bốn ô thông tin, danh sách bài ở cột phải, phần kể kỹ về chặng.
+   Quyền vào bài: A.sessionOpen, A.sessionUnlocked (src/js/views/pages.js). Chữ: admin › Chữ trên app (ck*), admin › Trang giới thiệu khóa (COURSE_INFO, SYLLABUS) */
 const t = A.uiTx,
   khach = () => !!(A.auth && A.auth.guest);
-const phutCoDinh = (c?: KhoaHoc) => !!(c && +(c.mins || 0)); /* khóa ghi cố định thời lượng bài thì hàng bài không ghi số phút khác */
 
-/* i: thứ tự trong S; moKhoa: bấm bài chưa tới lượt */
-export function HangBai({ s, i, S, moKhoa }: { s: Bai; i: number; S: Bai[]; moKhoa: (i: number) => void }) {
-  const cid = A.courseOfSession(s.id),
-    c = A.findCourse(cid);
-  const so = 'Bài ' + s.no;
-  /* Bài chưa mở theo gói (khách, tài khoản chưa mua, khóa hết hạn): ổ khóa chung (login.js), bấm là sang đơn mua khóa */
-  if (!A.sessionOpen(cid, s.id))
-    return (
-      <div className="sess-row relative">
-        <div className="sess locked g-locked" {...{ [A.courseAccess(cid) === 'exp' ? 'data-shop' : 'data-checkout']: cid }} role="button" tabIndex={0}>
-          <span className="pring locked">
-            <span>
-              <Icon ve="lock" s={16} />
-            </span>
-          </span>
-          <div className="tx">
-            <span className="k">{so}</span>
-            <b>{s.title}</b>
-            <Html h={A.guestLockLine(1, (c || { exam: '' }).exam)} />
-          </div>
-        </div>
-      </div>
-    );
-  const st = A.sessionStats(s),
-    mo = A.sessionUnlocked(i, S),
-    tt = !mo ? 'locked' : st.pct >= A.pass() - 1e-9 ? 'passed' : st.done ? 'done' : st.started ? 'doing' : 'new',
-    dung = st.acc == null ? '' : ` · đúng ${st.acc}%`; /* vòng tròn: % hoạt động đã làm, cùng số với màn học; % đúng ghi bằng chữ */
-  const nhan: Record<string, ReactNode> = {
-    locked: (
-      <>
-        <Icon ve="bulb" s={13} />
-        {' ' + A.skipText('skipBadge', { prev: 'Bài ' + i })}
-      </>
-    ),
-    passed: (
-      <>
-        <Icon ve="check" s={13} />
-        {' Đã đạt' + dung}
-      </>
-    ),
-    doing: 'Đang học' + dung,
-    done: 'Đã học xong' + dung,
-    new: 'Sẵn sàng',
-  };
-  /* học xong mà còn bài chưa nộp: nói ngay ở danh sách, không để dấu tích xanh che mất */
-  const H = A.hw && mo && (st.done || st.doneN >= st.total) ? A.hw.nav(s) : null,
-    nx = A.nextSession(cid),
-    keTiep = mo && !st.done && !st.started && !!nx && nx.id === s.id; /* bài nên học tiếp: nhãn riêng để tìm thấy ngay trong danh sách dài */
-  const ruot = (
-    <>
-      <span className={'pring ' + tt} style={kieu({ '--p': mo ? st.prog : 0 })}>
-        <span>
-          {!mo ? (
-            <Icon ve="lock" s={16} />
-          ) : tt === 'passed' || tt === 'done' || st.prog >= 100 ? (
-            <Icon ve="check" s={18} />
-          ) : (
-            st.prog + '%'
-          )}
-        </span>
-      </span>
-      <div className="tx">
-        <span className="k">
-          {so + (phutCoDinh(c) ? '' : ` · khoảng ${A.sesOwnMins(s)} phút`) + ' · ' + (s.parts.length ? s.parts.length + ' phần' : st.total + ' hoạt động')}
-        </span>
-        {keTiep ? <span className="tag t-red sess-now self-start">{t('sesNext')}</span> : null}
-        <b>{s.title}</b>
-        <small>
-          {(s.focus || []).map((f, k) => (
-            <Fragment key={k}>
-              {k ? <br /> : null}
-              <span className="fx">{f[0]}</span>
-              {' ' + f[1]}
-            </Fragment>
-          ))}
-        </small>
-        <span className={'badge b-' + tt}>{nhan[tt]}</span>
-        {H && H.left ? (
-          <>
-            {' '}
-            <span className={`tag er-t-${H.c} sess-hw`}>{H.t}</span>
-          </>
-        ) : null}
-      </div>
-    </>
-  );
-  return (
-    <div className="sess-row relative" data-tour-at="sessions">
-      {mo ? (
-        <a className={'sess ' + tt} href={A.url.lesson(s.id)}>
-          {ruot}
-        </a>
-      ) : (
-        <button
-          className="sess locked"
-          data-locked={i}
-          aria-label={`Bài ${s.no}: ${s.title}. ${A.skipText('skipBadge', { prev: 'Bài ' + i })}. Bấm để mở`}
-          onClick={() => moKhoa(i)}
-        >
-          {ruot}
-        </button>
-      )}
-      <div className="sess-side absolute right-5 top-[50%] [transform:translateY(-50%)] flex flex-col items-stretch gap-2 w-37.5 max-640:top-auto max-640:bottom-3.5 max-640:[transform:none] max-640:left-5 max-640:right-5 max-640:w-auto max-640:flex-row max-640:items-center max-640:flex-wrap">
-        {mo ? (
-          <a className={`btn btn-sm ${tt === 'new' ? 'b-r' : 'b-o'}`} href={A.url.lesson(s.id)} tabIndex={-1}>
-            {tt === 'new' ? 'Bắt đầu' : tt === 'passed' || tt === 'done' ? 'Ôn lại' : 'Học tiếp'}
-          </a>
-        ) : (
-          <button className="btn btn-sm b-o" data-locked={i} tabIndex={-1} onClick={() => moKhoa(i)}>
-            {A.skipText('skipBtn', { s: 'Bài ' + s.no })}
-          </button>
-        )}
-        {A.notesBtns ? (
-          <div className="flex flex-col gap-0.5 max-640:flex-row max-640:flex-1 max-640:justify-between">
-            <Html h={A.notesBtns(s, 'sn-btn')} />
-          </div>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-/* Dòng Thời lượng: cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem; lớp có giáo viên thì theo lịch lớp */
-function ThoiLuong({ c }: { c: KhoaHoc }) {
+/* ---------- Bốn ô thông tin ---------- */
+/* Thời lượng: cùng phép tính với tư vấn (A.goalLegWeeks), theo số giờ mỗi ngày của người đang xem, chưa có thì theo mức ít nhất của tốc độ (A.hpdCua); lớp có giáo viên thì theo lịch lớp. Trả [số bài và thời gian, câu nói rõ tính theo gì] */
+const thoiLuong = (c: KhoaHoc): [string, string] => {
   const lop = A.curClass(c);
   if (lop)
-    return (
-      <>
-        <b>{t('durWkCls', { buoi: c.sessions, tuan: A.lauTx(Math.ceil(c.sessions / lop.lop)) })}</b>
-        <span>{t('curClass', lop)}</span>
-      </>
-    );
-  const h = A.myHpd(),
+    return [
+      t('durWkCls', {
+        buoi: c.sessions,
+        tuan: A.lauTx(Math.ceil(c.sessions / lop.lop)),
+      }),
+      t('curClass', lop),
+    ];
+  const h = A.hpdCua(c),
     gm = Math.round(h * 60),
     de = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0,
     buoi = A.HBM(c),
     bai = A.lessonMins(c),
     gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + ' giờ ' : '') + (gm % 60) + ' phút' : gm / 60 + ' giờ';
+  return [
+    t('durWk', {
+      buoi: c.sessions,
+      tuan: A.lauTx(A.goalLegWeeks(c.id, h), 'con'),
+    }) + (de ? ', ' + t('durMock', { tuan: A.lauTx(de, 'con') }) : ''),
+    t('durWkSub', { gio, ngay: +(A.GOAL.daysPerWeek || 0) || 6 }) + (bai <= buoi * 0.75 ? ' ' + t('durWkApp', { phut: bai, tong: buoi / 60 }) : ''),
+  ];
+};
+/* Học liệu ghi gọn: tên tài liệu đầu tiên trong ô Tài liệu, phần đủ nằm ở khối kể kỹ bên dưới */
+const hocLieu = (sach: string) => sach.split(/\. | \(|, | và /)[0].replace(/\.$/, '');
+export function ThongTinNhanh({ c }: { c: KhoaHoc }) {
+  const I = A.COURSE_INFO[c.id];
+  if (!I) return null;
+  const [lau, theo] = thoiLuong(c);
+  const O: [string, string, string][] = [
+    ['timer', t('ckDur'), lau],
+    ['flag', t('ckLevel'), `${I.from} → ${I.to}`],
+    ['book', t('ckBook'), hocLieu(I.books || I.booksHead || '')],
+    ['users', t('ckFit'), c.fit || ''],
+  ];
   return (
-    <>
-      <b>{t('durWk', { buoi: c.sessions, tuan: A.lauTx(A.goalLegWeeks(c.id, h), 'con') }) + (de ? ', ' + t('durMock', { tuan: A.lauTx(de, 'con') }) : '')}</b>
-      <span>
-        {t('durWkSub', { gio, ngay: +(A.GOAL.daysPerWeek || 0) || 6 }) + (bai <= buoi * 0.75 ? ' ' + t('durWkApp', { phut: bai, tong: buoi / 60 }) : '')}
-      </span>
-    </>
+    <div className="flex flex-col gap-2">
+      <div className="cd-facts ck-facts grid grid-cols-[1.15fr_.8fr_1.1fr_1.15fr] gap-2.5 max-1300:grid-cols-2 max-640:gap-2">
+        {O.filter((o) => o[2]).map(([ve, nhan, chu]) => (
+          <div key={ve}>
+            <small>
+              <Icon ve={ve} s={15} />
+              {nhan}
+            </small>
+            <b>{chu}</b>
+          </div>
+        ))}
+      </div>
+      <p className="m-0 text-14 text-mute">{theo}</p>
+    </div>
   );
 }
-const NHAN_LOAI: Record<string, [string, string]> = { test: ['t-red', 'Kiểm tra'], review: ['t-gray', 'Ôn & chữa'] };
+
+/* ---------- Danh sách bài ---------- */
+const NHAN_LOAI: Record<string, [string, string]> = {
+  test: ['t-red', 'Kiểm tra'],
+  review: ['t-gray', 'Ôn & chữa'],
+};
 /* Bài demo (tên bắt đầu bằng "Demo:") đứng tạm chỗ một bài của lộ trình: gắn nhãn riêng, nói rõ bài thật học gì */
 const DEMO = /^Demo\s*:\s*/i;
-
-/* Thông tin chi tiết một chặng (admin › Trang giới thiệu khóa: COURSE_INFO, SYLLABUS). du: đang xem đủ lộ trình bài */
-export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu: (nut: Element) => void }) {
-  const I = A.COURSE_INFO[c.id];
-  if (!I)
-    return (
-      <div className="card pad">
-        <p className="muted">Thông tin chi tiết của chặng này đang được cập nhật.</p>
-      </div>
-    );
+type Dong = { x: DongLoTrinh; s?: Bai };
+/* Lộ trình (SYLLABUS) ghép với bài đã có trên app. Bài lấy từ OLMS: tên theo bài học, một bài chỉ có một tên ở mọi trang */
+const dongCua = (c: KhoaHoc): Dong[] => {
   const S1 = A.sessionsOf(c.id),
-    bai = (no: string | number) => S1.find((s) => String(s.no) === String(no));
-  /* bài lấy từ OLMS: tên theo bài học, một bài chỉ có một tên ở mọi trang */
-  const S = (A.SYLLABUS[c.id] || []).map((x) => {
-    const s = bai(x[0]);
-    return s && s.src === 'olms' && s.title ? ([x[0], s.title, x[2], x[3]] as typeof x) : x;
-  });
-  /* Chia giai đoạn theo mốc kiểm tra thật trong lộ trình (A.curStages); thu gọn: trọn giai đoạn đầu, dài quá thì 9 bài */
-  const GD = A.curStages(S),
-    nhieu = GD.length > 1,
-    g1 = nhieu ? GD[0].items.length : 0,
-    ds = du ? S : S.slice(0, g1 > 6 && g1 < 13 ? g1 : 9),
-    hien = new Set(ds.map((x) => x[0]));
-  /* Khóa mới mở vài bài: bài đã có bấm vào được, bài còn soạn thì mờ. Chưa mua: chỉ bài học thử bấm vào được */
-  const mua = A.courseAccess(c.id) === 'on',
-    moDuoc = new Set(S1.filter((x) => mua || A.sessionOpen(c.id, x.id)).map((x) => String(x.no))),
-    dang = S1.length < S.length && moDuoc.size > 0 && moDuoc.size < S.length,
-    nDemo = dang ? S1.filter((s) => moDuoc.has(String(s.no)) && DEMO.test(s.title || '')).length : 0;
-  const luuY = dang
-    ? t(nDemo ? (!mua && khach() ? 'sesDemoNote' : 'sesDemoNote2') : mua ? 'sesOpenNote' : khach() ? 'sesTryNote' : 'sesTryNote2', {
-        n: moDuoc.size,
-        tong: S.length,
-        demo: nDemo,
-        hoc: moDuoc.size - nDemo,
-      })
-    : 'Bạn nên học lần lượt từng bài học';
-  const motBai = (x: (typeof S)[0], i: number) => {
-    const mo = dang && moDuoc.has(String(x[0])),
-      s = mo ? bai(x[0]) : undefined,
-      khac = s && s.title && s.title !== x[1] ? s : null /* bài mẫu có tên khác lộ trình: ghi đúng tên sẽ thấy khi mở */,
-      demo = !!khac && DEMO.test(khac.title),
-      loai = NHAN_LOAI[x[3]],
-      tenDemo = demo ? khac!.title.replace(DEMO, '') : '',
-      sap = t('hzSoon');
-    const ruot = (
-      <>
-        <span className="n">{x[0]}</span>
-        <div>
-          {mo ? (
-            <span className="tag t-grn cd-mo">
-              {t(demo ? 'sesDemoGo' : mua ? 'sesOpen' : 'sesTry')}
-              <Icon ve="next" s={14} />
-            </span>
-          ) : dang ? (
-            <span className="tag t-gray cd-mo">{sap.charAt(0).toUpperCase() + sap.slice(1)}</span>
-          ) : null}
-          {demo ? (
-            <>
-              <span className="tag t-blu">{t('sesDemoTag')}</span>{' '}
-            </>
-          ) : null}
-          <b>{demo ? tenDemo.charAt(0).toUpperCase() + tenDemo.slice(1) : khac ? khac.title : x[1]}</b>
-          {loai ? (
-            <>
-              {' '}
-              <span className={'tag ' + loai[0]}>{loai[1]}</span>
-            </>
-          ) : null}
-          <small>{demo ? t('sesDemoSub', { ten: x[1] }) : khac ? khac.sub || '' : x[2]}</small>
+    Y = A.SYLLABUS[c.id] || [],
+    bai = (no: string | number) => S1.find((s) => String(s.no) === String(no)),
+    co = new Set(Y.map((x) => String(x[0]))),
+    D: Dong[] = Y.map((x) => {
+      const s = bai(x[0]);
+      return {
+        x: s && s.src === 'olms' && s.title ? ([x[0], s.title, x[2], x[3]] as DongLoTrinh) : x,
+        s,
+      };
+    });
+  S1.forEach(
+    (s) =>
+      co.has(String(s.no)) ||
+      D.push({
+        x: [s.no, s.title, s.sub || (s.focus || []).map((f) => f[1]).join('; '), 'learn'],
+        s,
+      }),
+  );
+  if (!Y.length) A.upcomingOf(c.id).forEach((u) => co.has(String(u.no)) || D.push({ x: [u.no, u.title, u.focus || '', 'learn'] }));
+  return D;
+};
+function HangBai({ c, d, S, dayDu, dang, moKhoa }: { c: KhoaHoc; d: Dong; S: Bai[]; dayDu: boolean; dang: boolean; moKhoa: (i: number) => void }) {
+  const { x, s } = d,
+    quyen = A.courseAccess(c.id),
+    vao = !!s && A.sessionOpen(c.id, s.id),
+    i = s ? S.indexOf(s) : -1,
+    hoc = quyen === 'on' && vao,
+    st = s && hoc ? A.sessionStats(s) : null,
+    mo = vao && (quyen !== 'on' || A.sessionUnlocked(i, S)),
+    khac = s && s.title && s.title !== x[1] ? s : null /* bài mẫu có tên khác lộ trình: ghi đúng tên sẽ thấy khi mở */,
+    demo = !!khac && DEMO.test(khac.title),
+    tenDemo = demo ? khac!.title.replace(DEMO, '') : '',
+    ten = demo ? tenDemo.charAt(0).toUpperCase() + tenDemo.slice(1) : khac ? khac.title : x[1],
+    phu = demo ? t('sesDemoSub', { ten: x[1] }) : khac ? khac.sub || x[2] : x[2],
+    loai = NHAN_LOAI[x[3]];
+  const tt = !st ? 'cho' : !mo ? 'locked' : st.pct >= A.pass() - 1e-9 ? 'passed' : st.done || st.prog >= 100 ? 'done' : st.started ? 'doing' : 'new',
+    xong = tt === 'passed' || tt === 'done',
+    nx = quyen === 'on' && dang ? A.nextSession(c.id) : null /* đang xem chương trình khác: không gọi bài nào là bài tiếp theo */,
+    keTiep = !!s && !!nx && nx.id === s.id && !xong,
+    dung = st && st.acc != null ? `, đúng ${st.acc}%` : '' /* vòng tròn: % hoạt động đã làm, cùng số với màn học; % đúng ghi bằng chữ */,
+    chuTT = tt === 'passed' ? 'Đã đạt' + dung : tt === 'done' ? 'Đã học xong' + dung : tt === 'doing' ? `Đã làm ${st!.prog}%` + dung : '',
+    /* học xong mà còn bài chưa nộp: nói ngay ở danh sách, không để dấu tích xanh che mất */
+    H = A.hw && st && mo && xong ? A.hw.nav(s!) : null,
+    gdSap = !s && A.sessionsOf(c.id).length > 0;
+  const ruot = (
+    <>
+      <span className={'pring ' + (tt === 'cho' || tt === 'new' ? '' : tt)} style={kieu({ '--p': st && mo ? st.prog : 0 })}>
+        <span>{xong ? <Icon ve="check" s={16} /> : x[0]}</span>
+      </span>
+      <span className="ck-tx min-w-0 flex-1 flex flex-col items-start gap-0.5">
+        <b>{ten}</b>
+        {phu ? <small className={dayDu ? '' : 'line-clamp-2'}>{phu}</small> : null}
+        {keTiep || chuTT || loai || demo || gdSap || (H && H.left) ? (
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-0.5">
+            {keTiep ? <span className="tag t-red sess-now">{t('sesNext')}</span> : null}
+            {demo ? <span className="tag t-blu">{t('sesDemoTag')}</span> : null}
+            {loai ? <span className={'tag ' + loai[0]}>{loai[1]}</span> : null}
+            {gdSap ? <span className="tag t-gray">Sắp mở</span> : null}
+            {chuTT ? <span className={'text-13 font-semibold ' + (tt === 'passed' ? 'text-grnI' : 'text-orgI')}>{chuTT}</span> : null}
+            {H && H.left ? <span className={`tag er-t-${H.c} sess-hw`}>{H.t}</span> : null}
+          </span>
+        ) : null}
+      </span>
+      {gdSap ? null : <span className="flex-none text-mute">{<Icon ve={mo || (s && hoc) ? 'next' : 'lock'} s={16} />}</span>}
+    </>
+  );
+  const cls = `ck-b ${tt}${keTiep ? ' nay' : ''}`;
+  /* mở: vào bài; chưa tới lượt: hỏi có muốn học trước không; chưa có gói, hết hạn: ổ khóa chung (login.js) */
+  return (
+    <li className="sess-row" data-tour-at="sessions">
+      {gdSap ? (
+        <div className={cls + ' sap'}>{ruot}</div>
+      ) : mo ? (
+        <a className={cls} href={A.url.lesson(s!.id)}>
+          {ruot}
+        </a>
+      ) : st ? (
+        <button
+          type="button"
+          className={cls}
+          data-locked={i}
+          aria-label={`Bài ${s!.no}: ${ten}. ${A.skipText('skipBadge', { prev: 'Bài ' + i })}. Bấm để mở`}
+          onClick={() => moKhoa(i)}
+        >
+          {ruot}
+        </button>
+      ) : (
+        <button type="button" className={cls + ' g-locked'} {...{ [quyen === 'exp' ? 'data-shop' : 'data-checkout']: c.id }}>
+          {ruot}
+        </button>
+      )}
+      {A.notesBtns && st && mo && (dayDu || keTiep) ? (
+        <div className="ck-nb flex flex-wrap gap-x-3 pl-13 pb-1.5">
+          <Html h={A.notesBtns(s!, 'sn-btn')} />
         </div>
-      </>
-    );
-    const cls = `cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}${dang && !mo ? ' cho' : ''}`;
-    return dang ? (
-      <a key={i} className={cls} href={`#/khoa-hoc/${c.id}/buoi-${x[0]}`}>
-        {ruot}
-      </a>
-    ) : (
-      <div key={i} className={cls}>
-        {ruot}
-      </div>
-    );
+      ) : null}
+    </li>
+  );
+}
+/* Chia giai đoạn theo mốc kiểm tra thật trong lộ trình (A.curStages). Mở sẵn giai đoạn của bài đang học, chỉ hiện vài bài quanh bài đó; bấm tên giai đoạn, hoặc Xem tất cả, thì hiện đủ */
+const GON = 8; /* màn hẹp: app.css chỉ để lại 5 bài đầu của cửa sổ gọn (.ck-l.gon) */
+export function DanhSachBai({ c, dang, moKhoa }: { c: KhoaHoc; dang: boolean; moKhoa: (i: number) => void }) {
+  const D = dongCua(c),
+    S = A.sessionsOf(c.id),
+    GD = A.curStages(D.map((d) => d.x)),
+    G = GD.length > 1 ? GD : [{ items: D.map((d) => d.x), test: '' }],
+    nx = A.courseAccess(c.id) === 'on' ? A.nextSession(c.id) : null,
+    tim = nx ? D.findIndex((d) => d.s && d.s.id === nx.id) : -1,
+    at = Math.max(0, tim),
+    dauCua = G.map((_, k) => G.slice(0, k).reduce((n, g) => n + g.items.length, 0)),
+    g0 = Math.max(0, dauCua.filter((d) => d <= at).length - 1);
+  /* null: gọn như lúc mới vào; còn lại là các giai đoạn đang mở, hiện đủ bài */
+  const [mo, datMo] = useState<number[] | null>(null);
+  if (!D.length) return null;
+  const het = !!mo && mo.length === G.length,
+    don = c && A.sesW(c),
+    n = D.length,
+    thieu = S.length < n && S.length > 0,
+    a = dauCua[g0],
+    /* cửa sổ gọn: một bài đã học phía trên, bài đang học, các bài kế */
+    tu = Math.max(a, Math.min(at - 1, a + G[g0].items.length - GON));
+  const bam = (k: number) => {
+    const nay = mo || [];
+    datMo(nay.includes(k) ? nay.filter((z) => z !== k) : [...nay, k]);
   };
   return (
-    <>
-      <section className="cd-facts grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
-        <div>
-          <small>Thời lượng</small>
-          <ThoiLuong c={c} />
-        </div>
-        <div>
-          <small>Đầu vào → đầu ra</small>
-          <b>{`${I.from} → ${I.to}`}</b>
-          <span>{`${c.targetName} · ${c.band}`}</span>
-        </div>
-        <div>
-          <small>Học liệu</small>
-          <b>{I.booksHead || 'Sách gốc và tài liệu của trung tâm'}</b>
-          <span>{I.books}</span>
-        </div>
-      </section>
-      <div className="luoi grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))]">
-        <section className="card pad">
-          <h3 className="cd-h">Chặng này dành cho ai</h3>
-          <p>{I.who}</p>
-          <h3 className="cd-h" style={{ marginTop: 16 }}>
-            Trọng tâm đào tạo
-          </h3>
-          <ul className="cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-14 text-ink2 [&.ok]:[list-style:none] [&.ok]:p-0 [&.ok_li]:flex [&.ok_li]:gap-2 [&.ok_li]:items-start">
-            {(I.focus || []).map((f, i) => (
-              <li key={i}>{f}</li>
-            ))}
-          </ul>
-        </section>
-        <section className="card pad">
-          <h3 className="cd-h">Học xong, bạn có thể</h3>
-          <ul className="cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-14 text-ink2 [&.ok]:[list-style:none] [&.ok]:p-0 [&.ok_li]:flex [&.ok_li]:gap-2 [&.ok_li]:items-start ok">
-            {(I.can || []).map((f, i) => (
-              <li key={i}>
-                <Icon ve="check" s={16} />
-                <span>{f}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-      <section className="card pad">
+    <aside className="ck-ds card flex flex-col gap-3 p-4.5 max-640:p-3.5" aria-label={t('ckList')}>
+      <h3 className="m-0 text-18">
+        {t('ckList')} <span className="text-ink2 font-semibold">({n + ' ' + don})</span>
+      </h3>
+      {thieu ? (
+        <p className="m-0 text-14 text-ink2">
+          {t(A.courseAccess(c.id) === 'on' ? 'sesOpenNote' : khach() ? 'sesTryNote' : 'sesTryNote2', { n: S.length, tong: n })}
+        </p>
+      ) : null}
+      {G.map((g, k) => {
+        const du = !!mo && mo.includes(k),
+          gon = !mo && k === g0,
+          W = D.slice(dauCua[k], dauCua[k] + g.items.length),
+          H = du ? W : gon ? (W.length <= GON + 1 ? W : D.slice(tu, tu + GON)) : [];
+        return (
+          <section key={k} className="flex flex-col gap-1">
+            {G.length > 1 ? (
+              <button type="button" className="ck-gd" aria-expanded={!!H.length} onClick={() => bam(k)}>
+                <span className="min-w-0">
+                  <b>{`Giai đoạn ${k + 1} · ${A.curClass(c) ? 'Buổi' : 'Bài'} ${g.items[0][0]}–${g.items[g.items.length - 1][0]}`}</b>
+                  {g.test ? <small>{t('ckEnd', { ten: g.test })}</small> : null}
+                </span>
+                <Icon ve="next" s={16} />
+              </button>
+            ) : null}
+            {H.length ? (
+              <ol className={'ck-l' + (du ? '' : ' gon')}>
+                {H.map((d) => (
+                  <HangBai key={d.x[0]} c={c} d={d} S={S} dayDu={du} dang={dang} moKhoa={moKhoa} />
+                ))}
+              </ol>
+            ) : null}
+          </section>
+        );
+      })}
+      {n > GON + 1 ? (
+        <button
+          type="button"
+          className="btn b-o justify-center"
+          data-allses=""
+          aria-expanded={het}
+          onClick={() => datMo(het ? null : G.map((_, k) => k))}
+        >
+          {t(het ? 'ckLess' : 'ckAll', { n })}
+        </button>
+      ) : null}
+    </aside>
+  );
+}
+
+/* ---------- Kể kỹ về một chặng ---------- */
+export function ChiTietChang({ c }: { c: KhoaHoc }) {
+  const I = A.COURSE_INFO[c.id];
+  if (!I) return null;
+  const Muc = ({ ten, children }: { ten: string; children: ReactNode }) => (
+    <div>
+      <h3 className="cd-h">{ten}</h3>
+      {children}
+    </div>
+  );
+  return (
+    <section className="ck-ct card grid grid-cols-2 gap-x-8 gap-y-6 p-5 max-760:grid-cols-[minmax(0,1fr)] max-640:p-3.5">
+      <Muc ten="Chặng này dành cho ai">
+        <p>{I.who}</p>
+      </Muc>
+      <Muc ten={t('ckBook')}>
+        <p>{I.books}</p>
+      </Muc>
+      <Muc ten="Trọng tâm đào tạo">
+        <ul className="cd-ul m-0 pl-4.5 flex flex-col gap-1.5 text-15 text-ink2">
+          {(I.focus || []).map((f, i) => (
+            <li key={i}>{f}</li>
+          ))}
+        </ul>
+      </Muc>
+      <Muc ten="Học xong, bạn có thể">
+        <ul className="cd-ul m-0 p-0 flex flex-col gap-1.5 text-15 text-ink2 [list-style:none] [&_li]:flex [&_li]:gap-2 [&_li]:items-start [&_svg]:flex-none [&_svg]:mt-1 [&_svg]:text-grn">
+          {(I.can || []).map((f, i) => (
+            <li key={i}>
+              <Icon ve="check" s={16} />
+              <span>{f}</span>
+            </li>
+          ))}
+        </ul>
+      </Muc>
+      <div className="col-span-full">
         <h3 className="cd-h">Kiểm tra và đánh giá</h3>
-        <div className="cd-checks grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-2.5 [&_span]:text-14">
+        <div className="cd-checks grid grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-2.5 [&_span]:text-14">
           {(I.checks || []).map((x, i) => (
             <div key={i}>
               <b>{x[0]}</b>
@@ -298,39 +300,7 @@ export function ChiTietChang({ c, du, doiDu }: { c: KhoaHoc; du: boolean; doiDu:
           <Icon ve="bulb" s={16} />
           {' ' + I.next}
         </p>
-      </section>
-      {S.length ? (
-        <section className="card pad">
-          <div className="row">
-            <h3 className="cd-h" style={{ margin: 0 }}>{`Lộ trình ${S.length} ${A.sesW(c)}`}</h3>
-            <Html h={A.curCmp(c.id)} />
-            <span className="muted" style={{ fontSize: 13 }}>
-              {luuY}
-            </span>
-          </div>
-          <div className="flex flex-col gap-3 mx-0 my-3">
-            {(nhieu ? GD : [{ items: S, test: '' }]).map((g, i) => {
-              const W = g.items.filter((x) => hien.has(x[0]));
-              return W.length ? (
-                <div key={i} className={'grid grid-cols-[1fr] gap-1.5 [&>div]:flex [&>div]:flex-col [&>div]:gap-1.5' + (nhieu ? '' : ' flat')}>
-                  {nhieu ? (
-                    <div className="cd-wk text-12 text-mute flex flex-col gap-0.5 p-0 normal-case font-normal [&_small]:text-12 [&_small]:text-mute">
-                      <b>{`Giai đoạn ${i + 1} · ${A.curClass(c) ? 'Buổi' : 'Bài'} ${g.items[0][0]}–${g.items[g.items.length - 1][0]}`}</b>
-                      {g.test ? <small>{'Mốc cuối giai đoạn: ' + g.test}</small> : null}
-                    </div>
-                  ) : null}
-                  <div>{W.map(motBai)}</div>
-                </div>
-              ) : null;
-            })}
-          </div>
-          {S.length > ds.length || du ? (
-            <button className="btn b-o btn-sm" data-allses="" style={{ alignSelf: 'center' }} onClick={(e) => doiDu(e.currentTarget)}>
-              {du ? 'Thu gọn' : `Xem đủ ${S.length} ${A.sesW(c)}`}
-            </button>
-          ) : null}
-        </section>
-      ) : null}
-    </>
+      </div>
+    </section>
   );
 }

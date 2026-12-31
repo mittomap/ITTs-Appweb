@@ -4,7 +4,7 @@ import { A, type Bai, type KhoaHoc } from './app';
 import { Icon, kieu, LogoDich } from './chung';
 import { useDuLieu } from './man';
 
-/* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Trang chủ, trang khóa, Tiến độ), BacThang (bậc thang tới đầu ra).
+/* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Tiến độ), BacThang (bậc thang tới đầu ra).
    Khung thông tin khi rê chuột, chạm, tới bằng phím: src/js/duong-buoi.js, nghe chung cả trang theo data-rds, data-rdt */
 type O = { r: number; c: number; d: string };
 /* Vị trí ô thứ i khi mỗi hàng w ô, hàng chẵn đi ngược lại nên đường luôn liền; d: hướng đường nối sang ô sau */

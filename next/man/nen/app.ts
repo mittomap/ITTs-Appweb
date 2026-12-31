@@ -36,6 +36,7 @@ export type KhoaHoc = {
   owned?: boolean;
   target?: string;
   short?: string;
+  fit?: string;
   targetName: string;
   band: string;
   sessions: number;
@@ -890,6 +891,7 @@ export interface AppCu {
   goalLegWeeks(khoa: string, gio: number): number;
   goalMockWeeks?: (khoa: string, gio: number) => number;
   myHpd(): number;
+  hpdCua(c: KhoaHoc): number;
   curClass(c: KhoaHoc): { lop: number; phut: number } | null;
   curStages(S: DongLoTrinh[]): { items: DongLoTrinh[]; test?: string }[];
   curCmp(khoa: string): string;
@@ -923,7 +925,7 @@ export interface AppCu {
   esc(s: string): string;
   endTx(x: { end?: number | Date; wait?: boolean }): string;
   levelBadge(c: KhoaHoc): string;
-  planned(): { cid?: string } | null;
+  planned(): { cid?: string; ex?: string; dau?: string } | null;
   trialCourse(ky: string): KhoaHoc | undefined;
   focusExam(): string;
   startOf(ky: string): string;
@@ -1198,6 +1200,7 @@ export interface AppCu {
   loaiHV(): string;
   startNeed(ky: string): boolean;
   startAsk(ky: string, mot?: number): string;
+  startDang(ky: string): string;
   ordSaid?: () => { oid: string } | null;
   weakCard?: () => string;
   weakTypes(): { n: number }[];
