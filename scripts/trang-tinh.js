@@ -33,7 +33,7 @@ Object.keys(P).filter(laAn).forEach((p) => { P[p] = { t: 'App luyện thi' }; })
 const KY = EX.filter((e) => !ANKY.includes(e)).join(', ');
 Object.entries(Object.assign({}, R0.seo, R1.seo)).forEach(([k, v]) => { const p = k; if (laAn(p)) return; if (!P[p]) { console.error('trang-tinh: RULES.seo có trang không tồn tại: ' + k); process.exit(1); }
   SEO[p] = v; if (v && v[0]) { P[p].t = v[0]; P[p].d = v[1] || P[p].d; P[p].du = 1; } });
-const seo = { googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO };
+const seo = { googleOn: (R1.googleOn == null ? R0.googleOn : R1.googleOn) === true, seo: SEO, xacMinh: (({ fbVerify = '', ggVerify = '' }) => ({ fbVerify, ggVerify }))(Object.assign({}, R0.doLuong, R1.doLuong)) };
 
 /* Đoạn nạp app: lấy trang gốc mới nhất rồi vẽ vào chính địa chỉ này */
 const boot = (goc, trang) => `<script>

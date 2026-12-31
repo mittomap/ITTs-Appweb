@@ -34,6 +34,7 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 | App `app.thetutors.edu.vn` | Làm ngay: học thử, đề luyện, thi thử, công cụ luyện (từ vựng, nghe chép), hướng dẫn dùng app | 14 trang trong `RULES.seo` (`src/js/data/settings.js`; sửa chữ ở admin › Sẵn sàng mở bán) |
 
 - Trang app trùng ý web thì khách vẫn mở được nhưng luôn noindex: Trang chủ khách, Tư vấn lộ trình, Học phí, trang khóa, Chọn lộ trình, Kiểm tra đầu vào. Trang cần đăng nhập, từng đề lẻ (đa số khóa, ít chữ) cũng noindex.
+- Mã Meta Pixel của web lấy từ `RULES.doLuong` của app (repo web `scripts/sync-from-app.js`); cookie `itts-ck` dùng chung hai bên.
 - Tiêu đề, mô tả có cụm từ của web thì máy chủ tự không cho trang đó lên (`CUM` trong `next/lib/may-chu/google.ts` và `src/admin/mo-ban.js`, sửa thì sửa cả hai). Web thêm trang, đổi từ khóa thì xem lại bảng này và `CUM`.
 - Thêm trang cho khách: thêm dòng vào `RULES.seo`, tên trang vào `TEN` ở `next/man/quan-tri/mo-ban.tsx`, chạy `link-test.js`.
 - App chính thức chạy ở tên miền này thì Google thấy khách thật: `navigator.webdriver` không còn tự đăng nhập admin trên tên miền `.edu.vn`.

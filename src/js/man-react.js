@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b6f966ae6d8be9b6 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 3e254b843633fdf1 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -161,7 +161,8 @@
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "mt-7 max-759:mt-4 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0", children: [
             /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: `© ${(/* @__PURE__ */ new Date()).getFullYear()} ${C.company || "The Tutors"}. ${D.biz}` }),
-            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: boKy(D.legal, an) })
+            /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: boKy(D.legal, an) }),
+            A.doLuong && A.doLuong.co() ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", { type: "button", className: "[border:0] [background:none] p-0 [font:inherit] text-inherit underline cursor-pointer", "data-ck-mo": "", children: A.uiTx("ckOpen") }) }) : null
           ] })
         ] })
       }
