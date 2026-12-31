@@ -42,6 +42,7 @@ node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XON
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
 node scripts/co-chu-test.js                              # khi đụng nút Cỡ chữ, chọn phông (phong.js), thanh trên, mã chọn bố cục theo bề rộng màn (co-chu.js, A.khopMan, A.rongMan; docs/10 mục 85, 86) (~3 phút; ANH=/tmp/co chụp từng màn); smoke-test tự gọi
+node scripts/thanh-dau-test.js                          # khi thêm, đổi mục hay nút trên thanh đầu trang của khách: số mục, khoảng thở, không tràn (docs/10 mục 87; thước chung với web: thanh-dau-do.js) (~10 giây); smoke-test tự gọi
 node scripts/hai-the-test.js                             # khi đụng store.js, việc ghi dữ liệu lúc mở app: ba thẻ mở cùng lúc không đứng máy, dữ liệu sang thẻ kia (~15 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/the-chang-test.js                           # khi đụng thẻ chặng, con đường ở Trang chủ (TheChang.tsx, A.heroCta, A.myCourse), tên bài kiểm tra (~30 giây); smoke-test tự gọi
@@ -98,6 +99,7 @@ node scripts/tin-nhan-test.js                            # khi đụng tin viế
 node scripts/module-test.js                              # khi đụng 7 màn Module khác viết bằng React (next/man/module/, từ vựng, luyện gõ...) (~30 giây); smoke-test tự gọi
 node scripts/man-react-test.js                           # khi đụng Đăng ký thi, Tiến độ, Sổ câu sai, Hồ sơ, Lộ trình, Trang chủ, Khóa học, trang khóa, Luyện tập, Thi thử viết bằng React (next/man/) (~40 giây); smoke-test tự gọi
 node scripts/be-an-test.js                               # khi đụng bé nổi, lời bé, hộp Liên hệ, hộp Hướng dẫn (tutor.js, bubble.js, hub.js): đã đăng nhập thì bé ẩn, chỉ hiện khi có lời cần nhắn (docs/10 mục 73) (~30 giây; ANH=/tmp/be chụp từng ca); smoke-test tự gọi
+node scripts/nut-dau-trang-test.js                      # khi đụng nút trên thanh đầu trang (.topbar, .l-top, .qtr-top): cùng cao, bo góc, cỡ chữ, cỡ hình, khoảng cách, 6 loại người, 9 cỡ màn (docs/10 mục 87) (~40 giây; ANH=/tmp/nd chụp từng ca); smoke-test tự gọi
 node scripts/the-lat-test.js                             # khi đụng thẻ lật từ vựng (TheTu ở ThanCau.tsx, .fc, .vflash): xám khi chưa lật, xanh khi đã lật, không nhảy hàng (docs/10 mục 82) (~40 giây; ANH=/tmp/tl chụp từng ca); smoke-test tự gọi
 node scripts/o-chon-test.js                              # khi đụng ô chọn <select>, danh sách xổ xuống (o-chon.js, phần o-chon ở app.css; docs/10 mục 68) (~20 giây); smoke-test tự gọi
 node scripts/bieu-do-chang-test.js                       # khi đụng biểu đồ chặng ở Học thử, Học phí (BieuDoChang.tsx, mau-chang.ts), số giờ từng chặng (~40 giây; ANH=/tmp/bd chụp từng ca); smoke-test tự gọi
