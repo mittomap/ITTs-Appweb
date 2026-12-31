@@ -112,3 +112,4 @@ export function MaGioiThieu() {
     </section>
   );
 }
+export const maGioiThieu = () => <MaGioiThieu />;

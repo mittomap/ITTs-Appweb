@@ -38,6 +38,7 @@
     "cau-mau": ["Câu mẫu", ""],
     "gio-hang": ["Giỏ hàng", ""],
     "thanh-toan": ["Thanh toán", ""],
-    "thanh-vien-dac-biet": ["Thành viên đặc biệt", "Nhập mã voucher để mở khóa học được tài trợ.", "og-voucher.jpg"]
+    "thanh-vien-dac-biet": ["Thành viên đặc biệt", "Nhập mã voucher để mở khóa học được tài trợ.", "og-voucher.jpg"],
+    "thanh-vien-dac-biet/truong-nhom": ["Trang trưởng nhóm", "Lấy mã học và gửi voucher cho từng người.", "og-voucher.jpg"]
   }
 }

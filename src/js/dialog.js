@@ -23,6 +23,8 @@
   document.addEventListener('keydown', (e) => { if (e.key === 'Tab' || e.key === 'Enter' || e.key === ' ' || e.key === 'Escape') kb = true; }, true);
   document.addEventListener('pointerdown', () => { kb = false; }, true);
   /* must: hộp bắt buộc trả lời, chỉ đóng bằng nút trong hộp (Esc, bấm ra ngoài, Quay lại, đổi trang đều không đóng; hộp khác không chen vào được) */
+  /* values: hộp có ô nhập, trả { tên ô: giá trị, _: nút đã bấm } */
+  const oTrong = (el) => Object.fromEntries([...el.querySelectorAll('input[name],select[name],textarea[name]')].filter((i) => !/^(radio|checkbox)$/.test(i.type) || i.checked).map((i) => [i.name, i.value]));
   A.dialog = (o) => new Promise((done) => {
     if (last && last._must && last.isConnected) return done(false);
     const prev = document.activeElement, under = o.stack ? last : null; /* stack: mở chồng lên hộp đang mở (vd nút chữ i trong Mua thêm), đóng thì hộp dưới còn nguyên */
@@ -32,7 +34,7 @@
       ${o.close !== false && !o.must ? `<button class="dlg-x" data-dlg="0" aria-label="Đóng">×</button>` : ''}
       ${o.art || ''}<h2 id="dlg-t">${o.title}</h2>${o.html || ''}
       <div class="dlg-acts">${o.cancel ? `<button class="btn b-o" data-dlg="${o.cancelV || 0}">${o.cancel}</button>` : ''}${o.ok ? `<button class="btn b-r" data-dlg="1">${o.ok}</button>` : ''}</div></section>`;
-    const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); if (last === el) last = under && under.isConnected ? under : null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v); };
+    const end = (v) => { nha(); if (!el.isConnected) return; el.remove(); window.removeEventListener('hashchange', hc); document.removeEventListener('keydown', key, true); if (last === el) last = under && under.isConnected ? under : null; if (prev && prev.focus) { try { prev.focus({ preventScroll: true, focusVisible: kb }); } catch (e) { prev.focus(); } if (!kb && prev.blur) prev.blur(); } done(v && o.values ? Object.assign(oTrong(el), { _: v }) : v); };
     const hc = () => { if (!o.must) end(false); }, nha = A.backLayer ? A.backLayer(() => end(false)) : () => {};
     const key = (e) => {
       if (last !== el) return; /* đang có hộp khác chồng lên */

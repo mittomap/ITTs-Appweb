@@ -5,7 +5,7 @@
 Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phải** Quản trị web (repo web).
 
 > Bán hàng › Chiến dịch ưu đãi (`CAMPS`, route `chien-dich`, có bảng xem trước giá), Mentor 1-1, Giáo viên 1-1 (`TUTOR`, route `hoc-1-1`: bảng giá theo mốc buổi, 8 mục, Bao gồm, Không bao gồm, Cách gặp Mentor, chữ trên khối), Giá Mentor (`MENTOR_UNITS`), Kỳ thi chung một học phí (`GOAL.mPacks`): `docs/luong/ban-khoa.md` đợt 3.
-> Bán hàng › Tài trợ thành viên chỉ còn chữ và công tắc phần app; quản lý nằm ở Quản trị web: `docs/luong/afi.md`.
+> Bán hàng › Tài trợ thành viên (`src/admin/tai-tro.js`, `next/man/quan-tri/tai-tro.tsx`): `docs/luong/afi.md`.
 
 ## File
 
@@ -26,7 +26,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 
 - Phản ánh của học viên: `rpAll`, `rpLoad`, `rpSet`, `rpPin` trong `src/admin/admin.js`; máy chủ `scripts/apps-script/hoi.gs` (`rpRoute`); học viên gửi ở `src/js/report.js`. Học viên chọn câu nhỏ (`nq`), trình soạn tô đúng câu (`A.rpMark`), trạng thái `pub` là chờ xuất bản.
 - Học viên (mục riêng ở menu; danh sách, lộ trình, tiến độ, cấp, thu hồi, mật khẩu tạm, tạm khóa): `src/admin/hoc-vien.js` (gọi máy chủ, hộp thoại, tính gói `tinh`, lộ trình `loTrinh`), giao diện chỉ ở `next/man/quan-tri/hoc-vien.tsx`; máy chủ `tk.gs` (`tkDoc`, `tkXem`, act `cap`, `khoa`, `reset`) và `next/lib/may-chu/hoc-vien.ts`. Link vào có số: `#sdt=` đọc ở `src/js/duong-dan.js`. Kiểm: `hoc-vien-test.js`.
-- Mã giới thiệu lúc tạo tài khoản (khối đầu trang Tài trợ thành viên, gọi từ `editPage` ở `o-nhap.tsx`): `src/admin/ma-gioi-thieu.js` (máy chủ, hộp thoại, dùng chung `send`, `hop`, `o` của `A.hvQt`), giao diện `next/man/quan-tri/ma-gioi-thieu.tsx`; máy chủ `ma.gs`, `next/lib/may-chu/ma-gioi-thieu.ts`. Luật: docs/luong/nen-chung.md. Kiểm: `ma-gioi-thieu-test.js`.
+- Mã giới thiệu lúc tạo tài khoản (thẻ Mã giới thiệu của mục Tài trợ thành viên, `#/tai-tro-gioi-thieu`): `src/admin/ma-gioi-thieu.js` (máy chủ, hộp thoại, dùng chung `send`, `hop`, `o` của `A.hvQt`), giao diện `next/man/quan-tri/ma-gioi-thieu.tsx`; máy chủ `ma.gs`, `next/lib/may-chu/ma-gioi-thieu.ts`. Luật: docs/luong/nen-chung.md. Kiểm: `ma-gioi-thieu-test.js`.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
 - Không trang nào hỏi mật khẩu máy chủ. Hỏi đúng một lần ở màn đăng nhập (`data-admform` trong `admin.js`): mật khẩu từ 8 ký tự thì máy chủ xác nhận, máy nhớ ở `itts-mq-key`. Vào bằng mật khẩu dùng chung thì mọi chỗ cần dữ liệu học viên hiện nút Đăng nhập lại (`theLai`, `nutLai` ở `next/man/quan-tri/chung.tsx`, `data-a="admlai"`). Trang mới cần dữ liệu học viên thì dùng lại `theLai`, đừng thêm ô mật khẩu.
