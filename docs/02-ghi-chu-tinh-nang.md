@@ -1194,7 +1194,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 
 **31/12/2026 đưa toàn bộ về app** (anh: "chuyển lại afi về app, bỏ afi trên web nhé, đỡ rắc rối"; từ 22/12 tới hôm đó phần quản lý nằm ở web). Cách dùng, luật, máy chủ: `docs/luong/afi.md`.
 
-- **Trung tâm** (admin › Bán hàng › Tài trợ thành viên), 6 thẻ: Câu lạc bộ, phòng; Trưởng nhóm; Đợt tài trợ; Mã đã phát; Cài đặt; Chữ trên trang. Đăng nhập admin một lần, không hỏi thêm mật khẩu. Từ một mã bấm Mở tài khoản là sang trang Học viên.
+- **Trung tâm** (admin › Quản lý tài trợ; mục riêng ở menu trái từ 31/12/2026), 7 thẻ: Trưởng nhóm (mở đầu); Câu lạc bộ, phòng; Đợt tài trợ; Mã đã phát; Mã giới thiệu; Cài đặt; Chữ trên trang. Thẻ Trưởng nhóm: mỗi người một dòng (phụ trách nhóm nào, đã phát bao nhiêu mã, bao nhiêu người kích hoạt; trường demo nằm cuối, không tính vào ô số liệu), nút **Thêm trưởng nhóm** (xong là có mã trưởng nhóm để gửi) và **Cấp mã**. Mã trưởng nhóm (TN-...) chỉ lấy được voucher trong số suất của người đó, học viên tự tạo tài khoản bằng voucher; gửi mã này thay mật khẩu quản trị thì máy chủ từ chối ở mọi việc (ca cuối `tai-tro-ca.js`). Đăng nhập admin một lần, không hỏi thêm mật khẩu. Từ một mã bấm Mở tài khoản là sang trang Học viên.
 - **Trưởng nhóm** (`/thanh-vien-dac-biet/truong-nhom/`): nhập mã, lấy mã, gửi ảnh voucher có QR hoặc lời nhắn, xem ai đã kích hoạt.
 - **Người nhận** (`/thanh-vien-dac-biet/`): xem voucher, tạo tài khoản hoặc đăng nhập là vào học, không còn nhảy từ web sang app.
 - **Mã, link, QR đã phát** dùng như cũ: link web tự sang app.
@@ -1926,7 +1926,7 @@ Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi g
 - **Cấp gói:** cộng tháng, ngày Mentor. Học viên chưa nhận thì Rút lại được.
 - **Thu hồi:** đóng hẳn gói app hoặc mọi gói Mentor, bắt buộc ghi lý do, học viên đọc được. Gói app đóng khi app của học viên mở và có mạng; Mentor thì máy chủ chặn ngay khi đã bật Đang bán thật, kể cả người đang xếp hàng. Tiến độ giữ nguyên, app không tự hoàn tiền. Cấp nhầm số tháng thì thu hồi rồi cấp lại. Hai máy của một học viên gộp lại thì gói vẫn đóng (`dong`, xem `js/thu-hoi.js`).
 - **Tạm khóa:** không đăng nhập được, máy đang học thì đăng xuất ở lần kết nối tới; học viên thấy lý do. Gói, tiến độ còn nguyên, hạn vẫn tính tiếp.
-- **Nối với tài trợ:** Tài trợ thành viên › Mã đã phát › Mở tài khoản là tới đúng người, ngay trong thẻ đang mở. Link ngoài dạng `<app>/admin/hoc-vien#sdt=<số>` vẫn chạy. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
+- **Nối với tài trợ:** Quản lý tài trợ › Mã đã phát › Mở tài khoản là tới đúng người, ngay trong thẻ đang mở. Link ngoài dạng `<app>/admin/hoc-vien#sdt=<số>` vẫn chạy. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
 - **Chưa có:** đếm buổi Mentor 1-1, Giáo viên 1-1 đã học (docs/04).
 - **Chữ học viên đọc:** `UI_TEXT.thuGot`, `thuApp`, `thuMt`, `tkKhoa`, `tkKhoaRa` (admin › Chữ giao diện).
 - **Kiểm:** `node scripts/hoc-vien-test.js`.
@@ -2029,11 +2029,11 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 
 ## Mã giới thiệu lúc tạo tài khoản (31/12/2026, anh: nhân viên tự tạo tài khoản, nhập mã ITTs, đủ khóa và add-on 1 tháng)
 
-- **Người dùng:** mở link có `?ma=ITTs` thì hộp Tạo tài khoản tự mở, mã điền sẵn; hoặc bấm dòng nhỏ **Có mã giới thiệu?** cuối hộp Tạo tài khoản để mở ô rồi gõ, hoa hay thường đều được. Anh bỏ ô nhập mã 27/12, đồng ý mở lại ở dạng dòng nhỏ 31/12; tắt dòng này: admin › Tài trợ thành viên (`AFI.oMa`), link kèm mã vẫn chạy. Tạo xong app mở 1 tháng VSTEP và APTIS (mọi chặng, mọi đề) và 1 tháng Mentor. Vẫn là học viên thường. Đã có tài khoản thì mở link rồi đăng nhập. Mỗi số điện thoại một lần. Hết hạn thì khóa lại, bài đã làm còn.
+- **Người dùng:** mở link có `?ma=ITTs` thì hộp Tạo tài khoản tự mở, mã điền sẵn; hoặc bấm dòng nhỏ **Có mã giới thiệu?** cuối hộp Tạo tài khoản để mở ô rồi gõ, hoa hay thường đều được. Anh bỏ ô nhập mã 27/12, đồng ý mở lại ở dạng dòng nhỏ 31/12; tắt dòng này: admin › Quản lý tài trợ (`AFI.oMa`), link kèm mã vẫn chạy. Tạo xong app mở 1 tháng VSTEP và APTIS (mọi chặng, mọi đề) và 1 tháng Mentor. Vẫn là học viên thường. Đã có tài khoản thì mở link rồi đăng nhập. Mỗi số điện thoại một lần. Hết hạn thì khóa lại, bài đã làm còn.
 - **Khác mã giảm giá ITTs** (`PROMOS`, admin › Bán hàng › Mã giới thiệu): mã đó nhập ở trang thanh toán, giảm 100% cho đơn mua. Hai mã trùng tên, lưu và bật tắt riêng, ô nào chỉ đọc danh sách của ô đó.
 - **Không gồm** buổi Mentor 1-1, Giáo viên 1-1 (người dạy thật phải xếp lịch) và TOEIC (đang ẩn).
 - **Mã không dùng được:** sai, đang tắt, hết hạn nhập, hết lượt, mất mạng: báo ngay dưới ô mã, chưa tạo tài khoản, chữ đã gõ còn nguyên. Để trống ô mã thì tạo như thường.
-- **Quản lý:** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
+- **Quản lý:** admin › Quản lý tài trợ, thẻ Mã giới thiệu: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
 - **Chữ:** `UI_TEXT` `signupMa`, `signupMaLead`, `loginMa`, `ma*`, `capMm`. **Kiểm:** `node scripts/ma-gioi-thieu-test.js`.
 
 ## Đo lường quảng cáo: Pixel, Tag Manager, Conversions API (31/12/2026, anh đưa mã)

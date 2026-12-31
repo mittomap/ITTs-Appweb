@@ -17,7 +17,7 @@
   const show = (c) => 'TV-' + codeOf(c);
 
   /* Nút điền mã nhanh ở trang nhập mã và trang trưởng nhóm: ba nơi có mã công khai để xem thử từng vai (hai trường demo và ITTs, cùng danh sách với DEMO, ITTS ở afi-luat.gs).
-     Chạy trên máy chủ như mọi mã khác. Tắt ở trang quản trị › Tài trợ thành viên › Chữ trên trang (A.AFI.demo); xóa trường demo, đổi mã ITTs thì nút đó tự mất.
+     Chạy trên máy chủ như mọi mã khác. Tắt ở trang quản trị › Quản lý tài trợ › Chữ trên trang (A.AFI.demo); xóa trường demo, đổi mã ITTs thì nút đó tự mất.
      that: đơn vị dùng thật, chỉ điền mã do chính nút này lấy (ghi chú Xem thử), không đụng mã trưởng nhóm lấy sẵn để gửi. Trước khi mở bán lọc theo ghi chú này để thu hồi */
   const DEMO = [{ id: 'van-hien', name: 'Văn Hiến', tok: 'TN-SMVH-2026-SAOM' }, { id: 'van-lang', name: 'Văn Lang', tok: 'TN-VLUV-2026-CLBA' }, { id: 'itts', name: 'ITTs', tok: 'TN-ITTS-2026-TUVA', that: 1 }];
   const isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
