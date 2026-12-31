@@ -58,6 +58,7 @@ node scripts/tai-tro-test.js                             # khi đụng luật t�
 node scripts/exam-off-test.js                            # khi thêm màn có liệt kê kỳ thi, khóa; ẩn, mở lại TOEIC (EXAMS.on, A.examOff): kiểm cả hai trạng thái (~1 phút); smoke-test tự gọi
 node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)
+node scripts/dung-tieng-test.js                         # khi đụng A.tts, chỗ phát tiếng, nút sang câu, rời bài: tiếng cũ phải dừng, kể cả giọng tải chậm (docs/10 mục 89) (~45 giây); smoke-test tự gọi
 node scripts/doc-chon-test.js                            # khi đụng đọc đáp án khi bấm chọn (doc-chon.js), ô đáp án, dạng câu mới (~30 giây); smoke-test tự gọi
 node scripts/homework-test.js                            # khi đụng tài liệu, bài thầy giao (homework.js, bai.gs, mentor.gs) (~1 phút, máy chủ giả)
 node scripts/assist-test.js && node scripts/assist-ui-test.js && node scripts/assist-nut-test.js && node scripts/assist-mo-test.js   # khi đụng trợ lý bé (assist*.js, hoi.gs) hoặc giá, chặng mà bé đọc (~2 phút); smoke-test tự gọi
@@ -91,6 +92,7 @@ node scripts/tat-mua-test.js                             # khi thêm nút mua, �
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
 node scripts/chon-gio-test.js                           # khi đụng cửa vào bài Luyện tập, hộp chọn có bấm giờ hay không (A.chonGio), đề mini có bấm giờ (mayTongHop.ts) (~1 phút; ANH=/tmp/cg chụp từng ca); smoke-test tự gọi
 node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ, menu trang quản trị, Cổng Mentor: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
+node scripts/gian-cach-menu-test.js                     # khi đụng menu trái app, menu trang quản trị, Cổng Mentor, biến --nav-* (docs/10 mục 88): một thang giãn cách, 9 cỡ màn, chữ không cắt (~30 giây; ANH=/tmp/gc chụp từng ca); smoke-test tự gọi
 node scripts/noi-gia-test.js                             # khi thêm màn có giá, giờ trực, thời hạn, số máy; sau mỗi lần thiết kế lại một màn: giả bản xuất bản có mọi con số khác hẳn, màn nào còn số cũ là gõ tay (~1 phút); smoke-test tự gọi. Web: kiem-tra-noi-gia.js
 node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ, nút sai logo, màu kênh (Zalo, gọi, tư vấn: docs/10 mục 52b) (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng

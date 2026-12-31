@@ -131,6 +131,7 @@ node scripts/bieu-do-tien-do-test.js                     # khi đụng biểu đ
 node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
 node scripts/nghe-do-test.js      # Thi thử: đang nghe mà tải lại trang, mất mạng thì nghe tiếp từ chỗ dở, không mất lượt, không nghe lại từ đầu (~20 giây; smoke-test tự gọi)
+node scripts/dung-tieng-test.js   # Rời câu, rời bài thì tiếng cũ dừng: file nghe, giọng trình duyệt kể cả giọng tải chậm (~45 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)
@@ -176,6 +177,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
+| `gian-cach-menu-test.js` | Giãn cách menu trái app, trang quản trị, Cổng Mentor theo một thang (docs/10 mục 88): 9 cỡ màn và cỡ chữ, mọi nhóm của trang quản trị; mục con đều nhau, thẳng trục, chữ không cắt, mục đang mở luôn thấy (~30 giây; `ANH=thư mục` chụp từng ca) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
 | `thanh-dau-test.js` | Thanh đầu trang của khách không ngợp (docs/10 mục 87): số mục, số nút, khoảng cách, một nút nhấn, không tràn ở 7 bề rộng; thước `thanh-dau-do.js` web dùng chung |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
