@@ -275,7 +275,7 @@
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
     'm-hocvien': { name: 'Menu: Học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
-    'nv-them': { name: 'Nhân viên: Nút Thêm nhân viên' },
+    'nv-them': { name: 'Nhân viên: Nút Thêm nhân viên', srv: 1 },
     'nv-cay': { name: 'Nhân viên: Cây nhân sự', srv: 1 }, /* chỉ có khi máy chủ trả danh sách: nhan-vien-ui-test.js kiểm */
     'cd-ds': { name: 'Chờ duyệt: Danh sách yêu cầu', srv: 1 },
     'm-nhanvien': { name: 'Menu: Nhân viên', side: 'right' },
