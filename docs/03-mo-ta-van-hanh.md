@@ -177,6 +177,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
+| `gian-cach-menu-test.js` | Giãn cách menu trái app, trang quản trị, Cổng Mentor theo một thang (docs/10 mục 88): 9 cỡ màn và cỡ chữ, mọi nhóm của trang quản trị; mục con đều nhau, thẳng trục, chữ không cắt, mục đang mở luôn thấy (~30 giây; `ANH=thư mục` chụp từng ca) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
 | `thanh-dau-test.js` | Thanh đầu trang của khách không ngợp (docs/10 mục 87): số mục, số nút, khoảng cách, một nút nhấn, không tràn ở 7 bề rộng; thước `thanh-dau-do.js` web dùng chung |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
@@ -363,6 +364,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
+| `itts-co-chu`, `itts-phong` | Cỡ chữ (%), phông đã chọn, tách theo người và đi theo tài khoản (`itts-co-chu-k`: cỡ cho màn chờ của khách) | `co-chu.js`, `phong.js`, `dong-bo.js` |
 | `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, số lần bị cắt ngang, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
 | `itts-hints-seen` | Mẹo lần đầu đã hiện (theo mã `kind:…`, `part:…`) | `tour.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |

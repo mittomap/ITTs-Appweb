@@ -5,7 +5,7 @@
    Không gửi: đăng ký thi (đã có ở máy chủ riêng, thi.gs, tự tải về), phản ánh, bản nháp đang gõ, bản ghi âm. Tài khoản mẫu, khách, trang quản trị không đồng bộ. */
 (function (A) {
   if (window.ITTS_ADMIN || !A.auth) return;
-  const KEYS = /^itts-(app-v1|goal|mq-uid|ord-wait|tour-state|mock-[\w-]+)$/, MAX = 260000;
+  const KEYS = /^itts-(app-v1|goal|mq-uid|ord-wait|tour-state|co-chu|phong|mock-[\w-]+)$/, MAX = 260000, CHON = ['itts-co-chu', 'itts-phong'];
   const L = window.localStorage, raw = Storage.prototype, au = A.auth;
   const sfx = (id) => '~u' + id, T = (k, d) => (A.UI_TEXT || {})[k] || d;
   /* Trình duyệt tự động (test, chụp ảnh) không được chạm máy chủ thật: bộ kiểm dùng máy chủ giả thì đặt window.ITTS_TK_THU */
@@ -72,8 +72,8 @@
   const ghep = (id, R, m, sua) => {
     const lay = (x) => raw.getItem.call(L, x + sfx(id)), k = Object.assign({}, R), g = (m && m.goc) || null, kh = (m && m.kh) || {}, end = sfx(id), xoa = [];
     const co = Object.keys(L).filter((x) => x.slice(-end.length) === end).map((x) => x.slice(0, -end.length)).filter((x) => KEYS.test(x) && x !== 'itts-app-v1' && x !== 'itts-ord-wait');
-    co.forEach((x) => { const moiO = sua && h32(lay(x)) !== kh[x]; if (moiO) delete k[x]; else if (!(x in k) && x in kh) xoa.push(x); });
-    if (sua) Object.keys(k).forEach((x) => { if (x in kh && lay(x) == null) delete k[x]; }); /* máy này vừa xóa (vd nộp xong đề đang làm dở) */
+    co.forEach((x) => { const moiO = sua && h32(lay(x)) !== kh[x]; if (moiO) delete k[x]; else if (!(x in k) && x in kh && !CHON.includes(x)) xoa.push(x); /* CHON không bao giờ bị xóa; máy chủ thiếu là do máy còn chạy bản app cũ gửi lên */ });
+    if (sua) Object.keys(k).forEach((x) => { if (x in kh && lay(x) == null && !CHON.includes(x)) delete k[x]; }); /* máy này vừa xóa (vd nộp xong đề đang làm dở) */
     if (sua && R['itts-app-v1'] && lay('itts-app-v1')) { const r = merge(J(lay('itts-app-v1')), J(R['itts-app-v1']), g);
       /* Suất tài trợ đã đóng ở một máy (thu hồi) thì không sống lại vì bản cũ của máy khác */
       ((r.account || {}).items || []).forEach((i) => { const S = i.afi && (r.afi || {})[i.afi]; if (S && S.off) { i.months = 0; i.ext = 0; i.bundle = ''; delete i.afi; } }); k['itts-app-v1'] = JSON.stringify(r); }
@@ -123,8 +123,9 @@
   const inWork = () => /\/buoi-\d+|\/(thi-thu|luyen-tap)\/(?!kho-de-)./.test(A.loc.hash) || !!(A.guardMsg && A.guardMsg());
   const adopt = (D, both, m) => {
     const now = J(app());
-    const own0 = JSON.stringify(now.ownedCourses || []); ghep(au.who, D.k || {}, m, both); A.store.reload();
-    const giu = !!(A.sauDongBo && A.sauDongBo()); /* màn học đang mở: phần đang làm trên máy này ghi lại ngay, khác bản máy chủ thì phải gửi lên */
+    const own0 = JSON.stringify(now.ownedCourses || []), co = [A.coK(), au.chon('itts-phong')]; ghep(au.who, D.k || {}, m, both); A.store.reload();
+    if (A.coK() !== co[0]) A.coChuLai(); if (au.chon('itts-phong') !== co[1]) A.phongLai(); /* máy kia đổi cỡ chữ, phông */
+    const giu = !!(A.sauDongBo && A.sauDongBo()) || CHON.some((x) => L.getItem(x) != null && !(x in (D.k || {}))); /* màn học đang mở: phần đang làm trên máy này ghi lại ngay, khác bản máy chủ thì phải gửi lên */
     /* Có thêm khóa từ máy kia: tải lại trang để mở khóa ở mọi chỗ; đang làm bài thì lần mở sau */
     if (JSON.stringify(A.store.get().ownedCourses || []) !== own0 && !inWork() && !document.querySelector('.dlg-back')) { setTimeout(() => location.reload(), 0); return giu; }
     if (!inWork() && A.reroute && document.getElementById('app')) { const f = document.activeElement; if (!(f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName)) && !document.querySelector('.dlg-back')) A.reroute(); }
@@ -161,10 +162,12 @@
     if (!await fix()) return;
     hoi = Date.now(); const m = meta(); delete m.sai; let s = pack(au.who), dirty = h32(s) !== m.sig;
     if (!keep || !m.rev) { const r = await send('get', { phone: u.phone, pk: u.sk, rev: m.rev || 0, ...(vua() ? { vao: 1 } : {}) }); if (r.ok) raw.removeItem.call(L, VAO);
-      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; if (m.rev && !inWork() && !(r.cap || []).length) A.toast(T('tkPull', 'Đã lấy bài bạn vừa học ở máy khác.'), 'ok'); const giu = adopt(D, dirty, m); m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (giu) dirty = true; else if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
+      if (r.ok && !r.same) { const D = await mo(r.data); if (D.loi) return; s = pack(au.who); dirty = h32(s) !== m.sig; const hoc = () => { const a = J(app()); return E([a.lessons, a.tests]); }, h0 = hoc(), giu = adopt(D, dirty, m); if (m.rev && hoc() !== h0 && !inWork() && !(r.cap || []).length) A.toast(T('tkPull', 'Đã lấy bài bạn vừa học ở máy khác.'), 'ok'); /* máy kia chỉ đổi cỡ chữ, bé... thì không báo */ m.rev = r.rev; s = pack(au.who); Object.assign(m, moc(D.k)); if (giu) dirty = true; else if (!dirty) m.sig = h32(s); m.tam = r.tam || 0; m.loi = ''; m.luc = Date.now(); setMeta(m); }
       else if (r.ok) { if (m.loi || !!m.tam !== !!r.tam) { m.loi = ''; m.tam = r.tam || 0; setMeta(m); } }
       else if (r.error !== 'none') { bad(r); return; }
-      if (r.ok && nhanCap(r.cap)) { s = pack(au.who); dirty = h32(s) !== m.sig; } }
+      if (r.ok && nhanCap(r.cap)) { s = pack(au.who); dirty = h32(s) !== m.sig; }
+      /* Tài khoản chưa chọn cỡ chữ, phông: nhận lựa chọn đang dùng trên máy này. Làm sau khi hỏi máy chủ để không đè lựa chọn ở máy khác */
+      CHON.forEach((x) => { const v = au.chon(x); if (v && L.getItem(x) == null) { L.setItem(x, v); s = pack(au.who); dirty = true; } }); }
     for (let i = 0; dirty && i < 3; i++) {
       s = pack(au.who); const r = await send('up', { phone: u.phone, pk: u.sk, name: u.name, rev: m.rev || 0, what: what(), nhan: Object.keys(A.store.get().caps || {}).slice(-60).join(','), data: await nen(s) }, keep);
       if (r.ok) { m.rev = r.rev; m.sig = h32(s); Object.assign(m, moc(J(s).k)); m.loi = ''; m.luc = upAt = Date.now(); setMeta(m); if (nhanCap(r.cap)) { again = true; dirty = true; continue; } break; }
@@ -187,8 +190,8 @@
   /* Rời một buổi học, một đề: lưu ngay */
   let truoc = inWork(); window.addEventListener('hashchange', () => { const n = inWork(); if (truoc && !n) setTimeout(() => { if (dirtyNow()) sync(); }, 800); else if (!n && Date.now() - hoi > 6e4) sync(); /* sang trang khác, hơn một phút chưa hỏi: lấy bài vừa học ở máy kia */ truoc = n; });
   /* Có đơn mới, khóa mới: lưu ngay, không chờ nhịp */
-  let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : '')), /* lựa chọn của người học: bé, mục tiêu, ngày thi, chặng bắt đầu, giờ học, tour đã xem; sang máy khác phải có ngay */ s.buddy, s.buddyNames, (s.profile || {}).mute, (s.profile || {}).goals, (s.profile || {}).examDate, (s.profile || {}).examDates, (s.profile || {}).starts, (s.plan || {}).mins, (s.plan || {}).wd, localStorage.getItem('itts-goal'), localStorage.getItem('itts-tour-state')]); };
-  setTimeout(() => { own = sig(); setInterval(() => { const n = sig(); if (n !== own) { own = n; sync(); } }, 3000); }, 2500);
+  let own = ''; const sig = () => { const s = A.store.get(); return JSON.stringify([(s.account || {}).items, s.orders, (A.ordWaits ? A.ordWaits() : []).map((w) => w.oid + (w.off ? '-' : '')), /* lựa chọn của người học: bé, mục tiêu, ngày thi, chặng bắt đầu, giờ học, tour đã xem; sang máy khác phải có ngay */ s.buddy, s.buddyNames, (s.profile || {}).mute, (s.profile || {}).goals, (s.profile || {}).examDate, (s.profile || {}).examDates, (s.profile || {}).starts, (s.plan || {}).mins, (s.plan || {}).wd, localStorage.getItem('itts-goal'), localStorage.getItem('itts-tour-state'), localStorage.getItem('itts-co-chu'), localStorage.getItem('itts-phong')]); };
+  setTimeout(() => { own = sig(); if (!busy && dirtyNow()) sync(); /* đổi trong mấy giây đầu, sau lượt đồng bộ mở app */ setInterval(() => { const n = sig(); if (n !== own) { own = n; sync(); } }, 3000); }, 2500);
   /* Đăng xuất, đổi người: lưu lần cuối rồi mới thoát (chờ tối đa 6 giây) */
   const thoat = au.logout; au.logout = function () { if (!url() || !dirtyNow()) return thoat.call(au); A.toast(T('tkSaving', 'Đang lưu tiến độ…')); return Promise.race([sync(), new Promise((r) => setTimeout(r, 6000))]).then(() => 0, () => 0).then(() => { let d = ''; try { d = sessionStorage.getItem('itts-bye'); } catch (e) { /* bỏ qua */ } if (d !== 'dev' && d !== 'khoa') thoat.call(au); }); /* 'dev': lượt đồng bộ vừa đăng xuất máy này rồi */ };
 
