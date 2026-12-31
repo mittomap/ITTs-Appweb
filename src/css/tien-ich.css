@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2e90356e41c26004 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu fe367bc18250165e */
 *,
 ::before,
 ::after {
@@ -2465,9 +2465,6 @@
 .\[transition\:transform_\.15s\,box-shadow_\.15s\] {
   transition: transform .15s, box-shadow .15s;
 }
-.\[transition\:transform_\.15s\] {
-  transition: transform .15s;
-}
 :is(:where(.group)[data-gon] .group-data-gon\:hidden) {
   display: none;
 }
@@ -2520,8 +2517,8 @@
   content: var(--tw-content);
   clip-path: var(--hd);
 }
-.first\:ml-0:first-child {
-  margin-left: 0px;
+.first\:-ml-1:first-child {
+  margin-left: calc(4px * -1);
 }
 .first\:pt-1:first-child {
   padding-top: 4px;
@@ -2607,9 +2604,6 @@
   }
   .can-hover\:hover\:\[transform\:scale\(1\.12\)\]:hover {
     transform: scale(1.12);
-  }
-  .can-hover\:hover\:\[transform\:translateY\(-3px\)\]:hover {
-    transform: translateY(-3px);
   }
   .can-hover\:hover\:bg-\[color-mix\(in_srgb\,var\(--card\)_60\%\,transparent\)\]:hover {
       background-color: color-mix(in srgb, var(--card) 60%, transparent);
@@ -3531,6 +3525,9 @@
   }
   .max-640\:\[font\:inherit\] {
     font: inherit;
+  }
+  .max-640\:first\:-ml-1:first-child {
+    margin-left: calc(4px * -1);
   }
 }
 @media (max-width: 600px) {

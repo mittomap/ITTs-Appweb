@@ -85,7 +85,7 @@ node scripts/ca-mau-test.js                               # khi đụng lời kh
 node scripts/goi-y-goi-test.js                           # khi đụng lời khuyên chọn gói, số tháng, thêm Mentor (A.goalAdvise ở goal-calc.js): quét hơn 15.000 tổ hợp, so app với web (~20 giây); smoke-test tự gọi
 node scripts/tu-van-loai-test.js                        # khi đụng Tư vấn, lời khuyên, tốc độ chọn sẵn: 22 loại người dùng (khách, chưa mua, đang học, hết hạn, còn Mentor, TOEIC, đơn chờ...), BANG=1 in bảng app khuyên gì (~20 giây); smoke-test tự gọi
 node scripts/toc-do-test.js                              # khi đụng tốc độ học, chương trình từng tốc độ (toc-do.js, goal-calc.js, bảng ở admin); smoke-test tự gọi (~15 giây)
-node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử: 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
+node scripts/loai-hv-test.js                             # khi thêm, ẩn khối ở Trang chủ, menu, Hồ sơ, Luyện tập, Thi thử, thêm nút mời học thử (docs/10 mục 87): khách và 20 loại học viên (docs/16) (~45 giây); smoke-test tự gọi
 node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
 node scripts/chon-gio-test.js                           # khi đụng cửa vào bài Luyện tập, hộp chọn có bấm giờ hay không (A.chonGio), đề mini có bấm giờ (mayTongHop.ts) (~1 phút; ANH=/tmp/cg chụp từng ca); smoke-test tự gọi

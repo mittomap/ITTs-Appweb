@@ -21,7 +21,7 @@ Anh, 23/12/2026: "thấy gì, ko thấy gì, thêm gì, bỏ gì cũng phải c�
 | Khối | moi | het | hoc |
 |---|---|---|---|
 | Nút chính đầu Trang chủ | Chọn lộ trình (đơn đang chờ: học thử) | Gia hạn | Học tiếp |
-| Khối học thử ở Trang chủ | Có | "Bạn vẫn làm được" | Ẩn |
+| Khối học thử ở Trang chủ | Có: đề luyện, đề thi thử, hỏi Mentor 1 câu. Nút đầu trang chỉ có Chọn lộ trình, không kèm nút học thử (31/12/2026) | "Bạn vẫn làm được": đề luyện, đề thi thử (bỏ thẻ học lại Bài 1 từ 31/12/2026) | Ẩn |
 | Hàng Khóa học của bạn (trang Khóa học) | Chỉ khi đã học thử hoặc đã tư vấn: khóa đó, tiêu đề Khóa bạn đang xem | Có, nhãn Đã hết hạn | Mọi khóa đang có |
 | Lộ trình đến ngày thi (thẻ, mục menu) | Ẩn | Ẩn | Có |
 | Trang `#/lo-trinh` gõ thẳng | Nói cần có khóa, nút Chọn lộ trình | Nút Gia hạn | Lịch từng ngày |
