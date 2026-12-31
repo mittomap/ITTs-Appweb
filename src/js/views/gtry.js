@@ -67,7 +67,7 @@
     const done = A.gTried()[M.id];
     return `<article class="card gm-card" style="--mc:${M.color};--mt:${M.tint}" data-gmc="${M.id}"><div class="flex gap-2.5 items-center [&_h3]:text-16 [&_h3]:m-0"><span class="w-9.5 h-9.5 rounded-11 grid place-items-center bg-[color-mix(in_srgb,var(--mc)_14%,var(--card))] text-[color:var(--mc)] flex-none">${icon[A.modHinh(M.id)](20)}</span><div><h3>${esc(M.name)}</h3><small class="gm-tr" data-gtl="${esc(tr)}">${done ? `${icon.check(13)} ${esc(T('gtDone', 'Bạn đã thử'))}` : esc(tr)}</small></div></div>
       ${o.noDesc ? '' : `<p class="text-[13.5px] m-0 muted">${esc(String(M.desc || '').replace(/^([\s\S]*?\.)\s[\s\S]*$/, '$1'))}</p>`}
-      ${A.gTryMini(M.id, o)}
+      ${A.modCo(M.id) ? A.gTryMini(M.id, o) : `<p class="m-0"><span class="tag t-gray">${esc(A.uiTx('modThem'))}</span></p>`}
       <div class="mt-auto flex items-center justify-between gap-2"><a class="btn btn-sm b-o" href="${M.href}">${esc(T('gtOpen', 'Vào module'))} ${icon.next(14)}</a></div></article>`;
   };
 

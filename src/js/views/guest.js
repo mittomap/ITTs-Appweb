@@ -136,29 +136,22 @@
     ['dau', 'nen', 'tuan', 'gio', 'nhip'].forEach((k) => q.delete(k)); history.replaceState(history.state, '', location.pathname + (q.toString() ? '?' + q : '') + (A.auth && A.auth.guest && /^#?\/?$/.test(A.loc.hash) ? '#/tu-van' : A.loc.hash)); /* từ web sang: vào thẳng lộ trình, không dừng ở màn mở đầu */
   } catch (e) { /* bỏ qua */ } })();
 
-  /* ---------- Dùng thử như học viên (22/12/2026, anh: "thực ra họ cũng ko có trải nghiệm được toàn vẹn nhỉ??? e có cách nào ko").
-     Khách bấm một nút là thành học viên mẫu riêng (auth.js 'thu', dữ liệu đuôi ~thu do demo.js dựng mới), dùng app như người đã mua:
-     Trang chủ, tiến độ, sổ câu sai, kết quả thi thử, Hỏi Mentor (Mentor trả lời mẫu). Quyền mở giữ mức khách: buổi học thử, buổi đã học
-     trong dữ liệu mẫu và buổi kế tiếp (A.sessionOpen), đề theo mức khách (A.examOn). Bấm mua: thoát dùng thử rồi sang học phí thật.
-     Thanh "Bạn đang dùng thử" luôn ở đầu trang, có 3 chỗ nên xem và nút Thoát. Thoát: xóa dữ liệu ~thu, về Trải nghiệm.
-     Tắt: admin › Cài đặt › Tài khoản mẫu (RULES.demoAccount) thì nút vào cũng ẩn. ---------- */
-  A.tryCan = () => !!(A.auth && A.auth.guest && A.auth.tryStart && (A.RULES || {}).demoAccount !== false);
-  /* Thanh dùng thử ở đầu mọi trang: next/man/nen/Khung.tsx */
-  A.tryStops = () => [{ href: '#/', ten: U('tryStop1', 'Trang chủ'), loi: U('tryStop1S', 'Hôm nay học gì, còn bao nhiêu ngày tới kỳ thi.'), re: /^#\/?$/ },
-    { href: '#/luyen-tap/so-cau-sai', ten: U('tryStop2', 'Sổ câu sai'), loi: U('tryStop2S', 'App gom câu bạn làm sai để ôn lại.'), re: /so-cau-sai/ },
-    { href: '#/hoi-mentor', ten: U('tryStop3', 'Hỏi Mentor'), loi: U('tryStop3S', 'Bí chỗ nào thì hỏi Mentor. Ở bản dùng thử, Mentor trả lời mẫu.'), re: /^#\/hoi-mentor/ }];
-  document.addEventListener('click', (e) => {
-    const t = e.target.closest && e.target.closest('[data-trystart],[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation();
-    if (t.hasAttribute('data-trystart')) A.auth.tryStart('#/'); else A.auth.tryEnd(t.dataset.tryend || '#/hoc-thu');
-  }, true);
+  /* ---------- Bản học thử (31/12/2026, anh: "tài khoản demo chuyển sang link /hoc-thu cho an toàn"; thay tài khoản demo và "Dùng thử" 22/12).
+     Khách bấm ở trang #/hoc-thu là thành một học viên mẫu (auth.js 'thu', A.auth.tryAi: vstep, aptis, ca-hai, moi; dữ liệu: hoc-thu-mau.js, demo.js),
+     dùng app như người đã mua. Mọi thứ chỉ nằm trong thẻ trình duyệt đó, không gửi máy chủ. Quản trị cũng vào được, thoát thì về phiên quản trị.
+     Quyền mở giữ mức khách: bài học thử, bài đã học trong dữ liệu mẫu và bài kế tiếp (A.sessionOpen), đề theo mức khách (A.examOn).
+     Bấm mua: thoát rồi sang học phí thật. Thanh học thử ở đầu trang (Khung.tsx ThanhHocThu), tour đi qua nhiều màn (tour.js, trang thu, thumoi).
+     Tắt: admin › Cài đặt › Bản học thử (RULES.demoAccount) thì nút vào cũng ẩn. ---------- */
+  A.tryCan = () => !!(A.auth && A.auth.tryStart && (A.auth.guest || A.auth.trial || A.auth.isAdmin || A.auth.who === 'demo') && (A.RULES || {}).demoAccount !== false);
+  /* Hồ sơ học viên mẫu hợp với kỳ thi khách đang xem */
+  A.tryHv = (ex) => ((ex || A.guestExam()) === 'APTIS' ? 'aptis' : 'vstep');
+  document.addEventListener('click', (e) => { const t = e.target.closest && e.target.closest('[data-tryend]'); if (!t) return; e.preventDefault(); e.stopPropagation(); A.auth.tryEnd(t.dataset.tryend || '#/hoc-thu'); }, true); /* vào: màn chọn ở hoc-thu-chon.js */
   /* Bấm mua trong bản dùng thử: thoát rồi sang học phí thật (không làm thanh toán giả) */
-  const leaveBuy = () => (A.dialog ? A.dialog({ title: esc(U('tryBuyT', 'Thoát dùng thử để xem học phí thật?')), html: `<p class="muted">${esc(U('tryBuyS', 'Phần bạn làm trong bản dùng thử sẽ không được giữ lại.'))}</p>`, ok: esc(U('tryBuyOk', 'Xem học phí')), cancel: esc(U('tryBuyNo', 'Ở lại dùng thử')) }) : Promise.resolve(true))
+  const leaveBuy = () => (A.dialog ? A.dialog({ title: esc(U('tryBuyT', 'Thoát học thử để xem học phí?')), html: `<p class="muted">${esc(U('tryBuyS', 'Phần bạn làm trong bản học thử sẽ không được giữ lại.'))}</p>`, ok: esc(U('tryBuyOk', 'Xem học phí')), cancel: esc(U('tryBuyNo', 'Ở lại học thử')) }) : Promise.resolve(true))
     .then((ok) => { if (!ok) return false; try { sessionStorage.setItem('itts-thu-left', 'buy'); } catch (e) { /* bỏ qua */ } A.auth.tryEnd('#/khoa-hoc'); return true; });
   A.tryLeaveBuy = leaveBuy;
   if (A.auth && A.auth.trial) window.addEventListener('DOMContentLoaded', () => { if ((A.RULES || {}).demoAccount === false) return A.auth.tryEnd(); /* admin tắt Tài khoản mẫu */
-    ['showShop', 'checkout'].forEach((k) => { if (typeof A[k] === 'function') A[k] = leaveBuy; });
-    /* Nút nổi luôn thấy (thanh trên cuộn theo trang): Đang dùng thử · Thoát */
-    const pill = document.createElement('div'); pill.className = 'try-pill'; pill.innerHTML = `<span class="w-2 h-2 rounded-[50%] bg-[color:var(--bac,#C2410C)] flex-none" aria-hidden="true"></span><span>${esc(U('tryPill', 'Đang dùng thử'))}</span><button type="button" class="btn btn-sm b-link" data-tryend>${esc(U('tryPillX', 'Thoát'))}</button>`; document.body.appendChild(pill); });
+    ['showShop', 'checkout'].forEach((k) => { if (typeof A[k] === 'function') A[k] = leaveBuy; }); });
   if (A.auth && A.auth.guest) window.addEventListener('load', () => { let w = ''; try { w = sessionStorage.getItem('itts-thu-left') || ''; sessionStorage.removeItem('itts-thu-left'); } catch (e) { /* bỏ qua */ }
-    if (w && A.toast) A.toast(U('tryLeftBuy', 'Bạn đã thoát bản dùng thử. Đây là học phí thật.')); });
+    if (w && A.toast) A.toast(U('tryLeftBuy', 'Bạn đã thoát bản học thử. Đây là học phí của app.')); });
 })(window.App);

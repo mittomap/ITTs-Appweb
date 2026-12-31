@@ -86,7 +86,7 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798698335';
+  A.LOGO = 'assets/logo.png?v=1798701830';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhMo = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
@@ -127,7 +127,7 @@
   /* Đường dẫn h mở ra trang nào (hàm thuần; trợ lý bé dùng để biết đã tới đúng trang chưa) */
   A.canonOf = (h) => { const n = A.legacyHash(h) || h;
     if (!G0 && (/^#\/tu-van\/?$/.test(h) || A.NGUOI[h.replace(/\/$/, '')])) return '#/khoa-hoc';
-    if (!G0 && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
+    if (!G0 && !(A.tryCan && A.tryCan()) && !(A.auth && A.auth.trial) && /^#\/hoc-thu\/?$/.test(h)) return '#/'; /* trang Học thử viết cho khách ("chưa cần tài khoản"): đã đăng nhập thì Trang chủ có khối học thử riêng */
     return n; };
   const canon = () => { const h = A.loc.hash || '#/', n = A.canonOf(h);
     /* Link Tư vấn lộ trình gửi cho khách mà người mở đã đăng nhập: sang tab Tư vấn đạt mục tiêu của trang Khóa học */
