@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { A, chu, type KhoaHoc } from '../nen/app';
 import { CongTacDoc, Icon, kieu } from '../nen/chung';
 import { Html } from '../nen/html';
@@ -263,7 +263,64 @@ function DongChang({ M, c, trong }: { M: MayBaiHoc; c: KhoaHoc; trong: ReactNode
     </section>
   );
 }
+/* Mục lục luôn đứng ở bài, phần đang mở: tên bài nằm ngay dưới tên chặng, các phần xổ sẵn bên dưới. Vào Bài 27 mà cột trái còn ở Bài 1 thì trông như mở nhầm bài (anh báo 31/12/2026).
+   Chỉ chạy khi vừa đổi bài, đổi phần, hoặc vừa mở mục lục trên điện thoại, không giật lại lúc học viên tự cuộn; dòng đang mở đã thấy thì đứng yên */
+function dungBai(nav: HTMLElement, dau: boolean, chiDo?: boolean) {
+  const o = nav.querySelector<HTMLElement>('.l-panel'),
+    bai = nav.querySelector<HTMLElement>('.ses.here'),
+    ten = bai && bai.querySelector<HTMLElement>('.ses-h'),
+    phan = bai && bai.querySelector<HTMLElement>('[aria-current=page]');
+  if (!o || !bai || !ten || !o.getClientRects().length) return;
+  const trang = getComputedStyle(o).position !== 'sticky' /* điện thoại, máy tính bảng dọc: mục lục dài theo trang, cuộn cả trang */;
+  if (trang && !nav.classList.contains('show')) return;
+  const z = A.zf ? A.zf() : 1,
+    R = (e: Element) => e.getBoundingClientRect(),
+    chang = bai.closest('.stg')?.querySelector('.stg-h'),
+    thanh = [...document.querySelectorAll('.l-top,.l-toggle')].filter((e) => e.getClientRects().length).reduce((n, e) => n + R(e).height, 0) /* thanh trên và nút mục lục đều dính trên đầu */,
+    hChang = !trang && chang ? R(chang).height : 0;
+  /* tên bài dính ngay dưới tên chặng (máy tính), dưới thanh trên (điện thoại): app.css */
+  o.style.setProperty('--chang', (trang ? thanh : hChang) / z + 'px');
+  if (chiDo) return;
+  const tren = (trang ? thanh : R(o).top) + hChang,
+    duoi = trang ? innerHeight : Math.min(R(o).bottom, innerHeight),
+    hTen = R(ten).height,
+    P = R(phan || ten);
+  if (!dau && P.top >= tren + (phan ? hTen : 0) && P.bottom <= duoi) return;
+  /* tên bài lên trên cùng; phần đang mở còn khuất thì cuộn tiếp tới phần đó, tên bài vẫn dính ở trên */
+  const len = R(bai).top - 8 - tren,
+    lech = P.bottom - len <= duoi ? len : P.top - (tren + hTen) - 8 - (duoi - tren - hTen) / 4;
+  if (trang) scrollTo(0, Math.max(0, scrollY + lech));
+  else o.scrollTop += lech / z;
+}
 export function MucLuc({ M }: { M: MayBaiHoc }) {
+  const nav = useRef<HTMLElement>(null),
+    baiCu = useRef('');
+  useLayoutEffect(() => {
+    const e = nav.current;
+    if (!e) return;
+    /* đợi thanh trên đo xong chiều cao (--rl-top) rồi mới cuộn */
+    const h = requestAnimationFrame(() => {
+      dungBai(e, baiCu.current !== M.S.id || M.moMucLuc);
+      baiCu.current = M.S.id;
+    });
+    return () => cancelAnimationFrame(h);
+  }, [M, M.S.id, M.L.part, M.moMucLuc]);
+  /* Cột đang thu mà mở ra (nút ở mép cột) thì cũng đứng đúng bài; tên chặng cao thấp khác đi (đổi cỡ chữ, kéo rộng cột) thì chỉ đo lại chỗ dính */
+  useLayoutEffect(() => {
+    const e = nav.current,
+      o = e && e.querySelector<HTMLElement>('.l-panel');
+    if (!e || !o || !window.ResizeObserver) return;
+    let hien = o.clientWidth > 0;
+    const r = new ResizeObserver(() => {
+      const nay = o.clientWidth > 0;
+      if (nay) dungBai(e, true, hien);
+      hien = nay;
+    });
+    r.observe(o);
+    const c = o.querySelector('.stg.on>.stg-h');
+    if (c) r.observe(c);
+    return () => r.disconnect();
+  }, [M]);
   const { SS, CID, khoa, S } = M,
     khach = !!(A.auth && A.auth.guest),
     goc = A.gocChang(khoa),
@@ -301,13 +358,13 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
     </>
   );
   return (
-    <nav className={'l-nav' + (M.moMucLuc ? ' show' : '')} data-tour-at="lesson-nav" aria-label="Nội dung khóa học">
+    <nav ref={nav} className={'l-nav' + (M.moMucLuc ? ' show' : '')} data-tour-at="lesson-nav" aria-label="Nội dung khóa học">
       <Html
         h={
           '<div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>'
         }
       />
-      <button className="l-toggle hidden max-860:flex max-860:items-center max-860:justify-between max-860:gap-3 max-860:w-full max-860:px-4 max-860:py-3 max-860:[border:0] max-860:bg-card max-860:text-left max-860:text-ink max-640:px-3.5 max-640:py-2" data-act="navtoggle" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
+      <button className={(M.moMucLuc ? 'max-860:sticky max-860:top-[var(--rl-top,65px)] max-860:z-2 ' : '') + 'l-toggle hidden max-860:flex max-860:items-center max-860:justify-between max-860:gap-3 max-860:w-full max-860:px-4 max-860:py-3 max-860:[border:0] max-860:bg-card max-860:text-left max-860:text-ink max-640:px-3.5 max-640:py-2'} data-act="navtoggle" aria-expanded={M.moMucLuc} onClick={M.batMucLuc}>
         <span>
           <span className="k">{`Bài ${S.no} › ${M.cuoiBai ? tenCuoi(M) : `Phần ${M.L.part + 1}: ${M.phan.name}`}`}</span>
           <b>Nội dung khóa học</b>
@@ -316,7 +373,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           <MuiXuong />
         </span>
       </button>
-      <div className="l-panel sticky top-[var(--rl-top,69px)] max-h-[calc(100vh_*_var(--vf,1)_-_var(--rl-top,69px))] overflow-y-auto max-860:hidden max-860:static max-860:max-h-none max-860:[border-top:1px_solid_var(--line)]">
+      <div className="l-panel sticky top-[var(--rl-top,69px)] max-h-[calc(100vh_*_var(--vf,1)_-_var(--rl-top,69px))] overflow-y-auto max-860:hidden max-860:static max-860:max-h-none max-860:overflow-visible max-860:[border-top:1px_solid_var(--line)]">
         <div className="h">
           <div className="l-hd flex items-center justify-between gap-y-2 gap-x-3 flex-wrap">
             <b>{ky ? t('ckTitle', { kythi: ky.exam }) : 'Khóa ' + (A.courseName(khoa) || 'khóa học')}</b>

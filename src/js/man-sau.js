@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu ad8f54e18978397b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 8719efee387cce1e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2464,7 +2464,7 @@
             " " + import_app12.A.uiTx("hzSes")
           ] }),
           phu: nx ? import_app12.A.uiTx("hzNextIs", { n: nx.no, ten: nx.title }) : null,
-          giua: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_duong.DuongNho, { c, cur: nx, chu: import_app12.A.courseDoneTx(c), anChu: true, khoa: quyen !== "on" }),
+          giua: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_duong.DuongNho, { c, cur: nx, chu: import_app12.A.courseDoneTx(c), anChu: true }),
           nut: nx || quyen === "exp" || chuoi > 0 ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(import_jsx_runtime12.Fragment, { children: [
             nx ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("a", { className: "btn b-r", href: import_app12.A.url.lesson(nx.id), children: [
               import_app12.A.uiTx(import_app12.A.sessionStats(nx).started ? "hzGoOn" : "hzStart") + " ",
@@ -11511,7 +11511,7 @@
   (0, import_man29.dangKy)("mentor", () => ({ title: T("title"), edit: () => "#/khung-gio-mentor", than: /* @__PURE__ */ (0, import_jsx_runtime46.jsx)(HoiMentor, {}) }));
 
   // man/bai-hoc/BaiHoc.tsx
-  var import_react37 = __toESM(require_react());
+  var import_react38 = __toESM(require_react());
   var import_app63 = __toESM(require_app());
   var import_man31 = __toESM(require_man());
 
@@ -11732,10 +11732,13 @@
         this.giuY = false;
         import_app55.A.syncPath();
       });
+      __publicField(this, "yMucLuc", 0);
+      /* Mở: MucLuc.tsx tự cuộn tới bài đang học. Đóng: về lại đúng chỗ đang xem trước khi mở */
       __publicField(this, "batMucLuc", () => {
         this.moMucLuc = !this.moMucLuc;
+        if (this.moMucLuc) this.yMucLuc = scrollY;
         this.veBai();
-        if (this.moMucLuc && laDienThoai()) scrollTo(0, 0);
+        if (!this.moMucLuc) requestAnimationFrame(() => scrollTo(0, this.yMucLuc));
       });
       __publicField(this, "batDaySo", () => {
         this.moSo = !this.moSo;
@@ -14219,6 +14222,7 @@
   }
 
   // man/bai-hoc/MucLuc.tsx
+  var import_react37 = __toESM(require_react());
   var import_app62 = __toESM(require_app());
   var import_chung65 = __toESM(require_chung());
   var import_html33 = __toESM(require_html());
@@ -14370,7 +14374,46 @@
       ] })
     ] });
   }
+  function dungBai(nav, dau2, chiDo) {
+    var _a;
+    const o2 = nav.querySelector(".l-panel"), bai = nav.querySelector(".ses.here"), ten = bai && bai.querySelector(".ses-h"), phan2 = bai && bai.querySelector("[aria-current=page]");
+    if (!o2 || !bai || !ten || !o2.getClientRects().length) return;
+    const trang2 = getComputedStyle(o2).position !== "sticky";
+    if (trang2 && !nav.classList.contains("show")) return;
+    const z = import_app62.A.zf ? import_app62.A.zf() : 1, R = (e) => e.getBoundingClientRect(), chang = (_a = bai.closest(".stg")) == null ? void 0 : _a.querySelector(".stg-h"), thanh = [...document.querySelectorAll(".l-top,.l-toggle")].filter((e) => e.getClientRects().length).reduce((n, e) => n + R(e).height, 0), hChang = !trang2 && chang ? R(chang).height : 0;
+    o2.style.setProperty("--chang", (trang2 ? thanh : hChang) / z + "px");
+    if (chiDo) return;
+    const tren = (trang2 ? thanh : R(o2).top) + hChang, duoi = trang2 ? innerHeight : Math.min(R(o2).bottom, innerHeight), hTen = R(ten).height, P = R(phan2 || ten);
+    if (!dau2 && P.top >= tren + (phan2 ? hTen : 0) && P.bottom <= duoi) return;
+    const len = R(bai).top - 8 - tren, lech = P.bottom - len <= duoi ? len : P.top - (tren + hTen) - 8 - (duoi - tren - hTen) / 4;
+    if (trang2) scrollTo(0, Math.max(0, scrollY + lech));
+    else o2.scrollTop += lech / z;
+  }
   function MucLuc({ M }) {
+    const nav = (0, import_react37.useRef)(null), baiCu = (0, import_react37.useRef)("");
+    (0, import_react37.useLayoutEffect)(() => {
+      const e = nav.current;
+      if (!e) return;
+      const h = requestAnimationFrame(() => {
+        dungBai(e, baiCu.current !== M.S.id || M.moMucLuc);
+        baiCu.current = M.S.id;
+      });
+      return () => cancelAnimationFrame(h);
+    }, [M, M.S.id, M.L.part, M.moMucLuc]);
+    (0, import_react37.useLayoutEffect)(() => {
+      const e = nav.current, o2 = e && e.querySelector(".l-panel");
+      if (!e || !o2 || !window.ResizeObserver) return;
+      let hien = o2.clientWidth > 0;
+      const r = new ResizeObserver(() => {
+        const nay = o2.clientWidth > 0;
+        if (nay) dungBai(e, true, hien);
+        hien = nay;
+      });
+      r.observe(o2);
+      const c = o2.querySelector(".stg.on>.stg-h");
+      if (c) r.observe(c);
+      return () => r.disconnect();
+    }, [M]);
     const { SS, CID, khoa, S } = M, khach2 = !!(import_app62.A.auth && import_app62.A.auth.guest), goc = import_app62.A.gocChang(khoa), CH = !import_app62.A.examStages ? [] : khach2 ? [goc] : import_app62.A.examStages(khoa.exam, CID).filter(
       (c) => !c.altOf && (c.id === goc.id || import_app62.A.tocDoCua(c, CID).some((o2) => !!o2.c && import_app62.A.courseHasLessons(o2.c) && import_app62.A.courseAccess(o2.c.id) === "on"))
       /* tính cả tốc độ khác: chặng gốc có thể chưa mở bài */
@@ -14387,21 +14430,21 @@
       ] }) }, "up" + u.no)),
       UP.length > 3 ? /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("a", { className: "l-more", href: "#/khoa-hoc/" + CID, children: `+ ${UP.length - 3} bài nữa sắp mở · xem lộ trình` }) : null
     ] });
-    return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("nav", { className: "l-nav" + (M.moMucLuc ? " show" : ""), "data-tour-at": "lesson-nav", "aria-label": "Nội dung khóa học", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("nav", { ref: nav, className: "l-nav" + (M.moMucLuc ? " show" : ""), "data-tour-at": "lesson-nav", "aria-label": "Nội dung khóa học", children: [
       /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(
         import_html33.Html,
         {
           h: '<div class="l-grip" role="separator" aria-orientation="vertical" aria-valuenow="320" aria-valuemin="0" aria-valuemax="560" tabindex="0" aria-label="Bấm để thu gọn hoặc mở mục lục, kéo để đổi độ rộng" title="Bấm để thu gọn/mở · kéo để đổi độ rộng"><i></i></div>'
         }
       ),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("button", { className: "l-toggle hidden max-860:flex max-860:items-center max-860:justify-between max-860:gap-3 max-860:w-full max-860:px-4 max-860:py-3 max-860:[border:0] max-860:bg-card max-860:text-left max-860:text-ink max-640:px-3.5 max-640:py-2", "data-act": "navtoggle", "aria-expanded": M.moMucLuc, onClick: M.batMucLuc, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("button", { className: (M.moMucLuc ? "max-860:sticky max-860:top-[var(--rl-top,65px)] max-860:z-2 " : "") + "l-toggle hidden max-860:flex max-860:items-center max-860:justify-between max-860:gap-3 max-860:w-full max-860:px-4 max-860:py-3 max-860:[border:0] max-860:bg-card max-860:text-left max-860:text-ink max-640:px-3.5 max-640:py-2", "data-act": "navtoggle", "aria-expanded": M.moMucLuc, onClick: M.batMucLuc, children: [
         /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("span", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "k", children: `Bài ${S.no} › ${M.cuoiBai ? tenCuoi(M) : `Phần ${M.L.part + 1}: ${M.phan.name}`}` }),
           /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("b", { children: "Nội dung khóa học" })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("span", { className: "chev", children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(MuiXuong, {}) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", { className: "l-panel sticky top-[var(--rl-top,69px)] max-h-[calc(100vh_*_var(--vf,1)_-_var(--rl-top,69px))] overflow-y-auto max-860:hidden max-860:static max-860:max-h-none max-860:[border-top:1px_solid_var(--line)]", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", { className: "l-panel sticky top-[var(--rl-top,69px)] max-h-[calc(100vh_*_var(--vf,1)_-_var(--rl-top,69px))] overflow-y-auto max-860:hidden max-860:static max-860:max-h-none max-860:overflow-visible max-860:[border-top:1px_solid_var(--line)]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("div", { className: "h", children: [
           /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("div", { className: "l-hd flex items-center justify-between gap-y-2 gap-x-3 flex-wrap", children: /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("b", { children: ky ? t8("ckTitle", { kythi: ky.exam }) : "Khóa " + (import_app62.A.courseName(khoa) || "khóa học") }) }),
           /* @__PURE__ */ (0, import_jsx_runtime54.jsx)("small", { children: khach2 ? t8("guestLessonSub") || "Học thử Bài 1, chưa cần tài khoản" : CH.length > 1 ? t8("ckSum", { n: CH.length, bai: CH.reduce((n, c) => n + import_app62.A.courseTotalN(c), 0) }) : `${SS.length + UP.length} bài${UP.length ? ` · ${SS.length} bài đang mở` : ""}` })
@@ -14448,7 +14491,7 @@
   var import_jsx_runtime55 = __toESM(require_jsx_runtime());
   function BaiHoc({ M }) {
     const khung = useMay(M);
-    (0, import_react37.useLayoutEffect)(() => M.sauVe());
+    (0, import_react38.useLayoutEffect)(() => M.sauVe());
     return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "lesson", ...khung, children: [
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(ThanhTren, { M }),
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "flex flex-wrap flex-1 max-860:[align-content:flex-start] max-640:[align-content:flex-start]", children: [
@@ -14504,7 +14547,7 @@
   });
 
   // man/tai-tro/TaiTro.tsx
-  var import_react38 = __toESM(require_react());
+  var import_react39 = __toESM(require_react());
   var import_app65 = __toESM(require_app());
   var import_chung66 = __toESM(require_chung());
   var import_html34 = __toESM(require_html());
@@ -14918,7 +14961,7 @@
     (0, import_man32.di)(import_app65.A.url.afi() + "/truong-nhom");
   };
   function NhapMa({ M }) {
-    const [loi2, datLoi] = (0, import_react38.useState)(""), o2 = (0, import_react38.useRef)(null), mau2 = F.demoDs(), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
+    const [loi2, datLoi] = (0, import_react39.useState)(""), o2 = (0, import_react39.useRef)(null), mau2 = F.demoDs(), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
     import_app65.A.demoGet = import_app65.A.demoGet || {};
     mau2.forEach((d) => {
       import_app65.A.demoGet["afi:" + d.id] = () => maMau(d.id);

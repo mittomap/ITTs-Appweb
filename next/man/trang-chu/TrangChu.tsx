@@ -113,7 +113,7 @@ function HocTiep({ days }: { days: number | null }) {
         phu={duoi}
         nut={nut}
         nay={nay0 || null}
-        link={H.mine || (owns && !H.renew) ? (x) => A.url.lesson(x.id) : undefined}
+        link={(x) => A.url.lesson(x.id)} /* bài chưa mở được cũng dẫn tới đúng bài đó: màn khóa (ChuaMo.tsx) nói vì sao */
         tien={owns}
       />
     );
