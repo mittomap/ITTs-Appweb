@@ -16,7 +16,7 @@
     selling: false, /* Đang bán thật (admin › Tổng quan › Sẵn sàng mở bán, đọc bằng A.selling()): bỏ nút điền mẫu, tài khoản mẫu, mã giảm 100% */
     /* Đo lường quảng cáo (admin › Cài đặt › Đo lường quảng cáo, đọc ở src/js/do-luong.js): Meta Pixel; Tag Manager chỉ chạy ở app.thetutors.edu.vn; hai thẻ xác minh do máy chủ ghi vào trang (next/app/layout.tsx).
        Web giới thiệu lấy mã Pixel ở đây (repo web scripts/sync-from-app.js). Khóa Conversions API là bí mật, chỉ nằm ở biến môi trường của máy chủ */
-    doLuong: { pixelOn: true, pixel: '1229117753094846', gtmOn: true, gtm: 'GTM-PDNMTF9N', fbVerify: 'fx917clsdjbh7lhc3oij7midmdv21c', ggVerify: '', sdtOn: false },
+    doLuong: { pixelOn: true, pixel: '1229117753094846', gtmOn: true, gtm: 'GTM-PDNMTF9N', fbVerify: 'fx917clsdjbh7lhc3oij7midmdv21c', ggVerify: '', sdtOn: true },
     googleOn: false, /* Cho Google hiện app (admin › Tổng quan › Sẵn sàng mở bán). Khác true thì mọi trang có noindex: chặn tới lúc mở bán vì đang giá tạm (23/12/2026). Bản Next đọc bản vừa xuất bản (next/lib/may-chu/google.ts), không cần build lại; bản GitHub Pages luôn chặn */
     /* Trang app được lên Google khi googleOn bật: [tiêu đề, mô tả], sửa ở admin › Sẵn sàng mở bán. CHỈ trang khách mở được, không cần đăng nhập, và KHÔNG trùng ý với web giới thiệu (anh 28/12/2026):
        web giữ từ khóa mua khóa (luyện thi, khóa học, học phí, lộ trình, kiểm tra trình độ), nên Trang chủ khách của app (cũng mời Luyện thi, Tư vấn lộ trình) không lên Google; app giữ từ khóa làm ngay (đề luyện, thi thử, học thử, công cụ luyện). Trang không có ở đây, hoặc để trống tiêu đề, luôn noindex. docs/luong/lien-ket-web.md */

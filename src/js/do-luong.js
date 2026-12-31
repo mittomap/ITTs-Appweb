@@ -39,10 +39,14 @@
   const fbc = () => { const c = new URLSearchParams(A.loc.vao || '').get('fbclid'); if (c && /^[\w-]{10,400}$/.test(c) && !/(?:^|; )_fbc=/.test(document.cookie)) document.cookie = `_fbc=fb.1.${Date.now()}.${c};path=/;max-age=7776000;SameSite=Lax` + (/(^|\.)thetutors\.edu\.vn$/.test(L.hostname) ? ';domain=.thetutors.edu.vn' : ''); };
   const taiPx = () => { const id = px(); if (!id || cam || CK !== 'y' || window.fbq) return; daTai = true; fbc();
     const n = window.fbq = function () { if (n.callMethod) n.callMethod.apply(n, arguments); else n.queue.push(arguments); }; window._fbq = window._fbq || n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
-    n.disablePushState = true; /* app tự báo lượt xem trang */ nap('https://connect.facebook.net/en_US/fbevents.js');
+    n.disablePushState = true; n.allowDuplicatePageViews = true; /* app tự báo lượt xem trang; thiếu cờ sau thì Facebook lặng lẽ bỏ mọi PageView từ trang thứ hai */ nap('https://connect.facebook.net/en_US/fbevents.js');
     n('set', 'autoConfig', false, id); /* không tự gửi chữ trên nút, nội dung trang, ô đã điền */ n('init', id); xem = ''; };
   /* Mỗi trang một lượt xem; đổi phần trong bài, đổi tham số không tính */
-  const luot = () => { if (!window.fbq || cam || CK !== 'y') return; const p = A.loc.hash.split('?')[0]; if (p === xem) return; xem = p; window.fbq('track', 'PageView'); };
+  const luot = () => { const p = A.loc.hash.split('?')[0]; luotGa(p); if (!window.fbq || cam || CK !== 'y') return; if (p === xem) return; xem = p; window.fbq('track', 'PageView'); };
+  /* Google Analytics tự đếm trang đầu, còn đổi trang trong app thì nó không thấy (duong-dan.js đổi địa chỉ không qua history mà nó theo dõi): báo tay, đợi tên trang đổi xong */
+  let xemGa = null, cho = null;
+  const guiGa = () => { if (!cho) return; clearTimeout(cho.t); if (!cam) g('event', 'page_view', { page_location: cho.u, page_title: document.title }); cho = null; };
+  const luotGa = (p) => { if (!window.ITTS_GTM || p === xemGa) return; guiGa(); if (cam) return; const dau = xemGa == null; xemGa = p; if (!dau) cho = { u: L.href, t: setTimeout(guiGa, 400) }; };
 
   /* ---------- Sự kiện: trình duyệt và máy chủ gửi cùng mã id để Meta gộp làm một. Máy chủ: next/app/api/do-luong */
   const may = () => dungNoi() && !!px() && !!window.ITTS_NEXT;

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu d28d518c07b12dd5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 1ce23c0c262cb84e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5034,7 +5034,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
   var Dl = qua("doLuongQt");
   var O_MA = ({ k, ten, vd, nho }) => {
     var _a, _b;
-    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "qtr-f", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime14.jsxs)("label", { className: "qtr-f mt-4", children: [
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("span", { children: ten }),
       /* @__PURE__ */ (0, import_jsx_runtime14.jsx)(O, { className: "qtr-in", "data-dl": k, value: (_b = (_a = Dl.go[k]) != null ? _a : Dl.lay()[k]) != null ? _b : "", placeholder: vd, maxLength: 300, spellCheck: false, autoComplete: "off", "aria-invalid": Dl.loi[k] ? true : void 0 }),
       Dl.loi[k] ? /* @__PURE__ */ (0, import_jsx_runtime14.jsx)("p", { className: "er-err", role: "alert", children: Dl.loi[k] + " Chưa lưu." }) : null,

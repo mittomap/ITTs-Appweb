@@ -3,7 +3,7 @@ import { A, O, qua } from './nen';
 /* Cài đặt › Đo lường quảng cáo. Dữ liệu và luật kiểm mã: src/admin/do-luong-qt.js */
 const Dl = qua('doLuongQt');
 const O_MA = ({ k, ten, vd, nho }: { k: string; ten: string; vd: string; nho: string }) => (
-  <label className="qtr-f">
+  <label className="qtr-f mt-4">
     <span>{ten}</span>
     <O className="qtr-in" data-dl={k} value={Dl.go[k] ?? Dl.lay()[k] ?? ''} placeholder={vd} maxLength={300} spellCheck={false} autoComplete="off" aria-invalid={Dl.loi[k] ? true : undefined} />
     {Dl.loi[k] ? (
