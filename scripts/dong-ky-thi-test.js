@@ -58,6 +58,7 @@ const CA = [{ ten: 'chi-vstep', cids: ['vstep-b1'], dong: 0 }, { ten: 'chi-aptis
     await p.click('#f-date', { position: { x: 20, y: 24 } }); await p.keyboard.type(n2.slice(5, 7) + n2.slice(8) + n2.slice(0, 4), { delay: 40 }); await p.waitForTimeout(200); s = await S(); check(s.d === n2 && await p.evaluate(() => document.activeElement.id) === 'f-date', 'Hồ sơ: gõ ngày bằng bàn phím lưu đúng', s);
     await p.evaluate(([k, d]) => App.setExamDate(k, d), [cur, n1]);
     /* thẻ khóa của kỳ nào ghi ngày của kỳ đó */
+    await p.evaluate((k) => App.setProfile('target:' + k, 'B1'), K); /* đặt mục tiêu thì kỳ kia mới có thẻ riêng */
     await p.to('#/khoa-hoc', '.g-own1'); const vn = (d) => d.split('-').reverse().join('/'), chu = await p.evaluate(() => document.querySelector('#view').innerText); check(chu.includes(vn(n1)) && chu.includes(vn(n3)), 'Khóa học: hai thẻ hai ngày thi', [n1, n3, chu.match(/Thi [\d/]+/g)]);
     /* hai máy cùng đổi: máy này sửa ngày VSTEP, máy kia học sang APTIS */
     s = await p.evaluate(() => { const g = { profile: { examDate: '2027-02-01', examOf: 'VSTEP', examDates: { APTIS: '2027-03-01' } } }, a = { profile: { examDate: '2027-02-20', examOf: 'VSTEP', examDates: { APTIS: '2027-03-01' } } }, b = { profile: { examDate: '2027-03-01', examOf: 'APTIS', examDates: { VSTEP: '2027-02-01' } } }; return App.tkMerge ? App.tkMerge(a, b, g).profile : 0; });

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu a2ab50746403bbc3 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu b7233750bae32daf */
 *,
 ::before,
 ::after {
@@ -5043,6 +5043,11 @@
 }
 .\[\&_input\]\:opacity-0 input {
   opacity: 0%;
+}
+@media (max-width: 480px) {
+  .max-480\:\[\&_input\]\:px-2\.5 input {
+    padding-inline: calc(4px * 2.5);
+  }
 }
 .\[\&_input\:focus\]\:border-\[color\:var\(--bc\)\] input:focus {
   border-color: var(--bc);

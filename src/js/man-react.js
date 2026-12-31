@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 49ef64ba6092596d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d009685b003c43f8 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -859,7 +859,7 @@
           ] }, r.goal)
         ] })
       ] });
-      return nhieu ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { "data-ky": r.ex, className: "col-span-full grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 max-640:grid-cols-2 max-480:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] max-480:gap-2.5", children: o }, r.ex) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react5.Fragment, { children: o }, r.ex);
+      return nhieu ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { "data-ky": r.ex, className: "col-span-full grid gap-4 max-640:grid-cols-2 max-480:grid-cols-[minmax(0,4fr)_minmax(0,3fr)] max-480:gap-2.5 max-480:[&_input]:px-2.5 " + (tuNay ? "grid-cols-2" : "grid-cols-[repeat(auto-fill,minmax(240px,1fr))]"), children: o }, r.ex) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_react5.Fragment, { children: o }, r.ex);
     }) });
   }
 
@@ -1277,7 +1277,9 @@
         if (i) i.focus();
       };
       const ngay = D[`examDate:${T.exam}`];
-      if (!(ngay != null ? ngay : (A.examDays() || 0) > 0)) return thieu("plNoDate", "pl-date");
+      if (!(ngay != null ? ngay >= A.today() : (A.examDays() || 0) > 0)) return thieu("plNoDate", "pl-date");
+      const cu = A.examRows().find((r) => (D[`examDate:${r.ex}`] || A.today()) < A.today());
+      if (cu) return thieu("plNoDate", "pl-date-" + cu.ex.toLowerCase());
       if (!T.set && !D[`target:${T.exam}`]) return thieu("plNoGoal", "pl-target");
       L3.luu(D);
       datD({});
@@ -1795,7 +1797,7 @@
       LG.findIndex((c) => c.id === cur.c.id)
     ), xong2 = !het && !nx && cur.S.length > 0 && LG.every(xongChang), cho2 = het || hoi || nx ? null : A.hocCho(cur.c), keTiep2 = LG[iC + 1], bac = hoi ? null : bacCua(LG);
     const sap = !het && !!best && !best.wait && best.left <= 14;
-    const tenDich = thay(chu("ownGoal", "Mục tiêu {kythi} {daura}"), { kythi: ex, daura: dich }), thi = A.store.get().profile.examDate;
+    const tenDich = thay(chu("ownGoal", "Mục tiêu {kythi} {daura}"), { kythi: ex, daura: dich }), thi = A.examDateOf(ex);
     const mau = (A.EXAMS[ex] || {}).color || "", nhieu = !!mau && new Set(A.COURSES.filter((c) => c && c.owned).map((c) => c.exam)).size > 1;
     const FS = !het && !hoi && A.goalState && A.focusExam() === ex ? A.goalState.saved() : null, FR = FS && FS.exam === ex && String(FS.goal) === String(dich) && (FS.now || FS.tested) ? A.goalLeft(A.goalState.run(Object.assign(A.goalState.get(), { whenMode: "none" }))) : null;
     return /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)(
