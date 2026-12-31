@@ -57,24 +57,6 @@ function DauDangHoc({ c }: { c: KhoaHoc }) {
           <span className="tag bg-card text-ink2">{`${c.sessions} ${A.sesW(c)}, mỗi ${A.sesW(c)} ${A.sesLen(c)}`}</span>
         </>
       }
-<<<<<<< HEAD
-      giua={
-        A.coBai(c) ? (
-          <>
-            <DuongNho c={c} cur={nx} chu={A.courseDoneTx(c)} khoa={!con(c)} />
-            <Html h={A.titles ? A.titles.hint(c.id) : ''} />
-          </>
-        ) : null
-      }
-      nut={
-        nx ? (
-          <TiepBai c="course-go" s={nx} cls="b-r" co={18} />
-        ) : cho ? (
-          <a className="btn b-r" href={A.url.course(cho.id)}>
-            {t('sesSoonAltGo', cho)}
-          </a>
-        ) : null
-=======
       ten={A.courseName(A.gocChang(c))}
       phu={c.altOf ? c.targetName : `${c.targetName} · ${c.band}`}
       the={
@@ -94,13 +76,12 @@ function DauDangHoc({ c }: { c: KhoaHoc }) {
               <TiepBai c="course-go" s={nx} cls="b-r gx-solid" co={18} />
             </>
           ) : cho ? (
-            <a className="btn b-r gx-solid" href={'#/khoa-hoc/' + cho.id}>
+            <a className="btn b-r gx-solid" href={A.url.course(cho.id)}>
               {t('sesSoonAltGo', cho)}
             </a>
           ) : null}
           <Html h={A.titles ? A.titles.hint(c.id) : ''} />
         </>
->>>>>>> origin/main
       }
     />
   );

@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 2ed71360187b682e */
-=======
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu bd7821fb64b81887 */
->>>>>>> origin/main
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b6f966ae6d8be9b6 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -3701,63 +3697,6 @@
       A.notesBtns && st && mo && (dayDu || keTiep2) ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "ck-nb flex flex-wrap gap-x-3 pl-13 pb-1.5", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Html, { h: A.notesBtns(s, "sn-btn") }) }) : null
     ] });
   }
-<<<<<<< HEAD
-  function ThoiLuong({ c }) {
-    const lop = A.curClass(c);
-    if (lop)
-      return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: t7("durWkCls", { buoi: c.sessions, tuan: A.lauTx(Math.ceil(c.sessions / lop.lop)) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: t7("curClass", lop) })
-      ] });
-    const h = A.myHpd(), gm = Math.round(h * 60), de = A.goalMockWeeks ? A.goalMockWeeks(c.id, h) : 0, buoi = A.HBM(c), bai = A.lessonMins(c), gio = gm % 60 ? (gm > 60 ? Math.floor(gm / 60) + " giờ " : "") + gm % 60 + " phút" : gm / 60 + " giờ";
-    return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: t7("durWk", { buoi: c.sessions, tuan: A.lauTx(A.goalLegWeeks(c.id, h), "con") }) + (de ? ", " + t7("durMock", { tuan: A.lauTx(de, "con") }) : "") }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { children: t7("durWkSub", { gio, ngay: +(A.GOAL.daysPerWeek || 0) || 6 }) + (bai <= buoi * 0.75 ? " " + t7("durWkApp", { phut: bai, tong: buoi / 60 }) : "") })
-    ] });
-  }
-  var NHAN_LOAI = { test: ["t-red", "Kiểm tra"], review: ["t-gray", "Ôn & chữa"] };
-  var DEMO = /^Demo\s*:\s*/i;
-  function ChiTietChang({ c, du, doiDu }) {
-    const I = A.COURSE_INFO[c.id];
-    if (!I)
-      return /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: "card pad", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("p", { className: "muted", children: "Thông tin chi tiết của chặng này đang được cập nhật." }) });
-    const S1 = A.sessionsOf(c.id), bai = (no) => S1.find((s) => String(s.no) === String(no));
-    const S = (A.SYLLABUS[c.id] || []).map((x) => {
-      const s = bai(x[0]);
-      return s && s.src === "olms" && s.title ? [x[0], s.title, x[2], x[3]] : x;
-    });
-    const GD = A.curStages(S), nhieu = GD.length > 1, g1 = nhieu ? GD[0].items.length : 0, ds = du ? S : S.slice(0, g1 > 6 && g1 < 13 ? g1 : 9), hien = new Set(ds.map((x) => x[0]));
-    const mua = A.courseAccess(c.id) === "on", moDuoc = new Set(S1.filter((x) => mua || A.sessionOpen(c.id, x.id)).map((x) => String(x.no))), dang = S1.length < S.length && moDuoc.size > 0 && moDuoc.size < S.length, nDemo = dang ? S1.filter((s) => moDuoc.has(String(s.no)) && DEMO.test(s.title || "")).length : 0;
-    const luuY = dang ? t7(nDemo ? !mua && khach() ? "sesDemoNote" : "sesDemoNote2" : mua ? "sesOpenNote" : khach() ? "sesTryNote" : "sesTryNote2", {
-      n: moDuoc.size,
-      tong: S.length,
-      demo: nDemo,
-      hoc: moDuoc.size - nDemo
-    }) : "Bạn nên học lần lượt từng bài học";
-    const motBai = (x, i) => {
-      const mo = dang && moDuoc.has(String(x[0])), s = mo ? bai(x[0]) : void 0, khac = s && s.title && s.title !== x[1] ? s : null, demo = !!khac && DEMO.test(khac.title), loai = NHAN_LOAI[x[3]], tenDemo = demo ? khac.title.replace(DEMO, "") : "", sap = t7("hzSoon");
-      const ruot = /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "n", children: x[0] }),
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { children: [
-          mo ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { className: "tag t-grn cd-mo", children: [
-            t7(demo ? "sesDemoGo" : mua ? "sesOpen" : "sesTry"),
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { ve: "next", s: 14 })
-          ] }) : dang ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "tag t-gray cd-mo", children: sap.charAt(0).toUpperCase() + sap.slice(1) }) : null,
-          demo ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "tag t-blu", children: t7("sesDemoTag") }),
-            " "
-          ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("b", { children: demo ? tenDemo.charAt(0).toUpperCase() + tenDemo.slice(1) : khac ? khac.title : x[1] }),
-          loai ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
-            " ",
-            /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "tag " + loai[0], children: loai[1] })
-          ] }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: demo ? t7("sesDemoSub", { ten: x[1] }) : khac ? khac.sub || "" : x[2] })
-        ] })
-      ] });
-      const cls = `cd-ses${x[3] !== "learn" ? " " + x[3] : ""}${dang && !mo ? " cho" : ""}`;
-      return dang ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("a", { className: cls, href: A.url.buoi(c.id, x[0]), children: ruot }, i) : /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("div", { className: cls, children: ruot }, i);
-=======
   var GON = 8;
   function DanhSachBai({ c, dang, moKhoa }) {
     const D = dongCua(c), S = A.sessionsOf(c.id), GD = A.curStages(D.map((d) => d.x)), G3 = GD.length > 1 ? GD : [{ items: D.map((d) => d.x), test: "" }], nx = A.courseAccess(c.id) === "on" ? A.nextSession(c.id) : null, tim = nx ? D.findIndex((d) => d.s && d.s.id === nx.id) : -1, at = Math.max(0, tim), dauCua = G3.map((_, k) => G3.slice(0, k).reduce((n2, g) => n2 + g.items.length, 0)), g0 = Math.max(0, dauCua.filter((d) => d <= at).length - 1);
@@ -3767,7 +3706,6 @@
     const bam = (k) => {
       const nay = mo || [];
       datMo(nay.includes(k) ? nay.filter((z) => z !== k) : [...nay, k]);
->>>>>>> origin/main
     };
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("aside", { className: "ck-ds card flex flex-col gap-3 p-4.5 max-640:p-3.5", "aria-label": t7("ckList"), children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("h3", { className: "m-0 text-18", children: [
@@ -3889,14 +3827,9 @@
               /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("b", { className: "text-ink", children: nx.title })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TiepBai, { c: "course-go", s: nx, cls: "b-r gx-solid", co: 18 })
-          ] }) : cho2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { className: "btn b-r gx-solid", href: "#/khoa-hoc/" + cho2.id, children: t8("sesSoonAltGo", cho2) }) : null,
+          ] }) : cho2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { className: "btn b-r gx-solid", href: A.url.course(cho2.id), children: t8("sesSoonAltGo", cho2) }) : null,
           /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(Html, { h: A.titles ? A.titles.hint(c.id) : "" })
-<<<<<<< HEAD
-        ] }) : null,
-        nut: nx ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)(TiepBai, { c: "course-go", s: nx, cls: "b-r", co: 18 }) : cho2 ? /* @__PURE__ */ (0, import_jsx_runtime20.jsx)("a", { className: "btn b-r", href: A.url.course(cho2.id), children: t8("sesSoonAltGo", cho2) }) : null
-=======
         ] })
->>>>>>> origin/main
       }
     );
   }
