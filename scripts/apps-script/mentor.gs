@@ -69,6 +69,8 @@ function mentorRoute(e) {
   /* Mở app: đọc tài khoản học viên không cần giữ khóa ghi (tk.gs); trả null khi phải ghi */
   if (act0 === 'mentor_tk_get' && typeof tkQuick === 'function') { try { var tq = tkQuick(p); if (tq) return mqOut(tq); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   if (/^mentor_tk_(ds|xem)$/.test(act0) && typeof tkDoc === 'function') { try { return mqOut(tkDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  /* Mã giới thiệu (ma.gs): hỏi trước khi tạo tài khoản, danh sách cho quản trị */
+  if (((act0 === 'mentor_tk_ma' && String(p.xem) === '1') || act0 === 'mentor_tk_mads') && typeof maDoc === 'function') { try { return mqOut(maDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Hỏi thử máy chủ và xem hàng chờ mà không có gì phải ghi: trả lời ngay, không xếp hàng chờ khóa ghi. Trước đây mọi máy đang mở app đều chờ chung một khóa,
      đông người là quá 12 giây, app học viên tưởng mất máy chủ (anh báo 23/12/2026) */
   if (act0 === 'mentor_ping' || act0 === 'mentor_state') { try { var mq0 = act0 === 'mentor_ping' ? mqHandle(p) : mqStateQuick(p); if (mq0) return mqOut(mq0); } catch (err) { /* lỗi lúc đọc nhanh: đi đường thường bên dưới */ } }
@@ -407,7 +409,7 @@ function mqQuyenTk(phone, S, C, owner, o) {
   var L = ordMentor(phone), M = o.mt || { d: [], f: 0 }, nay = mqDay(Date.now()), T = 0;
   /* Trung tâm đã thu hồi Mentor (tk.gs act cap, thu): mọi thứ có trước mốc T thì bỏ, chỉ tính lại từ sau đó. App: src/js/thu-hoi.js */
   (o.cap || []).forEach(function (c) { if (c.thu && c.thu.loai === 'mentor') T = Math.max(T, +c.at); });
-  (o.cap || []).forEach(function (c) { if (+c.ngay > 0) L.push({ t: 'd', n: +c.ngay, at: +c.at }); });
+  (o.cap || []).forEach(function (c) { if (+c.ngay > 0) L.push({ t: 'd', n: +c.ngay, at: +c.at }); if (+c.mm > 0) L.push({ t: 'm', n: +c.mm, at: +c.at }); });
   /* Ngày dùng trước mốc T thì bỏ; giờ dùng nằm ở M.g, lượt cũ chưa ghi giờ thì so theo ngày */
   var D = M.d.filter(function (d) { var g = (M.g || {})[d]; return !T || (g ? g > T : d > mqDay(T)); }), dung = D.length; L = L.filter(function (x) { return +x.at > T; });
   var bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return +c.at > T && (c.acc ? c.acc === phone : c.owner === owner); }).reduce(function (t, c) { return t + (+c.n || 0); }, 0);

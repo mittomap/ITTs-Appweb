@@ -22,7 +22,7 @@ const TRANG = Object.keys(JSON.parse(fs.readFileSync(__dirname + '/../src/dia-ch
   .concat('#/khoa-hoc/vstep-b1ft', '#/khoa-hoc/aptis-b1', '#/khoa-hoc/toeic-450', '#/khoa-hoc/vstep-b1ft/buoi-1', '#/ket-qua', '#/don-hang');
 let sai = 0, man = 0; const LOI = new Map();
 /* Logo, màu nút theo kênh: Zalo, gọi, tư vấn (docs/10 mục 52b, anh 31/12/2026), thước đo nut-kenh-do.js chung với web */
-const nut = async (p, ai, h) => { for (const x of await p.evaluate(NUT).catch(() => [])) { if (/chip-help/.test(x.ten)) continue; /* tạm bỏ qua nút Liên hệ trên thanh: thread Liên hệ, Hướng dẫn đang đổi icon điện thoại sang chat (31/12/2026), đổi xong thì xóa câu này */ const k = `[Nút theo kênh] ${x.loai}: ${x.ten} "${x.chu}", ${x.cho}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };
+const nut = async (p, ai, h) => { for (const x of await p.evaluate(NUT).catch(() => [])) { const k = `[Nút theo kênh] ${x.loai}: ${x.ten} "${x.chu}", ${x.cho}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };
 const soi = (ai, h, chu) => { man++; if (GHI) { fs.mkdirSync(GHI, { recursive: true }); fs.appendFileSync(`${GHI}/${ai.replace(/[ ,]+/g, '-')}.txt`, `\n##### ${h}\n${chu.replace(/\n{2,}/g, '\n')}\n`); }
   /* mã HTML in ra thành chữ: hàm trả chuỗi HTML mà màn React quên bọc <Html> */ const ma = chu.split('\n~~ ')[0].match(/<\/?(div|span|button|p|svg|b|a|br)(\s[^>]*)?>/); if (ma) { const k = '[Mã HTML hiện thành chữ] ' + ma[0].slice(0, 60); if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); }
   for (const N of C.NHOM) for (const x of C.chuCu(N, chu, `${ai} ${h}`)) { const k = `[${N.ten}] ${x}`; if (!LOI.has(k)) LOI.set(k, []); LOI.get(k).push(`${ai} ${h}`); } };

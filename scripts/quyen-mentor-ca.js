@@ -51,6 +51,12 @@ exports.luong = async (goi, KEY, ok) => {
   r = await goi({ action: 'mentor_ticket', ...thu, id: cho.id }); ok(!r.ok && !r.zoom, 'lượt xếp trước khi bật bán thật: không gói thì không có vé', r); r = await goi({ action: 'mentor_enter', ...thu, id: cho.id, session: '1' }); ok(!r.ok, 'và không vào phòng được', r.error);
   await goi({ action: 'mentor_leave', ...thu, id: cho.id });
 
+  /* Mã giới thiệu lúc tạo tài khoản kèm 1 tháng Mentor (ma.gs): máy chủ mở quyền ngay, tới khi thu hồi */
+  await goi({ action: 'mentor_tk_maghi', key: KEY, moi: 1, ma: 'KIEMMT', ten: 'Kiểm', on: 1, max: 2, het: '', kt: 'VSTEP', thang: 1, mm: 1, ngay: 0, by: 'QT' });
+  const gt = await nguoi(); r = await goi({ action: 'mentor_tk_ma', ...gt.T, ma: 'kiemmt' }); ok(r.ok && r.cap.length === 1 && r.cap[0].mm === 1, 'nhập mã giới thiệu: được cấp tháng Mentor', r);
+  r = await xep(gt); ok(r.ok, 'nhập mã giới thiệu có Mentor: vào được hàng chờ', r.error); await roi(gt, r); r = await gt.gui('ask', { text: 'Câu của người có mã' }); ok(r.ok && !r.state.asks.find((a) => a.id === r.id).trial, 'và nhắn hỏi không tính câu thử', r.error);
+  await goi({ action: 'mentor_tk_cap', key: KEY, phone: gt.T.phone, id: 'thumagt01', thu: 'mentor', ly: 'Thử', by: 'QT' }); r = await xep(gt); ok(!r.ok, 'thu hồi Mentor của mã giới thiệu: máy chủ chặn', r.ok);
+
   const k1 = await nguoi(); r = await xep(k1); ok(r.error === 'goi', 'có tài khoản, chưa mua Mentor: không vào hàng chờ', r.error);
   r = await k1.gui('ask', { text: 'Câu thử đầu tiên' }); ok(r.ok && r.state.asks.some((a) => a.id === r.id && a.trial), 'chưa mua: gửi được một câu hỏi thử, máy chủ tự ghi là câu thử', r.error);
   const cau = r.id; r = await k1.gui('ask', { text: 'Câu thử thứ hai', trial: '' }); ok(r.error === 'thu', 'câu thứ hai bị từ chối dù app nói không phải câu thử', r.error);

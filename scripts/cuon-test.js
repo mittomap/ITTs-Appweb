@@ -60,7 +60,8 @@ const soat = async () => {
       check(await p.locator('.mk-step.on').textContent().then((t) => t.includes(['Nghe', 'Đọc', 'Viết'][s])).catch(() => false), 'mở được thi thử phần ' + ['nghe', 'đọc', 'viết'][s]);
     }]),
     ['trang khóa', (p) => p.to('#/khoa-hoc/vstep-b1ft')], ['mục tiêu', (p) => p.to('#/chon-lo-trinh')], ['giỏ hàng', async (p) => { await p.to('#/'); await p.evaluate(() => { App.COURSES.filter((c) => !c.owned).forEach((c) => App.cart.add(c.id)); }); await p.to('#/gio-hang'); }], ['thanh toán', async (p) => { await p.to('#/chon-lo-trinh/aptis'); await bam(p, '#view [data-gbuy]'); }], ['trang chủ', (p) => p.to('#/')],
-    ['trang chủ, hộp trợ giúp', async (p) => { await p.to('#/'); await bam(p, '[data-hub=help]'); }]
+    ['trang chủ, hộp trợ giúp', async (p) => { await p.to('#/'); await bam(p, '[data-hub=help]'); }],
+    ['trang chủ, hộp hướng dẫn', async (p) => { await p.to('#/'); await bam(p, '[data-hub=guide]'); }]
   ];
   const KHACH = [['khách: tìm lộ trình', '#/'], ['khách: học phí', '#/khoa-hoc'], ['khách: học cùng Mentor', '#/hoc-cung-mentor'], ['khách: Giáo viên 1-1', '#/giao-vien-1-1'], ['khách: chọn lộ trình', '#/chon-lo-trinh'], ['khách: học thử', '#/hoc-thu']];
   await Promise.all(CO.map(async ([w, h, dt]) => {

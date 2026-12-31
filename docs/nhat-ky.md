@@ -4,8 +4,11 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.
+- [app][web] **Sơ đồ trang** (Team academic yêu cầu): mọi trang của app, web, hai trang quản trị, Cổng Mentor, kèm ai xem. Máy dựng `docs/so-do-trang.md` ở từng repo, thêm trang mà quên ghi thì `so-do-test.js` báo.
 - [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu): Vừa, Lớn, Rất lớn; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
 - [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
+- [app] **Tách nút Hướng dẫn riêng khỏi Liên hệ trung tâm** (Team academic yêu cầu): Liên hệ có Zalo, hotline, Hỏi Mentor; Hướng dẫn có Xem hướng dẫn trang này, Hỏi bé. docs/02 mục Nút Hướng dẫn, docs/10 mục 73.
 
 ## 30/12/2026
 
