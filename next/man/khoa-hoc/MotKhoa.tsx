@@ -396,8 +396,6 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
     const co = A.coBai(c),
       dang = !!C && C.id === c.id,
       nx = con(c) ? baiToi(c) : null,
-      /* bài học thử còn chưa làm của chặng chưa có quyền học */
-      thu = con(c) ? null : A.sessionsOf(c.id).find((s) => A.sessionOpen(c.id, s.id) && !A.sessionStats(s).done),
       sai = co && A.mistakes && !khach() ? A.mistakes.total(c.id) : -1,
       pick = chon(c),
       lop = (A.GOAL.classes || []).find((x) => x && x.cid === c.id),
@@ -405,11 +403,6 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
     const vao =
         nx && !dang && !pick ? (
           <TiepBai c="" s={nx} cls="btn-sm b-o" co={16} />
-        ) : thu ? (
-          <a className={`btn btn-sm ${hoc ? 'b-o' : 'b-r'}`} data-tour-at="course-go" href={A.url.lesson(thu.id)}>
-            {t('ckTry', { n: thu.no }) + ' '}
-            <Icon ve="next" s={16} />
-          </a>
         ) : null,
       mua = nutMua(c);
     return (
@@ -434,7 +427,7 @@ function MotKhoa({ id, theoKy, c0, noi }: { id: string; theoKy: boolean; c0: Kho
           <div className="flex items-center gap-2.5 flex-wrap">
             {vao}
             {mua}
-            <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:ml-0 max-640:ml-0">
+            <span className="kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:-ml-1 max-640:ml-0 max-640:first:-ml-1">
               {co ? (
                 <button
                   type="button"
