@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 2279ddd7971996c0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu f2c4e22631c8cfce */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -110,7 +110,7 @@
   var import_jsx_runtime = __toESM(require_jsx_runtime());
   function The({ id, hinh, nhan }) {
     const M = import_app.A.MODULES[id];
-    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "card mod-card flex flex-col overflow-hidden p-0", "data-mod": id, style: (0, import_chung.kieu)({ "--mc": M.color, "--mt": M.tint }), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("article", { className: "card mod-card flex flex-col overflow-hidden p-0", "data-mod": id, style: (0, import_chung.kieu)({ "--mc": M.color }), children: [
       /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { className: "mod-art [&_span]:text-44 [&_span]:font-extrabold [&_span]:leading-none [&_span]:grid [&_span]:place-items-center", children: [
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_chung.Icon, { ve: hinh, s: 48 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime.jsx)("small", { children: nhan })
