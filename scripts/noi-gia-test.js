@@ -5,7 +5,7 @@
 const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs'), os = require('os'), path = require('path'), { spawnSync } = require('child_process');
 const O = (process.env.BASE || 'http://localhost:8765/index.html').replace(/index\.html.*$/, ''), T0 = fs.mkdtempSync(path.join(os.tmpdir(), 'noi-gia-')), FILE = path.join(T0, 'content.js'), GHI = path.join(T0, 'chu');
 const tien = (n) => Number(n).toLocaleString('de-DE');
-const CO_Y = [/ví dụ/i /* số minh họa cách gõ trong admin */, /Khóa lẻ \d+ tháng/ /* gói cũ trước 28/12/2026, admin › Gói app giữ để tra */, /Thói quen học|có học trong 7 ngày/ /* cửa sổ 7 ngày của biểu đồ, không phải hạn đổi gói */];
+const CO_Y = [/nhóm cũ hơn 30 ngày/ /* cách chia nhóm Lịch sử ở Cổng Mentor, không phải thời hạn bán */, /ví dụ/i /* số minh họa cách gõ trong admin */, /Khóa lẻ \d+ tháng/ /* gói cũ trước 28/12/2026, admin › Gói app giữ để tra */, /Thói quen học|có học trong 7 ngày/ /* cửa sổ 7 ngày của biểu đồ, không phải hạn đổi gói */];
 (async () => {
   let sai = 0; const loi = (t) => { sai++; console.log('LỖI ' + t); }, b = await chromium.launch(), c0 = await b.newContext(), p = await c0.newPage();
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => r.abort()); await p.goto(O + 'index.html'); await p.waitForFunction(() => window.App && App.TUTOR && App.contentStamp);
