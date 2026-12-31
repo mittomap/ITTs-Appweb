@@ -102,7 +102,11 @@ const note = (x) => { const t = T(x).split(/\n+/).map((l) => T(l).split(/(?<=[.!
 const crit = (q) => (q.selfCheckCriteria || []).map((x) => T(x.text)).filter(Boolean);
 const mins = (s) => { const m = T(s).match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(?:từ|words)/i); return m ? +m[1] : 0; };
 /* Đề đếm được số thứ phải viết: "2 từ vào mỗi cột (food / technology / places)" là 6, "Viết 10 số" là 10. OLMS hay ghi minWords thấp hơn */
-const itNhat = (s) => { const c = T(s).match(/(\d+)\s*từ[^.?!(]*mỗi (?:cột|nhóm)[^.?!(]*\(([^)]*\/[^)]*)\)/i), so = T(s).match(/viết (\d+) số(?=\s)/i); return c ? c[1] * c[2].split('/').length : so ? +so[1] : 0; };
+const itNhat = (s) => {
+  const t = T(s), c = t.match(/(\d+)\s*từ[^.?!(]*mỗi (?:cột|nhóm)[^.?!(]*\(([^)]*)\)/i), so = t.match(/viết (\d+) số(?!\p{L})/iu);
+  if (c) { const n = c[2].match(/^(\d+)\s*(?:cột|nhóm)/i), o = c[2].split(/\s+\/\s+/); return c[1] * (n ? +n[1] : o.length); } /* chỉ tách ở dấu / có cách hai bên: /ɪ/, and/or không phải nhiều cột */
+  return so ? +so[1] : 0;
+};
 function write(q, w) {
   const checks = crit(q); if (!T(q.prompt)) { W('đề viết trống', w); return null; }
   return { kind: 'write', instr: 'Viết câu trả lời, tự chấm theo tiêu chí rồi xem bài mẫu.', prompt: T(q.prompt), min: Math.max(q.minWords || mins(q.prompt) || 10, itNhat(q.prompt)), ...(q.maxWords ? { max: q.maxWords } : {}), checks: checks.length ? checks : ['Trả lời đủ ý của đề', 'Đã đọc lại, sửa lỗi ngữ pháp và chính tả'], sample: T(q.sampleAnswer) || T(q.explanation), ...(T(q.sampleAnswer) ? note(q.explanation) : {}) };

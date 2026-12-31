@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu b750498952ce78f0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 8aacd03c6d38d79c */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1595,7 +1595,7 @@
       dung();
       doc(bai.s[cau], () => {
         if (!con.current || !banRef.current) return;
-        tieng.current = new Audio(banRef.current);
+        tieng.current = import_app7.A.tts.giu(new Audio(banRef.current));
         tieng.current.play().catch(() => {
         });
       });

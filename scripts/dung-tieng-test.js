@@ -47,6 +47,7 @@ const gia = () => {
     /* Dừng câu cũ không được nuốt câu mới; hai tiếng không chồng nhau */
     await p.evaluate(() => { __log.length = 0; App.tts.play('one'); App.tts.play('two'); }); await p.waitForTimeout(1500); ok((await keu(p)).join() === 'giọng: two', N + 'bấm nghe liền hai câu: chỉ câu sau kêu', [await keu(p), await p.evaluate(() => __log)]);
     await p.evaluate(() => { App.tts.stop(); App.tts.play('assets/olms/5d/26fb53387293.mp3'); }); await p.waitForFunction(() => __keu().length); await p.evaluate(() => App.tts.play('three')); await p.waitForTimeout(600); ok((await keu(p)).join() === 'giọng: three', N + 'đang phát file mà bấm giọng đọc: file dừng', await keu(p));
+    ok(await p.evaluate(() => { let n = 0; App.tts.play('four', () => n++); App.tts.play('five'); return n; }) === 1, N + 'tiếng mới cắt tiếng cũ: màn cũ được báo để trả nút nghe về');
     await p.evaluate(() => App.tts.stop()); await im(p, N + 'gọi dừng là im');
     if (w > 500) {
       /* Luyện nhanh: chấm xong nghe lại rồi Câu tiếp */

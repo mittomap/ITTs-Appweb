@@ -471,7 +471,7 @@ window.App = window.App || {};
       text = A.tep(text);
       /* Question template có file âm thanh thật (audio_url theo đặc tả): trường audio là đường dẫn http(s) thì phát file */
       if (/^(https?:\/\/|assets\/)\S+$/i.test(String(text || '').trim())) {
-        this.stop(); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */
+        this._cat(onEnd); this.failed = false; /* true khi file không mở được: đề thi trả lại lượt nghe */
         const exam = rate === this.EXAM, el = new Audio(String(text).trim()); el.playbackRate = exam ? 1 : this.speed();
         const key = String(text).trim(), from = exam ? 0 : this._pos[key] || 0;
         el._key = key; if (from) el.currentTime = from;
@@ -486,18 +486,20 @@ window.App = window.App || {};
         return true;
       }
       if (!this.ok) { onEnd && onEnd(); return false; }
-      this.stop(); this.failed = false; /* tắt cả file đang phát: không bao giờ có hai tiếng chồng nhau */
+      this._cat(onEnd); this.failed = false; /* tắt cả file đang phát: không bao giờ có hai tiếng chồng nhau */
       const exam = rate === this.EXAM; this._cur = { text, onEnd, rate, exam };
       this._doc = { text, onEnd, toc: exam ? BASE : Math.min(10, (rate || BASE) * this.speed()) };
       this.speaking = true; this._noi();
       return true;
     },
+    /* Tiếng mới cắt tiếng đang phát: báo cho màn đã gọi tiếng cũ để nút nghe ở đó trở về "chưa nghe" (đổi tốc độ là cùng một tiếng, Thi thử tự giữ lượt: không báo) */
+    _cat(moi) { const c = this.speaking && this._cur; this.stop(); if (c && !c.exam && c.onEnd && c.onEnd !== moi) c.onEnd(); },
     /* Đưa câu đang cần đọc (_doc) cho giọng trình duyệt */
     _noi() {
       const d = this._doc, u = new SpeechSynthesisUtterance(d.text); u.lang = 'en-GB'; u.rate = d.toc;
       const vs = speechSynthesis.getVoices(), v = vs.find((x) => /^en[-_]GB/i.test(x.lang)) || vs.find((x) => /^en[-_]US/i.test(x.lang)); /* giọng Anh-Anh trước: phiên âm trong bài là kiểu Anh */
       if (v) u.voice = v;
-      u.onend = u.onerror = () => { if (u._dead) return; this.speaking = false; this._u = this._doc = null; d.onEnd && d.onEnd(); };
+      u.onend = u.onerror = (e) => { if (u._dead) return; this.failed = !!e && e.type === 'error'; /* giọng hỏng: Thi thử trả lại lượt nghe */ this.speaking = false; this._u = this._doc = null; d.onEnd && d.onEnd(); };
       /* Giọng tải qua mạng: lệnh dừng gọi lúc giọng chưa kịp kêu có thể bị bỏ qua, câu cũ kêu lên ở câu sau. Câu đã dừng mà vẫn cất tiếng thì dừng lần nữa,
          rồi đọc lại câu đang cần (dừng là xóa cả hàng chờ) */
       u.onstart = () => { if (!u._dead) return; if (this._u) this._u._dead = true; this._u = null; speechSynthesis.cancel(); if (this._doc) this._noi(); };
