@@ -126,7 +126,7 @@
     return `<button type="button" class="chip-stat chip-btn chip-help text-ink flex-none" data-hub="help" data-tour-at="help" title="${h}" aria-label="${h}" aria-haspopup="dialog">${A.icon.phone(18)}${G ? '' : `<span class="lh-d whitespace-nowrap max-1099:hidden">${t}</span>`}<span class="lh-n whitespace-nowrap${G ? '' : ' min-1100:hidden'}">${n}</span></button>`; };
 
   const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const narrow = () => innerWidth < 640;
+  const narrow = () => A.rongMan() < 640;
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
   const frame = () => new Promise((r) => requestAnimationFrame(() => r()));
   const isHome = () => PAGES()[HOME].re.test(A.loc.hash || '#/');

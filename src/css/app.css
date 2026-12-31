@@ -116,7 +116,7 @@ p{margin:0}
 .empty{padding:40px 24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
 /* Thông báo nổi dùng chung A.toast (util.js; docs/10 mục "Thông báo nổi"): nền nhạt theo loại + line icon + nút đóng, không viền màu.
    Máy tính: góc trên phải; điện thoại: trên cùng. Luôn ngay dưới thanh trên cùng đang dính (util.js tstPlace đặt top): không che thanh đầu trang, thanh làm bài, thanh tab, nút chính cuối trang, bé nổi, video nổi. */
-.toasts{position:fixed;z-index:280;top:72px;right:20px;transition:top .15s;width:min(380px,calc(100vw - 24px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
+.toasts{position:fixed;z-index:280;top:72px;right:20px;transition:top .15s;width:min(380px,calc(100vw*var(--vf,1) - 24px));display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .toasts:empty{display:none}
 .toast{pointer-events:auto;display:flex;align-items:flex-start;gap:10px;padding:10px 6px 10px 12px;border-radius:14px;font-size:14px;line-height:1.45;font-weight:500;color:var(--ink);background:var(--card);box-shadow:0 8px 24px rgba(18,21,28,.14),0 1px 3px rgba(18,21,28,.08);animation:toastIn .22s ease-out}
 .toast.out{opacity:0;transform:translateY(-6px);transition:opacity .18s,transform .18s}
@@ -3082,8 +3082,8 @@ a.ws-chip{text-decoration:none}
 /* Nút xem video hướng dẫn và hộp chiếu (xem-video.js) */
 .xemvd{align-self:flex-start;justify-self:start;margin-top:8px}.xemvd[hidden]{display:none}
 .one-card .xemvd{margin-top:0}
-.dlg.dlg-vd{width:min(860px,calc(100vw - 32px));max-width:none}.dlg.dlg-vd.doc{width:min(420px,calc(100vw - 24px))}
-.dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh - 210px));max-height:max(240px,calc(100dvh - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}
+.dlg.dlg-vd{width:min(860px,calc(100vw*var(--vf,1) - 32px));max-width:none}.dlg.dlg-vd.doc{width:min(420px,calc(100vw*var(--vf,1) - 24px))}
+.dlg-vd video{display:block;width:100%;height:auto;max-height:max(240px,calc(100vh*var(--vf,1) - 210px));max-height:max(240px,calc(100dvh*var(--vf,1) - 210px));cursor:pointer;object-fit:contain;border-radius:12px;background:#F5EFE6}
 .dlg-vd .dlg-acts:empty{display:none}.dlg-vd-b{height:3px;border-radius:2px;background:var(--line);overflow:hidden}.dlg-vd-b i{display:block;height:100%;width:0;background:var(--red)}
 .dlg-vd-r{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dlg-vd-n{margin-left:auto;font-size:14px}
 
@@ -3780,7 +3780,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
 @container (min-width:480.02px) and (max-width:600px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--grn)}}
 @container (max-width:300px){.rs-n:not(.cur):not(.dich)>a,.rs-n:not(.cur):not(.dich)>span{width:10px;height:10px;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--ac) 30%,var(--card))}.rs-n.on:not(.cur):not(.dich)>a,.rs-n.on:not(.cur):not(.dich)>span{box-shadow:0 0 0 1.5px var(--grn)}}
 /* Khung thông tin buổi (rê, Tab, chạm) */
-.rd-tip{position:fixed;z-index:60;width:max-content;max-width:min(270px,calc(100vw - 16px));padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(20,22,30,.2),0 2px 6px rgba(20,22,30,.1);font-size:14px;line-height:1.4;pointer-events:none}
+.rd-tip{position:fixed;z-index:60;width:max-content;max-width:min(270px,calc(100vw*var(--vf,1) - 16px));padding:12px 14px;border-radius:16px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px rgba(20,22,30,.2),0 2px 6px rgba(20,22,30,.1);font-size:14px;line-height:1.4;pointer-events:none}
 .rd-tip.cham{pointer-events:auto}.rd-tip.cham .btn{width:100%;margin-top:10px;justify-content:center}
 .rd-tip>small{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:4px}.rd-tip>b{display:block;font-size:16px;line-height:1.3}
 .rd-tt{padding:1px 9px;border-radius:999px;background:var(--soft2);color:var(--ink2);font-size:12px}.rd-tt.on{background:color-mix(in srgb,var(--grn) 14%,var(--card));color:var(--grnI)}
@@ -3956,7 +3956,7 @@ button.sp-o.mo{background:var(--redT);box-shadow:none}button.sp-o.mo .tag{backgr
 .ch-c b{font-size:17px;font-weight:700}.ch-c small{font-size:13px;line-height:1.4;color:var(--ink2)}
 .ch-c[aria-checked=true]{background:var(--redT);box-shadow:none}.ch-c[aria-checked=true] b,.ch-c[aria-checked=true] small{color:var(--redI)}
 .ch-h .sp-o .tag{align-self:flex-start}.ch-ok .btn:disabled{background:var(--soft2);border-color:transparent;box-shadow:none;color:var(--mute);opacity:1}
-@media (min-width:761px){.dlg.dlg-ch{width:min(820px,calc(100vw - 48px));max-width:none}}.ch-ok .btn{min-width:min(100%,320px)}
+@media (min-width:761px){.dlg.dlg-ch{width:min(820px,calc(100vw*var(--vf,1) - 48px));max-width:none}}.ch-ok .btn{min-width:min(100%,320px)}
 @media (max-width:760px){.ch-g,.ch-h .sp-g{grid-template-columns:1fr;gap:8px}.ch-h .sp-o{padding:10px 14px}.ch-h .sp-o .w,.ch-h .sp-o .d{display:inline}.ch-h .sp-o .n{display:none}.ch-h .sp-o b{font-size:16px}.ch-ok .btn{width:100%}}
 .stg-b .ses:not(.here) .ses-h .k{color:var(--mute)}
 .sp-g.stg-sp{gap:6px;padding:8px 10px 4px}.stg-sp .sp-o{min-height:52px;padding:7px 6px;border-radius:11px}.stg-sp .sp-o b{font-size:12px}.stg-sp .sp-o small{font-size:12px}
@@ -4154,7 +4154,7 @@ select:disabled{cursor:default}
 @media (max-width:1023px){.tv-bo[data-cau="5"] .gx-steps{display:none}.tv-bo[data-cau="5"] .tv-dau{margin-bottom:8px}.shell:has(.tv-trang) .content{padding-top:0;gap:0}}
 @media (min-width:1024px) and (max-height:700px){.tv-bo .gl-kn-o:has(>:nth-child(3)) small,.tv-bo .gl-kn-o:has(>:nth-child(3))~.tv-dan,.tv-bo .gl-sao{display:none}.tv-bo .gl-sec>h3{float:left;margin:3px 12px 0 0}.tv-bo .tv-mua{margin-top:6px}.tv-bo .gl-sec{margin-top:8px}}
 .gl-axis span{font-size:13px}
-@media (min-width:1024px){.tv-bo .tv-p[data-p=ct].on{max-height:max(220px,calc(100dvh - 400px));overflow:auto;padding-right:6px}}
+@media (min-width:1024px){.tv-bo .tv-p[data-p=ct].on{max-height:max(220px,calc(100dvh*var(--vf,1) - 400px));overflow:auto;padding-right:6px}}
 @media (max-width:1023px){.tv-khung .gx-mop{display:none}.tv-khung #gx-mo-info{min-height:0}.tv-khung #gx-mo-info :is(.gx-moi,p,.gx-fit):empty{display:none}}
 @media (max-width:560px) and (max-height:600px){.tv-khung .gl-kn-o [data-knn] i{display:none}.tv-khung .gl-kn-o:has(>:nth-child(2)) small{display:none}}
 @media (max-width:560px){.tv-khung .gl-paces button[role=radio][aria-checked=false] small:not(.gl-need){display:none}}
@@ -4303,3 +4303,23 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 /* Khách ở máy tính: Liên hệ có chữ cạnh nút fanpage nên menu canh giữa khoảng còn lại, không để nút đè lên mục cuối. Máy tính bảng: Liên hệ chỉ còn chữ, các nút sát lại */
 @media (min-width:1100px){.topbar.topbar.g-top{grid-template-columns:auto minmax(0,1fr) auto}}
 @media (min-width:760px) and (max-width:899px){.topbar.g-top{column-gap:8px}.g-top .g-tnav{gap:0}.g-top .g-tnav .g-tn{padding-inline:6px;font-size:14px}.g-top .stats{gap:5px}.g-top .stats>:is(.chip-help,.chip-fb){padding-inline:9px}.g-top .chip-help svg,.g-top .chip-login svg{display:none}}
+
+/* Nút Cỡ chữ (co-chu.js, docs/10 mục 85). Hộp chọn: máy tính nằm ngay dưới nút, màn hẹp trải ngang dưới thanh trên */
+.cc-menu{position:relative;flex:none}.cc-menu>summary{list-style:none;cursor:pointer;color:var(--ink)}.cc-menu>summary::-webkit-details-marker{display:none}.cc-menu[open]>summary{background:var(--soft)}.cc-menu>summary svg{flex:none}
+.cc-hop{position:absolute;right:0;top:calc(100% + 8px);z-index:90;width:max-content;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 12px 32px rgba(0,0,0,.16);color:var(--ink);text-align:left}
+.cc-hop:empty{display:none}.cc-hop>b{font-size:15px}.cc-hop>small{font-size:13px;color:var(--mute)}.cc-seg button{min-height:40px;white-space:nowrap}
+.cc-bai .cc-ten,.cc-de .cc-ten,.cc-app .cc-ten{display:none}
+@media (min-width:1080px){.topbar:not(.g-top) .cc-ten{display:inline}}
+@media (min-width:760px) and (max-width:829px){.topbar.g-top .stats>.chip-help.chip-help svg{display:block}.g-top .chip-help .lh-n{display:none}.g-top .cc-menu>summary{padding-inline:9px}} /* khách, màn vừa đủ 5 mục menu: Liên hệ còn hình điện thoại */
+@media (max-width:759px){.topbar .cc-hop,.qtr-top .cc-hop{position:fixed;left:12px;right:12px;top:66px;width:auto}.cc-hop .cc-seg{display:flex}.cc-hop .cc-seg button{flex:1}}
+@media (max-width:640px){.cc-bai{display:none}} /* trong bài học trên điện thoại: chọn ở hộp Liên hệ */
+.cc-de>summary{color:var(--ink2)}.cc-de+.rp-btn.bar{margin-left:0}
+@media (max-width:860px){.lesson .exam-bar:has(.cc-de) .mk-steps.mk-steps.mk-steps{flex:1 1 calc(100% - 120px);width:auto;min-width:0}.cc-de{order:4}.cc-de>summary.rp-btn.bar{margin-left:0}}
+@media (max-width:759px){.exam-bar .cc-hop{position:fixed;left:12px;right:12px;top:100px;width:auto}}
+@media (max-width:440px){.topbar .cc-menu>summary{width:34px;padding:0;justify-content:center}.g-top:not(.has-crumb) .stats>:is(.chip-help,.chip-login) svg{display:none}}
+@media (max-width:359px){.gx-opick .bd-chip{padding-right:8px;gap:4px}.topbar .cc-menu>summary{width:32px}.topbar:has(.chip-adm) .chip-help svg{display:none}}
+@media (min-width:1100px) and (max-width:1299px){.g-top .g-tnav{margin:0;gap:0}.g-top .g-tnav .g-tn{padding-inline:7px;gap:5px}.topbar.g-top .stats{gap:6px}.topbar.g-top .stats>.chip-stat,.g-top .cc-menu>summary{padding-inline:9px}}
+@media (min-width:760px) and (max-width:829px){.topbar.g-top.g-top{column-gap:4px}.g-top .g-tnav .g-tn.g-tn{padding-inline:4px}.topbar.g-top .stats>.chip-login{padding-inline:10px}}
+@media (min-width:640px) and (max-width:860px) and (max-height:520px){.lesson .exam-bar:has(.cc-de) .mk-steps.mk-steps.mk-steps{flex:0 1 auto;order:0;width:auto;margin-right:0}.cc-de{order:0}.cc-de>summary.rp-btn.bar{height:36px}}
+@media (max-width:860px){.lesson .exam-bar:has(>.tag) .cc-de{margin-left:auto}.lesson .exam-bar:has(>.tag) .cc-de+.rp-btn.bar.bar{margin-left:0}}
+@media (max-width:480px){.lesson .exam-bar:has(.cc-de):has(>.tag) .mk-steps svg{display:none}}

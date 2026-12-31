@@ -941,3 +941,13 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Màu kỹ năng lấy ở `A.skMeta`, không đặt màu mới. Core chỉ hiện khi chặng đang xem là APTIS (30/12/2026). Nhãn hai tuần chạm nhau thì tự bỏ chữ "điểm", đo thật trên máy người dùng. Kỹ năng chưa có điểm thì ghi "–", không vẽ thành 0.
 - Còn dùng số mẫu thì mỗi khối có nhãn "Dữ liệu mẫu". Người chưa học gì vẫn thấy lời mời học bài đầu, không thấy biểu đồ mẫu.
 - Kiểm: `scripts/bieu-do-tien-do-test.js`.
+
+## 85. Nút Cỡ chữ: phóng cả giao diện, bố cục tự về kiểu màn nhỏ hơn (31/12/2026, Team academic: "chữ của app hơi nhỏ, thêm tính năng tăng size trên navbar, tính toán để không vỡ cấu trúc app")
+
+- Ba mức Vừa, Lớn (112%), Rất lớn (125%). Phóng chữ, nút, khối cùng tỉ lệ; không tăng riêng `font-size`, vì chữ lớn trong khung cũ là tràn.
+- **Mốc `@media` nhân theo cỡ đã chọn** (`A.coMedia`, `src/js/co-chu.js`): laptop 1366 chọn 125% thì bày như cửa sổ 1093, là kiểu app vốn có. CSS mới viết `@media` px như thường, không phải làm gì thêm.
+- **Mã JS hỏi bề rộng màn để chọn bố cục thì dùng `A.khopMan('(max-width:700px)')`, `A.rongMan()`**, không dùng `matchMedia`, `innerWidth`: hai cái đó không biết cỡ chữ đã chọn. Đo vị trí thì vẫn `innerWidth` và `A.zf()` như mục 63.
+- Khối dùng `100vw`, `100vh` thì viết `calc(100vw * var(--vf,1))`.
+- Điện thoại dừng ở mức trang còn rộng 320px: máy 390 tới 121%, máy 375 tới 117%, máy 360 tới 112% (hai máy này chỉ còn hai mức), máy 320 không có nút. Bản 320px của app phải luôn đúng, vì người chọn chữ lớn trên điện thoại thấy đúng bản đó.
+- Chọn là đổi ngay, vẫn ở đoạn đang đọc, bài đang làm giữ nguyên. Nhớ theo máy, không theo tài khoản: máy tính và điện thoại cần cỡ khác nhau.
+- Kiểm: `scripts/co-chu-test.js`.

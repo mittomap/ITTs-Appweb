@@ -210,7 +210,7 @@ export class MayDe extends May {
     this.luu();
     this.ve();
     const m = this.choDapAn(i);
-    if (m && innerWidth > 900) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (m && A.rongMan() > 900) m.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
   private choDapAn(i: number) {
     return this.goc && this.goc.querySelector(`mark[data-evn="${i}"]`);

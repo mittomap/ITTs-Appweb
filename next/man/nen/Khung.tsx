@@ -183,6 +183,7 @@ function CumNut() {
   const chung = (
     <>
       <NutGio />
+      <Html h={A.coChuBtn()} />
       {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
       {A.auth?.guest ? <NutFanpage /> : null}
       <NutQuanTri />

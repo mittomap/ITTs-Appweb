@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu): Vừa, Lớn, Rất lớn; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
 - [app] **Đồng bộ lên Vercel 04:34** (anh yêu cầu), database từ bản 18 lên 21. Trang sơ đồ database kể và tô vàng 7 cột vừa thêm. docs/luong/next-postgres.md.
 
 ## 30/12/2026

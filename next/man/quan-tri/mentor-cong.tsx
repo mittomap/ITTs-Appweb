@@ -46,6 +46,7 @@ export function portalShell(main?: any, boot?: any) {
               {st}
             </span>
           ) : null}
+          <Html h={A.coChuBtn('qt')} />
           {A.admTourBtn ? <Html h={A.admTourBtn()} /> : null}
         </header>
         <Ruot trang={trangDang()}>{main}</Ruot>

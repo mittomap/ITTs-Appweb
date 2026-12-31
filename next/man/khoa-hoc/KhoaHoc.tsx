@@ -209,7 +209,7 @@ function KhoaHoc({ noi }: { noi: { tab: string } }) {
       moSan(ask);
       datGui(new MayTuVan());
       /* điện thoại: cuộn tới phần gợi ý */
-      if (ask.up && innerWidth < 900)
+      if (ask.up && A.rongMan() < 900)
         setTimeout(() => {
           const e = document.querySelector('#gl-res, .gl-res');
           if (e) scrollTo(0, e.getBoundingClientRect().top + scrollY - 76);
