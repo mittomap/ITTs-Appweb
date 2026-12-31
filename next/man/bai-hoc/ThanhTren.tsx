@@ -61,7 +61,7 @@ function NutSo({ M }: { M: MayBaiHoc }) {
     dt = laDienThoai(),
     ten = h.vocab && h.grammar ? 'Sổ tay' : h.vocab ? 'Sổ từ vựng' : 'Sổ ngữ pháp';
   return (
-    <div className="row" style={{ gap: 12 }} data-tour-at="lesson-notes">
+    <div className="row" data-tour-at="lesson-notes">
       {/* điện thoại: có câu sai thì gộp vào một nút, sổ mở ra có đủ các thẻ */}
       {(h.vocab || h.grammar) && !(dt && sai) ? (
         <button
@@ -114,7 +114,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
           <MuiXuong />
         </button>
       </div>
-      <div className="row" style={{ gap: 12 }}>
+      <div className="row">
         <Html h={A.coChuBtn('bai')} />
         {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
         <NutSo M={M} />
