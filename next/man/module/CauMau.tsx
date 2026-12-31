@@ -5,7 +5,7 @@ import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
 import { khoaModule } from './KhoaModule';
 
 /* Câu mẫu Writing: danh sách nhóm, xem 6 câu của nhóm, rồi ghép 4 câu bất kỳ. Dữ liệu: A.PHRASES; số câu ghép đúng cao nhất: store.phraseBest */
-const GOC = '#/module/cau-mau',
+const GOC = A.url.phrases(),
   SO_CAU = 4;
 const diem = () => {
   const s = A.store.get();
@@ -256,6 +256,6 @@ dangKy('phrases', (id) => {
   const so = id ? A.PHRASES.findIndex((x) => x.id === id) : -1;
   if (id && so < 0) return null;
   return so < 0
-    ? { title: 'Câu mẫu Writing', crumb: ['#/module', 'Module khác'], edit: () => '#/cau-mau', than: <DanhSach /> }
+    ? { title: 'Câu mẫu Writing', crumb: [A.url.more(), 'Module khác'], edit: () => '#/cau-mau', than: <DanhSach /> }
     : { title: 'Câu mẫu · ' + A.PHRASES[so].name, crumb: [GOC, 'Câu mẫu Writing'], edit: () => '#/cau-mau', than: <MotNhom so={so} /> };
 });

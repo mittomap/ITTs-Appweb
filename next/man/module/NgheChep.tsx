@@ -600,7 +600,7 @@ dangKy('chep', (id) => {
   const x = id ? A.CHEP.find((y) => y.id === id) : undefined;
   return {
     title: x ? x.title : 'Nghe chép chính tả',
-    crumb: (x ? [A.url.write('dict'), 'Nghe chép chính tả'] : ['#/module', 'Module khác']),
+    crumb: (x ? [A.url.write('dict'), 'Nghe chép chính tả'] : [A.url.more(), 'Module khác']),
     edit: () => '#/bai-nghe-chep',
     than: x ? <LamBai key={x.id} x={x} /> : <DanhSach />,
   };

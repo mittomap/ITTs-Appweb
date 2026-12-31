@@ -96,7 +96,7 @@ export function ChanTrang() {
                 </Muc>
               ))}
             <Muc href="#/hoc-thu">{A.uiTx('gNavTry')}</Muc>
-            <Muc href="#/khoa-hoc">{A.uiTx('gNavFee')}</Muc>
+            <Muc href={A.url.courses()}>{A.uiTx('gNavFee')}</Muc>
             {A.nguoiKy('mentor').length ? <Muc href="#/hoc-cung-mentor">{A.uiTx('gNavMen')}</Muc> : null}
             {A.nguoiKy('gv').length ? <Muc href="#/giao-vien-1-1">{A.uiTx('gNavGv')}</Muc> : null}
           </Cot>

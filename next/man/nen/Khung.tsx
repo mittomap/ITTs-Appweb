@@ -216,7 +216,7 @@ function CumNut() {
         {A.store.streak()}
       </button>
       {chung}
-      <a className="chip-stat" href="#/ho-so" data-tour-at="profile" style={{ textDecoration: 'none', color: 'var(--ink)' }}>
+      <a className="chip-stat" href={A.url.profile()} data-tour-at="profile" style={{ textDecoration: 'none', color: 'var(--ink)' }}>
         <Icon ve="user" s={18} />
         <span className="vh">Hồ sơ</span>
       </a>

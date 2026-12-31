@@ -64,7 +64,7 @@ function SoTayTu() {
   };
   return (
     <>
-      <TenTrangKhach ten="Sổ tay từ vựng" ve={['#/module/tu-vung', 'Bộ sưu tập từ vựng']} />
+      <TenTrangKhach ten="Sổ tay từ vựng" ve={[A.url.vocab(), 'Bộ sưu tập từ vựng']} />
       <div className="v-mode flex">
         <div className="sh-seg v-seg" role="tablist" aria-label="Cách xem">
           {[
@@ -297,7 +297,7 @@ function TheLat({
 }
 dangKy('vocabMine', () => ({
   title: 'Sổ tay từ vựng',
-  crumb: ['#/module/tu-vung', 'Bộ sưu tập từ vựng'],
+  crumb: [A.url.vocab(), 'Bộ sưu tập từ vựng'],
   edit: () => '#/tu-theo-chu-de',
   than: <SoTayTu />,
 }));

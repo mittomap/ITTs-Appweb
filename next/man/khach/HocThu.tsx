@@ -150,7 +150,7 @@ function HocThu() {
               anh={'tong-hop' + (ex === 'VSTEP' ? '' : '-' + lo)}
               ten={U('gxMixT', 'Đề Tổng hợp')}
               phu={U('gxMixV', 'Nhiều dạng bài trong một đề, chấm ngay')}
-              href={'#/luyen-tap/tong-hop/' + mix.id}
+              href={A.url.exam(mix.id)}
             />
           ) : null}
           {TC.p ? (

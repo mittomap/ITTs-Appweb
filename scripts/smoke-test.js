@@ -309,7 +309,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1ft'); await p.waitForTimeout(400);
-    const lk = p.locator('.sess-side [data-locked]').first();
+    const lk = p.locator('.ck-ds [data-locked]').first();
     if (await lk.count()) {
       const mo0 = await p.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('itts-app-v1') || '{}')).openSes || {}).length); /* buổi đã mở từ các bước trên */
       await lk.click(); await p.waitForTimeout(250);
@@ -698,6 +698,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
   { console.log('\nBản học thử: 4 học viên mẫu, màn chọn, tour, cách ly dữ liệu…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'hoc-thu-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'bản học thử, demo không đăng nhập được ở cổng học viên (hoc-thu-test.js) qua hết'); }
   { console.log('\nChữ cũ còn sót ở mọi màn, mọi vai…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'nhom-viec-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'không màn nào còn chữ kiểu cũ (nhóm việc nối nhau)'); }
   { console.log('\nLink không dấu #…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'link-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'link không dấu #: mở thẳng, tải lại, link cũ, Back, admin, Mentor (link-test.js) qua hết'); }
+  { console.log('\nChữ trên link nói đi đâu, mở đúng đó…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'link-chu-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'chữ trên link khớp trang mở ra, địa chỉ một nguồn (link-chu-test.js) qua hết'); }
   { console.log('\nGộp nội dung OLMS…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/cap-nhat-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/cap-nhat-test.js) qua hết'); }
   { console.log('\nBài lấy từ OLMS hiện đúng…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'olms/hien-thi-test.js')], { stdio: 'inherit' }); check(r.status === 0, 'luật gộp nội dung OLMS (olms/hien-thi-test.js) qua hết'); }
   { console.log('\nTiếng báo đúng, sai…'); const r = require('child_process').spawnSync(process.execPath, [require('path').join(__dirname, 'tieng-test.js')], { stdio: 'inherit', env: Object.assign({}, process.env, { BASE: BASE.replace(/index\.html.*$/, '') }) }); check(r.status === 0, 'tiếng báo đúng, sai: đạt hết (tieng-test.js)'); }
