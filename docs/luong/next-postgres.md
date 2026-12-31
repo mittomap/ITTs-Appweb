@@ -99,7 +99,8 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/ChanTrang.tsx` | Chân trang của trung tâm ở mọi trang khách, `Khung.tsx` gắn. Chữ lấy từ web `assets/data/chan-trang.json`, dự phòng `src/js/data/chan-trang.js`; docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `chan-trang-test.js` |
 | `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
-| `man/tai-tro/*` | [afi] Trang nhập mã, nhận voucher |
+| `man/tai-tro/*`, `man/quan-tri/tai-tro.tsx` | [afi] Trang nhập mã, nhận voucher; khung trang quản trị tài trợ |
+| `lib/may-chu/tai-tro.ts` | [afi] Mã tài trợ trong PostgreSQL. Luật lấy nguyên từ `scripts/apps-script/afi-luat.gs` (`scripts/goi-ts.mjs`); chưa nhập dữ liệu thì chuyển tiếp về bản Sheet |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
@@ -219,7 +220,9 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
 
-**Database phiên bản 22 (31/12/2026, CHƯA chạy trên Vercel):** `022_ma_gioi_thieu.sql` thêm bảng `referral_codes` (mã giới thiệu lúc tạo tài khoản; để trống, mã ITTs của đợt dùng thử chỉ ở bản Google Sheet, anh chốt 31/12: bản này là dữ liệu sạch) và cột `orders.referral_code_id` (đơn 0 đồng này do nhập mã nào; đếm lượt, xem ai dùng từ đây). Tháng Mentor được cấp là món mentor `item_code` `mm:<số tháng>` ở `order_items`.
+**Database phiên bản 23 (31/12/2026):** `023_tai_tro.sql` thêm 3 bảng của tài trợ thành viên: `sponsor_records` (đợt, trường, câu lạc bộ, trưởng nhóm, cài đặt), `sponsor_codes` (mỗi mã một dòng), `sponsor_logs` (nhật ký). Luật chung với bản Sheet ở `scripts/apps-script/afi-luat.gs`, máy chủ `next/lib/may-chu/tai-tro.ts`. Chưa chạy trên Vercel; trước lần đồng bộ tới làm theo mục chuyển hẳn ở docs/luong/afi.md để một mã không dùng được ở hai bản.
+
+**Database phiên bản 22 (31/12/2026, CHƯA chạy trên Vercel):** `022_ma_gioi_thieu.sql` thêm bảng `referral_codes` (mã giới thiệu lúc tạo tài khoản; để trống, mã ITTs của đợt dùng thử chỉ ở bản Google Sheet, anh chốt 31/12: bản này là dữ liệu sạch) và bảng `referral_code_uses` (mỗi lượt nhập mã một dòng, nối mã với đơn 0 đồng; đếm lượt, xem ai dùng từ đây; đơn xóa thì dòng xóa theo). Không đổi bảng đang có: từ 31/12 dev dặn chỉ được thêm bảng, không thêm cột, không sửa bảng cũ. Tháng Mentor được cấp là món mentor `item_code` `mm:<số tháng>` ở `order_items`.
 
 **Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`. Mỗi lần đồng bộ có file bảng mới thì sửa `TREN_VERCEL`, `LAN_CUOI` ở `mo-ta.mjs` rồi `npm run so-do`: sơ đồ tô vàng các cột vừa thêm.
 
@@ -241,6 +244,7 @@ Anh chọn phương án 2: tách bảng `tests` theo kỳ thi, vì nhìn cột `
 - Dùng migration chuẩn: thư viện `node-pg-migrate`, mỗi phiên bản là một file `next/bang/NNN_ten_viec.sql`, chạy đúng một lần, theo thứ tự. Các file còn thiếu chạy chung một giao dịch: hỏng ở đâu thì database đứng nguyên như trước khi chạy.
 - Sổ ghi đã chạy file nào do thư viện tự giữ ở `migrations.pgmigrations`, ngoài schema `public` nên không lẫn với bảng của app. Không sửa tay, không xóa: mất sổ thì lần triển khai sau dừng lại. Sao lưu bằng `pg_dump` thì lấy cả hai schema, không thêm `-n public`.
 - `npm run tao-bang` bọc thư viện này để thêm: chép sổ kiểu cũ (`app_migrations`) sang một lần, dừng khi gặp database của ứng dụng khác, `--xem`, `--toi`, `--moi`. Kết nối thẳng tới Neon, không qua bộ gom, để khóa chống chạy hai lượt giữ được; lượt sau chờ tối đa một phút.
+- **Từ bản 22 chỉ thêm bảng, không thêm cột, không sửa bảng đang có** (dev dặn, anh chuyển lời 31/12/2026). Cần ghi thêm về một dòng cũ thì tạo bảng mới nối tới id của dòng đó, như `referral_code_uses`. `kiem-bang` chặn `alter table`, `drop table` lên bảng cũ.
 - Đổi bảng thì **tạo file mới** (`npm run tao-bang -- --moi ten-viec`), không sửa file đã chạy, vì không ai chạy lại nó: database thật và database mới sẽ khác nhau. `kiem-bang` giữ dấu các file đã chạy thật, triển khai xong thì thêm dấu file mới vào đó. Chỉ thêm; bỏ hay đổi tên cột thì làm hai lần triển khai (thêm cột mới và chép sang trước, bỏ cột cũ sau), vì lúc triển khai bản mới và bản cũ cùng chạy vài phút.
 - Lần đầu database phải trống: thấy bảng của ứng dụng khác thì lệnh dừng, triển khai báo hỏng.
 - Vercel tự nâng cấp khi triển khai bản chính. Database mới hơn mã (vừa quay về bản triển khai cũ) thì lệnh dừng và báo.
@@ -373,7 +377,7 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 
 ## Chuyển hẳn (chỉ khi anh chốt ngày)
 
-1. Báo đội ngũ ngưng dùng trong lúc chuyển. Chặn ghi vào Sheet: thêm dòng đầu `doPost` trả `{"ok":false,"error":"busy"}`, rồi Manage deployments › sửa **đúng bản triển khai đang dùng** › New version. Không Archive: giữ địa chỉ để còn đường quay về.
+1. Báo đội ngũ ngưng dùng trong lúc chuyển. Chặn ghi vào Sheet: thêm dòng đầu `doPost` trả `{"ok":false,"error":"busy"}`, rồi Manage deployments › sửa **đúng bản triển khai đang dùng** › New version. Không Archive: giữ địa chỉ để còn đường quay về. Không chặn cả `doPost` thì ít nhất đặt `AFI_DICH` (docs/luong/afi.md, mục Máy chủ) để một mã tài trợ không dùng được ở hai bản.
 2. Apps Script: dán `next/scripts/xuat-sheet.gs`, chạy `xuatDuLieu`, tải file về máy. File có số điện thoại, số giấy tờ: không gửi qua chat, xong thì xóa.
 3. `npm run nhap-sheet -- <file>`: đếm lại từng bảng, lệch thì không ghi gì. Xuất Sheet thêm một lần rồi chạy với `--so-sanh`, làm **trước khi trỏ tên miền**: liệt kê dòng thiếu và dòng Sheet sửa sau lần xuất đầu. Giờ sửa chỉ so được ở tài khoản, đơn, đăng ký thi, bài nộp; các phần khác chỉ thấy dòng mới. Có lệch thì tạo database trống khác rồi nhập lại từ file mới nhất. `docMa` ở `/api/suc-khoe` phải là true.
 4. Nhập lại nội dung đã xuất bản nếu có; đặt lại mật khẩu quản trị, khóa Zoom ở biến môi trường (không có trong file).

@@ -4,6 +4,8 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app][web] **Tài trợ thành viên về hết app, bỏ khỏi web** (anh yêu cầu): trang quản trị, trưởng nhóm, voucher, máy chủ; mã đã phát dùng như cũ, link và QR cũ tự sang app. Database thêm 3 bảng `sponsor_*` (bản 23, Vercel chưa có). Voucher vẫn in địa chỉ thetutors.edu.vn, web tự chuyển sang app. docs/luong/afi.md.
+- [app] **Database: chỉ thêm bảng, không đổi bảng đang có** (dev dặn, Team academic chuyển lời): bỏ cột `orders.referral_code_id` khỏi bản 22 (chưa chạy trên Vercel), thay bằng bảng `referral_code_uses`. `kiem-bang` chặn sửa bảng cũ từ bản 22.
 - [app] **Sơ đồ database** (Team academic xin xem lại): đăng lại theo bản 22, phần chưa lên app.thetutors.edu.vn tô xanh; bảng mới quên đặt chỗ trên hình thì `npm run so-do` báo.
 - [app] **Nút Liên hệ trung tâm rút còn "Liên hệ"** (Team academic: "Liên hệ là đủ rồi"): nút, hộp mở ra, mục trong Hồ sơ. docs/02 mục Nút Hướng dẫn.
 - [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.

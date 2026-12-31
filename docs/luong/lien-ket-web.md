@@ -19,12 +19,12 @@ Repo web: `itts-app-web-info`. Đọc file này khi đổi khóa, giá, route, c
 - **7 trang chính sách** là nguồn chữ của hợp đồng trong app (`src/js/hop-dong.js` đọc `assets/data/chinh-sach.json` của web). App đổi giá theo buổi, giờ trực Mentor, tài khoản nhận tiền thì web tự lấy khi đồng bộ; đổi luật bán, số thiết bị, dữ liệu gửi đi thì sửa theo bảng ở repo web `docs/chinh-sach.md`.
 - **Chân trang** các trang khách của app lấy chữ từ web: `build.js` của web ghi `assets/data/chan-trang.json`, app đọc ở `next/man/nen/ChanTrang.tsx`. Web đổi chữ chân trang, tên trang chính sách thì chạy `node scripts/chan-trang-chep.js` để chép bản dự phòng.
 - Tài liệu, bài thầy giao (`docs/luong/bai-nop.md`): bài làm, ảnh, tên học viên được gửi tới máy chủ cho giáo viên chấm, nên Chính sách bảo mật của web phải nhắc.
-- Tài trợ thành viên: **web giữ danh sách mã, trang nhập mã, trang trưởng nhóm, quản trị**; app hỏi `https://thetutors.edu.vn/api/tai-tro` để mở khóa (`docs/luong/afi.md`). Đổi dạng trả lời, đường dẫn hay tham số thì sửa cả hai repo, đẩy web trước. Kiểu nút, thẻ, hộp thoại của trang trên web chép từ `src/css/app.css`.
+- Tài trợ thành viên: **nằm hết ở app từ 31/12/2026**. Web chỉ chuyển hướng `/thanh-vien-dac-biet/...` sang app (`vercel.json`) và chuyển tiếp `/api/tai-tro` cho app đang mở bản cũ. Đổi `slug` hay địa chỉ app thì sửa chuyển hướng ở repo web cùng lúc (`docs/luong/afi.md`).
 - Ẩn cả một kỳ thi: `EXAMS[kỳ thi].on === false` (admin app › Thông tin kỳ thi). `A.COURSES`, `A.PATHS` vẫn chứa đủ, nên `sync-from-app.js` tự lọc và ghi `examsOff`; web tự bỏ trang, menu, giá, form, đổi chữ chung, chuyển địa chỉ cũ về trang chủ. Script của web mở app bằng phiên quản trị nên phải đặt `itts-nhu-hv` để thấy như học viên. **TOEIC đang ẩn từ 30/12/2026**; các bước mở lại: `docs/luong/hoc-toeic.md` › Ẩn, mở lại cả kỳ thi TOEIC.
 
 **Bài kiểm tra trình độ trên web (22/12/2026):** web chép `GOAL.test.sets` (qua `sync-from-app.js`) và dùng `A.goalTestSets`, `A.goalTestLevel` trong `goal-calc.js`. Đổi đề, mốc xếp bậc ở app thì web tự theo sau lần đồng bộ; đổi tên hai hàm này thì báo thread web.
 
-**Link web trỏ sang app (22/12/2026):** không có dấu #, dạng `<appUrl>hoc-thu/?ky=vstep` (`appLink` trong `render.js`), voucher `<appUrl>thanh-vien-dac-biet/TV-…/`, quản trị `<appUrl>admin/<mục>/`. Trang mới phải lên app trước, web trỏ tới sau.
+**Link web trỏ sang app (22/12/2026):** không có dấu #, dạng `<appUrl>hoc-thu/?ky=vstep` (`appLink` trong `render.js`), quản trị `<appUrl>admin/<mục>/`. Trang mới phải lên app trước, web trỏ tới sau.
 
 **Google: app và web không giành từ khóa của nhau (anh 28/12/2026: "Không xung đột lợi ích SEO với web info nhé").**
 

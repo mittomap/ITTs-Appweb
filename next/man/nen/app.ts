@@ -93,9 +93,9 @@ export type TaiTroCu = {
   phs: Record<string, string | undefined>;
   duoi: Record<string, string | undefined>;
   picked: Record<string, string>;
-  demoOn(): boolean;
-  askVh(): void;
-  sampleCode(): Promise<{ ok?: boolean; c?: string; error?: string }>;
+  demoDs(): { id: string; name: string }[];
+  nhom?: { try: string }; /* trang trưởng nhóm: src/js/views/afi-nhom.js */
+  sampleCode(noi: string): Promise<{ ok?: boolean; c?: string; error?: string }>;
 };
 export type HocTiep = {
   note: string;

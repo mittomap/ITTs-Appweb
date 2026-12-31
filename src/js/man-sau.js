@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 967e908958c60f2d */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 1a3b9b876d719684 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5625,12 +5625,13 @@
       const D = this.bai(), P = this.P;
       if (D.fin || !this.hetPhan()) return;
       D.fin = 1;
-      const { r, n } = this.tong();
+      const { r, n } = this.tong(), soCau4 = this.B.reduce((t9, b) => t9 + (b.qs || []).length, 0), soLam = this.B.reduce((t9, b, i) => t9 + Object.keys((this.st(i) || {}).picks || {}).length, 0), trang2 = this.gio && !this.B.some((b, i) => !this.boQua(i));
       import_app28.A.store.addTest({
         id: P.id,
         title: P.title + (this.gio ? " (có bấm giờ)" : ""),
         skill: "mixed",
-        ...n ? { score10: Math.round(r / n * 20) / 2, r, n } : {},
+        ...trang2 ? { trang: 1 } : n ? { score10: Math.round(r / n * 20) / 2, r, n } : {},
+        ...this.gio && !trang2 && soLam * 2 < soCau4 ? { phan: 1 } : {},
         ...this.gio ? { flags: import_app28.A.clk.sum([this.clk]) } : {}
       });
       if (this.gio) this.chepVaoHoSo();
@@ -5791,7 +5792,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("section", { className: "card pad stack mx-home", children: [
         het ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)(import_jsx_runtime27.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "row", style: { gap: 8 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tag t-gray", children: [
+            H2.dongHo ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("span", { className: "tag t-gray", children: [
               /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_chung28.Icon, { ve: "clock", s: 13 }),
               " " + t5("mixAbout", { phut: P.mins })
             ] }),
@@ -5822,7 +5823,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-o", "data-mixall": "", onClick: () => H2.lamLaiHet(), children: t5("mixRedoAll") }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("a", { className: "btn " + (mua || import_app29.A.wbook && import_app29.A.wbook.count("p", P.id) ? "b-o" : "b-r"), href: import_app29.A.url.kho(import_app29.A.examOf(P)), children: t5("mixOther") }),
           mua ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-testbuy": EX, children: (t5("testLockB") || "Xem khóa {ky}").replace("{ky}", EX) }) : null
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-mix": ke, onClick: () => H2.toi(ke), children: t5(H2.dangDo() ? "mixGoPart" : "mixStart", { phan: H2.nhan(ke) }) + " ›" }) })
+        ] }) : ke < 0 ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("button", { className: "btn b-r", "data-mix": ke, onClick: () => H2.toi(ke), children: t5(H2.dangDo() ? "mixGoPart" : "mixStart", { phan: H2.nhan(ke) }) + " ›" }) })
       ] })
     ] }) });
   }
@@ -6186,7 +6187,7 @@
     const cu = cach === "xem" ? import_app31.A.lastResult(id) : null;
     const goc = T2._t ? "#/soan/thi-thu/" + import_app31.A.duongDe(T2).path[0] : "";
     if (T2.skill === "mixed") {
-      const H2 = new MayTongHop(T2, cach === "gio" && !import_app31.A.PV);
+      const H2 = new MayTongHop(T2, cach === "gio" && !!T2._ol && !import_app31.A.PV && (import_app31.A.dangGio(T2) || !import_app31.A.mixState(T2).on));
       return { title: T2.title, full: true, edit: () => goc || "#/soan/luyen-tap/mixed/" + import_app31.A.PRACTICE.indexOf(T2) + (H2.at < 0 ? "" : "/" + H2.at), than: /* @__PURE__ */ (0, import_jsx_runtime29.jsx)(TongHop, { H: H2 }) };
     }
     const M = new MayDe(T2, cu ? !!cu.pm : !!cach && cach !== "gio", null, cu);
@@ -14405,7 +14406,7 @@
     ma: F.show(g.code),
     tk: [hoSo().fullName || hoSo().name, hoSo().phone].filter(Boolean).join(" · ")
   });
-  var maMau = () => F.sampleCode().then((r) => {
+  var maMau = (noi2) => F.sampleCode(noi2).then((r) => {
     if (r.ok) return F.show(r.c);
     import_app63.A.toast(tx(r.error === "net" ? "errNet" : r.error === "old" ? "errOld" : r.error === "het" ? "demoNone" : "errCode"), { type: "warn" });
     return "";
@@ -14424,12 +14425,11 @@
       __publicField(this, "loiSo", "");
       __publicField(this, "loiMK", false);
       __publicField(this, "loiMay", "");
-      __publicField(this, "sangWeb", false);
       __publicField(this, "dangLam", false);
       __publicField(this, "tuLam", false);
       /* đang tự kích hoạt, tự giữ mã: hiện màn chờ thay cho tấm voucher */
       __publicField(this, "buocWeb", "");
-      /* việc đã làm trên web: giữ đúng số bước như ở đó */
+      /* link cũ từ web (có vé): việc đã làm ở đó, giữ đúng số bước */
       __publicField(this, "dangHoi", false);
       __publicField(this, "daMoi", false);
       __publicField(this, "thuLai", () => {
@@ -14474,10 +14474,6 @@
       });
     }
     nhan(g) {
-      if (khach() && !g.ve && g.st === "new") {
-        this.sangWeb = true;
-        return this.ve();
-      }
       this.g = g;
       F.duoi[this.ma] = !g.ve || g.acc ? g.tail : "";
       if (g.pick === "one" && !g.got && !nhieuKhoa(g) && !this.khoa) this.khoa = g.cids[0];
@@ -14582,6 +14578,10 @@
   ] });
   var NutMa = () => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "btn b-o", href: import_app64.A.url.afi(), children: tx("otherBtn") });
   var Loi = ({ id, children }) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "er-err", id, role: "alert", children });
+  var Zalo = () => {
+    const C2 = import_app64.A.contact(), z = String(C2.zalo || C2.hotline || "").replace(/\D/g, "");
+    return z ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "text-redI font-semibold underline whitespace-nowrap", href: "https://zalo.me/" + z, target: "_blank", rel: "noopener", children: "Nhắn Zalo" }) : null;
+  };
   function LienHe2() {
     const C2 = import_app64.A.contact(), z = String(C2.zalo || C2.hotline || "").replace(/\D/g, "");
     if (!z) return null;
@@ -14593,19 +14593,6 @@
         /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "afi-tel", href: "tel:" + String(C2.hotline).replace(/[^\d+]/g, ""), children: C2.hotline })
       ] }) : null,
       "."
-    ] });
-  }
-  function SangWeb({ link, k }) {
-    (0, import_react38.useEffect)(() => {
-      const t9 = setTimeout(() => {
-        if (/^#\/[^/]+/.test(import_app64.A.loc.hash)) location.replace(link);
-      }, 60);
-      return () => clearTimeout(t9);
-    }, [link]);
-    return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "card empty afi-wait", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("span", { className: "co-spin", "aria-hidden": "true" }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "muted", children: tx(k) }),
-      /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "btn b-o", href: link, target: "_top", children: tx("webBtn") })
     ] });
   }
   function Tam({ g, mood = "happy", xong, children }) {
@@ -14661,7 +14648,11 @@
       /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Tam, { g, mood: "win", xong: true, children: [
         /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(Xong, { ten: them ? tx("doneExt", v) : tx("doneTitle", { ...v, khoa: giuaDau(v.khoa) }), children: [
           L.map((u) => /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "muted", children: (L.length > 1 ? u.name + " · " : "") + han(u) }, u.id)),
-          F.coBuoi(g.add) ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("p", { className: "muted", children: tx("addBuoi") }) : null
+          F.coBuoi(g.add) ? /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "muted", children: [
+            tx("addBuoi"),
+            " ",
+            /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Zalo, {})
+          ] }) : null
         ] }),
         hoi2 ? null : nut
       ] }),
@@ -14787,14 +14778,21 @@
     L.push({ t: tx("stGo"), done: false, go: vao && g.pct >= 100 ? nut : "" });
     return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_html34.Html, { h: F.steps(tx("stMem"), L) });
   }
+  var sangNhom = (ma2) => {
+    if (F.nhom) F.nhom.try = ma2;
+    (0, import_man32.di)(import_app64.A.url.afi() + "/truong-nhom");
+  };
   function NhapMa({ M }) {
-    const [loi2, datLoi] = (0, import_react38.useState)(""), o2 = (0, import_react38.useRef)(null), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
-    F.askVh();
+    const [loi2, datLoi] = (0, import_react38.useState)(""), o2 = (0, import_react38.useRef)(null), mau2 = F.demoDs(), sai = loi2 || (M && M.err === "code" ? tx("errCode") : "");
+    import_app64.A.demoGet = import_app64.A.demoGet || {};
+    mau2.forEach((d) => {
+      import_app64.A.demoGet["afi:" + d.id] = () => maMau(d.id);
+    });
     const cu = khach() ? [] : Object.entries(F.mine()).filter(([, m]) => !m.off && !m.paid && m.pct < 100).sort((a, b) => b[1].at - a[1].at).slice(0, 2);
     const gui2 = (e) => {
       e.preventDefault();
       const raw = o2.current.value, c = F.codeOf(raw);
-      if (F.isTok(raw)) return void (location.href = F.leadLink());
+      if (F.isTok(raw)) return sangNhom(raw);
       if (c.length !== 8) return datLoi(tx("signErrLen"));
       datLoi("");
       if (M && c === M.ma) return M.thuLai();
@@ -14823,7 +14821,8 @@
         sai ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Loi, { id: "afi-err", children: sai }) : null
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("button", { type: "submit", className: "btn b-r", children: tx("codeBtn") }),
-      F.demoOn() ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_html34.Html, { h: import_app64.A.demoFill(tx("demoMem"), [{ t: tx("demoMemBtn"), get: "afi", in: "#afi-code" }]) }) : null,
+      import_app64.A.xemVideo ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_html34.Html, { h: import_app64.A.xemVideo("nhan-voucher-app", "vdNhan") }) : null,
+      mau2.length ? /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_html34.Html, { h: import_app64.A.demoFill(tx("demoMem"), mau2.map((d) => ({ t: d.name, get: "afi:" + d.id, in: "#afi-code" }))) }) : null,
       cu.length ? /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "muted afi-help", children: [
         tx("mineTitle") + " ",
         cu.map(([c], i) => /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("span", { children: [
@@ -14831,9 +14830,13 @@
           /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { href: import_app64.A.url.afi(c), children: F.show(c) })
         ] }, c))
       ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "muted afi-help", children: [
+        tx("isLead") + " ",
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { href: import_app64.A.url.afi() + "/truong-nhom", children: tx("isLeadBtn") })
+      ] }),
       khach() ? null : /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("p", { className: "muted afi-help afi-me", children: [
         tx("accNote", { tk: taiKhoan() }) + " · ",
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { href: "#/", children: tx("backApp") })
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "whitespace-nowrap", href: "#/", children: tx("backApp") })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LienHe2, {})
     ] });
@@ -14844,7 +14847,6 @@
   };
   function Than({ M }) {
     const g = M.g, r = M.daMo();
-    if (M.sangWeb) return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(SangWeb, { link: F.link(M.ma), k: "webGo" });
     if (!g) {
       if (M.err === "code") return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(NhapMa, { M });
       if (!M.err) return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Cho, { chu: "Đang mở mã của bạn…" });
@@ -14861,7 +14863,7 @@
     if (r && !khach() && r.paid && g.st === "exp") return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(DaMo, { M, g });
     if (g.st === "off" || g.st === "exp")
       return /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)(import_jsx_runtime55.Fragment, { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Hop, { mood: "sad", ten: g.st === "off" ? "Mã đã thu hồi" : "Mã đã hết hạn", phu: tx(g.st === "off" ? "errOff" : "errExp", chuTrongMau(g)), children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(NutMa, {}) }),
+        /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Hop, { mood: "think", ten: g.st === "off" ? "Mã đã thu hồi" : "Mã đã hết hạn", phu: tx(g.st === "off" ? "errOff" : "errExp", chuTrongMau(g)), children: /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(NutMa, {}) }),
         /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(LienHe2, {})
       ] });
     if (r && !khach() && (r.paid || g.pct >= 100)) return /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(DaMo, { M, g });
@@ -14914,7 +14916,7 @@
       }
     );
   }
-  var trang = (than) => ({ title: tx("title"), bare: true, edit: () => "#/tai-tro", than });
+  var trang = (than) => ({ title: tx("title"), bare: true, edit: () => "#/tai-tro-chu", than });
   var tat = () => trang(
     /* @__PURE__ */ (0, import_jsx_runtime55.jsxs)("div", { className: "card empty", children: [
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)(import_chung65.Be, { mood: "think", s: 88 }),
@@ -14923,14 +14925,13 @@
       /* @__PURE__ */ (0, import_jsx_runtime55.jsx)("a", { className: "btn b-r", href: "#/", children: "Về trang chủ" })
     ] })
   );
-  var sangWeb = (link, k) => F.cfg().on === false ? tat() : trang(/* @__PURE__ */ (0, import_jsx_runtime55.jsx)(SangWeb, { link, k }));
-  import_app64.A.demoGet = import_app64.A.demoGet || {};
-  import_app64.A.demoGet.afi = maMau;
-  (0, import_man32.dangKy)("afiWeb", (link, k) => sangWeb(link, k));
   (0, import_man32.dangKy)("afi", (raw, ve3) => {
     if (F.cfg().on === false) return tat();
-    if (F.isTok(raw || "")) return sangWeb(F.leadLink(), "leadGo");
-    if (khach() && !raw) return sangWeb(F.link(), "webGo");
+    if (F.isTok(raw || "")) {
+      if (F.nhom) F.nhom.try = raw;
+      setTimeout(() => import_app64.A.loc.replace(import_app64.A.url.afi() + "/truong-nhom"), 0);
+      return trang(/* @__PURE__ */ (0, import_jsx_runtime55.jsx)(Cho, { chu: "Đang mở trang trưởng nhóm…" }));
+    }
     const ma2 = F.codeOf(raw || "");
     if (!ma2) return trang(/* @__PURE__ */ (0, import_jsx_runtime55.jsx)(TrangTaiTro, {}));
     if (ve3) F.ves[ma2] = ve3;
