@@ -188,8 +188,8 @@
     /* Chưa mua khóa nào: học thử các buổi đầu (RULES.trialSes) của khóa chính; học thử xong thì mời chọn khóa */
     const S = has ? A.sessionsOf(c.id) : [], trial = S.slice(0, Math.max(0, A.rule('trialSes')));
     const t1 = trial.find((s) => !A.sessionStats(s).done);
-    /* Tài khoản chưa chọn mục tiêu: không tự gán chặng, mời chọn trước; Buổi 1 học thử là nút phụ */
-    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1, pick: 1, alt: t1 ? { href: A.url.lesson(t1.id), btn: U('heroNoneBtnKy', { n: t1.no, ky: c.exam }) } : null };
+    /* Tài khoản chưa chọn mục tiêu: không tự gán chặng, mời chọn trước. Không kèm nút học thử (31/12/2026: không cắt luồng tư vấn) */
+    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1, pick: 1 };
     if (PL && PL.pend && !t1) return { note: U('heroPendDone'), href: '#/luyen-tap', btn: U('hzPrac'), c, none: 1, pick: 1 };
     if (PL && t1) { const leg = A.changTen(c); return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U(PL.pend ? 'heroPend' : PL.dau ? 'heroPlan' : 'heroTry', { chang: leg, kythi: c.exam, dau: PL.dau, tuan: PL.wk }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1, alt: PL.pend || !A.url.goal ? null : { href: A.url.goal(c.exam), btn: U(PL.dau ? 'gxHomeBuy' : 'heroPickBtn') } }); }
     if (t1) return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U('heroNone', { khoa: kh }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1 });

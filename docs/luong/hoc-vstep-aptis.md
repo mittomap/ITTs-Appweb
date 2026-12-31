@@ -22,7 +22,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/luyen-tap/so-cau-sai`, `#/thi-thu/so-cau-sai` | `wbook` | React `next/man/luyen-tap/SoCauSaiDe.tsx`; ghi câu sai: `views/wbook.js` |
 | `#/thi-thu/kho-de-<vstep\|aptis\|toeic>` (`#/thi-thu`: kỳ thi đang theo), `#/thi-thu/<đề>` | `mocks`, `mock` | Tab `TabKho` chung với Luyện tập (`luyen-tap/the-de.tsx`). React `next/man/thi-thu/` (`ThiThu.tsx`, `ThiVstep.tsx`; đề nhiều phần A2, APTIS: `ThiNhieuPhan.tsx`); đánh số câu, giờ: `views/mock.js`, `views/mock-a2.js` |
 | `#/module` | `more` | `next/man/module/ModuleKhac.tsx` (React); mục con ở menu trái: `tachMod` trong `app.js`, ô `MODULES.<mã>.menu` |
-| `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx`; gom từ: `views/tools.js` |
+| `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx` (mở ra lọc sẵn từ tự lưu); gom từ: `views/tools.js` |
 | `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
 | `#/module/luyen-go[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
 | `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho mọi người, không khóa, không bán (30/12/2026) |

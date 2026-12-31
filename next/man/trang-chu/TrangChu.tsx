@@ -58,7 +58,7 @@ function HocTiep({ days }: { days: number | null }) {
       : null;
   let phu: ReactNode = null;
   if (nhanh) phu = [H.href, t('hzLesson', { n: s!.no })];
-  else if (H.alt) phu = [H.alt.href, H.alt.btn];
+  else if (H.pick && !H.c) phu = null; /* chưa chọn mục tiêu: chỉ một nút Chọn lộ trình, các lối dùng thử ở khối ngay dưới */
   else if (khac && khac.s) phu = [A.url.lesson(khac.s.id), `${khac.c.exam}: Bài ${khac.s.no}`];
   else if (A.testExams(A.PRACTICE).length && H.href !== '#/luyen-tap') phu = ['#/luyen-tap', 'Luyện tập'];
   const P = phu as [string, string] | null,
@@ -158,12 +158,11 @@ const kyMo = (D: { id: string }[]) => {
     m = A.pickExam();
   return K.includes(m) ? m : K[0] || 'VSTEP';
 };
-/* Chưa có khóa còn hạn: các lối dùng thử, mỗi lối một thẻ (docs/10 mục 80). Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor.
+/* Chưa có khóa còn hạn: các lối dùng thử, mỗi lối một thẻ (docs/10 mục 80). Người hết hạn không có thẻ học lại Bài 1 (31/12/2026): nút chính của họ là Gia hạn. Hết câu hỏi thử hay đã có gói Mentor thì ẩn ô Mentor.
    Số đề đếm từ đề đang mở của kỳ thi mà trang Luyện tập, Thi thử sẽ mở ra; kỳ thi đó không mở đề nào thì ẩn thẻ */
 function DungThu() {
   const H = A.heroCta(),
     owns = A.COURSES.some((c) => c.owned),
-    b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null,
     kyP = kyMo(A.PRACTICE),
     kyM = kyMo(A.MOCKS),
     soP = A.tryCount(kyP).p,
@@ -172,10 +171,6 @@ function DungThu() {
     coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
   /* biểu tượng, khóa chữ (thêm S: mô tả, G: chữ ở chân thẻ), link, số {n} */
   const L: { ve: string; k: string; s: string; g: string; href: string; n: number; ky?: string }[] = [];
-  if (b1) {
-    const k = A.didSes(b1.id) ? 'fHomeE' : 'fHomeE0';
-    L.push({ ve: 'book', k, s: k + 'S', g: k + 'G', href: A.url.lesson(b1.id), n: 1 });
-  }
   if (soP) L.push({ ve: 'test', k: owns ? 'fHomeAExp' : 'fHomeA', s: 'fHomeAS', g: 'fHomeAG', href: A.url.kho(kyP), n: soP, ky: kyP });
   if (soM) L.push({ ve: 'timer', k: owns ? 'fHomeBExp' : 'fHomeB', s: 'fHomeBS', g: 'fHomeBG', href: A.url.khoThi(kyM), n: soM, ky: kyM });
   if (!owns && !coMentor && conCau) L.push({ ve: 'mentor', k: 'fHomeD', s: 'fHomeDS', g: 'fHomeDG', href: '#/hoi-mentor', n: conCau });

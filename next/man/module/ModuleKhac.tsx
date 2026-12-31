@@ -6,7 +6,7 @@ import { dangKy, useDuLieu } from '../nen/man';
 function The({ id, hinh, nhan }: { id: MaModule; hinh: string; nhan: string }) {
   const M = A.MODULES[id];
   return (
-    <article className="card mod-card flex flex-col overflow-hidden p-0" data-mod={id} style={kieu({ '--mc': M.color, '--mt': M.tint })}>
+    <article className="card mod-card flex flex-col overflow-hidden p-0" data-mod={id} style={kieu({ '--mc': M.color })}>
       <div className="mod-art [&_span]:text-44 [&_span]:font-extrabold [&_span]:leading-none [&_span]:grid [&_span]:place-items-center">
         <span>
           <Icon ve={hinh} s={48} />
