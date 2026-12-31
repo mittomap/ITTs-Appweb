@@ -840,6 +840,9 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
 - **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor vẫn đỏ. **Cửa sổ Chọn gói, Mua thêm** (tab Mentor theo buổi, tab Giáo viên 1-1): mỗi mục đang chọn một màu riêng, chữ và biểu tượng trắng (31/12/2026, anh: "đổi lại màu các nút active trong form các màu khác nhau và icon màu trắng khi active, bỏ luôn gradient đỏ ở thẻ này"). Màu ở ô `mau` từng mục (`A.TUTOR.goi`), không dùng đỏ vì đỏ là của nút chính; nền cửa sổ trơn, không chuyển màu đỏ. Tab, thanh kéo và ô chọn một giữ như cũ.
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
+
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
+- **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột. Trang từng khóa thì nút này viền trắng, đứng cạnh nút đỏ Chọn lộ trình, và ô chặng, ô tốc độ đang chọn nền hồng nhạt, đều theo ảnh mẫu anh gửi 31/12/2026 (mục 92).
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
 - **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
@@ -1038,3 +1041,13 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - **Địa chỉ có một nguồn:** app lấy từ `A.url.*` (`src/js/routes.js`), không viết tay `'#/khoa-hoc/...'` trong màn. Bài chưa có mã thì `A.url.buoi(khóa, số bài)`. Đổi địa chỉ thì thêm link cũ vào `LEGACY` cùng file. Link giữa các trang web do `kiem-tra-dong-bo.js` (repo web) soi: trang, chỗ neo sau dấu #, đúng kỳ thi.
 - Kiểm: `scripts/link-chu-test.js` đi mọi trang của 6 loại người dùng, menu quản trị, Cổng Mentor.
 - Kiểm: `scripts/dung-bai-test.js` bấm thật từng ô, so bài ghi trên ô với tên trang và bài ở cột trái.
+
+## 92. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")
+
+- **Lựa chọn nhiều cấp thì mỗi cấp một hàng nút ngang**, cấp to ở trên: chặng, rồi tốc độ. Không xếp chồng ba khối dài để người học cuộn tìm. Mọi chặng luôn thấy đủ trong một màn.
+- **Bấm nút nào thì hàng nút đứng yên**, chỉ phần dưới và danh sách bài đổi. Dòng mô tả phía trên hàng nút phải giữ sẵn chỗ hai dòng.
+- **Ô đang chọn ở trang này nền hồng nhạt, chữ đỏ** (theo ảnh mẫu, ngoại lệ của mục 72): màu đỏ đặc dành cho một nút chính ở thẻ đầu trang. Không chỉ dựa vào màu: ô chặng có thêm chữ "Đang chọn", "Đang học", cả trên điện thoại.
+- **Một trang chỉ một chỗ chọn cùng một thứ.** Khối "Bạn muốn học từ đâu?" đang hỏi thì ẩn hai hàng nút bên dưới.
+- **Con số tính theo giả định nào thì giả định đó phải khớp chữ ngay cạnh.** Ô ghi "ít nhất 1 giờ mỗi ngày" thì thời lượng của ô đó không được tính theo 1 giờ 30.
+- **Hai nút cạnh nhau phải tới hai nơi khác nhau.** Nút Liên hệ mở khung liên hệ, không đưa sang trang Chọn lộ trình.
+- Kiểm: `scripts/khoa-test.js`, `scripts/so-gio-test.js`, `scripts/doi-chang-test.js`.

@@ -83,11 +83,10 @@ function DanhSachChang() {
     })
     .filter((x) => x.G.length);
   if (!X.length) return null;
-  const toi = A.myHpd(),
-    vi = X.find((x) => x.nhieu),
+  const vi = X.find((x) => x.nhieu),
     cua = (g: Khoa) => (A.tocDoCua(g).find((x) => x.sp === sp) || { c: null }).c || g,
     it = vi ? A.phutItNhat(cua(vi.G[0])) / 60 : 0,
-    gio = Math.max(toi, it),
+    gio = vi ? A.hpdCua(cua(vi.G[0])) : A.myHpd(),
     gon = (h: number) => A.goalHm(h).replace(/(giờ \d+) phút$/, '$1');
   return (
     <details className="card gl-all mt-4.5 p-0 [&[open]_summary]:[border-bottom:1px_solid_var(--line)]" data-tour-at="cindex">
@@ -110,7 +109,7 @@ function DanhSachChang() {
             </div>
           ) : null}
           <p className="m-0 text-14 text-ink2" aria-live="polite">
-            {t(it > toi + 1e-9 ? 'cBacIt' : 'cBacGio', { gio: gon(gio) })}
+            {t(it && gio <= it + 1e-9 ? 'cBacIt' : 'cBacGio', { gio: gon(gio) })}
           </p>
         </div>
         <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,400px),1fr))] gap-x-8 gap-y-7">

@@ -309,7 +309,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     check(!errs.length, 'drill: no JS errors ' + errs.join(' | '));
     /* Mở trước buổi chưa tới lượt: nút Mở trên thẻ buổi → hộp hỏi nhẹ → mở đúng buổi đó và vào học (mốc % chỉ là gợi ý) */
     await p.goto('about:blank'); await p.goto(BASE + '#/khoa-hoc/vstep-b1ft'); await p.waitForTimeout(400);
-    const lk = p.locator('.sess-side [data-locked]').first();
+    const lk = p.locator('.ck-ds [data-locked]').first();
     if (await lk.count()) {
       const mo0 = await p.evaluate(() => Object.keys((JSON.parse(localStorage.getItem('itts-app-v1') || '{}')).openSes || {}).length); /* buổi đã mở từ các bước trên */
       await lk.click(); await p.waitForTimeout(250);
