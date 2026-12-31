@@ -18,7 +18,12 @@ const boDau = (s: unknown) => String(s || '').normalize('NFD').replace(/[\u0300-
 
 /* Sale chỉ thấy học viên mình phụ trách; Leader tư vấn thấy cả nhóm và học viên chưa ai phụ trách. nvTv do nhan-vien.ts đặt: danh sách mã nhân viên, cách nhau dấu phẩy, đuôi ",-" là gồm cả chưa ai phụ trách */
 const NHOM = " and ($1 = '' or s.advisor_id::text = any(string_to_array($1, ',')) or ($1 like '%,-' and s.advisor_id is null))", thamSo = (p: P) => [p.nvTv || ''];
-export const thayHocVien = async (p: P, phone: string) => !p.nvTv || !!(await db.query(`select 1 from accounts a left join students s on s.account_id = a.id where a.login_phone = $2 and ${LA_HV}${NHOM}`, [p.nvTv, phone])).rows[0];
+export const thayHocVien = async (p: P, phone: string) => !p.nvTv || !!(await db.query(`select 1 from accounts a left join students s on s.account_id = a.id where a.login_phone = $2 and ${LA_HV}${NHOM}`, [p.nvTv === '*' ? '' : p.nvTv, phone])).rows[0];
+/* Hồ sơ đăng ký thi đi theo số điện thoại trong hồ sơ: Sale thấy của học viên mình phụ trách, Leader tư vấn thấy thêm hồ sơ mà số chưa có tài khoản */
+export async function locSo(p: P, so: string[]): Promise<(so: string) => boolean> {
+  if (!p.nvTv) return () => true;
+  const M = new Map((await db.query(`select a.login_phone, (true${NHOM}) duoc from accounts a left join students s on s.account_id = a.id where a.login_phone = any($2) and ${LA_HV}`, [p.nvTv, so])).rows.map((r) => [r.login_phone, r.duoc])); return (x) => M.get(x) ?? p.nvTv.endsWith(',-');
+}
 
 export async function danhSach(p: P): Promise<TraLoi> {
   const nay = ngayVN(), q = boDau(p.q).trim(), dt = q.replace(/\D/g, ''), laSo = dt.length >= 3 && dt.length === q.replace(/[\s.+-]/g, '').length, tu = Math.max(0, parseInt(p.tu, 10) || 0), dem: Record<string, number> = { tat: 0, co: 0, het: 0, chua: 0, cu: 0, khoa: 0 };

@@ -307,9 +307,11 @@ function afiLuat(H) {
     const doi = sapKhoa(cu) !== sapKhoa(moi); if (!tt && !doi) return err('Bạn chỉ soạn được số suất. Tên, số điện thoại, nơi phụ trách do Leader tài trợ sửa.');
     return { lam: tt ? { act, p: Object.assign({}, p, { v: act === 'nhanh' ? Object.assign({}, v, { n: 0 }) : Object.assign({}, v, { caps: cu }) }) } : null, xin: doi ? (id) => ({ act: 'tran', id: '', v: { k, id: id || x.id, cu, caps: moi }, all: '' }) : null };
   }
+  /* Dấu của thứ sắp đổi lúc soạn; tới lúc duyệt mà khác thì phải soạn lại. (Số suất đã tự so ở act tran) */
+  const gocCua = (d, D) => { const v = d.v || {}, x = d.act === 'exams' ? exams(D) : d.act === 'goi' ? (get(D.G, d.id) || {}).snap : /^prog/.test(d.act) ? get(D.P, String((d.act === 'prog' ? v.id : d.id) || '')) : null; return x ? sha(JSON.stringify(x)) : ''; };
   function soanXin(d, D, now) {
     const v = d.v || {}, P0 = get(D.P, String((d.act === 'prog' ? v.id : d.id) || '')), ten = (id) => (get(D.P, id) || {}).name || id;
-    if (d.act === 'prog' && P0) d.goc = sha(JSON.stringify(P0)); let t = '';
+    const goc = gocCua(d, D); if (goc) d.goc = goc; let t = '';
     if (d.act === 'progdel' && P0) t = 'Xóa đợt ' + P0.name; if (d.act === 'exams') t = 'Kỳ thi được tặng: ' + exams(D).join(', ') + ' → ' + (Array.isArray(d.v) ? d.v : []).join(', ') + (d.all ? ', đổi cả mã chưa ai nhận' : '');
     if (d.act === 'goi') { const g = get(D.G, d.id); if (g) t = 'Đổi gói của mã TV-' + g.c + ': ' + (+v.months || g.snap.months) + ' tháng ' + (v.cids || cidsOf(g)).join(', '); }
     if (d.act === 'tran') { const x = get(v.k === 'C' ? D.C : D.L, v.id); if (x) t = (v.k === 'C' ? 'Giới hạn của ' : 'Số suất của ') + x.name + ': ' + [...new Set(Object.keys(v.cu).concat(Object.keys(v.caps)))].filter((k) => +v.cu[k] !== +v.caps[k]).map((k) => ten(k) + ' ' + (v.cu[k] || 0) + ' → ' + (v.caps[k] || 0)).join('; '); }
@@ -319,7 +321,7 @@ function afiLuat(H) {
     return { ok: true, t: t.slice(0, 400), d };
   }
   /* Người duyệt bấm Duyệt: chạy đúng lệnh đã soạn */
-  function duyetXin(d, D, now) { if (d.goc) { const x = get(D.P, String((d.v || {}).id || '')); if (!x || sha(JSON.stringify(x)) !== d.goc) return err(LECH); } return admin(d.act, { id: d.id, v: d.v, all: d.all }, D, now); }
+  function duyetXin(d, D, now) { if (d.goc && gocCua(d, D) !== d.goc) return err(LECH); return admin(d.act, { id: d.id, v: d.v, all: d.all }, D, now); }
   const unHold = (g) => { g.ph = ''; g.n = ''; ['held', 'acc', 'want', 've'].forEach((k) => delete g[k]); };
 
   /* ---------- Trưởng nhóm ---------- */

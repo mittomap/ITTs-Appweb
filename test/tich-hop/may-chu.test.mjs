@@ -51,7 +51,7 @@ test('đơn hàng: tạo, gửi lại không nhân đôi, báo chuyển, nhận 
 });
 test('danh sách VIEC đủ mọi việc máy chủ nhận: thêm việc mới mà quên thử quyền thì bài này kêu', () => {
   const D = { don: 'mentor_ord_', 'tai-khoan': 'mentor_tk_', thi: 'mentor_thi_', bai: 'mentor_bai_', hoi: 'mentor_hoi_', kho: 'noi_dung_', 'noi-dung': 'noi_dung_', 'nhan-vien': 'mentor_nv_', mentor: 'mentor_' }, BO = /^(ping|openin|hold|leave|dev|time|cid)$/, sot = [];
-  for (const [f, dau] of Object.entries(D)) { const s = readFileSync(new URL(`../../next/lib/may-chu/${f}.ts`, import.meta.url), 'utf8'), L = new Set([...s.matchAll(/\bact === '(\w+)'/g)].map((m) => m[1])); for (const m of s.matchAll(/\/\^\(([\w|]+)\)\$\/\.test\(act\)/g)) m[1].split('|').forEach((x) => L.add(x)); assert.ok(L.size > 2, f); L.forEach((x) => { if (!BO.test(x) && !(dau + x in VIEC)) sot.push(dau + x); }); }
+  for (const [f, dau] of Object.entries(D)) { const s = readFileSync(new URL(`../../next/lib/may-chu/${f}.ts`, import.meta.url), 'utf8'), L = new Set([...s.matchAll(/\bact === '(\w+)'/g)].map((m) => m[1])); for (const m of s.matchAll(/\/\^\(([\w|]+)\)\$\/\.test\(act\)/g)) m[1].split('|').forEach((x) => L.add(x)); assert.ok(L.size > 2, f); L.forEach((x) => { if (!BO.test(x) && !/^mentor_/.test(x) /* cửa nhân viên so tên đầy đủ */ && !(dau + x in VIEC)) sot.push(dau + x); }); }
   assert.deepEqual(sot, []);
 });
 test('đơn hàng: người khác không hủy, không báo chuyển hộ được; chuyển thiếu, mở lại, hoàn quá số đã nhận', async () => {

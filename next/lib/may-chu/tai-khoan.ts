@@ -73,7 +73,7 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
   if (/^(reset|cap|ds|xem|khoa|mads|maghi)$/.test(act)) {
     if (!laQuanTri(p.key)) return SAI_KHOA;
     if (act === 'mads') return dsMa(); if (act === 'maghi') return ghiMa(p);
-    if (act === 'ds') return danhSach(p); if (act === 'xem') return phone ? xemHocVien(phone, p) : loi('bad'); if (act === 'khoa') return phone ? tamKhoa(phone, p) : loi('bad');
+    if (act === 'ds') return danhSach(p); if (act === 'xem') return phone ? xemHocVien(phone, p) : loi('bad'); if (act === 'khoa') return !phone ? loi('bad') : p.mo !== '1' && (await laNhanVien(phone)) ? loi('nv') : tamKhoa(phone, p); /* nhân viên thì khóa ở trang Nhân viên, có kiểm cấp trên */
     if (act === 'reset') {
       if (await laNhanVien(phone)) return loi('nv'); /* mật khẩu của nhân viên cấp ở trang Nhân viên */
       const tam = String(randomInt(100000, 1000000)), h = await bamMatKhau(bam('tk|' + sha('itts-tk|' + phone + '|' + tam))); /* app băm giống js/dong-bo.js (mark) */
@@ -107,7 +107,7 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
     if (o) {
       const m = await mo(c, o, p); if (m.e) return m.e;
       if (Number(p.rev) !== o.revision) return { ...(await ra(c, o, -1)), ok: false, error: 'old' };
-      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); const d = may(p.dev); if (o.device_codes.includes(d)) o.device_codes = [...o.device_codes.filter((x) => x !== d), d]; /* máy vừa lưu bài đứng cuối */ await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
+      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; const nv = await laNhanVien(phone); Object.assign(o, m.moi, { registered_name: nv ? o.registered_name /* tên nhân viên sửa ở trang Nhân viên */ : name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); const d = may(p.dev); if (o.device_codes.includes(d)) o.device_codes = [...o.device_codes.filter((x) => x !== d), d]; /* máy vừa lưu bài đứng cuối */ await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
     } else {
       /* Người lạ tạo tài khoản hàng loạt: cả hệ thống tối đa 600 tài khoản mới mỗi giờ */
       if ((await c.query("select count(*)::int n from accounts where created_at > now() - interval '1 hour'")).rows[0].n >= 600) return loi('busy');

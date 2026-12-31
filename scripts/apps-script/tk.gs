@@ -73,11 +73,17 @@ function tkTinh(what, nay, luu) {
   return m && Date.now() - luu < 184 * 864e5 /* ngày Mentor dùng trong 6 tháng */ || D.some(function (d) { return d.slice(6) + '-' + d.slice(3, 5) + '-' + d.slice(0, 2) >= nay; }) ? 'co' : 'het';
 }
 function tkBoDau(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
+/* Sale chỉ thấy học viên mình phụ trách; Leader tư vấn thấy cả nhóm và học viên chưa ai phụ trách ('-'). nvTv do nv.gs đặt */
+function tkDuoc(p) { var TV = {}, thay = String(p.nvTv || '').split(','); if (p.nvTv && typeof nvDs === 'function') nvDs().forEach(function (e) { TV[e.id] = e; }); return function (o) { return !p.nvTv || thay.indexOf(TV[o.tv] ? o.tv : '-') >= 0; }; }
+/* Hồ sơ đăng ký thi đi theo số điện thoại trong hồ sơ: số chưa có tài khoản thì chỉ Leader thấy */
+function tkLocSo(p) {
+  if (!p.nvTv) return function () { return true; }; var sh = tkSheet(), n = sh.getLastRow() - 1, T = {}, duoc = tkDuoc(p), ld = String(p.nvTv).split(',').indexOf('-') >= 0;
+  (n > 0 ? sh.getRange(2, TK_COL, n, 1).getValues() : []).forEach(function (r) { try { var o = JSON.parse(r[0]); T[o.phone] = o; } catch (x) { /* dòng hỏng: bỏ qua */ } });
+  return function (so) { var o = T[String(so || '').replace(/\D/g, '')]; return !o || o.nv ? ld : duoc(o); };
+}
 function tkDoc(p) {
   if (!tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('key'); }
-  var TV = {}, thay = String(p.nvTv || '').split(','); if (typeof nvDs === 'function') nvDs().forEach(function (e) { TV[e.id] = e; });
-  /* Sale chỉ thấy học viên mình phụ trách; Leader tư vấn thấy cả nhóm và học viên chưa ai phụ trách ('-'). nvTv do nv.gs đặt */
-  var duoc = function (o) { return !p.nvTv || thay.indexOf(TV[o.tv] ? o.tv : '-') >= 0; };
+  var TV = {}, duoc = tkDuoc(p); if (typeof nvDs === 'function') nvDs().forEach(function (e) { TV[e.id] = e; });
   if (String(p.action) === 'mentor_tk_xem') { if (p.nvTv) { var o0 = tkFind(tkPhone(p.phone)); if (!o0 || o0.nv || !duoc(o0)) return tkErr('quyen'); } return tkXem(tkPhone(p.phone)); }
   var sh = tkSheet(), n = sh.getLastRow() - 1, nay = mqDay(Date.now()), q = tkBoDau(p.q).trim(), so = q.replace(/\D/g, ''), tu = Math.max(0, parseInt(p.tu, 10) || 0), dem = { tat: 0, co: 0, het: 0, chua: 0, cu: 0, khoa: 0 };
   var L = (n > 0 ? sh.getRange(2, 1, n, TK_COL).getValues() : []).reduce(function (R, r) {
@@ -144,7 +150,7 @@ function tkRoute(p) {
   /* Tạm khóa, mở khóa đăng nhập. Dữ liệu học, gói đã mua giữ nguyên */
   if (act === 'khoa') {
     if (!tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('key'); }
-    o = phone && tkFind(phone); if (!o) return tkErr('none'); var kl = ordTkStr(p.ly, 160); if (p.mo !== '1' && !kl) return tkErr('bad');
+    if (!phone) return tkErr('bad'); o = tkFind(phone); if (!o) return tkErr('none'); if (p.mo !== '1' && typeof nvLa === 'function' && nvLa(phone)) return tkErr('nv'); /* nhân viên thì khóa ở trang Nhân viên, có kiểm cấp trên */ var kl = ordTkStr(p.ly, 160); if (p.mo !== '1' && !kl) return tkErr('bad');
     o.khoa = p.mo === '1' ? '' : { at: now, ly: kl, by: ordTkStr(p.by, 60) }; tkSave(o, o._data); SpreadsheetApp.flush(); return { ok: true, khoa: o.khoa || null };
   }
   if (!phone || !tkMark(p.pk)) return tkErr('bad');
@@ -156,7 +162,7 @@ function tkRoute(p) {
     if (o) { if ((e = tkOpen(o, p))) return e; if (+p.rev !== o.rev) { var q = tkOut(o, -1); q.ok = false; q.error = 'old'; return q; } }
     else { o = { phone: phone, h: mqHash('tk|' + tkMark(p.pk)), at: now, rev: 0, devs: tkDev(p.dev) ? [tkDev(p.dev)] : [], cap: tkCho(phone) }; moiTao = o.cap.length; }
     var nh = String(p.nhan || '').split(','); (o.cap || []).forEach(function (c) { if (!c.nhan && nh.indexOf(c.id) >= 0) c.nhan = now; }); /* mã app đã nhận */
-    o.name = String(p.name || o.name || '').replace(/[<>]/g, '').trim().slice(0, 80); o.what = String(p.what || '').replace(/[<>]/g, '').slice(0, 200); o.up = now; o.rev++; o.nv = 0;
+    if (!(typeof nvLa === 'function' && nvLa(phone))) /* tên nhân viên sửa ở trang Nhân viên */ o.name = String(p.name || o.name || '').replace(/[<>]/g, '').trim().slice(0, 80); o.what = String(p.what || '').replace(/[<>]/g, '').slice(0, 200); o.up = now; o.rev++; o.nv = 0;
     if (tkDev(p.dev) && o.devs && o.devs.indexOf(tkDev(p.dev)) >= 0) o.devs = o.devs.filter(function (x) { return x !== tkDev(p.dev); }).concat(tkDev(p.dev)); /* máy vừa lưu bài đứng cuối, máy lâu không dùng bị đẩy ra trước */
     tkSave(o, data); if (moiTao) tkCho(phone, []); SpreadsheetApp.flush(); return { ok: true, rev: o.rev, cap: tkCapRa(o) };
   }

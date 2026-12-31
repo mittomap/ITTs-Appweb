@@ -12,9 +12,9 @@ import { duyetTaiTro, soanTaiTro } from './tai-tro';
 
 const VAI = ['director', 'admin', 'sales', 'sponsorship', 'mentor', 'teacher', 'marketing'], CO_LD = /^(sales|sponsorship|mentor|marketing)$/, CO_MENTOR = /^(mentor|teacher)$/, HAN = 30 * 864e5;
 /* Chức danh nào gọi được việc gì ở máy chủ, ngoài Giám đốc, Admin (mọi việc). Dấu + là leader của nhóm. Cùng bảng với NV_VIEC ở nv.gs và NHOM ở src/admin/nhan-vien.js; mô tả từng chức danh: docs/luong/quan-tri.md */
-const SALE = 'tk_(ds|xem)|thi_(list|idno|set)', AFI = 'afi_\\w+', CHO = 'nv_(gui|cho|rut)', BAI = 'bai_(list|img|grade)', viec = (s: string) => new RegExp(`^mentor_(${s})$`);
+const SALE = 'tk_(ds|xem)|thi_(list|idno|set)', AFI = 'afi_\\w+', AFI_TV = 'afi_(?!nhatky)\\w+', CHO = 'nv_(gui|cho|rut)', BAI = 'bai_(list|img|grade)', viec = (s: string) => new RegExp(`^mentor_(${s})$`);
 const VIEC: Record<string, RegExp> = {
-  sales: viec(SALE), 'sales+': viec([SALE, AFI, CHO, 'nv_(sale|chia)'].join('|')), 'sponsorship+': viec(AFI + '|' + CHO), teacher: viec(BAI), marketing: viec('tk_mads'), 'marketing+': viec('tk_(mads|maghi)|' + CHO),
+  sales: viec(SALE), 'sales+': viec([SALE, AFI_TV, CHO, 'nv_(sale|chia)'].join('|')), 'sponsorship+': viec(AFI + '|' + CHO), teacher: viec(BAI), marketing: viec('tk_mads'), 'marketing+': viec('tk_(mads|maghi)|' + CHO),
   'mentor+': viec(BAI + '|admin|pause|next|callto|remove|finish|answer|host|live|turnnote|me|issue|issuedone|team|teamset|kick')
 };
 /* Giảm giá: leader nào soạn được khóa nội dung nào */
@@ -22,12 +22,14 @@ const GIAM: Record<string, string[]> = { 'sales+': ['CAMPS', 'EARLY', 'PROMOS'],
 const TOP = /^(director|admin)$/, chucCua = (e: any) => e.role + (e.is_leader ? '+' : '');
 /* Sale không thấy tiền; tài trợ không thấy tiền; Marketing không thấy ai đã dùng mã; giáo viên, Leader Mentor không thấy số điện thoại */
 const boGia = (L: any) => (Array.isArray(L) ? L.map(({ price: _p, paid: _d, ...x }: any) => x) : L);
-const SDT = /(?<![\dA-Za-z])(?:0\d{2}[ .]?\d{3}[ .]?\d{4}|0\d{3}[ .]\d{3}[ .]\d{3}|\+84[ .]?\d{9})(?![\dA-Za-z])/g;
-export const cheSo = (r: any) => JSON.parse(JSON.stringify(r).replace(SDT, (x) => '•••' + x.slice(-3)));
+/* Chỉ sửa trong chuỗi, không đụng số (mốc thời gian); người ta gõ số đủ kiểu: 0912.345.678, +84 912-345-678, (09) 12... */
+const SDT = /(?<![\dA-Za-z])(?:\+?84|0)(?:[ .\-()]*\d){9,10}(?![\dA-Za-z])/g, O_SDT = /^(phone|sdt|ph)$/, che3 = (x: string) => '•••' + x.replace(/\D/g, '').slice(-3);
+export const cheSo = (r: any, k = ''): any => (typeof r === 'string' ? (r && O_SDT.test(k) ? che3(r) : r.replace(SDT, che3)) : Array.isArray(r) ? r.map((x) => cheSo(x, k)) : r && typeof r === 'object' ? Object.fromEntries(Object.entries(r).map(([n, v]) => [n, cheSo(v, n)])) : r);
 export function cheBot(vt: string, act: string, r: any): TraLoi {
   if (/^marketing/.test(vt) && act === 'mentor_tk_mads' && r.ds) return { ...r, ds: r.ds.map((m: any) => ({ ...m, ai: [] })) };
   if (/^sales/.test(vt) && act === 'mentor_tk_xem' && r.ok) { const h = r.hoc; return { ...r, don: [], ...(h ? { hoc: { ...h, orders: [], account: h.account && { ...h.account, items: boGia(h.account.items) }, mentor: h.mentor && { ...h.mentor, buys: boGia(h.mentor.buys), ...(h.mentor.unl ? { unl: boGia([h.mentor.unl])[0] } : {}) } } } : {}) }; }
-  if (/^mentor_afi_/.test(act) && r.grants) return { ...r, grants: r.grants.map(({ amt: _a, rec: _r, recAt: _t, ord: _o, ...g }: any) => g) };
+  /* Leader tư vấn chỉ soạn chính sách: không thấy người nhận mã, số và mã vào của trưởng nhóm (ô để trống, trang quản trị vẫn chạy) */
+  if (/^mentor_afi_/.test(act) && r.grants) { const tv = /^sales/.test(vt); return { ...r, grants: r.grants.map(({ amt: _a, rec: _r, recAt: _t, ord: _o, ...g }: any) => (tv ? { ...g, n: '', ph: '', nt: '' } : g)), ...(tv ? { leads: r.leads.map((l: any) => ({ ...l, phone: '', tok: '', demo: '' })) } : {}) }; }
   if (/^mentor_afi_nhatky$/.test(act) && r.rows) return { ...r, rows: r.rows.filter((x: any) => x.viec !== 'nhan-tien') };
   if (/^(teacher|mentor\+)$/.test(vt) && act !== 'mentor_bai_img') return cheSo(r);
   return r;
@@ -54,8 +56,14 @@ export async function cuaNhanVien(p: P): Promise<TraLoi | ((r: TraLoi) => TraLoi
   if (e.mt && (p.cong === '1' || vt === 'mentor' || (vt === 'teacher' && !VIEC.teacher.test(act)))) { p.nvMt = e.mt; return ra; } /* cong = 1: đang ở Cổng Mentor, làm việc như một Mentor dù chức danh là gì */
   if (!TOP.test(vt) && !VIEC[vt]?.test(act)) return ra; /* khóa để nguyên: phần sau từ chối */
   if (/^mentor_afi_/.test(act) && !TOP.test(vt) && !/^mentor_afi_(ping|admin|nhatky)$/.test(act) && !(act === 'mentor_afi_exams' && p.dry === '1')) return ra(await soanAfi(p, act.slice(11), vt === 'sponsorship+'));
+  if (vt === 'mentor+' && act === 'mentor_teamset') await chiCa(p);
   if (/^sales/.test(vt)) p.nvTv = [e.id, ...(e.is_leader ? (await db.query('select id from employees where manager_id = $1', [e.id])).rows.map((x) => x.id).concat('-') : [])].join(',');
   p.key = process.env.MENTOR_KEY!; return ra;
+}
+/* Leader Mentor sửa lịch, phòng của người đang có; thêm, bỏ người và mã Cổng Mentor là việc của Admin */
+async function chiCa(p: P) {
+  delete p.codes; delete p.demo; let T: any; try { T = JSON.parse(p.team || ''); } catch { return; } if (!Array.isArray(T)) return;
+  p.team = JSON.stringify(((await mentor({ action: 'mentor_team', key: process.env.MENTOR_KEY! })).team || []).map((m: any) => T.find((x: any) => x && x.id === m.id) || m));
 }
 /* Leader đổi tài trợ: phần đụng chính sách ghi vào policy_requests, chính sách cũ vẫn chạy tới khi được duyệt */
 const soanAfi = (p: P, act: string, tt: boolean): Promise<TraLoi> => giaoDich('tai-tro', async (c) => { const { r, xin } = await soanTaiTro(c, act, p, tt); if (xin) await ghiXin(c, p.nvTk, 'sponsorship', xin.t, xin.d); return xin ? { ...r, cho: xin.t } : r; });
@@ -65,7 +73,8 @@ const ghiXin = (c: Db, id: string, loai: string, ten: string, data: any) => c.qu
 const CHU_MK = 'abcdefghjkmnpqrstuvwxyz23456789', taoMk = () => Array.from({ length: 10 }, () => CHU_MK[randomInt(CHU_MK.length)]).join('');
 const bamApp = (phone: string, mk: string) => bam('tk|' + sha(`itts-tk|${phone}|${mk}`)); /* app băm giống js/dong-bo.js (mark) */
 const so = (v: unknown) => { const s = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(s) ? s : ''; };
-export const laNhanVien = async (phone: string) => !!(await db.query(`select 1 from ${NV} e join accounts a on a.id = e.account_id where a.login_phone = $1`, [phone])).rows[0];
+/* Chỉ tính người đang làm: nghỉ rồi thì tài khoản lại là tài khoản học viên bình thường */
+export const laNhanVien = async (phone: string) => !!(await db.query(`select 1 from ${NV} e join accounts a on a.id = e.account_id where a.login_phone = $1 and e.is_active`, [phone])).rows[0];
 /* Tài khoản lưu bài lần đầu là thành học viên */
 export const thanhHocVien = (c: Db, id: string) => c.query("insert into students (account_id, source) select $1::uuid, case when exists (select 1 from accounts a join sponsor_codes g on g.recipient_phone = a.login_phone where a.id = $1 and g.activated_at is not null) then 'tai-tro' else '' end where not exists (select 1 from students where account_id = $1) on conflict (account_id) do nothing", [id]);
 
@@ -104,13 +113,17 @@ export async function nhanVien(p: P): Promise<TraLoi> {
   if (act === 'luu') return luu(p, lon, by); if (act === 'duyet') return duyet(p, by);
   if (act !== 'khoa' && act !== 'mk') return loi('action');
   if (!UUID.test(p.id || '')) return loi('none');
-  const e = (await db.query(COT + ' where e.id = $1', [p.id])).rows[0]; if (!e) return loi('none'); if (canLon(e.role, e.is_leader) && !lon) return loi('chu'); if (e.id === p.nvId) return loi('minh');
+  let mt = ''; const r = await giaoDich('nhan-vien', async (c): Promise<TraLoi> => {
+  const e = (await c.query(COT + ' where e.id = $1', [p.id])).rows[0]; if (!e) return loi('none'); if (canLon(e.role, e.is_leader) && !lon) return loi('chu'); if (e.id === p.nvId) return loi('minh');
   if (act === 'khoa') {
-    const on = p.mo === '1'; if (on && (await db.query(`select 1 from ${NV} e where e.account_id = $1 and e.id <> $2 and e.is_active`, [e.account_id, e.id])).rows[0]) return loi('trung'); await db.query(`update ${e.bang} set is_active = $2, updated_by = $3, updated_at = now() where id = $1`, [e.id, on, by]);
-    if (e.mt) await batMentor(e.mt, on); return { ok: true };
+    const on = p.mo === '1'; if (on && (await c.query(`select 1 from ${NV} e where e.account_id = $1 and e.id <> $2 and e.is_active`, [e.account_id, e.id])).rows[0]) return loi('trung'); await c.query(`update ${e.bang} set is_active = $2, updated_by = $3, updated_at = now() where id = $1`, [e.id, on, by]);
+    mt = e.mt || ''; return { ok: true };
   }
-  const mk = taoMk(); await db.query(`update ${e.bang} set invite_password_hash = $2, activated_at = null, updated_by = $3, updated_at = now() where id = $1`, [e.id, await bamMatKhau(bamApp(e.login_phone, mk)), by]);
+  if (!e.is_active) return loi('khoa'); /* mở khóa trước rồi mới cấp mật khẩu */
+  const mk = taoMk(); await c.query(`update ${e.bang} set invite_password_hash = $2, activated_at = null, updated_by = $3, updated_at = now() where id = $1`, [e.id, await bamMatKhau(bamApp(e.login_phone, mk)), by]);
   return { ok: true, ten: e.registered_name, sdt: e.login_phone, mk };
+  });
+  if (mt) await batMentor(mt, p.mo === '1'); return r;
 }
 
 /* Chỉ Giám đốc tạo, sửa, khóa Giám đốc, Admin, Leader */
@@ -156,6 +169,7 @@ const dsSale = async (p: P): Promise<TraLoi> => ({ ok: true, ds: (await saleChon
 async function chia(p: P): Promise<TraLoi> {
   const phone = so(p.phone); if (!phone || !(await thayHocVien(p, phone))) return loi('quyen');
   if (p.tv && !(await saleChon(p)).some((e) => e.id === p.tv)) return loi('tv');
+  if (!(await thayHocVien({ action: '', nvTv: '*' }, phone))) return loi('none'); /* số chỉ là nhân viên thì không phải học viên */
   const r = await db.query('insert into students (account_id, advisor_id) select id, $2 from accounts where login_phone = $1 on conflict (account_id) do update set advisor_id = excluded.advisor_id, updated_at = now()', [phone, p.tv || null]);
   return r.rowCount ? { ok: true } : loi('none');
 }

@@ -9,7 +9,7 @@ var NV_VAI = { director: 'Giám đốc', admin: 'Admin', sales: 'Sale', sponsors
 function nvViec(s) { return new RegExp('^mentor_(' + s + ')$'); }
 var NV_SALE = 'tk_(ds|xem)|thi_(list|idno|set)', NV_CHO = 'nv_(gui|cho|rut)', NV_BAI = 'bai_(list|img|grade)';
 var NV_VIEC = {
-  sales: nvViec(NV_SALE), 'sales+': nvViec(NV_SALE + '|afi_\\w+|' + NV_CHO + '|nv_(sale|chia)'), 'sponsorship+': nvViec('afi_\\w+|' + NV_CHO), teacher: nvViec(NV_BAI), marketing: nvViec('tk_mads'), 'marketing+': nvViec('tk_(mads|maghi)|' + NV_CHO),
+  sales: nvViec(NV_SALE), 'sales+': nvViec(NV_SALE + '|afi_(?!nhatky)\\w+|' + NV_CHO + '|nv_(sale|chia)'), 'sponsorship+': nvViec('afi_\\w+|' + NV_CHO), teacher: nvViec(NV_BAI), marketing: nvViec('tk_mads'), 'marketing+': nvViec('tk_(mads|maghi)|' + NV_CHO),
   'mentor+': nvViec(NV_BAI + '|admin|pause|next|callto|remove|finish|answer|host|live|turnnote|me|issue|issuedone|team|teamset|kick')
 };
 /* Giảm giá: leader nào soạn được khóa nội dung nào */
@@ -25,7 +25,8 @@ function nvLuu(e, ten) {
   var sh = mqTab(NV_TAB, NV_HEAD), row = [nvMa(e), 'ĐT ' + e.phone, mqTxt(ten), (e.ld ? 'Leader ' : '') + NV_VAI[e.vt], e.on ? 'Có' : 'Đã khóa', mqTime(e.up), JSON.stringify(e)], f = sh.getRange('A:A').createTextFinder(row[0]).matchEntireCell(true).findNext();
   if (f) sh.getRange(f.getRow(), 1, 1, row.length).setValues([row]); else sh.appendRow(row);
 }
-function nvLa(phone) { return nvDs().some(function (e) { return e.phone === phone; }); }
+/* Chỉ tính người đang làm: nghỉ rồi thì tài khoản lại là tài khoản học viên bình thường */
+function nvLa(phone) { return nvDs().some(function (e) { return e.phone === phone && e.on; }); }
 function nvKy(id, han, h) { return mqHash('nv1|' + id + '|' + han + '|' + h + '|' + mqProp('MENTOR_KEY')); }
 function nvPhien(key) {
   var K = String(key).split('.'); if (K.length !== 4 || !(parseInt(K[2], 36) > Date.now()) || mqProp('MENTOR_KEY').length < 8) return null;
@@ -41,22 +42,36 @@ function nvCua(p) {
   if (e.mt && (p.cong === '1' || vt === 'mentor' || (vt === 'teacher' && !NV_VIEC.teacher.test(act)))) { p.nvMt = e.mt; return ra; } /* cong = 1: đang ở Cổng Mentor, làm việc như một Mentor dù chức danh là gì */
   if (!nvTop(vt) && !(NV_VIEC[vt] && NV_VIEC[vt].test(act))) return ra; /* khóa để nguyên: phần sau từ chối */
   if (/^mentor_afi_/.test(act) && !nvTop(vt) && !/^mentor_afi_(ping|admin|nhatky)$/.test(act) && !(act === 'mentor_afi_exams' && p.dry === '1')) { p.nvTT = 1; return ra; } /* mentorRe lấy khóa ghi rồi gọi nvAfi */
+  if (vt === 'mentor+' && act === 'mentor_teamset') nvChiCa(p);
   if (/^sales/.test(vt)) p.nvTv = [e.id].concat(e.ld ? nvDs().filter(function (x) { return x.ql === e.id; }).map(function (x) { return x.id; }).concat('-') : []).join(',');
   p.key = mqProp('MENTOR_KEY'); return ra;
+}
+/* Leader Mentor sửa lịch, phòng của người đang có; thêm, bỏ người và mã Cổng Mentor là việc của Admin */
+function nvChiCa(p) {
+  delete p.codes; delete p.demo; var T; try { T = JSON.parse(p.team || ''); } catch (e) { return; } if (!Array.isArray(T)) return;
+  p.team = JSON.stringify(mqTeam().map(function (m) { var x = T.filter(function (y) { return y && y.id === m.id; })[0]; if (x) return x; x = Object.assign({}, m); delete x.h; return x; }));
 }
 /* Leader đổi tài trợ: phần đụng chính sách ghi vào tab Cho duyet, chính sách cũ vẫn chạy tới khi được duyệt */
 function nvAfi(p) {
   var S = afiSoan(afiViec(p), p, p.nvVt === 'sponsorship+'); if (S.xin) { if (!nvXinMoi(p.nvTk, 'sponsorship', S.xin.t, S.xin.d)) return tkErr('big'); S.r.cho = S.xin.t; } SpreadsheetApp.flush(); return S.r;
 }
 /* Sale không thấy tiền; tài trợ không thấy tiền; Marketing không thấy ai đã dùng mã; giáo viên, Leader Mentor không thấy số điện thoại */
-var NV_SDT = /(?<![\dA-Za-z])(?:0\d{2}[ .]?\d{3}[ .]?\d{4}|0\d{3}[ .]\d{3}[ .]\d{3}|\+84[ .]?\d{9})(?![\dA-Za-z])/g;
+/* Chỉ sửa trong chuỗi, không đụng số (mốc thời gian); người ta gõ số đủ kiểu: 0912.345.678, +84 912-345-678, (09) 12... */
+var NV_SDT = /(?<![\dA-Za-z])(?:\+?84|0)(?:[ .\-()]*\d){9,10}(?![\dA-Za-z])/g;
+function nvChe3(x) { return '•••' + x.replace(/\D/g, '').slice(-3); }
+function nvCheSo(r, k) {
+  if (typeof r === 'string') return r && /^(phone|sdt|ph)$/.test(k || '') ? nvChe3(r) : r.replace(NV_SDT, function (x) { return nvChe3(x); });
+  if (Array.isArray(r)) return r.map(function (x) { return nvCheSo(x, k); }); if (!r || typeof r !== 'object') return r;
+  var o = {}; Object.keys(r).forEach(function (n) { o[n] = nvCheSo(r[n], n); }); return o;
+}
 function nvBoGia(L) { return Array.isArray(L) ? L.map(function (x) { var y = Object.assign({}, x); delete y.price; delete y.paid; return y; }) : L; }
 function nvChe(vt, act, r) {
   if (/^marketing/.test(vt) && act === 'mentor_tk_mads' && r.ds) r.ds.forEach(function (m) { m.ai = []; });
   if (/^sales/.test(vt) && act === 'mentor_tk_xem' && r.ok) { r.don = []; var h = r.hoc; if (h) { h.orders = []; if (h.account) h.account.items = nvBoGia(h.account.items); if (h.mentor) { h.mentor.buys = nvBoGia(h.mentor.buys); if (h.mentor.unl) h.mentor.unl = nvBoGia([h.mentor.unl])[0]; } } }
-  if (/^mentor_afi_/.test(act) && r.grants) r.grants.forEach(function (g) { delete g.amt; delete g.rec; delete g.recAt; delete g.ord; });
+  if (/^mentor_afi_/.test(act) && r.grants) r.grants.forEach(function (g) { delete g.amt; delete g.rec; delete g.recAt; delete g.ord; if (/^sales/.test(vt)) g.n = g.ph = g.nt = ''; });
+  if (/^mentor_afi_/.test(act) && r.grants && /^sales/.test(vt)) r.leads.forEach(function (l) { l.phone = l.tok = l.demo = ''; }); /* Leader tư vấn chỉ soạn chính sách: không thấy người nhận mã, số và mã vào của trưởng nhóm */
   if (act === 'mentor_afi_nhatky' && r.rows) r.rows = r.rows.filter(function (x) { return x.viec !== 'nhan-tien'; });
-  if (/^(teacher|mentor\+)$/.test(vt) && act !== 'mentor_bai_img') r = JSON.parse(JSON.stringify(r).replace(NV_SDT, function (x) { return '•••' + x.slice(-3); }));
+  if (/^(teacher|mentor\+)$/.test(vt) && act !== 'mentor_bai_img') r = nvCheSo(r);
   return r;
 }
 
@@ -116,7 +131,7 @@ function nvDuyet(p, by) {
   r.st = ok ? 'approved' : 'rejected'; r.duyet = by || 'Quản trị'; r.ly = ly; r.luc = Date.now(); nvXinLuu(r); SpreadsheetApp.flush(); return ok && r.loai === 'discount' ? { ok: true, xb: 0 } : { ok: true };
 }
 function nvVao(p) {
-  var phone = tkPhone(p.phone), now = Date.now(), C = CacheService.getScriptCache(), k = 'nv_sai_' + phone, n = +(C.get(k) || 0), sai = function () { C.put(k, String(n + 1), 3600); return tkErr('pass'); };
+  var phone = tkPhone(p.phone), now = Date.now(), C = CacheService.getScriptCache(), k = 'nv_sai_' + phone, n = +(C.get(k) || 0), sai = function () { C.put(k, String(n + 1), 900); return tkErr('pass'); };
   if (!phone || !tkMark(p.pk) || mqProp('MENTOR_KEY').length < 8) return tkErr('pass'); if (n >= 10) return tkErr('busy');
   var e = nvDs().filter(function (x) { return x.phone === phone; }).sort(function (a, b) { return b.on - a.on || b.at - a.at; })[0], o = e && tkFind(phone); if (!o) return sai();
   var moi = !e.act || !!e.inv, h = mqHash('tk|' + tkMark(p.pk)); if (h !== (moi ? e.inv : o.h)) return sai(); if (!e.on || o.khoa) return tkErr('khoa');
@@ -132,10 +147,11 @@ function nvRoute(p) {
   if (act === 'gui') { var g = nvGui(p); SpreadsheetApp.flush(); return g; } if (act === 'duyet') return nvDuyet(p, by);
   if (act === 'rut') { var x0 = nvXin().filter(function (r) { return r.id === String(p.id || '') && r.ai === p.nvTk && r.st === 'pending'; })[0]; if (!x0) return tkErr('xong'); x0.st = 'withdrawn'; x0.luc = now; nvXinLuu(x0); return { ok: true }; }
   if (act === 'chia') { var hv = tkPhone(p.phone), q = hv && tkFind(hv), S0 = nvSale(p); if (!hv || (p.nvTv && (!q || q.nv || String(p.nvTv).split(',').indexOf(q.tv && nvTim(q.tv) ? q.tv : '-') < 0))) return tkErr('quyen');
-    if (p.tv && !S0.some(function (x) { return x.id === p.tv; })) return tkErr('tv'); if (!q) return tkErr('none'); q.tv = String(p.tv || ''); tkSave(q, q._data); SpreadsheetApp.flush(); return { ok: true }; }
+    if (p.tv && !S0.some(function (x) { return x.id === p.tv; })) return tkErr('tv'); if (!q || q.nv) return tkErr('none'); /* số chỉ là nhân viên thì không phải học viên */ q.tv = String(p.tv || ''); tkSave(q, q._data); SpreadsheetApp.flush(); return { ok: true }; }
   if (act === 'khoa' || act === 'mk') {
     e = nvTim(p.id); if (!e) return tkErr('none'); if (nvCanLon(e.vt, e.ld) && !lon) return tkErr('chu'); if (e.id === p.nvId) return tkErr('minh'); o = tkFind(e.phone); e.up = now; e.upBy = by;
     if (act === 'khoa') { if (p.mo === '1' && nvDs().some(function (x) { return x.phone === e.phone && x.id !== e.id && x.on; })) return tkErr('trung'); e.on = p.mo === '1' ? 1 : 0; nvLuu(e, o.name); if (e.mt) nvMentor(e.mt, !!e.on); SpreadsheetApp.flush(); return { ok: true }; }
+    if (!e.on) return tkErr('khoa'); /* mở khóa trước rồi mới cấp mật khẩu */
     mk = nvMk(); e.inv = nvBam(e.phone, mk); e.act = 0; nvLuu(e, o.name); CacheService.getScriptCache().remove('nv_sai_' + e.phone); SpreadsheetApp.flush(); return { ok: true, ten: o.name, sdt: e.phone, mk: mk };
   }
   if (act !== 'luu') return tkErr('action');
