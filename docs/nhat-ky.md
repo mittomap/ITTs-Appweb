@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 31/12/2026
 
 - [app] **Cỡ chữ và phông đi theo tài khoản** (Team academic yêu cầu), bỏ dòng "Chỉ đổi trên máy này"; đăng nhập máy nào cũng thấy lựa chọn cũ. Không thêm bảng, cột. Vá kèm: bố cục khi phông chưa tải tới (biểu đồ kỹ năng, thẻ khóa, ô trình độ TOEIC), bảng Thêm câu trong trình soạn tự đóng khi trang vừa cuộn. docs/02 mục cuối, docs/10 mục 85, 86.
+- [app] **Sang câu, rời bài thì tiếng cũ dừng hẳn** (Team academic báo lỗi): giọng đọc đáp án tải chậm vẫn kêu sang câu sau; Luyện nhanh, Nhìn tranh, Câu mẫu, Sổ tay từ không tắt tiếng khi sang câu. Câu xếp nhóm thôi đọc lặp tên nhóm. Câu viết "2 từ vào mỗi cột" cần 6 từ, "Viết 10 số" cần 10. docs/10 mục 89.
 - [app] **Menu trái có một thang giãn cách** (Team academic: menu chật): app, trang quản trị, Cổng Mentor dùng chung; laptop thấp chỉ mở một nhánh. docs/10 mục 88, bài kiểm `scripts/gian-cach-menu-test.js`.
 - [app] **Nút trên thanh đầu trang đều nhau** (Team academic yêu cầu): cùng cao, bo góc, cỡ chữ, cỡ hình, khoảng cách ở app, màn làm bài, trang quản trị, Cổng Mentor; bài kiểm `nut-dau-trang-test.js`. docs/10 mục 87.
 - [app][web] **Nguyên tắc và bài kiểm cho thanh đầu trang** (anh yêu cầu): số mục, khoảng thở, trang khóa tách khỏi phần trong trang. Web, app chưa đổi giao diện, anh tạm ngưng để cân nhắc. docs/10 mục 87.

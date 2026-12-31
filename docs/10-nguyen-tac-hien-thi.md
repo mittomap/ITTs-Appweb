@@ -1008,3 +1008,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Menu chỉ còn biểu tượng (dưới 1024px): ô bấm luôn 48px, không theo nấc.
 - Thêm menu dọc mới thì đọc năm biến này, không ghi số riêng. Quản trị web chép `admin.css` nên theo cùng thang laptop vừa (40, 34).
 - Kiểm: `scripts/gian-cach-menu-test.js`.
+
+## 89. Rời câu là im (31/12/2026, Team academic: "đã chuyển qua bài tiếp theo nhưng audio cũ vẫn chạy")
+
+- Sang câu, sang phần, Thoát, Back, đổi menu: tiếng của câu cũ dừng ngay. Mỗi lúc chỉ có một tiếng: bấm nghe cái mới thì cái cũ dừng.
+- Mọi tiếng đi qua `A.tts` (`src/js/util.js`). Màn có nút sang câu mà địa chỉ trang không đổi thì gọi `A.tts.stop()` trong hàm sang câu; phát bằng `new Audio` thì bọc `A.tts.giu(...)`.
+- Giọng trình duyệt tải qua mạng có thể bỏ qua lệnh dừng khi chưa kịp kêu, nên `A.tts` canh lúc câu đã dừng cất tiếng để dừng lần nữa. Không gọi thẳng `speechSynthesis` ở màn mới.
+- Ngoại lệ: các câu chung một đoạn nghe (màn học, Luyện tập, Thi thử) chuyển câu trong đoạn thì đoạn nghe chạy tiếp, không mất lượt.
+- Đáp án lặp lại (xếp từ vào nhóm) thì chấm xong không đọc: "food, food, food..." không giúp gì.
+- Kiểm: `scripts/dung-tieng-test.js`.
