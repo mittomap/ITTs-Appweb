@@ -506,7 +506,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 - Không dùng câu đố, câu hỏi làm thử làm màn đầu: khách chưa thấy được lợi ích gì cho mình.
 - Bé đồng hành là nhân vật chính, nói lộ trình bằng giọng của mình. Đổi bé thì cả màn đổi màu và giọng.
 - Một nút chính (Học thử Bài 1 chặng đầu). Nút xóa, làm lại ("Làm lại từ đầu") không đặt ở màn đầu. Khách quay lại có nút Xem tiếp lộ trình.
-- Không đặt lối sang Học thử ở trang chủ khách, trang chặng, kết quả tư vấn (mục 87).
+- Không đặt lối sang Học thử ở trang chủ khách, trang chặng, kết quả tư vấn (mục 88).
 - **Chọn trước, kết quả sau** (anh 22/12/2026: "chọn thường ở trên, tổng kết thường ở dưới, nhưng vừa vô lại thấy 7 Tuần???"): mọi chỗ tính cho riêng người dùng (màn đầu khách, Tư vấn, Chọn lộ trình của web) xếp lựa chọn ở trên, kết quả ở dưới, nút sau cùng. Người mới vào chưa chọn thì KHÔNG hiện số tuần, học phí, mức gợi ý như thể của họ; chỉ hiện một dòng chờ ("Chọn xong là thấy..."). Câu sau hiện khi câu trước đã chọn. Giá trị app tự đặt (vd giờ học mỗi ngày) phải đổi được ngay tại chỗ và ghi rõ là mức gợi ý.
 - **Lựa chọn quyết định nội dung không nằm ở góc** (anh 22/12/2026: "cẩn thận để ở góc người ta ko thấy"): lựa chọn đổi cả nội dung bên dưới (kỳ thi, khóa) đặt trong luồng đọc chính, bên trái, ngay trên phần nó quyết định, có nhãn ("Bạn thi gì?"); không đặt ở góc phải đầu trang hay đầu khối. Lối phụ cùng ý ("Chưa biết cần mấy tháng?") đặt sát chỗ chọn, một chỗ, không lặp ở cột bên.
 - Điện thoại: chọn xong câu cuối thì đưa kết quả vào tầm mắt (cuộn tới), câu ở trên không xê dịch.
@@ -539,7 +539,7 @@ Dựng 3 hướng chạy thật (sân khấu sản phẩm, bé dẫn chuyện, b
 - **Cảnh app thật** (`stageOf(cảnh)` trong `guest.js`): cảnh cận dọc quay từ app thật bằng `node scripts/clip-khach.js` (Playwright 360×640, ra `assets/gioi-thieu/vd/<cảnh>.mp4` + `.webp` ảnh chờ, mỗi cảnh một khoảnh khắc: `be-cau` chọn sai bé giải thích, `video-hoi` video dừng hỏi, `so-cau-sai` làm lại câu sai, `lo-trinh` lộ trình tới ngày thi, `thi-thu-diem` điểm thi thử). Chữ trong khung phải đọc được ở cỡ thật; không thu nhỏ cả màn app vào khung. Mỗi trang một cảnh hợp việc của trang, màn mở đầu và Học phí không chung cảnh (mở đầu: cảnh đặc trưng nhất, không phải danh sách trắc nghiệm). Bé đứng cạnh khung và nói theo cảnh (`SAY` trong `guest.js`, chữ `gxSay_*`), bấm bé trên sân khấu là mở trợ lý; bé nổi ẩn khi sân khấu trong tầm mắt (`html.gx-stg-in`) trừ lúc bé đang nói. Clip chỉ chạy khi trong tầm mắt, tắt tiếng, lặp; giảm chuyển động, tiết kiệm dữ liệu, mạng 2G thì chỉ ảnh chờ. Đổi màn app có trong cảnh thì chạy lại `node scripts/clip-khach.js [tên cảnh]`. Không dùng hình vẽ minh họa thay cảnh app.
 - **Bé:** đứng DƯỚI khung máy, không đè lên clip; nói một câu theo bước khách đang ở (chưa chọn: mời chọn; xong: nói lộ trình). Đổi bé thì màu nhấn cả trang đổi. Chọn bé là một hàng chip nhỏ, không to hơn câu hỏi chính.
 - **Chuyển động:** thẻ kết quả trồi lên 0,45 giây, bé nhún nhẹ, thẻ nổi lên khi rê chuột; tất cả tắt khi `prefers-reduced-motion`.
-- **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (ô Sổ câu sai chỉ để xem, không phải link). Dải "Xem app của một bạn đang học" chỉ còn ở trang Học thử (mục 87). Không thẻ làm thử một câu.
+- **Phần dưới đầu trang:** "Mở app ra là thấy gì" 3 ô clip (ô Sổ câu sai chỉ để xem, không phải link). Dải "Xem app của một bạn đang học" chỉ còn ở trang Học thử (mục 88). Không thẻ làm thử một câu.
 
 ## 50. Chọn trước, kết quả sau; mở đầu trang học viên (22/12/2026, anh: "chọn thường ở trên, tổng kết thường ở dưới", "để ở góc người ta không thấy")
 
@@ -834,11 +834,11 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 ## 72. Ô đang chọn: nền đỏ, chữ trắng, không nền đen (30/12/2026, anh: "các nút active là màu đỏ chữ trắng")
 
 - Hàng nút chọn (`.seg`: số phút ở Lộ trình, Màu nhấn ở Hồ sơ, mức hiểu bài ở Cổng Mentor), hàng phần đề (`.mk-tabs`), các bước dùng thử (`.try-c`): ô đang chọn nền `var(--ac)`, chữ trắng. `--ac` theo màu bé (Bé Dâu là đỏ, Bé Cam là cam, Bé Đào là hồng đậm), đã tính sẵn để chữ trắng đọc rõ. Không dùng `var(--ink)` cho ô đang chọn.
-- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor, Giáo viên 1-1 (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
-- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81).
+- **Từ tối 30/12/2026 áp dụng thêm cho thanh chọn viên `.sh-seg`** (Theo ngày, Theo tháng, Theo buổi; tab ba kỳ thi), ô chọn ở Tư vấn (`.gl-opts`, `.gx-opts`; web: `.pl-lv`), các mục quan tâm ở Mentor (`.k1-g`): anh nhắc lại "hiển thị nút mặc định là màu đỏ". Chữ nhỏ, biểu tượng bên trong ô phải trắng theo. Nền nhạt chữ đỏ chỉ còn ở menu (menu trái, thanh đầu trang khách, thanh dưới điện thoại), `.filters`, và thẻ dài nhiều chữ có nút tròn (tốc độ học).
+- **Ngoại lệ:** ô chọn ở form tư vấn chia ba màu theo nhóm câu (mục 77); ngày trong tuần mỗi ngày một màu sáng (mục 81); các mục "Bạn quan tâm phần nào?" ở **trang Giáo viên 1-1** của khách nền hồng nhạt, tên mục chữ đỏ đậm, ô biểu tượng đỏ (31/12/2026, anh: "ở trang giáo viên 1-1 các thẻ active màu hồng"): tám mục chọn cùng lúc mà tô đỏ hết thì lấn nút Liên hệ. Trang Học cùng Mentor và cửa sổ Mua thêm vẫn đỏ.
 - **Nút Liên hệ tư vấn viên ở thẻ giá đỏ sẵn**, không nhạt rồi rê chuột mới đỏ: điện thoại không có rê chuột.
 - **Thanh kéo**: phần đã kéo màu hồng (pha từ `--ac`, theo màu bé), quầng quanh núm hồng nhạt; không dùng đen. App `.gl-range`, web `.pl-range`.
-- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô đỏ nào thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
+- **Chọn được nhiều mục thì mục nào cũng tắt bật được**, ô nào đang chọn thì tin gửi đi ghi mục đó. Phần giải thích chỉ mở mục bấm sau cùng, chừa sẵn chỗ bằng mục dài nhất (máy tính) để bấm mục nào trang cũng đứng yên; điện thoại không tự cuộn. Rê chuột lên ô đang chọn không đổi màu, vì vừa bấm xong chuột còn nằm đó, hai ô cùng chọn sẽ khác màu nhau.
 - Trang Lộ trình đến ngày thi và thẻ của trang này ở Trang chủ không kèm hình bé, như mọi khối đầu trang gọn (mục 7). Chỉ giữ ở màn khóa (chưa có gói) và lời của Nhà tiên tri, chỗ bé nói.
 
 ## 73. Đã đăng nhập thì bé không đứng sẵn ở góc (30/12/2026, anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi nào cần nhắn thì mới hiện lên")
@@ -889,7 +889,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đỏ để dành cho nút chính (Liên hệ tư vấn viên, Xem gói gợi ý). Hàng tab Gợi ý, Tốc độ, Chi tiết là chỗ xem, không phải câu trả lời: ô đang mở nền xám nhạt, chữ đậm.
 - Cùng một câu thì cùng màu ở mọi nơi: form trong tài khoản, từng câu của khách, thẻ Tính toán lộ trình ở màn mở đầu, hàng tóm tắt trên điện thoại, và form tư vấn trên web.
 - Ba màu sửa ở admin › Cỡ hiển thị (`DISPLAY.tvMau`). CSS: biến `--tvM`, `--tvD`, `--tvG`, câu nào nhận màu nào gom một chỗ ở cuối `app.css` (`--oc`).
-- Mentor, Giáo viên 1-1 và các hàng chọn khác giữ ô đỏ theo mục 72.
+- Mentor và các hàng chọn khác giữ ô đỏ theo mục 72; mục quan tâm ở trang Giáo viên 1-1 nền hồng (ngoại lệ ghi ở mục 72).
 - Kiểm: `scripts/mau-menu-test.js` (đủ ba màu, không màu nào là đỏ của nút, chữ trắng đọc rõ).
 
 ## 78. Thẻ lộ trình cạnh câu hỏi tư vấn (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại màu sắc của lộ trình ở trang tư vấn lộ trình")
@@ -974,7 +974,18 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
 
-## 87. Học thử nằm ở menu, không chen vào luồng tư vấn, luồng mua (31/12/2026, Team academic: "đưa học thử lên menu, để học viên ko bị cắt luồng tư vấn, luồng mua")
+
+## 87. Thanh đầu trang không ngợp: ít mục, có khoảng thở, trang tách khỏi phần trong trang (31/12/2026, anh: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm")
+
+- **Ý ban đầu của web, giữ khi thiết kế lại:** bấm tên khóa (Luyện thi VSTEP, Luyện thi APTIS) là vào trang riêng của khóa đó; Tư vấn lộ trình, Học phí, Học cùng Mentor, Giáo viên 1-1, Hỏi đáp là các phần trang khóa nào cũng có, bấm thì nhảy tới phần đó của trang đang xem. Hai loại phải nhìn ra là hai loại, không xếp ngang hàng một dãy.
+- **Con số**, giữ một chỗ ở `LUAT` trong `scripts/thanh-dau-do.js`: một hàng nhiều nhất 6 mục chữ (menu con tính là một), 8 thứ kể cả nút; chữ hai mục cách nhau ít nhất 24px (màn hẹp hơn 1280px thì 12px); logo cách mục đầu ít nhất 28px; một nút nền màu nhấn; không tràn.
+- **Đếm cả nút chỉ người quản trị thấy** (bánh răng). Thanh cũ của web vừa khít với khách, thêm bánh răng là tràn.
+- Muốn thêm mục thì bỏ hoặc gom một mục khác trước. Không thu cỡ chữ, không bóp khoảng cách để nhét thêm.
+- Mục anh đã chốt (Học cùng Mentor, Giáo viên 1-1, nút Zalo xanh có logo) không tự bỏ, tự giấu: dựng thử rồi hỏi.
+- Thanh khách của app chưa đạt: 5 mục cộng 5 nút, đang chờ anh quyết. Bài kiểm giữ mức hiện tại ở `CHO`, chỉ được tốt hơn; sửa xong thì xóa `CHO`.
+- Kiểm: `scripts/thanh-dau-test.js` (app), `scripts/kiem-tra-thanh-dau.js` (web), chung thước `scripts/thanh-dau-do.js`.
+
+## 88. Học thử nằm ở menu, không chen vào luồng tư vấn, luồng mua (31/12/2026, Team academic: "đưa học thử lên menu, để học viên ko bị cắt luồng tư vấn, luồng mua")
 
 - Anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ". Đã bỏ, đừng thêm lại. App: dải Xem app của một bạn đang học ở trang chủ khách, nút Học thử Bài 1 đầu mỗi chặng, nút học thử cạnh Chọn lộ trình, thẻ học lại Bài 1 của người hết hạn. Web: nút dưới video, nút ở popup chi tiết chặng, link ở khối Đăng ký, nút dưới video của landing.
 - Vẫn giữ: mục Học thử ở menu và chân trang, trang Học thử, khối Học thử miễn phí của người có tài khoản chưa mua, nút Bắt đầu ở dòng Bài 1 trong danh sách bài, câu làm thử ngay trên web.
