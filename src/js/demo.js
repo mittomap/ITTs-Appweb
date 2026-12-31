@@ -225,7 +225,8 @@
     try { seedShop(S0); } catch (e) { console.warn('Dữ liệu mẫu: đơn mua', e); }
     if (V) try { seedNote(S0); } catch (e) { console.warn('Dữ liệu mẫu: sổ tay', e); }
     if (O.includes('VSTEP')) try { seedShared(S0); } catch (e) { console.warn('Dữ liệu mẫu: hồ sơ thi, phản ánh', e); }
-    if (!S0.profile.examDate) S0.profile.examDate = key(45); /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược */
+    if (!S0.profile.examDate) S0.profile.examDate = key(45);
+    delete S0.profile.examOf; S0.profile.examDates = {}; O.filter((e) => e !== A.targetField().exam).forEach((e, i) => { S0.profile.examDates[e] = key(60 + i * 15); }); /* mỗi kỳ thi một ngày */ /* chỉ APTIS, TOEIC: vẫn có ngày thi để thấy Việc hôm nay, đếm ngược */
     S0.activity = {}; days.concat(0).forEach((n) => { S0.activity[key(n)] = 1; }); /* các ngày đã học */
     S0.streakShield = A.rule('streakShields'); S0.shieldAt = key(0); /* chuỗi dựng sẵn không tự sinh thêm lượt */
     moc();

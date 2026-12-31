@@ -185,7 +185,8 @@ export type HoSo = {
   phone?: string;
   email?: string;
   examDate?: string;
-  examDates?: Record<string, string>; /* ngày thi cất lại của kỳ thi đang không theo */
+  examOf?: string; /* examDate là ngày thi của kỳ nào */
+  examDates?: Record<string, string>; /* ngày thi của các kỳ thi khác */
   bdTheme?: string;
   target?: string;
   examRes?: { d?: string; r: 'ok' | 'no' };
@@ -277,7 +278,8 @@ export type DuLieu = {
 };
 /* Lộ trình đến ngày thi: phần tính ở src/js/views/plan.js (A.loTrinh) */
 export type Viec = { key: string; kind: string; ic: string; title: string; mins: number; href: string; note?: string; manual?: boolean };
-export type NhapLoTrinh = { mins?: number; wd?: number[]; examDate?: string; goi?: 1; [target: `target:${string}`]: string };
+export type NhapLoTrinh = { mins?: number; wd?: number[]; goi?: 1; [ngay: `examDate:${string}`]: string; [target: `target:${string}`]: string };
+export type DongKy = { ex: string; dang: boolean; ngay: string; goal: string; opts: string[] };
 export type NgayHoc = { d: Date; rest: boolean; phut: number; L: Viec[] };
 /* ma: mã chặng, hoặc de (luyện đề), thi (thi thử), on (ôn tập). tu: số thứ tự của ngày đầu khúc */
 export type KhucLoTrinh = { ma: string; chang: string; tu: number; xong: boolean; ngay: NgayHoc[] };
@@ -728,6 +730,7 @@ export interface AppCu {
     ok: boolean;
     play(t: string, xong?: (() => void) | null, cach?: unknown): boolean;
     stop(): void;
+    giu<T extends HTMLMediaElement>(el: T): T; /* tiếng phát ngoài: stop() tắt được */
     speedBtn(cls?: string): string;
     seekHTML(file: string): string;
     failed?: boolean;
@@ -1362,7 +1365,10 @@ export interface AppCu {
   wrongTabs(cur: string, khoa?: string): string;
   /* Hồ sơ */
   targetField(ky?: string): { set: boolean; exam: string; val: string };
-  targetInputs(id: string, attr: string, nhan: string, nhap?: NhapLoTrinh): string;
+  examRows(): DongKy[];
+  examDateOf(ky: string): string;
+  setExamDate(ky: string, ngay: string): void;
+  examDateDoi(): void;
   setProfile(f: string, v: string): void;
   hien(k: string): boolean;
   titles?: {

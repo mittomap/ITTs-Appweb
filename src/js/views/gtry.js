@@ -98,6 +98,7 @@
     const k = b.dataset.gt, bx = b.closest('.gt-box'), id = bx && bx.dataset.gtm;
     if (k === 'say') { if (A.tts) A.tts.play(b.dataset.say); if (id === 'dict' || id === 'shadow') mark(id + '-l'); return; }
     if (k === 'flip' || k === 'vnext') {
+      if (k === 'vnext') A.tts.stop();
       const f = bx.querySelector('.gt-flip'), L = D.vocab();
       if (k === 'flip') { const v = f.querySelector('.gt-vi'); v.hidden = !v.hidden; b.textContent = v.hidden ? T('gtFlip', 'Xem nghĩa') : T('gtHide', 'Ẩn nghĩa'); mark('vocab'); return; }
       const i = (+f.dataset.i + 1) % L.length, w = L[i]; f.dataset.i = i; mark('vocab');
@@ -122,7 +123,7 @@
     }
     if (k === 'pclear') { bx.querySelector('.gt-built').textContent = ''; bx.querySelectorAll('.gt-chip').forEach((x) => { x.hidden = false; }); res(b, ''); return; }
     if (k === 'rec') {
-      if (rec) return; rec = 'wait';
+      if (rec) return; rec = 'wait'; A.tts.stop(); /* câu mẫu không lẫn vào bản ghi */
       if (!navigator.mediaDevices || !window.MediaRecorder) { res(b, esc(T('gtNoMic2', 'Bạn nghe câu mẫu rồi đọc to theo. Trình duyệt này chưa ghi âm được nên bạn chưa nghe lại được giọng mình.'))); return; }
       navigator.mediaDevices.getUserMedia({ audio: true }).then((s) => {
         const ch = []; try { rec = new MediaRecorder(s); } catch (er) { rec = null; s.getTracks().forEach((t) => t.stop()); res(b, esc(T('gtNoMic2', 'Bạn nghe câu mẫu rồi đọc to theo. Trình duyệt này chưa ghi âm được nên bạn chưa nghe lại được giọng mình.'))); return; } rec.ondataavailable = (ev) => ch.push(ev.data);
@@ -131,7 +132,7 @@
       }).catch(() => { rec = null; res(b, esc(T('gtMicNo', 'App chưa được dùng micro. Bạn cho phép micro trên trình duyệt rồi bấm lại nhé.'))); });
       return;
     }
-    if (k === 'mine' && mine) { new Audio(mine).play().catch(() => {}); }
+    if (k === 'mine' && mine) { A.tts.giu(new Audio(mine)).play().catch(() => {}); }
   });
   document.addEventListener('keydown', (e) => { const inp = e.key === 'Enter' && e.target.closest && e.target.closest('[data-gt-in="dict"]'); if (inp) { const b = inp.closest('.gt-box').querySelector('[data-gt="dcheck"]'); if (b) b.click(); } });
   document.addEventListener('input', (e) => {

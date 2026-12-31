@@ -143,7 +143,7 @@ function LamBai({ so }: { so: number }) {
     dung();
     doc(bai.s[cau], () => {
       if (!con.current || !banRef.current) return;
-      tieng.current = new Audio(banRef.current);
+      tieng.current = A.tts.giu(new Audio(banRef.current));
       tieng.current.play().catch(() => {});
     });
   };

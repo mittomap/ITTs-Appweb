@@ -192,8 +192,14 @@ class MayNhanh extends May {
     else A.toast('Trình duyệt này chưa hỗ trợ đọc to.');
     this.veCau();
   };
+  /* Sang câu khác: đoạn nghe của câu cũ dừng theo */
+  private im() {
+    A.tts.stop();
+    this.dangNghe = false;
+  }
   sau = () => {
     if (this.pick == null) return;
+    this.im();
     this.qi++;
     this.pick = this.sel = this.muonCau = null;
     this.luu();
@@ -211,6 +217,7 @@ class MayNhanh extends May {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   lai = () => {
+    this.im();
     this.ma = Date.now().toString(36);
     this.Q = A.luyenNhanh.chon(this.kind, this.bai);
     this.qi = this.tEnd = this.combo = this.best = 0;

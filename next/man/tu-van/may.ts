@@ -84,8 +84,7 @@ export class MayTuVan {
     if (/^(exam|goal|now|nowMode|focus)$/.test(q)) this.boChon();
     if (q === 'exam' && coKhoa()) {
       /* ngày thi của kỳ thi nào theo kỳ thi đó */
-      const pf = A.store.get().profile || {},
-        d = (A.focusExam() === v ? pf.examDate : (pf.examDates || {})[v]) || '',
+      const d = A.examDateOf(v),
         sap = d > A.today();
       S.whenMode = sap ? 'date' : 'none';
       S.date = sap ? d : '';
@@ -190,17 +189,13 @@ export class MayTuVan {
   nhan() {
     const R = this.tinh(),
       S = this.S,
-      pf = A.store.get().profile,
       cu = A.focusExam();
     S.nhap = 0;
     TV().luu(S);
-    if (cu && cu !== R.exam) {
-      /* cất ngày thi của kỳ thi cũ, đổi lại thì lấy ra */
-      pf.examDates = Object.assign({}, pf.examDates, { [cu]: pf.examDate || '' });
-      pf.examDate = S.whenMode === 'date' ? S.date : '';
-    }
+    if (cu && cu !== R.exam) A.setExamDate(R.exam, (S.whenMode === 'date' && S.date) || ''); /* ngày thi của kỳ nào giữ ở kỳ đó, đổi lại vẫn còn */
     TV().vaoHoSo(S, 'buy');
     A.setFocus(R.exam);
+    A.examDateDoi();
     A.startAdopt(R.exam); /* vừa trả lời trình độ ở câu 3 thì không hỏi lại bắt đầu từ chặng nào */
     A.toast(A.goalLeftTx('done', { kythi: R.exam, muc: R.goal }), { day: 1 });
     A.loc.hash = '#/khoa-hoc';
