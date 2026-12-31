@@ -335,7 +335,7 @@ function KhoaLoTrinh() {
             {t('ordSee')}
           </button>
         ) : (
-          <a className="btn b-r" href={A.url.goal ? A.url.goal(A.startExam()) : '#/khoa-hoc'}>
+          <a className="btn b-r" href={A.url.goal ? A.url.goal(A.startExam()) : A.url.courses()}>
             {t('heroPickBtn')}
           </a>
         )}

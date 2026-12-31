@@ -9,8 +9,8 @@ import { KhungCau } from '../nen/may';
    Làm lại ngay trong sổ: đúng thì câu sang mục Đã xong */
 type So = 'p' | 'm';
 const SO = {
-  p: { ten: 'Luyện tập', ve: '#/luyen-tap', phu: 'luyện đề và luyện nhanh', cach: 'Làm đề Đọc, Nghe hoặc Luyện nhanh', edit: '#/soan/luyen-tap', url: () => A.url.practiceWrong() },
-  m: { ten: 'Thi thử', ve: '#/thi-thu', phu: 'thi thử (Nghe, Đọc)', cach: 'Làm xong một đề thi thử', edit: '#/soan/thi-thu', url: () => A.url.mockWrong() },
+  p: { ten: 'Luyện tập', ve: A.url.practice(), phu: 'luyện đề và luyện nhanh', cach: 'Làm đề Đọc, Nghe hoặc Luyện nhanh', edit: '#/soan/luyen-tap', url: () => A.url.practiceWrong() },
+  m: { ten: 'Thi thử', ve: A.url.mocks(), phu: 'thi thử (Nghe, Đọc)', cach: 'Làm xong một đề thi thử', edit: '#/soan/thi-thu', url: () => A.url.mockWrong() },
 };
 const CHU = 'ABCDEFGHIJ';
 /* Lượt làm lại một câu. v: phương án chọn; s: trạng thái của qt.js; kq: null là đang làm; pt: đúng một phần */

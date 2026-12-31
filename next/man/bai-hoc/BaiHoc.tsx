@@ -54,7 +54,7 @@ function DangSoan({ S, part, CID }: { S: BuoiHoc; part: number; CID: string }) {
             </a>
           ) : null,
         )}
-        <a className="btn btn-sm b-r" href={'#/khoa-hoc/' + CID}>
+        <a className="btn btn-sm b-r" href={A.url.course(CID)}>
           Về khóa học
         </a>
       </div>
@@ -79,7 +79,7 @@ dangKy('lesson', (sid, part0) => {
   if (!NP || (L.part < NP && !(S.parts[L.part].pages || []).length))
     return {
       title: `Bài ${S.no} · ${S.title}`,
-      crumb: ['#/khoa-hoc/' + CID, A.courseName(khoa) || 'khóa học'],
+      crumb: [A.url.course(CID), A.courseName(khoa) || 'khóa học'],
       edit: () => (NP ? soan(L.part) : soan()),
       than: <DangSoan S={S} part={L.part} CID={CID} />,
     };

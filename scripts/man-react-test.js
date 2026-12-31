@@ -88,9 +88,9 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
 
     /* Khóa học, trang khóa */
     await go('#/khoa-hoc'); ok(await co('.g-own1, .hz-g, [data-kh]') >= 1, T('Khóa học: có thẻ khóa đang học'));
-    await go('#/khoa-hoc/vstep-b1ft'); const mo1 = await co('.kc-s.mo'); await bam('button[data-ck]:not([aria-expanded=true]) >> nth=0'); await p.waitForTimeout(60); const mo2 = await p.$$eval('#view .kc-s.mo', (L) => L.map((e) => e.dataset.ckid)), h2 = await p.evaluate(() => App.loc.hash); ok(mo1 === 1 && mo2.length === 1 && h2 !== '#/khoa-hoc/vstep-b1ft', T('Trang khóa: mở chặng khác thì chặng cũ thu, địa chỉ đổi theo'), [mo1, mo2, h2]);
+    await go('#/khoa-hoc/vstep-b1ft'); const mo1 = await co('.kc-s.mo'); await bam('button[data-ckstage][aria-pressed=false] >> nth=0'); await p.waitForTimeout(60); const mo2 = await p.$$eval('#view .kc-s.mo', (L) => L.map((e) => e.dataset.ckid)), h2 = await p.evaluate(() => App.loc.hash); ok(mo1 === 1 && mo2.length === 1 && h2 !== '#/khoa-hoc/vstep-b1ft', T('Trang khóa: chọn chặng khác thì địa chỉ đổi theo'), [mo1, mo2, h2]);
     await p.reload(); await p.waitForSelector('#view .kc-s.mo'); ok(await p.$eval('#view .kc-s.mo', (e) => e.dataset.ckid) === mo2[0], T('Trang khóa: tải lại trang vẫn đúng chặng đang mở'));
-    await go('#/khoa-hoc/vstep-b1ft'); await p.waitForTimeout(80); const b0 = await co('.kc-s.mo .sess'); if (await co('[data-allses]')) { await bam('[data-allses]'); ok(await co('.kc-s.mo .sess') > b0, T('Trang khóa: xem đủ danh sách bài')); }
+    await go('#/khoa-hoc/vstep-b1ft'); await p.waitForTimeout(80); const b0 = await co('.ck-ds .sess-row'); if (await co('[data-allses]')) { await bam('[data-allses]'); ok(await co('.ck-ds .sess-row') > b0, T('Trang khóa: xem đủ danh sách bài')); }
     await p.evaluate(() => { App.loc.hash = '#/khoa-hoc/khong-co-khoa'; }); await p.waitForTimeout(300); ok((await p.innerText('#view')).trim().length > 10, T('Trang khóa: mã lạ có lời báo'));
 
     /* Mạng rớt khi gói màn React chưa về: có câu báo và nút Thử lại, có mạng lại thì vào được */

@@ -4,7 +4,7 @@ import { A, type Bai, type KhoaHoc } from './app';
 import { Icon, kieu, LogoDich } from './chung';
 import { useDuLieu } from './man';
 
-/* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Trang chủ, trang khóa, Tiến độ), BacThang (bậc thang tới đầu ra).
+/* Đường bài học dùng chung: DuongTo (thẻ mục tiêu ở Khóa học), DuongNho (Tiến độ), BacThang (bậc thang tới đầu ra).
    Khung thông tin khi rê chuột, chạm, tới bằng phím: src/js/duong-buoi.js, nghe chung cả trang theo data-rds, data-rdt */
 type O = { r: number; c: number; d: string };
 /* Vị trí ô thứ i khi mỗi hàng w ô, hàng chẵn đi ngược lại nên đường luôn liền; d: hướng đường nối sang ô sau */
@@ -32,7 +32,6 @@ export function DuongTo({
   link,
   thu,
   ma,
-  nutMo,
   nhan,
 }: {
   S: Bai[];
@@ -43,7 +42,6 @@ export function DuongTo({
   link: (s: Bai) => string;
   thu: number; /* số ô lúc thu gọn */
   ma: string;
-  nutMo?: string; /* chữ nút khi link không vào thẳng bài (khóa hết hạn: mở trang chặng) */
   nhan: string;
 }) {
   useDuLieu();
@@ -121,7 +119,7 @@ export function DuongTo({
           <b>{s0.title}</b>
         </span>
         <a className="btn btn-sm b-o" href={link(s0)}>
-          {nutMo || A.uiTx('rdOpen')}
+          {A.uiTx('rdOpen')}
         </a>
       </div>
     ) : null;

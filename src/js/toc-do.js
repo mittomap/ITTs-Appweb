@@ -19,7 +19,8 @@
   A.curClass = (c) => { const k = c && clsOf(c.id); return k ? { lop: +G().classPerWeek || 3, phut: k.selfMin } : null; };
   A.sesW = (c) => (A.curClass(c) ? 'buổi' : 'bài'); /* lớp có giáo viên học theo buổi, tự học trên app học theo bài (docs/10 mục 52b) */
   const weeksOf = (x, hpd) => (clsOf(x.c.id) ? Math.ceil(x.rows.length / A.curClass(x.c).lop) : A.goalLegWeeks ? A.goalLegWeeks(x.c.id, hpd) : 0);
-  const hpdOf = () => { const S = A.goalState ? A.goalState.get() : {}; return +S.hpd || A.myHpd(); };
+  /* c: hộp mở từ trang Khóa học, trang khóa thì cùng số giờ với trang đó (A.hpdCua); mở từ tư vấn thì theo số giờ đang chọn ở tư vấn */
+  const hpdOf = (c) => { const S = A.goalState ? A.goalState.get() : {}; return c && /^#\/khoa-hoc/.test(A.loc.hash) ? A.hpdCua(c) : +S.hpd || A.myHpd(); };
 
   A.curBtn = (cid) => { const n = A.curReady(A.findCourse(cid)) ? rowsOf(cid).length : 0; return n ? `<button type="button" class="btn b-link cur-b" data-curopen="${esc(cid)}">${esc(U('curBtn', { n }))}</button>` : ''; };
   A.curCmp = (cid) => (A.curList(cid).length > 1 ? `<button type="button" class="btn b-link cur-b" data-curopen="${esc(cid)}">${esc(U('curCmp'))}</button>` : '');
@@ -27,8 +28,8 @@
   const optSel = (sp) => `[data-gf="pace"][data-gv="${sp}"]:not([disabled]),[data-gq="pace"][data-gv="${sp}"]:not([disabled])`;
   /* Chọn được ngay trong hộp: đang ở Tư vấn và tốc độ này nằm trong các tốc độ của lộ trình đang tính (lộ trình nhiều chặng chỉ có Bình thường) */
   const pickOk = (sp) => !!document.querySelector(optSel(sp));
-  const body = (L, sp) => { const x = L.find((y) => y.sp === sp) || L[0], n = (k) => x.rows.filter((r) => r[3] === k).length, w = weeksOf(x, hpdOf()), cl = clsOf(x.c.id), need = (G().paceNeed || {})[x.c.id], ST = A.curStages(x.rows);
-    const gio = ((m) => (m % 60 ? (m > 60 ? Math.floor(m / 60) + ' giờ ' : '') + m % 60 + ' phút' : m / 60 + ' giờ'))(Math.round(hpdOf() * 60));
+  const body = (L, sp) => { const x = L.find((y) => y.sp === sp) || L[0], n = (k) => x.rows.filter((r) => r[3] === k).length, w = weeksOf(x, hpdOf(x.c)), cl = clsOf(x.c.id), need = (G().paceNeed || {})[x.c.id], ST = A.curStages(x.rows);
+    const gio = ((m) => (m % 60 ? (m > 60 ? Math.floor(m / 60) + ' giờ ' : '') + m % 60 + ' phút' : m / 60 + ' giờ'))(Math.round(hpdOf(x.c) * 60));
     const mix = [['learn', 'curLearn'], ['review', 'curReview'], ['test', 'curTest']].filter(([k]) => n(k)).map(([k, t]) => U(t, { n: n(k) })).join(', ');
     const row = (r) => `<li${r[3] !== 'learn' ? ` class="${esc(r[3])}"` : ''}><span class="n">${esc(r[0])}</span><div><b>${esc(r[1])}</b>${r[2] ? `<small>${esc(r[2])}</small>` : ''}</div></li>`;
     return `${L.length > 1 ? `<div class="sh-seg self-stretch [&_button]:flex-1 [&_button]:min-h-10 [&_button]:whitespace-nowrap" role="radiogroup" aria-label="${esc((G().q || {}).pace || U('curCmp'))}">${L.map((y) => `<button type="button" role="radio" data-curspd="${y.sp}" aria-checked="${y.sp === x.sp}">${esc(y.name)}</button>`).join('')}</div>` : ''}

@@ -4,10 +4,10 @@ import { dangKy } from './man';
 
 /* Link sai, đề đã gỡ, hay link riêng của tài khoản khác (đơn hàng, bài Mentor giao): nói vì sao và đưa về đúng khu vừa mở */
 const KHU = [
-  ['#/luyen-tap', 'Luyện tập'],
-  ['#/thi-thu', 'Thi thử'],
-  ['#/khoa-hoc', 'Khóa học'],
-  ['#/module', 'Module'],
+  [A.url.practice(), 'Luyện tập'],
+  [A.url.mocks(), 'Thi thử'],
+  [A.url.courses(), 'Khóa học'],
+  [A.url.more(), 'Module'],
 ];
 function KhongThay({ rieng, khu }: { rieng: boolean; khu?: string[] }) {
   const moiVao = rieng && !!A.auth?.guest;

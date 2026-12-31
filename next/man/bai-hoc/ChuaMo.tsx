@@ -15,7 +15,7 @@ const The = ({ mood = 'think', ten, phu, wrap, children }: { mood?: string; ten:
   </div>
 );
 const VeChang = ({ khoa, cls = 'b-o' }: { khoa: string; cls?: string }) => (
-  <a className={'btn ' + cls} href={'#/khoa-hoc/' + khoa}>
+  <a className={'btn ' + cls} href={A.url.course(khoa)}>
     Về trang chặng
   </a>
 );
@@ -82,7 +82,7 @@ export function baiKhoa(khoa: string, S: Bai): Mo {
     don = !thu && A.ordFor ? A.ordFor(c ? c.exam : '') : null;
   return {
     title: 'Bài ' + S.no + ' · ' + S.title,
-    crumb: ['#/khoa-hoc/' + khoa, ten],
+    crumb: [A.url.course(khoa), ten],
     ...(thu || don ? {} : { edit: () => '#/quy-tac-hoc' }),
     than: thu ? <DungThu /> : don ? <ChoXacNhan khoa={khoa} don={don.oid} /> : <ChuaMua khoa={khoa} c={c} ten={ten} />,
   };
@@ -95,16 +95,16 @@ function SapMo({ khoa, no, chuDe }: { khoa: string; no: string; chuDe: string })
   return (
     <The ten={A.uiTx('sesSoonT', { n: no })} phu={khac ? chuDe + (/[.?!…]$/.test(chuDe) ? ' ' : '. ') + A.uiTx('sesSoonAlt', khac) : chuDe} wrap>
       {thu ? (
-        <a className="btn b-r" href={`#/khoa-hoc/${khoa}/buoi-${thu.no}`}>
+        <a className="btn b-r" href={A.url.buoi(khoa, thu.no)}>
           {A.uiTx('sesSoonTry', { n: thu.no })}
         </a>
       ) : null}
       {khac ? (
-        <a className="btn b-r" href={'#/khoa-hoc/' + khac.id}>
+        <a className="btn b-r" href={A.url.course(khac.id)}>
           {A.uiTx('sesSoonAltGo', khac)}
         </a>
       ) : null}
-      <a className={'btn ' + (thu || khac ? 'b-o' : 'b-r')} href={'#/khoa-hoc/' + khoa}>
+      <a className={'btn ' + (thu || khac ? 'b-o' : 'b-r')} href={A.url.course(khoa)}>
         {A.uiTx('sesSoonGo')}
       </a>
     </The>
@@ -114,7 +114,7 @@ dangKy('lessonSoon', (khoa, no) => {
   const chuDe = (A.upcomingOf(khoa!).find((x) => String(x.no) === no) || { title: '' }).title || '';
   return {
     title: 'Bài ' + no + ' · ' + chuDe,
-    crumb: ['#/khoa-hoc/' + khoa, A.courseName(A.findCourse(khoa!))],
+    crumb: [A.url.course(khoa!), A.courseName(A.findCourse(khoa!))],
     than: <SapMo khoa={khoa!} no={no!} chuDe={chuDe} />,
   };
 });

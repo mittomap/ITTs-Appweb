@@ -257,7 +257,7 @@ function TongKet({ M }: { M: MayBaiHoc }) {
       ) : null}
       <div className="done-nhe flex flex-wrap justify-center gap-y-0 gap-x-5">
         {duoi ? (
-          <a className="link-btn" href={'#/khoa-hoc/' + duoi.id}>
+          <a className="link-btn" href={A.url.course(duoi.id)}>
             {chu('lsDauXem', 'Xem khóa {khoa}').replace('{khoa}', A.courseName(duoi))}
           </a>
         ) : null}

@@ -107,7 +107,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
 | `man/lo-trinh/*.tsx` | Lộ trình, thẻ Lộ trình ở Trang chủ, Nhà tiên tri. Lịch, số phút: `A.loTrinh` (`src/js/views/plan.js`) |
 | `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `man/khach/TrangKhach.tsx`) |
-| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
+| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), bốn ô thông tin, danh sách bài và phần kể kỹ về chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
 | `man/tu-van/*` | Tư vấn đạt mục tiêu (trang riêng, tab ở Khóa học), kiểm tra đầu vào. `BoTuVan.tsx` vẽ câu hỏi, `khung.tsx` vẽ kết quả chia thẻ cho vừa một khung hình (docs/10 mục 71; khách dùng chung), `may.ts` giữ câu đang làm, `chung.tsx` có nút chọn `Chon` và thanh kéo `ThanhKeo`. Phần tính: `goal-calc.js`, câu trả lời: `src/js/views/goal.js` (`A.tuVan`, `A.goalState`) |
 | `man/khach/*` | Màn khách: Trang chủ, Tư vấn từng câu (`HoiLoTrinh.tsx`), kết quả (`KetQuaKhach.tsx`), Học thử, Học phí. Phần tính: `src/js/views/guest.js` |
 | `man/mua/*` | Giỏ hàng, thanh toán (chọn gói `ChonGoi.tsx`, trả tiền `ThanhToan.tsx`), biên nhận. Tính tiền, tạo đơn, chờ trung tâm xác nhận: `src/js/views/checkout.js` (`A.mua`, `A.orderCalc`) |

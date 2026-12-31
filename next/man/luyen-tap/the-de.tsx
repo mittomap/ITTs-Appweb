@@ -143,8 +143,8 @@ export function NhomDe<T extends { id: string }>({
 }
 /* Hàng tab theo kỳ thi, dùng chung cho Luyện tập (p) và Thi thử (m): mỗi kỳ thi một địa chỉ, chỉ hiện khi học viên mở được từ hai kỳ thi */
 const TAB = {
-  p: { de: () => A.PRACTICE as { id: string }[], ve: (e: string) => A.url.kho(e), goc: '#/luyen-tap', ten: 'prKho', nhom: 'prKhoAria', khong: 'prKhoNo' },
-  m: { de: () => A.MOCKS as { id: string }[], ve: (e: string) => A.url.khoThi(e), goc: '#/thi-thu', ten: 'mkKho', nhom: 'mkKhoAria', khong: 'mkKhoNo' },
+  p: { de: () => A.PRACTICE as { id: string }[], ve: (e: string) => A.url.kho(e), goc: A.url.practice(), ten: 'prKho', nhom: 'prKhoAria', khong: 'prKhoNo' },
+  m: { de: () => A.MOCKS as { id: string }[], ve: (e: string) => A.url.khoThi(e), goc: A.url.mocks(), ten: 'mkKho', nhom: 'mkKhoAria', khong: 'mkKhoNo' },
 };
 let vuaBam = false; /* vừa bấm một tab: vẽ xong thì trả con trỏ bàn phím về tab đang mở */
 /* thieu: kỳ thi ghi trên link mà người này không mở được */
@@ -185,7 +185,7 @@ export function TabKho({ loai, ky, thieu }: { loai: 'p' | 'm'; ky: string; thieu
           <Icon ve="info" s={15} />
           <span>
             {A.uiTx(L.khong, { can: thieu, kythi: ky }) + ' '}
-            <a href="#/khoa-hoc">{A.uiTx('prKhoNoB', { can: thieu })}</a>
+            <a href={A.url.courses()}>{A.uiTx('prKhoNoB', { can: thieu })}</a>
           </span>
         </p>
       ) : null}
