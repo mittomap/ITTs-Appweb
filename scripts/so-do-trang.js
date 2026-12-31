@@ -22,6 +22,7 @@ const TRANG = {
   'hoc-cung-mentor': ['Trước khi đăng ký', KHACH, 'Giới thiệu và giá Mentor. Đã đăng nhập thì mở cửa sổ chọn gói'],
   'giao-vien-1-1': ['Trước khi đăng ký', KHACH, 'Giới thiệu và giá Giáo viên 1-1. Đã đăng nhập thì mở cửa sổ chọn gói'],
   'thanh-vien-dac-biet': ['Trước khi đăng ký', MOI, 'Mở khóa bằng mã tài trợ (afi)'],
+  'thanh-vien-dac-biet/truong-nhom': ['Trước khi đăng ký', 'Trưởng nhóm có mã TN-', 'Trưởng nhóm lấy mã tài trợ để phát cho thành viên (afi)'],
   'cau-mau': ['Trước khi đăng ký', MOI, 'Một câu trong bài học để xem thử cách làm', 'Câu hỏi mẫu'],
 
   'khoa-hoc/[khoa]': ['Học bài', MOI, 'Danh sách bài của một chặng', 'Trang một khóa', 'khoa-hoc/vstep-b1'],

@@ -17,7 +17,7 @@
 | Học TOEIC (video tương tác) | `docs/luong/hoc-toeic.md` |
 | Trang bán, giá, thanh toán, trang khách | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Cổng Mentor | `docs/luong/hoi-mentor.md` |
-| Tài trợ thành viên câu lạc bộ: phần app; quản lý ở repo web `docs/luong/tai-tro.md` | `docs/luong/afi.md` |
+| Tài trợ thành viên câu lạc bộ: quản lý, trưởng nhóm, voucher, máy chủ | `docs/luong/afi.md` |
 | Tài liệu thầy gửi, bài thầy giao, nộp bài, chấm điểm | `docs/luong/bai-nop.md` |
 | Đăng ký thi: học viên gửi thông tin, tuần muốn thi; trung tâm tìm lịch | `docs/luong/dang-ky-thi.md` |
 | Trợ lý bé (bấm bé để hỏi), Thư viện kiến thức trợ lý | `docs/luong/tro-ly-be.md` |
@@ -52,7 +52,8 @@ node scripts/nghe-do-test.js                             # khi đụng lượt n
 node scripts/ghim-test.js                                # khi đụng thanh phần thi, số câu ở Thi thử, Luyện tập (thanh-ghim.tsx, --ghim, thanh đầu bài) (~1 phút); smoke-test tự gọi
 node scripts/ngat-dong-test.js                             # khi thêm khối, đổi cột, cỡ chữ, bề rộng: chữ rớt lẻ, gãy cụm, xuống dòng khi còn chỗ, tràn (docs/10 mục 62; ~2 phút; thêm loại người dùng, cỡ mt,bang,dt,nho để chạy một phần); smoke-test tự gọi
 node scripts/url-test.js && node scripts/link-test.js     # khi đụng URL / điều hướng (địa chỉ không dấu #: đọc A.loc.hash, không đọc location.hash) (các test khác: docs/03 mục 4)
-node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi.*), checkout.js, login.js, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/afi-test.js                                 # khi đụng tài trợ thành viên (afi*.js, tai-tro.*), checkout.js, login.js, mentor.gs (~2 phút, máy chủ giả)
+node scripts/tai-tro-test.js                             # khi đụng luật tài trợ, máy chủ (afi-luat.gs, afi.gs) (~10 giây); smoke-test tự gọi; bản PostgreSQL: cd next && npm run kiem-tai-tro
 node scripts/exam-off-test.js                            # khi thêm màn có liệt kê kỳ thi, khóa; ẩn, mở lại TOEIC (EXAMS.on, A.examOff): kiểm cả hai trạng thái (~1 phút); smoke-test tự gọi
 node scripts/dang-ky-thi-test.js                         # khi đụng Đăng ký thi (views/examreg.js, admin/examregs.js, thi.gs) (~40 giây, máy chủ giả); smoke-test tự gọi
 node scripts/tieng-test.js                               # khi đụng chỗ chấm từng câu, tiếng báo đúng sai (tieng.js) (~30 giây)

@@ -17,7 +17,7 @@
   const RQ = ['ve']; /* tham số thuộc về một trang (vé tài trợ): nằm trong khóa, sang trang khác thì bỏ */
   const JUNK = ['v', 'r']; /* số chống bộ nhớ đệm lúc tải lại, xong việc thì gỡ khỏi địa chỉ */
   const ONCE = /^(ky|dau|nen|tuan|gio|utm_\w+|fbclid|gclid|zarsrc)$/; /* tham số từ web, quảng cáo: chỉ có nghĩa ở trang đầu tiên, sang trang khác thì bỏ để địa chỉ gọn. Đọc muộn thì dùng A.loc.vao */
-  /* Quản trị web mở <admin app>/hoc-vien#sdt=09...: cất số vào sessionStorage cho src/admin/hoc-vien.js (còn nguyên qua bước đăng nhập), gỡ khỏi địa chỉ */
+  /* Link ngoài mở <admin app>/hoc-vien#sdt=09...: cất số vào sessionStorage cho src/admin/hoc-vien.js (còn nguyên qua bước đăng nhập), gỡ khỏi địa chỉ */
   const sdt = () => { const m = window.ITTS_ADMIN && /^#sdt=(0\d{9})$/.exec(L.hash); if (m) try { sessionStorage.setItem('itts-qt-sdt', m[1]); sessionStorage.setItem('itts-qt-mo', '1'); } catch (e) { /* bỏ qua */ } return !!m; };
   sdt();
   /* Link có mã giới thiệu (?ma=ITTs): cất mã cho hộp Tạo tài khoản (login.js) và dong-bo.js, gỡ khỏi địa chỉ */

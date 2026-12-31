@@ -1,14 +1,14 @@
-/* Luồng [afi] phía app (docs/luong/afi.md): chữ của trang mở khóa bằng mã tài trợ. Sửa ở admin app › Bán hàng › Tài trợ thành viên.
-   Câu lạc bộ, trưởng nhóm, đợt, mã, voucher, trang nhận mã, trang trưởng nhóm KHÔNG nằm ở đây: Quản trị web giữ (repo itts-app-web-info, docs/luong/tai-tro.md).
-   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {kythi} kỳ thi, {ma} mã, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {co} kỳ thi voucher dùng được, {kt} kỳ thi đang xem, {tk} tài khoản đang đăng nhập, {them} phần kèm theo gói */
+/* Luồng [afi] tài trợ thành viên (docs/luong/afi.md): chữ của trang nhập mã, trang nhận voucher, trang trưởng nhóm, ảnh voucher, lời nhắn viết sẵn.
+   Sửa ở trang quản trị › Bán hàng › Tài trợ thành viên › Chữ trên trang. Đơn vị, trưởng nhóm, đợt, mã nằm ở máy chủ, không nằm ở đây.
+   Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {kythi} kỳ thi, {ma} mã, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {co} kỳ thi voucher dùng được, {kt} kỳ thi đang xem, {tk} tài khoản đang đăng nhập, {them} phần kèm theo gói, {link} link nhận voucher, {n} số lượng, {ten} tên trưởng nhóm */
 (function (A) {
   A.AFI = {
     on: true,
     demo: true, /* nút điền mã nhanh ở trang nhập mã; tắt trước khi mở bán */
     oMa: true, /* dòng "Có mã giới thiệu?" ở hộp Tạo tài khoản; mã dùng chung như ITTs, máy chủ ma.gs */
-    web: 'https://thetutors.edu.vn', /* web giữ danh sách mã; đổi khi web đổi tên miền */
+    goc: 'https://thetutors.edu.vn/', /* địa chỉ in trên voucher, QR, lời nhắn. Web tự chuyển sang app, nên app đổi tên miền thì voucher đã phát vẫn dùng được */
     text: {
-      veNote: 'Voucher giữ cho số {sdt} trong 3 ngày.', webGo: 'Đang mở trang nhận mã…', leadGo: 'Đang mở trang trưởng nhóm…', webBtn: 'Mở trang',
+      veNote: 'Voucher giữ cho số {sdt} trong 3 ngày.',
       title: 'Thành viên đặc biệt',
       sub: 'Nhập mã bạn nhận được để vào học.',
       codeLabel: 'Mã kích hoạt', codePh: 'TV-XXXXXXXX', codeBtn: 'Xem voucher',
@@ -40,11 +40,23 @@
       errOld: 'Phần này đang được cập nhật. Bạn thử lại sau ít phút nhé.',
       offTitle: 'Chương trình đang tạm nghỉ', offSub: 'Trang thành viên đặc biệt hiện chưa mở. Bạn vẫn học các khóa đã có như bình thường.',
       needHelp: 'Cần hỗ trợ?',
-      demoMem: 'Bấm để điền:', demoMemBtn: 'Mã của nhóm Sao Mai', demoNone: 'Nhóm Sao Mai đã phát hết mã.',
+      demoMem: 'Bấm để điền:', demoNone: 'Nhóm này đã phát hết mã.',
       vcFree: 'Đã gồm học phí {thang} tháng', vcOff: 'Giảm {giam}% · học {thang} tháng', 
       vcHan: 'Dùng trước {han}', 
       goneOff: 'Mã kích hoạt của bạn đã được thu hồi nên khóa học đã đóng. Bạn hỏi người gửi mã hoặc trung tâm nếu cần nhé.', goneMoved: 'Mã kích hoạt đã được chuyển sang máy khác nên khóa ở máy này đã đóng. Nếu muốn học lại ở đây, bạn mở lại link kích hoạt nhé.',
-      planName: 'Thành viên đặc biệt {thang} tháng', planSub: 'Mã từ {clb}, giảm {giam}%'
+      planName: 'Thành viên đặc biệt {thang} tháng', planSub: 'Mã từ {clb}, giảm {giam}%',
+      /* Trang trưởng nhóm */
+      isLead: 'Bạn là trưởng nhóm?', isLeadBtn: 'Mở trang lấy mã', leadTitle: 'Trang trưởng nhóm', leadSub: 'Lấy mã học để gửi cho từng người.', leadTok: 'Mã trưởng nhóm', leadBtn: 'Vào trang lấy mã', leadAsk: 'Chưa có hoặc quên mã?', wrongLead: 'Đây là mã trưởng nhóm nên bạn được đưa sang trang này.', errTok: 'Mã trưởng nhóm chưa đúng, hoặc đã được đổi mã mới.', errLocked: 'Quyền lấy mã của bạn đang tạm khóa. Bạn liên hệ trung tâm nhé.', errEnded: 'Bạn chưa phụ trách nơi nào. Bạn liên hệ trung tâm nhé.', stLead: 'Các bước phát mã', stTok: 'Nhập mã trưởng nhóm', stGet: 'Lấy mã', stSend: 'Gửi voucher', stSee: 'Xem ai đã kích hoạt',
+      /* Popup chi tiết một mã */
+      ctGui: 'Bạn gửi voucher hoặc lời nhắn cho người nhận là họ dùng được.', ctNhac: 'Còn {n} ngày, bạn nhắc người nhận kích hoạt nhé.', ctGiu: 'Mã giữ cho số này đến {ngay}, quá hạn thì tự nhả.', ctChon: 'Đã tạo tài khoản, còn chọn khóa trong app là học được.', ctCho: 'Đã nhận mức giảm, thanh toán xong thì khóa mở.', ctHet: 'Không ai kích hoạt kịp hạn, suất đã trả lại cho bạn.',
+      /* Lấy mã */
+      giveTitle: 'Lấy mã', giveNum: 'Số mã cần lấy', giveMemo: 'Ghi chú (không bắt buộc)', giveMemoPh: 'Ví dụ: đợt tháng 12', giveBtn: 'Lấy mã', giveNote: 'Mỗi mã dùng cho một người.', resNote: 'Voucher là ảnh có mã QR. Lời nhắn là đoạn chữ có sẵn mã và link.', noSuat: 'Nơi này chưa có suất. Bạn liên hệ trung tâm nhé.', hetSuat: 'Bạn đã dùng hết suất của đợt này. Thu hồi mã chưa dùng thì suất được trả lại, hoặc bạn nhắn trung tâm để xin thêm.', hetSuatClb: 'Nơi này đã nhận đủ số suất của đợt. Bạn nhắn trung tâm để xin thêm.',
+      /* Ảnh voucher */
+      vcTitle: 'Voucher học', vcFrom: '{clb} gửi bạn', vcPick: 'Chọn 1 trong', vcCode: 'Mã kích hoạt', vcSteps: '1. Quét QR hoặc bấm link\n2. Tạo tài khoản\n3. Vào học', vcStepsPick: '1. Quét QR hoặc bấm link\n2. Tạo tài khoản\n3. Chọn khóa học, vào học', vcStepsPay: '1. Quét QR hoặc bấm link\n2. Tạo tài khoản\n3. Thanh toán phần còn lại', vcFoot: 'App luyện thi The Tutors · mỗi mã dùng cho một người', vcHelp: '{web} · hỗ trợ {sdt}', vmTitle: 'Gửi {n} voucher', vmBusy: 'Đang tạo ảnh {i}/{n}…', vmBtn: 'Chia sẻ {m} ảnh', vmBtnGroup: 'Nhóm {i} · {m} ảnh', vmTip: 'Danh sách mã kèm link đã được chép sẵn để bạn dán theo sau ảnh. Mỗi voucher dành cho một bạn.', vmZip: 'Tải cả loạt về máy (.zip)', vcShare: 'Chia sẻ voucher', vcSave: 'Tải ảnh', vcTip: 'Bạn tải ảnh rồi gửi qua Zalo, Messenger, kèm lời nhắn để người nhận bấm thẳng vào link.', vcTipTouch: 'Khi bạn bấm chia sẻ, lời nhắn đã được chép sẵn để dán kèm ảnh.', vcTipHold: 'Nếu không tải được ảnh, bạn nhấn giữ ảnh để lưu, rồi gửi kèm lời nhắn.',
+      /* Video review */
+      vidTitle: 'Video review của nhóm', vidSub: 'Bạn quay màn hình lúc học trên app, kể cảm nhận thật rồi đăng lên mạng xã hội. Đăng xong, bạn dán link vào đây. Nhớ che số điện thoại và mã chưa dùng nhé.', vidLabel: 'Link video', vidAgree: 'Mình đồng ý cho The Tutors dùng video này để giới thiệu app, và người có mặt trong video cũng đã đồng ý.', vidBtn: 'Gửi link',
+      /* Lời nhắn viết sẵn */
+      leadMsg: 'Chào {ten}, The Tutors gửi bạn quyền lấy mã học cho {clb}.{suat}\nTrang lấy mã: {link}\nMã trưởng nhóm: {ma}\nMã này dành riêng cho bạn, bạn đừng chuyển cho người khác nhé.', leadMsgSuat: '\n{ct}: {n} suất, {khoa}, {muc}, học {thang} tháng{them}.', msgThem: ', kèm {them}', msg: '{clb} gửi bạn mã {loai} {khoa} ({thang} tháng{them}) trên app The Tutors.\nMã của bạn: {ma}\nBạn mở link này bằng Chrome hoặc Safari để nhận: {link}{han}', msgHan: '\nDùng mã trước {han}.', msgHanPay: '\nDùng mã và thanh toán phần còn lại trước {han}.'
     }
   };
 })(window.App);

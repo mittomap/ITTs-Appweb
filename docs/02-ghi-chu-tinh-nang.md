@@ -1185,12 +1185,14 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
 
 **30/12/2026:** voucher mang theo cả phần kèm (ngày, tháng Mentor, buổi 1-1) và tự cộng vào tài khoản; trung tâm thêm vào gói của mã đã nhận thì app cộng phần chênh trong lần mở sau. Bỏ hoa hồng. Chi tiết: `docs/luong/afi.md`.
 
-**Tối 22/12/2026 chuyển toàn bộ quản lý sang web** (anh: "các thao tác quản lý này nọ toàn bộ ở web, khi học viên kích hoạt xong thì nhảy qua tạo tài khoản trên app"). Web giữ danh sách mã duy nhất trong Postgres; mã, link, QR đã phát vẫn dùng được, link cũ trên app dẫn sang web. Phần app: `docs/luong/afi.md`. Mô hình trường, câu lạc bộ, trưởng nhóm, trần, bàn giao: repo web `docs/luong/tai-tro.md`.
+**31/12/2026 đưa toàn bộ về app** (anh: "chuyển lại afi về app, bỏ afi trên web nhé, đỡ rắc rối"; từ 22/12 tới hôm đó phần quản lý nằm ở web). Cách dùng, luật, máy chủ: `docs/luong/afi.md`.
 
-- **Từ web sang app:** hộp Tạo tài khoản tự mở, điền sẵn số, không hỏi lại mã, khối các bước nối tiếp từ web (bước 3 trên 4). Số đã có tài khoản thì sang thẻ Đăng nhập.
+- **Trung tâm** (admin › Bán hàng › Tài trợ thành viên), 6 thẻ: Câu lạc bộ, phòng; Trưởng nhóm; Đợt tài trợ; Mã đã phát; Cài đặt; Chữ trên trang. Đăng nhập admin một lần, không hỏi thêm mật khẩu. Từ một mã bấm Mở tài khoản là sang trang Học viên.
+- **Trưởng nhóm** (`/thanh-vien-dac-biet/truong-nhom/`): nhập mã, lấy mã, gửi ảnh voucher có QR hoặc lời nhắn, xem ai đã kích hoạt.
+- **Người nhận** (`/thanh-vien-dac-biet/`): xem voucher, tạo tài khoản hoặc đăng nhập là vào học, không còn nhảy từ web sang app.
+- **Mã, link, QR đã phát** dùng như cũ: link web tự sang app.
 - **Hộp Tạo tài khoản bỏ ô Mã kích hoạt (anh 27/12/2026)** cùng nút điền mã thử và phần báo lỗi mã; chỉ còn họ tên, số điện thoại, mật khẩu, nhập lại mật khẩu. Có mã thì mở link voucher, hoặc nhập ở Hồ sơ › Lịch sử mua, trang thanh toán.
 - **Ô Nhập lại mật khẩu (anh 27/12/2026)** ở hộp Tạo tài khoản và hộp Đổi mật khẩu. Trống hoặc không giống thì báo ngay dưới ô đó (mọi câu báo của hộp Đăng nhập, Tạo tài khoản đều vậy, tự cuộn tới; mạng trục trặc, bị khóa tạm thì báo cạnh nút), chưa tạo, chưa đổi, chữ đã gõ còn nguyên. Soát khi các ô khác đã đúng (`A.auth.pass2Err`, `changePass(cũ, mới, nhập lại)`). Chữ sửa ở admin: `signupPass2`, `passNew2`, `pass2None`, `pass2Bad`. Kiểm: `tk-test.js`.
-- Đã bỏ khỏi app: trang trưởng nhóm, ảnh voucher, trang quản trị tài trợ, video cách cấp mã.
 - **Đợt này chỉ tặng VSTEP, APTIS**, đổi được trong admin. Người có voucher xem TOEIC thấy một dòng voucher không áp dụng, học phí như bình thường.
 - **Màn nhập mã chỉ còn đúng cái form (22/12/2026):** trang trưởng nhóm và trang thành viên bỏ menu bán hàng, gộp tiêu đề vào thẻ form giữa màn hình, cùng khung với đăng nhập admin và Cổng Mentor; nút chính ở các màn này, voucher, hộp Đăng nhập / Tạo tài khoản tô đậm sẵn (docs/10 mục 41).
 - Trang thanh toán: vào từ suất tài trợ thì chỉ hiện mức tài trợ, gói khác nằm trong "Xem gói khác".
@@ -1909,7 +1911,7 @@ Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi g
 - **Cấp gói:** cộng tháng, ngày Mentor. Học viên chưa nhận thì Rút lại được.
 - **Thu hồi:** đóng hẳn gói app hoặc mọi gói Mentor, bắt buộc ghi lý do, học viên đọc được. Gói app đóng khi app của học viên mở và có mạng; Mentor thì máy chủ chặn ngay khi đã bật Đang bán thật, kể cả người đang xếp hàng. Tiến độ giữ nguyên, app không tự hoàn tiền. Cấp nhầm số tháng thì thu hồi rồi cấp lại. Hai máy của một học viên gộp lại thì gói vẫn đóng (`dong`, xem `js/thu-hoi.js`).
 - **Tạm khóa:** không đăng nhập được, máy đang học thì đăng xuất ở lần kết nối tới; học viên thấy lý do. Gói, tiến độ còn nguyên, hạn vẫn tính tiếp.
-- **Nối với tài trợ:** Quản trị web mở `<app>/admin/hoc-vien#sdt=<số>` là tới đúng người. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
+- **Nối với tài trợ:** Tài trợ thành viên › Mã đã phát › Mở tài khoản là tới đúng người, ngay trong thẻ đang mở. Link ngoài dạng `<app>/admin/hoc-vien#sdt=<số>` vẫn chạy. Số được gỡ khỏi địa chỉ ngay và giữ qua bước đăng nhập.
 - **Chưa có:** đếm buổi Mentor 1-1, Giáo viên 1-1 đã học (docs/04).
 - **Chữ học viên đọc:** `UI_TEXT.thuGot`, `thuApp`, `thuMt`, `tkKhoa`, `tkKhoaRa` (admin › Chữ giao diện).
 - **Kiểm:** `node scripts/hoc-vien-test.js`.
@@ -1917,7 +1919,7 @@ Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi g
 
 Anh yêu cầu gắn chân trang của web giới thiệu vào mọi trang con (Tư vấn lộ trình, Học thử, Học phí...). Kiểm: `node scripts/chan-trang-test.js`.
 
-- **Ở đâu:** mọi trang khách xem khi chưa đăng nhập, do khung gắn một lần (`Khung.tsx` gọi `next/man/nen/ChanTrang.tsx`), trang mới tự có. Màn làm bài, thi và người đã đăng nhập (kể cả đang dùng thử) thì không có. Trang nhận voucher chạy ở web, có chân trang riêng cùng chữ (`tai-tro-dung.js` repo web).
+- **Ở đâu:** mọi trang khách xem khi chưa đăng nhập, do khung gắn một lần (`Khung.tsx` gọi `next/man/nen/ChanTrang.tsx`), trang mới tự có. Màn làm bài, thi và người đã đăng nhập (kể cả đang dùng thử) thì không có.
 - **Chữ sửa một nơi:** Quản trị web › Chân trang, Chính sách. Web ghi ra `assets/data/chan-trang.json`, app đọc khi khách cuộn gần tới chân trang. Chưa đọc được thì hiện bản dự phòng `src/js/data/chan-trang.js`; web đổi chữ thì chạy `node scripts/chan-trang-chep.js` để chép lại.
 - **Số điện thoại, email, fanpage:** `A.CONTACT` (admin › Thông tin trung tâm). Cột Luyện thi chỉ có kỳ thi đang hiện (`A.examList`).
 - Điện thoại: đáy chân trang chừa chỗ thanh tab và bé nổi. Kiểu dáng: `.ct-foot` trong `app.css`.
@@ -2014,5 +2016,5 @@ Anh: "ẩn đi nút hỏi bé dâu ở trang khi đăng nhập học viên, khi 
 - **Khác mã giảm giá ITTs** (`PROMOS`, admin › Bán hàng › Mã giới thiệu): mã đó nhập ở trang thanh toán, giảm 100% cho đơn mua. Hai mã trùng tên, lưu và bật tắt riêng, ô nào chỉ đọc danh sách của ô đó.
 - **Không gồm** buổi Mentor 1-1, Giáo viên 1-1 (người dạy thật phải xếp lịch) và TOEIC (đang ẩn).
 - **Mã không dùng được:** sai, đang tắt, hết hạn nhập, hết lượt, mất mạng: báo ngay dưới ô mã, chưa tạo tài khoản, chữ đã gõ còn nguyên. Để trống ô mã thì tạo như thường.
-- **Quản lý:** admin › Bán hàng › Tài trợ thành viên, khối Mã giới thiệu lúc tạo tài khoản: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
+- **Quản lý:** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu: thêm mã, sửa số người, ngày cuối, gói, tắt bật, chép link, xem ai đã dùng, sang trang Học viên để thu hồi.
 - **Chữ:** `UI_TEXT` `signupMa`, `signupMaLead`, `loginMa`, `ma*`, `capMm`. **Kiểm:** `node scripts/ma-gioi-thieu-test.js`.
