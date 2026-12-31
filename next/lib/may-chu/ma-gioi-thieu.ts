@@ -19,10 +19,13 @@ export async function xemMa(p: P): Promise<TraLoi> { const r = await tim(db, p.m
 /* Đang trong giao dịch giữ khóa của số này; dòng mã khóa tới hết giao dịch nên hai người không cùng lấy lượt cuối */
 export async function nhanMa(c: Db, id: string, phone: string, p: P): Promise<TraLoi> {
   if (!(await tim(c, p.ma, true))) return loi('ma'); const r = await tim(c, p.ma), ma = maLuot(r.code, phone); /* đọc lại sau khi đã giữ dòng: đếm đủ lượt vừa ghi */
-  if ((await c.query("select 1 from referral_code_uses where referral_code_id = $1 and account_id = $2 union all select 1 from orders where status = 'granted' and code = $3", [r.id, id, ma])).rows[0]) return { ok: true, roi: 1, cap: await cap(c, id, phone) };
-  const e = hong(r); if (e) return loi(e);
+  const luot = !!(await c.query('select 1 from referral_code_uses where referral_code_id = $1 and account_id = $2', [r.id, id])).rows[0];
+  const don = (await c.query("select account_id, code, buyer_phone from orders where status = 'granted' and (code = $1 or account_id = $2)", [ma, id])).rows.find((o) => o.code === ma || maLuot(r.code, o.buyer_phone) === o.code);
+  const ghiLuot = () => c.query('insert into referral_code_uses (referral_code_id, account_id) values ($1, $2) on conflict do nothing', [r.id, id]);
+  if (don) { if (!luot && don.account_id === id) await ghiLuot(); return { ok: true, roi: 1, cap: await cap(c, id, phone) }; } /* có gói mà thiếu lượt thì ghi bù */
+  const e = luot ? '' : hong(r); /* có lượt mà chưa có gói (Sheet hỏng giữa chừng rồi chuyển sang): cấp bù, như ma.gs */ if (e) return loi(e);
   if (!(await ghiCap(c, id, phone, { id: ma, kt: r.app_months ? r.exam : '', thang: r.app_months, mm: r.mentor_months, ngay: r.mentor_days, ly: 'Mã giới thiệu ' + r.display_code, by: 'Tự động' }))) return loi('bad');
-  await c.query('insert into referral_code_uses (referral_code_id, account_id) values ($1, $2)', [r.id, id]);
+  await ghiLuot();
   return { ok: true, roi: 0, cap: await cap(c, id, phone) };
 }
 
