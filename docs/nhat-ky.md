@@ -4,13 +4,15 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Menu trái có một thang giãn cách** (Team academic: menu chật): app, trang quản trị, Cổng Mentor dùng chung; laptop thấp chỉ mở một nhánh. docs/10 mục 88, bài kiểm `scripts/gian-cach-menu-test.js`.
+- [app] **Nút trên thanh đầu trang đều nhau** (Team academic yêu cầu): cùng cao, bo góc, cỡ chữ, cỡ hình, khoảng cách ở app, màn làm bài, trang quản trị, Cổng Mentor; bài kiểm `nut-dau-trang-test.js`. docs/10 mục 87.
 - [app][web] **Nguyên tắc và bài kiểm cho thanh đầu trang** (anh yêu cầu): số mục, khoảng thở, trang khóa tách khỏi phần trong trang. Web, app chưa đổi giao diện, anh tạm ngưng để cân nhắc. docs/10 mục 87.
 - [app] **Cỡ hiển thị sẵn trên máy tính từ 90% lên 100%** (anh duyệt); nút Cỡ chữ đổi từ ba nút sang thanh kéo có điểm Mặc định, Lớn, Rất lớn (Team academic yêu cầu). Web giới thiệu theo cùng cỡ. docs/02 mục cuối, docs/10 mục 1, 2, 63, 85.
 - [app] **Người học chọn được phông chữ** trong hộp Cỡ chữ: Nunito, Be Vietnam Pro, Andika; mặc định vẫn Plus Jakarta Sans. docs/10 mục 86.
 - [app][web] **Chữ thường đậm thêm một chút** (nét 500 lên 560), Team academic thấy phông mặc định hơi mỏng. docs/10 mục 69.
 - [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu), bản đầu ba nút; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
 - [app][web] **Tài trợ thành viên về hết app, bỏ khỏi web** (anh yêu cầu): trang quản trị, trưởng nhóm, voucher, máy chủ; mã đã phát dùng như cũ, link và QR cũ tự sang app. Database thêm 3 bảng `sponsor_*` (bản 23, Vercel chưa có). Voucher vẫn in địa chỉ thetutors.edu.vn, web tự chuyển sang app. docs/luong/afi.md.
-- [app] **Database: chỉ thêm bảng, không đổi bảng đang có** (dev dặn, Team academic chuyển lời): bỏ cột `orders.referral_code_id` khỏi bản 22 (chưa chạy trên Vercel), thay bằng bảng `referral_code_uses`. `kiem-bang` chặn sửa bảng cũ từ bản 22.
+- [app] **Database: chỉ thêm bảng, không đổi bảng đang có** (dev dặn, Team academic chuyển lời): bỏ cột `orders.referral_code_id` khỏi bản 22 (chưa chạy trên Vercel), thay bằng bảng `referral_code_uses` nối mã với tài khoản (`account_id`, Team academic chốt). `kiem-bang` chặn sửa bảng cũ từ bản 22.
 - [app] **Sơ đồ database** (Team academic xin xem lại): đăng lại theo bản 22, phần chưa lên app.thetutors.edu.vn tô xanh; bảng mới quên đặt chỗ trên hình thì `npm run so-do` báo.
 - [app] **Nút Liên hệ trung tâm rút còn "Liên hệ"** (Team academic: "Liên hệ là đủ rồi"): nút, hộp mở ra, mục trong Hồ sơ. docs/02 mục Nút Hướng dẫn.
 - [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.

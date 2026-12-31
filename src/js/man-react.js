@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 2474dc5d8c32f233 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 68a4e7759c34f438 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -681,7 +681,7 @@
   function NutGio() {
     if (!A.muaOn()) return null;
     const n = A.cart.count();
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "chip-stat chip-cart relative no-underline text-ink max-820:px-2.5 max-820:py-0", "data-tour-at": "cart", href: A.url.cart(), title: "Giỏ hàng", "aria-label": "Giỏ hàng" + (n ? `, ${n} khóa` : ""), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "chip-stat chip-cart relative no-underline text-ink", "data-tour-at": "cart", href: A.url.cart(), title: "Giỏ hàng", "aria-label": "Giỏ hàng" + (n ? `, ${n} khóa` : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "cart", s: 18 }),
       n ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("i", { className: "not-italic absolute -top-1 -right-1 min-w-5 h-5 px-1.25 py-0 rounded-full bg-red text-white text-12 font-bold grid place-items-center border-2 border-card", children: n }) : null
     ] });
@@ -689,7 +689,7 @@
   var NutQuanTri = () => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" });
   function NutFanpage() {
     const link = [A.CONTACT.facebook2, A.CONTACT.facebook].find((u) => /^https?:\/\//.test(u || "")), ten = chu("followFb", "Theo dõi fanpage");
-    return link ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "chip-stat chip-btn chip-fb no-underline px-2.25 py-0", href: link, target: "_blank", rel: "noopener", title: ten, "aria-label": ten, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "fb", s: 20 }) }) : null;
+    return link ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "chip-stat chip-btn chip-fb no-underline", href: link, target: "_blank", rel: "noopener", title: ten, "aria-label": ten, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "fb", s: 20 }) }) : null;
   }
   function CumNut() {
     var _a, _b;
@@ -751,7 +751,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "side", "aria-label": "Điều hướng chính", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Logo, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", style: { gap: 4 }, "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheHoc, {})
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "page", children: [
@@ -779,6 +779,12 @@
     if (moi) lan++;
     const g = goc2;
     (0, import_react_dom2.flushSync)(() => g.render(v.full ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { id: "full", "data-re": "" }, lan) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Khung, { v, hash, lan })));
+    const s = moi ? o.querySelector(".side") : null, d = s && s.scrollHeight > s.clientHeight + 1 ? [...s.querySelectorAll("[aria-current=page],[aria-current=true]")].find((x) => x.offsetHeight) : null;
+    if (s && d) {
+      const r = s.getBoundingClientRect(), m = d.getBoundingClientRect(), z = r.height / s.clientHeight || 1;
+      if (m.bottom > r.bottom - 16 * z) s.scrollTop += (m.bottom - r.bottom) / z + 16;
+      else if (m.top < r.top + 16 * z) s.scrollTop -= (r.top - m.top) / z + 16;
+    }
   };
 
   // man/nen/TheChan.tsx

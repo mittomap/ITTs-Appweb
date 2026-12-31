@@ -42,12 +42,12 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
-    /* Mã giới thiệu: mã nào đã có thì ghi đè theo Sheet. Người đã dùng: đơn cấp có mã tính từ mã và số (ma-gioi-thieu.ts nhanMa) */
+    /* Mã giới thiệu: mã nào đã có thì ghi đè theo Sheet. Người đã dùng nối theo tài khoản của số đó */
     for (const o of doc(f, 'Ma gioi thieu')) {
       const m = (await c.query(`insert into referral_codes (code, display_code, audience, is_active, max_uses, last_day, exam, app_months, mentor_months, mentor_days, updated_by, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
         on conflict (code) do update set display_code = excluded.display_code, audience = excluded.audience, is_active = excluded.is_active, max_uses = excluded.max_uses, last_day = excluded.last_day, exam = excluded.exam, app_months = excluded.app_months, mentor_months = excluded.mentor_months, mentor_days = excluded.mentor_days, updated_by = excluded.updated_by, updated_at = excluded.updated_at returning id`,
         [o.ma, o.hien, o.ten, !!o.on, so(o.max), o.het || null, o.kt || '', so(o.thang), so(o.mm), so(o.ngay), o.by || '', luc(o.at) || new Date()])).rows[0].id;
-      for (const [sdt, at] of o.dung || []) await c.query("insert into referral_code_uses (referral_code_id, order_id, created_at) select $1, id, $3 from orders where status = 'granted' and code = $2 on conflict (order_id) do nothing", [m, 'ma' + bam('ma|' + o.ma + '|' + sdt).slice(0, 14), luc(at) || new Date()]);
+      for (const [sdt, at] of o.dung || []) if (tk.has(sdt)) await c.query('insert into referral_code_uses (referral_code_id, account_id, created_at) values ($1, $2, $3) on conflict (referral_code_id, account_id) do nothing', [m, tk.get(sdt), luc(at) || new Date()]);
     }
     for (const o of doc(f, 'Don hang')) {
       const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at, terms_agreed_at, opened_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21) returning *',
