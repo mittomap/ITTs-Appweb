@@ -651,7 +651,7 @@ export function guides() {
             </button>
           ) : null}
           <button type="button" className="qtr-btn ghost" data-a="admtourreset">
-            Hiện lại mọi hướng dẫn
+            Hiện lại hướng dẫn lần đầu
           </button>
         </div>
       </div>
