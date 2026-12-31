@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ec3d4ad05626a9fd */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu f8cdcb426b71d89e */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -4477,6 +4477,7 @@
           ] }, iK);
         })
       );
+      if (!g.items.some(Qt.shown)) return null;
       if (doc)
         return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "qtr-g qtr-g0", children: items }, gi);
       const open = Qt.navOpenG(g);
@@ -5526,7 +5527,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
             " chưa có tài khoản. Bạn có thể cấp gói trước, học viên tạo tài khoản bằng số này là nhận."
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-hv": "mo", "data-p": sdt, children: "Mở số này" })
-        ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "qtr-mute", children: X.busy ? "Đang tìm…" : X.q.trim() ? "Không tìm thấy học viên nào. Bạn thử số điện thoại, hoặc chỉ gõ tên." : "Chưa có học viên nào ở mục này." }) }),
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("p", { className: "qtr-mute", children: X.busy ? "Đang tìm…" : X.q.trim() ? "Không tìm thấy học viên nào. Bạn thử số điện thoại, hoặc chỉ gõ tên." : A.nvQt.vt() === "sales" ? "Mục này chưa có học viên nào do bạn phụ trách. Leader tư vấn chia học viên cho bạn ở trang này." : "Chưa có học viên nào ở mục này." }) }),
         X.ds && X.ds.length < X.tong ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { type: "button", className: "qtr-btn ghost self-start", "data-hv": "them", children: chuoi`Xem thêm (đang hiện ${X.ds.length} trên ${X.tong})` }) : null
       ] })
     ] });

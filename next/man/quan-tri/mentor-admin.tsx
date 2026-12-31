@@ -469,7 +469,7 @@ export function mqWatch() {
         </div>
       </div>
       {mqServer()}
-      {mqZoomCard()}
+      {A.nvQt.han() ? null : mqZoomCard()}
       {iss ? (
         <section className="qtr-card mqh-held" role="status">
           <p>

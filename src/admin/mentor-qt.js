@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu ec3d4ad05626a9fd */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu f8cdcb426b71d89e */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -708,7 +708,7 @@
         if (cu === S.MEERR && K.root.querySelector("#mp-code")) return;
       }
       const was = document.querySelector(".mp-login, .mp-boot");
-      K.render();
+      veGiu();
       if (was && S.ME && A.tourCheck) setTimeout(A.tourCheck, 200);
     });
   };
@@ -747,6 +747,15 @@
     return L && L.mine;
   });
   var mpTok = () => mpDemo() ? String(S.TEAMDEMO.tok || "") : String((A.mq.net() || {}).tok || "");
+  var veGiu = () => {
+    const O2 = ["mp-sdt", "mp-code"].map((id) => [id, (K.root.querySelector("#" + id) || {}).value || ""]), o2 = document.activeElement && document.activeElement.id;
+    K.render();
+    O2.forEach(([id, v]) => {
+      const i = K.root.querySelector("#" + id);
+      if (i && v) i.value = v;
+      if (i && id === o2) i.focus();
+    });
+  };
   var mpTokGo = () => {
     const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim(), NV = A.nvQt;
     if (NV.mpSdt) {
@@ -787,7 +796,7 @@
       N2.pinging = false;
       if (typeof N2.tok !== "string") N2.tok = "";
       if (first && !S.ME) {
-        if (document.querySelector(".mp-login, .mp-boot")) K.render();
+        if (document.querySelector(".mp-login, .mp-boot")) veGiu();
       }
     });
   };
@@ -832,9 +841,9 @@
       const s = A.mq.srv() + (S.ME ? 1 : 0);
       if (s !== S.mpSrvSeen) {
         S.mpSrvSeen = s;
-        if (!(document.activeElement && document.activeElement.id === "mp-code")) {
+        if (!(document.activeElement && /^mp-(code|sdt)$/.test(document.activeElement.id))) {
           mpLoad();
-          K.render();
+          veGiu();
         }
       }
       if (S.ME && K.route === "mhome" && !document.querySelector(".dlg-back")) {

@@ -998,6 +998,7 @@ export const send = (act: string, p?: Record<string, any> | null): Promise<TraLo
     .then((r) => r.json())
     .then((res) => {
       if (res && typeof res === 'object') Object.defineProperty(res, '_t0', { value: t0, enumerable: false });
+      if (res && res.error === 'quyen') res.error = 'Việc này ngoài phần việc của bạn. Cần thì bạn nhờ Admin.'; /* nhân viên có chức danh giới hạn: các chỗ báo lỗi hiện thẳng câu này */
       /* Phản hồi cũ (gửi trước thao tác cuối): bỏ cả gói, không ghi trạng thái, phòng, tạm nghỉ; hỏi lại ngay */
       if (res && res.state && seq < SEQ.mut) {
         RS.busy = Math.max(0, (RS.busy || 0) - 1);

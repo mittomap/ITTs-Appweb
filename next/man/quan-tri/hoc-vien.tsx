@@ -133,7 +133,7 @@ export function hocVien() {
                   </button>
                 </>
               ) : (
-                <p className="qtr-mute">{X.busy ? 'Đang tìm…' : X.q.trim() ? 'Không tìm thấy học viên nào. Bạn thử số điện thoại, hoặc chỉ gõ tên.' : 'Chưa có học viên nào ở mục này.'}</p>
+                <p className="qtr-mute">{X.busy ? 'Đang tìm…' : X.q.trim() ? 'Không tìm thấy học viên nào. Bạn thử số điện thoại, hoặc chỉ gõ tên.' : A.nvQt.vt() === 'sales' ? 'Mục này chưa có học viên nào do bạn phụ trách. Leader tư vấn chia học viên cho bạn ở trang này.' : 'Chưa có học viên nào ở mục này.'}</p>
               )}
             </section>
           )}

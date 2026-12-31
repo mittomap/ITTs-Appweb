@@ -61,7 +61,7 @@ export function nav() {
           <Fragment key={iK}>
             <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
-              <span>{s.name}</span>
+              <span>{s.menu || s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
               {nr ? (
                 <b className="min-w-5 h-5 px-1.5 py-0 rounded-full bg-red text-white text-[11.5px] font-bold inline-grid place-items-center flex-none" title={mn ? mn.t : Qt.TODO_N[s.id] || ''}>
@@ -90,6 +90,7 @@ export function nav() {
         );
       }),
     );
+    if (!g.items.some(Qt.shown)) return null; /* chức danh này không có mục nào trong nhóm */
     if (doc)
       return (
         <div key={gi} className="qtr-g qtr-g0">

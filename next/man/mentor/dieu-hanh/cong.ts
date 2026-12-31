@@ -70,7 +70,7 @@ export const mpLoad = (force?: boolean) => {
       if (cu === S.MEERR && K.root.querySelector<any>('#mp-code')) return;
     }
     const was = document.querySelector<any>('.mp-login, .mp-boot');
-    K.render();
+    veGiu();
     if (was && S.ME && A.tourCheck) setTimeout(A.tourCheck, 200); /* vừa đăng nhập: chạy tour lần đầu */
   });
 };
@@ -122,6 +122,17 @@ export const mpMyLive = () =>
      (token lấy từ máy chủ qua ping, quản trị đặt ở admin › Tài khoản Mentor; chữ ở Cài đặt Mentor › Chữ, mpTok*) */
 /* Token dùng thử: máy chủ trả qua ping; bản demo lấy bản đặt trên máy này. Bấm token là tự điền ô (gõ trên điện thoại dễ sai dấu -) */
 export const mpTok = () => (mpDemo() ? String(S.TEAMDEMO.tok || '') : String((A.mq.net() || {}).tok || ''));
+/* Vẽ lại màn đăng nhập mà giữ chữ đang gõ, ô đang đứng (máy chủ trả lời chậm, giữa lúc đang gõ) */
+const veGiu = () => {
+  const O = ['mp-sdt', 'mp-code'].map((id) => [id, (K.root.querySelector<any>('#' + id) || {}).value || '']),
+    o = document.activeElement && document.activeElement.id;
+  K.render();
+  O.forEach(([id, v]) => {
+    const i = K.root.querySelector<any>('#' + id);
+    if (i && v) i.value = v;
+    if (i && id === o) i.focus();
+  });
+};
 export const mpTokGo = () => {
   const v = String((K.root.querySelector<any>('#mp-code') || {}).value || '').trim(),
     NV = (A as any).nvQt;
@@ -166,7 +177,7 @@ export const mpPing = () => {
     N2.pinging = false;
     if (typeof N2.tok !== 'string') N2.tok = '';
     if (first && !S.ME) {
-      if (document.querySelector<any>('.mp-login, .mp-boot')) K.render();
+      if (document.querySelector<any>('.mp-login, .mp-boot')) veGiu();
     }
   });
 };
@@ -218,9 +229,9 @@ export function batDau() {
     const s = A.mq.srv() + (S.ME ? 1 : 0);
     if (s !== S.mpSrvSeen) {
       S.mpSrvSeen = s;
-      if (!(document.activeElement && document.activeElement.id === 'mp-code')) {
+      if (!(document.activeElement && /^mp-(code|sdt)$/.test(document.activeElement.id))) {
         mpLoad();
-        K.render();
+        veGiu();
       }
     }
     if (S.ME && K.route === 'mhome' && !document.querySelector<any>('.dlg-back')) {

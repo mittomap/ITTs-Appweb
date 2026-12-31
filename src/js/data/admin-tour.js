@@ -141,6 +141,11 @@
     C('taitro', '.qtr-tabs', 'Các thẻ của mục này', 'Đợt tài trợ: tặng khóa nào, mấy tháng, kèm gì. Mã đã phát: ai dùng mã nào, đang có gói nào, từ đó mở được tài khoản của người đó.', 'win'),
     S('hocvien', 'hv-loc', 'Danh sách học viên', 'Mọi tài khoản học viên nằm ở đây. Gõ số điện thoại hoặc tên để tìm, bấm vào một người để xem lộ trình, khóa đã mua, Mentor còn lại.', 'think'),
 
+    /* Nhân viên, chờ duyệt */
+    S('nhanvien', 'nv-them', 'Thêm nhân viên', 'Điền tên, số điện thoại, chọn chức danh. Lưu xong có mật khẩu để gửi riêng cho người đó.', 'hi'),
+    S('nhanvien', 'nv-cay', 'Cây nhân sự', 'Người quản lý ở trên, người trong nhóm thụt vào bên dưới. Ai nghỉ thì bấm Khóa, máy của người đó thoát ngay.', 'think'),
+    S('choduyet', 'cd-ds', 'Chính sách chờ duyệt', 'Leader soạn ưu đãi, đợt tài trợ thì nằm ở đây. Bạn so cột Đang chạy với cột Xin đổi thành, rồi bấm Duyệt hoặc Từ chối.', 'hi'),
+
     /* Đăng ký thi */
     S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Đăng nhập bằng mật khẩu máy chủ là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
     S('examregs', 'er-links', 'Tra lịch thi', 'Danh bạ đơn vị tổ chức thi có link tới trang lịch của từng nơi. Học viên không thấy danh bạ này.', 'think'),
@@ -210,6 +215,10 @@
       'Mở Học viên ở menu, tìm số điện thoại, bấm vào tên.', 'Bấm Cấp gói, nhập số tháng app hoặc số ngày Mentor đã thỏa thuận. Buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, bạn ghi ở bảng theo dõi của trung tâm.', 'Đọc lại tên học viên trong hộp, ghi lý do, rồi bấm Cấp gói.', 'Học viên chưa có tài khoản thì vẫn cấp được. Dặn học viên tạo tài khoản bằng đúng số đó.', 'Cấp nhầm mà học viên chưa nhận: bấm Rút lại ở Lịch sử. Đã nhận thì bấm Thu hồi, rồi cấp lại số đúng.'], '#/hoc-vien', ''),
     G('Bán hàng', 'Thu hồi gói, tạm khóa tài khoản', 'Khi đã hoàn tiền, cấp nhầm, hoặc tài khoản vi phạm điều khoản.', [
       'Mở Học viên ở menu, bấm vào tên học viên.', 'Thu hồi: bấm Thu hồi ở dòng gói cần đóng, ghi lý do. Học viên đọc được lý do này.', 'Gói đóng khi app của học viên mở và có mạng. Tiến độ học vẫn còn.', 'Gói từ mã tài trợ: muốn trả lại suất thì thu hồi ở mục Tài trợ thành viên, thẻ Mã đã phát.', 'Tạm khóa: bấm Tạm khóa ở mục Tài khoản, ghi lý do. Muốn cho học lại thì bấm Mở khóa.'], '#/hoc-vien', ''),
+    G('Nhân sự', 'Thêm nhân viên mới', 'Khi có người mới vào làm hoặc đổi việc.', [
+      'Mở Nhân sự › Nhân viên, bấm Thêm nhân viên.', 'Điền tên, số điện thoại, chọn chức danh và người quản lý. Dưới ô chức danh có ghi người đó làm được gì.', 'Bấm Lưu, rồi bấm Chép tin nhắn và gửi riêng cho người đó. Đóng hộp là không xem lại được mật khẩu.', 'Người đó mở trang quản trị, đăng nhập bằng số điện thoại. Mentor thì vào Cổng Mentor.', 'Quên mật khẩu thì bấm Mật khẩu mới. Nghỉ làm thì bấm Khóa, máy của người đó thoát ngay.'], 'nhan-vien'),
+    G('Nhân sự', 'Duyệt chính sách leader gửi', 'Khi mục Chờ duyệt có số đỏ.', [
+      'Mở Nhân sự › Chờ duyệt.', 'So cột Đang chạy với cột Xin đổi thành.', 'Bấm Duyệt, hoặc Từ chối kèm lý do. Người soạn đọc được lý do này.', 'Duyệt xong có hộp nhắc Xuất bản thì bạn mở trang Xuất bản, học viên mới thấy.'], 'cho-duyet'),
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
@@ -266,6 +275,11 @@
     'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
     'm-hocvien': { name: 'Menu: Học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
+    'nv-them': { name: 'Nhân viên: Nút Thêm nhân viên' },
+    'nv-cay': { name: 'Nhân viên: Cây nhân sự', srv: 1 }, /* chỉ có khi máy chủ trả danh sách: nhan-vien-ui-test.js kiểm */
+    'cd-ds': { name: 'Chờ duyệt: Danh sách yêu cầu', srv: 1 },
+    'm-nhanvien': { name: 'Menu: Nhân viên', side: 'right' },
+    'm-choduyet': { name: 'Menu: Chờ duyệt', side: 'right' },
     'hv-loc': { name: 'Học viên: Ô tìm và hàng nút lọc', srv: 1 }, /* chỉ có khi máy chủ trả danh sách: hoc-vien-test.js kiểm */
     'm-consults': { name: 'Menu: Yêu cầu tư vấn', side: 'right' },
     'm-RULES': { name: 'Menu: Quy tắc học', side: 'right' },
@@ -361,6 +375,8 @@
     mentorcfg: { name: 'Mentor › Khung giờ & phòng', re: R('khung-gio-mentor'), go: () => '#/khung-gio-mentor' },
     taitro: { name: 'Tài trợ thành viên', re: R('tai-tro'), go: () => '#/tai-tro' },
     hocvien: { name: 'Học viên', re: R('hoc-vien'), go: () => '#/hoc-vien' },
+    nhanvien: { name: 'Nhân viên', re: R('nhan-vien'), go: () => '#/nhan-vien' },
+    choduyet: { name: 'Chờ duyệt', re: R('cho-duyet'), go: () => '#/cho-duyet' },
     examregs: { name: 'Đăng ký thi', re: R('ho-so-thi'), go: () => '#/ho-so-thi' },
     examreg: { name: 'Một đăng ký thi', re: /^#\/ho-so-thi\/[^/]+$/, go: () => '#/ho-so-thi' },
     publish: { name: 'Xuất bản & sao lưu', re: R('xuat-ban'), go: () => '#/xuat-ban' },
