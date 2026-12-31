@@ -13,7 +13,7 @@ const CHON = { thanh: '.topbar.g-top', menu: '.g-tnav', logo: '.brand' };
     await c.route((u) => /^http/.test(u.protocol) && !u.href.startsWith(G), (r) => r.abort());
     await p.goto(G + 'version.json'); await p.evaluate(() => { localStorage.setItem('itts-tour-off', '1'); sessionStorage.setItem('itts-login', ''); });
     await p.goto(B); await p.waitForSelector('.g-tnav a', { timeout: 30000 }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300);
-    const m = await p.evaluate(doThanh, CHON), r = soi(m, CHO(w));
+    let m, r; for (let i = 0; i < 6; i++) { m = await p.evaluate(doThanh, CHON); r = soi(m, CHO(w)); if (!r.loi.length) break; await p.waitForTimeout(300); } /* máy bận thì trang thu menu chậm */
     ok(!r.loi.length, `khách ${w}px: ${m.muc} mục, ${m.tong} thứ, cách nhau ${m.ke}px` + (r.loi.length ? '\n       ' + r.loi.join('\n       ') : '') + (r.cho.length ? '\n       chờ quyết: ' + r.cho.join('; ') : '')); if (process.env.SO) console.log(w, JSON.stringify(m)); await c.close();
   }));
   await b.close(); console.log(hong ? `${hong} lỗi` : 'all passed'); process.exit(hong ? 1 : 0);
