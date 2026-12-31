@@ -29,6 +29,7 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 >
 > **Đợt 5 (30/12/2026): ba nhóm bán.** Đầy đủ: docs/02 mục "Ba nhóm bán: App, Mentor, Giáo viên 1-1". Kiểm: `node scripts/kem1-test.js`.
 > - App theo tháng; Mentor theo ngày, theo tháng, theo buổi (Mentor 1-1); Giáo viên 1-1 theo buổi, một giá. Đã bỏ: App kèm Mentor, tab Học 1 kèm 1, giá Giáo viên theo B1, B2, gói chấm 10 bài, buổi 90 phút.
+> - **Giá, thời hạn, giờ trực không gõ vào màn nào** (anh 31/12/2026): đọc `A.GOAL`, `A.MENTOR_UNITS`, `A.TUTOR`, `A.PAYMENT`, `A.hanV()`. `node scripts/noi-gia-test.js` đổi thử mọi số rồi đọc mọi màn, còn số cũ là kêu; chạy sau mỗi lần thiết kế lại. Thời hạn sửa ở admin › Bảng giá (Giáo viên, Mentor 1-1) và Thanh toán.
 > - Chọn gói, giá, câu Zalo, khung hiện: hàm `A.k1*` cuối `goal-calc.js` (web chép nguyên file). Đừng viết lại cách tính ở chỗ khác.
 
 > **Chân trang của trung tâm** ở mọi trang khách (30/12/2026): `next/man/nen/ChanTrang.tsx`, docs/02 mục "Chân trang trung tâm ở trang khách". Kiểm: `node scripts/chan-trang-test.js`.
@@ -67,6 +68,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 | `data/ban.js`, `ban.js` | `A.MENTOR_UNITS` (giá theo ngày `day`, theo tháng `month`: `table` ghi giá từng số lượng, ô trống mới tính theo `price`, `step`, `maxOff`; `week` đã tắt, gói cũ vẫn dùng tới hết hạn; `tam` = giá tạm), `A.TUTOR` (theo buổi: `gia` bảng giá theo mốc, `goi` 8 mục buổi học dùng được cho, `co`, `khong`, `gap` khối Cách gặp Mentor, `thu` 4 gói thử đang tắt), `A.CAMPS` (chiến dịch); tìm gói Mentor theo mã `md:3` (3 ngày), `mm:1` (1 tháng), `mw:2` (tuần, gói cũ): `A.mentorPk`, mã cũ `mt5`, `mu3`... tự đổi (`A.mentorId`) |
 
 Module không bán, không tặng từ 30/12/2026 (mở hết cho mọi người). Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
+
+**Mã giới thiệu lúc tạo tài khoản** (ITTs, 31/12/2026) khác `PROMOS` (mã giảm ở thanh toán): máy chủ tự cấp gói, `ma.gs`, docs/luong/nen-chung.md.
 
 **Cấp, thu hồi gói ngoài app:** admin › Học viên, `src/admin/hoc-vien.js` (`cap`, `thu`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` rút lại, `thu=app` hoặc `mentor` thu hồi; app đóng gói ở `js/thu-hoi.js`), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
 

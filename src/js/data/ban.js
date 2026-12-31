@@ -24,7 +24,7 @@
      thu: gói thử giá thấp, đang tắt hết vì chỉ bán ba nhóm; ai = mentor hoặc gv; at = kiem-tra (sau bài kiểm tra trình độ), bai-noi (sau bài Nói), cau-sai (Sổ câu sai).
      v: kiểu dữ liệu; bản nháp admin kiểu cũ (chưa có v: 2) lấy mục, chữ mới, giữ giá đã sửa (content.js) */
   A.TUTOR = {
-    v: 2, on: true, tam: false, mins: 60, max: 20, exams: 'VSTEP, APTIS, TOEIC',
+    v: 2, on: true, tam: false, mins: 60, max: 20, han: 6 /* dùng trong mấy tháng, {hanBuoi} */, doi: 24 /* dời lịch báo trước mấy giờ, {doiGio}. App, web, chính sách cùng đọc (A.hanV) */, exams: 'VSTEP, APTIS, TOEIC',
     title: 'Mentor và Giáo viên 1-1', sub: 'Thêm người hỏi bài, chữa bài hoặc dạy riêng cho bạn.', titleB: 'Học 1-1 theo buổi', subB: 'Mỗi buổi {phut} phút, một người dạy một học viên.', btn: 'Liên hệ tư vấn viên',
     ask: 'mình muốn học theo buổi với {ai}, {kythi}', askS: 'Mình quan tâm: {goi}. Mình chọn {n} buổi, giá {gia}', askS0: 'Mình chọn {n} buổi, giá {gia}', askU: 'mình muốn mua {goi}, {kythi}', askUS: 'Mình thấy giá {gia}', askThu: 'mình muốn hỏi gói {goi}, {kythi}',
     gia: [
@@ -35,24 +35,24 @@
       { buoi: 20, mentor: 3100000, gv: 5200000 }
     ],
     goi: [
-      { id: 'len-bac', on: true, icon: 'chart', name: 'Lên một bậc', need: 'Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm', mentor: false, gv: true, buoi: '15, 20', exams: '',
+      { id: 'len-bac', on: true, icon: 'chart', mau: '#1D4ED8', name: 'Lên một bậc', need: 'Cần cao hơn một bậc so với hiện tại | [TOEIC] Cần tăng một mốc điểm', mentor: false, gv: true, buoi: '15, 20', exams: '',
         tips: ['Buổi đầu lập kế hoạch theo chỗ bạn mất điểm nhiều nhất', 'Giữa chừng làm đề thi thử ở nhà, vào buổi học chữa đề đó', 'Buổi cuối chữa thêm một đề'] },
-      { id: 'ky-nang', on: true, icon: 'wrench', name: 'Chữa kỹ năng yếu', need: 'Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc', mentor: true, gv: true, buoi: '5, 10', exams: '',
+      { id: 'ky-nang', on: true, icon: 'wrench', mau: '#C2410C', name: 'Chữa kỹ năng yếu', need: 'Yếu một trong bốn kỹ năng | [TOEIC] Yếu Nghe hoặc Đọc', mentor: true, gv: true, buoi: '5, 10', exams: '',
         tips: ['Buổi đầu tìm lỗi lặp lại', 'Các buổi sau luyện từng phần', 'Làm trọn đề kỹ năng đó ở nhà, vào buổi học chữa'] },
-      { id: 'cham-chua', on: true, icon: 'pen', name: 'Chấm chữa bài', need: 'Đã làm bài, cần người chữa', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
+      { id: 'cham-chua', on: true, icon: 'pen', mau: '#7C3AED', name: 'Chấm chữa bài', need: 'Đã làm bài, cần người chữa', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
         tips: ['Bạn gửi bài trước buổi học 24 giờ', '[APTIS] Mỗi buổi chữa một đề Viết hoặc một đề Nói', '[VSTEP] Mỗi buổi chữa một bài luận hoặc một đề Nói', 'Sửa lỗi ngay tại buổi học, có điểm ước tính'] },
-      { id: 'thi-noi', on: true, icon: 'mic', name: 'Thi thử Nói', need: 'Sắp thi, muốn quen phòng thi', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
+      { id: 'thi-noi', on: true, icon: 'mic', mau: '#BE185D', name: 'Thi thử Nói', need: 'Sắp thi, muốn quen phòng thi', mentor: true, gv: true, buoi: '5, 10', exams: 'VSTEP, APTIS',
         tips: ['12 phút thi liền, không dừng, không nhắc', 'Khoảng 30 phút nhận điểm ước tính, nghe lại bản ghi và chữa', 'Thời gian còn lại làm lại phần yếu nhất'] },
-      { id: 'phat-am', on: true, icon: 'volume', name: 'Phát âm rõ', need: 'Người nghe hay hỏi lại', mentor: true, gv: true, buoi: '10', exams: '',
+      { id: 'phat-am', on: true, icon: 'volume', mau: '#0F766E', name: 'Phát âm rõ', need: 'Người nghe hay hỏi lại', mentor: true, gv: true, buoi: '10', exams: '',
         tips: ['Luyện âm cuối và các cặp âm hay nhầm', 'Luyện trọng âm, nối âm, ngữ điệu', 'Ghi âm ở buổi đầu và buổi cuối để bạn so sánh'] },
-      { id: 'noi-tu-tin', on: true, icon: 'smile', name: 'Nói tự tin', need: 'Biết từ mà không dám nói', mentor: true, gv: true, buoi: '10', exams: '',
+      { id: 'noi-tu-tin', on: true, icon: 'smile', mau: '#A16207', name: 'Nói tự tin', need: 'Biết từ mà không dám nói', mentor: true, gv: true, buoi: '10', exams: '',
         tips: ['Mỗi buổi một chủ đề', 'Nói từ 30 giây, tăng dần lên 2 phút', '[VSTEP, APTIS] Hai buổi cuối nói theo đề thi'] },
-      { id: 'nuoc-rut', on: true, icon: 'timer', name: 'Ôn nước rút', need: 'Còn 2 đến 4 tuần là thi', mentor: false, gv: true, buoi: '5', exams: '',
+      { id: 'nuoc-rut', on: true, icon: 'timer', mau: '#0369A1', name: 'Ôn nước rút', need: 'Còn 2 đến 4 tuần là thi', mentor: false, gv: true, buoi: '5', exams: '',
         tips: ['Bạn làm đề ở nhà, buổi học dành để chữa', 'Giáo viên chọn những phần dễ lấy điểm để ôn trước'] },
-      { id: 'lay-goc', on: true, icon: 'layers', name: 'Lấy lại gốc', need: 'Mất gốc, cần học lại từ đầu', mentor: true, gv: true, buoi: '15, 20', exams: '',
+      { id: 'lay-goc', on: true, icon: 'layers', mau: '#4D7C0F', name: 'Lấy lại gốc', need: 'Mất gốc, cần học lại từ đầu', mentor: true, gv: true, buoi: '15, 20', exams: '',
         tips: ['Phần lớn thời gian học ngữ pháp và từ vựng nền', 'Sau đó viết câu, nói câu', 'Buổi cuối kiểm tra lại'] }
     ],
-    co: { mentor: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'], gv: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Giáo viên lập kế hoạch học cho bạn', 'Mục tiêu nào cũng một giá', 'Dùng trong 6 tháng, dời lịch báo trước 24 giờ'] },
+    co: { mentor: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Dùng trong {hanBuoi} tháng, dời lịch báo trước {doiGio} giờ'], gv: ['Buổi học riêng {phut} phút, hẹn giờ trước', 'Giáo viên lập kế hoạch học cho bạn', 'Mục tiêu nào cũng một giá', 'Dùng trong {hanBuoi} tháng, dời lịch báo trước {doiGio} giờ'] },
     gap: ['Cần có gói app còn hạn, vì Mentor gỡ câu sai và bài ngắn trong app', 'Giờ trực {gio}', 'Mỗi lượt gọi tối đa {luot} phút, hợp một câu hỏi hoặc một đoạn bài ngắn', 'Trong ngày hỏi bao nhiêu lượt cũng được, hỏi thêm thì xếp hàng lại', 'Vào phòng theo thứ tự, thời gian chờ tùy số người lúc đó'],
     khong: { mentor: ['Hỏi bài ngoài buổi học'], gv: ['Hỏi bài ngoài buổi học'] },
     thu: [
@@ -69,7 +69,7 @@
         { t: 'Hướng dẫn chi tiết từng bài', s: 'Giáo viên giảng từng bước. Chưa hiểu chỗ nào, hỏi ngay chỗ đó.' },
         { t: 'Sửa lỗi ngay trong buổi', s: 'Sai âm nào, câu nào, giáo viên chỉ ra ngay để bạn nói, viết lại.' },
         { t: 'Tiết kiệm thời gian học', s: 'Phần đã vững thì bỏ qua. Cả {phut} phút dành cho chỗ bạn còn sai.' },
-        { t: 'Bận thì dời được lịch', s: 'Hẹn giờ trước từng buổi, cần dời thì báo trước 24 giờ.' }
+        { t: 'Bận thì dời được lịch', s: 'Hẹn giờ trước từng buổi, cần dời thì báo trước {doiGio} giờ.' }
       ],
       vd: {
         t: 'Buổi đầu của Minh', nhan: 'Ví dụ minh họa', s: 'Đang A2, cần B1, còn 2 tháng là thi',

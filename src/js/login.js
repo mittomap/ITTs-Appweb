@@ -12,7 +12,9 @@
   const T = (k, d) => { const v = A.uiRaw(k); return v != null && v !== '' ? String(v) : d || ''; };
   const esc = (s) => A.esc(s);
   /* '' là đã vào (trang tự tải lại); khác '' là câu báo lỗi */
+  const MA = 'itts-ma-cho', maCho = () => { try { return sessionStorage.getItem(MA) || ''; } catch (e) { return ''; } }, maGiu = (v) => { try { if (v) sessionStorage.setItem(MA, v); else sessionStorage.removeItem(MA); } catch (e) { /* bỏ qua */ } };
   const tkGo = async (mode, phone, pw, N, truoc) => {
+    if (mode === 'signup') { if (N.ma) { const e = await A.tk.ma(N.ma); if (e) return { m: A.maErr(e), f: 'ma' }; } maGiu(N.ma); } /* mã sai thì chưa tạo tài khoản */
     const sk = await A.tk.mark(phone, pw);
     if (mode === 'signup') { if (await A.tk.taken(phone, pw)) return T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'); if (truoc) truoc(); return A.auth.signup(Object.assign({}, N, { sk })); }
     const m = A.tk.khoa(phone) ? ' ' : A.auth.login(phone, pw, { sk }); if (!m) return ''; /* có trên máy này và đúng mật khẩu */
@@ -24,18 +26,19 @@
     let mode = tab === 'signup' || (tab == null && why === 'buy') ? 'signup' : 'login', err = ''; /* khách bấm thanh toán: phần lớn là người mới, mở sẵn thẻ Tạo tài khoản */
     const F = A.afi, codeOn = !!(F && F.cfg().on !== false); const code = codeOn ? F.here() : ''; let busy = false; /* đang ở trang voucher (luồng [afi]): vào tài khoản xong là tự mở khóa. Hộp này không có ô nhập mã (anh bỏ 27/12/2026) */
     const prev = document.activeElement;
+    let oMa = false; /* ô mã giới thiệu: bấm "Có mã giới thiệu?" mới mở (anh, 31/12/2026) */
     const el = document.createElement('div');
     el.className = 'dlg-back';
     const fld = (id, label, type, ac, ph) => `<div class="field${err && err.f === id ? ' er-bad' : ''}"><label for="lg-${id}">${label}</label><input id="lg-${id}" type="${type}" autocomplete="${ac}"${ph ? ` placeholder="${esc(ph)}"` : ''}${type === 'tel' ? ' inputmode="numeric"' : ''}${err && err.f === id ? ' aria-describedby="lg-er" aria-invalid="true"' : ''}>${err && err.f === id ? `<p class="er-err" id="lg-er" role="alert">${esc(err.m)}</p>` : ''}</div>`; /* câu báo nằm ngay dưới ô sai: màn nhỏ khỏi cuộn mới thấy */
     const paint = (keep) => {
       const qcCu = keep && !!(el.querySelector('[data-qc]') || {}).checked, vals = {}; if (keep) el.querySelectorAll('input').forEach((i) => { if (i.id) vals[i.id] = i.value; });
-      const lead = mode === 'signup' && why !== 'afi' ? T('signupLead', 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.') : T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
+      const lead = mode === 'signup' && why !== 'afi' ? (why === 'ma' ? T('signupMaLead', 'Mã {ma} đã điền sẵn. Tạo tài khoản xong, app mở khóa học cho bạn.').replace('{ma}', maCho()) : '') || T('signupLead', 'Tạo tài khoản miễn phí để lưu tiến độ, mua khóa và hỏi Mentor.') : (maCho() && !code ? T('loginMa', 'Đăng nhập xong, app mở khóa theo mã {ma}.').replace('{ma}', maCho()) : '') || T('loginWhy_' + (why || ''), '') || T('loginLead', 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.');
       el.innerHTML = `<section class="dlg lg-dlg text-left items-stretch rounded-22 [border:0]" role="dialog" aria-modal="true" aria-labelledby="dlg-t"><button class="dlg-x" data-lg="x" aria-label="Đóng">×</button>
         <div class="lg-head">${A.buddyArt ? `<span class="lg-be" aria-hidden="true">${A.buddyArt(mode === 'login' ? 'hi' : 'win', 60)}</span>` : ''}<div><h2 id="dlg-t">${esc(mode === 'login' ? T('loginTitle', 'Đăng nhập') : T('signupTitle', 'Tạo tài khoản'))}</h2>${mode === 'login' && why === 'afi' ? '' : `<p class="muted m-0 text-[14.5px]">${esc(lead)}</p>`}</div></div>
         <div class="sh-seg lg-seg self-start" role="tablist" aria-label="Đăng nhập hoặc tạo tài khoản"><button type="button" role="tab" data-lg="login" aria-selected="${mode === 'login'}">${esc(T('loginTab', 'Đăng nhập'))}</button><button type="button" role="tab" data-lg="signup" aria-selected="${mode === 'signup'}">${esc(T('signupTab', 'Tạo tài khoản'))}</button></div>
         <form class="stack lg-form gap-3" novalidate>${mode === 'login'
           ? fld('u', esc(T('loginUser', 'Tài khoản hoặc số điện thoại')), 'text', 'username') + fld('p', esc(T('loginPass', 'Mật khẩu')), 'password', 'current-password')
-          : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + fld('pw2', esc(T('signupPass2', 'Nhập lại mật khẩu')), 'password', 'new-password') + (code && F.ves[F.codeOf(code)] ? `<p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` : '')}
+          : fld('n', esc(T('signupName', 'Họ và tên')), 'text', 'name') + fld('ph', esc(T('signupPhone', 'Số điện thoại')), 'tel', 'tel', '0901234567') + fld('pw', esc(T('signupPass', 'Mật khẩu (ít nhất 5 ký tự)')), 'password', 'new-password') + fld('pw2', esc(T('signupPass2', 'Nhập lại mật khẩu')), 'password', 'new-password') + (code ? '' : oMa || maCho() || (err && err.f === 'ma') ? fld('ma', esc(T('signupMa', 'Mã giới thiệu')), 'text', 'off') : (A.AFI || {}).oMa === false ? '' /* admin › Tài trợ thành viên tắt; link kèm mã vẫn hiện ô */ : `<button type="button" class="b-link self-start [border:0] [background:none] px-0 py-2.5 [font-family:inherit] [line-height:inherit] [font-style:inherit] text-14 font-semibold text-[color:var(--accent-ink,var(--orange))] cursor-pointer underline underline-offset-4" data-lg="ma">${esc(T('signupMaMo', 'Có mã giới thiệu?'))}</button>`) + (code && F.ves[F.codeOf(code)] ? `<p class="muted lg-small">${esc(F.tx('signNote2', { ma: F.show(code) }))}</p>` : '')}
           ${mode === 'login' && code && F.codeOf(code).length === 8 ? `<p class="muted lg-small">${esc(F.tx('signNote', { ma: F.show(code) }))}</p>` : ''}
           ${mode === 'signup' ? `<p class="muted lg-small lg-priv">${((t) => A.csTx(t.includes('{baomat}') ? t : t + ' {baomat}'))(A.uiTx('signupPrivacy'))}</p>${A.doLuong ? A.doLuong.o() : ''}` : ''}${err && !err.f ? `<p class="er-err" role="alert">${esc(err.m)}</p>${err.khoa && A.zaloNum && A.zaloNum() ? `<button type="button" class="btn b-o w-full" data-lg="khoa">${A.icon.zalo ? A.icon.zalo(18) + ' ' : ''}${esc(T('thuHoi', 'Nhắn Zalo'))}</button>` : ''}` : ''}<button class="btn b-r lg-go w-full" type="submit">${esc(mode === 'login' ? T('loginBtn', 'Đăng nhập') : T('signupBtn', 'Tạo tài khoản'))}</button></form>
         ${mode === 'login' && A.zaloNum && A.zaloNum() ? `<button type="button" class="b-link self-start [border:0] [background:none] px-0 py-2.5 [font-family:inherit] [line-height:inherit] [font-style:inherit] text-14 font-semibold text-[color:var(--accent-ink,var(--orange))] cursor-pointer" data-lg="forgot">${esc(T('forgotBtn', 'Quên mật khẩu?'))}</button>` : ''}
@@ -45,6 +48,7 @@
         ['name', 'phone'].forEach((k) => { if (q(k) && q(k).value.trim()) B[k] = q(k).value.trim(); });
         if (B.name) vals['lg-n'] = B.name; if (B.phone) vals['lg-ph'] = B.phone;
       }
+      if (!keep && mode === 'signup' && !code && maCho()) vals['lg-ma'] = maCho(); /* từ link ?ma= */
       if (mode === 'signup' && F && !vals['lg-ph'] && F.phs[F.codeOf(code)]) vals['lg-ph'] = F.phs[F.codeOf(code)]; /* số đã nhập lúc kích hoạt trên web */
       if (qcCu) { const q = el.querySelector('[data-qc]'); if (q) q.checked = true; }
       Object.keys(vals).forEach((id) => { const i = el.querySelector('#' + id); if (i) i.value = vals[id]; });
@@ -66,6 +70,7 @@
       const b = e.target.closest('[data-lg]'); if (!b) return;
       const v = b.dataset.lg; if (v === 'x') return end();
       /* Quên mật khẩu: nhắn Zalo kèm số điện thoại, nhân viên đặt lại ở admin › Tài khoản học viên rồi gửi mật khẩu tạm */
+      if (v === 'ma') { oMa = true; err = ''; paint(true); el.querySelector('#lg-ma').focus(); return; }
       if (v === 'khoa') { end(); setTimeout(() => A.tk.hoiTT().action.fn(), 0); return; }
       if (v === 'forgot') { const u = ((el.querySelector('#lg-u') || {}).value || '').trim(); end(); setTimeout(() => A.zaloGo(T('forgotTopic', 'đặt lại mật khẩu'), [u ? T('forgotLine', 'số điện thoại tài khoản của mình là {sdt}').replace('{sdt}', u) : T('forgotNo', 'mình gửi số điện thoại tài khoản ngay sau tin này')], '', { ask: T('forgotAsk', 'mình quên mật khẩu đăng nhập app'), end: T('forgotEnd', 'Trung tâm đặt lại giúp mình nhé.') }), 60); return; }
       if (v !== mode) { mode = v; err = ''; paint(); }
@@ -73,7 +78,7 @@
     el.addEventListener('submit', (e) => {
       e.preventDefault(); if (busy) return;
       const val = (id) => (el.querySelector('#lg-' + id) || {}).value || '';
-      const N = { name: val('n'), phone: val('ph'), pass: val('pw') }, h0 = location.href;
+      const N = { name: val('n'), phone: val('ph'), pass: val('pw'), ma: val('ma').trim() }, h0 = location.href;
       /* Mở từ trang voucher: mã có trong link, không hỏi lại. Mã đã giữ cho một số thì phải đúng số đó */
       const kem = mode === 'signup' && code && !A.auth.signupErr(N), duoi = kem && F.duoi[F.codeOf(code)];
       if (duoi && N.phone.replace(/\D/g, '').slice(-3) !== duoi) { err = { m: F.tx('errPhone', { duoi }), f: 'ph' }; paint(true); return; }
@@ -92,9 +97,12 @@
       function fail(m) {
       if (m && A.doLuong) A.doLuong.thoi();
       if (m && codeOn) { F.putGo(''); if (location.href !== h0) history.replaceState(null, '', h0); }
+      if (m && m.f) { err = m; paint(true); return; }
       if (!m) return; /* đúng: trang tải lại với tài khoản mới */
       /* Mở từ trang voucher mà số đã có tài khoản (trên máy này hoặc trên máy chủ): sang thẻ Đăng nhập, điền sẵn số */
       if (mode === 'signup' && code && (/^Số này đã có/.test(m) || m === T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'))) { mode = 'login'; err = { m: F.tx('hasAcc'), f: 'p' }; paint(); el.querySelector('#lg-u').value = N.phone.trim(); el.querySelector('#lg-p').focus(); return; }
+      /* Có mã giới thiệu mà số đã có tài khoản: đăng nhập là mã được dùng luôn */
+      if (mode === 'signup' && !code && maCho() && (/^Số này đã có/.test(m) || m === T('tkTaken', 'Số này đã có tài khoản. Bạn bấm Đăng nhập nhé.'))) { mode = 'login'; err = { m: T('maTaken', 'Số này đã có tài khoản. Bạn nhập mật khẩu để đăng nhập nhé.'), f: 'p' }; paint(); el.querySelector('#lg-u').value = N.phone.trim(); el.querySelector('#lg-p').focus(); return; }
       /* Mạng trục trặc, trình duyệt cũ, bị khóa tạm: không phải ô nào sai, câu báo nằm cạnh nút */
       const f = A.tkErr && ['net', 'cu', 'lock', 'khoa'].some((k) => m === A.tkErr(k)) ? '' : mode === 'login' ? (/Mật khẩu/.test(m) ? 'p' : 'u') : /họ tên/i.test(m) ? 'n' : /điện thoại|Số này/.test(m) ? 'ph' : 'pw';
       err = { m, f, khoa: !!(A.tkErr && m === A.tkErr('khoa')) }; paint(true);
@@ -105,6 +113,8 @@
     history.pushState({ lg: 1 }, ''); window.addEventListener('popstate', pop);
     document.body.appendChild(el); paint();
   };
+  /* Mở app bằng link có mã giới thiệu (?ma=ITTs, duong-dan.js cất mã): khách thấy ngay hộp Tạo tài khoản, mã điền sẵn. Đã đăng nhập thì dong-bo.js tự dùng mã */
+  window.addEventListener('load', () => { let k = ''; try { k = sessionStorage.getItem('itts-ma-mo'); sessionStorage.removeItem('itts-ma-mo'); } catch (e) { /* bỏ qua */ } if (k && maCho() && A.auth && A.auth.guest) setTimeout(() => { if (!document.querySelector('.dlg-back')) A.loginDlg('ma', 'signup'); }, 300); });
   /* Hộp Đổi mật khẩu (Hồ sơ): nút có data-passdlg */
   A.passDlg = (tam) => { /* tam: vừa vào bằng mật khẩu tạm trung tâm cấp */
     const f = (id, l, ac) => `<div class="field"><label for="pw-${id}">${esc(l)}</label><input id="pw-${id}" type="password" autocomplete="${ac}"><p class="er-err" role="alert" hidden></p></div>`;
@@ -121,7 +131,7 @@
   /* Bài Luyện tập đang làm dở chỉ nằm trong sessionStorage của tab (next/man/luyen-tap/may.ts, DK): nhắc trước khi đăng xuất */
   const draftLeft = () => { try { for (const k of Object.keys(sessionStorage)) { const base = k.split('~')[0]; if (!/^itts-exam-/.test(k) || A.auth.key(base) !== k) continue; /* của tài khoản khác */
     const D = JSON.parse(sessionStorage.getItem(base) || 'null'), id = base.slice(10), lm = /-l$/.test(id), t = (A.PRACTICE || []).find((x) => x.id === (lm ? id.slice(0, -2) : id));
-    if (t && D && (Object.keys(D.picks || {}).length || String(D.text || '').trim())) return { title: t.title, href: A.url.exam(t.id, lm) }; } } catch (e) { /* bỏ qua */ } return null; };
+    if (t && D && (Object.keys(D.picks || D.p || {}).length || String(D.text || '').trim())) return { title: t.title, href: A.url.exam(t.id, lm) }; } } catch (e) { /* bỏ qua */ } return null; };
   /* Vừa đăng xuất (auth.js go('')): báo một dòng ở trang chủ khách */
   window.addEventListener('load', () => { let k = null; try { k = sessionStorage.getItem('itts-bye'); sessionStorage.removeItem('itts-bye'); } catch (e) { /* bỏ qua */ } if (k && A.toast) setTimeout(() => (k === 'khoa' ? A.toast(A.uiTx('tkKhoaRa', { ly: sessionStorage.getItem('itts-bye-ly') || '' }), Object.assign({ type: 'warn', sticky: true, key: 'tk-khoa' }, A.tk && A.tk.hoiTT ? A.tk.hoiTT() : {})) : k === 'dev' ? A.toast(A.uiTx('tkDev'), { type: 'warn', sticky: true, key: 'tk-dev' }) : A.toast(T('logoutDone', 'Bạn đã đăng xuất.'))), 200); });
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-logout]'); if (b) { e.preventDefault(); e.stopPropagation(); const dr = draftLeft(); A.dialog({ title: T('logoutTitle', 'Đăng xuất?'), html: `<p class="muted">${esc(T('logoutText', 'Tiến độ vẫn được lưu trên máy này.'))}</p>${dr ? `<p>${esc(T('logoutDraft', 'Bạn còn bài luyện tập chưa nộp.'))}</p><p><a href="${esc(dr.href)}">${esc(dr.title)}</a></p>` : ''}`, ok: T('logoutBtn', 'Đăng xuất'), cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) A.auth.logout(); }); } }, true);

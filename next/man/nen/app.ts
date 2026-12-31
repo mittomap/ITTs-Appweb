@@ -93,9 +93,9 @@ export type TaiTroCu = {
   phs: Record<string, string | undefined>;
   duoi: Record<string, string | undefined>;
   picked: Record<string, string>;
-  demoOn(): boolean;
-  askVh(): void;
-  sampleCode(): Promise<{ ok?: boolean; c?: string; error?: string }>;
+  demoDs(): { id: string; name: string }[];
+  nhom?: { try: string }; /* trang trưởng nhóm: src/js/views/afi-nhom.js */
+  sampleCode(noi: string): Promise<{ ok?: boolean; c?: string; error?: string }>;
 };
 export type HocTiep = {
   note: string;
@@ -708,6 +708,10 @@ export interface AppCu {
   theHinh?(the: string[]): string;
   sqFit(khung: Element | null, d?: number): void;
   zf?: () => number;
+  /* Cỡ chữ tự chọn (co-chu.js): bề rộng màn đã trừ phần phóng, hỏi mốc màn hình theo bề rộng đó */
+  rongMan(): number;
+  khopMan(q: string): boolean;
+  coChuBtn(cho?: 'bai' | 'de' | 'qt'): string;
   buddySay(kieu: string, hat?: number, mood?: string): string;
   buddyEvent?: (viec: string, v?: { n: number }) => void;
   HINTS?: MeoLanDau[];
@@ -740,7 +744,7 @@ export interface AppCu {
     mistakes(khoa: string): string;
     lesson(bai: string, phan?: number): string;
     course(ma: string): string;
-    exam(de: string, khongBamGio?: boolean): string;
+    exam(de: string, khongBamGio?: boolean): string; /* bỏ trống: bấm link thì hỏi có bấm giờ không */
     kho(ky: string): string;
     khoThi(ky: string): string;
     result(de: string): string;
@@ -1012,6 +1016,8 @@ export interface AppCu {
   lauR(R: { cls?: unknown; weeks?: number; ownW?: number; W?: number; haveD?: number; needMonths?: number }): string;
   lauNgay(ngay: number): string;
   dien(t: unknown, V?: Record<string, unknown>): string;
+  /** Thời hạn chung: {hanBuoi}, {doiGio}, {hoanNgay}, {doiNgay}... (goal-calc.js) */
+  hanV(T?: unknown, P?: unknown): Record<string, number | string>;
   goalHpdTx(gio: number): string;
   goalHm(gio: number): string;
   goalLeftTx(k: string, V?: Record<string, string | number>): string;
@@ -1290,6 +1296,8 @@ export interface AppCu {
   testKinds(k: string[]): string;
   testBest(d: number): string;
   practiceDraft(T: DeLuyen): { n: number; tot: number } | null;
+  dangGio(T: DeLuyen): boolean;
+  chonGio(de: string, o?: { lai?: () => void }): void;
   mixState(T: DeLuyen): { n: number; tot: number; on: boolean };
   mixPart(T: DeLuyen, i: number): DeLuyen;
   lastResult(id: string): KetQuaCu | null;

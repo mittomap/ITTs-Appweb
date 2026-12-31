@@ -21,6 +21,9 @@ put(mentorFile, fs.readFileSync(mentorNew, 'utf8'));
 /* afi.gs (tài trợ thành viên, luồng [afi]): nằm cạnh mentor.gs trong repo app */
 const afiNew = path.join(path.dirname(mentorNew), 'afi.gs');
 if (fs.existsSync(afiNew)) put(files.find((f) => /^afi\.gs$/i.test(f)) || 'afi.gs', fs.readFileSync(afiNew, 'utf8'));
+/* afi-luat.gs (luật tài trợ, afi.gs gọi) */
+const luatNew = path.join(path.dirname(mentorNew), 'afi-luat.gs');
+if (fs.existsSync(luatNew)) put(files.find((f) => /^afi-luat\.gs$/i.test(f)) || 'afi-luat.gs', fs.readFileSync(luatNew, 'utf8'));
 /* bai.gs (tài liệu, bài giao cuối buổi) */
 const baiNew = path.join(path.dirname(mentorNew), 'bai.gs');
 if (fs.existsSync(baiNew)) put(files.find((f) => /^bai\.gs$/i.test(f)) || 'bai.gs', fs.readFileSync(baiNew, 'utf8'));
@@ -34,13 +37,16 @@ if (fs.existsSync(ordNew)) put(files.find((f) => /^order\.gs$/i.test(f)) || 'ord
 /* tk.gs (tài khoản học viên): cùng chỗ */
 const tkNew = path.join(path.dirname(mentorNew), 'tk.gs');
 if (fs.existsSync(tkNew)) put(files.find((f) => /^tk\.gs$/i.test(f)) || 'tk.gs', fs.readFileSync(tkNew, 'utf8'));
+/* ma.gs (mã giới thiệu nhập lúc tạo tài khoản): cùng chỗ */
+const maNew = path.join(path.dirname(mentorNew), 'ma.gs');
+if (fs.existsSync(maNew)) put(files.find((f) => /^ma\.gs$/i.test(f)) || 'ma.gs', fs.readFileSync(maNew, 'utf8'));
 
 /* thi.gs (đăng ký thi): cùng chỗ */
 const thiNew = path.join(path.dirname(mentorNew), 'thi.gs');
 if (fs.existsSync(thiNew)) put(files.find((f) => /^thi\.gs$/i.test(f)) || 'thi.gs', fs.readFileSync(thiNew, 'utf8'));
 
 /* File nhận form */
-const formFile = files.find((f) => f !== mentorFile && !/^(afi|bai|order|hoi|tk|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+const formFile = files.find((f) => f !== mentorFile && !/^(afi|afi-luat|bai|order|hoi|tk|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
 if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
 else {
   const cur = read(formFile);

@@ -371,7 +371,7 @@
       if (b.dataset.qa) { if (!fbNow && A.qt.click(seg().ask, stOf(seg()), b.dataset, () => live() && drawAsk())) { drawAsk(); const f = askEl.querySelector(`[data-qa="${b.dataset.qa}"][data-qv="${CSS.escape(b.dataset.qv || '')}"]`); if (f) f.focus({ preventScroll: true }); } return; }
       if (a === 'mark' && fast()) toMark(b.dataset.id);
       else if (a === 'nextq') { const g = nextQ(); if (g) toMark(g.id); }
-      else if (a === 'start') { start(); if (innerWidth <= 700) dinh(); else see(); }
+      else if (a === 'start') { start(); if (A.rongMan() <= 700) dinh(); else see(); }
       else if (a === 'toggle') { if (!pl) start(); else if (me.playing) pl.pause(); else { me.want = true; pl.play(); } }
       else if (a === 'back') { if (pl) { const t = Math.max(from(seg()), pl.time() - 10); volBack(); noCue(); drawNow(); s.t = t; hold = Date.now() + 12000; pl.seek(t); pl.play(); prog(); } }
       else if (a === 'rate') { rateI = (rateI + 1) % RATES.length; b.textContent = RATES[rateI] + 'x'; if (pl) pl.rate(RATES[rateI]); }

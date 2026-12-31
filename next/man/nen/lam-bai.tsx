@@ -125,6 +125,7 @@ export function ThanhDe({
         </div>
       </div>
       {children}
+      <Html h={A.coChuBtn('de')} />
       <Html h={A.reportBtn(baoLoi, 'bar')} />
     </header>
   );

@@ -8,16 +8,7 @@ import { NhomDe, NutSoSai, TabKho, TamKhoa, TheDe, diemCao, moKho } from './the-
 
 /* Luyện tập: mỗi kỳ thi một tab, có địa chỉ riêng (A.url.kho, anh 27/12/2026). VSTEP, APTIS: luyện theo dạng, đề mini trích từ đề Thi thử (TheoDang.tsx, anh 28/12/2026);
    đề soạn tay trong admin và đề TOEIC: danh sách thẻ như cũ */
-const t = A.uiTx,
-  BG = 'itts-timer-per';
-/* Ô Bấm giờ: mặc định không tích, nhớ riêng từng đề */
-const docGio = (): Record<string, 1> => {
-  try {
-    return JSON.parse(localStorage.getItem(BG) || '{}');
-  } catch (e) {
-    return {};
-  }
-};
+const t = A.uiTx;
 const locCua: Record<string, string> = {}; /* bộ lọc kỹ năng của từng kho: sang kho khác, mở một đề rồi quay lại thì còn; vào bằng menu Luyện tập thì về Tất cả */
 let tuDe = false; /* vừa mở một đề: quay lại thì giữ bộ lọc, kể cả khi chỉ có một kho */
 const dau = (s: string) => s.split('**').map((x, i) => (i % 2 ? <b key={i}>{x}</b> : x)); /* **chữ đậm** gõ trong admin */
@@ -26,14 +17,12 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
   useDuLieu();
   const giu = useGiuCho(),
     [loc0, datLoc0] = useState(locCua[ky] || 'all'),
-    [mo, datMo] = useState<string[]>([]) /* nhóm đang mở hết đề */,
-    [gio, datGio] = useState(docGio);
+    [mo, datMo] = useState<string[]>([]) /* nhóm đang mở hết đề */;
   const datLoc = (k: string) => datLoc0((locCua[ky] = k));
   const caKy = A.PRACTICE.filter((x) => A.examOf(x) === ky),
     trich = caKy.some((x) => x._ol),
     trong = trich ? caKy.filter((x) => !x._ol) : caKy /* đề soạn tay */,
-    tam = A.deTam(ky),
-    khach = !!(A.auth && A.auth.guest);
+    tam = A.deTam(ky);
   /* Hàng tab kho đề đứng trên cùng, dưới là Bài Mentor giao (nếu có) rồi tới danh sách bài ngay. Không kỳ thi nào có thẻ mở đầu
      (anh 30/12/2026: "bỏ thẻ tiêu đề") */
   const baiGiao = <Html h={A.mhwCard()} />,
@@ -46,24 +35,16 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
         <Html h={A.testEmpty(ky, 'luyện tập')} />
       </>
     );
-  const chiTongHop = trong.every((x) => x.skill === 'mixed') /* kỳ thi mới có đề Tổng hợp (TOEIC): không hiện hàng lọc kỹ năng, không nói tới bấm giờ */,
+  const chiTongHop = trong.every((x) => x.skill === 'mixed') /* kỳ thi mới có đề Tổng hợp (TOEIC): không hiện hàng lọc kỹ năng */,
     KN = (ky === 'APTIS' ? ['core'] : []).concat(Object.keys(A.skillMeta), 'mixed').filter((k) => trong.some((x) => x.skill === k)),
     loc = loc0 !== 'all' && !KN.includes(loc0) ? 'all' : loc0;
-  const batGio = (x: DeLuyen) => gio[x.id] === 1,
-    nhap = (x: DeLuyen) => (x.skill === 'mixed' || batGio(x) ? null : A.practiceDraft(x)),
-    dang = (x: DeLuyen) => (x.skill === 'mixed' ? A.mixState(x).on : !!nhap(x));
+  const nhap = (x: DeLuyen) => (x.skill === 'mixed' || A.dangGio(x) ? null : A.practiceDraft(x)),
+    dang = (x: DeLuyen) => A.dangGio(x) || (x.skill === 'mixed' ? A.mixState(x).on : !!nhap(x));
   const ds = trong.filter((x) => loc === 'all' || x.skill === loc).sort((a, b) => (dang(a) ? 0 : 1) - (dang(b) ? 0 : 1)) /* đề đang làm dở lên đầu nhóm */,
     G = A.testGroups(ds, ky) /* theo đầu ra, mục tiêu của học viên lên đầu */;
   const vao = (x: DeLuyen) => {
     tuDe = true;
-    A.loc.hash = A.url.exam(x.id, !batGio(x));
-  };
-  const datMotGio = (ma: string, bat: boolean) => {
-    const M = docGio();
-    if (bat) M[ma] = 1;
-    else delete M[ma];
-    localStorage.setItem(BG, JSON.stringify(M));
-    datGio(M);
+    A.chonGio(x.id);
   };
   /* Kho chỉ có đề soạn tay (TOEIC): không dở đề nào thì đề đầu chưa làm mang nhãn Nên làm trước; kho theo dạng thì mỗi thẻ đã tự chọn bài kế tiếp */
   const lam = trich ? [] : G.flatMap((g) => g.list).filter((x) => A.guestCan('p', x.id)),
@@ -74,7 +55,8 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       khoa = !A.guestCan('p', x.id) && !A.testDone('p', x.id),
       mx = x.skill === 'mixed' ? A.mixState(x) : null,
       n = khoa ? null : nhap(x),
-      on = !!(mx ? mx.on : n),
+      gio = A.dangGio(x),
+      on = dang(x),
       xong = !!(mx && mx.tot && mx.n >= mx.tot);
     return (
       <TheDe
@@ -89,11 +71,12 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
           </span>
         }
         loai={mx ? A.testKinds([...new Set(x.blocks!.map((y) => y.skill))]) : m.name}
+        gon
         dang={on}
         goi={x === nen}
         tt={
           on
-            ? n && !n.tot
+            ? gio || (n && !n.tot)
               ? t('tcGoing')
               : t('mixGoing', n ? { n: n.n, tong: n.tot } : { n: mx!.n, tong: mx!.tot })
             : A.testBest(b) || (xong ? t('mixSelf') : '')
@@ -108,27 +91,16 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
         xem={!mx && !khoa && A.lastResult(x.id) ? A.url.result(x.id) : undefined}
         chan={
           <>
-            <button className={'btn btn-sm ' + (on ? 'b-r' : 'b-o')} data-start={x.id} onClick={() => vao(x)}>
+            <button className={'btn btn-sm ' + (on ? 'b-r' : 'b-o')} data-start={x.id} data-tour-at={x === ds[0] ? 'timer' : undefined} onClick={() => vao(x)}>
               {t(on ? 'mixGo' : xong ? 'tcSee' : b >= 0 ? 'tcAgain' : 'tcStart')}
             </button>
-            {mx || khach ? null : (
-              <label className="inline-flex items-center gap-1.5 text-13 font-semibold text-ink2 cursor-pointer select-none whitespace-nowrap flex-none [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--ac)] [&_input]:m-0" data-tour-at="timer" title={`Tích để tính giờ ${x.mins} phút, nộp bài mới xem đáp án`}>
-                <input
-                  type="checkbox"
-                  data-timer={x.id}
-                  checked={batGio(x)}
-                  onChange={(e) => datMotGio(x.id, e.target.checked)}
-                />
-                <span>Bấm giờ</span>
-              </label>
-            )}
           </>
         }
       />
     );
   };
   /* Xem Tất cả: mỗi đầu ra hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết */
-  const it = matchMedia('(max-width: 700px)').matches ? 3 : 6;
+  const it = A.khopMan('(max-width: 700px)') ? 3 : 6;
   const nhom = (g: (typeof G)[number]) => {
     const dai = loc === 'all' && g.list.length > it + 1,
       het = mo.includes(g.id);
@@ -175,7 +147,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
       {chonKy}
       {baiGiao}
       {tam ? <TamKhoa ky={ky} /> : <Html h={A.testNote(ky)} />}
-      {trich ? <TheoDang key={ky} ky={ky} batGio={(ma) => gio[ma] === 1} datGio={datMotGio} /> : null}
+      {trich ? <TheoDang key={ky} ky={ky} /> : null}
       {trich && trong.length ? <h2 className="sec-h">{t('ltKhac')}</h2> : null}
       {trich || tam ? null : (
       <div className="pr-filters flex flex-col gap-2.5">

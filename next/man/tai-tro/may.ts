@@ -1,7 +1,7 @@
 import { A, type TaiTroCu } from '../nen/app';
 
 /* Một voucher đang mở trên trang Thành viên đặc biệt: hỏi máy chủ, giữ chỗ, kích hoạt. Trạng thái theo mã, còn nguyên khi vẽ lại hay quay lại trang.
-   Luật (ai được nhận, còn hạn không) ở máy chủ web: repo itts-app-web-info, server/tai-tro.js */
+   Luật (ai được nhận, còn hạn không) ở máy chủ: scripts/apps-script/afi-luat.gs */
 export const F = A.afi as TaiTroCu; /* trang này chỉ mở qua A.afiRoute, nên src/js/afi.js luôn có */
 export const tx = (k: string, v?: Record<string, string | number>) => F.tx(k, v);
 export const khach = () => !!A.auth?.guest;
@@ -58,8 +58,8 @@ export const chuTrongMau = (g: Suat) => ({
   ma: F.show(g.code),
   tk: [hoSo().fullName || hoSo().name, hoSo().phone].filter(Boolean).join(' · '),
 });
-export const maMau = () =>
-  F.sampleCode().then((r) => {
+export const maMau = (noi: string) =>
+  F.sampleCode(noi).then((r) => {
     if (r.ok) return F.show(r.c!);
     A.toast(tx(r.error === 'net' ? 'errNet' : r.error === 'old' ? 'errOld' : r.error === 'het' ? 'demoNone' : 'errCode'), { type: 'warn' });
     return '';
@@ -77,10 +77,9 @@ export class Voucher {
   loiSo = '';
   loiMK = false;
   loiMay = '';
-  sangWeb = false;
   dangLam = false;
   tuLam = false; /* đang tự kích hoạt, tự giữ mã: hiện màn chờ thay cho tấm voucher */
-  buocWeb = ''; /* việc đã làm trên web: giữ đúng số bước như ở đó */
+  buocWeb = ''; /* link cũ từ web (có vé): việc đã làm ở đó, giữ đúng số bước */
   private dangHoi = false;
   private daMoi = false;
   constructor(readonly ma: string) {}
@@ -122,11 +121,6 @@ export class Voucher {
     });
   }
   private nhan(g: Suat) {
-    /* Khách mở mã còn mới mà chưa qua web: web lo phần chọn khóa, số điện thoại. Mã đã dùng thì ở lại để đăng nhập */
-    if (khach() && !g.ve && g.st === 'new') {
-      this.sangWeb = true;
-      return this.ve();
-    }
     this.g = g;
     F.duoi[this.ma] = !g.ve || g.acc ? g.tail : ''; /* hộp Tạo tài khoản soát đúng số đang giữ mã */
     if (g.pick === 'one' && !g.got && !nhieuKhoa(g) && !this.khoa) this.khoa = g.cids[0]; /* máy chủ vẫn cần biết một khóa */

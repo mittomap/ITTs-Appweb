@@ -89,7 +89,8 @@ python3 scripts/may-chu.py &
 node scripts/smoke-test.js         # bắt buộc trước khi đăng
 node scripts/url-test.js           # khi sửa URL / điều hướng
 node scripts/mentor-e2e.js         # khi sửa Hỏi Mentor / Cổng Mentor / mentor.gs: học viên + Mentor cùng lúc, máy chủ giả, Zoom giả (~8 phút; smoke-test tự gọi khi có đổi phần Mentor)
-node scripts/afi-test.js           # khi sửa mở khóa bằng mã tài trợ, thanh toán, mentor.gs (~1 phút, máy chủ web giả)
+node scripts/afi-test.js           # khi sửa mở khóa bằng mã tài trợ, thanh toán, mentor.gs (~2 phút, máy chủ giả)
+node scripts/tai-tro-test.js       # luật tài trợ (afi-luat.gs, afi.gs), ~10 giây; bản PostgreSQL: cd next && npm run kiem-tai-tro
 node scripts/homework-test.js      # khi sửa tài liệu, bài thầy giao, mentor.gs: học viên, admin, Cổng Mentor, máy chủ giả (~1 phút)
 node scripts/assist-test.js          # khi sửa trợ lý bé, giá, chặng: chấm bằng bộ câu hỏi mẫu, trả lời sai phải bằng 0 (~5 giây)
 node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi.gs giả (~20 giây)
@@ -97,6 +98,7 @@ node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đún
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
 node scripts/hoc-vien-test.js      # trang Học viên ở admin: cấp, thu hồi, tạm khóa, hai máy, link từ Quản trị web (~40 giây)
+node scripts/ma-gioi-thieu-test.js # mã giới thiệu lúc tạo tài khoản, khối quản lý trong admin (~40 giây)
 node scripts/tk-test.js            # tài khoản, đăng nhập, đồng bộ nhiều máy (tk.gs thật trong Node)
 node scripts/bo-cuc-test.js        # chỗ chọn trước kết quả, không ở góc, không trắng trang (docs/14 mục 4); bản đủ: bo-cuc.js; smoke-test tự gọi
 node scripts/van-hanh-test.js      # chuyện ngoài đời (docs/14)
@@ -152,7 +154,8 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `mentor-noi-test.js` | Hỏi Mentor khi máy chủ chậm, đứt mạng: không hiện hàng chờ mẫu, xếp hàng thì Mentor thấy đúng một người; phòng Mentor luôn trên câu hỏi cũ (~1 phút) |
 | `mentor-e2e.js` | Buổi Mentor hai phía (docs/11 mục 5), luôn chạy như lúc 10:00 sáng giờ VN để không lệch theo giờ CI (`CLOCK=11:48` để thử sát giờ hết ca): xếp hàng, gọi 1/2 2/2, bỏ lượt, vào phòng, F5 mỗi bên, đóng tab rồi mở lại, mất mạng, Chờ thêm, Xong lượt (cờ lost), giải lao 30 giây, rời hàng, Kết thúc ca (tự đăng xuất về thẻ token) rồi F5; đăng nhập bằng token dùng thử, token riêng, token sai; so chữ, đồng hồ, chấm, nút hai bên; mọi thông báo Mentor là bong bóng; camera Mentor tự tắt khi hết lượt. Chạy `mentor.gs` thật trong Node, không gọi máy chủ thật. CI chạy ở job riêng |
 | `homework-test.js` | Tài liệu thầy gửi, bài thầy giao: quyền xem, nộp, nộp lại, ảnh, chấm trùng, mất mạng; học viên, admin, trang soạn, Cổng Mentor |
-| `afi-test.js` | Tài trợ thành viên, phần app: từ web sang (vé, số điền sẵn, đổi số, số đã có tài khoản), link cũ dẫn sang web, hộp Tạo tài khoản không có ô mã, mã ở trang nhập mã, Đăng nhập, thanh toán; mức 100% và một phần; tự chọn khóa; thu hồi; mất mạng, đóng tab giữa chừng; gửi dữ liệu cũ sang web. Luật trần, quyền kiểm ở repo web `scripts/tai-tro-test.js` |
+| `afi-test.js` | Tài trợ thành viên trên màn hình: khách mở voucher, trưởng nhóm lấy và gửi mã, đăng nhập, giảm một phần, tự chọn khóa, add-on, thu hồi, mất mạng, đóng thẻ giữa chừng, trang quản trị và link cũ của nó |
+| `tai-tro-test.js` | Luật trần, quyền, bàn giao, mã demo trên máy chủ Sheet; nhận dữ liệu từ web |
 | `order-test.js` | Đơn chuyển khoản QR: luật máy chủ (`order.gs`: tạo, tra bằng khóa bí mật, xác nhận, hủy, chặn quá 20 đơn chờ), rồi trình duyệt: QR thật, admin bấm Đã nhận tiền, app tự mở lộ trình |
 | `url-test.js` | Mọi link mới mở đúng trang, link cũ chuyển sang link mới, tiêu đề tab, nút quay lại, URL theo phần học, URL trang quản trị |
 | `cover-test.js` | Bìa thẻ khóa ở Trang chủ của học viên đã mua: không chữ, ảnh bìa từ admin, link ảnh hỏng không vỡ. Viết lại 28/12/2026, smoke-test tự gọi (~15 giây) |
@@ -173,7 +176,9 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
+| `gian-cach-menu-test.js` | Giãn cách menu trái app, trang quản trị, Cổng Mentor theo một thang (docs/10 mục 88): 9 cỡ màn và cỡ chữ, mọi nhóm của trang quản trị; mục con đều nhau, thẳng trục, chữ không cắt, mục đang mở luôn thấy (~30 giây; `ANH=thư mục` chụp từng ca) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
+| `thanh-dau-test.js` | Thanh đầu trang của khách không ngợp (docs/10 mục 87): số mục, số nút, khoảng cách, một nút nhấn, không tràn ở 7 bề rộng; thước `thanh-dau-do.js` web dùng chung |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |
 | `so-thang-test.js` | Màn kết quả tư vấn của khách: quét kỳ thi × đầu ra × trình độ × thời gian × giờ học; giờ trên nút = giờ dưới số tuần, tổng tuần chặng = số tuần, thanh tháng = câu dưới thanh = nút Mua = số gợi ý (kể cả khi trang Học phí còn nhớ số khác), kéo thì câu đổi theo, nút Về N tháng, không còn tiết kiệm / giá gạch. smoke-test tự gọi |
@@ -291,7 +296,7 @@ App học viên (tiếng Việt không dấu; tạo link bằng `A.url.*` trong 
 | `#/khoa-hoc`, `#/khoa-hoc/<mã khóa>` | Danh sách khóa; trang khóa của kỳ thi, mở sẵn chặng trong mã (`vstep-b1`, `aptis-b2`...), mã kỳ thi (`aptis`) thì mở chặng đang học |
 | `#/khoa-hoc/<khóa>/buoi-<n>[/phan-<m>]`, `/tu-danh-gia` | Học bài học, phần, Tự đánh giá |
 | `#/khoa-hoc/<khóa>/so-cau-sai` | Sổ câu sai cả khóa |
-| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/khong-bam-gio]` | Luyện tập, một đề |
+| `#/luyen-tap`, `#/luyen-tap/<doc|nghe|viet|noi>/de-<n>[/bam-gio, /khong-bam-gio]` | Luyện tập, một đề |
 | `#/luyen-tap/tong-hop/<mã đề>` | Đề luyện Tổng hợp; đang ở phần nào nằm trong `history.state` (`{ mx, i }`), không nằm trong địa chỉ |
 | `#/luyen-tap/luyen-nhanh`, `#/luyen-tap/dang-cau/<dạng>` | Luyện nhanh, luyện theo dạng |
 | `#/thi-thu`, `#/thi-thu/de-<n>` | Thi thử |
@@ -343,7 +348,6 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 |---|---|---|
 | `itts-exam-<mã>[-l]` | Bài luyện tập làm dở + đồng hồ | `next/man/luyen-tap/may.ts` |
 | `itts-mock-<mã>` | Bài thi thử làm dở + đồng hồ | `next/man/thi-thu/mayVstep.ts`, `mayNhieuPhan.ts` |
-| `itts-timer-per` | Đề nào bật bấm giờ | `next/man/luyen-tap/LuyenTap.tsx` |
 | `itts-exam-regs` | Đăng ký thi, bản sao từ máy chủ, số giấy tờ đã che | `examreg.js` |
 | `itts-exam-reg-draft[-<mã>]` | Đơn đăng ký thi đang điền dở (**có số giấy tờ**, gửi xong tự xóa) | `examreg.js` |
 | `itts-reports`, `itts-report-draft` | Phản ánh, nháp phản ánh | `report.js`, admin |
@@ -383,7 +387,8 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 - **Mentor 1-1, Giáo viên 1-1 theo buổi (30/12/2026):** khách kéo số buổi trên app hoặc web, bấm Hỏi tư vấn viên thì tin Zalo ghi sẵn người dạy, số buổi, giá. Tư vấn viên nhận tiền, xếp lịch, ghi vào Google Sheet của trung tâm: ngày mua, số buổi đã học, ngày hết hạn (6 tháng). Học viên báo dời trước 24 giờ thì không trừ buổi. Hoàn tiền, đổi người dạy: tính theo ví dụ ở trang Chính sách hoàn tiền. Giá sửa ở admin › Bán hàng › Mentor 1-1, Giáo viên 1-1.
 - **Mentor theo ngày, theo tháng:** người mua phải có gói app còn hạn. Giờ trực 18:00 đến 20:00, thứ Hai đến Chủ nhật, mỗi lượt tối đa 10 phút; đổi ở admin › Mentor › Khung giờ & phòng, chữ trên app tự theo, web theo ở lần đồng bộ sau và chính sách trên web cũng đọc số này.
 - **Cấp khóa, ngày Mentor ngoài app (23/12/2026):** admin › Học viên, tìm số, Mở, Cấp gói. Dùng cho khóa đóng tiền ngoài app, đền bù, học bổng (buổi Mentor 1-1, Giáo viên 1-1 không cấp ở đây, xem mục trên). Cần đăng nhập admin bằng mật khẩu máy chủ. App học viên tự nhận khi mở hoặc quay lại app. Số chưa có tài khoản thì cấp trước, lưu ở tab "Cap cho tai khoan moi" (bản PostgreSQL: một đơn 0 đồng trong bảng `orders`). Học viên chưa nhận thì bấm Rút lại ở Lịch sử; đã nhận thì Thu hồi. Cần dán `tk.gs` bản mới lên máy chủ dev nếu dev chạy máy chủ riêng.
-- **Thu hồi gói, tạm khóa (30/12/2026):** admin › Học viên. Thu hồi khi đã hoàn tiền hoặc cấp nhầm. Tạm khóa khi tài khoản vi phạm điều khoản. Cả hai phải ghi lý do vì học viên đọc được. Gói từ mã tài trợ thì thu hồi suất ở Quản trị web để trả lại số suất cho câu lạc bộ. Máy chủ dev chạy riêng thì dán lại `tk.gs`, `mentor.gs`, `order.gs`.
+- **Mã giới thiệu lúc tạo tài khoản (31/12/2026):** admin › Bán hàng › Tài trợ thành viên, thẻ Mã giới thiệu. Mã ITTs cho nhân viên dùng thử: 1 tháng VSTEP và APTIS, 1 tháng Mentor, 50 người, nhập tới hết 31/01/2027. Bấm Chép link để gửi; Sửa để đổi số người, ngày cuối, gói; Tắt mã khi đủ người; Ai đã dùng để xem từng người và thu hồi. Bấm lưu là có hiệu lực ngay, không cần Xuất bản. Mã dễ đoán nên luôn đặt số người và ngày cuối. Danh sách nằm ở tab Sheet "Ma gioi thieu" (tab tự tạo khi có người dùng đầu tiên), đừng sửa tay cột Dữ liệu.
+- **Thu hồi gói, tạm khóa (30/12/2026):** admin › Học viên. Thu hồi khi đã hoàn tiền hoặc cấp nhầm. Tạm khóa khi tài khoản vi phạm điều khoản. Cả hai phải ghi lý do vì học viên đọc được. Gói từ mã tài trợ thì thu hồi ở Tài trợ thành viên › Mã đã phát để trả lại số suất cho câu lạc bộ. Máy chủ dev chạy riêng thì dán lại `tk.gs`, `mentor.gs`, `order.gs`.
 - **Đơn chuyển khoản QR (22/12/2026):** máy chủ là `scripts/apps-script/order.gs` (cùng dự án Apps Script với `mentor.gs`, tab Sheet "Don hang", workflow tự đưa lên). Bật: admin › Bán hàng › Thanh toán điền Mã ngân hàng (mã VietQR, vd `VCB`, `MB`), Số tài khoản, Tên chủ tài khoản; link máy chủ Mentor đã có. Hằng ngày: admin › Việc cần xử lý › Đơn chuyển khoản (mật khẩu máy chủ) → đối chiếu sao kê đúng **số tiền và nội dung** (mã đơn) → **Đã nhận tiền**; chuyển nhầm, thiếu tiền → **Hủy đơn** rồi liên hệ học viên. Đơn đã xác nhận không hủy được (app học viên đã mở khóa). Học viên đổi máy trước khi được xác nhận: nhận mã đơn qua Zalo, nhân viên mở bằng mã kích hoạt như cũ. Kiểm: `node scripts/order-test.js`.
 - **Đơn đã báo chuyển (vòng chấm 1, 22/12/2026):** học viên bấm "Tôi đã chuyển khoản" thì app gửi `said`; Sheet "Don hang" ghi "Chờ tiền", đơn chỉ mới mở QR ghi "Mở QR, chưa báo đã chuyển" (vẫn đối chiếu được nếu học viên chuyển mà quên bấm). App tự hủy đơn mở QR quá 1 ngày chưa báo chuyển, và đơn có gói đã mở bằng đường khác (Sheet ghi người hủy "Học viên đổi đơn"). **Đổi `order.gs` thì phải triển khai lại Apps Script** (docs/04); chưa triển khai thì app vẫn chạy, chỉ admin chưa thấy giờ báo chuyển.
 - **Hoàn tiền, phản ánh (vòng chấm 3, 22/12/2026):** đơn hủy đã nhận tiền thì bấm Đã hoàn tiền, đơn giữ số tiền, giờ, tên. Phản ánh học viên gửi nằm ở tab Sheet "Phan anh" (`hoi.gs`), mọi máy quản trị có mật khẩu máy chủ thấy chung. Hai phần này cần Apps Script bản mới (`order.gs`, `hoi.gs`, `mentor.gs`; workflow tự đưa lên khi vào `main`); máy chủ bản cũ thì app quay về cách trước và nói rõ trên màn hình.
@@ -409,7 +414,7 @@ Khung xem trước của trình soạn (`?pv=1`, `src/js/pv.js`) giữ mọi th�
 
 ### Cỡ hiển thị trên máy tính (CSS zoom)
 
-- Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu 90% của mình để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
+- Trình duyệt đã tự thu nhỏ (người dùng bấm Ctrl − hoặc máy để tỉ lệ màn hình nhỏ) thì app bớt phần thu của mình (nếu admin đặt dưới 100%) để chữ không quá nhỏ; chữ nhỏ nhất 12px. Nguyên tắc chi tiết: [10 Nguyên tắc hiển thị](10-nguyen-tac-hien-thi.md). Trước mỗi lần đẩy giao diện lớn, audit theo [09 Quy trình audit giao diện](09-quy-trinh-audit-giao-dien.md).
 
 - `A.applyUiZoom()` (src/js/util.js) đặt `zoom` trên thẻ `html` theo `A.DISPLAY.uiZoom` (admin: Cài đặt › Cỡ hiển thị) khi màn rộng từ 1024px, màn rộng thì phóng thêm theo cửa sổ (`A.rongZoom`, docs/10 mục 63); gọi ở mỗi lần vẽ trang (app.js `render`, admin.js `render`) và khi cửa sổ qua lại mốc 1024px.
 - Dưới zoom có 2 hệ đo: `getBoundingClientRect`, `scrollY`, `innerWidth/innerHeight`, `clientX`, `scrollHeight` của trang là px màn hình; giá trị ghi vào `style` (left, top, width, minHeight), `offsetWidth/Height`, `scrollTop` của khung cuộn bên trong là px trang. Đổi: px trang = px màn hình / `A.zf()`.
@@ -455,7 +460,7 @@ Video giới thiệu (từ 22/12/2026): bộ dựng nằm ở repo web, `video/`
 | Thứ tự ưu tiên | Màn chọn bé là bước 1 của tour chính, không phải màn riêng, nên không chồng nhau. Mỗi lúc chỉ một tour; không tự chạy khi đang có hộp thoại, ngăn soạn admin hay đang chọn chỗ thêm bước. Mẹo lần đầu nằm trong câu hỏi, không che màn hình, nên đi cùng tour trang bài học được. |
 | Trượt, cuộn trang hoặc bấm ra ngoài khi tour đang chạy (14/12/2026) | Trang bị khóa: chặn cuộn bằng chuột, chạm, phím (PageUp/Down, Home/End, mũi tên lên xuống, Space) và kéo thanh cuộn (lệch là kéo về chỗ cũ); lớp phủ chặn mọi cú bấm ngoài thẻ lời. Chỉ tour tự cuộn tới chỗ cần chỉ. Đổi cỡ cửa sổ, xoay máy: khung tô bám ngay không trượt theo hiệu ứng, rồi cuộn lại cho chỗ được chỉ nằm gọn. Thẻ lời trên điện thoại cao quá màn hình thì cuộn trong thẻ. Đóng tour là mở khóa. Áp dụng cho mọi tour dùng bộ máy `tour.js`: tour học viên, màn chọn bé, tour quản trị, nút Chỉ tôi làm. |
 | Vào thẳng một trang khác trước Trang chủ (link chia sẻ) | Trang đó chạy tour ngắn của nó; tour chính chạy khi lần đầu về Trang chủ. |
-| Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở ở Liên hệ trung tâm › Xem hướng dẫn). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
+| Học viên bấm Bỏ qua tour chính khi chưa qua nửa | Hiểu là không muốn tour: tour các trang khác không tự chạy nữa (vẫn mở ở nút Hướng dẫn). Mẹo lần đầu vẫn hiện vì nhẹ và đúng lúc cần. |
 | Bỏ ngang: đóng tab, tải lại, bấm quay lại của trình duyệt giữa tour | Chưa tính là đã xem, lần sau vào trang chạy lại từ đầu; bị cắt ngang 2 lần thì thôi tự chạy. Xem hết hoặc tự đóng thì ghi đã xem. |
 | Màn chọn bé bấm “Để sau” | Giữ bé đang chọn (mặc định Bé Dâu, hoặc bé vừa bấm xem thử). Đổi lại ở Trang chủ hoặc Hồ sơ. |
 | Đổi kích thước, xoay màn hình giữa tour | Thẻ và vùng sáng tự đặt lại; chỗ chỉ biến mất thì thẻ ra giữa màn hình. |

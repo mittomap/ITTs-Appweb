@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d28d518c07b12dd5 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 683175a163829816 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -682,7 +682,7 @@
   function NutGio() {
     if (!A.muaOn()) return null;
     const n = A.cart.count();
-    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "chip-stat chip-cart relative no-underline text-ink max-820:px-2.5 max-820:py-0", "data-tour-at": "cart", href: A.url.cart(), title: "Giỏ hàng", "aria-label": "Giỏ hàng" + (n ? `, ${n} khóa` : ""), children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("a", { className: "chip-stat chip-cart relative no-underline text-ink", "data-tour-at": "cart", href: A.url.cart(), title: "Giỏ hàng", "aria-label": "Giỏ hàng" + (n ? `, ${n} khóa` : ""), children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "cart", s: 18 }),
       n ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("i", { className: "not-italic absolute -top-1 -right-1 min-w-5 h-5 px-1.25 py-0 rounded-full bg-red text-white text-12 font-bold grid place-items-center border-2 border-card", children: n }) : null
     ] });
@@ -690,12 +690,13 @@
   var NutQuanTri = () => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.adminToggle ? A.adminToggle() : "" });
   function NutFanpage() {
     const link = [A.CONTACT.facebook2, A.CONTACT.facebook].find((u) => /^https?:\/\//.test(u || "")), ten = chu("followFb", "Theo dõi fanpage");
-    return link ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "chip-stat chip-btn chip-fb no-underline px-2.25 py-0", href: link, target: "_blank", rel: "noopener", title: ten, "aria-label": ten, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "fb", s: 20 }) }) : null;
+    return link ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "chip-stat chip-btn chip-fb no-underline", href: link, target: "_blank", rel: "noopener", title: ten, "aria-label": ten, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Icon, { ve: "fb", s: 20 }) }) : null;
   }
   function CumNut() {
     var _a, _b;
     const chung = /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutGio, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.coChuBtn() }),
       A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.tourBtn() }) : null,
       ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutFanpage, {}) : null,
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutQuanTri, {})
@@ -751,7 +752,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "side", "aria-label": "Điều hướng chính", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Logo, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", style: { gap: 4 }, "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheHoc, {})
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "page", children: [
@@ -779,6 +780,12 @@
     if (moi) lan++;
     const g = goc2;
     (0, import_react_dom2.flushSync)(() => g.render(v.full ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { id: "full", "data-re": "" }, lan) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Khung, { v, hash, lan })));
+    const s = moi ? o.querySelector(".side") : null, d = s && s.scrollHeight > s.clientHeight + 1 ? [...s.querySelectorAll("[aria-current=page],[aria-current=true]")].find((x) => x.offsetHeight) : null;
+    if (s && d) {
+      const r = s.getBoundingClientRect(), m = d.getBoundingClientRect(), z = r.height / s.clientHeight || 1;
+      if (m.bottom > r.bottom - 16 * z) s.scrollTop += (m.bottom - r.bottom) / z + 16;
+      else if (m.top < r.top + 16 * z) s.scrollTop -= (r.top - m.top) / z + 16;
+    }
   };
 
   // man/nen/TheChan.tsx
@@ -2032,7 +2039,7 @@
   }
   function TheChang({ c, chao: chao2, ten, phu, nut, nay, link, tien }) {
     const muc = A.stageRange(c) || c.target || "", pt = A.courseProgress(c);
-    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "hz-c relative overflow-hidden rounded-28 max-640:rounded-22 [container-type:inline-size] [background:linear-gradient(120deg,color-mix(in_srgb,var(--ac)_2%,var(--card)),color-mix(in_srgb,var(--ac)_8%,var(--card)))]", "data-chang": c.id, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:1000px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:1000px)]:pr-5", children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("section", { className: "hz-c relative overflow-hidden rounded-28 max-640:rounded-22 [container-type:inline-size] [background:linear-gradient(120deg,color-mix(in_srgb,var(--ac)_2%,var(--card)),color-mix(in_srgb,var(--ac)_8%,var(--card)))]", "data-chang": c.id, children: /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "grid items-center gap-x-6 px-9 py-8 [@container_(max-width:600px)]:px-4.5 [@container_(max-width:600px)]:py-5 [@container_(min-width:900px)]:grid-cols-[minmax(0,41fr)_minmax(0,59fr)] [@container_(min-width:900px)]:pr-5", children: [
       /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "min-w-0 flex flex-col items-start gap-3", children: [
         /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("div", { className: "hz-k flex flex-wrap items-center gap-y-2 gap-x-2.5 font-bold text-15 text-acI", children: [
           /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("span", { children: [
@@ -2059,7 +2066,7 @@
         ] }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("div", { className: "hz-a flex flex-wrap items-center gap-3 mt-2 max-640:w-full max-640:gap-2", children: nut })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: TO, c, nay, link, muc, className: "[@container_(max-width:600px)]:hidden [@container_(max-width:999.98px)]:mt-4 [@container_(max-width:999.98px)]:mx-auto" }),
+      /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: TO, c, nay, link, muc, className: "[@container_(max-width:600px)]:hidden [@container_(min-width:900px)_and_(max-width:1077.98px)]:[zoom:.86] [@container_(max-width:899.98px)]:mt-4 [@container_(max-width:899.98px)]:mx-auto" }),
       /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(Duong2, { H: NHO2, c, nay, link, muc, className: "mt-7 mx-auto max-w-105 [@container_(min-width:600.02px)]:hidden" })
     ] }) });
   }
@@ -3065,7 +3072,7 @@
       datO(n);
       setTimeout(() => {
         const o = document.querySelector(".tv-bo");
-        if (innerWidth < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: "start" });
+        if (A.rongMan() < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: "start" });
       }, 0);
     }, traXong = (q) => {
       const t9 = M.S.tk || {}, b = M.buoc(M.tinh()).biet, con2 = CAU.findIndex((k) => k === "exam" ? false : k === "goal" ? !b.dich : k === "now" ? !b.nay : !t9[k] && CAU.indexOf(k) > CAU.indexOf(q));
@@ -3465,7 +3472,7 @@
       if (ask && A.goalState) {
         moSan(ask);
         datGui(new MayTuVan());
-        if (ask.up && innerWidth < 900)
+        if (ask.up && A.rongMan() < 900)
           setTimeout(() => {
             const e2 = document.querySelector("#gl-res, .gl-res");
             if (e2) scrollTo(0, e2.getBoundingClientRect().top + scrollY - 76);
@@ -4178,7 +4185,7 @@
     A.loc.hash = "#/tu-van";
   };
   var NutZalo = ({ cls = "btn b-r", chu: chu2, bam }) => /* @__PURE__ */ (0, import_jsx_runtime21.jsxs)("button", { type: "button", className: cls, "data-gfzalo": "", onClick: bam || (() => A.zaloAsk(K().tomTat(K().nay()))), children: [
-    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: cls.includes("b-link") ? "zalo" : "chat", s: 16 }),
+    /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(Icon, { ve: /zalo/i.test(chu2) ? "zalo" : "chat", s: 16 }),
     " " + chu2
   ] });
   function DaChon({ X: X2, nay, bam, bo }) {
@@ -4503,7 +4510,7 @@
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)("p", { className: "muted", children: R.cls.fee ? U("gfFeeCls1", "Học phí lớp {gia}. Tư vấn viên sẽ báo lịch học.", { gia: A.money(R.cls.fee) }) : U("gfFeeCls", "Tư vấn viên sẽ báo riêng học phí và lịch lớp.") })
             ] }) : /* @__PURE__ */ (0, import_jsx_runtime22.jsxs)(import_jsx_runtime22.Fragment, { children: [
               /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(HocPhiThang, { ex: R.exam, gm, N: gm ? A.moNeedOf(R) : null, nhan: KN && KN.st === "late" ? (G().text || {}).pickLate : U("gxFeeT", "Học phí"), dam: true, gon: !!gm, tre: !!KN && KN.st === "late", phu: U("gxFeeNote", "Chưa gồm lệ phí thi."), R: K().tinhCaThem(X2) }),
-              zalo && A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(NutZalo, { cls: "btn b-zalo", chu: treHan ? U("gfLateZalo", "Nhờ tư vấn viên tìm cách kịp ngày thi") : U("gxZalo", "Hỏi thêm tư vấn viên qua Zalo") }) : null
+              zalo && A.muaOn() ? /* @__PURE__ */ (0, import_jsx_runtime22.jsx)(NutZalo, { cls: "btn b-zalo", chu: treHan ? U("gfLateZalo", "Hỏi tư vấn viên qua Zalo cách kịp ngày thi") : U("gxZalo", "Hỏi thêm tư vấn viên qua Zalo") }) : null
             ] })
           ] })
         }
@@ -5549,7 +5556,7 @@
           /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("svg", { "aria-hidden": "true", viewBox: "0 0 22 20", width: "22", height: "20", className: "mt-0.5 text-redI", children: /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("path", { d: TICH[i % 2], ...NET, strokeWidth: "2.7" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime28.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("b", { className: "block text-17 leading-[1.4] max-759:text-16", children: y.t }),
-            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: y.s.replace("{phut}", phut2) })
+            /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("span", { className: "block text-14 leading-[1.5] text-ink2", children: A.dien(y.s, { ...A.hanV(A.TUTOR), phut: phut2 }) })
           ] })
         ] }, i)) }),
         /* @__PURE__ */ (0, import_jsx_runtime28.jsx)("button", { type: "button", "data-xuong-gia": true, className: "btn b-r self-start max-900:hidden", onClick: xuong, children: G3.nut })

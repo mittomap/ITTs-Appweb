@@ -17,6 +17,8 @@ import { hocVien, hocVienXem } from './hoc-vien';
 import { page as moBan } from './mo-ban';
 import { soan, soanBang, soanChuyen, soanDan, soanHop, soanLoi, soanNhap } from './soan';
 import { soanDanDoan, soanLayMoc, soanVideo } from './soan-video';
+import { maGioiThieu } from './ma-gioi-thieu';
+import { taiTro } from './tai-tro';
 import { page as troLy, pageQ as troLyHoi } from './tro-ly';
 
 A.qtrMan = {
@@ -40,6 +42,8 @@ A.qtrMan = {
   doLuong,
   don,
   moBan,
+  taiTro,
+  maGioiThieu,
   troLy,
   troLyHoi,
   soan,

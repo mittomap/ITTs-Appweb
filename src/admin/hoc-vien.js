@@ -1,7 +1,7 @@
 /* admin › Học viên (docs/luong/quan-tri.md): danh sách tài khoản, xem lộ trình, gói và hạn, Mentor còn lại, cấp, thu hồi, mật khẩu tạm, tạm khóa. Vẽ ở next/man/quan-tri/hoc-vien.tsx.
    Máy chủ: tk.gs và next/lib/may-chu/hoc-vien.ts (ds, xem, khoa), act cap (cấp, thu, rút lại), act reset (mật khẩu tạm). Gói, hạn do app của học viên giữ và lưu lên, nên trang này nói theo lần lưu gần nhất;
    lệnh cấp, thu hồi có hiệu lực khi app của học viên mở và có mạng.
-   Số điện thoại không nằm trong đường dẫn: máy nhớ ở sessionStorage. Quản trị web mở <admin app>/hoc-vien#sdt=09... (duong-dan.js cất số đó vào sessionStorage rồi gỡ khỏi địa chỉ). */
+   Số điện thoại không nằm trong đường dẫn: máy nhớ ở sessionStorage. Link ngoài mở <admin app>/hoc-vien#sdt=09... (duong-dan.js cất số đó vào sessionStorage rồi gỡ khỏi địa chỉ). */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
   const { esc } = A, U = () => A.adm, SK = 'itts-qt-sdt';
@@ -27,6 +27,7 @@
   const taiHv = (v) => { X.hvBusy = true; X.hvErr = ''; return send('xem', { phone: v }).then((r) => { if (v !== X.sdt) return; X.hvBusy = false; if (r.ok) X.hv = Object.assign(r, tinh(r)); else X.hvErr = r.error || 'net'; redraw(); }); };
   const moHv = () => { const v = nho(); if (v !== X.sdt) { X.sdt = v; X.hv = null; X.hvErr = ''; X.hvBusy = false; } if (v && key() && !X.hv && !X.hvErr && !X.hvBusy) taiHv(v); };
   const mo = (v) => { v = so(v); if (!v) return; try { sessionStorage.setItem(SK, v); } catch (e) { /* bỏ qua */ } X.sdt = ''; if (xem()) redraw(); else A.loc.hash = '#/hoc-vien/xem'; };
+  A.hvMo = mo; /* trang Tài trợ thành viên mở tài khoản của người nhận mã */
   /* Vừa vào bằng link có #sdt=: mở thẳng tài khoản đó. Chỉ hỏi lúc trang đã vẽ, tức là đã đăng nhập quản trị */
   const moLink = () => { try { const c = sessionStorage.getItem('itts-qt-mo'); if (c) sessionStorage.removeItem('itts-qt-mo'); return !!c && !!nho(); } catch (e) { return false; } };
 
@@ -45,13 +46,13 @@
     return { mua: !!cid, cid: cid ? A.changTen(nay) : '', on, ky, nay: nay.exam || '', bai: s ? `Bài ${s.no}: ${s.title}` : '', thi: thi ? A.fmtDate(thi + 'T00:00:00') : '', con, kip: Q && !Q.hoiChang && !Q.sapMo ? KIP[Q.st] : null, lich: `${L.gio(L.phut())} mỗi ngày, ${L.P().wd.length} ngày mỗi tuần`, tuChon: +(H.lo.plan || {}).mins > 0,
       de: de.length, deCuoi: de[0] ? { t: de[0].title, d: de[0].score10, at: A.fmtDate(de[0].date) } : null }; };
   const ma = (c) => (A.afi && A.afi.show ? A.afi.show(c) : 'TV-' + c);
-  const capGoi = (c) => (c.thu ? (c.thu.loai === 'mentor' ? 'gói Mentor' : 'Gói ' + A.packName(c.thu.kt)) : [+c.thang > 0 ? `${c.thang} tháng ${A.packName(c.kt)}` : '', +c.ngay > 0 ? `${c.ngay} ngày Mentor` : ''].filter(Boolean).join(', '));
+  const capGoi = (c) => (c.thu ? (c.thu.loai === 'mentor' ? 'gói Mentor' : 'Gói ' + A.packName(c.thu.kt)) : [+c.thang > 0 ? `${c.thang} tháng ${A.packName(c.kt)}` : '', +c.mm > 0 ? `${c.mm} tháng Mentor` : '', +c.ngay > 0 ? `${c.ngay} ngày Mentor` : ''].filter(Boolean).join(', '));
   /* Suất cả lộ trình (lt) thì gọi tên gói, lẻ chặng mới kể từng chặng */
   const tenCid = (g) => ((g.lt || []).length ? [...new Set(g.lt.map((x) => A.packName(x)))].join(', ') : A.afi.names(g.cids, g.pct));
   const THEM = { md: (n) => `${n} ngày Mentor`, mm: (n) => `${n} tháng Mentor`, m1: (n) => `${n} buổi Mentor 1-1`, g1: (n) => `${n} buổi Giáo viên 1-1` };
   const tinh = (r) => {
     const H = r.hoc || {}, L = []; /* L: lịch sử, mỗi việc một dòng */
-    (r.cap || []).forEach((c) => L.push({ at: +c.at, k: c.thu ? 'thu' : 'cap', t: capGoi(c), ly: c.ly, by: c.by, app: c.thu ? c.thu.loai === 'app' : +c.thang > 0, mt: c.thu ? c.thu.loai === 'mentor' : +c.ngay > 0, cho: !c.nhan, id: c.id }));
+    (r.cap || []).forEach((c) => L.push({ at: +c.at, k: c.thu ? 'thu' : 'cap', t: capGoi(c), ly: c.ly, by: c.by, app: c.thu ? c.thu.loai === 'app' : +c.thang > 0, mt: c.thu ? c.thu.loai === 'mentor' : +c.ngay > 0 || +c.mm > 0, cho: !c.nhan, id: c.id }));
     (r.don || []).forEach((o) => L.push({ at: +o.at, k: 'don', t: o.what, tien: o.total, ma: o.ref || o.id, st: o.st, by: o.by, got: +o.got || 0, app: o.st === 'paid', mt: o.st === 'paid' && /Mentor/.test(o.what) }));
     const co = new Set((r.don || []).map((o) => o.id)); /* đơn 0 đồng (mã giảm 100%) không qua máy chủ, chỉ app giữ */
     (H.orders || []).forEach((o) => { if (!/^(TV|CAP)/.test(o.id) && !co.has(o.oid || o.id) && !o.demo) L.push({ at: +o.at, k: 'don', t: (o.lines || []).map((x) => x.name + (x.course ? ' ' + x.course : '')).join(', '), tien: +o.total || 0, ma: o.ref || o.id, st: 'paid', app: true, mt: (o.lines || []).some((x) => /^mentor/.test(x.k)) }); });
@@ -59,7 +60,7 @@
     L.sort((a, b) => b.at - a.at);
     const D = { ls: L, goi: [], buoi: [], lt: null, mt: null }; if (!r.hoc) return D;
     /* Nguồn của gói đang có: những lần mở từ sau lần thu hồi gần nhất */
-    const nguon = (k, dong) => [...new Set(L.filter((x) => x[k] && x.k !== 'thu' && !x.cho && !x.off && x.at > (dong || 0)).map((x) => (x.k === 'afi' ? `Mã tài trợ ${x.ma}` : x.k === 'cap' ? 'Trung tâm cấp' : 'Mua trên app')))];
+    const nguon = (k, dong) => [...new Set(L.filter((x) => x[k] && x.k !== 'thu' && !x.cho && !x.off && x.at > (dong || 0)).map((x) => (x.k === 'afi' ? `Mã tài trợ ${x.ma}` : x.k === 'cap' ? (/^Mã giới thiệu /.test(x.ly || '') ? x.ly : 'Trung tâm cấp') : 'Mua trên app')))];
     try { muon(H, r.bu, () => { const thuCho = (loai, ex) => L.find((x) => x.k === 'thu' && x.cho && (loai === 'mentor' ? x.mt : x.app && (r.cap.find((c) => c.id === x.id).thu || {}).kt && A.packOf(ex).includes(r.cap.find((c) => c.id === x.id).thu.kt)));
       A.units().forEach((u) => { const ex = (u.exams || [])[0] || (A.findCourse(u.cid) || {}).exam; D.goi.push({ k: 'app', ex, t: u.bundle ? u.title : 'Khóa ' + u.short, het: u.left <= 0, han: A.endTx(u), con: u.wait ? '' : u.left, dong: u.left <= 0 && +u.dong || 0, ng: u.left > 0 ? nguon('app', u.dong) : [], cho: thuCho('app', ex) }); });
       const M = A.mentor(), cho = thuCho('mentor'), ng = nguon('mt', (H.mentor || {}).dong).concat(M.bonus > 0 ? ['Cộng bù'] : []);
@@ -74,7 +75,7 @@
     return D;
   };
 
-  A.hvQt = { X, LOC, U, key, api, errText, so, moDs, moHv, when: (t) => U().dtx(t), get kyGoi() { return kyGoi; } };
+  A.hvQt = { X, LOC, U, key, api, errText, so, moDs, moHv, when: (t) => U().dtx(t), get kyGoi() { return kyGoi; }, /* src/admin/ma-gioi-thieu.js dùng chung */ send, get hop() { return hop; }, get o() { return o; }, get ten() { return ten; } };
   A.admPages = Object.assign(A.admPages || {}, { hocvien: (c1) => { if (moLink()) setTimeout(() => mo(nho()), 0); return c1 ? A.qtrMan.hocVienXem() : A.qtrMan.hocVien(); } });
   const kyGoi = () => { const S = []; A.examList().forEach((x) => { if (!S.some((y) => A.packOf(y).includes(x))) S.push(x); }); return S; };
 
@@ -102,7 +103,7 @@
     (v) => { const a = +v.thang || 0, n = +v.ngay || 0; return !a && !n ? 'Bạn nhập số tháng học hoặc số ngày Mentor.' : a < 0 || a > 36 || n < 0 || n > 60 || a % 1 || n % 1 ? 'Số tháng từ 0 đến 36, số ngày từ 0 đến 60.' : ''; })
       .then((v) => { if (!v) return; const c = { id: maMoi(), kt: v.kt, thang: +v.thang || 0, ngay: +v.ngay || 0, ly: v.ly, by: v.by }; gui(b, 'cap', c, () => { U().log('Cấp cho học viên ' + X.sdt + ': ' + capGoi(c)); A.toast(h.co ? 'Đã cấp. App của học viên nhận khi mở và có mạng.' : 'Đã cấp trước cho số này.', 'ok'); }); }); };
   const thu = (b) => { const G = X.hv.goi[+b.dataset.i], mt = G.k === 'mentor', tenG = mt ? 'mọi gói Mentor' : G.t, tt = G.ng.filter((x) => /^Mã tài trợ/.test(x)), f = { ly: '', by: toi() };
-    hop('Thu hồi gói?', () => `<p>Đóng <b>${esc(tenG)}</b> của ${ai()}${G.con ? `, còn ${G.con} ngày` : G.ngay ? `, còn ${G.ngay[0]} ngày` : ''}.</p><ul class="hv-ds"><li>${mt ? (A.selling && A.selling() ? 'Lượt gặp Mentor bị chặn ngay. ' : '') + 'App của học viên đóng gói khi mở và có mạng.' : 'Gói đóng khi app của học viên mở và có mạng.'}</li><li>Tiến độ học vẫn giữ.</li><li>App không tự hoàn tiền.</li>${tt.length ? `<li>${esc(tt.join(', '))} vẫn tính là đã dùng. Muốn thu hồi cả suất, bạn làm ở Quản trị web, mục Tài trợ thành viên.</li>` : ''}<li>Cấp nhầm số ${mt ? 'ngày' : 'tháng'} thì thu hồi xong, bạn cấp lại số đúng.</li></ul>
+    hop('Thu hồi gói?', () => `<p>Đóng <b>${esc(tenG)}</b> của ${ai()}${G.con ? `, còn ${G.con} ngày` : G.ngay ? `, còn ${G.ngay[0]} ngày` : ''}.</p><ul class="hv-ds"><li>${mt ? (A.selling && A.selling() ? 'Lượt gặp Mentor bị chặn ngay. ' : '') + 'App của học viên đóng gói khi mở và có mạng.' : 'Gói đóng khi app của học viên mở và có mạng.'}</li><li>Tiến độ học vẫn giữ.</li><li>App không tự hoàn tiền.</li>${tt.length ? `<li>${esc(tt.join(', '))} vẫn tính là đã dùng. Muốn thu hồi cả suất, bạn mở mục Tài trợ thành viên, thẻ Mã đã phát.</li>` : ''}<li>Cấp nhầm số ${mt ? 'ngày' : 'tháng'} thì thu hồi xong, bạn cấp lại số đúng.</li></ul>
       ${o(f, 'ly', 'Lý do (học viên đọc được)', 'maxlength="80" placeholder="Ví dụ: Đã hoàn tiền theo yêu cầu"')}${ten(f)}`, 'Thu hồi', f, (v) => (v.ly ? '' : 'Bạn ghi lý do, học viên sẽ đọc được.'))
       .then((v) => v && gui(b, 'cap', Object.assign({ id: maMoi(), thu: G.k, ly: v.ly, by: v.by }, mt ? {} : { kt: G.ex }), () => { U().log('Thu hồi ' + tenG + ' của học viên ' + X.sdt + ' (' + v.ly + ')'); A.toast('Đã gửi lệnh thu hồi.', 'ok'); })); };
   const rut = (b) => gui(b, 'cap', { huy: b.dataset.id }, () => { U().log('Rút lại một lệnh của học viên ' + X.sdt); A.toast('Đã rút lại.', 'ok'); });

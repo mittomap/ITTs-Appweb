@@ -261,31 +261,36 @@ window.App = window.App || {};
      Firefox báo cả hai theo px CSS nên tỉ số luôn ≈ 1: ở đó app giữ cỡ như cài đặt. */
   A.browserZoom = () => { const o = window.outerWidth, i = window.innerWidth; if (!o || !i) return 1; const r = o / i; return r < 0.97 && r > 0.2 ? r : 1; };
   /* Màn hình rộng (anh duyệt 28/12/2026, docs/10 mục 63): cả giao diện phóng theo cửa sổ, màn nào cũng đầy như trên laptop, không chừa hai bên trống.
-     Lấy cửa sổ 1680 × 860 px trang làm chuẩn, chiều nào chật hơn thì theo chiều đó; nhỏ hơn chuẩn thì giữ cỡ gọn đặt trong admin. Tắt ở admin › Cỡ hiển thị (DISPLAY.uiFill).
+     Lấy cửa sổ 1680 × 860 px trang làm chuẩn, chiều nào chật hơn thì theo chiều đó; nhỏ hơn chuẩn thì giữ cỡ đặt trong admin (từ 90 tới 100 thì màn rộng phóng như nhau). Tắt ở admin › Cỡ hiển thị (DISPLAY.uiFill).
      Trình duyệt thu nhỏ thì app vẫn đầy như cũ; người dùng phóng to (Ctrl/Cmd +) thì chữ vẫn to lên thật. Trang quản trị, Cổng Mentor phóng cùng.
      Khung bên của trình duyệt cũng làm trang hẹp hơn cửa sổ nhưng không làm trang thấp đi: không tính là phóng to. Đổi công thức thì đổi cả màn chờ của khách (scripts/trang-goi.js). */
   A.rongZoom = (ui) => {
     if ((A.DISPLAY || {}).uiFill === false) return 0;
     /* Phóng to thật thì phần cửa sổ ngoài trang (thanh địa chỉ, tab) tính ra khoảng 60px trở lên, toàn màn hình thì đúng 0. Firefox không báo tỉ số này: ở đó phải phóng quá mức app đang phóng thì chữ mới to thêm */
     const r = innerWidth ? outerWidth / innerWidth : 1, thanh = outerHeight - innerHeight * r, to = r > 1.03 && (thanh >= 60 || Math.abs(thanh) <= 4) ? r : 1;
-    return Math.min(2, Math.round(Math.min((innerWidth * to) / 1680, (innerHeight * to) / 860) * (ui / 0.9) * 100) / 100);
+    return Math.min(2, Math.round(Math.min((innerWidth * to) / 1680, (innerHeight * to) / 860) * (ui < 0.9 ? ui / 0.9 : Math.max(1, ui)) * 100) / 100);
   };
   let goc = '';
   A.applyUiZoom = () => {
     const de = document.documentElement; if (!de) return;
     const ui = Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100, bz = A.browserZoom();
-    /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (90%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
-    const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, want = DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1;
+    /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (100%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
+    const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, k = A.coK ? A.coK() : 1 /* cỡ chữ người dùng tự chọn: co-chu.js */, want = Math.round((DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1) * k * 100) / 100;
     goc = String(nen);
+    /* Các màn phải trọn một khung hình (trang khách, Tư vấn: docs/10 mục 71, 75) và menu trái: cỡ sẵn từ 90 lên 100 (31/12/2026) làm laptop hụt 10% chiều cao.
+       --vk thu riêng nội dung các màn đó về mức vừa khung, --vs thu nhẹ menu khi chỉ thiếu một chút là đủ chỗ cho thẻ Tiếp tục học. Người dùng kéo cỡ chữ lớn thì cả hai vẫn lớn theo */
+    const to = DESK && DESK.matches, vk0 = to && ui > 0.9 && ui <= 1 ? Math.min(1, Math.max(0.9, Math.min(1, 0.9 / bz), A.rongZoom(1)) / Math.max(nen, A.rongZoom(ui))) : 1, vk = vk0 - (1 - vk0) * 0.15 /* thanh trên cũng cao thêm vài px */, cao0 = innerHeight / want, vs = !to ? 1 : cao0 < 785 && cao0 / vk0 >= 785 ? cao0 / 785 : A.coK() > 1 && cao0 < 610 ? Math.max(0.8, cao0 / 610) /* chữ lớn trên laptop thấp: menu lớn ít hơn một chút để không mục nào rơi khỏi màn */ : 1;
     /* Menu trái theo chiều cao thật của trang: dưới 1000px (vua) các mục sát lại, dưới 960 (thap) thẻ Tiếp tục học gọn lại, dưới 840 (lun) gọn thêm một nấc, dưới 785 (het) mới ẩn thẻ vì menu phải cuộn. Nấc sau gồm cả nấc trước: CSS dùng [data-cao~=thap] */
-    const cao = innerHeight / want, muc = cao > 1000 ? '' : 'vua' + (cao < 960 ? ' thap' : '') + (cao < 840 ? ' lun' : '') + (cao < 785 ? ' het' : ''); if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
+    const cao = Math.round(cao0 / vs), muc = cao > 1000 ? '' : 'vua' + (cao < 960 ? ' thap' : '') + (cao < 840 ? ' lun' : '') + (cao < 785 ? ' het' : ''); if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
     if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
+    if (A.coMedia) A.coMedia();
     /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
     const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
     (document.body || de).appendChild(p); const r = p.getBoundingClientRect(); p.remove();
     zf = r.width ? Math.round(r.width) / 1000 : 1;
     const vf = r.height && innerHeight ? innerHeight / r.height : 1;
     de.style.setProperty('--vf', Math.abs(vf - 1) < 0.002 ? '1' : vf.toFixed(4));
+    [['--vk', vk], ['--vfk', vf / vk], ['--vs', vs], ['--vfs', vf / vs]].forEach(([t, x]) => de.style.setProperty(t, x.toFixed(4)));
   };
   /* Đổi mức zoom trình duyệt thì cửa sổ báo resize: tính lại */
   let rzT = 0; let gocCu = null; window.addEventListener('resize', () => { if (gocCu === null) gocCu = goc; A.applyUiZoom(); /* áp ngay: các chỗ khác nghe resize sau đó đo đúng cỡ mới */ clearTimeout(rzT); rzT = setTimeout(() => { const before = gocCu; gocCu = null; if (goc !== before /* kéo cửa sổ rộng hẹp chỉ đổi cỡ, không vẽ lại trang */ && A.reroute && !window.ITTS_ADMIN) A.reroute(); }, 150); });
@@ -327,6 +332,7 @@ window.App = window.App || {};
     kids(el, tpl.content);
   };
   A.icon = {
+    coChu: (s) => svg('<path d="M21 15.5h-5"/><path d="M15.5 18v-4a3 3 0 0 1 6 0v4"/><path d="M4 14h7"/><path d="M2.5 18l5-12 5 12"/>', s),
     home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),
     book: (s) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>', s),
     test: (s) => svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', s),
@@ -687,7 +693,7 @@ window.App = window.App || {};
     t.querySelector('.toast-x').onclick = () => close();
     h.insertBefore(t, h.firstChild);
     /* Tối đa 3 cái (điện thoại 2): bỏ cái hạng thấp nhất, cùng hạng thì cái cũ nhất */
-    const cap = window.matchMedia && matchMedia('(max-width:759px)').matches ? 2 : 3;
+    const cap = A.khopMan('(max-width:759px)') ? 2 : 3;
     const all = [...h.children].filter((x) => !x.classList.contains('out'));
     while (all.length > cap) { let k = all.length - 1; all.forEach((x, i) => { if (x._rank < all[k]._rank) k = i; }); all.splice(k, 1)[0]._close(true); }
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));

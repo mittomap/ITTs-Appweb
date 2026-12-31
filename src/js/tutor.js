@@ -1,4 +1,4 @@
-/* Bạn đồng hành nổi góc dưới bên phải. Khách: bé đứng sẵn. Đã đăng nhập: bé ẩn, chỉ hiện khi có lời cần nhắn rồi ẩn lại (anh 30/12/2026, DISPLAY.beAn); muốn hỏi thì mở hộp Liên hệ trung tâm (A.helpSheet).
+/* Bạn đồng hành nổi góc dưới bên phải. Khách: bé đứng sẵn. Đã đăng nhập: bé ẩn, chỉ hiện khi có lời cần nhắn rồi ẩn lại (anh 30/12/2026, DISPLAY.beAn); muốn hỏi thì mở hộp Hướng dẫn (A.guideSheet).
    Bấm bé là mở Trợ lý bé (assist.js). Tắt trợ lý trong admin thì bé quay về mở Hỏi Mentor như trước */
 (function (A) {
   if (window.ITTS_ADMIN) return; /* trang quản trị chỉ dùng dữ liệu, không chạy giao diện học viên */
@@ -23,7 +23,7 @@
     const v = A.curView && A.curView(), page = (v && v.title) || document.title.replace(/\s*[·|–-].*$/, '');
     A.mentorAsk({ where: A.mq.tx('fabWhere', { page }), title: A.mq.tx('fabTitle') });
   };
-  A.hoiBe = ask; A.hoiBeCo = asOn; /* hộp Liên hệ trung tâm (hub.js) mở cùng một chỗ */
+  A.hoiBe = ask; A.hoiBeCo = asOn; /* hộp Hướng dẫn (hub.js) mở cùng một chỗ */
   function draw() {
     el.innerHTML = `${bubbleHidden() && !force ? '' : `<div class="tutor-bubble"><button class="tb-txt" data-t="open">${esc((bub || {}).text || A.lineText('tutor', 0))}</button><button class="tp-x" data-t="hide" aria-label="Ẩn lời nhắn">×</button></div>`}
       <button class="tutor-cam [&_svg]:w-15.5 [&_svg]:h-15.5" data-t="open" data-tour-at="tutor" aria-label="${esc(asOn() && A.assistFill ? A.assistFill(A.ASSIST.text.title) : A.mq ? A.mq.tx('fabTitle') : 'Hỏi Mentor')}">${A.cam('hi', 64)}</button>`;
@@ -66,7 +66,7 @@
   window.addEventListener('scroll', () => { if (!el.classList.contains('quiet') && Date.now() - shownAt > 1000) thu(); }, { passive: true }); /* bỏ qua cú cuộn về đầu trang khi đổi trang */
   document.addEventListener('pointerdown', (e) => { if (!el.contains(e.target) && !el.classList.contains('quiet')) thu(); }, true);
   /* Điện thoại: mặc định không tự chào khi mở trang hay đổi trang (lời chào hay nằm đè nút chính), bật lại ở admin › Cỡ hiển thị (DISPLAY.greetPhone) */
-  const greetOk = () => !(window.matchMedia && matchMedia('(max-width: 600px)').matches) || !!(A.DISPLAY || {}).greetPhone;
+  const greetOk = () => !A.khopMan('(max-width: 600px)') || !!(A.DISPLAY || {}).greetPhone;
   window.addEventListener('hashchange', () => {
     if (!greetOk() && !sessionStorage.getItem('itts-bub-ev')) return;
     const pending = !!sessionStorage.getItem('itts-bub-ev');

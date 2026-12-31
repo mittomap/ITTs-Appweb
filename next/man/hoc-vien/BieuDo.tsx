@@ -120,6 +120,7 @@ function VongBai({ so }: { so: [number, number, number] }) {
               data-phan=""
               className={'absolute w-max max-w-[92px] text-12 leading-[1.35] ' + (giua ? 'text-center' : phai ? 'text-left' : 'text-right')}
               style={{
+                maxWidth: giua ? undefined : `min(92px, calc(50% - ${(Math.abs(x) - 10).toFixed(1)}px))` /* màn hẹp: chữ dài xuống hai dòng, không ra khỏi thẻ */,
                 left: `calc(50% + ${(x + (phai ? 1 : -1)).toFixed(1)}px)`,
                 top: `calc(50% + ${y.toFixed(1)}px)`,
                 transform: `translate(${giua ? '-50%' : phai ? '0' : '-100%'},${(-50 - 50 * c * Math.abs(c)).toFixed(0)}%)`,

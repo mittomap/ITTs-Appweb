@@ -21,14 +21,15 @@
 | **TOEIC** (đang ẩn với học viên từ 30/12/2026, quản trị vẫn thấy; bật lại: mục Ẩn, mở lại), video tương tác, điểm dừng, rẽ nhánh | `docs/luong/hoc-toeic.md` |
 | Trang Khóa học, tư vấn theo đầu ra, **lời khuyên chọn gói, số tháng, tốc độ học**, % khả năng đạt, kiểm tra đầu vào, **bảng giá theo tháng, Mentor, Giáo viên 1-1**, Early bird, Mua thêm, giỏ hàng, thanh toán, trang khách, chính sách khóa | `docs/luong/ban-khoa.md` |
 | Hỏi Mentor, Zoom, Cổng Mentor, ca trực, `mentor.gs` | `docs/luong/hoi-mentor.md` |
-| **Tài trợ, affiliate, câu lạc bộ**: quản lý, lấy mã, trang nhập mã ở **repo web** `docs/luong/tai-tro.md`; phần app (tạo tài khoản, mở khóa bằng mã) | `docs/luong/afi.md` |
+| **Tài trợ, affiliate, câu lạc bộ**: quản lý, trưởng nhóm lấy mã, trang nhập mã, voucher, máy chủ (từ 31/12/2026 đều ở app) | `docs/luong/afi.md` |
 | **Tài liệu thầy gửi, bài thầy giao**, nộp bài, chấm điểm cuối buổi, `bai.gs` | `docs/luong/bai-nop.md` |
-| **Trợ lý bé**, bấm bé để hỏi (học viên: Liên hệ trung tâm › Hỏi bé), bé ẩn hiện lúc nào, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
+| **Trợ lý bé**, bấm bé để hỏi (học viên: Hướng dẫn › Hỏi bé), bé ẩn hiện lúc nào, Thư viện kiến thức trợ lý, câu chưa trả lời được, `hoi.gs` (giữ cả phản ánh lỗi nội dung) | `docs/luong/tro-ly-be.md` |
 | Trang quản trị app, trình soạn, nhập Word / Excel, nháp, xuất bản, sửa trực tiếp | `docs/luong/quan-tri.md` |
 | Đăng ký thi: học viên gửi thông tin và tuần muốn thi, admin tìm lịch, chốt lịch | `docs/luong/dang-ky-thi.md` |
-| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, danh hiệu, **màn hình rộng, cỡ hiển thị** (luật: docs/10 mục 63), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
+| Khung app, menu, URL, đăng nhập, Trang chủ người đã mua, Hồ sơ, Tiến độ, bé, tour, danh hiệu, **màn hình rộng, cỡ hiển thị, nút Cỡ chữ** (luật: docs/10 mục 63, 85), build, test, CI, **tìm một file để ở đâu** | `docs/luong/nen-chung.md` |
 | **Bản Next.js + PostgreSQL** (`next/`): màn viết bằng React (`next/man/`), máy chủ, database (tài khoản, dữ liệu học, đơn, Mentor), **kho bài tập, đề từng kỳ thi**, nâng cấp database, sơ đồ database (`docs/so-do-database/`), chuyển hẳn khỏi GitHub Pages và Google Sheet | `docs/luong/next-postgres.md` |
 | Web giới thiệu có phải sửa theo không | `docs/luong/lien-ket-web.md` |
+| **App, trang quản trị, Cổng Mentor có những trang nào, ai xem, địa chỉ gì** | `docs/so-do-trang.md` (máy dựng, `scripts/so-do-trang.js`); web: file cùng tên ở repo web |
 
 Thêm luồng mới: tạo `docs/luong/<tên>.md` cùng khuôn (trang, file, dữ liệu, docs và test), thêm một dòng ở bảng trên.
 
@@ -51,7 +52,7 @@ Luật chung: tính năng mới để ở **file riêng của luồng**, file ch
 | `src/js/views/plan.js` (chỉ phần tính, màn ở `next/man/lo-trinh/`), `practice.js`, `mix.js`, `mock.js`, `mock-a2.js` (chỉ phần tính, màn ở `next/man/luyen-tap/`, `next/man/thi-thu/`) | Học VSTEP, APTIS | TOEIC chỉ sửa chỗ viết cứng kỳ thi, thang mục tiêu; đề TOEIC nằm riêng ở `mock-sets.js`, `mock-toeic.js` |
 | `next/man/bai-hoc/` (màn học), `qt.js`, `qt-them.js` | Học VSTEP, APTIS | TOEIC gọi `A.qt`; cần sửa `qt.js` thì thử lại cả bài VSTEP, APTIS |
 | `src/js/views/checkout.js` | Trang bán | Luồng [afi] giữ các dòng có `afi` (gói tài trợ) |
-| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; `afi.gs` nay chỉ chuyển tiếp sang web |
+| `scripts/apps-script/mentor.gs` | Hỏi Mentor | Luồng [bán khóa] giữ đoạn rẽ `mentor_ord_` (đơn chuyển khoản, `order.gs`), luồng bài nộp giữ hai đoạn rẽ `mentor_bai_` (`bai.gs`), luồng trợ lý bé giữ đoạn rẽ `mentor_hoi_` (`hoi.gs`). Luồng [afi] chỉ giữ hai đoạn rẽ `mentor_afi_` trong `mentorRoute`; luật ở `afi-luat.gs`, đọc ghi ở `afi.gs` |
 | `scripts/smoke-test.js` | Nền chung | Thêm bước của luồng mình |
 | `scripts/dong-bo-chung.js`, `scripts/so-do-hang.js` | Nền chung | Đổi tên gọi thì thêm dòng vào `TEN_CU`, thêm màn thì thêm dòng vào `MAN`; thêm file nguồn thì nối vào hàng của nó trong `so-do-hang.js` |
 | `version.json`, `dist/`, `src/css/tien-ich.css`, `src/admin/tien-ich-qt.css` | Không ai: SINH RA | Xung đột thì lấy bản nào cũng được rồi chạy lại `build.sh`. Trang html không nằm trong git: báo "deleted in main" thì `git rm` |

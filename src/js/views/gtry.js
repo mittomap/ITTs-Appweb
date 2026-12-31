@@ -32,7 +32,7 @@
     if (id === 'vocab') {
       const L = D.vocab(); if (!L.length) return '';
       const w = L[0];
-      return box(id, `<div class="gt-flip" data-i="0" data-n="${L.length}"><div class="gt-fw flex items-center gap-3 bg-card rounded-10 px-3 py-2.5 [&>div]:flex-1"><span class="gt-em" aria-hidden="true">${hinh(w.em)}</span><div><b class="text-18">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi mx-0 mt-1 mb-0 text-[13.5px]" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}</div>
+      return box(id, `<div class="gt-flip" data-i="0" data-n="${L.length}"><div class="gt-fw flex items-center gap-3 bg-card rounded-10 px-3 py-2.5 [&>div]:flex-1"><span class="gt-em" aria-hidden="true">${hinh(w.em)}</span><div><b class="text-18">${esc(w.w)}</b> <small class="muted inline-block">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi mx-0 mt-1 mb-0 text-[13.5px]" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}</div>
         <div class="gt-row"><button type="button" class="btn btn-sm b-o" data-gt="flip">${esc(T('gtFlip', 'Xem nghĩa'))}</button><button type="button" class="btn btn-sm b-o" data-gt="vnext">${esc(T('gtNextW', 'Từ tiếp'))} ${icon.next(14)}</button><small class="muted gt-cnt">1/${L.length}</small></div><p class="gt-res muted" aria-live="polite"></p></div>`);
     }
     if (id === 'type') {
@@ -88,7 +88,7 @@
     const n = document.querySelector('[data-gt-nudge]'); if (n && !n.innerHTML.trim()) n.innerHTML = nudge();
   });
   /* Bàn phím ảo trên điện thoại: bấm vào ô gõ thì đưa ô lên giữa màn hình */
-  document.addEventListener('focusin', (e) => { const i = e.target.closest && e.target.closest('.gt-in'); if (i && matchMedia('(max-width:700px)').matches) setTimeout(() => i.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); });
+  document.addEventListener('focusin', (e) => { const i = e.target.closest && e.target.closest('.gt-in'); if (i && A.khopMan('(max-width:700px)')) setTimeout(() => i.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); });
 
   /* ---------- Bộ nghe chung ---------- */
   let rec = null, mine = null;
@@ -102,7 +102,7 @@
       if (k === 'flip') { const v = f.querySelector('.gt-vi'); v.hidden = !v.hidden; b.textContent = v.hidden ? T('gtFlip', 'Xem nghĩa') : T('gtHide', 'Ẩn nghĩa'); mark('vocab'); return; }
       const i = (+f.dataset.i + 1) % L.length, w = L[i]; f.dataset.i = i; mark('vocab');
       if (!i) { const r = bx.querySelector('.gt-res'); if (r) r.textContent = T('gtVocEnd', 'Bạn đã xem hết {n} từ học thử. Bạn vào module để học tiếp nhé.', { n: L.length }); }
-      f.querySelector('.gt-fw').innerHTML = `<span class="gt-em" aria-hidden="true">${hinh(w.em)}</span><div><b class="text-18">${esc(w.w)}</b> <small class="muted">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi mx-0 mt-1 mb-0 text-[13.5px]" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}`;
+      f.querySelector('.gt-fw').innerHTML = `<span class="gt-em" aria-hidden="true">${hinh(w.em)}</span><div><b class="text-18">${esc(w.w)}</b> <small class="muted inline-block">${esc(w.ty)} · ${esc(w.ph)}</small><p class="gt-vi mx-0 mt-1 mb-0 text-[13.5px]" hidden>${esc(w.vi)} · <i>${esc(w.ex)}</i></p></div>${play(w.w)}`;
       f.querySelector('[data-gt="flip"]').textContent = T('gtFlip', 'Xem nghĩa'); f.querySelector('.gt-cnt').textContent = (i + 1) + '/' + L.length; return;
     }
     if (k === 'dcheck') {

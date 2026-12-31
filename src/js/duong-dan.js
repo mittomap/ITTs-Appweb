@@ -17,9 +17,11 @@
   const RQ = ['ve']; /* tham số thuộc về một trang (vé tài trợ): nằm trong khóa, sang trang khác thì bỏ */
   const JUNK = ['v', 'r']; /* số chống bộ nhớ đệm lúc tải lại, xong việc thì gỡ khỏi địa chỉ */
   const ONCE = /^(ky|dau|nen|tuan|gio|utm_\w+|fbclid|gclid|zarsrc)$/; /* tham số từ web, quảng cáo: chỉ có nghĩa ở trang đầu tiên, sang trang khác thì bỏ để địa chỉ gọn. Đọc muộn thì dùng A.loc.vao */
-  /* Quản trị web mở <admin app>/hoc-vien#sdt=09...: cất số vào sessionStorage cho src/admin/hoc-vien.js (còn nguyên qua bước đăng nhập), gỡ khỏi địa chỉ */
+  /* Link ngoài mở <admin app>/hoc-vien#sdt=09...: cất số vào sessionStorage cho src/admin/hoc-vien.js (còn nguyên qua bước đăng nhập), gỡ khỏi địa chỉ */
   const sdt = () => { const m = window.ITTS_ADMIN && /^#sdt=(0\d{9})$/.exec(L.hash); if (m) try { sessionStorage.setItem('itts-qt-sdt', m[1]); sessionStorage.setItem('itts-qt-mo', '1'); } catch (e) { /* bỏ qua */ } return !!m; };
   sdt();
+  /* Link có mã giới thiệu (?ma=ITTs): cất mã cho hộp Tạo tài khoản (login.js) và dong-bo.js, gỡ khỏi địa chỉ */
+  if (!window.ITTS_ADMIN && window.ITTS_PORTAL !== 'mentor' && /[?&]ma=/.test(L.search)) try { const S = new URLSearchParams(L.search), m = String(S.get('ma') || '').replace(/[^A-Za-z0-9]/g, '').slice(0, 20); S.delete('ma'); if (m.length > 2) { sessionStorage.setItem('itts-ma-cho', m); sessionStorage.setItem('itts-ma-mo', '1'); } H.replaceState(H.state, '', L.pathname + (S.toString() ? '?' + S : '') + L.hash); } catch (e) { /* bỏ qua */ }
   const vao = L.search, full = (p) => L.origin + root + p;
   const has = (s) => typeof s === 'string' && s.indexOf(SEP) >= 0;
   const cut = (s) => s.slice(s.indexOf(SEP));

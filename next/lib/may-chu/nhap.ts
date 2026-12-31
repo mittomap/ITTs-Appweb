@@ -3,17 +3,18 @@
    Tất cả nằm trong một giao dịch: một dòng hỏng thì báo dòng đó và không ghi gì. */
 import { cacMon, ghiMon, ghiTien, so as soDon } from './don';
 import { giaoDich, type Db } from '../db';
-import { bamMatKhau, maHoa } from './chung';
+import { bam, bamMatKhau, maHoa } from './chung';
 import { CONG_BU, ghiKho } from './kho-mentor';
 import { bung, ghiHoc } from './hoc';
 import { tachHoSo } from './ho-so';
 import { ghiCap, ghiHoSo } from './tai-khoan';
+import { ghiNhatKy, ghiTaiTro, moTaiTro } from './tai-tro';
 
 type Dong = unknown[]; export type TepXuat = { luc: number; tab: Record<string, Dong[]>; prop: Record<string, string> };
 const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (v: unknown) => Number(v) || 0;
 /* Cột JSON của từng tab (đếm từ 0), khớp các dòng *_HEAD trong scripts/apps-script/*.gs */
-const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8 };
-const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_sessions', 'Mentor su co': 'mentor_issues' };
+const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8, 'Ma gioi thieu': 4, 'Tai tro ho so': 3, 'Tai tro ma': 11, 'Tai tro nhat ky': 4 };
+const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_sessions', 'Mentor su co': 'mentor_issues', 'Tai tro ho so': 'sponsor_records', 'Tai tro ma': 'sponsor_codes', 'Tai tro nhat ky': 'sponsor_logs' };
 /* Bảng chứa hai loại dòng: tab nào đếm loại nấy */
 const LOC: Record<string, string> = { 'Don hang': " where status not in ('granted', 'revoked')", 'Mentor hang cho': " where status <> 'credit'", 'Mentor cong bu': " where status = 'credit'" };
 const khongDuCho = (e: string) => { throw new Error(e); };
@@ -21,11 +22,13 @@ const khongDuCho = (e: string) => { throw new Error(e); };
 export function doc(f: TepXuat, tab: string): any[] {
   return (f.tab[tab] || []).flatMap((r, i) => { const s = r[COT[tab]]; if (r.every((x) => x === '' || x == null)) return []; try { return [{ ...JSON.parse(String(s)), _r: r }]; } catch { return khongDuCho(`tab "${tab}" dòng ${i + 2}: cột dữ liệu không đọc được`); } });
 }
-const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
+const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), mm: so(g.mm), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
 export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
   if (!f?.tab || !f.prop) khongDuCho('File không đúng dạng xuatDuLieu tạo ra');
+  /* Một mã chỉ ở một nơi: Sheet phải thôi giữ mã (thuộc tính AFI_DICH) rồi mới xuất, kẻo hai bản cùng cho kích hoạt */
+  const giuTaiTro = f.prop.AFI_GIU === 'dich'; if (!giuTaiTro && f.tab['Tai tro ma']?.length) khongDuCho(f.prop.AFI_GIU === 'day' ? 'Sheet vẫn đang giữ mã tài trợ: đặt thuộc tính AFI_DICH, đợi 1 phút rồi xuất lại (docs/luong/afi.md)' : 'Tab tài trợ có dữ liệu mà Sheet không giữ mã: xem docs/luong/afi.md, mục chuyển hẳn');
   return giaoDich('nhap', async (c) => {
     for (const b of new Set(Object.values(BANG))) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
     const tk = new Map<string, string>(); /* số đăng nhập → id: Sheet ghi số ở trường acc, database nối bằng id */
@@ -39,6 +42,13 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
+    /* Mã giới thiệu: mã nào đã có thì ghi đè theo Sheet. Người đã dùng nối theo tài khoản của số đó */
+    for (const o of doc(f, 'Ma gioi thieu')) {
+      const m = (await c.query(`insert into referral_codes (code, display_code, audience, is_active, max_uses, last_day, exam, app_months, mentor_months, mentor_days, updated_by, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+        on conflict (code) do update set display_code = excluded.display_code, audience = excluded.audience, is_active = excluded.is_active, max_uses = excluded.max_uses, last_day = excluded.last_day, exam = excluded.exam, app_months = excluded.app_months, mentor_months = excluded.mentor_months, mentor_days = excluded.mentor_days, updated_by = excluded.updated_by, updated_at = excluded.updated_at returning id`,
+        [o.ma, o.hien, o.ten, !!o.on, so(o.max), o.het || null, o.kt || '', so(o.thang), so(o.mm), so(o.ngay), o.by || '', luc(o.at) || new Date()])).rows[0].id;
+      for (const [sdt, at] of o.dung || []) if (tk.has(sdt)) await c.query('insert into referral_code_uses (referral_code_id, account_id, created_at) values ($1, $2, $3) on conflict (referral_code_id, account_id) do nothing', [m, tk.get(sdt), luc(at) || new Date()]);
+    }
     for (const o of doc(f, 'Don hang')) {
       const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at, terms_agreed_at, opened_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21) returning *',
       [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt), luc(o.dongY), luc(o.openAt), tk.get(o.acc) || null])).rows[0]);
@@ -54,10 +64,16 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
     for (const o of doc(f, 'Mentor cau hoi')) await c.query('insert into mentor_questions (code, learner_key, status, data, created_at, account_id) values ($1,$2,$3,$4,$5,$6)', [o.id, o.owner, o.status, sach(noi(o)), luc(o.at), tk.get(o.acc) || null]);
     for (const o of doc(f, 'Mentor cong bu')) await c.query(CONG_BU, [o.id, o.owner, o.entry || '', sach(noi(o)), luc(o.at) && so(o.at), tk.get(o.acc) || null]);
     for (const o of doc(f, 'Mentor su co')) await c.query('insert into mentor_issues (code, status, data, created_at) values ($1,$2,$3,$4)', [o.id, o.st, sach(o), luc(o.at)]);
-    const cai = new Map(Object.entries(f.prop).filter(([, v]) => v)); await ghiKho(c, cai.keys(), cai);
+    if (giuTaiTro) { /* Sheet không giữ mã thì máy chủ này vẫn chuyển tiếp về Sheet (tai-tro.ts) */
+      const D = await moTaiTro(c, ''); for (const { _r, k, x, id } of doc(f, 'Tai tro ho so')) { if (k === 'S') D.set(id, x); else D.add(k, x); }
+      for (const { _r, ...x } of doc(f, 'Tai tro ma')) D.add('G', x); await ghiTaiTro(c, D);
+      for (const { _r, ...x } of doc(f, 'Tai tro nhat ky')) await ghiNhatKy(c, x);
+    }
+    const cai = new Map(Object.entries(f.prop).filter(([k, v]) => v && k !== 'AFI_GIU')); await ghiKho(c, cai.keys(), cai);
     const ra = []; for (const [tab, b] of Object.entries(BANG)) ra.push({ tab, sheet: doc2(f, tab), pg: (await c.query(`select count(*)::int n from ${b}${LOC[tab] || ''}`)).rows[0].n });
     ra.push({ tab: 'Bai nop anh', sheet: (f.tab['Bai nop anh'] || []).length - moCoi, pg: (await c.query('select coalesce(sum((select count(x) from unnest(images) x)), 0)::int n from homework')).rows[0].n });
     const lech = ra.filter((x) => x.sheet !== x.pg); if (lech.length) khongDuCho('Số dòng không khớp: ' + lech.map((x) => `${x.tab} ${x.sheet} ≠ ${x.pg}`).join(', '));
+    if (giuTaiTro) await c.query("insert into sponsor_records (record_type, code, data) values ('setting', 'nhap', $1) on conflict do nothing", [JSON.stringify({ luc: f.luc, tu: 'sheet' })]); /* từ đây máy chủ này giữ mã tài trợ */
     return ra;
   });
 }
@@ -72,7 +88,11 @@ export async function soSanh(c: Db, f: TepXuat) {
   const ra: Record<string, string[]> = {};
   for (const [tab, b] of Object.entries(BANG)) {
     const k = b === 'accounts' ? 'phone' : 'id', cot = k === 'id' ? 'code' : 'login_phone', S = SUA[tab], ten = (o: any) => (k === 'phone' ? 'số đuôi ' + String(o.phone).slice(-3) : o.id);
+    const TT = tab.startsWith('Tai tro '); if (TT && tab !== 'Tai tro ma') continue; /* hồ sơ, nhật ký: từ lúc đặt AFI_DICH Sheet không ghi nữa */
     const co = new Map((await c.query(`select ${cot} k, ${S ? S[0] : 'null::timestamptz'} t from ${b}${LOC[tab] || ''}`)).rows.map((x) => [x.k, x.t ? new Date(x.t).getTime() : 0]));
+    if (TT) { /* mã Sheet còn ghi sau lần chuyển: kích hoạt, thu hồi, đổi số mà bên này chưa có */
+      const cu = new Map((await c.query('select code, data from sponsor_codes')).rows.map((x) => [x.code, x.data])), t = doc(f, tab).flatMap((o) => { const x = cu.get(o.c); return !x ? [o.c] : (['actAt', 'offAt'] as const).some((k) => so(o[k]) > so(x[k])) || (o.ph && !x.ph) ? [o.c + ' (Sheet mới hơn)'] : []; }); if (t.length) ra[tab] = t; continue;
+    }
     const t = doc(f, tab).flatMap((o) => (!co.has(o[k]) ? [ten(o)] : S && S[1](o) > co.get(o[k])! ? [ten(o) + ' (Sheet mới hơn)'] : [])); if (t.length) ra[tab] = t;
   }
   return ra;

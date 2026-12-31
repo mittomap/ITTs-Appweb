@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 21: 31 bảng, 381 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 23: 36 bảng, 427 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -483,6 +483,45 @@ create table payment_events (
 );
 create index payment_events_payment_id_idx on payment_events (payment_id);
 
+-- Mã giới thiệu lúc tạo tài khoản. Một mã cho nhiều người, vd ITTs cho nhân viên. Nhập mã thì máy chủ tạo một đơn 0 đồng, mỗi số điện thoại một lần. Đã dùng bao nhiêu lượt thì đếm số dòng ở referral_code_uses.
+create table referral_codes (
+  id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code          text not null,                           -- Mã viết hoa để so, không trùng, vd ITTS
+  display_code  text not null,                           -- Mã như trung tâm gõ, để hiện, vd ITTs
+  audience      text not null,                           -- Mã dành cho ai
+  is_active     boolean not null default true,           -- Đang nhận người mới. Tắt thì người đã nhận vẫn học tiếp
+  max_uses      int not null,                            -- Tối đa bao nhiêu người
+  last_day      date,                                    -- Ngày cuối nhập được mã, trống là không hạn
+  exam          text not null default '',                -- Gói học của kỳ thi nào. VSTEP và APTIS chung một gói
+  app_months    int not null default 0,                  -- Số tháng học được mở
+  mentor_months int not null default 0,                  -- Số tháng Mentor được mở
+  mentor_days   int not null default 0,                  -- Số ngày Mentor được mở
+  updated_by    text not null default '',                -- Ai sửa gần nhất, tên gõ tay
+  updated_at    timestamptz not null default now(),      -- Lúc sửa gần nhất
+  CHECK (((app_months >= 0) AND (app_months <= 12))),
+  CHECK ((((app_months + mentor_months) + mentor_days) > 0)),
+  CHECK (((app_months = 0) OR (exam <> ''::text))),
+  CHECK ((code ~ '^[A-Z0-9]{3,20}$'::text)),
+  CHECK (((max_uses >= 1) AND (max_uses <= 1000))),
+  CHECK (((mentor_days >= 0) AND (mentor_days <= 60))),
+  CHECK (((mentor_months >= 0) AND (mentor_months <= 12))),
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+
+-- Lượt nhập mã giới thiệu. Tài khoản nào đã nhập mã nào, mỗi tài khoản một dòng cho mỗi mã. Tên, số điện thoại đọc ở tài khoản. Trung tâm rút lại gói chưa tới máy thì dòng này xóa, mã có lại lượt.
+create table referral_code_uses (
+  id               uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  referral_code_id uuid not null,                           -- FK. Mã được nhập
+  account_id       uuid not null,                           -- FK. Tài khoản đã nhập mã. Một tài khoản không nhập một mã hai lần
+  created_at       timestamptz not null default now(),      -- Lúc nhập mã
+  FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE CASCADE,
+  FOREIGN KEY (referral_code_id) REFERENCES referral_codes(id) ON DELETE RESTRICT,
+  PRIMARY KEY (id),
+  UNIQUE (referral_code_id, account_id)
+);
+create index referral_code_uses_account_idx on referral_code_uses (account_id);
+
 -- ==================== Đăng ký thi và bài nộp ====================
 -- Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp
 
@@ -625,6 +664,65 @@ create table mentor_issues (
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+
+-- ==================== Tài trợ thành viên ====================
+-- Trường, câu lạc bộ, trưởng nhóm, đợt tài trợ, mã voucher
+
+-- Hồ sơ tài trợ. Đơn vị, câu lạc bộ, trưởng nhóm, phân công, đợt, cài đặt. Mỗi thứ một dòng.
+create table sponsor_records (
+  id          uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  record_type text not null,                           -- school đơn vị, club câu lạc bộ hoặc phòng, leader trưởng nhóm, assignment ai phụ trách câu lạc bộ nào, campaign đợt tài trợ, setting cài đặt
+  code        text not null,                           -- Mã riêng trong app, không trùng trong cùng một loại, vd van-hien
+  sort_order  bigint generated always as identity,     -- Thứ tự tạo, tăng dần
+  name        text not null default '',                -- Tên đơn vị, câu lạc bộ, người hoặc đợt. Phân công, cài đặt thì trống
+  data        json not null,                           -- Nội dung đầy đủ của dòng này. Mã trưởng nhóm chỉ giữ bản băm
+  updated_at  timestamptz not null default now(),      -- Lúc sửa gần nhất
+  CHECK ((record_type = ANY (ARRAY['school'::text, 'club'::text, 'leader'::text, 'assignment'::text, 'campaign'::text, 'setting'::text]))),
+  PRIMARY KEY (id),
+  UNIQUE (record_type, code)
+);
+
+-- Mã voucher. Mỗi mã một dòng, từ lúc lấy tới lúc kích hoạt, thu hồi.
+create table sponsor_codes (
+  id              uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  code            text not null,                           -- Mã 8 ký tự, không trùng. Học viên thấy là TV-XXXX-XXXX
+  sort_order      bigint generated always as identity,     -- Thứ tự tạo, tăng dần
+  campaign_id     uuid,                                    -- FK. Thuộc đợt nào (sponsor_records loại campaign)
+  club_id         uuid,                                    -- FK. Mã của câu lạc bộ nào (sponsor_records loại club)
+  leader_id       uuid,                                    -- FK. Trưởng nhóm đang giữ mã, tính vào số suất của người này (sponsor_records loại leader)
+  recipient_name  text not null default '',                -- Tên người nhận. Trống là chưa ai nhận
+  recipient_phone text not null default '',                -- Số điện thoại người nhận, cũng là số đăng nhập. Trống là chưa ai nhận
+  duration_months int not null default 0,                  -- Được học bao nhiêu tháng
+  created_at      timestamptz not null default now(),      -- Lúc trưởng nhóm lấy mã
+  expires_at      timestamptz,                             -- Hạn kích hoạt. Trống là không hạn
+  activated_at    timestamptz,                             -- Lúc kích hoạt. Trống là chưa dùng
+  revoked_at      timestamptz,                             -- Lúc trung tâm hoặc trưởng nhóm thu hồi. Trống là còn hiệu lực
+  data            json not null,                           -- Nội dung đầy đủ: mức giảm, khóa được mở, add-on, máy đang học, tiền đã nhận
+  updated_at      timestamptz not null default now(),      -- Lúc sửa gần nhất
+  FOREIGN KEY (campaign_id) REFERENCES sponsor_records(id) ON DELETE SET NULL,
+  FOREIGN KEY (club_id) REFERENCES sponsor_records(id) ON DELETE SET NULL,
+  FOREIGN KEY (leader_id) REFERENCES sponsor_records(id) ON DELETE SET NULL,
+  PRIMARY KEY (id),
+  UNIQUE (code)
+);
+create index sponsor_codes_campaign_id_idx on sponsor_codes (campaign_id);
+create index sponsor_codes_club_id_idx on sponsor_codes (club_id);
+create index sponsor_codes_leader_id_idx on sponsor_codes (leader_id);
+create index sponsor_codes_recipient_phone_idx on sponsor_codes (recipient_phone) WHERE (recipient_phone <> ''::text);
+
+-- Nhật ký tài trợ. Ai làm gì, lúc nào.
+create table sponsor_logs (
+  id           uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  sort_order   bigint generated always as identity,     -- Thứ tự ghi, tăng dần
+  action       text not null,                           -- Việc đã làm, vd lay-ma trưởng nhóm lấy mã, thu-hoi thu hồi, sao-luu bản trước lần đổi hàng loạt
+  actor        text not null default '',                -- admin, thanh-vien, may, hoặc nhom: kèm mã trưởng nhóm
+  voucher_code text not null default '',                -- Mã voucher liên quan. Trống là việc chung
+  data         json not null,                           -- Chi tiết việc đã làm. Lần đổi hàng loạt thì kèm bản trước khi đổi ở truoc
+  created_at   timestamptz not null default now(),      -- Lúc làm
+  PRIMARY KEY (id),
+  UNIQUE (sort_order)
+);
+create index sponsor_logs_voucher_code_idx on sponsor_logs (voucher_code, sort_order DESC) WHERE (voucher_code <> ''::text);
 
 -- ==================== Phản ánh, trợ lý ====================
 -- Phản ánh lỗi, câu trợ lý chưa trả lời được

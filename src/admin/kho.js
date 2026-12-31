@@ -28,7 +28,7 @@
     if (r.error === 'cu') { A.dialog({ title: 'Nháp vừa đổi', html: `<p class="muted">${esc(r.muc.map(doiTen).join(', '))} vừa được ${esc(r.by || 'người khác')} sửa tiếp. Bạn tải lại trang để xem bản mới rồi xuất bản.</p>`, ok: 'Tải lại trang', cancel: 'Để sau', cls: 'dlg-sm' }).then((y) => { if (y) location.reload(); }); return; }
     if (!r.ok) { A.toast(/hong|mo|ky_thi/.test(r.error) && r.muc ? loi(r.error) + ' ' + r.muc.map(doiTen).join(', ') : loi(r.error), { type: 'warn', long: true }); return; }
     let d = {}; try { d = JSON.parse(localStorage.getItem('itts-admin-draft') || '{}') || {}; } catch (e) { d = {}; } Object.keys(d).forEach((k) => { if (k !== '_mv' && !K.laKho(k)) { delete d[k]; if (d._mv) delete d._mv[k]; } }); localStorage.setItem('itts-admin-draft', JSON.stringify(d)); localStorage.removeItem('itts-admin-pub');
-    A.adm.log('Xuất bản cho học viên: ' + L.join(', ').slice(0, 300)); await Q().rpXong(); bao('Đã xuất bản. Khoảng một phút nữa học viên mở app là thấy.');
+    A.adm.log('Xuất bản cho học viên: ' + L.join(', ').slice(0, 300)); await Q().rpXong(); A.baoWeb(); bao('Đã xuất bản. Khoảng một phút nữa học viên mở app là thấy. Giá, thời hạn trên web và chính sách tự đổi theo sau đó.');
   };
   /* Dùng lại một bản xuất bản cũ: bài học, đề chỉ lùi khi người bấm chọn, kèm danh sách mục sẽ lùi */
   A.khoLai = async (x, b) => {
@@ -36,7 +36,7 @@
     let bai = v.giong && v.muc.length > 0; const nghe = (e) => { if (e.target.id === 'kho-lai-bai') bai = e.target.checked; }; document.addEventListener('change', nghe);
     const ok = await A.dialog({ title: 'Dùng lại bản ' + Q().xbLuc(x.at) + '?', html: `<p class="muted">Giá, chữ trên app và cài đặt trở về lúc đó. Bản đang dùng vẫn nằm trong danh sách.</p>${v.muc.length ? `<label class="flex-row items-center gap-2 [&_input]:w-4.5 [&_input]:h-4.5"><input type="checkbox" id="kho-lai-bai"${bai ? ' checked' : ''}> Đưa cả ${v.muc.length} bài học, đề đã đổi sau đó về bản cũ</label><ul class="qtr-ol">${v.muc.slice(0, 6).map((u) => `<li>${esc(doiTen(u))}</li>`).join('')}</ul>${v.muc.length > 6 ? `<p class="muted">và ${v.muc.length - 6} mục nữa</p>` : ''}` : ''}`, ok: 'Dùng lại', cancel: 'Hủy', cls: 'dlg-sm' }); document.removeEventListener('change', nghe); if (!ok) return;
     const viec = K.goi('lai', { id: String(x.id), by: ten(), bai: bai ? '1' : '' }); A.busyBtn(viec, b); const r = await viec; if (!r.ok) { A.toast(loi(r.error), { type: 'warn' }); return; }
-    localStorage.removeItem('itts-admin-pub'); A.adm.log('Dùng lại bản xuất bản cũ'); bao('Đã dùng lại bản cũ.');
+    localStorage.removeItem('itts-admin-pub'); A.adm.log('Dùng lại bản xuất bản cũ'); A.baoWeb(); bao('Đã dùng lại bản cũ.');
   };
   /* Bỏ nháp của mình: cả phần trong kho lẫn phần trên máy này; nháp người khác giữ nguyên */
   A.khoBo = () => { const us = K.nhap().filter(cuaToi).map((x) => x.u), kia = K.nhap().length - us.length;

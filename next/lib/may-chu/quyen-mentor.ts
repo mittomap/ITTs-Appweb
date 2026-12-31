@@ -30,7 +30,7 @@ async function goiDaMua(c: Db, acc: string, T: number): Promise<Goi[]> {
     from orders o join order_items i on i.order_id = o.id and i.item_type in ('mentor', 'other')
     where o.status in ('paid', 'granted') and (o.account_id = $1 or (o.account_id is null and o.buyer_phone = (select login_phone from accounts where id = $1)))`, [acc])).rows;
   return R.flatMap((r) => {
-    const at = new Date(r.at).getTime(); if (at <= T) return []; if (r.status === 'granted') return r.item_type !== 'mentor' ? [] : [{ t: 'd' as const, n: r.quantity, at }];
+    const at = new Date(r.at).getTime(); if (at <= T) return []; if (r.status === 'granted') { const t = /^mm:(\d{1,2})$/.exec(r.item_code); return r.item_type !== 'mentor' ? [] : t ? [{ t: 'm' as const, n: Number(t[1]), at }] : [{ t: 'd' as const, n: r.quantity, at }]; }
     /* Đơn từ app bản cũ, đơn chuyển từ Sheet chưa tách món: đọc từ nội dung đơn */
     if (r.item_type === 'other') return (r.name.match(/Mentor \d+ (ngày|buổi|tuần|tháng)/g) || []).map((s: string) => ({ t: / tháng$/.test(s) ? 'm' as const : / tuần$/.test(s) ? 'w' as const : 'd' as const, n: Number(s.split(' ')[1]), at }));
     const m = /^(md|mw|mm):(\d{1,3})$/.exec(r.item_code); return m && r.thay.includes(r.name) ? [{ t: LOAI[m[1]], n: Number(m[2]), at }] : [];

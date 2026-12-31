@@ -10,6 +10,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 |---|---|
 | `src/thu-tu-ma.json` | Thứ tự nạp mã của app (`app`) và trang quản trị (`quanTri`); thêm file JS thì thêm dòng ở đây |
 | `version.json`, `dist/` | SINH RA bởi `build.sh`, không sửa tay |
+| `scripts/so-do-trang.js` | Dựng `docs/so-do-trang.md`: app, trang quản trị, Cổng Mentor có trang nào, ai xem (`build.sh` tự gọi). Thêm trang thì thêm một dòng vào `TRANG`, quên thì `so-do-test.js` báo |
 | `scripts/khung.js` | Dựng trang html của bản tĩnh, KHÔNG vào git từ 29/12/2026: `dev.html`, `admin.html` (khung ở chính file này), `index.html`, `mentor.html` (`trang-goi.js`), trang con và `404.html` (`trang-tinh.js`) |
 | `scripts/dua-len-pages.sh` | Đưa commit trên main kèm trang html sang nhánh GitHub Pages; CI và công cụ OLMS cũng gọi. Không đẩy thẳng main sang nhánh đó, không gộp nhánh đó về main |
 | `scripts/tach-artifact.sh` | Tách gói admin quá 32 MiB thành hai nửa cho bản sao đăng artifact (docs/03 mục 5) |
@@ -37,14 +38,19 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `scripts/chu-thuong.js` | Mở trình duyệt cho bài kiểm. Bài có vai học viên TOEIC thêm `.hienThu()` để thấy như lúc kỳ thi đang ẩn đã mở lại; máy chụp ảnh, quay clip đặt `sessionStorage['itts-nhu-hv']` để tài khoản quản trị nhìn như học viên |
 | `o-chon.js` | Danh sách xổ xuống của mọi thẻ `<select>` (docs/10 mục 68); màn mới không phải khai báo gì. Kiểu ở phần `o-chon` cuối `app.css`. Web chép cả hai khi đồng bộ. Test `o-chon-test.js` |
 | `scripts/can-doi-do.js`, `can-doi-test.js` | Thước đo bố cục (docs/10 mục 66), web chép nguyên `can-doi-do.js`; màn mẫu kém và mẫu gọn ở `test/mau/bo-cuc.js`. Không đo hộp thoại, điện thoại |
+| `scripts/nut-kenh-do.js` | Thước đo logo, màu nút theo kênh Zalo, gọi, tư vấn (docs/10 mục 52b); `nhom-viec-test.js` dùng, web chép nguyên |
+| `scripts/thanh-dau-do.js` | Thước đo thanh đầu trang có ngợp không và các con số giới hạn (docs/10 mục 87); `thanh-dau-test.js` dùng, web chép nguyên |
 | `auth.js` | Đăng nhập bản demo (nạp ngay sau `duong-dan.js`): tài khoản `demo`/`admin` (mật khẩu 12345), tài khoản dùng thử `thu` (khách bấm Xem thử, dữ liệu `~thu`, không đăng nhập bằng mật khẩu), tài khoản tự tạo, phiên riêng từng tab, demo không nhớ đăng nhập (đóng tab là hết), tách dữ liệu học viên theo tài khoản; `A.auth` (docs/02 mục 14c, docs/03 mục 8b) |
 | `sessionsload.js` | Tải sau mã và nội dung: `A.goiCan(hash)` trang nào cần gói nào, `A.goiCho` màn chờ + Thử lại, `A.goiKhi(gói, f)` chạy khi đủ gói. Hàm nằm ở gói sau mà trang mở đầu gọi tới thì phải đi qua `A.goiKhi` (docs/03 mục 3) |
 | `dong-bo.js` + `scripts/apps-script/tk.gs` | Tài khoản theo số điện thoại: đăng nhập máy khác, tự lưu, gộp ba chiều (`A.tkMerge`), mật khẩu tạm, tối đa 3 thiết bị (lỗi `dev`), thẻ nhắc `A.tkNote` (lời mời lưu của tài khoản cũ chỉ ở Hồ sơ; lỗi lưu, sai mật khẩu, mật khẩu tạm hiện cả Trang chủ). Khóa đồng bộ ở `KEYS` trong `dong-bo.js`: thêm dữ liệu học viên mới dạng khóa riêng thì thêm vào đây. Test `tk-test.js` |
 | `app.js` (khách) | Khung khách riêng: thanh trên `.g-top` có 5 mục `GNAV` (Tư vấn lộ trình, Học thử, Học phí, Học cùng Mentor, Giáo viên 1-1; chữ `gNav*`, tên ngắn `gNav*S` cho máy tính bảng và thanh dưới điện thoại), ẩn menu trái; tắt Trang chọn lộ trình (`A.GOAL.on = false`) thì bỏ mục Tư vấn, Trang chủ khách là trang Học thử; khách mở `#/khoa-hoc` = `A.views.guestFee`, `#/module` → `#/hoc-thu`, `#/kiem-tra-dau-vao` → bài kiểm tra tại chỗ ở Tư vấn lộ trình (luồng bán khóa, `views/guest.js`) | Trang chủ khách `#/` = màn mở đầu; tư vấn `#/tu-van` (GNAV mục 1).
+| `scripts/apps-script/ma.gs` + `next/lib/may-chu/ma-gioi-thieu.ts` | Mã giới thiệu nhập lúc tạo tài khoản (ITTs). Link `?ma=<mã>`: `duong-dan.js` cất `itts-ma-cho` (sessionStorage), `login.js` điền sẵn và hỏi máy chủ mã còn nhận không trước khi tạo; `dong-bo.js` giữ ở `itts-ma~u<id>`, tài khoản lên máy chủ rồi mới xin gói (`nhanMa`), mất mạng thì giữ và thử lại. Máy chủ ghi một lần cấp như trung tâm cấp, thêm trường `mm` (tháng Mentor), app mở ở `A.afi.moCap`. Mỗi số một lần, thu hồi rồi nhập lại không mở lại; rút lại lần cấp chưa nhận thì trả lượt |
 | `login.js` | Hộp Đăng nhập / Tạo tài khoản (`A.loginDlg`; không có nút bấm vào thử, không ghi tài khoản thử, 29/12/2026), khách làm thử (`A.guestCan`) |
-| `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Màu biểu tượng từng mục: `A.mauMuc` (`util.js`), `DISPLAY.navMau` (menu trang quản trị, Cổng Mentor: `A.mauMucQt`, `navMauQt`). Khung vẽ bằng React: `next/man/nen/Khung.tsx` |
+| `app.js` | Định tuyến theo khóa `#/...` (bảng route ở đầu file = nguồn đúng nhất cho URL), mục trên menu (`A.menuCua`), cuộn và chặn rời bài. Màu biểu tượng từng mục: `A.mauMuc` (`util.js`), `DISPLAY.navMau` (menu trang quản trị, Cổng Mentor: `A.mauMucQt`, `navMauQt`). Khung vẽ bằng React: `next/man/nen/Khung.tsx`. Giãn cách menu trái: biến `--nav-*` đầu `app.css` (docs/10 mục 88), nhánh nào mở trên màn thấp: `nhanhMo`; kiểm `gian-cach-menu-test.js` |
 | `routes.js` | Tạo link `A.url.*`, đọc link, đổi link cũ → mới |
 | `util.js` | `A.icon` (bộ line icon), `A.pageHead` (khối đầu trang), `A.hz`, khối mở đầu lớn (màn React dùng `MoDau` ở `next/man/nen/chung.tsx`; docs/10 mục 50), linh vật, đọc to |
+| `phong.js` | Người học chọn phông, trong hộp Cỡ chữ: `A.phongHtml`, `A.phongDat`, `A.apPhong` đặt `--phong` (docs/10 mục 86). Test chung `co-chu-test.js` |
+| `co-chu.js` | Nút Cỡ chữ (thanh kéo 90 đến 140%, ba điểm khuyến nghị) trên thanh trên (app, trang quản trị, Cổng Mentor): `A.coChuBtn`, `A.coK()` nhân vào `A.applyUiZoom`, `A.coMedia` nhân mốc `@media`. Mã cần bề rộng màn để chọn bố cục thì gọi `A.khopMan`, `A.rongMan` (docs/10 mục 85). Test `co-chu-test.js` |
 | `duong-buoi.js` | Khung thông tin bài `.rd-tip` khi rê, chạm, dùng bàn phím trên đường bài học và đường các ngày ở Lộ trình (`data-rdh`). Đường vẽ bằng React ở `next/man/nen/duong.tsx`: `DuongTo` (thẻ khóa, mở ra thu lại), `DuongNho` (đường nhỏ), `BacThang` (bậc tới đầu ra); con đường uốn ở thẻ chặng Trang chủ là `TheChang` (`next/man/trang-chu/TheChang.tsx`, docs/10 mục 74, kiểm `the-chang-test.js`) |
 | `store.js` | Tiến độ học trong `localStorage 'itts-app-v1'`. Mở nhiều thẻ: thẻ kia ghi thì dữ liệu nhận ngay, màn gom lại vẽ một lần (`veLai`, đợi 150 ms); kiểm `hai-the-test.js` |
 | `tour.js` | Tour hướng dẫn, mẹo lần đầu (dữ liệu `A.TOUR` trong `data/settings.js`, `A.ADMIN_TOUR` trong `data/admin-tour.js`) |
@@ -55,7 +61,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `demo.js` | Dữ liệu mẫu tự làm mới mỗi ngày, theo kỳ thi tài khoản demo đang sở hữu và Mentor chọn kèm (`A.demoOwn`, `A.demoAdd` ở auth.js); khung chọn hai cột bắt buộc sau mỗi lần đăng nhập demo `A.demoOwnAsk`, dòng Đổi trong Hồ sơ (pages.js) |
 | `xem-video.js` | Nút và hộp xem video hướng dẫn `A.xemVideo('<phim>', '<khóa chữ>')`. Video dựng, tự quay lại ở repo web (docs/video.md), file ở `assets/vd/` của web; không tải được thì nút tự ẩn. Chữ, địa chỉ kho: admin › Chữ trên app, khóa `vd*` (gõ dấu - để ẩn nút) |
 | `report.js`, `dialog.js`, `navgrip.js`, `art.js` | Phản ánh, hộp thoại chung, tai thu gọn, kéo rộng sidebar, tranh SVG |
-| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Hiện chưa màn nào gọi: voucher đã sang web, thanh toán dùng ảnh VietQR |
+| `qr.js` | Vẽ mã QR không cần thư viện (`A.qr`, `A.qrDraw`). Ảnh voucher tài trợ dùng (`afi-voucher.js`); thanh toán dùng ảnh VietQR |
 | `sw.js` (gốc repo), đăng ký ở `mat-mang.js` | Mất mạng vẫn mở được app; tắt bằng `RULES.offline` (docs/03) |
 
 ## Trang
@@ -65,7 +71,7 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 | `#/` Trang chủ, `#/khoa-hoc`, `#/tien-do`, `#/ho-so[/ban-dong-hanh\|/thong-tin]` | `home`, `courses`, `progress`, `profile` | React: `next/man/trang-chu/`, `next/man/khoa-hoc/KhoaHoc.tsx`, `next/man/hoc-vien/`; phần tính và trang chủ khách (`A.homeGuest`): `views/pages.js`; màu thẻ đầu và nút của Hồ sơ: `.pf-head` ở `app.css` |
 | `#/khoa-hoc/<mã chặng>`, `#/khoa-hoc/<kỳ thi>` | `course` (một trang cho cả kỳ thi) | React `next/man/khoa-hoc/MotKhoa.tsx`; phần tính `views/khoa.js` |
 | `#/ho-so/danh-hieu` | `titles` | `next/man/hoc-vien/DanhHieu.tsx` |
-| Thanh dưới "Thêm", hộp Liên hệ trung tâm (nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
+| Thanh dưới "Thêm", hộp Hướng dẫn, hộp Liên hệ (hai nút trên thanh trên cùng, `A.tourBtn` ở `tour.js`), ô việc Trang chủ (`A.moreSheet`, `A.guideSheet`, `A.helpSheet`, `A.todoTiles`) | | `views/hub.js` |
 | Loại học viên, ai thấy khối nào (`A.loaiHV`, `A.hien`, `A.xepKy`; bảng docs/16) | | `loai-hv.js` |
 | Thẻ đơn đang chờ (`A.ordCard`: `hub.js`), bước học tiếp khi chưa mua (`A.planned`: `pages.js`), giờ học mỗi ngày (`A.myHpd`: `plan.js`), điểm dấu phẩy (`A.num1`: `util.js`) | | docs/02 mục cuối |
 | `#/so-tay...`, `#/huong-dan...` | về Trang chủ | link cũ của Sổ tay bằng ảnh, đã bỏ 30/12/2026 (`routes.js`) |
@@ -100,3 +106,18 @@ Còn chờ chốt: điểm lấy từ bài nào, thang 100 hay thang 10 như cá
 - `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.
 
 **Gửi dữ liệu lên Google Apps Script (mọi luồng):** không đặt tên trường là `sid` hay `c`, Google trả lỗi 400 trước khi mã .gs chạy. Viết máy chủ giả mới thì gọi `scripts/ten-cam.js`.
+
+## Đo lường quảng cáo (31/12/2026)
+
+| File | Việc |
+|---|---|
+| `src/js/do-luong.js` | Meta Pixel, Google Tag Manager, thanh hỏi cookie, hộp Cài đặt cookie (chân trang khách, Hồ sơ), sự kiện `Contact`, `CompleteRegistration` |
+| `src/admin/do-luong-qt.js`, `next/man/quan-tri/do-luong.tsx` | admin › Cài đặt › Đo lường quảng cáo (`RULES.doLuong`): mã, công tắc, hai thẻ xác minh. Ô chỉ nhận đúng mẫu mã |
+| `next/lib/may-chu/meta.ts`, `next/app/api/do-luong/` | Conversions API, chỉ bản Next.js. Biến môi trường: `META_CAPI_ACCESS_TOKEN` (bí mật, chỉ ở Vercel), `META_DATASET_ID`, `META_API_VERSION`, `META_TEST_EVENT_CODE` (chỉ đặt lúc thử) |
+| `next/app/layout.tsx`, `xacMinh()` ở `next/lib/may-chu/google.ts` | Thẻ xác minh Facebook, Search Console lấy từ bản đã xuất bản |
+
+- Pixel chỉ tải khi bấm Đồng ý; Tag Manager tải ở chế độ từ chối tới lúc đó, chỉ ở app.thetutors.edu.vn. Không tải gì ở trang quản trị, Cổng Mentor, tài khoản quản trị, máy lập trình.
+- Vé tài trợ (`?ve=`), mã thành viên trong đường dẫn: trang đó không tải gì; đang đo mà bấm sang thì tải lại cả trang (`A.loc.chan`). Danh sách `TRANG`, `TS` là danh sách cho phép, trang mới chưa có tên thì mặc định không đo.
+- Web và app phân biệt bằng `site: 'web' / 'app'` trong dataLayer và bằng tên miền. Lựa chọn cookie dùng chung hai bên (cookie `itts-ck` trên `.thetutors.edu.vn`).
+- Số điện thoại chỉ gửi bản băm, từ máy chủ, khi người học tự tích ô (`S.qc`, đồng bộ theo tài khoản, rút lại ở Hồ sơ). Tắt cả phần hỏi: `RULES.doLuong.sdtOn = false`.
+- Kiểm: `do-luong-test.js` (Facebook, Google giả). Chính sách bảo mật ghi ở web, đổi thứ gửi đi thì sửa chính sách trước.

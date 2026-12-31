@@ -48,7 +48,7 @@ let hong = 0; const cl = (e) => 'kho-de-' + e.toLowerCase();
       v = await bam(W.ky); co(v.loc === 'reading', `về kho ${W.ky} còn bộ lọc Đọc (${v.loc})`);
       await p.goBack(); const cuoi = W.kho[W.kho.length - 1], truoc = W.kho.filter((e) => e !== 'TOEIC').pop(); /* TOEIC tạm khóa: mở đề của kỳ thi khác */ await cho('#/luyen-tap/' + cl(cuoi)); v = await xem(); co(v.on === cuoi, `Back về kho ${cuoi} (${v.h})`); if (cuoi !== truoc) await bam(truoc);
       /* Mở một đề của kho khác VSTEP rồi thoát: về đúng kho đó */
-      await p.click('.ltd .g-auto [data-start]'); await p.waitForFunction(() => /luyen-tap\/(?!kho-de)/.test(App.loc.hash)); await p.waitForTimeout(250); await p.click('.exam-bar a.ib'); await cho('#/luyen-tap/' + cl(truoc)); v = await xem(); co(v.on === truoc, `thoát đề thì về kho ${truoc} (${v.h})`);
+      await p.click('.ltd .g-auto [data-start]'); await p.click('.cg-hop [data-dlg=khong]'); await p.waitForFunction(() => /luyen-tap\/(?!kho-de)/.test(App.loc.hash)); await p.waitForTimeout(250); await p.click('.exam-bar a.ib'); await cho('#/luyen-tap/' + cl(truoc)); v = await xem(); co(v.on === truoc, `thoát đề thì về kho ${truoc} (${v.h})`);
       const n0 = await p.evaluate(() => history.length), menu = p.locator('.side a[href*="luyen-tap"][aria-current=page], .tabbar a[href*="luyen-tap"]').locator('visible=true').first();
       if (await menu.count()) { await menu.click(); await p.waitForTimeout(150); co(await p.evaluate(() => history.length) === n0 && (await xem()).on === truoc, 'bấm lại mục Luyện tập không thêm lịch sử'); }
       await treo('Luyện tập', W.kho[0]); await bam(truoc);

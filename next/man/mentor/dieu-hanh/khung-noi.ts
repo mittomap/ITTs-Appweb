@@ -6,12 +6,12 @@ export const MQDK = 'itts-mq-dock',
   mqDK = () => K.readJSON(MQDK, {});
 /* Đặt cỡ, chỗ cho khung nổi: W bề ngang hiển thị (mặc định: máy tính rộng tới mép trái cột phải, điện thoại 62% màn), r/b cách mép phải/dưới.
      Thanh kéo (mqDockBar) dính ngay trên khung, cùng bề ngang; các tay nắm góc, cạnh phủ đúng chỗ khung */
-export const mqDkBarH = () => (innerWidth > 900 ? 36 : 44);
+export const mqDkBarH = () => (A.rongMan() > 900 ? 36 : 44);
 export function mqDockFit(el: HTMLElement, o?: any) {
   const w0 = parseFloat(el.style.width) || el.offsetWidth || 640,
     h0 = el.offsetHeight || 360,
     D = Object.assign(mqDK(), o || {}),
-    wide = innerWidth > 900;
+    wide = A.rongMan() > 900;
   /* Trang quản trị thu cỡ cả giao diện (Cỡ hiển thị, vd. 90%): đổi số đo trên màn sang đơn vị CSS của trang */
   const sb = document.body.getBoundingClientRect(),
     z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1,

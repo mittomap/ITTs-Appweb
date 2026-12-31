@@ -13,7 +13,7 @@ const sb = { PropertiesService: { getScriptProperties: () => ({ getProperty: (k)
   SpreadsheetApp: { flush() {}, getActiveSpreadsheet: () => ({ getName: () => 'Test', getSheetByName: (n) => sheets[n] || null, insertSheet: (n) => (sheets[n] = mkSheet()) }) },
   ContentService: { MimeType: { JSON: 'json' }, createTextOutput: (s) => ({ s, setMimeType() { return this; } }) },
   Utilities: { Charset: { UTF_8: 1 }, DigestAlgorithm: { SHA_256: 1 }, sleep() {}, getUuid: () => crypto.randomUUID(), formatDate: (d) => new Date(d).toISOString(), computeDigest: (a, v) => [...crypto.createHash('sha256').update(v).digest()].map((b) => (b > 127 ? b - 256 : b)) }, UrlFetchApp: { fetch() { throw new Error('không gọi mạng'); } } };
-vm.createContext(sb); ['mentor.gs', 'afi.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
+vm.createContext(sb); ['mentor.gs', 'afi-luat.gs', 'afi.gs', 'hoi.gs'].forEach((f) => vm.runInContext(fs.readFileSync(path.join(__dirname, 'apps-script', f), 'utf8'), sb));
 const gas = (p) => { try { const cam = require('./ten-cam.js')(p); if (cam) throw new Error('Google từ chối tên trường ' + cam); return JSON.parse(sb.mentorRoute({ parameter: p }).s); } catch (e) { return { ok: false, error: String(e.message) }; } };
 const add = (o) => gas({ action: 'mentor_hoi_add', o: JSON.stringify(o) });
 
@@ -34,9 +34,9 @@ const chat = async (b, name, opt, guest) => {
   const shot = async (n) => { if (SHOT) { fs.mkdirSync(SHOT, { recursive: true }); await p.waitForTimeout(350); await p.screenshot({ path: `${SHOT}/${opt.isMobile ? 'dt' : 'mt'}-${guest ? 'khach' : 'hv'}-${n}.png` }); } };
   const ask = async (q) => { await p.fill('.as-form textarea', q); await p.press('.as-form textarea', 'Enter'); await p.waitForFunction((q) => { const m = [...document.querySelectorAll('.as-log > .as-m')], i = m.map((x) => x.classList.contains('as-me') && x.textContent.trim() === q).lastIndexOf(true); return i >= 0 && m[i + 1] && !m[i + 1].classList.contains('as-wait'); }, q); await p.waitForTimeout(150); return p.evaluate(() => [...document.querySelectorAll('.as-log .as-m:not(.as-me)')].pop().innerText); };
   await p.goto(BASE + 'dev.html#/', { timeout: 40000 }); await p.waitForSelector('.tutor-cam', { state: 'attached' }); await p.waitForTimeout(500);
-  /* Khách bấm bé; học viên đã đăng nhập mở từ Liên hệ trung tâm › Hỏi bé (bé ẩn, docs/10 mục 73) */
-  const moBe = async () => { if (guest) return p.locator('.tutor-cam:visible, .gx-stbe:visible').first().click(); await p.locator('.topbar [data-hub=help]').click(); await p.click('.dlg-hub [data-dlg=be]'); };
-  await moBe(); await p.waitForSelector('.as-box'); check(await p.locator('.as-chip').count() >= 3, T + (guest ? 'bấm bé' : 'Liên hệ trung tâm › Hỏi bé') + ' mở khung chat, có câu gợi ý'); await shot('1-mo');
+  /* Khách bấm bé; học viên đã đăng nhập mở từ Hướng dẫn › Hỏi bé (bé ẩn, docs/10 mục 73) */
+  const moBe = async () => { if (guest) return p.locator('.tutor-cam:visible, .gx-stbe:visible').first().click(); await p.locator('.topbar [data-hub=guide]').click(); await p.click('.dlg-hub [data-dlg=be]'); };
+  await moBe(); await p.waitForSelector('.as-box'); check(await p.locator('.as-chip').count() >= 3, T + (guest ? 'bấm bé' : 'Hướng dẫn › Hỏi bé') + ' mở khung chat, có câu gợi ý'); await shot('1-mo');
   const box = await p.evaluate(async () => { await Promise.all(document.querySelector('.as-box').getAnimations().map((a) => a.finished)); /* đo khi hiệu ứng mở đã xong */ const r = document.querySelector('.as-box').getBoundingClientRect(), f = document.querySelector('.as-foot').getBoundingClientRect(); return { l: r.left >= 0, r: r.right <= innerWidth + .5, b: f.bottom <= innerHeight + .5, w: document.documentElement.scrollWidth <= innerWidth }; });
   check(Object.values(box).every(Boolean), T + 'khung chat nằm gọn trong màn hình', box);
   await p.click('.as-chip >> nth=0'); await p.waitForTimeout(700); check(await p.locator('.as-me').count() === 1 && await p.locator('.as-log > .as-m').count() >= 3, T + 'bấm câu gợi ý có câu trả lời');
