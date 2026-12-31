@@ -23,7 +23,7 @@
       ['I am writing with regard to my recent order.', 'Tôi viết thư liên quan đến đơn hàng gần đây của tôi.', 'Trang trọng'],
       ['Thank you for your email. It was great to hear from you.', 'Cảm ơn email của bạn. Rất vui khi nhận được tin bạn.', 'Thân mật'],
       ['Sorry I haven’t written for so long, but I’ve been really busy.', 'Xin lỗi lâu rồi mình không viết thư, dạo này mình bận quá.', 'Thân mật'],
-      ['I hope this email finds you well.', 'Mong bạn vẫn khỏe khi nhận được thư này.', 'Thân mật / Trung tính'],
+      ['I hope this email finds you well.', 'Mong bạn vẫn khỏe khi nhận được thư này.', 'Trung tính'],
       ['Further to our phone conversation, I would like to confirm the details.', 'Tiếp theo cuộc điện thoại của chúng ta, tôi xin xác nhận lại các chi tiết.', 'Trang trọng']] },
     { id: 'request', name: 'Nêu mục đích và yêu cầu', use: 'Thư / Email', p: [
       ['I would be grateful if you could send me more information.', 'Tôi rất biết ơn nếu quý vị có thể gửi thêm thông tin.', 'Trang trọng'],
