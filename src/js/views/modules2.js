@@ -2,8 +2,8 @@
    Nội dung trung tâm tự soạn theo dạng đề VSTEP / APTIS. */
 (function (A) {
   Object.assign(A.MODULES, {
-    shadow: { id: 'shadow', name: 'Shadowing', href: '#/module/shadowing', price: A.MODULE_PRICE, trial: 2, menu: true, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', tips: ['{n} bài, mỗi bài 5 câu mẫu cho phần Nói VSTEP, APTIS', 'Câu mẫu là giọng máy đọc', 'Bạn tự nghe và tự so, app không chấm phát âm'], color: '#475569', tint: '#EDF1F6' },
-    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: '#/module/cau-mau', price: A.MODULE_PRICE, trial: 2, menu: true, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', tips: ['{n} nhóm, mỗi nhóm 6 câu mẫu cho thư và bài luận VSTEP, APTIS', 'Mỗi câu có nghĩa tiếng Việt và cách dùng', 'Học xong có bài ghép câu để nhớ lâu hơn'], color: '#581C87', tint: '#F3E8FF' }
+    shadow: { id: 'shadow', name: 'Shadowing', href: A.url.shadow(), price: A.MODULE_PRICE, trial: 2, menu: true, desc: 'Bạn nghe câu mẫu, nói theo rồi nghe lại giọng mình để so sánh.', tips: ['{n} bài, mỗi bài 5 câu mẫu cho phần Nói VSTEP, APTIS', 'Câu mẫu là giọng máy đọc', 'Bạn tự nghe và tự so, app không chấm phát âm'], color: '#475569', tint: '#EDF1F6' },
+    phrase: { id: 'phrase', name: 'Câu mẫu Writing', unit: 'nhóm', href: A.url.phrases(), price: A.MODULE_PRICE, trial: 2, menu: true, desc: 'Các câu mẫu để mở bài, chuyển ý và kết luận khi viết thư, bài luận.', tips: ['{n} nhóm, mỗi nhóm 6 câu mẫu cho thư và bài luận VSTEP, APTIS', 'Mỗi câu có nghĩa tiếng Việt và cách dùng', 'Học xong có bài ghép câu để nhớ lâu hơn'], color: '#581C87', tint: '#F3E8FF' }
   });
   /* Màn hình: next/man/module/Shadowing.tsx, CauMau.tsx (React). File này giữ thông tin module và nội dung */
 

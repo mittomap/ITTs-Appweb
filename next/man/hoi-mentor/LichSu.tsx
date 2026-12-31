@@ -39,8 +39,8 @@ function DongHoi({ m, a }: { m: MayMentor; a: CauHoi }) {
             <span className="tag t-gray">{T('sOff')}</span>
           ) : (
             <>
-              <span className="tag t-amb">{T('sNew')}</span>
-              {tre ? null : <small className="muted mq-hm">{T('aWhen', { next: Q.askTxt(a.at) })}</small>}
+              <span className={'tag ' + (A.auth?.trial ? 't-gray' : 't-amb')}>{A.auth?.trial ? A.uiTx('tryMqTag', {}) : T('sNew')}</span>
+              {tre || A.auth?.trial ? null : <small className="muted mq-hm">{T('aWhen', { next: Q.askTxt(a.at) })}</small>}
             </>
           )}
         </>
@@ -51,7 +51,7 @@ function DongHoi({ m, a }: { m: MayMentor; a: CauHoi }) {
       <p>{a.text}</p>
       <DsTep ds={a.files} />
       <Html h={Q.threadHTML(a)} />
-      {tre ? (
+      {tre && !A.auth?.trial ? (
         <div className="flex items-center gap-2.5 flex-wrap bg-acT rounded-12 px-3 py-2.5 mt-2 [&_p]:m-0 [&_p]:flex-[1_1_200px]">
           <p>{A.uiTx('mqLate')}</p>
           {A.zaloNo() ? (

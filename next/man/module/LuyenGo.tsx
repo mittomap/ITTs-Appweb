@@ -3,6 +3,7 @@ import { A, mmss, type BaiChep, type LuotChep } from '../nen/app';
 import { Be, Icon, LoiBe, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu, useGiuCho } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Luyện gõ nhanh: nhìn mẫu, chép lại (kho A.copyTexts()). Nghe chép chính tả là màn riêng: NgheChep.tsx.
    Lưu: store.copyBest['copy:bài'] kết quả tốt nhất, store.copyHist['copy:bài'] 30 lượt gần nhất */
@@ -442,10 +443,12 @@ function SoVoiTruoc({ L }: { L: LuotChep[] }) {
 }
 
 dangKy('write', (id) => {
+  const khoa = khoaModule('type');
+  if (khoa) return khoa;
   const x = id ? A.copyTexts().find((y) => y.id === id) : undefined;
   return {
     title: 'Luyện gõ nhanh',
-    crumb: ['#/module', 'Module khác'],
+    crumb: [A.url.more(), 'Module khác'],
     edit: () => '#/bai-chep',
     than: x ? <ChepBai x={x} /> : <DanhSach />,
   };

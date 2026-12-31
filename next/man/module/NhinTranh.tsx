@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { A } from '../nen/app';
 import { CuoiBai, Icon, KetQuaCau, kieu, TocDoDoc, TenTrangKhach } from '../nen/chung';
 import { dangKy, di, tinhNgayHoc, useChan, useDuLieu } from '../nen/man';
+import { khoaModule } from './KhoaModule';
 
 /* Nhìn tranh gõ từ vựng: danh sách bài, rồi 8 hình mỗi bài. Bài: A.PIC_SETS; điểm cao nhất: store.picBest */
-const GOC = '#/module/nhin-tranh',
+const GOC = A.url.pic(),
   chuan = (x: string) => x.trim().toLowerCase().replace(/\s+/g, ' ');
 const diem = () => {
   const s = A.store.get();
@@ -218,10 +219,12 @@ function LamBai({ so }: { so: number }) {
 }
 
 dangKy('pic', (id) => {
+  const khoa = khoaModule('pic');
+  if (khoa) return khoa;
   const so = id ? A.PIC_SETS.findIndex((s) => s.id === id) : -1;
   return {
     title: 'Nhìn tranh gõ từ vựng',
-    crumb: ['#/module', 'Module khác'],
+    crumb: [A.url.more(), 'Module khác'],
     edit: () => '#/nhin-tranh',
     than: so < 0 ? <DanhSach /> : <LamBai so={so} />,
   };

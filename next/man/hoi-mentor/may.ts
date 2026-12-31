@@ -273,7 +273,7 @@ export class MayMentor {
           return ve();
         }
         this.xoaNhap();
-        Q.sent().then((toi) => (toi ? A.toast(T('tQueued'), 'ok') : H().chuaGui(q)));
+        Q.sent().then((toi) => (A.auth?.trial ? A.thuGui!() : toi ? A.toast(T('tQueued'), 'ok') : H().chuaGui(q)));
         ve();
         /* Vừa xếp hàng: ô câu hỏi thu lại nên trang ngắn đi. Đưa về khối phòng, nơi ghi còn mấy người và lúc nào tới lượt */
         const b = document.querySelector('.mq-live'),
@@ -401,8 +401,9 @@ export class MayMentor {
         if (!r) return;
         if (r.text.length < 5) return A.toast(T('tShort'), 'warn');
         Q.followUp(q.id, r.text, r.files, thu);
-        if (thu) Q.useFree();
+        if (thu && !A.auth?.trial) Q.useFree();
         Q.sent().then((ok) => {
+          if (A.auth?.trial) return A.thuGui!();
           if (ok) return A.toast(T('tMore'), 'ok');
           if (thu) Q.backFree();
           this.chuaToi(() => this.hoiThem(q, r.text));

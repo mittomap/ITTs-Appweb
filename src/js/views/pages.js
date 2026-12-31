@@ -97,9 +97,9 @@
   };
   /* Khóa của buổi vừa làm bài gần nhất; chưa làm câu nào thì khóa của buổi vừa mở */
   /* Đang ở Khóa học, tab Tư vấn, bấm lại mục Khóa học trên thanh: về tab đầu (Mục tiêu của tôi) */
-  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.side a, .tabbar a'); if (!a || !/khoa-hoc\/?$/.test(a.getAttribute('href') || '') || !A.loc || A.loc.hash !== '#/khoa-hoc') return; const t = document.querySelector('[data-ctab="own"]'); if (t && A.COURSES.some((c) => c.owned)) t.click(); }, true);
+  document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('.side a, .tabbar a'); if (!a || !/khoa-hoc\/?$/.test(a.getAttribute('href') || '') || !A.loc || A.loc.hash !== A.url.courses()) return; const t = document.querySelector('[data-ctab="own"]'); if (t && A.COURSES.some((c) => c.owned)) t.click(); }, true);
   /* Mở bộ tư vấn từ khối trên cùng thì thêm một mục lịch sử: nút Quay lại (trình duyệt, điện thoại) đóng bộ tư vấn, về các khóa đang học */
-  window.addEventListener('popstate', () => { if (A.loc && A.loc.hash === '#/khoa-hoc' && A.reroute && document.querySelector('#view [data-ctab]')) { const want = (history.state || {}).ctab === 'goal', on = !!document.querySelector('#view [data-ctab="own"]'); if (want !== on) A.reroute(); if (A._veDau) { A._veDau = 0; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 60); } } }); /* _veDau: vừa nhận lộ trình, về đầu trang để thấy đúng thẻ khóa mới (trình duyệt tự trả chỗ cuộn cũ nên làm lại sau 60ms) */
+  window.addEventListener('popstate', () => { if (A.loc && A.loc.hash === A.url.courses() && A.reroute && document.querySelector('#view [data-ctab]')) { const want = (history.state || {}).ctab === 'goal', on = !!document.querySelector('#view [data-ctab="own"]'); if (want !== on) A.reroute(); if (A._veDau) { A._veDau = 0; scrollTo(0, 0); setTimeout(() => scrollTo(0, 0), 60); } } }); /* _veDau: vừa nhận lộ trình, về đầu trang để thấy đúng thẻ khóa mới (trình duyệt tự trả chỗ cuộn cũ nên làm lại sau 60ms) */
   A.didSes = (id) => { const L = store.get().lessons[id] || {}; return !!L.done || Object.values(L.parts || {}).some(A.phanCoBai); };
   A.lastWork = () => {
     const st = store.get(), ls = st.lastLesson, of = (id) => (A.courseOfSession ? A.courseOfSession(id) : ''); if (!ls) return '';
@@ -182,18 +182,18 @@
     const sesCard = (s, small) => { const st = A.sessionStats(s); return { s, small, pct: st.prog, started: st.started }; };
     if (my && A.courseAccess(my) === 'exp') return { note: U('heroExp', { khoa: kh }), href: A.url.course(c.id), btn: U('heroExpBtn'), c, renew: my, small: U('sideMineC'), soon: 1, side: U('heroExpBtn') };
     /* Học xong hết các buổi đang có: không mời "Học tiếp" buổi cuối nữa */
-    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); const cho = more && A.hocCho ? A.hocCho(c) : null; if (cho) return { note: U('heroWait', { khoa: kh }), href: '#/khoa-hoc/' + cho.id, btn: U('sesSoonAltGo', cho), c, small: U('sideMineC'), soon: 1, side: U('heroWaitSide') }; return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? A.url.khoThi(c.exam) : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
+    if (my && ns && A.sessionStats(ns).done) { const more = A.courseDoneN(c) < A.courseTotalN(c), mk = !more && (A.MOCKS || []).some((t) => A.examOf(t) === c.exam); const cho = more && A.hocCho ? A.hocCho(c) : null; if (cho) return { note: U('heroWait', { khoa: kh }), href: A.url.course(cho.id), btn: U('sesSoonAltGo', cho), c, small: U('sideMineC'), soon: 1, side: U('heroWaitSide') }; return { note: U(more ? 'heroWait' : 'heroDone', { khoa: kh }), href: mk ? A.url.khoThi(c.exam) : A.url.course(c.id), btn: U(mk ? 'heroDoneBtn' : 'heroWaitBtn'), c, small: U('sideMineC'), soon: 1, side: U(more ? 'heroWaitSide' : 'heroDoneSide') }; }
     if (my && ns) return Object.assign(sesCard(ns, U('sideMine')), { note: U('heroMine', { khoa: kh }), href: A.url.lesson(ns.id), btn: `${A.sessionStats(ns).started ? 'Học tiếp' : 'Bắt đầu'} Bài ${ns.no}`, c, mine: 1 });
     if (my) return { note: U('heroSoon', { khoa: kh }), href: A.url.course(c.id), btn: U('heroSoonBtn'), c, small: U('sideMineC'), soon: 1, side: U('heroSoonSide') };
     /* Chưa mua khóa nào: học thử các buổi đầu (RULES.trialSes) của khóa chính; học thử xong thì mời chọn khóa */
     const S = has ? A.sessionsOf(c.id) : [], trial = S.slice(0, Math.max(0, A.rule('trialSes')));
     const t1 = trial.find((s) => !A.sessionStats(s).done);
     /* Tài khoản chưa chọn mục tiêu: không tự gán chặng, mời chọn trước. Không kèm nút học thử (31/12/2026: không cắt luồng tư vấn) */
-    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1, pick: 1 };
-    if (PL && PL.pend && !t1) return { note: U('heroPendDone'), href: '#/luyen-tap', btn: U('hzPrac'), c, none: 1, pick: 1 };
+    if (PL && !PL.cid && !PL.pend) return { note: U('heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : A.url.courses(), btn: U('heroPickBtn'), none: 1, pick: 1 };
+    if (PL && PL.pend && !t1) return { note: U('heroPendDone'), href: A.url.practice(), btn: U('hzPrac'), c, none: 1, pick: 1 };
     if (PL && t1) { const leg = A.changTen(c); return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U(PL.pend ? 'heroPend' : PL.dau ? 'heroPlan' : 'heroTry', { chang: leg, kythi: c.exam, dau: PL.dau, tuan: PL.wk }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1, alt: PL.pend || !A.url.goal ? null : { href: A.url.goal(c.exam), btn: U(PL.dau ? 'gxHomeBuy' : 'heroPickBtn') } }); }
     if (t1) return Object.assign(sesCard(t1, U('heroNoneSide')), { note: U('heroNone', { khoa: kh }), href: A.url.lesson(t1.id), btn: U('heroNoneBtn', { n: t1.no }), c, none: 1 });
-    return { note: U(trial.length ? 'heroTrialDone' : 'heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : '#/khoa-hoc', btn: U('heroPickBtn'), none: 1 };
+    return { note: U(trial.length ? 'heroTrialDone' : 'heroNoCourse'), href: A.url.goal ? A.url.goal(c ? c.exam : A.startExam()) : A.url.courses(), btn: U('heroPickBtn'), none: 1 };
   };
 
   /* ---------- Trang chủ của khách (chưa đăng nhập, src/js/auth.js; anh 18/12/2026) ----------
@@ -253,7 +253,7 @@
     const f = A.mq.freeLeft ? A.mq.freeLeft() : 0;
     return { k: 'free' + (f ? 1 : 0), top: false, on: false, t: U('hmMT', 'Hỏi Mentor'), sub: f ? U('hmMFree', 'Bạn được hỏi thử {n} câu miễn phí').replace('{n}', f) : U('hmMNone', 'Bạn có thể hỏi bài và nhờ Mentor chữa bài Viết, Nói. Xem các gói Mentor') };
   };
-  A.homeMentor = (S) => !S ? '' : `<a class="card gt-s hm-m [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2" href="#/hoi-mentor" data-tour-at="home-mentor" data-k="${S.k}"><span class="gt-s-ic" style="--mi:${A.mauMuc('mentor') || 'var(--org)'}">${A.icon.mentor(20)}</span><span><b>${A.esc(S.t)}${S.on ? '<i class="w-2.25 h-2.25 rounded-[50%] bg-[color:var(--grn,#16a34a)] flex-none" aria-hidden="true"></i>' : ''}</b><small>${A.esc(S.sub)}</small></span>${A.icon.next(16)}</a>`;
+  A.homeMentor = (S) => !S ? '' : `<a class="card gt-s hm-m [&_b]:inline-flex [&_b]:items-center [&_b]:gap-2" href="${A.url.mentor()}" data-tour-at="home-mentor" data-k="${S.k}"><span class="gt-s-ic" style="--mi:${A.mauMuc('mentor') || 'var(--org)'}">${A.icon.mentor(20)}</span><span><b>${A.esc(S.t)}${S.on ? '<i class="w-2.25 h-2.25 rounded-[50%] bg-[color:var(--grn,#16a34a)] flex-none" aria-hidden="true"></i>' : ''}</b><small>${A.esc(S.sub)}</small></span>${A.icon.next(16)}</a>`;
   /* Trang chủ của khách; trang chủ người đã đăng nhập: next/man/trang-chu/TrangChu.tsx */
   A.homeGuest = () => (A.goalState && A.goalState.on() ? A.views.guestFind() : A.views.tryHub()); /* admin tắt Trang chọn lộ trình: Trang chủ khách là trang Học thử */
   /* Đã học mấy buổi trên tổng số buổi: MỘT cách tính cho mọi màn, nên số % luôn khớp dòng "Đã học n/tổng buổi". % câu đúng nằm ở từng buổi, không trộn vào đây */
@@ -359,6 +359,6 @@
   const motTocDo = (c) => { const v0 = A.startOf ? A.startOf(c.exam) : '', v = (A.startThay && A.startThay(v0)) || v0, g = A.gocChang(c), theo = A.gocChang(A.findCourse(v)) === g ? v : (A.startThay && A.startThay(g.id)) /* chặng gốc chưa có bài: mục của tốc độ đang học được */ || cungNhip(g) || (A.COURSES.some((x) => x.id === g.id && x.owned) ? g.id : c.id); return c.id === theo || A.sessionsOf(c.id).some((s) => A.didSes(s.id)); };
   const kyTD = () => { const K = A.xepKy(A.examList()), hang = (c) => (A.pathOf(c.exam) || []).indexOf(c.altOf || c.id); return A.COURSES.filter((c) => c.owned && motTocDo(c)).sort((a, b) => K.indexOf(a.exam) - K.indexOf(b.exam) || hang(a) - hang(b)); }; /* kỳ thi còn hạn trước, trong kỳ thi thì từ chặng thấp lên */
   /* Màn Tiến độ, Hồ sơ viết bằng React: next/man/hoc-vien/ */
-  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js) */
-  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: () => A.TIEN_DO_MAU };
+  /* bieuDo(mã chặng): số liệu hai khối biểu đồ đầu trang, hiện trả dữ liệu mẫu (data/tien-do-mau.js); bản Học thử tính từ dữ liệu của học viên mẫu (hoc-thu-mau.js) */
+  A.tienDo = { ky: kyTD, kyNang: lessonSkill, link: histUrl, bieuDo: (cid) => (A.auth && A.auth.trial && A.hocThuBieuDo ? A.hocThuBieuDo(cid) : A.TIEN_DO_MAU) };
 })(window.App);

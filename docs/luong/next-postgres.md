@@ -24,7 +24,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/app/(quan-tri)/` | `admin/page.tsx`, `mentor/page.tsx` |
 | `next/lib/trang.ts` | `theDau(p)`: metadata từng trang (tiêu đề, mô tả, canonical, og, robots); `conCua()`: các mã dựng sẵn |
 | `next/thanh-phan/` | Khung chung: `AppHocVien`, `AppQuanTri`, `goi.tsx` (nạp gói mã, chặn Next ghi đè lịch sử, giữ tiêu đề, dự phòng khi mã của Next hỏng), `NoiReact` (màn dùng chung React với Next) |
-| `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
+| `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/api/do-luong` (`next/app/api/do-luong/`, gửi sự kiện cho Facebook), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
 | `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `ma-gioi-thieu` ← `ma.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
@@ -107,7 +107,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
 | `man/lo-trinh/*.tsx` | Lộ trình, thẻ Lộ trình ở Trang chủ, Nhà tiên tri. Lịch, số phút: `A.loTrinh` (`src/js/views/plan.js`) |
 | `man/trang-chu/TrangChu.tsx` | Trang chủ người đã đăng nhập (khách: `man/khach/TrangKhach.tsx`) |
-| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), danh sách bài và chi tiết chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
+| `man/khoa-hoc/*.tsx` | Khóa học, trang khóa, thẻ khóa (`the.tsx`), bốn ô thông tin, danh sách bài và phần kể kỹ về chặng (`bai.tsx`). Phần tính: `src/js/views/khoa.js`, `account.js`. Bộ câu hỏi tư vấn: `man/tu-van/` |
 | `man/tu-van/*` | Tư vấn đạt mục tiêu (trang riêng, tab ở Khóa học), kiểm tra đầu vào. `BoTuVan.tsx` vẽ câu hỏi, `khung.tsx` vẽ kết quả chia thẻ cho vừa một khung hình (docs/10 mục 71; khách dùng chung), `may.ts` giữ câu đang làm, `chung.tsx` có nút chọn `Chon` và thanh kéo `ThanhKeo`. Phần tính: `goal-calc.js`, câu trả lời: `src/js/views/goal.js` (`A.tuVan`, `A.goalState`) |
 | `man/khach/*` | Màn khách: Trang chủ, Tư vấn từng câu (`HoiLoTrinh.tsx`), kết quả (`KetQuaKhach.tsx`), Học thử, Học phí. Phần tính: `src/js/views/guest.js` |
 | `man/mua/*` | Giỏ hàng, thanh toán (chọn gói `ChonGoi.tsx`, trả tiền `ThanhToan.tsx`), biên nhận. Tính tiền, tạo đơn, chờ trung tâm xác nhận: `src/js/views/checkout.js` (`A.mua`, `A.orderCalc`) |

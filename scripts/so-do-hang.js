@@ -4,13 +4,13 @@
      - node scripts/so-do-test.js --doi  in ra hàng phải xem cho những file vừa đổi.
    Giới hạn: hàng "Màn hình" và "Máy chủ" ôm cả thư mục, nên màn mới về giá, hạn học... chỉ được nhắc tới hàng đó nếu mình thêm tên nó vào hàng Giá, Quyền học. */
 const HANG = {
-  'Giá, cách bán, số tháng, gói, số bài': /^src\/js\/(account|ban|goal-calc|goal-left|start-stage)\.js$|^src\/js\/data\/(ban|goal|courses)\.js$|^src\/js\/views\/(checkout|goal|guest|gtry|modules2?|khoa)\.js$|^next\/man\/(mua|tu-van|khach|khoa-hoc|module)\/|^src\/admin\/orders\.js$/,
+  'Giá, cách bán, số tháng, gói, số bài': /^src\/js\/hoc-thu-chon\.js$|^src\/js\/(account|ban|goal-calc|goal-left|start-stage)\.js$|^src\/js\/data\/(ban|goal|courses)\.js$|^src\/js\/views\/(checkout|goal|guest|gtry|modules2?|khoa)\.js$|^next\/man\/(mua|tu-van|khach|khoa-hoc|module)\/|^src\/admin\/orders\.js$/,
   'Nhịp học, số bài, tổng giờ, lời khuyên chọn gói': /^src\/js\/(goal-calc|goal-left|toc-do|start-stage|pace)\.js$|^src\/js\/data\/(goal|courses|roadmap|syllabus-aptis)\.js$|^src\/js\/views\/(goal|guest|plan|khoa)\.js$|^next\/man\/(tu-van|lo-trinh|trang-chu)\/|^next\/man\/khach\/(HoiLoTrinh|KetQuaKhach)/,
   'Bật, tắt mua trên app': /^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|^src\/admin\/mo-ban\.js$|^next\/man\/nen\/(chung|app|TheChan)\.tsx?$|^src\/js\/data\/settings\.js$/,
   'Ẩn, mở lại một kỳ thi': /^src\/js\/data\/toeic\.js$|^src\/js\/(auth|content|demo|assist-kb)\.js$|^src\/dia-chi\.json$/,
   'Quyền học, hạn học': /^src\/js\/(account|loai-hv|afi|start-stage|goal-left|demo|thu-hoi)\.js$|^src\/js\/views\/(khoa|modules2?)\.js$|^src\/admin\/hoc-vien\.js$|^next\/lib\/may-chu\/hoc-vien\.ts$|^next\/man\/quan-tri\/hoc-vien\.tsx$/,
   'Mentor': /mentor|^src\/js\/(tutor|ban)\.js$|^src\/js\/data\/ban\.js$/i,
-  'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
+  'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|hoc-thu-mau|hoc-thu-chon|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
   'Tên gọi, cách bán': /^src\/js\/data\/(settings|goal|admin-tour|assist|courses|chu-cu)\.js$|^scripts\/dong-bo-chung\.js$/,
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|co-chu|phong|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$|^src\/js\/data\/tien-do-mau\.js$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
@@ -25,7 +25,7 @@ const HANG = {
   'Tài trợ thành viên': /afi[\w-]*\.(js|gs)$|(^|\/)(kiem-)?tai-tro|ma-gioi-thieu|\/ma\.gs$|^src\/js\/qr\.js$/,
   'Máy chủ': /^scripts\/apps-script\/|^next\/(lib|app\/(api|bai|content-data|robots|sitemap))/,
   'Database': /^next\/bang\/|^next\/lib\/(db|may-chu\/(kho|de-thi|nhap|noi-dung|kho-mentor))|^next\/scripts\/(so-do|tach-|bai|tao-bang|nhap-sheet)|^docs\/so-do-database\/.*\.mjs$/,
-  'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
+  'Nút liên hệ, form, landing, sự kiện đo lường, SEO': /^src\/js\/do-luong\.js$|^src\/dia-chi\.json$|^src\/admin\/mo-ban\.js$|^next\/lib\/may-chu\/google\.ts$|^next\/app\/(robots|sitemap)/,
   'Chính sách, điều khoản, thanh toán': /^src\/js\/hop-dong\.js$|^src\/js\/views\/checkout\.js$|^next\/man\/mua\/|\/(tk|order)\.gs$|^next\/lib\/may-chu\/(tai-khoan|don)\.ts$/,
   'Liên hệ': /^src\/js\/data\/(settings|chan-trang)\.js$|ChanTrang\.tsx$|chan-trang-/,
   'Tính năng thêm, bỏ': /^src\/js\/data\/settings\.js$|^src\/admin\/(admin|mo-ban)\.js$|^src\/thu-tu-ma\.json$/

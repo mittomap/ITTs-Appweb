@@ -80,7 +80,7 @@ dangKy('mistakes', (cid0) => {
   if (!A.findCourse(cid)) return null; /* mã khóa sai, hoặc kỳ thi đang ẩn */
   return {
     title: 'Sổ câu sai',
-    crumb: ['#/khoa-hoc/' + cid, A.courseName(A.findCourse(cid))],
+    crumb: [A.url.course(cid), A.courseName(A.findCourse(cid))],
     edit: () => '#/khung-gio-mentor' /* chữ nút Hỏi Mentor câu này và hộp hỏi */,
     path: () => A.url.mistakes(cid),
     than: <SoCauSai cid={cid} />,

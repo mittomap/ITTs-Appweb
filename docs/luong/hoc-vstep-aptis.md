@@ -25,7 +25,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx` (mở ra lọc sẵn từ tự lưu); gom từ: `views/tools.js` |
 | `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
 | `#/module/luyen-go[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho mọi người, không khóa, không bán (30/12/2026) |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho học viên thật (30/12/2026); bản học thử khóa phần không chọn: `KhoaModule.tsx`, `A.modCo` |
 | `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng
@@ -57,7 +57,9 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `pace.js`, `timing.js`, `examclock.js` | Đo nhịp học, nhận xét thời gian, đồng hồ thi chống gian lận |
 | `sessionsload.js` | Tải sau các gói `dist/hoc`, `sau`, `de`, `bai-<khóa>` (docs/03 mục 3) |
 
-Trang khóa (mọi chặng của một kỳ thi, dưới mỗi chặng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`): React `next/man/khoa-hoc/MotKhoa.tsx`, phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`. Ô đang mở nền hồng nhạt chữ đỏ (cùng kiểu đang chọn ở hộp Đổi chặng), ô đang học có chấm cam (nền trắng khi không mở). Cấp tốc không nằm trong `A.PATHS`: tài khoản demo, quản trị có quyền nhờ `applyOwned` (`views/checkout.js`); thêm chương trình tốc độ mới thì chạy `scripts/doi-chang-test.js`.
+Cột bài ở màn học tự đứng ở bài, phần đang mở: `dungBai` trong `next/man/bai-hoc/MucLuc.tsx`, tên bài dính dưới tên chặng (`--chang`, `.stg-b .ses.here` ở app.css); luật docs/10 mục 91, kiểm `dung-bai-test.js`.
+
+Trang khóa (mọi chặng của một kỳ thi: một hàng nút chặng, một hàng 3 ô tốc độ `A.tocDoCua`, `A.oTocDo`, danh sách bài ở cột phải; docs/10 mục 92): React `next/man/khoa-hoc/MotKhoa.tsx` (đầu trang, chọn chặng), `bai.tsx` (bốn ô thông tin, danh sách bài, phần kể kỹ), số giờ tính thời lượng `A.hpdCua` (`views/plan.js`), phần tính `views/khoa.js`; các chặng khác trong cột bài của màn học: `stgRow` (`views/lesson.js`). Kiểm: `scripts/khoa-test.js`. Ô đang mở nền hồng nhạt chữ đỏ (cùng kiểu đang chọn ở hộp Đổi chặng), ô đang học có chấm cam (nền trắng khi không mở). Cấp tốc không nằm trong `A.PATHS`: tài khoản demo, quản trị có quyền nhờ `applyOwned` (`views/checkout.js`); thêm chương trình tốc độ mới thì chạy `scripts/doi-chang-test.js`.
 
 Kỳ thi, khóa của một đề: `A.examOf`, `A.courseOfT` (`data/courses.js`). Bài học của khóa: `A.sessionsOf`, `A.findSession`, `A.courseHasLessons` (`data/vstep.js`). Quyền mở bài học: `A.courseAccess`, `A.sessionOpen`; kỳ thi được thấy: `A.myExams`, `A.startExam` (`views/pages.js`). Dạng trang trong bài học vẽ theo `q.kind` ở `views/lesson.js`.
 

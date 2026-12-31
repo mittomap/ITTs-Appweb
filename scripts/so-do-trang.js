@@ -13,7 +13,7 @@ const MOI = 'Mọi người', KHACH = 'Khách chưa đăng nhập', HV = 'Ngư�
 const TRANG = {
   '': ['Trước khi đăng ký', MOI, 'Khách thấy màn mở đầu, học viên thấy bài đang học', 'Trang chủ'],
   'tu-van': ['Trước khi đăng ký', KHACH, 'Trả lời vài câu để biết nên học gì, bao lâu. Đã đăng nhập thì chuyển sang trang Khóa học'],
-  'hoc-thu': ['Trước khi đăng ký', KHACH, 'Làm thử bài học, đề luyện, thi thử. Đã đăng nhập thì chuyển về Trang chủ'],
+  'hoc-thu': ['Trước khi đăng ký', KHACH, 'Vào thẳng app của học viên mẫu để xem thử. Đã đăng nhập thì chuyển về Trang chủ'],
   'khoa-hoc': ['Trước khi đăng ký', MOI, 'Khách thấy trang Học phí, học viên thấy các khóa của mình'],
   'chon-lo-trinh': ['Trước khi đăng ký', MOI, 'Chọn mục tiêu, trình độ, ngày thi để app tính lộ trình'],
   'chon-lo-trinh/[khoa]': ['Trước khi đăng ký', MOI, 'Chọn lộ trình cho một kỳ thi', 'Chọn lộ trình từng kỳ thi', 'chon-lo-trinh/vstep'],
