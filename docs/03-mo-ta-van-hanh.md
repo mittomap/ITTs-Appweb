@@ -132,6 +132,7 @@ node scripts/dong-ky-thi-test.js                         # khi đụng ô ngày 
 node scripts/duong-ngay-test.js                          # khi đụng Toàn bộ lộ trình (DuongNgay.tsx, khuc() ở plan.js, duong-buoi.js): 10 tình trạng học viên, 4 cỡ màn (~40 giây; ANH=/tmp/dn chụp từng ca); smoke-test tự gọi
 node scripts/khung-de-test.js      # khung màn làm đề (docs/10 mục 70): cột trái, bảng nghe theo câu đang đọc, chân thẻ, hai mép thẳng; VSTEP, APTIS, Luyện tập, 4 cỡ (~40 giây; smoke-test tự gọi)
 node scripts/nghe-do-test.js      # Thi thử: đang nghe mà tải lại trang, mất mạng thì nghe tiếp từ chỗ dở, không mất lượt, không nghe lại từ đầu (~20 giây; smoke-test tự gọi)
+node scripts/dung-tieng-test.js   # Rời câu, rời bài thì tiếng cũ dừng: file nghe, giọng trình duyệt kể cả giọng tải chậm (~45 giây; smoke-test tự gọi)
 node scripts/can-doi-test.js       # bố cục có trục, có khuôn (docs/10 mục 66): lệch trục, nhãn xa nút, thẻ rỗng, trộn canh lề; mọi màn, 2 cỡ (~1 phút; smoke-test tự gọi; ANH=/thư/mục chụp chỗ sai)
 node scripts/ngat-dong-test.js     # chữ xuống dòng: rớt lẻ, gãy cụm, xuống sớm, tràn; mọi màn, 4 cỡ (~2 phút; smoke-test tự gọi; GHI=file.json: ghi mọi chỗ)
 node scripts/ux-test.js            # việc chính ở màn đầu, không trang cụt, không mất bài dở (~20 giây; smoke-test tự gọi)

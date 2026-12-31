@@ -727,6 +727,7 @@ export interface AppCu {
     ok: boolean;
     play(t: string, xong?: (() => void) | null, cach?: unknown): boolean;
     stop(): void;
+    giu<T extends HTMLMediaElement>(el: T): T; /* tiếng phát ngoài: stop() tắt được */
     speedBtn(cls?: string): string;
     seekHTML(file: string): string;
     failed?: boolean;
