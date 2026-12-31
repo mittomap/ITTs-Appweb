@@ -17,12 +17,13 @@
   --shadow:0 1px 2px rgba(18,21,28,.06),0 2px 8px rgba(18,21,28,.05);
 }
 
+/* Phông chờ là Arial (31/12/2026): rộng gần bằng Plus Jakarta Sans (lệch dưới 3%), nên mạng chậm, phông chưa tới thì bố cục vẫn đúng; system-ui ở vài máy rộng hơn 20%, thanh đầu trang đè nhau */
 /* Plus Jakarta Sans (30/12/2026): dấu cách của phông chỉ .17em, chữ tiếng Việt nhìn dính nhau nên nới .07em. Đặt ở * chứ không ở body: em phải tính theo cỡ chữ từng khối, và nút, ô nhập không kế thừa.
    Phông chỉ tải nét 500, 700, 800: chỗ ghi 400 trình duyệt tự lấy nét 500, chỗ ghi 600 lấy nét 700. Nét của phông này mảnh hơn phông cũ một bậc, để nguyên thì chữ nhỏ mờ, tiêu đề chìm (docs/10 mục 69) */
 *{box-sizing:border-box;min-width:0;word-spacing:.07em}
 /* --vf: bù cho vh/vw khi thu cỡ hiển thị bằng zoom (A.applyUiZoom trong util.js); 1 khi không thu */
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--phong,'Plus Jakarta Sans'),'Plus Jakarta Sans',Arial,'Liberation Sans',Roboto,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip;text-rendering:optimizeLegibility;-webkit-font-smoothing:auto}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}button:disabled{cursor:default}
 a{color:var(--ac)}
@@ -4386,7 +4387,7 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 @media (max-width:1099px){.l-top>.row{--nh:44px;--no:44px;--np:5px;--nf:11px;--ng:2px;--nd:column}}
 .g-top .stats:has(.chip-cart){--nh:44px;--no:44px;--np:7px;--nf:11px;--ng:2px;--nk:6px;--nd:column} /* mở bán lại, có thêm nút giỏ: xếp hai dòng ở mọi cỡ màn cho đủ chỗ */
 @media (max-width:959px){.g-top.g-top .stats{--no:36px;--np:3px;--nk:4px}}
-@media (min-width:760px) and (max-width:799px){.g-top.g-top .stats.stats{--no:34px;--nk:3px}}
+@media (min-width:760px) and (max-width:839px){.g-top.g-top .stats.stats{--no:34px;--nk:3px}}
 @media (max-width:440px){.topbar .stats.stats{--no:36px;--np:4px;--nk:4px}}
 @media (max-width:379px){.topbar .stats.stats{--no:32px;--np:2px;--nk:3px}}
 .topbar .stats .chip-stat.chip-stat,.l-top .chip-stat.chip-stat,.l-top .l-notes.l-notes{height:var(--nh);min-height:0;min-width:var(--no);padding:0 var(--np);gap:var(--ng);justify-content:center;border-radius:10px;font-size:var(--nf);font-weight:700;line-height:1.15;white-space:nowrap}
