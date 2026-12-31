@@ -283,7 +283,7 @@ export function one(id?: any) {
             <>
               <a className="qtr-btn ghost" href={chuoi`tel:${i.phone}`}>{chuoi`Gọi ${i.phone}`}</a>
               <button type="button" className="qtr-btn ghost" data-era="zalo">
-                Nhắn Zalo
+                {A.icon?.zalo ? <Html h={A.icon.zalo(14)} /> : null} Nhắn Zalo
               </button>
             </>
           ) : null}

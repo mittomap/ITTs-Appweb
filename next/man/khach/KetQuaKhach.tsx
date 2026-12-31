@@ -214,7 +214,7 @@ export function KetQuaKhach({ X, toi }: { X: TrangThai; toi: DiToi }) {
             <>
               <HocPhiThang ex={R.exam} gm={gm} N={gm ? A.moNeedOf(R) : null} nhan={KN && KN.st === 'late' ? (G().text || {}).pickLate : U('gxFeeT', 'Học phí')} dam gon={!!gm} tre={!!KN && KN.st === 'late'} phu={U('gxFeeNote', 'Chưa gồm lệ phí thi.')} R={K().tinhCaThem(X)} />
               {/* tạm tắt mua: nút chính đã là Liên hệ tư vấn viên, không bày hai lối cùng một việc */}
-              {zalo && A.muaOn() ? <NutZalo cls="btn b-zalo" chu={treHan ? U('gfLateZalo', 'Nhờ tư vấn viên tìm cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')} /> : null}
+              {zalo && A.muaOn() ? <NutZalo cls="btn b-zalo" chu={treHan ? U('gfLateZalo', 'Hỏi tư vấn viên qua Zalo cách kịp ngày thi') : U('gxZalo', 'Hỏi thêm tư vấn viên qua Zalo')} /> : null}
             </>
           )}
           </>
