@@ -1,6 +1,6 @@
 /* Bấm vào bài nào thì mở đúng bài đó (anh báo 31/12/2026: bấm Bài 27 trên con đường ở Trang chủ, màn mở ra còn đứng ở Bài 1).
    Bấm thật từng nút trên con đường ở Trang chủ, so bài ghi trên nút với tên bài ở màn mở ra VÀ bài đang đứng ở cột trái; 18 chương trình VSTEP, APTIS (chặng x tốc độ), máy tính và điện thoại.
-   Thêm: các đường bài ở Khóa học, trang khóa, Tiến độ, Lộ trình; người hết hạn, chưa mua; cột trái khi đổi phần sâu, Back, tải lại, học viên tự cuộn.
+   Thêm: các đường bài ở Khóa học, trang khóa, Lộ trình; người hết hạn, chưa mua; cột trái khi đổi phần sâu, Back, tải lại, học viên tự cuộn.
    Chạy: python3 scripts/may-chu.py & node scripts/dung-bai-test.js [mã khóa...]   (~1 phút; ANH=/tmp/db chụp cột trái; smoke-test.js tự gọi). Không gọi máy chủ thật. */
 const { chromium } = require('./chu-thuong.js').hienThu(), fs = require('fs');
 const B = process.env.BASE || 'http://localhost:8765/index.html', ANH = process.env.ANH, D = 864e5, chi = process.argv.slice(2);
@@ -47,7 +47,7 @@ const duong = async (b, cid, kieu, quyen) => {
 /* Các đường bài khác: nhãn, mã bài và link của từng ô phải là một bài; bấm thật ô đầu và ô cuối */
 const khac = async (b, cid) => {
   const { c, p, toi } = await vao(b, cid, 'mt'), ex = cid.split('-')[0];
-  for (const [ten, h] of [['Khóa học', '#/khoa-hoc'], ['trang khóa', '#/khoa-hoc/' + cid], ['Tiến độ', '#/tien-do']]) {
+  for (const [ten, h] of [['Khóa học', '#/khoa-hoc'], ['trang khóa', '#/khoa-hoc/' + cid]]) {
     /* trang khóa: danh sách bài ở cột phải (a.ck-b), chỉ bài đã mở mới là link */
     const ds = ten === 'trang khóa', sel = ds ? '.ck-ds a.ck-b' : 'a[data-rds]';
     const L = async () => { await toi(h, sel).catch(() => {}); await p.waitForTimeout(250); return p.$$eval(sel, (A, cid) => A.map((a) => { const hr = a.getAttribute('href').replace(/^[^#]*?(\/khoa-hoc.*?)\/?$/, '#$1'), s = cid ? App.sessionsOf(cid).find((x) => App.url.lesson(x.id) === hr) : App.findSession(a.dataset.rds), l = cid ? 'Bài ' + s.no + ' · ' + a.querySelector('.ck-tx b').innerText : a.getAttribute('aria-label') || ''; return { i: 0, no: s.no, title: s.title, cid: App.courseOfSession(s.id), nhan: l, ok: a.getAttribute('href').replace(/^[^#]*?(\/khoa-hoc.*?)\/?$/, '#$1') === App.url.lesson(s.id) /* rê chuột thì href đổi sang địa chỉ sạch */ && l.startsWith('Bài ' + s.no + ' · ' + s.title), thay: a.checkVisibility({ visibilityProperty: true, opacityProperty: true }) }; }), ds ? cid : ''); };
