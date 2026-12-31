@@ -421,7 +421,7 @@ owned_course | object | Một phần tử account.items[]
 purchase | object | Một phần tử orders[]
 setting | chữ, số, danh sách hoặc object | Mục còn lại của Kho chính, record_code là tên mục. Mục đã chẻ ra dòng riêng thì chỉ còn vỏ trống
 mock_exam | object | Bài Thi thử itts-mock-{đề}
-store | object hoặc chữ | Ô lưu riêng trên máy: itts-goal, itts-tour-state, itts-ord-wait. itts-mq-uid là mã riêng của học viên ở phòng Mentor, băm ra cột learner_key. itts-app-v1 là trống vì đã chẻ ra
+store | object hoặc chữ | Ô lưu riêng trên máy: itts-goal, itts-tour-state, itts-ord-wait, itts-co-chu (cỡ chữ đã chọn, %), itts-phong (phông đã chọn). itts-mq-uid là mã riêng của học viên ở phòng Mentor, băm ra cột learner_key. itts-app-v1 là trống vì đã chẻ ra
 raw | object | Nguyên gói app gửi, khi máy chủ không chẻ được` },
   'profiles.goals': { ten: 'Trình độ mục tiêu', cay: `
 {kỳ thi} | object | VSTEP, APTIS hoặc TOEIC

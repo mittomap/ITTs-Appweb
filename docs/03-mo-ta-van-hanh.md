@@ -363,6 +363,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-bub-recent` | Câu bong bóng vừa hiện | `bubble.js` |
 | `itts-tts-speed` | Tốc độ audio | `util.js` |
 | `itts-navw` | Độ rộng sidebar khóa học | `navgrip.js` |
+| `itts-co-chu`, `itts-phong` | Cỡ chữ (%), phông đã chọn, tách theo người và đi theo tài khoản (`itts-co-chu-k`: cỡ cho màn chờ của khách) | `co-chu.js`, `phong.js`, `dong-bo.js` |
 | `itts-tour-state` | Tour đã xem theo từng trang, mã các bước đã gặp, số lần bị cắt ngang, cờ đã bỏ qua tour chính (`itts-tour-seen` là cờ của bản đầu, vẫn đọc được) | `tour.js` |
 | `itts-hints-seen` | Mẹo lần đầu đã hiện (theo mã `kind:…`, `part:…`) | `tour.js` |
 | `itts-admin-draft` | Bản nháp nội dung | admin, `content.js` |

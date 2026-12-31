@@ -2478,6 +2478,7 @@ body.tour-on .tpop,body.tpk-on .tpop{display:none}
 /* Thẻ chọn giá trị của bộ câu hỏi tư vấn: lưới đều, cùng hàng cao bằng nhau (docs/10 mục thẻ cùng hàng) */
 .gl-cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));align-items:stretch}
 .gl-cards button{display:flex;flex-direction:column;justify-content:center;width:100%}
+@media (min-width:760px){.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"]{grid-template-columns:repeat(3,minmax(0,1fr))}.tv-bo .gl-cards:not(.sub,.gl-moc)[data-cot="5"] button{padding-left:8px;padding-right:8px}} /* năm ô chữ dài trong cột hẹp: hai hàng, không ép mỗi ô ba dòng */
 .gl-cards button:disabled{opacity:1;background:var(--soft2,var(--bg));color:var(--faint);border-color:transparent}
 .gl-cards button:disabled small{color:var(--faint)}
 @media (max-width:559px){.gl-cards.sub{grid-template-columns:minmax(0,1fr)}}
@@ -3913,6 +3914,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g .rd-box .rd{padding-top:12px;padding-bottom:8px}.hz-g .rd{--rg:8px}
   .hz-g .rd-i{margin-bottom:8px;padding:5px 6px 5px 12px;flex-wrap:wrap;gap:4px 10px}.hz-g .rd-i>span{flex:1 1 130px}.hz-g .rd-i b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden} /* tên đầy đủ đã có ở đầu thẻ */
   .g-own1 .g-own-info{padding-left:12px;padding-right:12px}.g-own1 .g-own-st .gl-ci{padding:5px 10px}
+  .g-own1 .g-own-l{gap:8px 16px}
   .g-own1 .g-own-l2{gap:4px 14px}.g-own1 .g-own-l2 small{font-size:12.5px}.g-own1 .g-own-l2 b{font-size:14px}.g-own1 .g-own-l2>span:not(.g-own-l){gap:5px}
 }
 @media (min-width:1200px){ /* đủ rộng chắc chắn mới đưa dòng chặng lên cạnh nhãn, hẹp hơn thì giữ dưới tên bài */
@@ -3920,6 +3922,7 @@ html.do-wait body>*:not(.dlg-back){visibility:hidden!important}
   .hz-g.hz-ngan .hz-s{order:1}.hz-g.hz-ngan .hz-t{order:2;flex:1 1 100%}.hz-g.hz-ngan .hz-a{order:3;flex:1 1 100%}
 }
 /* máy tính bảng dọc: tên bài nhỏ một nấc để vừa một dòng; bớt khoảng trên dưới để tên bài dài hai dòng thẻ vẫn không quá 500px */
+@media (min-width:901px) and (max-width:1199px){.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px;gap:6px}.g-own1 .g-own-st .gl-ci{min-height:42px;padding:3px 12px}}
 @media (min-width:760px) and (max-width:900px){.hz-g.hz-rs .hz-t{font-size:19px}.hz-g.hz-rs .hz-tx{padding-top:10px}.hz-g.hz-rs .hz-be{padding-right:20px;padding-left:12px}.hz-g .rd-box .rd{padding-top:10px}.g-own1 .g-own-info{padding-top:8px;padding-bottom:8px}.g-own1 .g-own-st .gl-ci{padding:3px 10px;gap:6px}.g-own1 .g-own-st .gl-cit small{font-size:12.5px}}
 @media (min-width:760px) and (max-width:900px){.g-own1 .g-own-l2{column-gap:16px}.g-own1 .g-own-l2 .g-own-l{column-gap:12px}.g-own1 .g-own-l2 b{font-size:14px}}
 
@@ -4441,7 +4444,6 @@ body:has(.mock .kd) .tutor-fab{display:none} /* đang thi: phòng thi không có
 .cc-hang{display:flex;align-items:flex-start;gap:6px}.cc-hang>div{flex:1;min-width:0}.cc-hang>span{flex:none;width:18px;text-align:center;font-weight:700;color:var(--mute);line-height:32px;font-size:13px}.cc-hang>span:last-child{font-size:20px}
 .cc-moc{position:relative;height:40px;margin:-4px 13px 0}.cc-moc button{position:absolute;top:0;transform:translateX(-50%);min-width:44px;min-height:40px;padding:0 8px;border:0;border-radius:10px;background:none;font:inherit;font-size:14px;font-weight:500;color:var(--ink2);white-space:nowrap;cursor:pointer}
 .cc-moc button.l{transform:translateX(-13px)}.cc-moc button.r{transform:translateX(calc(-100% + 13px))}.cc-moc button[aria-pressed=true]{font-weight:700;color:var(--ink);background:var(--soft2)}@media (hover:hover){.cc-moc button:hover{background:var(--soft)}}
-.cc-cho small{font-size:13px;color:var(--mute)}
 @media (max-width:759px){.cc-hop .cc-cho{width:auto}}
 /* Màn phải trọn một khung hình và menu trái: A.applyUiZoom tính --vk, --vs */
 .shell:has(.g-top) .content,.shell:has(.tv-trang) .content{zoom:var(--vk,1);--vf:var(--vfk,1)}
