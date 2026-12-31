@@ -1,5 +1,5 @@
 /* Điều hành buổi (Cổng Mentor): Phòng Mentor đứng đầu trang, thanh điều khiển và Hàng chờ ngay bên dưới (anh 30/12/2026).
-   Đi 9 tình trạng x 7 cỡ màn, máy chủ giả + Zoom giả. Mỗi ca kiểm: phòng đứng trên cùng; phòng, thanh điều khiển, Hàng chờ cùng mép trái, cùng bề rộng;
+   Đi 9 tình trạng x 7 cỡ màn, máy chủ giả + Zoom giả, rồi kết thúc ca. Mỗi ca kiểm: phòng đứng trên cùng; phòng, thanh điều khiển, Hàng chờ cùng mép trái, cùng bề rộng;
    các nút điều khiển thấy được mà không phải cuộn; đầu trang không có video nổi; cuộn xuống ghi chú thì thanh điều khiển vẫn dính trên cùng (máy tính).
    python3 scripts/may-chu.py & node scripts/dieu-hanh-test.js     (ANH=/tmp/dh chụp từng ca; CO=1366x768 chỉ một cỡ) */
 const fs = require('fs'), { chromium } = require('playwright');
@@ -59,6 +59,12 @@ const doc = () => { const q = (s) => document.querySelector(s), r = (e) => { if 
       if (!dt) check(x.t >= 0 && x.b <= x.H, co + ' cuộn xuống ghi chú: thanh điều khiển phải còn trên màn ' + JSON.stringify(x));
       check(x.z >= 60 || x.noi, co + ' khung khuất thì video phải nổi ' + JSON.stringify(x)); 
       await p.evaluate(() => { window.__nguoi = []; }); await ngu(9000); await soi('6-hoc-vien-roi-phong'); const z0 = await p.evaluate(doc); await p.waitForSelector('.mqs-gone', { timeout: 40000 }).catch(() => check(false, co + ' vắng lâu: không có khối báo')); await soi('7-vang-lau'); const z1 = await p.evaluate(doc); check(Math.abs(z0.z.b - z1.z.b) <= 4, co + ` khối báo vắng làm khung phòng đổi cao (${z0.z.b} sang ${z1.z.b})`); }
+    /* Kết thúc ca (anh 31/12/2026): không đăng xuất, về màn Sẵn sàng vào trực; F5 vẫn còn đăng nhập, không tự vào trực lại */
+    await p.evaluate(() => scrollTo(0, 0)); await p.click('[data-a=mqlive]'); await p.click('.dlg [data-dlg="1"]'); await p.waitForSelector('[data-a=mqgo]', { timeout: 10000 }).catch(() => {}); await ngu(600);
+    if (ANH) await p.screenshot({ path: `${ANH}/${co}-8-ket-thuc-ca.png` });
+    const kt = () => p.evaluate(() => ({ go: !!document.querySelector('[data-a=mqgo]'), login: !!document.querySelector('#mp-code'), key: !!localStorage.getItem('itts-mp-key'), bye: (document.querySelector('.mqc-bye') || {}).innerText || '' }));
+    const k1 = await kt(); check(k1.go && k1.key && !k1.login && /Đã kết thúc ca lúc/.test(k1.bye), co + ' kết thúc ca phải về màn Sẵn sàng vào trực, vẫn đăng nhập, có dòng tổng kết ' + JSON.stringify(k1));
+    await p.reload(); await p.waitForSelector('[data-a=mqgo]', { timeout: 15000 }).catch(() => {}); const k2 = await kt(); check(k2.go && !k2.login && !k2.bye, co + ' kết thúc ca rồi F5: vẫn ở màn Sẵn sàng vào trực ' + JSON.stringify(k2));
     await c.close();
   }));
   await b.close(); console.log(fail ? `dieu-hanh-test: ${fail}/${n} lỗi` : `dieu-hanh-test: đạt hết (${n} chỗ)`); process.exit(fail ? 1 : 0);

@@ -2,7 +2,7 @@ import { zoomBam } from './zoom-cau-hinh';
 import { A } from '../gio';
 import { mqNm, mqZOpen } from './phong';
 import { esc, K, S, PORTAL, mqSS } from './trang-thai';
-import { mqEndTry, mqShKeep, mqShSet, mqEndAsk, mqShiftMark, mqByeSum, mqOtOut, mqGoLive, mqShiftClear } from './ca-truc';
+import { mqEndTry, mqShKeep, mqShSet, mqEndAsk, mqShiftMark, mqByeSum, mqEndDone, mqGoLive, mqShiftClear } from './ca-truc';
 import { mqAlert, mqHush, mqUnlock, mqPlay, MQ_CHIME, mqVoiceFile } from './tieng';
 import { teamLoad, teamLive, teamSave, newCode, portalUrl } from './doi-ngu';
 import { mqND, mqNoteSave, mqDkClear, mqDraft, mqWeakest, MQT, mqTypeAvail, mqNdKeep, mqAutoSave, dkSet } from './ghi-chu';
@@ -91,13 +91,6 @@ export function bam(a: string, b: any) {
     S.mqZ = { st: '' };
     return K.rerender();
   }
-  if (a === 'mpbye') {
-    S.mqBye = null;
-    K.render();
-    const i = K.root.querySelector<any>('#mp-code');
-    if (i) i.focus();
-    return;
-  }
   if (a === 'mqshend') return mqEndTry();
   if (a === 'mqshkeep') {
     mqShKeep();
@@ -137,13 +130,13 @@ export function bam(a: string, b: any) {
           long: true,
           key: 'mq-autoend',
         }); /* tự kết thúc: báo cả khi đang ở tab khác */
-      else
+      else if (!res.ok || on || !PORTAL) /* Cổng Mentor đã có dòng tổng kết ca */
         A.toast(
           res.ok ? (on ? 'Đã vào trực: phòng mở với học viên' : 'Đã kết thúc ca: phòng tắt với học viên') : res.error || 'Chưa gửi được lên máy chủ, thử lại',
           res.ok ? 'ok' : { type: 'err', long: true },
         );
-      if (res.ok && !on && mqOtOut()) return;
-      /* Cổng Mentor: xong ca là đăng xuất, về thẻ nhập mã */ K.rerender();
+      if (on) K.rerender();
+      else mqEndDone(!!res.ok, why);
     });
     return;
   }

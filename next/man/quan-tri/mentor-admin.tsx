@@ -89,8 +89,8 @@ export function mentorTeam() {
         <div>
           <h1>Tài khoản Mentor</h1>
           <p className="qtr-mute">
-            Mỗi Mentor đăng nhập Cổng Mentor bằng một mã riêng. Bạn gửi mã kèm link cổng qua Zalo hoặc email, nếu Mentor quên thì tạo mã mới. Kết thúc ca mà
-            không còn tin nhắn chờ thì cổng tự đăng xuất. Mentor đang bị tạm khóa sẽ không vào trực được.
+            Mỗi Mentor đăng nhập Cổng Mentor bằng một mã riêng. Bạn gửi mã kèm link cổng qua Zalo hoặc email, nếu Mentor quên thì tạo mã mới. Kết thúc ca
+            xong Mentor vẫn đăng nhập, dùng máy chung thì nhắc họ bấm Đăng xuất. Mentor đang bị tạm khóa sẽ không vào trực được.
           </p>
         </div>
         <div className="qtr-ra">

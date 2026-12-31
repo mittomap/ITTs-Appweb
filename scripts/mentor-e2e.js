@@ -288,8 +288,8 @@ const mm = (s) => { const m = String(s || '').match(/(-?\d+):(\d\d)/); return m 
 
   /* 9. Kết thúc ca → F5: không tự vào trực lại */
   const end = await P.$('[data-a="mqlive"][data-on=""]'); if (end) await end.click(); await sleep(500); { const c = await P.$('.dlg [data-dlg="1"]'); if (c) await c.click(); } await sleep(2500);
-  { const bye = await P.evaluate(() => { const b = document.querySelector('.mp-bye'); return b ? b.innerText : ''; }); check(/Đã kết thúc ca lúc/.test(bye) && /đã gặp \d+ lượt/.test(bye), 'Kết thúc ca: có màn tổng kết giờ, số lượt đã gặp', bye); await shot(P, '09a0-mentor-tong-ket-ca'); await P.evaluate(() => { const b = document.querySelector('[data-a="mpbye"]'); if (b) b.click(); }); await sleep(500); }
-  { const a = await M(P), lg = await P.evaluate(() => !!document.querySelector('.mp-login #mp-code') && !document.querySelector('.qtr-side') && !localStorage.getItem('itts-mp-key')); check(!a.live && lg, 'Kết thúc ca: tự đăng xuất, về thẻ nhập token riêng (không còn menu cổng)', ''); await shot(P, '09a-mentor-ket-thuc-ca-dang-xuat'); }
+  { const a = await M(P), x = await P.evaluate(() => ({ bye: (document.querySelector('.mqc-bye') || {}).innerText || '', go: !!document.querySelector('[data-a="mqgo"]'), menu: !!document.querySelector('.qtr-side'), login: !!document.querySelector('#mp-code'), key: !!localStorage.getItem('itts-mp-key') }));
+    check(!a.live && x.go && x.menu && x.key && !x.login, 'Kết thúc ca: vẫn đăng nhập, về màn Sẵn sàng vào trực', JSON.stringify(x)); check(/Đã kết thúc ca lúc/.test(x.bye) && /đã gặp \d+ lượt/.test(x.bye), 'Kết thúc ca: có dòng tổng kết giờ, số lượt đã gặp', x.bye); await shot(P, '09a-mentor-ket-thuc-ca-san-sang'); }
   await P.reload(); await sleep(6000);
   { const a = await M(P); check(!a.live, 'Kết thúc ca rồi F5: KHÔNG tự vào trực lại', a.live ? a.bar : ''); await shot(P, '09-mentor-ket-thuc-ca-f5'); }
 

@@ -11,8 +11,9 @@ export const MQ_DK = 'itts-mqd:',
   mqDkOk: Record<string, boolean> = {};
 /* Mốc của nháp: nội dung ghi chú, lời dặn, mức hiểu đang có trên máy chủ (không dùng giờ lưu, vì mỗi lần tự lưu giờ đổi) */
 export const mqNb = (x: any) => String(x.note || '').trim() + '\u0001' + String(x.tip || '').trim() + '\u0001' + (+x.rate || 0);
-/* Đăng xuất / mã bị thu hồi: xóa mọi nháp trên máy, Mentor sau dùng chung máy không thấy nháp của người trước */
+/* Đăng xuất / mã bị thu hồi: xóa mọi nháp trên máy, Mentor sau dùng chung máy không thấy nháp, tổng kết ca của người trước */
 export const mqDkClear = () => {
+  S.mqBye = null;
   try {
     Object.keys(localStorage).forEach((k) => {
       if (k.startsWith(MQ_DK)) localStorage.removeItem(k);
