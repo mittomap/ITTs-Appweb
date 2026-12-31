@@ -1,4 +1,4 @@
-/* admin › Tài trợ thành viên › Mã giới thiệu: mã dùng chung nhập lúc tạo tài khoản (vd ITTs cho nhân viên dùng thử). Vẽ ở next/man/quan-tri/ma-gioi-thieu.tsx.
+/* admin › Quản lý tài trợ › Mã giới thiệu: mã dùng chung nhập lúc tạo tài khoản (vd ITTs cho nhân viên dùng thử). Vẽ ở next/man/quan-tri/ma-gioi-thieu.tsx.
    Máy chủ giữ mã, đếm lượt, tự cấp gói: scripts/apps-script/ma.gs, next/lib/may-chu/ma-gioi-thieu.ts. Bấm lưu là có hiệu lực ngay, không qua Xuất bản.
    Xem và thu hồi từng người ở trang Học viên (src/admin/hoc-vien.js). */
 (function (A) {

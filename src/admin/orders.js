@@ -1,6 +1,6 @@
 /* Luồng bán: admin › Việc cần xử lý › Đơn chuyển khoản (docs/luong/ban-khoa.md). Đơn học viên chuyển khoản qua QR nằm ở máy chủ (scripts/apps-script/order.gs).
    Nhân viên đối chiếu sao kê ngân hàng (số tiền + nội dung chuyển khoản), bấm "Đã nhận tiền": app của học viên tự mở khóa trong vòng vài giây khi đang mở,
-   hoặc lần mở app sau. Đăng nhập máy chủ bằng mật khẩu máy chủ (như Tài trợ thành viên). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
+   hoặc lần mở app sau. Đăng nhập máy chủ bằng mật khẩu máy chủ (như Quản lý tài trợ). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
   const { esc } = A, U = () => A.adm;

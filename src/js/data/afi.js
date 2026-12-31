@@ -1,5 +1,5 @@
 /* Luồng [afi] tài trợ thành viên (docs/luong/afi.md): chữ của trang nhập mã, trang nhận voucher, trang trưởng nhóm, ảnh voucher, lời nhắn viết sẵn.
-   Sửa ở trang quản trị › Bán hàng › Tài trợ thành viên › Chữ trên trang. Đơn vị, trưởng nhóm, đợt, mã nằm ở máy chủ, không nằm ở đây.
+   Sửa ở trang quản trị › Quản lý tài trợ › Chữ trên trang. Đơn vị, trưởng nhóm, đợt, mã nằm ở máy chủ, không nằm ở đây.
    Biến dùng được trong chữ: {clb} câu lạc bộ, {ct} chương trình, {khoa} tên khóa, {thang} số tháng, {giam} mức tài trợ (%), {han} ngày hết hạn mã, {kythi} kỳ thi, {ma} mã, {duoi} 3 số cuối điện thoại của tài khoản đã dùng mã, {co} kỳ thi voucher dùng được, {kt} kỳ thi đang xem, {tk} tài khoản đang đăng nhập, {them} phần kèm theo gói, {link} link nhận voucher, {n} số lượng, {ten} tên trưởng nhóm */
 (function (A) {
   A.AFI = {

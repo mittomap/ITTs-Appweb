@@ -12,13 +12,24 @@ export function tinhTrang(what: string, nay: string, luu: number): 'co' | 'het' 
   if (!what) return 'chua'; const D = what.match(/\d{2}\/\d{2}\/\d{4}/g) || [], m = /Mentor \d+ ngày/.test(what); if (!D.length && !m) return 'cu'; /* app bản cũ gửi tên khóa không kèm ngày: chưa rõ hạn */
   return (m && Date.now() - luu < 184 * 864e5) /* ngày Mentor dùng trong 6 tháng */ || D.some((d) => d.slice(6) + '-' + d.slice(3, 5) + '-' + d.slice(0, 2) >= nay) ? 'co' : 'het';
 }
+/* Nhân viên chưa học trên app thì không nằm trong danh sách học viên */
+const LA_HV = '(exists (select 1 from students s1 where s1.account_id = a.id) or not (exists (select 1 from employees e where e.account_id = a.id) or exists (select 1 from sponsor_members e where e.account_id = a.id)))';
 const boDau = (s: unknown) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase();
+
+/* Sale chỉ thấy học viên mình phụ trách; Leader tư vấn thấy cả nhóm và học viên chưa ai phụ trách. nvTv do nhan-vien.ts đặt: danh sách mã nhân viên, cách nhau dấu phẩy, đuôi ",-" là gồm cả chưa ai phụ trách */
+const NHOM = " and ($1 = '' or s.advisor_id::text = any(string_to_array($1, ',')) or ($1 like '%,-' and s.advisor_id is null))", thamSo = (p: P) => [p.nvTv || ''];
+export const thayHocVien = async (p: P, phone: string) => !p.nvTv || !!(await db.query(`select 1 from accounts a left join students s on s.account_id = a.id where a.login_phone = $2 and ${LA_HV}${NHOM}`, [p.nvTv === '*' ? '' : p.nvTv, phone])).rows[0];
+/* Hồ sơ đăng ký thi đi theo số điện thoại trong hồ sơ: Sale thấy của học viên mình phụ trách, Leader tư vấn thấy thêm hồ sơ mà số chưa có tài khoản */
+export async function locSo(p: P, so: string[]): Promise<(so: string) => boolean> {
+  if (!p.nvTv) return () => true;
+  const M = new Map((await db.query(`select a.login_phone, (true${NHOM}) duoc from accounts a left join students s on s.account_id = a.id where a.login_phone = any($2) and ${LA_HV}`, [p.nvTv, so])).rows.map((r) => [r.login_phone, r.duoc])); return (x) => M.get(x) ?? p.nvTv.endsWith(',-');
+}
 
 export async function danhSach(p: P): Promise<TraLoi> {
   const nay = ngayVN(), q = boDau(p.q).trim(), dt = q.replace(/\D/g, ''), laSo = dt.length >= 3 && dt.length === q.replace(/[\s.+-]/g, '').length, tu = Math.max(0, parseInt(p.tu, 10) || 0), dem: Record<string, number> = { tat: 0, co: 0, het: 0, chua: 0, cu: 0, khoa: 0 };
   const L = (await db.query(`select a.login_phone sdt, p.registered_name ten, a.created_at tao, a.updated_at luu, a.owned_courses_text what, a.locked_at is not null khoa,
-      (select count(*)::int from orders o where o.account_id = a.id and o.status in ('granted', 'revoked') and o.processed_at is null) cho
-    from accounts a join profiles p on p.id = a.id order by a.updated_at desc`)).rows
+      (select count(*)::int from orders o where o.account_id = a.id and o.status in ('granted', 'revoked') and o.processed_at is null) cho, coalesce(s.advisor_id::text, '') tv, coalesce(ep.registered_name, '') "tvTen"
+    from accounts a join profiles p on p.id = a.id left join students s on s.account_id = a.id left join employees e on e.id = s.advisor_id left join profiles ep on ep.id = e.account_id where ${LA_HV}${NHOM} order by a.updated_at desc`, thamSo(p))).rows
     .filter((r) => !q || (laSo ? r.sdt.includes(dt.replace(/^84(?=\d{9}$)/, '0')) : boDau(r.ten).includes(q)))
     .map((r) => ({ ...r, tao: ngayGio(r.tao), luu: ngayGio(r.luu), khoa: r.khoa ? 1 : 0, tt: tinhTrang(r.what, nay, ngayGio(r.luu)) }));
   for (const x of L) { dem.tat++; dem[x.tt]++; if (x.khoa) dem.khoa++; }
@@ -41,7 +52,8 @@ function phanHoc(data: string) {
   } catch { return null; }
 }
 
-export async function xemHocVien(phone: string): Promise<TraLoi> {
+export async function xemHocVien(phone: string, p: P = {}): Promise<TraLoi> {
+  if (!(await thayHocVien(p, phone))) return loi('quyen');
   const o = (await db.query('select a.*, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
   const don = (await db.query(`select o.*, ${MUA} from orders o where status not in ('granted', 'revoked') and (o.account_id = $1 or (o.account_id is null and o.buyer_phone = $2)) order by o.created_at desc limit 50`, [id, phone])).rows.map(so).map(choAdmin), L = await cap(db, id, phone, true);
   if (!o) return { ok: true, co: 0, sdt: phone, cap: L, don };

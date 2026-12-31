@@ -2,7 +2,7 @@
    Hai bảng quan hệ 1 - 1, chung khóa chính id (login_phone chỉ là số đăng nhập, không trùng): accounts (đăng nhập), profiles (thông tin cá nhân, ho-so.ts). Thiếu một bên thì database từ chối.
    Tiến độ học, khóa đã mua nằm ở learning_records, mỗi bài, mỗi đề một dòng (hoc.ts).
    Hai máy cùng học: revision (app gọi là rev) là số lần lưu, máy gửi rev cũ nhận lại bản mới để tự gộp rồi gửi lại. */
-import { quenTaiTro } from './tai-tro';
+import { noiTruongNhom, quenTaiTro } from './tai-tro';
 import { randomInt } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import { bam, bamMatKhau, chu, chuTho, dungMatKhau, laQuanTri, loi, ngayGio, SAI_KHOA, sha, type P, type TraLoi } from './chung';
@@ -10,6 +10,7 @@ import { ghiMon } from './don';
 import { bung, docHoc, ghiHoc, goiTra } from './hoc';
 import { COT_HO_SO, ghepHoSo, tachHoSo, type HoSo } from './ho-so';
 import { danhSach, tamKhoa, xemHocVien } from './hoc-vien';
+import { laNhanVien, thanhHocVien } from './nhan-vien';
 import { dsMa, ghiMa, nhanMa, traLuot, xemMa } from './ma-gioi-thieu';
 
 const TO_DA = 4_000_000; /* một tài khoản tối đa 4 triệu ký tự; app tự nén khi quá 260.000 */
@@ -72,8 +73,9 @@ export async function taiKhoan(p: P): Promise<TraLoi> {
   if (/^(reset|cap|ds|xem|khoa|mads|maghi)$/.test(act)) {
     if (!laQuanTri(p.key)) return SAI_KHOA;
     if (act === 'mads') return dsMa(); if (act === 'maghi') return ghiMa(p);
-    if (act === 'ds') return danhSach(p); if (act === 'xem') return phone ? xemHocVien(phone) : loi('bad'); if (act === 'khoa') return phone ? tamKhoa(phone, p) : loi('bad');
+    if (act === 'ds') return danhSach(p); if (act === 'xem') return phone ? xemHocVien(phone, p) : loi('bad'); if (act === 'khoa') return !phone ? loi('bad') : p.mo !== '1' && (await laNhanVien(phone)) ? loi('nv') : tamKhoa(phone, p); /* nhân viên thì khóa ở trang Nhân viên, có kiểm cấp trên */
     if (act === 'reset') {
+      if (await laNhanVien(phone)) return loi('nv'); /* mật khẩu của nhân viên cấp ở trang Nhân viên */
       const tam = String(randomInt(100000, 1000000)), h = await bamMatKhau(bam('tk|' + sha('itts-tk|' + phone + '|' + tam))); /* app băm giống js/dong-bo.js (mark) */
       const r = phone ? await db.query('update accounts a set temp_password_hash = $2 from profiles p where a.login_phone = $1 and p.id = a.id returning p.registered_name', [phone, h]) : null;
       if (!r?.rows[0]) return loi('none');
@@ -105,13 +107,14 @@ async function luuLen(p: P, phone: string): Promise<TraLoi> {
     if (o) {
       const m = await mo(c, o, p); if (m.e) return m.e;
       if (Number(p.rev) !== o.revision) return { ...(await ra(c, o, -1)), ok: false, error: 'old' };
-      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; Object.assign(o, m.moi, { registered_name: name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); const d = may(p.dev); if (o.device_codes.includes(d)) o.device_codes = [...o.device_codes.filter((x) => x !== d), d]; /* máy vừa lưu bài đứng cuối */ await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
+      const t = await tachHoSo(await bung(data)); rev = o.revision + 1; const nv = await laNhanVien(phone); Object.assign(o, m.moi, { registered_name: nv ? o.registered_name /* tên nhân viên sửa ở trang Nhân viên */ : name || (p.name ? '' : o.registered_name), owned_courses_text: owned, revision: rev, updated_at: new Date() }); const d = may(p.dev); if (o.device_codes.includes(d)) o.device_codes = [...o.device_codes.filter((x) => x !== d), d]; /* máy vừa lưu bài đứng cuối */ await ghi(c, o); await ghiHoc(c, o.id, t.data); await ghiHoSo(c, o.id, o.registered_name, t.hs);
     } else {
       /* Người lạ tạo tài khoản hàng loạt: cả hệ thống tối đa 600 tài khoản mới mỗi giờ */
       if ((await c.query("select count(*)::int n from accounts where created_at > now() - interval '1 hour'")).rows[0].n >= 600) return loi('busy');
       const t = await tachHoSo(await bung(data));
-      id = (await c.query('insert into accounts (login_phone, password_hash, device_codes, owned_courses_text, revision) values ($1,$2,$3,$4,1) returning id', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned])).rows[0].id; await ghiHoc(c, id, t.data); await ghiHoSo(c, id, name, t.hs);
+      id = (await c.query('insert into accounts (login_phone, password_hash, device_codes, owned_courses_text, revision) values ($1,$2,$3,$4,1) returning id', [phone, await bamMatKhau(bam('tk|' + dauBam(p.pk))), dev ? [dev] : [], owned])).rows[0].id; await noiTruongNhom(c); await ghiHoc(c, id, t.data); await ghiHoSo(c, id, name, t.hs);
     }
+    await thanhHocVien(c, id);
     if ((await c.query("update orders set account_id = $1 where status = 'granted' and account_id is null and processed_at is null and buyer_phone = $2", [id, phone])).rowCount) await danhDau(c, id);
     const nhan = String(p.nhan || '').split(',').filter((x) => /^[a-z0-9]{8,24}$/.test(x)); /* mã app đã nhận */
     if (nhan.length) await c.query('update orders set processed_at = now() where ' + CUA + ' and processed_at is null and code = any($3)', [id, phone, nhan]);

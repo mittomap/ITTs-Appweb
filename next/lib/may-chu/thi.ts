@@ -1,5 +1,6 @@
 /* Đăng ký thi (chuyển từ thi.gs), action mentor_thi_*. Số giấy tờ mã hóa trong cột riêng, học viên và danh sách quản trị chỉ thấy 4 số cuối;
    idno (xem số đầy đủ) ghi lại ai xem, lúc nào. Hồ sơ tự xóa sau 12 tháng kể từ lần cập nhật cuối. */
+import { locSo } from './hoc-vien';
 import { db, giaoDich, type Db } from '../db';
 import { chu, chuNhan, giaiMa, json, laNgay, laQuanTri, loi, maHoa, ngayVN, SAI_KHOA, toiLuot, type P, type TraLoi } from './chung';
 
@@ -20,6 +21,7 @@ async function ghi(c: Db, o: HS) {
     [o.id, owner, o.exam, o.status, ma, JSON.stringify(data), new Date(o.at), new Date(o.upd || o.at)]);
 }
 const ra = (o: HS, admin = false) => { const r = structuredClone(o), n = String(r.info.idNo || ''); if (admin && o.maLoi && !n) r.loiSo = 1; delete r.maLoi; delete r.owner; if (!admin) delete r.xem; r.info.idNo = n ? '••••' + n.slice(-4) : ''; return r; };
+const soHS = (o: HS) => String(o.info.phone || '').replace(/\D/g, '');
 const sua = (o: HS, note: string, now: number) => { o.hist = [...(o.hist || []), { s: o.status, at: now, note }].slice(-40); o.upd = now; };
 
 export async function thi(p: P): Promise<TraLoi> {
@@ -29,13 +31,13 @@ export async function thi(p: P): Promise<TraLoi> {
   if (admin && !laQuanTri(p.key)) return SAI_KHOA;
   const owner = admin ? '' : chuNhan(p.uid); if (!admin && !owner) return loi('uid');
   if (toiLuot('thi', 21600)) await db.query("delete from exam_registrations where updated_at < now() - interval '365 days' or (data ? 'an' and updated_at < now() - interval '6 hours')");
-  if (act === 'list') return { ok: true, list: (await db.query('select * from exam_registrations where not data ? \'an\' order by created_at')).rows.map((r) => ra(mo(r), true)) };
+  if (act === 'list') { const L = (await db.query('select * from exam_registrations where not data ? \'an\' order by created_at')).rows.map((r) => ra(mo(r), true)), thay = await locSo(p, L.map(soHS)); return { ok: true, list: L.filter((o) => thay(soHS(o))) }; }
   if (act === 'my') return { ok: true, list: (await db.query('select * from exam_registrations where learner_key = $1 and not data ? \'an\' order by created_at', [owner])).rows.map((r) => ra(mo(r))) };
   return giaoDich('thi:' + (admin ? id : owner), (c) => (admin ? quanTri(c, act, id, p) : hocVien(c, act, id, owner, p)));
 }
 
 async function quanTri(c: Db, act: string, id: string, p: P): Promise<TraLoi> {
-  const o = await tim(c, id), now = Date.now(); if (!o || o.an) return loi('id');
+  const o = await tim(c, id), now = Date.now(); if (!o || o.an) return loi('id'); if (!(await locSo(p, [soHS(o)]))(soHS(o))) return loi('quyen');
   if (act === 'rm') { await bo(c, id); return { ok: true }; }
   if (act === 'idno') { o.xem = [...(o.xem || []), { at: now, by: chu(p.by, 60) }].slice(-20); await ghi(c, o); return { ok: true, idNo: o.info.idNo || '', xem: o.xem }; } /* không đổi upd để không chặn người đang gõ */
   if (String(p.upd || '') !== String(o.upd)) return { ok: false, error: 'new', o: ra(o, true) }; /* học viên vừa sửa, hoặc nhân viên khác vừa lưu */

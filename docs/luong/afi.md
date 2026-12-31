@@ -4,14 +4,14 @@
 
 ## Đường đi
 
-1. Trung tâm: admin › Bán hàng › Tài trợ thành viên (`#/tai-tro`) tạo đơn vị, câu lạc bộ, trưởng nhóm, suất trong một ô nhập, chép lời nhắn gửi trưởng nhóm.
+1. Trung tâm: admin › Quản lý tài trợ (mục riêng ở menu trái; mở vào `#/tai-tro-nguoi`, link cũ `#/tai-tro` vẫn đúng) tạo đơn vị, câu lạc bộ, trưởng nhóm, suất trong một ô nhập, chép lời nhắn gửi trưởng nhóm.
 2. Trưởng nhóm: `<app>/thanh-vien-dac-biet/truong-nhom/`, nhập mã TN-..., lấy mã, gửi ảnh voucher có QR hoặc lời nhắn kèm link.
 3. Người nhận: mở link hoặc nhập mã ở `<app>/thanh-vien-dac-biet/`, thấy voucher, bấm Tạo tài khoản (hoặc Đăng nhập) là khóa mở. Mã giảm một phần thì sang thanh toán. Đang đăng nhập sẵn thì mở ngay.
 4. Trung tâm: thẻ Mã đã phát thấy ai dùng mã nào, gói gì, giá trị từng phần, mở thẳng tài khoản người đó.
 
 **Nút xem video** ở ô nhập mã và ô đăng nhập trưởng nhóm: `A.xemVideo('nhan-voucher-app', 'vdNhan')`, `A.xemVideo('lay-ma-app', 'vdCap')`. Phim quay từ app mỗi đêm ở repo web (`video/canh/nhom-lay-ma.json`, `thanh-vien-nhan.json`); đổi nút, đổi id ô nhập thì sửa kịch bản. Chưa có phim thì nút tự ẩn.
 
-**Link, QR đã phát** dạng `thetutors.edu.vn/thanh-vien-dac-biet/TV-...` hay `/truong-nhom` tự chuyển sang app, giữ mã (repo web `vercel.json`). **Voucher mới vẫn in địa chỉ thetutors.edu.vn** (ô `A.AFI.goc`, admin › Tài trợ thành viên › Chữ trên trang): anh nói địa chỉ app thật tính sau (22/12), nên không in tên miền tạm của app lên QR. App đổi tên miền thì chỉ đổi ô Địa chỉ app học ở Quản trị web, voucher đã phát vẫn chạy. Chép dữ liệu sang bản Vercel mà chưa đổi ô đó thì link vẫn vào bản GitHub. Người đã giữ chỗ ở web trước 31/12 vẫn dùng được vé (`?ve=`).
+**Link, QR đã phát** dạng `thetutors.edu.vn/thanh-vien-dac-biet/TV-...` hay `/truong-nhom` tự chuyển sang app, giữ mã (repo web `vercel.json`). **Voucher mới vẫn in địa chỉ thetutors.edu.vn** (ô `A.AFI.goc`, admin › Quản lý tài trợ › Chữ trên trang): anh nói địa chỉ app thật tính sau (22/12), nên không in tên miền tạm của app lên QR. App đổi tên miền thì chỉ đổi ô Địa chỉ app học ở Quản trị web, voucher đã phát vẫn chạy. Chép dữ liệu sang bản Vercel mà chưa đổi ô đó thì link vẫn vào bản GitHub. Người đã giữ chỗ ở web trước 31/12 vẫn dùng được vé (`?ve=`).
 
 **Hộp Tạo tài khoản không có ô nhập mã voucher** (anh bỏ 27/12/2026). Mã vào từ: link, QR, trang nhập mã, ô mã trang thanh toán (`A.afi.isCode`), Hồ sơ › Lịch sử mua › Nhập mã kích hoạt. Dòng "Có mã giới thiệu?" ở hộp này (31/12/2026, anh đồng ý, `AFI.oMa` bật tắt) là mã dùng chung như ITTs, máy chủ `ma.gs`, không phải voucher; mở từ trang voucher thì ẩn. Quản lý ở thẻ Mã giới thiệu cùng mục admin.
 
@@ -88,13 +88,13 @@ Trang trưởng nhóm: mỗi dòng có nút Chi tiết: khóa, ngày kích hoạ
 ## ITTs: trung tâm tặng học viên của mình
 Anh giao 23/12/2026. `ITTS`, `seedItts` trong `afi-luat.gs`: đơn vị IELTS The Tutors (dấu `tt: 1`), Phòng Tư vấn, Trưởng Phòng Tư vấn, đợt "Tặng học viên" 100%, mở cả VSTEP và APTIS, 6 tháng, 100 suất. Tạo một lần (cài đặt `seed_itts`), không có dữ liệu đặt ra. **Đơn vị dùng thật, giữ lại khi mở bán**, sửa và xóa như mọi đơn vị khác.
 - Đơn vị có dấu `tt`: voucher, lời nhắn chỉ ghi tên trung tâm, không ghi tên phòng; trang quản trị gọi "phòng" thay cho "câu lạc bộ".
-- Đang xem thử nên mã TN cũng nằm ở nút Bấm để điền. Ở trang nhập mã, nút chỉ dùng mã do chính nó lấy (ghi chú "Xem thử"), không đụng mã Trưởng Phòng lấy sẵn; lọc ghi chú này để thu hồi trước khi mở bán. Chỉ được giao suất của đợt riêng ITTs khi mã còn công khai. Tạo mã mới trong trang quản trị (Gửi mã đăng nhập › Tạo mã mới) thì mã công khai hết dùng, nút tự mất (`itts_mo` = 0), không cần sửa code. Mã này nằm trong repo công khai: mở bán xong thì đổi luôn `ITTS.tok` thành chuỗi trống trong code, để lỡ dựng lại database trống cũng không sống lại.
+- Đang xem thử nên mã TN cũng nằm ở nút Bấm để điền. Ở trang nhập mã, nút chỉ dùng mã do chính nó lấy (ghi chú "Xem thử"), không đụng mã Trưởng Phòng lấy sẵn; lọc ghi chú này để thu hồi trước khi mở bán. Chỉ được giao suất của đợt riêng ITTs khi mã còn công khai. Tạo mã mới trong trang quản trị (Cấp mã trưởng nhóm › Tạo mã mới) thì mã công khai hết dùng, nút tự mất (`itts_mo` = 0), không cần sửa code. Mã này nằm trong repo công khai: mở bán xong thì đổi luôn `ITTS.tok` thành chuỗi trống trong code, để lỡ dựng lại database trống cũng không sống lại.
 - Chữ chung của trang (đăng nhập, nhập mã, hết suất, ảnh chia sẻ link) không gọi tên "câu lạc bộ", vì người gửi có thể là trung tâm.
 
 ## Hai trường demo
 Dữ liệu (23/12/2026): `G` là phần gốc, `G2` là phần thêm để trang trưởng nhóm có đủ tình huống: kích hoạt VSTEP, APTIS, chưa gửi, đang tạo tài khoản, chưa chọn khóa, sắp hết hạn mã, hết hạn mã, thu hồi, hết hạn học. Tên, số đều đặt ra, không có tài khoản trên app. Máy chủ đã có demo cũ thì `seedThem` thêm `G2` một lần (cài đặt `demo_ban`, đang là 3: đợt Văn Hiến kèm 3 ngày Mentor, `seedAdd`; lần sau thêm nữa thì tăng số này), chỉ thêm, không đổi trạng thái mã đang có. Mã demo chưa ai đụng (`mau` còn khớp `dauMau`) mỗi ngày tự dời mốc thời gian theo ngày thật (`doiMau`, cài đặt `demo_ngay`), nên mở lúc nào cũng đủ tình huống. Nhãn trạng thái dùng chung trang trưởng nhóm và trang quản trị: `F.tt` trong `afi-chung.js`. Trang trưởng nhóm ghi khóa và ngày học hết (`F.hocDen`: ngày mở khóa cộng số tháng bằng `A.moAdd`, đúng cách app tính hạn), thanh suất tách đã / chưa kích hoạt.
 
-Văn Hiến, Văn Lang (`DEMO` trong `afi-luat.gs`): tên, số đặt ra, mỗi trường ba câu lạc bộ. Mã trưởng nhóm in ngay trên trang để bấm là điền, nên **ai mở trang cũng lấy được mã thật của hai trường này**. Trước khi bán thật: admin › Tài trợ thành viên › Cài đặt, xóa từng trường demo; thẻ Chữ trên trang, tắt nút điền mã nhanh rồi Xuất bản. Xóa demo chỉ xóa bản ghi có dấu `demo`; câu lạc bộ, người, mã thật tạo thêm trong trường đó vẫn còn. Tên trường chỉ hiện ở trang trưởng nhóm, voucher, trang quản trị; trang chặn Google (noindex, không vào sitemap).
+Văn Hiến, Văn Lang (`DEMO` trong `afi-luat.gs`): tên, số đặt ra, mỗi trường ba câu lạc bộ. Mã trưởng nhóm in ngay trên trang để bấm là điền, nên **ai mở trang cũng lấy được mã thật của hai trường này**. Trước khi bán thật: admin › Quản lý tài trợ › Cài đặt, xóa từng trường demo; thẻ Chữ trên trang, tắt nút điền mã nhanh rồi Xuất bản. Xóa demo chỉ xóa bản ghi có dấu `demo`; câu lạc bộ, người, mã thật tạo thêm trong trường đó vẫn còn. Tên trường chỉ hiện ở trang trưởng nhóm, voucher, trang quản trị; trang chặn Google (noindex, không vào sitemap).
 
 
 ## Luật phía app
@@ -153,3 +153,7 @@ Trạng thái ở app: `store.afi[<mã>]` = `{ cids, pct, months, club, prog, un
 - `node scripts/tai-tro-test.js` (~10 giây): luật, Sheet, nhận dữ liệu từ web. `cd next && npm run kiem-tai-tro`: cùng ca trên PostgreSQL. `cd next && node scripts/kiem-nhap.mjs`: chuyển Sheet sang PostgreSQL.
 - `node scripts/afi-test.js` (~2 phút, `SHOT=<thư mục>` để chụp): khách, trưởng nhóm, đăng nhập, giảm một phần, add-on, thu hồi, trang quản trị. Máy chủ giả chạy mã `.gs` thật, tạo mã theo ý bằng `scripts/tai-tro-gia.js`.
 - Bản đang chạy: `node scripts/tester-that.js`, bước "voucher hai phía" (chỉ đọc).
+
+## Leader soạn, chờ duyệt (31/12/2026)
+
+Nhân viên có chức danh Leader tài trợ hoặc Leader tư vấn đổi đợt, số suất, kỳ thi, gói thì `soanLam`, `soanXin` ở `afi-luat.gs` ghi một bản chờ duyệt, câu trả lời kèm `cho` (câu mô tả); chính sách cũ chạy tới khi Giám đốc hoặc Admin duyệt (`duyetXin`). Leader tài trợ tạo trường, câu lạc bộ, trưởng nhóm thì có ngay. Leader tư vấn không thấy người nhận mã, số và mã vào của trưởng nhóm; bảng quà kèm vẫn có giá trị quà vì đó là phần của chính sách. Bản PostgreSQL nối trưởng nhóm với tài khoản ở `sponsor_members`, nhóm của họ ở `sponsor_groups` (`noiTruongNhom`, `noiNhom` ở `tai-tro.ts`), học viên kích hoạt mã thì `students.source` là `tai-tro`. Quyền từng chức danh: `quan-tri.md` mục Nhân viên.
