@@ -24,7 +24,7 @@ for t in $H; do
   n=$(echo "$t" | tr / -)
   echo "Lần 1 hỏng: $t"; grep -E 'FAIL|LỖI|✗|Error' "/tmp/kiem/$n.log" | head -5 | cut -c1-300 # không có dòng nào: bài bị cắt vì quá hạn
   if $HAN node "scripts/$t" > "/tmp/kiem/$n.lai.log" 2>&1; then echo "đạt lần 2  $t"; qua="$qua $t"
-  else echo "FAIL $t (hỏng cả hai lần)"; grep -E 'FAIL|LỖI|✗' "/tmp/kiem/$n.lai.log" | head -20; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
+  else echo "FAIL $t (hỏng cả hai lần)"; grep -A3 -E 'FAIL|LỖI|✗' "/tmp/kiem/$n.lai.log" | head -40; tail -15 "/tmp/kiem/$n.lai.log"; kq=1; fi
 done
 [ -n "$qua" ] && echo "::warning::Lần 1 hỏng, chạy lại thì đạt:$qua"
 exit $kq
