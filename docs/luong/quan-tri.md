@@ -19,7 +19,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 | `src/admin/studio.js`, `studio.css` | Trình soạn `#/soan/...` |
 | `src/admin/qt-them.js` | Form soạn 8 dạng câu thêm (`A.qxStudio`), nối vào `studio.js` qua biến `QXS`, nạp trước `studio.js` |
 | `src/admin/import-parse.js` | Tách Word, Excel, văn bản khi dán nhanh |
-| `src/admin/admin.css` | Kiểu trang quản trị; **web chép file này** |
+| `src/admin/admin.css` | Kiểu trang quản trị; **web chép file này**. Giãn cách menu đọc `--nav-*` của `app.css`, web không nạp file đó nên dùng số dự phòng ghi sau dấu phẩy (docs/10 mục 88) |
 | `src/admin/guard.js`, `flag.js`, `flag-standalone.js` | Chống trang trắng; cờ chế độ (bản thường, bản artifact) |
 | `content.js` | Áp nội dung admin (bản xuất bản + nháp); danh sách khóa dữ liệu admin sửa được (`KEYS`) |
 | `adminmode.js`, `liveedit.js`, `pv.js` | Nút Quản trị trên app, dải "Đang xem bản nháp", Sửa trực tiếp chữ/ảnh (`A.UI_EDITS`), liên kết hai chiều app ↔ trình soạn |

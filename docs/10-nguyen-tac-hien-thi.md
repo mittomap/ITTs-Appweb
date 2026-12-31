@@ -974,7 +974,6 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
 
-
 ## 87. Thanh đầu trang không ngợp: ít mục, có khoảng thở, trang tách khỏi phần trong trang (31/12/2026, anh: "navbar của web ngợp quá", "tạo nguyên tắc và bộ kiểm")
 
 - **Các nút trên một thanh dùng chung một bộ số** (31/12/2026, Team academic: "tinh chỉnh kích thước header lại đều hơn"): cùng chiều cao, bo góc 10px, hình 18px, cỡ chữ, khoảng cách; nút chính (Đăng nhập) nổi bằng nền đỏ, không bằng kích thước hay kiểu bo riêng. Màn rộng: hình và chữ một hàng, cao 40px, chữ 14px, cách 8px. Màn hẹp: chữ 11px dưới hình, cao 44px; chật thì bớt lề và khoảng cách trước, không trộn hai kiểu trong một hàng. Chỉ bớt nút khi màn quá hẹp và nút đó đã có lối khác (Hồ sơ ở bảng Thêm, fanpage ở chân trang, Liên hệ ở hộp Hướng dẫn trong bài). Riêng số chuỗi ngày giữ chữ 14px ở mọi cỡ màn. Sửa ở khối `--nh` của `app.css`, không viết kích thước riêng cho từng nút. Kiểm: `node scripts/nut-dau-trang-test.js`.
@@ -985,3 +984,24 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Mục anh đã chốt (Học cùng Mentor, Giáo viên 1-1, nút Zalo xanh có logo) không tự bỏ, tự giấu: dựng thử rồi hỏi.
 - Thanh khách của app chưa đạt: 5 mục cộng 5 nút, đang chờ anh quyết. Bài kiểm giữ mức hiện tại ở `CHO`, chỉ được tốt hơn; sửa xong thì xóa `CHO`.
 - Kiểm: `scripts/thanh-dau-test.js` (app), `scripts/kiem-tra-thanh-dau.js` (web), chung thước `scripts/thanh-dau-do.js`.
+
+## 88. Menu dọc: một thang giãn cách, không ép riêng một nhánh (31/12/2026, Team academic gửi ảnh menu trái: "chưa có bộ quy tắc giãn cách, nhìn chật chội quá")
+
+- **Lỗi cũ:** mở Module khác thì riêng năm mục con bị ép còn 26px, cách nhau 1px, các mục bên dưới còn 30px, trong khi VSTEP, APTIS ngay trên cao 30px, cách 2px. Mỗi lần thiếu chỗ lại ép thêm một chỗ nên cùng một menu có bốn nhịp.
+- **Thang chung** là năm biến ở đầu `src/css/app.css`; menu trái app, trang quản trị, Cổng Mentor cùng đọc:
+
+| Biến | Là gì | Màn rất cao (trên 1000) | 960 đến 1000 | 840 đến 960 | 785 đến 840 (laptop) | Dưới 785 (laptop thấp) |
+|---|---|---|---|---|---|---|
+| `--nav-cha` | Cao mục cha | 48 | 44 | 40 | 36 | 36 |
+| `--nav-con` | Cao mục con | 40 | 36 | 34 | 32 | 32 |
+| `--nav-gc` | Giữa hai mục con, cha tới con đầu | 2 | 2 | 2 | 2 | 2 |
+| `--nav-g` | Giữa hai mục cha | 4 | 4 | 4 | 4 | 3 |
+| `--nav-gn` | Mục con cuối tới mục cha kế | 10 | 10 | 8 | 8 | 6 |
+
+  Chiều cao tính theo px của trang sau khi phóng (`data-cao`, `A.applyUiZoom`), nên đúng cả khi người học kéo Cỡ chữ.
+- **Thiếu chỗ thì đổi cả thang một nấc, không ép riêng mục nào.** Mục con không dưới 32px, mục cha không dưới 36px. Vẫn thiếu thì theo thứ tự: ẩn thẻ Tiếp tục học, chỉ mở một nhánh và thu nhỏ logo (dưới 785; bấm mở, gập lúc này không đè lựa chọn ở màn thường), cuối cùng mới cuộn riêng menu, có dải mờ ở mép dưới thấp hơn một mục và mục đang mở luôn nằm trong khung.
+- **Khoảng cách nói lên quan hệ:** trong nhánh hẹp hơn giữa hai mục cha, sau nhánh rộng gấp đôi giữa hai mục cha.
+- **Trục:** biểu tượng mục con thẳng mép chữ mục cha; đường nối nằm dưới biểu tượng mục cha. Nền mục đang mở cách chữ ít nhất 6px mỗi bên.
+- Menu chỉ còn biểu tượng (dưới 1024px): ô bấm luôn 48px, không theo nấc.
+- Thêm menu dọc mới thì đọc năm biến này, không ghi số riêng. Quản trị web chép `admin.css` nên theo cùng thang laptop vừa (40, 34).
+- Kiểm: `scripts/gian-cach-menu-test.js`.
