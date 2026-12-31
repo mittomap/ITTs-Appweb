@@ -316,7 +316,7 @@ function MoDauKhach() {
   );
 }
 
-/* Mở app ra là thấy gì: 3 ô clip (bấm là sang Học thử) + dải tối "Xem app của một bạn đang học" */
+/* Dải "Xem app của một bạn đang học": chỉ đặt ở trang Học thử (31/12/2026: lời mời học thử chỉ ở menu, không chen vào luồng tư vấn) */
 export function XemAppMau({ id, muiTen }: { id?: string; muiTen?: boolean }) {
   return (
     <div className={'gx-demo flex items-center gap-4.5 bg-[color-mix(in_srgb,var(--ac)_9%,var(--card))] text-ink rounded-22 px-6 py-4.5 mt-4.5 max-759:flex-col max-759:items-start max-759:p-4.5 [&_span]:text-ink2 [&_span]:text-[14.5px] [&_svg]:flex-none' + (id ? ' gx-thu' : '')}>
@@ -338,13 +338,14 @@ export function XemAppMau({ id, muiTen }: { id?: string; muiTen?: boolean }) {
     </div>
   );
 }
+/* Mở app ra là thấy gì: 3 ô clip. Ô Sổ câu sai chỉ để xem, không dẫn đi đâu (khách chưa có câu sai nào) */
 function TrongApp({ coToeic }: { coToeic: boolean }) {
-  const DS: { c: Canh; k: string; ten: string; phu: string; href: string; ky?: string }[] = [
+  const DS: { c: Canh; k: string; ten: string; phu: string; href?: string; ky?: string }[] = [
     coToeic
-      ? { c: 'video-hoi', k: 'gxShow1', ten: 'Video tương tác', phu: 'Video dừng lại hỏi, bạn trả lời rồi học tiếp.', href: '#/hoc-thu', ky: 'TOEIC' }
+      ? { c: 'video-hoi', k: 'gxShow1', ten: 'Video tương tác', phu: 'Video dừng lại hỏi, bạn trả lời rồi học tiếp.', href: '#/tu-van', ky: 'TOEIC' }
       : { c: 'lo-trinh', k: 'gxShow1b', ten: 'Lộ trình tới ngày thi', phu: 'Mở app là biết hôm nay học gì.', href: '#/tu-van' },
     { c: 'thi-thu-diem', k: 'gxShow2', ten: 'Thi thử có điểm ngay', phu: 'Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.', href: A.guestExam() === '?' ? '#/thi-thu' : A.url.khoThi(A.guestExam()) },
-    { c: 'so-cau-sai', k: 'gxShow3', ten: 'Sổ câu sai', phu: 'Câu nào sai, app gom lại cho bạn ôn.', href: '#/hoc-thu' },
+    { c: 'so-cau-sai', k: 'gxShow3', ten: 'Sổ câu sai', phu: 'Câu nào sai, app gom lại cho bạn ôn.' },
   ];
   return (
     <section className="gx-show gx-bleed" aria-labelledby="gx-show-h">
@@ -353,9 +354,11 @@ function TrongApp({ coToeic }: { coToeic: boolean }) {
           {U('gxShowH', 'Mở app ra là thấy gì')}
         </h2>
         <div className="grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]">
-          {DS.map((x) => (
-            /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
-            <a key={x.k} className="gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4" href={x.href} data-gtex0={x.ky} onClick={x.ky ? () => A.setGuestExam(x.ky!) : undefined}>
+          {DS.map((x) => {
+            const The = x.href ? 'a' : 'div';
+            /* ô Video tương tác: sang Tư vấn lộ trình đúng kỳ thi TOEIC */
+            return (
+            <The key={x.k} className="gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4" href={x.href} data-gtex0={x.ky} onClick={x.ky ? () => A.setGuestExam(x.ky!) : undefined}>
               <div className="gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0">
                 <DienThoai c={x.c} nho />
               </div>
@@ -363,10 +366,10 @@ function TrongApp({ coToeic }: { coToeic: boolean }) {
                 <b>{U(x.k + 'T', x.ten)}</b>
                 <span>{U(x.k + 'S', x.phu)}</span>
               </div>
-            </a>
-          ))}
+            </The>
+          );
+          })}
         </div>
-        <XemAppMau />
       </div>
     </section>
   );

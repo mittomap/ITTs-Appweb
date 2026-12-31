@@ -358,6 +358,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 
 ### 16. Đăng ký thi
 - **Mô tả (đổi 24/12/2026):** học viên gửi thông tin cá nhân kỳ thi cần, kèm tuần, tháng muốn thi VSTEP, APTIS. Trung tâm tìm lịch, liên hệ, ghi nơi thi và ngày thi; học viên bấm Đồng ý lịch này thì trung tâm mới đăng ký. App không còn bày lịch thi, chọn trường, tải ảnh giấy tờ.
+- **Vào thẳng biểu mẫu (31/12/2026):** chưa gửi lần nào thì mở mục Đăng ký thi là thấy biểu mẫu 3 bước, không qua trang giới thiệu. Đã gửi thì vẫn là danh sách. Dòng về dữ liệu riêng (`erPriv`) nằm ở bước 2; bỏ chữ `erS1`, `erS2`, `erS3`.
 - **Luồng, file, luật bảo mật:** [docs/luong/dang-ky-thi.md](luong/dang-ky-thi.md).
 - **Dữ liệu:** máy chủ (`thi.gs`), máy học viên giữ bản sao có số giấy tờ đã che (`itts-exam-regs`), nháp `itts-exam-reg-draft[-<mã>]`.
 - **Giới hạn:** chưa tự báo cho nhân viên khi có đơn mới (chỉ có số đỏ trong admin); ảnh giấy tờ xin qua Zalo.
@@ -1175,7 +1176,7 @@ Anh: "vẫn phải hiện đủ khoá, mà đổi trạng thái thành đã sở
     - *Đã tư vấn:* Lộ trình của bạn kèm các lựa chọn bấm sửa được (`.gx-mine`), thanh trượt đặt ở số tháng gợi ý, câu lý do `A.moFit`, nút Mua là nút chính. Kết quả là lớp Cấp tốc (không có số tháng) thì nút chính là Xem lại lộ trình.
     - Dưới thẻ: Hỏi tư vấn viên qua Zalo, các chặng (số bài, số tuần theo `A.goalLegWeeks`, Học thử Bài 1, Xem chi tiết chặng).
     - Chưa tư vấn thì mọi thanh trượt bắt đầu từ 1 tháng (`GOAL.mStart`, thay ô cũ `mBest` để sẵn 3). Thanh toán và Mua thêm khi chưa có lộ trình: câu dưới thanh trượt có link sang tư vấn (`A.moTierH`). Giỏ hàng trống của khách: Tư vấn lộ trình, Xem học phí.
-  - **Vừa đăng nhập, chưa mua gì**: thẻ "Lộ trình … của bạn" ở đầu Trang chủ (`next/man/trang-chu/TrangChu.tsx`): các chặng, số tuần, Học thử Bài 1 (nếu chưa học), Xem lại lộ trình.
+  - **Vừa đăng nhập, chưa mua gì**: thẻ "Lộ trình … của bạn" ở đầu Trang chủ (`next/man/trang-chu/TrangChu.tsx`): các chặng, số tuần, Học thử Bài 1 (nếu chưa học), Xem lại lộ trình. Chưa chọn mục tiêu thì chỉ có một nút Chọn lộ trình (31/12/2026).
   - **Nút tư vấn mở Zalo kèm tóm tắt** (`A.zaloAsk` → `A.zaloGo` của trang bán): tin kể điều khách đã tự bấm, phần app tính ra ghi "App gợi ý". Cách viết: mục "Tin nhắn gửi tư vấn viên" cuối file.
   - Mọi chữ: admin › Chữ trên app (`gf*`, `gx*`, `gt*`, `gNav*`, `zs*`); ảnh app thật: khóa `gxImg_<tên>` (đường dẫn ảnh; mặc định `assets/gioi-thieu/*.webp` là ảnh điện thoại 640×900 chụp bằng `scripts/anh-khach.js`, mỗi kỳ thi một bộ, hiện trong khung điện thoại (docs/10 mục 55), không dùng ảnh máy tính thu nhỏ). Màn đầu có lời chào `gxHello` trên câu 1; các dải nổi bật dùng nền xám nhạt `--gxP`, không nền tối. Bài kiểm tự động trong `smoke-test.js` (khách): khung riêng 3 mục, mở lại tiếp đúng câu, bài kiểm tra tại chỗ, số tuần kết quả = tổng chặng = công thức, tóm tắt Zalo, nút + tháng, Trải nghiệm, Học phí, không lộ `{biến}`.
   - **Quay lại (anh báo 22/12/2026):** mỗi câu là một mục lịch sử (`history.pushState({gx})`, `popstate` trong `mount`), nên nút Back trình duyệt, vuốt back trên điện thoại lùi đúng một câu, không thoát trang; vạch tiến độ đã qua và thẻ đã chọn (có bút chì) bấm về đúng câu; câu cũ vẫn đánh dấu đáp án, chọn lại thì sang câu kế (không nhảy qua các câu đã trả lời). Khung xem trước bên phải chỉ hiện các chặng tới đầu ra (đầu ra B1 không hiện B1 → B2). Thanh trên khách (máy tính, máy tính bảng): 3 mục chính giữa cả thanh, logo và nhóm nút thẳng mép nội dung 1200px. Trải nghiệm: ô Đề Tổng hợp (đề `mixed` khách làm được, `A.tryCount(kỳ thi)` cho số đề luyện, thi thử theo từng kỳ thi; TOEIC chưa có đề thi thử thì ẩn ô Thi thử).
@@ -1341,7 +1342,7 @@ Anh: "xem lại hệ thống link nhé, có dấu # hơi kỳ". App, trang quả
 
 Quy tắc: docs/10 mục 50. Cách soi: docs/14 mục 4. Bài kiểm: `bo-cuc-test.js`.
 
-- **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor, Đăng ký thi...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
+- **Khối mở đầu `A.hz`** ở Trang chủ (chỉ khi chưa có chặng), trang khóa, Lộ trình, Tiến độ, Hỏi Mentor...: nói việc tiếp theo của chính học viên, một nút chính. Con đường các chặng `DuongTo`, các bước trong bài học `DuongNho`.
 - **Luyện tập, Thi thử:** hàng chọn kỳ thi (Luyện tập: tab kho đề, mục 3) lên trên cùng, đổi kỳ thi thì thanh lọc không xê dịch. **Luyện nhanh** vào thẳng câu 1, bỏ màn giới thiệu.
 - **Lộ trình:** việc hôm nay, thẻ 7 ngày học tới, rồi **Toàn bộ lộ trình** (30/12/2026, thay lưới thẻ ngày): một con đường, mỗi ngày học đúng một nút, nút to ở mỗi 5 ngày kèm ngày tháng, hôm nay có vòng quanh, cuối đường là ngày thi. Chia khúc và đổi màu theo chặng thật, rồi Luyện đề (APTIS chưa có đề trong lịch thì ghi Ôn tập), Thi thử. Rê chuột (điện thoại: chạm) hiện thứ tự ngày, thứ, việc, tổng thời gian. Số thứ tự nối tiếp các ngày đã học (`store.activity`), hàng Đã học chỉ hiện các ngày gần nhất vừa một hàng. Cờ "Xong chặng" chỉ cắm khi mọi bài của chặng xếp kịp và đã mở. Điện thoại mở sẵn khúc đầu, các khúc sau bấm tên để mở. Chữ sửa ở admin (khóa `nd...`). Mã: `next/man/lo-trinh/DuongNgay.tsx`, phần tính `khuc()` ở `plan.js`, kiểm `scripts/duong-ngay-test.js`.
 - **Tư vấn đạt mục tiêu (`goal.js`):** chưa chọn mức cần đạt và trình độ thì không có cột kết quả, không hiện con số tính sẵn. Số tháng và phần thêm chuyển sang cột câu hỏi (câu 8, 9), cột kết quả chỉ để xem và mua. `A.goalNeed` không tính trình độ app tạm điền là của học viên. Chữ sửa ở admin › Tư vấn đạt mục tiêu (`waitNow`, `waitGoal`, `waitBoth`, `planTitle`, `addTitle`).
@@ -1445,7 +1446,7 @@ File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài ki�
 ## Số giờ một nguồn, đơn hàng, Khóa học của người đã tư vấn: vòng 3 (23/12/2026)
 - **Số giờ một nguồn** (thay các ghi chú cũ về `lessonMins`): tư vấn tính mỗi bài `GOAL.hoursPerSession` giờ và là chuẩn. `views/pages.js` có `A.HBM` (phút một bài), `A.partMins(s)` (phút từng phần), `A.sesOwnMins(s)`, `A.sesMins(c)`: phút soạn của các phần nhân một hệ số theo chặng để cả chặng cộng lại đúng bằng số bài × số giờ một bài. Lộ trình, trang chặng, thẻ khóa, Nhịp học đều đọc từ đây. `A.lessonMins` chỉ còn nghĩa "phần bài trên app". Lộ trình mặc định học 6 ngày một tuần (`GOAL.daysPerWeek`), 1 giờ 30 phút mỗi ngày như tư vấn; ai đã đặt lịch thì giữ lịch cũ. Kiểm: `scripts/so-gio-test.js`.
 - **Đơn chuyển khoản:** một kiểu thẻ `A.ordCard` (chờ xác nhận, còn thiếu tiền, đã hủy) và một câu về lúc xác nhận `A.ordWhen` (có `CONTACT.hours` thì ghi giờ). `order.gs` trả thêm `got` cho học viên; app cũ bỏ qua. Thẻ đã hủy nằm lại tới khi bấm Đóng. Giỏ hàng không mời thanh toán lại đơn đã báo chuyển.
-- **Đã tư vấn mà chưa mua:** Khóa học mở bằng bài học thử, nút `A.buyMoBtn` "Mua N tháng · giá", bộ câu hỏi nằm sau nút Đổi mục tiêu. Trang chặng: nút chính là Học thử hoặc Học tiếp.
+- **Đã tư vấn mà chưa mua:** Khóa học mở bằng bài học thử, nút `A.buyMoBtn` "Mua N tháng · giá", bộ câu hỏi nằm sau nút Đổi mục tiêu. Trang chặng: nút chính là Học tiếp; chưa có quyền học thì không có nút học thử (31/12/2026).
 - **Gia hạn:** không biết cần bao nhiêu, hoặc hạn đang có đã đủ, thì đặt sẵn 1 tháng. Module: "Mua một lần, mở được khi bạn có khóa học còn hạn".
 - **Tiến độ:** dưới 5 hoạt động thì chưa ghi % kỹ năng; đề luyện không quy ra bậc cả bài thi; APTIS có hàng Core. Số ngày nghỉ ở Trang chủ và Lộ trình cùng đọc `A.awayDays`.
 - **Hỏi Mentor:** câu trả lời mới hoặc trả lời trễ (`A.mq.askLate`) báo ở đầu Trang chủ; câu vừa gửi nằm trên cùng. Kiểm tra trình độ xem được câu sai (`A.gtWrong`).
@@ -1577,7 +1578,7 @@ Tên theo biên bản họp 21/12/2026, anh duyệt áp dụng 23/12. Thay bộ 
 - **Tour Trang chủ:** không tự phủ màn hình, chỉ mời một lần (`tourMoi`, `tourMoiB`).
 - **Bài viết tự làm gửi thầy:** nộp kèm đề bài (`de`, bai.gs), màn chấm hiện Đề bài phía trên Bài làm.
 - **Quản trị, Lịch sử thay đổi:** nút Quay về bản trước (12 bản gần nhất, lưu trên máy ở `itts-admin-snap`; bộ nhớ đầy thì bỏ bản cũ trước). Hộp cấp mật khẩu tạm hiện tên chủ tài khoản và đơn gần nhất. Đang trực mà đăng xuất thì có dòng nhắc.
-- **Trang chặng của khách:** nút Học thử ngay trên đầu. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.
+- **Trang chặng của khách:** không còn nút Học thử trên đầu (31/12/2026, docs/10 mục 89), vào thử bằng dòng Bài 1. Màn đề trên điện thoại: các phần nằm một hàng trượt ngang.
 
 ## Sửa sau vòng chấm 8 (23/12/2026)
 

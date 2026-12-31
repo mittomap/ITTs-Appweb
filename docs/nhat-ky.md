@@ -5,6 +5,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 ## 31/12/2026
 
 - [app][web] **Tài khoản demo chuyển thành bản học thử ở `/hoc-thu`** (anh yêu cầu): đăng nhập thường từ chối `demo`; màn chọn lúc vào cho biết phần nào phải mua thêm, giá lấy từ Bảng giá; dữ liệu mẫu làm lại, tour 10 bước. Không đổi bảng database. docs/02 mục Bản học thử.
+- [app][web] **Học thử không chen vào luồng tư vấn** (anh chọn "Bỏ 8 chỗ, giữ câu làm thử tại chỗ"): bỏ lời mời ở trang chủ khách, đầu chặng, cạnh Chọn lộ trình, người hết hạn; trên web bỏ dưới video, popup chặng, khối Đăng ký, landing. Mục Học thử trên menu web chờ anh chốt thanh đầu trang. docs/10 mục 89.
 - [app] **Cỡ chữ và phông đi theo tài khoản** (Team academic yêu cầu), bỏ dòng "Chỉ đổi trên máy này"; đăng nhập máy nào cũng thấy lựa chọn cũ. Không thêm bảng, cột. Vá kèm: bố cục khi phông chưa tải tới (biểu đồ kỹ năng, thẻ khóa, ô trình độ TOEIC), bảng Thêm câu trong trình soạn tự đóng khi trang vừa cuộn. docs/02 mục cuối, docs/10 mục 85, 86.
 - [app] **Menu trái có một thang giãn cách** (Team academic: menu chật): app, trang quản trị, Cổng Mentor dùng chung; laptop thấp chỉ mở một nhánh. docs/10 mục 88, bài kiểm `scripts/gian-cach-menu-test.js`.
 - [app] **Nút trên thanh đầu trang đều nhau** (Team academic yêu cầu): cùng cao, bo góc, cỡ chữ, cỡ hình, khoảng cách ở app, màn làm bài, trang quản trị, Cổng Mentor; bài kiểm `nut-dau-trang-test.js`. docs/10 mục 87.
