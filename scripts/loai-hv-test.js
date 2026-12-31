@@ -53,16 +53,19 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     co(/Học thử miễn phí|Bạn vẫn làm được/.test(home.t) === !hoc, 'khối học thử chỉ hiện khi chưa có khóa còn hạn');
     /* Thẻ học thử (docs/10 mục 80): đủ tên, mô tả, chân thẻ; số đề đúng số đang mở của kỳ thi mà trang đó mở ra */
     if (!hoc) { const the = await p.$$eval('.f-open-the', (L) => L.map((a) => ({ h: a.getAttribute('href'), t: a.innerText.replace(/\u00a0/g, ' '), dong: a.innerText.split('\n').filter((x) => x.trim()).length, cao: a.offsetHeight }))), mo = (await p.evaluate(() => { const A = App, f = (D, k) => { const K = A.testExams(D), m = A.pickExam(), ky = K.includes(m) ? m : K[0]; return [ky, A.tryCount(ky)[k] + ' đề ' + ky]; }, [a, x] = f(A.PRACTICE, 'p'), [b, y] = f(A.MOCKS, 'm'); return { ['#/luyen-tap/kho-de-' + a.toLowerCase()]: x, ['#/thi-thu/kho-de-' + b.toLowerCase()]: y }; }));
-      const can = Object.keys(mo).filter((h) => !/^0 /.test(mo[h])); /* kỳ thi đang tạm khóa đề: không mời làm thử */ co(the.length === can.length + (het || !(W.st && W.st.mentor) ? 1 : 0) && the.every((x) => x.dong === 3 && !/[{}]|undefined/.test(x.t)), `${the.length} thẻ học thử, mỗi thẻ đủ tên, mô tả, chữ ở chân thẻ`);
+      const can = Object.keys(mo).filter((h) => !/^0 /.test(mo[h])); /* kỳ thi đang tạm khóa đề: không mời làm thử */ co(the.length === can.length + (moi && !(W.st && W.st.mentor) ? 1 : 0) && the.every((x) => x.dong === 3 && !/[{}]|undefined/.test(x.t)), `${the.length} thẻ học thử, mỗi thẻ đủ tên, mô tả, chữ ở chân thẻ`);
       co(Object.keys(mo).every((h) => (can.includes(h) ? the.some((x) => x.h === h && x.t.includes(mo[h])) : !the.some((x) => x.h === h))), `thẻ ghi đúng số đề đang mở: ${Object.values(mo).join(', ')}`);
       if (W.w > 860) co(new Set(the.map((x) => x.cao)).size === 1, 'các thẻ học thử cao bằng nhau'); }
+    /* Học thử không chen vào luồng tư vấn, gia hạn (anh chọn 31/12/2026: "Bỏ 8 chỗ, giữ câu làm thử tại chỗ") */
+    if (het) co(!/Học (thử|lại) Bài 1/.test(home.t), 'hết hạn: không mời học lại Bài 1'); if (moi && /Chọn lộ trình/.test(home.t)) co(!/Học thử Bài/.test(home.t), 'chưa mua: cạnh nút Chọn lộ trình không có nút học thử');
     co((home.mod === 1) === !hoc, 'module gọn một khối khi chưa có khóa còn hạn'); co(hoc || !/300\.000đ/.test(home.t), 'không bày giá module khi chưa có khóa còn hạn');
     co(home.renew.some((x) => /^(Mua thêm|Thêm gói)$/.test(x)) === hoc, 'nút Mua thêm chỉ có khi còn khóa'); if (het) co(home.renew.length === 1 && /Gia hạn/.test(home.renew[0]), 'Trang chủ một nút Gia hạn: ' + home.renew.join(' | '));
     if (moi) co(/Chọn lộ trình/.test(home.t) === !W.don && !home.renew.length, W.don ? 'đơn đang chờ thì mời học thử, không mời mua lần nữa' : 'nút chính là Chọn lộ trình, không có Gia hạn');
     if (/Mentor|module/.test(who) && moi) co((home.t.match(/Chọn lộ trình/g) || []).length === 1 && !/gia hạn/i.test(home.t), 'một nút Chọn lộ trình, không nhắc gia hạn khi chưa từng mua khóa');
     if (W.st && W.st.mentor) co(!/1 câu miễn phí/.test(home.t), 'đã có Mentor thì không mời hỏi thử 1 câu');
     if (W.don) co(/chờ|xác nhận|kiểm tra/i.test(home.t.slice(0, 400)), 'đơn đang chờ nằm trên cùng');
-    if (W.st && W.st.gExam === 'TOEIC') { co(/TOEIC/.test(home.t) && !/VSTEP|APTIS/.test(home.t.split('Module')[0]), 'Trang chủ nói đúng kỳ thi đã chọn'); }
+    if (W.st && W.st.gExam === 'TOEIC') { /* nút học thử ghi tên kỳ thi đã bỏ (31/12/2026): soi nút Chọn lộ trình có mở đúng TOEIC */ await xem('#/'); const di = await p.evaluate(() => { const e = [...document.querySelectorAll('#view a')].find((x) => /Chọn\slộ\strình/.test(x.innerText)); return e ? e.getAttribute('href') : ''; });
+      co(/toeic/i.test(di) && !/VSTEP|APTIS/.test(home.t.split('Module')[0]), 'Trang chủ mở đúng kỳ thi đã chọn: ' + di); }
     if (W.w > 700) { const m = home.menu, thay = (h) => m.includes(h); co(thay('#/tien-do') === !(moi && !W.lam), 'menu Tiến độ chỉ hiện khi có gì để xem'); }
     const ten = W.theo; if (hoc) { const hero = home.t.slice(0, 260); co(hero.includes(ten) || home.t.includes('Đang học: ' + ten) || !/Đang học: (VSTEP|APTIS|TOEIC)/.test(home.t), 'đầu Trang chủ nói đúng kỳ thi đang theo'); }
     const lt = await xem('#/lo-trinh'); co(hoc ? /Ngày thi|ngày đến/.test(lt.t) : /Có khóa học thì app chia việc/.test(lt.t), `trang Lộ trình ${hoc ? 'mở được' : 'nói rõ cần có khóa'}`);
@@ -86,6 +89,14 @@ let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  '
     for (const h of ['#/lo-trinh', '#/bai-giao', '#/thi-thu', '#/luyen-tap', '#/luyen-tap/so-cau-sai', '#/thi-thu/so-cau-sai', '#/khoa-hoc/vstep-b1/so-cau-sai', '#/dang-ky-thi', '#/tien-do', '#/ho-so']) { const v = await xem(h), du = await p.evaluate(() => [...document.querySelectorAll('#view .ph')].filter((e) => !e.querySelector('.btn, button, a, select, input')).map((e) => e.innerText.slice(0, 60))); co(v.t.trim().length > 20 && !du.length, `${h}: không thẻ chỉ lặp tên trang ${du}`); }
     co(!errs.length, 'không lỗi JS ' + (errs[0] || '')); await c.close(); return out;
   };
+  /* Khách: ngoài menu, chân trang thì trang chủ, Học phí, trang chặng, Tư vấn không có link nào rủ sang Học thử (31/12/2026) */
+  const khach = async () => { const c = await b.newContext({ viewport: { width: 1366, height: 768 } }), p = await c.newPage(); await p.route(/script\.google\.com|youtube|ytimg/, (r) => r.abort());
+    await p.addInitScript(() => { sessionStorage.setItem('itts-login', ''); localStorage.setItem('itts-tour-off', '1'); }); await p.goto(B); await p.waitForTimeout(500);
+    for (const h of ['#/', '#/khoa-hoc', '#/khoa-hoc/vstep-b1', '#/tu-van']) { await p.evaluate((x) => { location.hash = x; }, h); await p.waitForTimeout(600);
+      const r = await p.evaluate(() => ({ khach: !!document.querySelector('.g-top'), L: [...document.querySelectorAll('a,button')].filter((e) => e.offsetWidth && !e.closest('.g-top,footer,nav') && (/hoc-thu/.test(e.getAttribute('href') || '') || e.matches('[data-trystart]') || /^học\sthử\sbài/i.test(e.innerText.trim()))).map((e) => e.innerText.trim().slice(0, 40)) }));
+      say(r.khach && !r.L.length, `khách ở ${h}: không lời mời học thử ngoài menu, chân trang ${r.khach ? r.L.join(' | ') : '(không phải màn khách)'}`); }
+    await c.close(); };
+  if (!ONLY || ONLY === 'khách') await khach();
   const DS = Object.keys(WHO).filter((k) => !ONLY || k.includes(ONLY)); /* chạy 4 loại một lúc */
   await Promise.all([0, 1, 2, 3].map(async () => { for (let k; (k = DS.shift());) { try { KQ.push([k, await mot(k)]); } catch (e) { KQ.push([k, [[false, `${k}: ${e.message.split('\n')[0]}`]]]); } } }));
   Object.keys(WHO).forEach((k) => { const r = KQ.find((x) => x[0] === k); if (!r) return; const sai = r[1].filter((x) => !x[0]); sai.forEach((x) => say(false, x[1])); if (!sai.length) say(true, `${k}: ${r[1].length} điều đều đúng`); });

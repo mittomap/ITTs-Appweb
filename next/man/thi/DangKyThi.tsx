@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { A, type DangKy } from '../nen/app';
-import { Be, DauTrang, Icon, MoDau } from '../nen/chung';
+import { Be, DauTrang } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu } from '../nen/man';
-import { LoiNhan, NhanTT, TenDangKy, TienTrinh, X } from './chung';
+import { FormThi } from './FormThi';
+import { DongRieng, LoiNhan, NhanTT, TenDangKy, TienTrinh, X } from './chung';
 
-/* Trang danh sách đăng ký thi (docs/luong/dang-ky-thi.md) */
+/* Trang Đăng ký thi (docs/luong/dang-ky-thi.md). Chưa gửi lần nào thì vào thẳng biểu mẫu (anh 31/12/2026: bỏ trang giới thiệu); đã gửi thì là danh sách */
 const The = ({ r }: { r: DangKy }) => (
   <a className="card pad er-card" href={A.url.examReg(r.id)}>
     <div className="row">
@@ -32,6 +33,7 @@ const Nhom = ({ ten, L }: { ten: string; L: DangKy[] }) =>
 function DangKyThi() {
   useDuLieu();
   useEffect(() => A.thi.pull(15000), []);
+  const dangDien = useRef(false); /* đã gõ vào biểu mẫu thì dữ liệu máy chủ về muộn không được đổi sang danh sách */
   const T = A.thi,
     L = A.examRegs.all().slice().reverse(),
     xong = L.filter((r) => ['scored', 'cancelled'].includes(r.status)),
@@ -47,26 +49,14 @@ function DangKyThi() {
         {nhap && nhap.F.exam ? X('erGoOn', { ky: nhap.F.exam }) : X('erNew')}
       </a>
     );
+  if (!L.length || dangDien.current) return <FormThi cu={null} onDung={() => (dangDien.current = true)} />;
   return (
     <>
-      {L.length ? <DauTrang cls="er-hero" ten={ten} phu={X('erSub')} ben={nut} /> : <MoDau mood="hi" ten={ten} phu={X('erSub')} nut={nut} />}
+      <DauTrang cls="er-hero" ten={ten} phu={X('erSub')} ben={nut} />
       <Html h={A.examRegReminder()} />
       <Nhom ten="Đăng ký của bạn" L={dang} />
       <Nhom ten="Đã xong hoặc đã hủy" L={xong} />
-      {L.length ? null : (
-        <ol className="hz-next er-3 [list-style:none] m-0 p-0 grid-cols-[repeat(3,minmax(0,1fr))] max-640:grid-cols-[minmax(0,1fr)]">
-          {['erS1', 'erS2', 'erS3'].map((k, i) => (
-            <li key={k} className="card hz-n flex flex-col gap-1 p-4.5 text-inherit no-underline can-hover:hover:bg-acT max-640:px-4 max-640:py-3.5 [&_small]:font-bold [&_small]:text-acI [&_b]:text-[16.5px] [&_b]:leading-[1.3]">
-              <span className="flex-none w-10 h-10 rounded-[50%] grid place-items-center bg-acT text-acI font-extrabold text-18">{i + 1}</span>
-              <b>{X(k)}</b>
-            </li>
-          ))}
-        </ol>
-      )}
-      <p className="text-13 text-mute flex gap-1.5 items-start m-0">
-        <Icon ve="lock" s={13} />
-        {' ' + X(T.thu() ? 'erPrivTry' : T.mau() ? 'erPrivDemo' : 'erPriv')}
-      </p>
+      <DongRieng />
     </>
   );
 }

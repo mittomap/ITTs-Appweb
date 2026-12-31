@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu f20f5deebe030a0c */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b8cc05c5c4a55742 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -2099,7 +2099,7 @@
     const khac = H.mine && c ? [...new Set(A.COURSES.map((x) => x.exam))].flatMap((e2) => e2 === c.exam ? [] : A.goalLegs(e2).L).concat(A.COURSES).map((x) => x.owned && x.exam !== c.exam && A.courseAccess(x.id) === "on" ? { c: x, s: A.nextSession(x.id) } : null).find((x) => x && x.s && !A.sessionStats(x.s).done) : null;
     let phu = null;
     if (nhanh) phu = [H.href, t5("hzLesson", { n: s.no })];
-    else if (H.alt) phu = [H.alt.href, H.alt.btn];
+    else if (H.pick && !H.c) phu = null;
     else if (khac && khac.s) phu = [A.url.lesson(khac.s.id), `${khac.c.exam}: Bài ${khac.s.no}`];
     else if (A.testExams(A.PRACTICE).length && H.href !== "#/luyen-tap") phu = ["#/luyen-tap", "Luyện tập"];
     const P = phu, nay0 = c ? dangDung(c, s, H.renew ? "thcDung" : H.mine ? H.started ? "thcNay" : "thcTiep" : "thcThu") : void 0, loiChao = `${chao()}, ${st.profile.name || "bạn"}`, ten = s ? /* @__PURE__ */ (0, import_jsx_runtime13.jsxs)(import_jsx_runtime13.Fragment, { children: [
@@ -2164,12 +2164,8 @@
     return K2.includes(m) ? m : K2[0] || "VSTEP";
   };
   function DungThu() {
-    const H = A.heroCta(), owns = A.COURSES.some((c) => c.owned), b1 = owns && H.c ? A.sessionsOf(H.c.id)[0] : null, kyP = kyMo(A.PRACTICE), kyM = kyMo(A.MOCKS), soP = A.tryCount(kyP).p, soM = A.tryCount(kyM).m, conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1, coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
+    const H = A.heroCta(), owns = A.COURSES.some((c) => c.owned), kyP = kyMo(A.PRACTICE), kyM = kyMo(A.MOCKS), soP = A.tryCount(kyP).p, soM = A.tryCount(kyM).m, conCau = A.mq && A.mq.freeLeft ? A.mq.freeLeft() : 1, coMentor = !!(A.mentor && A.mq && (A.mq.right().ok || A.mq.right().cho || A.mentor().pend));
     const L4 = [];
-    if (b1) {
-      const k = A.didSes(b1.id) ? "fHomeE" : "fHomeE0";
-      L4.push({ ve: "book", k, s: k + "S", g: k + "G", href: A.url.lesson(b1.id), n: 1 });
-    }
     if (soP) L4.push({ ve: "test", k: owns ? "fHomeAExp" : "fHomeA", s: "fHomeAS", g: "fHomeAG", href: A.url.kho(kyP), n: soP, ky: kyP });
     if (soM) L4.push({ ve: "timer", k: owns ? "fHomeBExp" : "fHomeB", s: "fHomeBS", g: "fHomeBG", href: A.url.khoThi(kyM), n: soM, ky: kyM });
     if (!owns && !coMentor && conCau) L4.push({ ve: "mentor", k: "fHomeD", s: "fHomeDS", g: "fHomeDG", href: "#/hoi-mentor", n: conCau });
@@ -3993,11 +3989,8 @@
       return S.filter((x) => !x.altOf).findIndex((x) => x.id === A.gocChang(c).id) > 1 ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("a", { className: "btn b-link", href: A.url.goal(ex), children: t8(khach2() ? "gNavFind" : "cdMonthBtn") }) : null;
     };
     const than = (c) => {
-      const co = A.coBai(c), dang = !!C && C.id === c.id, nx = con(c) ? baiToi(c) : null, thu = con(c) ? null : A.sessionsOf(c.id).find((s) => A.sessionOpen(c.id, s.id) && !A.sessionStats(s).done), sai = co && A.mistakes && !khach2() ? A.mistakes.total(c.id) : -1, pick = chon2(c), lop = (A.GOAL.classes || []).find((x) => x && x.cid === c.id), phi = lop && lop.fee && !c.owned ? t8("spFee", { gia: A.money(lop.fee) }) : "";
-      const vao = nx && !dang && !pick ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TiepBai, { c: "", s: nx, cls: "btn-sm b-o", co: 16 }) : thu ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("a", { className: `btn btn-sm ${hoc ? "b-o" : "b-r"}`, "data-tour-at": "course-go", href: A.url.lesson(thu.id), children: [
-        t8("ckTry", { n: thu.no }) + " ",
-        /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Icon, { ve: "next", s: 16 })
-      ] }) : null, mua = nutMua(c);
+      const co = A.coBai(c), dang = !!C && C.id === c.id, nx = con(c) ? baiToi(c) : null, sai = co && A.mistakes && !khach2() ? A.mistakes.total(c.id) : -1, pick = chon2(c), lop = (A.GOAL.classes || []).find((x) => x && x.cid === c.id), phi = lop && lop.fee && !c.owned ? t8("spFee", { gia: A.money(lop.fee) }) : "";
+      const vao = nx && !dang && !pick ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(TiepBai, { c: "", s: nx, cls: "btn-sm b-o", co: 16 }) : null, mua = nutMua(c);
       return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "kc-b flex flex-col gap-3.5 px-5 pt-3.5 pb-5 [border-top:1px_solid_var(--line)] max-640:px-2.5 max-640:pt-3 max-640:pb-3.5", id: "kc-b-" + c.id, children: [
         /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("p", { className: "m-0 text-ink2 hidden max-1100:block", children: [
           dang && !hoi ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)(import_jsx_runtime19.Fragment, { children: [
@@ -4015,7 +4008,7 @@
         vao || mua || co || sai >= 0 ? /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "flex items-center gap-2.5 flex-wrap", children: [
           vao,
           mua,
-          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { className: "kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:ml-0 max-640:ml-0", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("span", { className: "kc-l flex items-center gap-y-1.5 gap-x-3.5 flex-wrap ml-auto first:-ml-1 max-640:ml-0 max-640:first:-ml-1", children: [
             co ? /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(
               "button",
               {
@@ -4734,23 +4727,22 @@
   }
   function TrongApp({ coToeic }) {
     const DS = [
-      coToeic ? { c: "video-hoi", k: "gxShow1", ten: "Video tương tác", phu: "Video dừng lại hỏi, bạn trả lời rồi học tiếp.", href: "#/hoc-thu", ky: "TOEIC" } : { c: "lo-trinh", k: "gxShow1b", ten: "Lộ trình tới ngày thi", phu: "Mở app là biết hôm nay học gì.", href: "#/tu-van" },
+      coToeic ? { c: "video-hoi", k: "gxShow1", ten: "Video tương tác", phu: "Video dừng lại hỏi, bạn trả lời rồi học tiếp.", href: "#/tu-van", ky: "TOEIC" } : { c: "lo-trinh", k: "gxShow1b", ten: "Lộ trình tới ngày thi", phu: "Mở app là biết hôm nay học gì.", href: "#/tu-van" },
       { c: "thi-thu-diem", k: "gxShow2", ten: "Thi thử có điểm ngay", phu: "Nghe, Đọc có điểm ngay. Viết, Nói tự chấm.", href: A.guestExam() === "?" ? "#/thi-thu" : A.url.khoThi(A.guestExam()) },
-      { c: "so-cau-sai", k: "gxShow3", ten: "Sổ câu sai", phu: "Câu nào sai, app gom lại cho bạn ôn.", href: "#/hoc-thu" }
+      { c: "so-cau-sai", k: "gxShow3", ten: "Sổ câu sai", phu: "Câu nào sai, app gom lại cho bạn ôn." }
     ];
     return /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("section", { className: "gx-show gx-bleed", "aria-labelledby": "gx-show-h", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { className: "gx-in", children: [
       /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("h2", { id: "gx-show-h", className: "gx-h2", children: U("gxShowH", "Mở app ra là thấy gì") }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]", children: DS.map((x) => (
-        /* ô Video tương tác: sang Học thử đúng kỳ thi TOEIC */
-        /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("a", { className: "gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [transition:transform_.15s] can-hover:hover:[transform:translateY(-3px)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4", href: x.href, "data-gtex0": x.ky, onClick: x.ky ? () => A.setGuestExam(x.ky) : void 0, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "grid grid-cols-[repeat(3,minmax(0,1fr))] gap-4.5 mt-4 max-900:grid-cols-[1fr]", children: DS.map((x) => {
+        const The = x.href ? "a" : "div";
+        return /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)(The, { className: "gx-showt flex flex-col bg-card rounded-20 overflow-hidden no-underline text-ink [box-shadow:0_12px_30px_-20px_rgba(60,30,12,.4)] [&>div:last-child]:px-4 [&>div:last-child]:pt-3.5 [&>div:last-child]:pb-4", href: x.href, "data-gtex0": x.ky, onClick: x.ky ? () => A.setGuestExam(x.ky) : void 0, children: [
           /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("div", { className: "gx-thb [--thB:#E4E7ED] grid [grid-template-rows:minmax(0,1fr)] overflow-hidden bg-[color:var(--thB)] aspect-[8/7] rounded-16 px-[8%] pt-4 pb-0", children: /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(DienThoai, { c: x.c, nho: true }) }),
           /* @__PURE__ */ (0, import_jsx_runtime23.jsxs)("div", { children: [
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("b", { children: U(x.k + "T", x.ten) }),
             /* @__PURE__ */ (0, import_jsx_runtime23.jsx)("span", { children: U(x.k + "S", x.phu) })
           ] })
-        ] }, x.k)
-      )) }),
-      /* @__PURE__ */ (0, import_jsx_runtime23.jsx)(XemAppMau, {})
+        ] }, x.k);
+      }) })
     ] }) });
   }
   var GV = [
