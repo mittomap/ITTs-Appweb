@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 63b9d274b024b22a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu d2afa00eba17de97 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -751,7 +751,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "shell", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("aside", { className: "side", "aria-label": "Điều hướng chính", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Logo, {}),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", style: { gap: 4 }, "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("nav", { className: "stack", "data-tour-at": "nav", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Menu, { L: M.trai, lop: "nav-a" }) }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(TheHoc, {})
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "page", children: [
@@ -779,6 +779,12 @@
     if (moi) lan++;
     const g = goc2;
     (0, import_react_dom2.flushSync)(() => g.render(v.full ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { id: "full", "data-re": "" }, lan) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Khung, { v, hash, lan })));
+    const s = moi ? o.querySelector(".side") : null, d = s && s.scrollHeight > s.clientHeight + 1 ? [...s.querySelectorAll("[aria-current=page],[aria-current=true]")].find((x) => x.offsetHeight) : null;
+    if (s && d) {
+      const r = s.getBoundingClientRect(), m = d.getBoundingClientRect(), z = r.height / s.clientHeight || 1;
+      if (m.bottom > r.bottom - 16 * z) s.scrollTop += (m.bottom - r.bottom) / z + 16;
+      else if (m.top < r.top + 16 * z) s.scrollTop -= (r.top - m.top) / z + 16;
+    }
   };
 
   // man/nen/TheChan.tsx
