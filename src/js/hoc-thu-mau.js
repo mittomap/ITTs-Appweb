@@ -44,7 +44,7 @@
     const now0 = Date.now, luc = (ms, f) => { Date.now = () => ms; try { return f(); } finally { Date.now = now0; } }; /* Sổ câu sai tự ghi giờ hiện tại: ghi đúng giờ của ngày làm bài */
     P.goals = {}; Object.keys(H.muc).forEach((ex) => { P.goals[ex] = { v: H.muc[ex], by: 'self' }; });
     P.starts = {}; H.hoc.forEach((x) => { const c = A.findCourse(x.khoa); if (c) P.starts[c.exam] = x.khoa; });
-    P.target = Object.values(H.muc)[0]; P.examDate = key(H.thi);
+    P.target = Object.values(H.muc)[0]; P.examDate = key(H.thi); delete P.examOf; P.examDates = {}; Object.keys(H.muc).slice(1).forEach((ex, i) => { P.examDates[ex] = key(H.thi + 28 * (i + 1)); }); /* mỗi kỳ thi một ngày */
     S0.course = H.hoc[0].khoa; S0.plan = { mins: H.phut }; S0.pace = { s: [], nudge: {} };
 
     /* 1) Đề luyện, thi thử: biết ngày nào đã dùng bao nhiêu phút */
