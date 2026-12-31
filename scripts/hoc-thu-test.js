@@ -18,7 +18,8 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     await p.goto(O + '?thu=1#/hoc-thu'); await san(p); return p; }; /* ?thu=1: tự vào như người thật, app chỉ bỏ qua bước này với trình duyệt máy điều khiển */
   const san = async (p) => { await p.waitForFunction(() => window.App && App.auth && App.auth.trial && document.querySelector('#view > *, #full > *') && App.store.get().tests); await p.waitForTimeout(500); };
   const vao = async (p, hv, kem) => { if (hv === 'vstep' && !kem) return; await p.click('.try-bar [data-thuchon]'); await p.waitForSelector('.dlg-do'); await p.click(`[data-chai="${hv}"]`); if (kem) await kem();
-    await Promise.all([p.waitForNavigation(), p.click('.dlg-do [data-dlg="1"]')]); await san(p); };
+    await p.evaluate(() => { window.__cu = 1; }); await p.click('.dlg-do [data-dlg="1"]'); await p.waitForFunction(() => !window.__cu); await san(p); }; /* đóng hộp thoại cũng là một lần lùi lịch sử, nên chờ trang mới bằng dấu __cu */
+  const raKhach = async (p) => { await p.evaluate(() => { window.__cu = 1; }); await p.click('[data-tryend]'); await p.waitForFunction(() => !window.__cu && window.App && App.auth && App.auth.guest && document.querySelector('#view > *')); await p.waitForTimeout(300); };
   const di = async (p, h) => { await p.evaluate((x) => { App.loc.hash = '#/' + x; }, h); await p.waitForTimeout(450); return p.evaluate(() => (document.querySelector('#app') || document.body).innerText.replace(/\u00a0/g, ' ')); }; /* app tự thay dấu cách không ngắt để chữ khỏi rớt lẻ */
   const L = [];
 
@@ -60,11 +61,11 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     await vao(p, 'aptis', async () => { await p.click('[data-chmod="dict"]'); await p.click('[data-chmod="shadow"]'); });
     await di(p, 'module/nghe-chep'); check(await p.$('[data-khoamod="dict"]'), 'module không chọn mà vẫn mở'); if (ANH) await p.screenshot({ path: `${ANH}/khoa-module-mt.png` });
     await di(p, 'module/shadowing'); check(!(await p.$('[data-khoamod]')), 'module đã chọn mà bị khóa');
-    const tt = await di(p, 'module'); check((tt.match(/Mua thêm/gi) || []).length === 4, 'trang Module: số nhãn Mua thêm', (tt.match(/Mua thêm/gi) || []).length);
+    const tt = await di(p, 'module'); check((tt.match(/(?<!Phần )Mua thêm/gi) || []).length === 4, 'trang Module: số nhãn Mua thêm', (tt.match(/(?<!Phần )Mua thêm/gi) || []).length);
     await di(p, 'module/nghe-chep'); await Promise.all([p.waitForNavigation(), p.click('[data-thumod="dict"]')]); await san(p); check(!(await p.$('[data-khoamod]')) && await p.evaluate(() => App.auth.tryKem.mod.includes('dict')), 'bấm mở module mà chưa mở');
     await p.context().close(); });
   /* Khách thường, học viên thật: module vẫn mở hết */
-  L.push(async () => { const p = await mo('mt'); check(await p.evaluate(() => App.modDs().every((m) => App.modCo(m.id))), 'khách bị khóa module'); await p.context().close(); });
+  L.push(async () => { const p = await mo('mt'); await raKhach(p); check(await p.evaluate(() => App.modDs().every((m) => App.modCo(m.id))), 'khách bị khóa module'); await p.context().close(); });
 
   /* 3. Tour */
   [['vstep', 'mt'], ['vstep', 'dt'], ['aptis', 'dt'], ['ca-hai', 'mt'], ['moi', 'mt'], ['moi', 'dt']].forEach(([hv, co]) => L.push(async () => { const p = await mo(co), T = `tour ${hv} ${co}: `; await vao(p, hv);
@@ -81,11 +82,11 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     await Promise.all([p.waitForNavigation(), p.click('.tour [data-tour="tv"]')]); await p.waitForFunction(() => window.App && App.auth && App.auth.guest); check(await p.evaluate(() => /tu-van/.test(App.loc.hash)), T + 'Tư vấn lộ trình không tới màn tư vấn'); await p.context().close(); }));
 
   /* 4. An toàn */
-  L.push(async () => { const p = await mo('mt'); await Promise.all([p.waitForNavigation(), p.click('[data-tryend]')]); await p.waitForFunction(() => window.App && App.auth && App.auth.guest && document.querySelector('#view > *')); check(await p.evaluate(() => App.loc.hash === '#/'), 'Thoát không về trang chủ khách'); await p.evaluate(() => App.loginDlg('')); await p.waitForSelector('#lg-u'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await p.press('#lg-p', 'Enter');
+  L.push(async () => { const p = await mo('mt'); await raKhach(p); check(await p.evaluate(() => App.loc.hash === '#/'), 'Thoát không về trang chủ khách'); await p.evaluate(() => App.loginDlg('')); await p.waitForSelector('#lg-u'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await p.press('#lg-p', 'Enter');
     await p.waitForSelector('[data-lg="demo"]', { timeout: 8000 }).catch(() => {}); check(await p.$('[data-lg="demo"]') && await p.evaluate(() => App.auth.guest), 'hộp đăng nhập chưa từ chối demo'); if (ANH) await p.screenshot({ path: `${ANH}/dang-nhap-mt.png` });
-    await p.click('[data-lg="demo"]').catch(() => {}); await san(p); check(await p.evaluate(() => App.auth.trial), 'nút không vào bản học thử'); await p.context().close(); });
+    await p.click('[data-lg="demo"]').catch(() => {}); await p.waitForTimeout(400); await san(p); check(await p.evaluate(() => App.auth.trial), 'nút không vào bản học thử'); await p.context().close(); });
   L.push(async () => { const p = await mo('mt', 'admin'); await vao(p, 'vstep'); await Promise.all([p.waitForNavigation(), p.click('[data-tryend]')]); await p.waitForFunction(() => window.App && App.auth); check(await p.evaluate(() => App.auth.isAdmin), 'quản trị thoát học thử thì mất phiên'); await p.context().close(); });
-  L.push(async () => { const p = await mo('mt'); await Promise.all([p.waitForNavigation(), p.evaluate(() => { App.auth.signup({ name: 'Trần Văn Thử', phone: '0900000999', pass: 'abcde' }); })]); await p.waitForFunction(() => window.App && App.auth && !App.auth.guest);
+  L.push(async () => { const p = await mo('mt'); await raKhach(p); await Promise.all([p.waitForNavigation(), p.evaluate(() => { App.auth.signup({ name: 'Trần Văn Thử', phone: '0900000999', pass: 'abcde' }); })]); await p.waitForFunction(() => window.App && App.auth && !App.auth.guest);
     check(await p.evaluate(() => { App.auth.tryStart('vstep'); return !App.auth.trial && sessionStorage.getItem('itts-login') !== 'thu'; }), 'học viên thật bị đưa vào học thử'); check(!(await p.$('.try-bar')), 'học viên thật thấy thanh học thử'); await p.context().close(); });
 
   /* 5. Lỗi người duyệt bắt 31/12/2026: nút chết, câu báo đã gửi, quên phiên */
