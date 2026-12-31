@@ -239,7 +239,7 @@ export function CauHoi({ M }: { M: MayBaiHoc }) {
   return (
     <div className="card quiz">
       <div className="qtop">
-        <a className="nav q-exit" href={'#/khoa-hoc/' + CID} aria-label={thoat} title={thoat}>
+        <a className="nav q-exit" href={A.url.course(CID)} aria-label={thoat} title={thoat}>
           <DauX />
           <span aria-hidden="true">{chu('lsExitShort', 'Thoát')}</span>
         </a>

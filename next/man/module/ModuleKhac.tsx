@@ -55,4 +55,4 @@ function ModuleKhac() {
     </div>
   );
 }
-dangKy('more', () => ({ title: 'Module khác', edit: () => '#/module', than: <ModuleKhac /> }));
+dangKy('more', () => ({ title: 'Module khác', edit: () => A.url.more(), than: <ModuleKhac /> }));

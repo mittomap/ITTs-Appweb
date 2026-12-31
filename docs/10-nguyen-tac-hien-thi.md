@@ -1037,6 +1037,9 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Chỉ cuộn đúng lúc đổi bài, đổi phần. Người học đang tự cuộn cột bài thì không giật lại, không làm nhảy phần câu hỏi.
 - Ô bài chưa mở được cũng dẫn tới đúng bài đó, màn khóa nói vì sao; không để ô bấm vào không có gì xảy ra, không đưa sang bài khác.
 - Khung thông tin khi rê, chạm đặt ở phía che ít ô bài khác nhất. Nút trong khung phải bấm được bằng ngón tay (khung không tự đóng trước khi nút nhận lần chạm).
+- **Rộng hơn, mọi link (anh 31/12/2026: "mở rộng kiểm internal link toàn bộ"):** chữ trên link nói đi đâu thì mở đúng đó. Chưa vào được (hết hạn, chưa mua) vẫn mở đúng bài, màn khóa nói vì sao; không lặng lẽ đưa sang trang khác.
+- **Địa chỉ có một nguồn:** app lấy từ `A.url.*` (`src/js/routes.js`), không viết tay `'#/khoa-hoc/...'` trong màn. Bài chưa có mã thì `A.url.buoi(khóa, số bài)`. Đổi địa chỉ thì thêm link cũ vào `LEGACY` cùng file. Link giữa các trang web do `kiem-tra-dong-bo.js` (repo web) soi: trang, chỗ neo sau dấu #, đúng kỳ thi.
+- Kiểm: `scripts/link-chu-test.js` đi mọi trang của 6 loại người dùng, menu quản trị, Cổng Mentor.
 - Kiểm: `scripts/dung-bai-test.js` bấm thật từng ô, so bài ghi trên ô với tên trang và bài ở cột trái.
 
 ## 92. Trang từng khóa: chọn ở trái, nội dung đổi ở phải (31/12/2026, anh gửi ảnh mẫu: "Thiết kế lại giao diện khóa học như hình bên")

@@ -191,7 +191,7 @@
   };
   A.guestMore = (n, unit, attr, ex, none) => n > 0 ? `<button type="button" class="g-more"${attr || (ex ? ` data-testbuy="${esc(ex)}"` : ' data-login="more" data-login-tab="signup"')}>${A.icon.lock(15)}<span>${esc((attr ? T('guestMorePaid', '+{n} {dv} nữa, mở khi bạn mua lộ trình') : ex && A.examExp(ex) ? T('guestMoreExp', '+{n} {dv} nữa · mở khi gia hạn khóa') : T('guestMore', '+{n} {dv} nữa, dùng được khi có khóa còn hạn')).replace(none ? /^\+| nữa/g : /$^/, '').replace('{n}', n).replace('{dv}', unit || 'đề'))}</span></button>` : ''; /* none: chưa hiện đề nào phía trên thì bỏ chữ "nữa" */
   /* Bấm thẻ đề đang khóa (đã đăng nhập): kỳ thi từng có khóa thì mở Gia hạn đúng khóa đó, chưa có thì sang Khóa học của kỳ thi đó */
-  A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); A.loc.hash = A.url.goal ? A.url.goal(ex) : '#/khoa-hoc'; };
+  A.testBuy = (ex) => { const cid = A.examExp(ex); if (cid) return A.showShop(cid); A.loc.hash = A.url.goal ? A.url.goal(ex) : A.url.courses(); };
   document.addEventListener('click', (e) => { const b = e.target.closest && e.target.closest('[data-testbuy]'); if (b) { e.preventDefault(); e.stopPropagation(); A.testBuy(b.dataset.testbuy); } }, true);
   /* Màn báo đề đang khóa, thẻ mời đăng nhập: next/man/nen/TheChan.tsx */
   /* Thẻ khóa bấm được bằng bàn phím (Enter, Space) như nút */

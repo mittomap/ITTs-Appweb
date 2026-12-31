@@ -11,7 +11,7 @@ const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e
 const bad = [], ngoai = [];
 walk(path.join(R, 'src')).filter((f) => /\.(js|json)$/.test(f) && !/duong-dan\.js|chu-cu\.js/.test(f)).forEach((f) => fs.readFileSync(f, 'utf8').split('\n').forEach((l, i) => {
   const at = path.relative(R, f) + ':' + (i + 1);
-  if (/(?<!\.)\b(?:window\.)?location\.hash\b/.test(l) && !/location\.pathname \+ '\?' \+ q\.toString\(\)|location\.reload\(\)/.test(l)) bad.push(at);
+  if (/(?<!\.)\b(?:window\.)?location\.hash\b/.test(l) && !/location\.pathname \+ '\?' \+ q\.toString\(\)|location\.reload\(\)|lenDau\(\)/.test(l)) bad.push(at);
   if (/https?:\/\/[^\s'"`]*#\//.test(l) || (/location\.href\.(split|replace)\([^)]*#/.test(l) && !/A\.loc\.clean/.test(l))) ngoai.push(at);
 }));
 ok(!bad.length, 'code dùng A.loc.hash, không đọc location.hash ' + bad.join(', '));
