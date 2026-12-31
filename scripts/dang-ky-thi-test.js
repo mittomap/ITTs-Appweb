@@ -115,6 +115,7 @@ const mayChu = () => {
   /* Máy mới: đơn cũ từ máy chủ về sau khi trang đã mở. Chưa gõ gì thì sang danh sách; đang gõ thì giữ biểu mẫu, chữ đã gõ còn nguyên */
   for (const go of [false, true]) { const m = await mo({ width: 1366, height: 860 }); await tk(m, go ? '0987111555' : '0987111666', ['VSTEP']); await m.evaluate(() => { App.thi.pull = () => {}; }); await di(m, '#/dang-ky-thi'); await m.waitForSelector('.er-wiz');
     if (go) await m.fill('#er-city', 'Huế'); await m.evaluate(() => { App.thi.keep({ id: 'ercu9', exam: 'APTIS', status: 'received', month: '', weeks: [], city: 'Đà Nẵng', note: '', need: '', at: 1, upd: 1, info: { fullName: 'A B' } }); App.rerenderView(); }); await m.waitForTimeout(200);
-    check(go ? await m.inputValue('#er-city').catch(() => '') === 'Huế' : !!(await m.$('.er-card')), go ? 'đang điền mà đơn cũ về: biểu mẫu giữ nguyên' : 'đơn cũ về từ máy chủ: sang danh sách'); await m.context().close(); }
+    check(go ? await m.inputValue('#er-city').catch(() => '') === 'Huế' : !!(await m.$('.er-card')), go ? 'đang điền mà đơn cũ về: biểu mẫu giữ nguyên' : 'đơn cũ về từ máy chủ: sang danh sách');
+    if (go) { await m.evaluate(() => { const o = App.examRegs.find('ercu9'); App.examRegs.put(Object.assign({}, o, { exam: 'VSTEP' })); App.rerenderView(); }); await bam(m, '[data-nav="1"]'); check(/Bạn đang có một đăng ký/.test(await m.innerText('.er-wiz')) && !!(await m.$('a.er-opt')), 'đơn cũ trùng kỳ thi đang điền: báo ngay ở bước 1, có đường mở đơn cũ'); } await m.context().close(); }
   check(!loi.length, 'không lỗi JS', loi); await b.close(); console.log(fails ? fails + ' lỗi' : 'Đạt hết'); process.exit(fails ? 1 : 0);
 })().catch((e) => { console.error('FAIL ' + e.stack); process.exit(1); });

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 3175612bf1d754e3 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 2474dc5d8c32f233 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3320,7 +3320,7 @@
         M.hong ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "exp-note warn", role: "alert", children: [
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_chung16.Icon, { ve: "info", s: 18 }) }),
           /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { children: X(M.hong) }),
-          import_app16.A.zaloNum() && M.hong !== "erLateEdit" ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-er": "zalo", onClick: () => T2.zalo(nay()), children: [
+          M.hong === "erOpen" && daCo(F2.exam, cu) ? /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("a", { className: "btn btn-sm b-o", href: import_app16.A.url.examReg(daCo(F2.exam, cu).id), children: X("erSeeOld") }) : import_app16.A.zaloNum() && M.hong !== "erLateEdit" ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("button", { type: "button", className: "btn btn-sm b-o", "data-er": "zalo", onClick: () => T2.zalo(nay()), children: [
             /* @__PURE__ */ (0, import_jsx_runtime16.jsx)(import_chung16.Icon, { ve: "zalo", s: 16 }),
             " ",
             X("erZalo")
@@ -3331,7 +3331,7 @@
     const kiem = () => {
       const E = {}, can = (o2, L) => L.forEach((k) => !gt(o2, k).trim() && (E[k] = X("erNeedF"))), homNay = T2.today();
       if (step === 0) {
-        if (!F2.exam) return { exam: X("erNeedExam") };
+        if (!F2.exam || daCo(F2.exam, cu)) return { exam: X(F2.exam ? "erOpen" : "erNeedExam") };
         if (!F2.month) E.month = X("erNeedMonth");
         else if (thang && !F2.any && !F2.weeks.length) E.weeks = X("erNeedWeek");
         can(F2, ["level", "city", ...(T2.exCfg(F2.exam).tests || []).length ? ["test"] : []]);
@@ -3575,6 +3575,7 @@
       if (!await hoi("Xóa hẳn đăng ký này?", "Mọi thông tin bạn đã gửi trong đăng ký này sẽ bị xóa ở trung tâm và không lấy lại được.", "Xóa hẳn"))
         return;
       const ve0 = () => {
+        import_app18.A.toast(X("erDelOk"), "ok");
         import_app18.A.examRegs.saveAll(import_app18.A.examRegs.all().filter((x) => x.id !== id));
         if (import_app18.A.loc.hash === import_app18.A.url.examReg(id)) (0, import_man16.di)("#/dang-ky-thi");
         else ve3();

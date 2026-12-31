@@ -443,7 +443,11 @@ export function FormThi({ cu, onDung }: { cu: DangKy | null; onDung?: () => void
               <Icon ve="info" s={18} />
             </span>
             <p>{X(M.hong)}</p>
-            {A.zaloNum() && M.hong !== 'erLateEdit' ? (
+            {M.hong === 'erOpen' && daCo(F.exam, cu) ? (
+              <a className="btn btn-sm b-o" href={A.url.examReg(daCo(F.exam, cu)!.id)}>
+                {X('erSeeOld')}
+              </a>
+            ) : A.zaloNum() && M.hong !== 'erLateEdit' ? (
               <button type="button" className="btn btn-sm b-o" data-er="zalo" onClick={() => T.zalo(nay())}>
                 <Icon ve="zalo" s={16} /> {X('erZalo')}
               </button>
@@ -460,7 +464,7 @@ export function FormThi({ cu, onDung }: { cu: DangKy | null; onDung?: () => void
       can = (o: object, L: string[]) => L.forEach((k) => !gt(o, k).trim() && (E[k] = X('erNeedF'))),
       homNay = T.today();
     if (step === 0) {
-      if (!F.exam) return { exam: X('erNeedExam') };
+      if (!F.exam || daCo(F.exam, cu)) return { exam: X(F.exam ? 'erOpen' : 'erNeedExam') }; /* đơn cũ của kỳ này vừa về từ máy chủ */
       if (!F.month) E.month = X('erNeedMonth');
       else if (thang && !F.any && !F.weeks.length) E.weeks = X('erNeedWeek');
       can(F, ['level', 'city', ...((T.exCfg(F.exam).tests || []).length ? ['test'] : [])]);

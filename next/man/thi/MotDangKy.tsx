@@ -73,6 +73,7 @@ function MotDangKy({ id }: { id: string }) {
     if (!(await hoi('Xóa hẳn đăng ký này?', 'Mọi thông tin bạn đã gửi trong đăng ký này sẽ bị xóa ở trung tâm và không lấy lại được.', 'Xóa hẳn')))
       return;
     const ve0 = () => {
+      A.toast(X('erDelOk'), 'ok');
       A.examRegs.saveAll(A.examRegs.all().filter((x) => x.id !== id));
       if (A.loc.hash === A.url.examReg(id)) di('#/dang-ky-thi');
       else ve(); /* đã sang trang khác trong lúc chờ thì không kéo về */
