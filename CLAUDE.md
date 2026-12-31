@@ -88,7 +88,7 @@ node scripts/loai-hv-test.js                             # khi thêm, ẩn khố
 node scripts/tat-mua-test.js                             # khi thêm nút mua, đụng giỏ hàng, thanh toán, Mua thêm, công tắc A.PAYMENT.buyOn: đang tắt mua thì 11 loại người dùng không thấy nút mua nào (~1 phút); smoke-test tự gọi
 node scripts/kho-de-test.js                              # khi đụng trang Luyện tập, Thi thử, hàng tab ba kỳ thi (LuyenTap.tsx, ThiThu.tsx, the-de.tsx, A.testExams) (~1 phút); smoke-test tự gọi
 node scripts/mau-menu-test.js                          # khi đụng mục menu trái, thanh dưới điện thoại, bảng Thêm, ô học thử và module ở Trang chủ, menu trang quản trị, Cổng Mentor: mỗi biểu tượng một màu (DISPLAY.navMau, MODULES.*.color, docs/10 mục 67) (~15 giây); smoke-test tự gọi
-node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ (~30 giây); smoke-test tự gọi
+node scripts/nhom-viec-test.js                           # khi đổi cách bán, tên gọi, gói Mentor: mở mọi màn của 10 vai (kể cả màn sau khi mua, admin, Cổng Mentor), soi chữ cũ, nút sai logo, màu kênh (Zalo, gọi, tư vấn: docs/10 mục 52b) (~30 giây); smoke-test tự gọi
 node scripts/tester-that.js                              # đi trên app, web, máy chủ ĐANG CHẠY THẬT, chỉ đọc (~1 phút); GitHub tự chạy sau mỗi lần đẩy và 7:00 sáng
 node scripts/tin-nhan-test.js                            # khi đụng tin viết sẵn gửi Zalo (A.zaloMsg, A.zaloGo) (~20 giây); smoke-test tự gọi
 node scripts/module-test.js                              # khi đụng 7 màn Module khác viết bằng React (next/man/module/, từ vựng, luyện gõ...) (~30 giây); smoke-test tự gọi

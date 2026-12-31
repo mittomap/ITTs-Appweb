@@ -41,9 +41,10 @@ export const toiTuVan = (buoc: string) => {
   K().datBuoc(buoc);
   A.loc.hash = '#/tu-van';
 };
+/* Chữ nói Zalo thì logo Zalo (app.css tự tô xanh), còn lại là nút tư vấn: icon chat, màu chính (docs/10 mục 52b) */
 export const NutZalo = ({ cls = 'btn b-r', chu, bam }: { cls?: string; chu: string; bam?: () => void }) => (
   <button type="button" className={cls} data-gfzalo="" onClick={bam || (() => A.zaloAsk(K().tomTat(K().nay())))}>
-    <Icon ve={cls.includes('b-link') ? 'zalo' : 'chat'} s={16} />
+    <Icon ve={/zalo/i.test(chu) ? 'zalo' : 'chat'} s={16} />
     {' ' + chu}
   </button>
 );
