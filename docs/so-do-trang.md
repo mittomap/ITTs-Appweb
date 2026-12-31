@@ -96,7 +96,7 @@ Trang khóa đang có: `vstep`, `aptis`, `vstep-a2`, `vstep-a2ft`, `vstep-b1`, `
 | Trải nghiệm học viên | Thư viện kiến thức trợ lý (Câu trả lời, Chưa trả lời được, Chữ & gợi ý) `/admin/assist/`<br>Bạn đồng hành `/admin/BUDDIES/`<br>Lời nhắn theo ngữ cảnh `/admin/BUBBLES/`<br>Danh hiệu (Sưu tầm, Cuối phần) `/admin/COURSE_TITLES/`<br>Chữ trên app (Theo trang, Đã sửa trực tiếp trên app) `/admin/uitext/` |
 | Hướng dẫn học viên | Tour học viên (Học viên, Cổng Mentor, Trang quản trị) `/admin/TOUR/`<br>Mẹo lần đầu `/admin/HINTS/` |
 | Hướng dẫn nhân sự | Hướng dẫn sử dụng (Các việc, Sửa sổ tay công việc) `/admin/guide/`<br>Tour quản trị & Mentor (Trang quản trị, Cổng Mentor) `/admin/ADMIN_TOUR/` |
-| Cài đặt | Thông tin trung tâm `/admin/CONTACT/`<br>Quy tắc học `/admin/RULES/`<br>Bản học thử `/admin/demo/`<br>Cỡ hiển thị `/admin/DISPLAY/`<br>Xuất bản & sao lưu `/admin/publish/`<br>Lịch sử thay đổi `/admin/history/` |
+| Cài đặt | Thông tin trung tâm `/admin/CONTACT/`<br>Quy tắc học `/admin/RULES/`<br>Bản học thử `/admin/demo/`<br>Cỡ hiển thị `/admin/DISPLAY/`<br>Đo lường quảng cáo `/admin/doluong/`<br>Xuất bản & sao lưu `/admin/publish/`<br>Lịch sử thay đổi `/admin/history/` |
 
 ## Cổng Mentor `/mentor/` (Mentor có mã đăng nhập)
 

@@ -791,6 +791,7 @@ export interface AppCu {
     user(): { id: string; phone?: string } | null;
     removeAccount(): void;
   };
+  doLuong?: { co(): boolean }; /* đo lường quảng cáo (src/js/do-luong.js): nơi này có dùng cookie không */
   UI_TEXT?: Record<string, string>;
   uiRaw(k: string): string | undefined;
   muaOn(): boolean;
@@ -1161,6 +1162,7 @@ export interface AppCu {
   goalLeft(R: KetQua): (HetHan & { conNgay: number; canNgay: number }) | null;
   morph(el: Element, html: string): void;
   syncPath(): void;
+  loiRaBai(cid: string, ten?: string): { href: string; ten: string };
   _ctabQuiet?: boolean;
   _veDau?: number;
   /* Giá, gói */

@@ -109,3 +109,21 @@ Còn chờ chốt: điểm lấy từ bài nào, thang 100 hay thang 10 như cá
 - `smoke-test.js` luôn chạy; `url-test.js` khi đụng URL; `float-audit.js` khi đụng phần nổi.
 
 **Gửi dữ liệu lên Google Apps Script (mọi luồng):** không đặt tên trường là `sid` hay `c`, Google trả lỗi 400 trước khi mã .gs chạy. Viết máy chủ giả mới thì gọi `scripts/ten-cam.js`.
+
+## Đo lường quảng cáo (31/12/2026)
+
+| File | Việc |
+|---|---|
+| `src/js/do-luong.js` | Meta Pixel, Google Tag Manager, thanh hỏi cookie, hộp Cài đặt cookie (chân trang khách, Hồ sơ), sự kiện `Contact`, `CompleteRegistration` |
+| `src/admin/do-luong-qt.js`, `next/man/quan-tri/do-luong.tsx` | admin › Cài đặt › Đo lường quảng cáo (`RULES.doLuong`): mã, công tắc, hai thẻ xác minh. Ô chỉ nhận đúng mẫu mã |
+| `next/lib/may-chu/meta.ts`, `next/app/api/do-luong/` | Conversions API, chỉ bản Next.js. Biến môi trường: `META_CAPI_ACCESS_TOKEN` (bí mật, chỉ ở Vercel), `META_DATASET_ID`, `META_API_VERSION`, `META_TEST_EVENT_CODE` (chỉ đặt lúc thử) |
+| `next/app/layout.tsx`, `xacMinh()` ở `next/lib/may-chu/google.ts` | Thẻ xác minh Facebook, Search Console lấy từ bản đã xuất bản |
+
+- Pixel chỉ tải khi bấm Đồng ý; Tag Manager tải ở chế độ từ chối tới lúc đó, chỉ ở app.thetutors.edu.vn. Không tải gì ở trang quản trị, Cổng Mentor, tài khoản quản trị, máy lập trình.
+- Vé tài trợ (`?ve=`), mã thành viên trong đường dẫn: trang đó không tải gì; đang đo mà bấm sang thì tải lại cả trang (`A.loc.chan`). Danh sách `TRANG`, `TS` là danh sách cho phép, trang mới chưa có tên thì mặc định không đo.
+- Web và app phân biệt bằng `site: 'web' / 'app'` trong dataLayer và bằng tên miền. Lựa chọn cookie dùng chung hai bên (cookie `itts-ck` trên `.thetutors.edu.vn`).
+- Đổi trang trong app: app tự báo lượt xem cho cả Pixel (`fbq.allowDuplicatePageViews`, thiếu là Facebook bỏ mọi lượt từ trang thứ hai) và Google Analytics (`page_view` qua dataLayer, trang đầu để GA4 tự đếm). Đừng bật thêm đếm theo lịch sử trình duyệt trong GTM, sẽ đếm đôi.
+- Lựa chọn cookie đọc cookie chung trước, bộ nhớ máy sau: đổi ý ở web thì app theo, và ngược lại.
+- Số điện thoại chỉ gửi bản băm, từ máy chủ, khi người học tự tích ô (`S.qc`, đồng bộ theo tài khoản, lần chọn sau cùng thắng, rút lại ở Hồ sơ). App gửi số đăng nhập kèm dấu mật khẩu, máy chủ khớp tài khoản mới băm; không bao giờ nhận số trần. Tắt câu hỏi ở app và web: công tắc "Hỏi gửi số điện thoại" trong admin (`RULES.doLuong.sdtOn`).
+- Pixel chạy cả ở bản GitHub Pages của đội ngũ: xem số liệu thật thì lọc theo tên miền app.thetutors.edu.vn.
+- Kiểm: `do-luong-test.js` (Facebook, Google giả). Chính sách bảo mật ghi ở web, đổi thứ gửi đi thì sửa chính sách trước.

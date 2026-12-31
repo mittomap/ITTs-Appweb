@@ -5,7 +5,7 @@ const { chromium } = require('./chu-thuong.js').hienThu();
 const B = process.env.BASE || 'http://localhost:8765/index.html', DAY = 864e5;
 const VA = ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
 const goi = (ids, ago, le) => ids.map((cid) => ({ name: cid, cid, kind: 'Khóa học', at: Date.now() - ago * DAY, months: 6, bundle: le ? undefined : cid.split('-')[0].toUpperCase(), price: 1, paid: 1 }));
-const WHO = { 'đang học': { L: goi(VA, 20), pf: { starts: { APTIS: 'aptis-b1ft' }, doiTocDo: 1, focus: { ex: 'APTIS', at: Date.now() } } }, 'chưa chọn chặng': { L: goi(VA, 1), pf: { focus: { ex: 'APTIS', at: Date.now() } } }, 'mua lẻ một chặng': { L: goi(['vstep-b1'], 20, 1), pf: {} }, 'hết hạn': { L: goi(VA, 240), pf: {} }, 'chưa mua': { L: [], pf: {} }, khách: { G: 1 } };
+const WHO = { 'đang học': { L: goi(VA, 20), pf: { starts: { APTIS: 'aptis-b1ft' }, doiTocDo: 1, focus: { ex: 'APTIS', at: Date.now() } } }, 'chưa chọn chặng': { L: goi(VA, 1), pf: { focus: { ex: 'APTIS', at: Date.now() } } }, 'mua lẻ một chặng': { L: goi(['vstep-b1'], 20, 1), pf: {} }, 'hết hạn': { L: goi(VA, 240), pf: {} }, 'chưa mua': { L: [], pf: {} } }; /* khách có trang chặng riêng (ChangKhach.tsx), soi ở khung-khach-test.js */
 let fail = 0; const say = (ok, t) => { if (!ok) fail++; console.log((ok ? 'OK  ' : 'LỖI ') + t); };
 (async () => {
   const b = await chromium.launch();

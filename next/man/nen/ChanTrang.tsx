@@ -128,6 +128,13 @@ export function ChanTrang() {
         <div className="mt-7 max-759:mt-4 pt-5 flex flex-col gap-1.5 text-13 [border-top:1px_solid_rgba(255,255,255,.14)] [&_p]:m-0">
           <p>{`© ${new Date().getFullYear()} ${C.company || 'The Tutors'}. ${D.biz}`}</p>
           <p>{boKy(D.legal, an)}</p>
+          {A.doLuong && A.doLuong.co() ? (
+            <p>
+              <button type="button" className="[border:0] [background:none] p-0 [font:inherit] text-inherit underline cursor-pointer" data-ck-mo="">
+                {A.uiTx('ckOpen')}
+              </button>
+            </p>
+          ) : null}
         </div>
       </div>
     </footer>

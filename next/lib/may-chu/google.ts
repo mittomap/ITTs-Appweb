@@ -5,7 +5,17 @@ import { coDb, db } from '../db';
 
 type Seo = Record<string, [string, string] | null>;
 export type Gg = { on: boolean; seo: Seo };
-const D = du as unknown as { goc: string; trang: Record<string, unknown>; seo: { googleOn: boolean; seo: Seo } };
+const D = du as unknown as { goc: string; trang: Record<string, unknown>; seo: { googleOn: boolean; seo: Seo; xacMinh?: XacMinh } };
+/* Hai thẻ xác minh tên miền (admin › Cài đặt › Đo lường quảng cáo, RULES.doLuong). Chưa xuất bản, database lỗi, chữ sai mẫu: theo mã nguồn, để không mất xác minh đang có */
+export type XacMinh = { fbVerify: string; ggVerify: string };
+export async function xacMinh(): Promise<XacMinh> {
+  const g = { ...(D.seo.xacMinh || { fbVerify: '', ggVerify: '' }) }; if (!coDb()) return g;
+  try {
+    const v = (await db.query("select data::jsonb->'RULES'->'doLuong' d from content_versions order by version_number desc limit 1")).rows[0]?.d;
+    if (v && typeof v === 'object') for (const k of ['fbVerify', 'ggVerify'] as const) if (typeof v[k] === 'string' && /^[\w-]{0,120}$/.test(v[k])) g[k] = v[k];
+  } catch { /* giữ theo mã nguồn */ }
+  return g;
+}
 export const GOC = D.goc.replace(/\/*$/, '/');
 
 /* Database lỗi thì ném lỗi ra ngoài: Next giữ trang đang có, không tự đổi giữa chặn và mở */

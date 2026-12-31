@@ -10,6 +10,7 @@ import './tu-van/TuVan';
 import './khach/HoiLoTrinh';
 import './khach/HocThu';
 import './khach/HocPhi';
+import './khach/ChangKhach';
 import './khach/NguoiDay';
 import './mua/GioHang';
 import './mua/ThanhToan';
