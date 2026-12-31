@@ -170,20 +170,6 @@ function HangBai({ c, d, S, dayDu, dang, moKhoa }: { c: KhoaHoc; d: Dong; S: Bai
         <div className="ck-nb flex flex-wrap gap-x-3 pl-13 pb-1.5">
           <Html h={A.notesBtns(s!, 'sn-btn')} />
         </div>
-<<<<<<< HEAD
-      </>
-    );
-    const cls = `cd-ses${x[3] !== 'learn' ? ' ' + x[3] : ''}${dang && !mo ? ' cho' : ''}`;
-    return dang ? (
-      <a key={i} className={cls} href={A.url.buoi(c.id, x[0])}>
-        {ruot}
-      </a>
-    ) : (
-      <div key={i} className={cls}>
-        {ruot}
-      </div>
-    );
-=======
       ) : null}
     </li>
   );
@@ -213,7 +199,6 @@ export function DanhSachBai({ c, dang, moKhoa }: { c: KhoaHoc; dang: boolean; mo
   const bam = (k: number) => {
     const nay = mo || [];
     datMo(nay.includes(k) ? nay.filter((z) => z !== k) : [...nay, k]);
->>>>>>> origin/main
   };
   return (
     <aside className="ck-ds card flex flex-col gap-3 p-4.5 max-640:p-3.5" aria-label={t('ckList')}>
