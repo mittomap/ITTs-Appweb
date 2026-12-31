@@ -91,7 +91,7 @@ export function GioiThieuGv({ toi }: { toi: RefObject<HTMLElement | null> }) {
               </svg>
               <div>
                 <b className="block text-17 leading-[1.4] max-759:text-16">{y.t}</b>
-                <span className="block text-14 leading-[1.5] text-ink2">{y.s.replace('{phut}', phut)}</span>
+                <span className="block text-14 leading-[1.5] text-ink2">{A.dien(y.s, { ...A.hanV(A.TUTOR), phut })}</span>
               </div>
             </li>
           ))}

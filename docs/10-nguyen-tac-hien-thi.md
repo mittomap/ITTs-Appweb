@@ -516,6 +516,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 
 ## 47. Số tháng là kết quả tư vấn, không thúc mua dài (anh 22/12/2026: "ko có cần khuyến khích mua nhiều làm gì, vì mình tư vấn cá nhân hoá")
 - Chỗ chọn số tháng (Tư vấn đạt mục tiêu, Học phí khách, Trang chủ khách, Mua thêm, Thanh toán, web giới thiệu) không có nhãn "tiết kiệm %", ngôi sao "Nên chọn", giá gạch do mua dài, câu "mua càng nhiều càng rẻ". Giá gạch chỉ dùng cho Early bird (có nhãn Early bird).
+- **Ngoại lệ anh chốt 31/12/2026: GIỮ dấu ★ "Mốc giảm sâu" dưới thanh số tháng, số ngày** (theo bảng của sale). Số tháng đặt sẵn vẫn theo lời khuyên, không vì ★; không thêm câu giục, nhãn % nào khác.
 - Thanh trượt đặt sẵn ở số tháng gợi ý theo lộ trình của học viên (`A.moNeed`). Dưới thanh trượt luôn có tổng tiền, giá mỗi tháng, và một câu so với lộ trình (`A.moFit`): vừa, thiếu (nói được gia hạn sau, không dọa), dư (nói nhẹ là dư). Chưa tư vấn thì thay bằng một câu minh bạch về bậc giá (`A.moTier`), không %.
 - Công thức giá giữ nguyên; chỉ đổi cách nói.
 - **Giá phải có ngữ cảnh** (anh 23/12/2026: "ko biết giá này là sao, tại sao mua luôn"): khách tới thẳng chỗ có giá thì thấy theo thứ tự giá 1 tháng, trả tiền thì được gì, cách biết mình cần mấy tháng. Khi chưa tư vấn, nút chính là Tư vấn lộ trình; mua thẳng vẫn được nhưng là nút phụ. Không đặt sẵn một số tháng mà khách không hiểu từ đâu ra (bắt đầu từ 1). Đã tư vấn thì nhắc lại điều khách đã chọn và lý do ra số tháng, lúc đó Mua mới là nút chính.

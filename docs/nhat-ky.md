@@ -8,6 +8,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 - [app] **Người học chọn được phông chữ** trong hộp Cỡ chữ: Nunito, Be Vietnam Pro, Andika; mặc định vẫn Plus Jakarta Sans. docs/10 mục 86.
 - [app][web] **Chữ thường đậm thêm một chút** (nét 500 lên 560), Team academic thấy phông mặc định hơi mỏng. docs/10 mục 69.
 - [app] **Nút Cỡ chữ trên thanh trên** (Team academic yêu cầu), bản đầu ba nút; app, trang quản trị, Cổng Mentor. docs/02 mục cuối, docs/10 mục 85.
+- [app] **Database: chỉ thêm bảng, không đổi bảng đang có** (dev dặn, Team academic chuyển lời): bỏ cột `orders.referral_code_id` khỏi bản 22 (chưa chạy trên Vercel), thay bằng bảng `referral_code_uses`. `kiem-bang` chặn sửa bảng cũ từ bản 22.
 - [app] **Sơ đồ database** (Team academic xin xem lại): đăng lại theo bản 22, phần chưa lên app.thetutors.edu.vn tô xanh; bảng mới quên đặt chỗ trên hình thì `npm run so-do` báo.
 - [app] **Nút Liên hệ trung tâm rút còn "Liên hệ"** (Team academic: "Liên hệ là đủ rồi"): nút, hộp mở ra, mục trong Hồ sơ. docs/02 mục Nút Hướng dẫn.
 - [app] **Mã giới thiệu ITTs lúc tạo tài khoản** (anh yêu cầu): nhân viên tự tạo tài khoản, nhập mã là có đủ VSTEP, APTIS và Mentor 1 tháng; quản lý ở admin › Tài trợ thành viên. Database thêm bảng `referral_codes`, cột `orders.referral_code_id` (bản 22, chưa lên Vercel). docs/02 mục cuối.
