@@ -452,7 +452,7 @@ Anh 30/12: "bỏ phông nền dâu tây phía sau cho tao". Trước đó (18/12
 - **Một thứ một chỗ vào, các chỗ liên quan nối nhau:** ba sổ câu sai chung một hàng thẻ (`A.wrongTabs`); mọi bài thầy giao gom ở `#/bai-giao`.
 - **Lựa chọn đi theo người học:** chọn VSTEP hay APTIS ở một trang thì trang khác giữ (`A.pickExam`).
 - **Không có trang cụt:** link sai, link của tài khoản khác, chưa đăng nhập đều nói vì sao và có nút đi tiếp (`A.views.notFound`, `GUEST_WALL`).
-- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; trên thanh trên cùng có nút Hướng dẫn (xem hướng dẫn, hỏi bé) và nút Liên hệ trung tâm (mục 73).
+- **Thanh dưới điện thoại tối đa 6 mục**, mục cuối là "Thêm" chứa đủ các khu còn lại; trên thanh trên cùng có nút Hướng dẫn (xem hướng dẫn, hỏi bé) và nút Liên hệ (mục 73).
 - Kiểm tự động: `scripts/ux-test.js`.
 
 ## 41. Trang vào bằng link, bằng mã: tính đủ người mở trước khi vẽ (22/12/2026, anh: "lỡ họ chưa đăng nhập thì sao????")
@@ -776,7 +776,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 - **Mục đang mở giữ màu riêng của biểu tượng**, nhận ra nhờ nền nhạt và chữ đậm màu bé (điện thoại: chữ đậm màu bé).
 - Màu phải đủ rõ trên nền trắng và nền mục đang mở (tương phản từ 3:1 trên nền trắng).
 - Thêm mục menu mới thì thêm một màu vào `DISPLAY.navMau` (khóa là tên icon; ba kỳ thi dùng khóa vstep, aptis, toeic) và một ô ở `KF['DISPLAY.navMau']` trong `admin.js`. Sửa màu: admin › Cỡ hiển thị. Kiểm: `scripts/mau-menu-test.js`.
-- **Hộp Liên hệ trung tâm, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
+- **Hộp Liên hệ, hộp Hướng dẫn** (31/12/2026, Team academic: "thêm màu cho các icon thẻ gợi ý"): mỗi dòng một màu, Hỏi Mentor cùng màu với menu, Zalo giữ logo. Dòng mới thì truyền tên icon vào tham số cuối của `item` (`views/hub.js`), icon không có ở menu thì mượn màu qua `MUON` (`util.js`).
 - **Mục con cũng có biểu tượng** (30/12/2026, Team academic: "Thêm icon cho 2 Vstep, Aptis"): nhánh nào trong menu trái cũng vậy, để chữ thẳng hàng. Màu mục con khác mọi mục đang thấy trong menu.
 - **Menu trang quản trị, Cổng Mentor và Quản trị web cũng vậy** (30/12/2026, Team academic: "Thêm màu cho các icon trong admin"): mỗi mục, mỗi nhóm một màu, hai dòng đứng cạnh nhau phải khác hẳn nhau. **Mục con trong nhóm cũng có biểu tượng** (31/12/2026, Team academic: "thêm icon cho các thẻ con còn thiếu"): hình khác nhau trong cùng nhóm, lấy màu của nhóm cha, cỡ 16 px. Chỗ khác cần hình nhóm thì dùng lại đúng hình, màu của menu (`mau` ở `next/man/quan-tri/khung.tsx`). Mục mới phải khai `ic` (admin: `SECTIONS`, web: `icon`). Mũi tên mở nhóm, Đăng xuất giữ màu chữ. App, Cổng Mentor: `DISPLAY.navMauQt` (`A.mauMucQt`, khóa là tên icon ở `SECTIONS`), sửa ở Cỡ hiển thị; thêm nhóm mới thì thêm một màu và một ô ở `KF['DISPLAY.navMauQt']`. Quản trị web: `GMAU` trong `assets/admin/admin.js` của repo web.
 

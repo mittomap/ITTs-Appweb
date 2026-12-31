@@ -34,6 +34,9 @@ if (fs.existsSync(ordNew)) put(files.find((f) => /^order\.gs$/i.test(f)) || 'ord
 /* tk.gs (tài khoản học viên): cùng chỗ */
 const tkNew = path.join(path.dirname(mentorNew), 'tk.gs');
 if (fs.existsSync(tkNew)) put(files.find((f) => /^tk\.gs$/i.test(f)) || 'tk.gs', fs.readFileSync(tkNew, 'utf8'));
+/* ma.gs (mã giới thiệu nhập lúc tạo tài khoản): cùng chỗ */
+const maNew = path.join(path.dirname(mentorNew), 'ma.gs');
+if (fs.existsSync(maNew)) put(files.find((f) => /^ma\.gs$/i.test(f)) || 'ma.gs', fs.readFileSync(maNew, 'utf8'));
 
 /* thi.gs (đăng ký thi): cùng chỗ */
 const thiNew = path.join(path.dirname(mentorNew), 'thi.gs');

@@ -54,7 +54,7 @@ function tkOpen(o, p) {
   if (dev && !biet && (p.vao === '1' || (o.devs || []).length < 3)) { o.devs = (o.devs || []).concat(dev).slice(-3); o._moi = 1; } return null;
 }
 /* thu: lệnh thu hồi { loai: 'app' | 'mentor', kt }. thang, ngay của lệnh này là 0 nên app bản cũ bỏ qua, không hiểu nhầm thành cấp thêm */
-function tkCapRa(o) { return (o.cap || []).map(function (c) { var r = { id: c.id, at: c.at, kt: c.kt, thang: c.thang, ngay: c.ngay, ly: c.ly }; if (c.thu) r.thu = c.thu; return r; }); }
+function tkCapRa(o) { return (o.cap || []).map(function (c) { var r = { id: c.id, at: c.at, kt: c.kt, thang: c.thang, ngay: c.ngay, ly: c.ly }; if (c.mm) r.mm = c.mm; /* tháng Mentor, chỉ lần cấp từ mã giới thiệu (ma.gs) */ if (c.thu) r.thu = c.thu; return r; }); }
 /* Giữ 60 lần gần nhất và mọi lần app chưa nhận */
 function tkCapGon(L) { return L.filter(function (c, i) { return !c.nhan || (c.thu && c.thu.loai === 'mentor') /* mốc tính quyền Mentor */ || i >= L.length - 60; }); }
 function tkAdmOk(key) { return typeof afiAdminOk === 'function' ? afiAdminOk(key) : mqProp('MENTOR_KEY').length >= 8 && String(key || '') === mqProp('MENTOR_KEY'); }
@@ -114,6 +114,7 @@ function tkXem(phone) {
 function tkRoute(p) {
   var act = String(p.action || '').replace(/^mentor_tk_/, ''), now = Date.now(), phone = tkPhone(p.phone), o, e;
   if (act === 'ping') return { ok: true, tk: 1 };
+  if (act === 'maghi') return typeof maGhi === 'function' ? maGhi(p) : tkErr('action');
   if (act === 'reset') {
     if (!(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return tkErr('key'); }
     o = phone && tkFind(phone); if (!o) return tkErr('none');
@@ -131,7 +132,7 @@ function tkRoute(p) {
     if (!phone) return tkErr('bad'); o = tkFind(phone); var C = o ? o.cap || [] : tkCho(phone), ghi = function (L) { if (o) { o.cap = L; tkSave(o, o._data); } else tkCho(phone, L); C = L; SpreadsheetApp.flush(); }, ra = function () { return { ok: true, co: o ? 1 : 0, name: o ? o.name : '', what: o ? o.what : '', cap: C }; };
     if (p.xem === '1') return ra();
     /* Thu lại lần cấp chưa tới máy học viên (gõ nhầm số). Học viên nhận rồi thì thôi */
-    if (p.huy) { var hu = C.filter(function (c) { return c.id === String(p.huy); })[0]; if (hu && hu.nhan) return tkErr('nhan'); if (hu) ghi(C.filter(function (c) { return c !== hu; })); return ra(); }
+    if (p.huy) { var hu = C.filter(function (c) { return c.id === String(p.huy); })[0]; if (hu && hu.nhan) return tkErr('nhan'); if (hu) { ghi(C.filter(function (c) { return c !== hu; })); maTra(hu.id, phone); } return ra(); }
     var cid = String(p.id || ''), kt = /^[A-Z0-9]{2,12}$/.test(p.kt || '') ? p.kt : '', thu = /^(app|mentor)$/.test(p.thu || '') ? p.thu : '', ly = ordTkStr(p.ly, 80), th = Math.round(+p.thang || 0), ng = Math.round(+p.ngay || 0);
     if (!/^[a-z0-9]{8,24}$/.test(cid) || !(th >= 0 && th <= 36) || !(ng >= 0 && ng <= 60) || (thu ? th || ng || !ly || (thu === 'app' && !kt) : (!th && !ng) || (th && !kt))) return tkErr('bad'); if (thu && !o) return tkErr('none');
     if (!C.some(function (c) { return c.id === cid; })) { var g = { id: cid, at: now, kt: th ? kt : '', thang: th, ngay: ng, ly: ly, by: ordTkStr(p.by, 60) }; if (thu) g.thu = { loai: thu, kt: thu === 'app' ? kt : '' }; ghi(tkCapGon(C.concat(g))); }
@@ -158,6 +159,8 @@ function tkRoute(p) {
   }
   if (!o) return tkErr('none'); if ((e = tkOpen(o, p))) return e;
   if (act === 'get') { if (o._moi) { tkSave(o, o._data); SpreadsheetApp.flush(); } return tkOut(o, p.rev); }
+  /* Mã giới thiệu (ma.gs): app gửi ngay sau khi tài khoản đã lên máy chủ */
+  if (act === 'ma') return typeof maNhan === 'function' ? maNhan(p, o) : tkErr('action');
   if (act === 'pass') { var nk = tkMark(p.nk); if (!nk) return tkErr('bad'); o.h = mqHash('tk|' + nk); o.tmp = ''; o.reset = 0; o.tam = 0; o.devs = tkDev(p.dev) ? [tkDev(p.dev)] : []; tkSave(o, o._data); SpreadsheetApp.flush(); return { ok: true }; }
   return tkErr('action');
 }

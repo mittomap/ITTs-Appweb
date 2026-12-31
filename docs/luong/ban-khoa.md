@@ -69,6 +69,8 @@ Trang Khóa học, bán theo đầu ra, bảng giá, Early bird, Mua thêm, gi�
 
 Module không bán, không tặng từ 30/12/2026 (mở hết cho mọi người). Được tư vấn trước `A.CONSULT`, thanh toán `A.PAYMENT`: `data/settings.js`.
 
+**Mã giới thiệu lúc tạo tài khoản** (ITTs, 31/12/2026) khác `PROMOS` (mã giảm ở thanh toán): máy chủ tự cấp gói, `ma.gs`, docs/luong/nen-chung.md.
+
 **Cấp, thu hồi gói ngoài app:** admin › Học viên, `src/admin/hoc-vien.js` (`cap`, `thu`), máy chủ `tk.gs` act `cap` (`xem=1` chỉ xem, `huy=<id>` rút lại, `thu=app` hoặc `mentor` thu hồi; app đóng gói ở `js/thu-hoi.js`), app nhận ở `dong-bo.js` `nhanCap`, mở khóa ở `afi.js` `A.afi.moCap`. Mỗi lần cấp có mã riêng, mã đã nhận nằm ở `store.caps`: không bao giờ cộng hai lần. Kiểm: `tk-test.js`.
 
 ## Dữ liệu học viên đã có, dùng lại
