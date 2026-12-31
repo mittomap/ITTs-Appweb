@@ -21,6 +21,11 @@ export async function moTaiTro(c: Db, ai: string) {
   D.backup = () => { if (!D.doi.sao) D.saoCu = ['P', 'G'].flatMap((k) => D[k].map((x: any) => [k, J(x)])); D.doi.sao = true; }; return D;
 }
 
+/* Mỗi trưởng nhóm ở sponsor_records một dòng sponsor_members; số của họ có tài khoản thì nối. Xóa trưởng nhóm thì dòng tự mất theo khóa ngoại */
+export async function noiTruongNhom(c: Db) {
+  await c.query("insert into sponsor_members (role, sponsor_record_id) select 'group_lead', r.id from sponsor_records r where r.record_type = 'leader' and not exists (select 1 from sponsor_members m where m.sponsor_record_id = r.id)");
+  await c.query("update sponsor_members m set account_id = x.a from (select r.id, a.id a from sponsor_records r left join accounts a on a.login_phone = nullif(r.data->>'phone', '') where r.record_type = 'leader') x where x.id = m.sponsor_record_id and m.account_id is distinct from x.a");
+}
 const HS = `insert into sponsor_records (record_type, code, name, data) values ($1,$2,$3,$4) on conflict (record_type, code) do update set name = excluded.name, data = excluded.data, updated_at = now()`;
 export async function ghiTaiTro(c: Db, D: any) {
   const d = D.doi, up: [any, string][] = [...d.up], cot = (g: any) => [g.p || '', g.cl || '', g.o || g.l || '', String(g.n || ''), String(g.ph || ''), Number(g.snap?.months) || 0, gio(g.at) || new Date(), gio(g.snap?.until), gio(g.actAt), gio(g.offAt), J(g)];
@@ -28,6 +33,7 @@ export async function ghiTaiTro(c: Db, D: any) {
   if (d.rm.length) { const bo = new Set(d.rm.map((x: any[]) => x.join('|'))), xoa: Record<string, string[]> = { G: [], h: [] }; D.pg.forEach((i: string, x: any) => { const k = D.loai.get(x); if (bo.has(k + '|' + x.id)) xoa[k === 'G' ? 'G' : 'h'].push(i); });
     await c.query('delete from sponsor_codes where id = any($1)', [xoa.G]); await c.query('delete from sponsor_records where id = any($1)', [xoa.h]); }
   for (const [x, k] of up) if (k !== 'G') await c.query(HS, [LOAI[k], x.id, String(x.name || ''), J(x)]); /* hồ sơ trước: mã trỏ tới */
+  if (up.some(([, k]) => k === 'L')) await noiTruongNhom(c);
   for (const k of Object.keys(d.set)) await c.query(HS, ['setting', k, '', J(d.set[k])]);
   const noi = ['campaign', 'club', 'leader'].map((t, i) => `(select id from sponsor_records where record_type = '${t}' and code = $${i + 1})`).join(', ');
   for (const [g, k] of up) if (k === 'G') { const i = D.pg.get(g);
@@ -43,12 +49,27 @@ async function nhatKy(p: P): Promise<TraLoi> {
   return { ok: true, rows: (await db.query("select sort_order::float8 id, data from sponsor_logs where sort_order < $1 and ($2 = '' or voucher_code = $2) and action <> 'sao-luu' order by sort_order desc limit 100", [truoc, w])).rows.map((r) => ({ id: r.id, ...r.data })) };
 }
 
+/* Nhật ký ghi tên nhân viên; vào bằng mật khẩu máy chủ thì chỉ biết là quản trị */
+const nguoiLam = (p: P) => 'admin' + (p.nvId ? ':' + p.by : '');
 /* ghi = false: chưa có khóa ghi, gặp việc phải ghi thì trả null để gọi lại trong khóa */
 async function chay(c: Db, act: string, p: P, ghi: boolean): Promise<TraLoi | null> {
-  const qt = L.laQT(act, p), ai = qt ? 'admin' : '', now = Date.now(); if (!ghi && !L.chiXem(act, p)) return null;
+  const qt = L.laQT(act, p), ai = qt ? nguoiLam(p) : '', now = Date.now(); if (!ghi && !L.chiXem(act, p)) return null;
   let D = await moTaiTro(c, ai); if (L.can(D.S, now)) { if (!ghi) return null; L.chuanBi(D, now); await ghiTaiTro(c, D); D = await moTaiTro(c, D.ai || ai); }
   const r = qt ? L.quanTri(act, p, D, now) : L.congKhai(act, p, D, now); if (!D.ban() || !L.lucGhi(act, r, p) || (act === 'exams' && p.dry === '1')) return r;
   if (!ghi) return null; await ghiTaiTro(c, D); return r;
+}
+
+/* Leader gọi (nhan-vien.ts): việc không đụng chính sách làm luôn, phần đụng chính sách trả ở xin để ghi vào policy_requests. tt: Leader tài trợ */
+export async function soanTaiTro(c: Db, act: string, p: P, tt: boolean): Promise<{ r: TraLoi; xin?: { t: string; d: any } }> {
+  if (!(await giuMa(c))) return { r: loi('old') };
+  const now = Date.now(), D = await moTaiTro(c, nguoiLam(p)), S = L.soanLam(act, p, D, now, tt); if (S.error) return { r: S as TraLoi };
+  let r: TraLoi = { ok: true }; if (S.lam) { r = L.quanTri(S.lam.act, S.lam.p, D, now); if (!r.ok) return { r }; }
+  let xin; if (S.xin) { const X = L.soanXin(S.xin(r.id), S.lam ? L.moD(JSON.parse(J({ T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S: D.S })), '') : await moTaiTro(c, ''), now); if (!X.ok) return { r: X }; xin = { t: X.t, d: X.d }; } /* chạy thử trên bản chép: sai thì không ghi gì cả */
+  if (S.lam) await ghiTaiTro(c, D); else r = L.quanTri('admin', {}, D, now); return { r, xin };
+}
+/* Người duyệt đồng ý: chạy lệnh đã soạn, nhật ký ghi cả người soạn lẫn người duyệt */
+export async function duyetTaiTro(c: Db, d: any, ai: string): Promise<TraLoi> {
+  if (!(await giuMa(c))) return loi('old'); const D = await moTaiTro(c, 'admin:' + ai), r = L.duyetXin(d, D, Date.now()); if (r.ok) await ghiTaiTro(c, D); return r.ok ? { ok: true } : r;
 }
 
 export async function taiTro(p: P): Promise<TraLoi> {

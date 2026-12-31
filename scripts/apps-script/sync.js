@@ -40,13 +40,16 @@ if (fs.existsSync(tkNew)) put(files.find((f) => /^tk\.gs$/i.test(f)) || 'tk.gs',
 /* ma.gs (mã giới thiệu nhập lúc tạo tài khoản): cùng chỗ */
 const maNew = path.join(path.dirname(mentorNew), 'ma.gs');
 if (fs.existsSync(maNew)) put(files.find((f) => /^ma\.gs$/i.test(f)) || 'ma.gs', fs.readFileSync(maNew, 'utf8'));
+/* nv.gs (nhân viên theo vai trò): cùng chỗ */
+const nvNew = path.join(path.dirname(mentorNew), 'nv.gs');
+if (fs.existsSync(nvNew)) put(files.find((f) => /^nv\.gs$/i.test(f)) || 'nv.gs', fs.readFileSync(nvNew, 'utf8'));
 
 /* thi.gs (đăng ký thi): cùng chỗ */
 const thiNew = path.join(path.dirname(mentorNew), 'thi.gs');
 if (fs.existsSync(thiNew)) put(files.find((f) => /^thi\.gs$/i.test(f)) || 'thi.gs', fs.readFileSync(thiNew, 'utf8'));
 
 /* File nhận form */
-const formFile = files.find((f) => f !== mentorFile && !/^(afi|afi-luat|bai|order|hoi|tk|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+const formFile = files.find((f) => f !== mentorFile && !/^(afi|afi-luat|bai|order|hoi|tk|ma|nv|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
 if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
 else {
   const cur = read(formFile);

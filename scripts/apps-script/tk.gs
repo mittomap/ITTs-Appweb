@@ -31,7 +31,7 @@ function tkFind(phone) {
   o._row = f.getRow(); o.what = String(r[4] || ''); o._data = r.slice(TK_COL).map(function (x) { return String(x).replace(/^~/, ''); }).join(''); return o;
 }
 function tkSave(o, data) {
-  var sh = tkSheet(), meta = { phone: o.phone, name: o.name, h: o.h, at: o.at, up: o.up, rev: o.rev, reset: o.reset || 0, tmp: o.tmp || '', tam: o.tam || 0, devs: o.devs || [], cap: o.cap || [], mt: o.mt || { d: [], f: 0 } /* ngày Mentor đã dùng, câu hỏi thử đã gửi: chỉ mentor.gs mqDung ghi */, khoa: o.khoa || '' /* tạm khóa: { at, ly, by }, chỉ act khoa ghi */ }, cells = [];
+  var sh = tkSheet(), meta = { phone: o.phone, name: o.name, h: o.h, at: o.at, up: o.up, rev: o.rev, reset: o.reset || 0, tmp: o.tmp || '', tam: o.tam || 0, devs: o.devs || [], cap: o.cap || [], mt: o.mt || { d: [], f: 0 } /* ngày Mentor đã dùng, câu hỏi thử đã gửi: chỉ mentor.gs mqDung ghi */, khoa: o.khoa || '' /* tạm khóa: { at, ly, by }, chỉ act khoa ghi */, tv: o.tv || '' /* mã nhân viên tư vấn đang phụ trách, chỉ nv.gs ghi */, nv: o.nv || 0 /* tài khoản tạo cho nhân viên, chưa học trên app: trang Học viên không kể */ }, cells = [];
   /* Dấu ~ đầu ô: Sheet không hiểu nhầm thành công thức hay số */
   for (var i = 0; i < TK_MAX; i++) { var s = data.slice(i * TK_CUT, (i + 1) * TK_CUT); cells.push(s ? '~' + s : ''); }
   var row = ['ĐT ' + o.phone, mqTxt(o.name), mqTime(o.at), mqTime(o.up), mqTxt(o.what || ''), JSON.stringify(meta)].concat(cells);
@@ -75,13 +75,16 @@ function tkTinh(what, nay, luu) {
 function tkBoDau(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').toLowerCase(); }
 function tkDoc(p) {
   if (!tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('key'); }
-  if (String(p.action) === 'mentor_tk_xem') return tkXem(tkPhone(p.phone));
+  var TV = {}, thay = String(p.nvTv || '').split(','); if (typeof nvDs === 'function') nvDs().forEach(function (e) { TV[e.id] = e; });
+  /* Sale chỉ thấy học viên mình phụ trách; Leader tư vấn thấy cả nhóm và học viên chưa ai phụ trách ('-'). nvTv do nv.gs đặt */
+  var duoc = function (o) { return !p.nvTv || thay.indexOf(TV[o.tv] ? o.tv : '-') >= 0; };
+  if (String(p.action) === 'mentor_tk_xem') { if (p.nvTv) { var o0 = tkFind(tkPhone(p.phone)); if (!o0 || o0.nv || !duoc(o0)) return tkErr('quyen'); } return tkXem(tkPhone(p.phone)); }
   var sh = tkSheet(), n = sh.getLastRow() - 1, nay = mqDay(Date.now()), q = tkBoDau(p.q).trim(), so = q.replace(/\D/g, ''), tu = Math.max(0, parseInt(p.tu, 10) || 0), dem = { tat: 0, co: 0, het: 0, chua: 0, cu: 0, khoa: 0 };
   var L = (n > 0 ? sh.getRange(2, 1, n, TK_COL).getValues() : []).reduce(function (R, r) {
-    var o; try { o = JSON.parse(r[TK_COL - 1]); } catch (e) { return R; }
+    var o; try { o = JSON.parse(r[TK_COL - 1]); } catch (e) { return R; } if (o.nv || !duoc(o)) return R;
     var ten = tkBoDau(o.name), cho = (o.cap || []).filter(function (c) { return !c.nhan; }).length, w = String(r[4] || '');
     if (q && !(so.length >= 3 && so.length === q.replace(/[\s.+-]/g, '').length ? o.phone.indexOf(so.replace(/^84(?=\d{9}$)/, '0')) >= 0 : ten.indexOf(q) >= 0)) return R;
-    var x = { sdt: o.phone, ten: o.name || '', tao: +o.at || 0, luu: +o.up || 0, what: w, tt: tkTinh(w, nay, +o.up || 0), khoa: o.khoa ? 1 : 0, cho: cho };
+    var x = { sdt: o.phone, ten: o.name || '', tao: +o.at || 0, luu: +o.up || 0, what: w, tt: tkTinh(w, nay, +o.up || 0), khoa: o.khoa ? 1 : 0, cho: cho, tv: TV[o.tv] ? o.tv : '', tvTen: TV[o.tv] ? TV[o.tv].ten || '' : '' };
     dem.tat++; dem[x.tt]++; if (x.khoa) dem.khoa++; R.push(x); return R;
   }, []).filter(function (x) { return !dem.hasOwnProperty(p.loc) || p.loc === 'tat' || (p.loc === 'khoa' ? x.khoa : x.tt === p.loc); }).sort(function (a, b) { return b.luu - a.luu; });
   return { ok: true, dem: dem, tong: L.length, ds: L.slice(tu, tu + 50) };
@@ -117,7 +120,7 @@ function tkRoute(p) {
   if (act === 'maghi') return typeof maGhi === 'function' ? maGhi(p) : tkErr('action');
   if (act === 'reset') {
     if (!(typeof afiAdminOk === 'function' ? afiAdminOk(p.key) : (mqProp('MENTOR_KEY').length >= 8 && String(p.key || '') === mqProp('MENTOR_KEY')))) { Utilities.sleep(1200); return tkErr('key'); }
-    o = phone && tkFind(phone); if (!o) return tkErr('none');
+    o = phone && tkFind(phone); if (!o) return tkErr('none'); if (typeof nvLa === 'function' && nvLa(phone)) return tkErr('nv'); /* mật khẩu của nhân viên cấp ở trang Nhân viên */
     /* Mật khẩu tạm 6 chữ số, app băm giống js/dong-bo.js (mark) */
     var tam = String(100000 + parseInt(mqHash(Utilities.getUuid()).slice(0, 8), 16) % 900000);
     var pk0 = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'itts-tk|' + phone + '|' + tam, Utilities.Charset.UTF_8).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('');
@@ -153,7 +156,7 @@ function tkRoute(p) {
     if (o) { if ((e = tkOpen(o, p))) return e; if (+p.rev !== o.rev) { var q = tkOut(o, -1); q.ok = false; q.error = 'old'; return q; } }
     else { o = { phone: phone, h: mqHash('tk|' + tkMark(p.pk)), at: now, rev: 0, devs: tkDev(p.dev) ? [tkDev(p.dev)] : [], cap: tkCho(phone) }; moiTao = o.cap.length; }
     var nh = String(p.nhan || '').split(','); (o.cap || []).forEach(function (c) { if (!c.nhan && nh.indexOf(c.id) >= 0) c.nhan = now; }); /* mã app đã nhận */
-    o.name = String(p.name || o.name || '').replace(/[<>]/g, '').trim().slice(0, 80); o.what = String(p.what || '').replace(/[<>]/g, '').slice(0, 200); o.up = now; o.rev++;
+    o.name = String(p.name || o.name || '').replace(/[<>]/g, '').trim().slice(0, 80); o.what = String(p.what || '').replace(/[<>]/g, '').slice(0, 200); o.up = now; o.rev++; o.nv = 0;
     if (tkDev(p.dev) && o.devs && o.devs.indexOf(tkDev(p.dev)) >= 0) o.devs = o.devs.filter(function (x) { return x !== tkDev(p.dev); }).concat(tkDev(p.dev)); /* máy vừa lưu bài đứng cuối, máy lâu không dùng bị đẩy ra trước */
     tkSave(o, data); if (moiTao) tkCho(phone, []); SpreadsheetApp.flush(); return { ok: true, rev: o.rev, cap: tkCapRa(o) };
   }

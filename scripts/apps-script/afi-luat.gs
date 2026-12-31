@@ -156,7 +156,7 @@ function afiLuat(H) {
   const newCode = (D) => { let c = rand(8); while (/^TV/.test(c) || D.G.some((g) => g.c === c)) c = rand(8); return c; }; /* bắt đầu bằng TV sẽ lẫn với tiền tố TV- */
 
   /* ---------- Quản trị ---------- */
-  const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|lead|leadtok|leaddel|leadoff|revoke|goi|doi|resetdev|recv|vidset|exams|vhdel|vhnew|nhatky)$/;
+  const ADM = /^(admin|truong|truongdel|clb|clbdel|nhanh|bangiao|prog|progdel|tran|lead|leadtok|leaddel|leadoff|revoke|goi|doi|resetdev|recv|vidset|exams|vhdel|vhnew|nhatky)$/;
   function adminView(D, now) {
     return { ok: true, now, exams: exams(D), demo: Object.keys(DEMO).map((id) => ({ id, name: DEMO[id].name, on: get(D.T, id) && D.S['seed_' + id] !== 0 ? 1 : 0 })), truong: D.T, clb: D.C, pc: D.A,
       progs: D.P.map((x) => Object.assign(clone(x), { used: used(D, { p: x.id }, now), all: D.G.filter((g) => g.p === x.id).length, shut: shut(D, x, now) })),
@@ -198,7 +198,7 @@ function afiLuat(H) {
   }
   const undo = (D, g, now, by) => { g.offAt = now; g.offBy = by; D.save('G', g); D.log('thu-hoi', { g: g.c, p: g.p, c: g.cl, l: own(g) }); };
   function admin(act, p, D, now) {
-    let v = json(p.v), x, extra = {}; if (/^(truong|clb|nhanh|bangiao|prog|lead)$/.test(act) && !v) return err('Dữ liệu gửi lên không đọc được.');
+    let v = json(p.v), x, extra = {}; if (/^(truong|clb|nhanh|bangiao|prog|tran|lead)$/.test(act) && !v) return err('Dữ liệu gửi lên không đọc được.');
     const find = (k) => (v.id ? get(D[k], String(v.id)) : null);
     if (act === 'truong') {
       x = find('T'); if (v.id && !x) return err('Không tìm thấy trường này.'); const name = str(v.name, 80); if (name.length < 2) return err('Nhập tên trường.');
@@ -259,6 +259,10 @@ function afiLuat(H) {
       const was = JSON.stringify(l.caps); Object.assign(l, { on: v.on !== false, vn: int(v.vn, 0, 10, 0), vdue: dayOf(v.vdue), caps }); D.save('L', l); setClubs(D, l, cls.map((c) => c.id), now);
       if (v.ends) D.A.forEach((a) => { if (a.l === l.id && (!a.to || a.to > now) && a.c in v.ends) { const e = dayOf(v.ends[a.c]), to = e ? Date.parse(e + 'T00:00:00+07:00') + DAY : 0; if (to !== (a.to || 0)) { a.to = to && to <= now ? now : to; D.save('A', a); D.log('phan-cong-ngay', { l: l.id, c: a.c, ct: { den: e } }); } } });
       if (was !== JSON.stringify(caps)) D.log('tran', { l: l.id, ct: { tran: caps } }); D.log('nhom', { l: l.id, ct: { ten: l.name, on: l.on } }); extra.id = l.id;
+    } else if (act === 'tran') { /* chỉ đổi số suất của một trưởng nhóm (k = L) hoặc giới hạn của một câu lạc bộ (k = C): phần leader soạn, chờ duyệt. cu: số lúc soạn */
+      x = get(v.k === 'C' ? D.C : D.L, String(v.id || '')); if (!x) return err(v.k === 'C' ? NOCLUB : NOLEAD); const caps = capsIn(D, v.caps); if (sapKhoa(x.caps) !== sapKhoa(v.cu)) return err(LECH);
+      if (v.k !== 'C') { const cls = clubsOf(D, x.id, now), lost = Object.keys(caps).find((k) => cls.length && !cls.some((c) => fits(get(D.P, k), c)) && caps[k] !== (x.caps || {})[k]); if (lost) return err('Đợt ' + get(D.P, lost).name + ' không dành cho trường của người này.'); const bad = demoBad(D, x, cls, caps); if (bad) return err(bad); }
+      x.caps = caps; D.save(v.k === 'C' ? 'C' : 'L', x); D.log(v.k === 'C' ? 'clb' : 'tran', v.k === 'C' ? { c: x.id, ct: { ten: x.name, on: x.on, gioiHan: caps } } : { l: x.id, ct: { tran: caps } }); extra.id = x.id;
     } else if (act === 'leadtok') {
       x = get(D.L, p.id); if (!x) return err(NOLEAD); if (demoTok(x)) return err('Mã của người này là mã cố định, không đổi được.');
       const t = newTok(); if (ittsMo(D, x)) D.set('itts_mo', 0); x.h = tokHash(t); x.tokAt = now; delete x.tok; /* chỉ giữ bản băm */ D.save('L', x); D.newTok = t; D.log('doi-ma-tn', { l: x.id }); extra.id = x.id;
@@ -288,6 +292,34 @@ function afiLuat(H) {
     if (D.newTok) extra.tok = D.newTok;
     return Object.assign(adminView(D, now), extra);
   }
+  /* ---------- Leader soạn, chờ duyệt (nhan-vien.ts, nv.gs) ----------
+     tt = true: Leader tài trợ, việc không đụng chính sách thì làm luôn. false: Leader tư vấn, chỉ soạn chính sách.
+     soanLam: phần làm được ngay (null: không có), và hàm xin trả phần phải chờ duyệt sau khi phần kia đã ghi. soanXin: chạy thử trên D (nơi gọi không ghi D) để bắt lỗi, trả câu mô tả cho người duyệt */
+  const LECH = 'Chính sách này đã đổi từ lúc soạn. Bạn từ chối rồi nhờ người soạn làm lại trên số mới.', sapKhoa = (o) => JSON.stringify(Object.keys(o || {}).filter((k) => +o[k] > 0).sort().map((k) => [k, +o[k]]));
+  const LAM_NGAY = /^(truong|truongdel|clbdel|bangiao|leadtok|leaddel|leadoff|revoke|doi|resetdev|vidset)$/, PHAI_DUYET = /^(prog|progdel|exams|goi)$/;
+  const QUYEN = { ok: false, error: 'quyen' };
+  function soanLam(act, p, D, now, tt) {
+    if (PHAI_DUYET.test(act)) return { lam: null, xin: () => ({ act, id: String(p.id || ''), v: json(p.v), all: p.all === '1' ? '1' : '' }) };
+    if (LAM_NGAY.test(act)) return tt ? { lam: { act, p }, xin: null } : QUYEN;
+    if (!/^(lead|clb|nhanh)$/.test(act)) return QUYEN;
+    const v = json(p.v); if (!v) return err('Dữ liệu gửi lên không đọc được.'); const k = act === 'clb' ? 'C' : 'L', x = get(D[k], String((act === 'nhanh' ? v.l : v.id) || '')), cu = clone((x || {}).caps || {}); if (!tt && !x) return QUYEN;
+    const moi = act === 'nhanh' ? Object.assign({}, cu) : capsIn(D, v.caps), n = act === 'nhanh' ? int(v.n, 0, 100000, 0) : 0; if (n) { if (!get(D.P, String(v.p || ''))) return err('Chọn đợt tài trợ dành cho trường này.'); moi[v.p] = (moi[v.p] || 0) + n; }
+    const doi = sapKhoa(cu) !== sapKhoa(moi); if (!tt && !doi) return err('Bạn chỉ soạn được số suất. Tên, số điện thoại, nơi phụ trách do Leader tài trợ sửa.');
+    return { lam: tt ? { act, p: Object.assign({}, p, { v: act === 'nhanh' ? Object.assign({}, v, { n: 0 }) : Object.assign({}, v, { caps: cu }) }) } : null, xin: doi ? (id) => ({ act: 'tran', id: '', v: { k, id: id || x.id, cu, caps: moi }, all: '' }) : null };
+  }
+  function soanXin(d, D, now) {
+    const v = d.v || {}, P0 = get(D.P, String((d.act === 'prog' ? v.id : d.id) || '')), ten = (id) => (get(D.P, id) || {}).name || id;
+    if (d.act === 'prog' && P0) d.goc = sha(JSON.stringify(P0)); let t = '';
+    if (d.act === 'progdel' && P0) t = 'Xóa đợt ' + P0.name; if (d.act === 'exams') t = 'Kỳ thi được tặng: ' + exams(D).join(', ') + ' → ' + (Array.isArray(d.v) ? d.v : []).join(', ') + (d.all ? ', đổi cả mã chưa ai nhận' : '');
+    if (d.act === 'goi') { const g = get(D.G, d.id); if (g) t = 'Đổi gói của mã TV-' + g.c + ': ' + (+v.months || g.snap.months) + ' tháng ' + (v.cids || cidsOf(g)).join(', '); }
+    if (d.act === 'tran') { const x = get(v.k === 'C' ? D.C : D.L, v.id); if (x) t = (v.k === 'C' ? 'Giới hạn của ' : 'Số suất của ') + x.name + ': ' + [...new Set(Object.keys(v.cu).concat(Object.keys(v.caps)))].filter((k) => +v.cu[k] !== +v.caps[k]).map((k) => ten(k) + ' ' + (v.cu[k] || 0) + ' → ' + (v.caps[k] || 0)).join('; '); }
+    const cu = P0 && clone(P0), r = admin(d.act, { id: d.id, v: d.v, all: d.all }, D, now); if (!r.ok) return r;
+    if (d.act === 'prog') { const x = get(D.P, r.id), M = [['name', 'tên'], ['pct', 'giảm %'], ['months', 'số tháng'], ['cap', 'tổng suất'], ['codeDays', 'hạn mã (ngày)'], ['devs', 'số máy'], ['from', 'từ ngày'], ['to', 'đến ngày'], ['on', 'đang chạy'], ['cids', 'khóa'], ['pick', 'cách chọn khóa'], ['ts', 'trường'], ['add', 'quà kèm'], ['note', 'ghi chú']], so = (z) => (z === true ? 'có' : z === false ? 'không' : z == null || z === '' || (Array.isArray(z) && !z.length) ? 'trống' : typeof z === 'object' ? JSON.stringify(z) : String(z));
+      t = cu ? 'Sửa đợt ' + cu.name + ': ' + (M.filter(([k]) => JSON.stringify(cu[k]) !== JSON.stringify(x[k])).map(([k, n]) => (k === 'cids' || k === 'ts' || k === 'add' || k === 'pick' || k === 'note' ? 'đổi ' + n : n + ' ' + so(cu[k]) + ' → ' + so(x[k]))).join(', ') || 'không đổi gì') + (v.ma === true ? ', đổi cả mã chưa ai nhận' : '') : 'Mở đợt ' + x.name + ': giảm ' + x.pct + '%, ' + x.months + ' tháng, ' + (x.cap ? 'tối đa ' + x.cap + ' suất' : 'không giới hạn suất'); }
+    return { ok: true, t: t.slice(0, 400), d };
+  }
+  /* Người duyệt bấm Duyệt: chạy đúng lệnh đã soạn */
+  function duyetXin(d, D, now) { if (d.goc) { const x = get(D.P, String((d.v || {}).id || '')); if (!x || sha(JSON.stringify(x)) !== d.goc) return err(LECH); } return admin(d.act, { id: d.id, v: d.v, all: d.all }, D, now); }
   const unHold = (g) => { g.ph = ''; g.n = ''; ['held', 'acc', 'want', 've'].forEach((k) => delete g[k]); };
 
   /* ---------- Trưởng nhóm ---------- */
@@ -426,5 +458,5 @@ function afiLuat(H) {
   const quen = (D, phone) => { const ph = phoneOf(phone); if (ph) D.G.filter((g) => g.ph === ph && (g.pk || g.pf)).forEach((g) => { g.pk = ''; g.pf = 0; D.save('G', g); }); };
   const lucGhi = (act, r, p) => (laQT(act, p) || LEAD.test(act) ? !!r.ok : true); /* người nhận mã gõ sai mật khẩu cũng phải ghi số lần sai */
   const tenG = (D, g, now) => ({ st: st(g, now), noi: fullName(D, get(D.C, g.cl)), dot: (get(D.P, g.p) || {}).name || '', giu: (get(D.L, own(g)) || {}).name || '', khoa: cidsOf(g).join(', ') });
-  return { ABC, DEMO, ITTS, ADM, PUB, can, chuanBi, moD, laQT, soatVao, chiXem, congKhai, quanTri, quen, lucGhi, codeOf, tenG, int };
+  return { ABC, DEMO, ITTS, ADM, PUB, can, chuanBi, moD, laQT, soatVao, chiXem, congKhai, quanTri, quen, lucGhi, soanLam, soanXin, duyetXin, codeOf, tenG, int };
 }
