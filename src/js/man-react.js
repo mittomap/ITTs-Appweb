@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 07b1d085dbe822be */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu dc78810056513084 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -695,6 +695,7 @@
     var _a, _b;
     const chung = /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(import_jsx_runtime5.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutGio, {}),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.coChuBtn() }),
       A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(Html, { h: A.tourBtn() }) : null,
       ((_a = A.auth) == null ? void 0 : _a.guest) ? /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutFanpage, {}) : null,
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(NutQuanTri, {})
@@ -3064,7 +3065,7 @@
       datO(n);
       setTimeout(() => {
         const o = document.querySelector(".tv-bo");
-        if (innerWidth < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: "start" });
+        if (A.rongMan() < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: "start" });
       }, 0);
     }, traXong = (q) => {
       const t9 = M.S.tk || {}, b = M.buoc(M.tinh()).biet, con2 = CAU.findIndex((k) => k === "exam" ? false : k === "goal" ? !b.dich : k === "now" ? !b.nay : !t9[k] && CAU.indexOf(k) > CAU.indexOf(q));
@@ -3464,7 +3465,7 @@
       if (ask && A.goalState) {
         moSan(ask);
         datGui(new MayTuVan());
-        if (ask.up && innerWidth < 900)
+        if (ask.up && A.rongMan() < 900)
           setTimeout(() => {
             const e2 = document.querySelector("#gl-res, .gl-res");
             if (e2) scrollTo(0, e2.getBoundingClientRect().top + scrollY - 76);

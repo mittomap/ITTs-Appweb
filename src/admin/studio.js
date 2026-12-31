@@ -91,7 +91,7 @@
   const saveUI = () => localStorage.setItem(UK, J(ui));
   const fold = new Set(); let lastHash = '';
   /* Màn hình hẹp (điện thoại, máy tính bảng dọc): cây nội dung là lớp phủ, mặc định đóng, tự đóng khi chọn mục */
-  const NARROW = () => matchMedia('(max-width:900px)').matches; let mobTree = false;
+  const NARROW = () => A.khopMan('(max-width:900px)'); let mobTree = false;
   const treeOn = () => (NARROW() ? mobTree : ui.tree);
   let R = {}, undo = [], redo = [], lastIn = 0, saveT = null, pvT = null, errT = null, savedAt = 0, status = 'saved', root = null, pvFrame = null, pvReady = false;
 

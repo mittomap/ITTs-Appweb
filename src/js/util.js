@@ -275,11 +275,12 @@ window.App = window.App || {};
     const de = document.documentElement; if (!de) return;
     const ui = Math.max(70, Math.min(110, Number((A.DISPLAY || {}).uiZoom) || 100)) / 100, bz = A.browserZoom();
     /* Mục tiêu: cỡ thật trên màn = cỡ đặt trong admin (90%). Trình duyệt đã thu sẵn bao nhiêu thì app thu bớt bấy nhiêu, không bao giờ phóng to hơn 100% */
-    const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, want = DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1;
+    const nen = DESK && DESK.matches ? (ui < 1 ? Math.round(Math.min(1, ui / bz) * 100) / 100 : ui) : 1, k = A.coK ? A.coK() : 1 /* cỡ chữ người dùng tự chọn: co-chu.js */, want = Math.round((DESK && DESK.matches ? Math.max(nen, A.rongZoom(ui)) : 1) * k * 100) / 100;
     goc = String(nen);
     /* Menu trái theo chiều cao thật của trang: dưới 1000px (vua) các mục sát lại, dưới 960 (thap) thẻ Tiếp tục học gọn lại, dưới 840 (lun) gọn thêm một nấc, dưới 785 (het) mới ẩn thẻ vì menu phải cuộn. Nấc sau gồm cả nấc trước: CSS dùng [data-cao~=thap] */
     const cao = innerHeight / want, muc = cao > 1000 ? '' : 'vua' + (cao < 960 ? ' thap' : '') + (cao < 840 ? ' lun' : '') + (cao < 785 ? ' het' : ''); if (muc) de.dataset.cao = muc; else delete de.dataset.cao;
     if (String(want) !== (de.style.zoom || '1')) de.style.zoom = want === 1 ? '' : String(want);
+    if (A.coMedia) A.coMedia();
     /* Đo lại: hộp 1000px trang hiện ra bao nhiêu px màn hình; 100vh hiện ra bao nhiêu so với cao màn hình */
     const p = document.createElement('div'); p.style.cssText = 'position:fixed;left:0;top:0;width:1000px;height:100vh;visibility:hidden;pointer-events:none';
     (document.body || de).appendChild(p); const r = p.getBoundingClientRect(); p.remove();
@@ -327,6 +328,7 @@ window.App = window.App || {};
     kids(el, tpl.content);
   };
   A.icon = {
+    coChu: (s) => svg('<path d="M21 15.5h-5"/><path d="M15.5 18v-4a3 3 0 0 1 6 0v4"/><path d="M4 14h7"/><path d="M2.5 18l5-12 5 12"/>', s),
     home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),
     book: (s) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>', s),
     test: (s) => svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', s),
@@ -687,7 +689,7 @@ window.App = window.App || {};
     t.querySelector('.toast-x').onclick = () => close();
     h.insertBefore(t, h.firstChild);
     /* Tối đa 3 cái (điện thoại 2): bỏ cái hạng thấp nhất, cùng hạng thì cái cũ nhất */
-    const cap = window.matchMedia && matchMedia('(max-width:759px)').matches ? 2 : 3;
+    const cap = A.khopMan('(max-width:759px)') ? 2 : 3;
     const all = [...h.children].filter((x) => !x.classList.contains('out'));
     while (all.length > cap) { let k = all.length - 1; all.forEach((x, i) => { if (x._rank < all[k]._rank) k = i; }); all.splice(k, 1)[0]._close(true); }
     const live = document.getElementById('toast-live-' + (type === 'err' || type === 'warn' ? 'assertive' : 'polite'));

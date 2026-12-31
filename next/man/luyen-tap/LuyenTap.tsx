@@ -128,7 +128,7 @@ function LuyenTap({ ky, thieu }: { ky: string; thieu?: string }) {
     );
   };
   /* Xem Tất cả: mỗi đầu ra hiện vài đề đầu (điện thoại 3, máy tính 6), bấm Xem đủ để mở hết */
-  const it = matchMedia('(max-width: 700px)').matches ? 3 : 6;
+  const it = A.khopMan('(max-width: 700px)') ? 3 : 6;
   const nhom = (g: (typeof G)[number]) => {
     const dai = loc === 'all' && g.list.length > it + 1,
       het = mo.includes(g.id);

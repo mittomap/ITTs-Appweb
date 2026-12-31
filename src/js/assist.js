@@ -73,7 +73,7 @@
   const KEY = () => 'itts-as-chat-' + (guest() ? 'khach' : (A.auth && A.auth.who) || '');
   const save = () => { try { sessionStorage.setItem(key, JSON.stringify(L.slice(-40))); } catch (x) { /* bỏ qua */ } };
   const examNow = () => ['exam', 'mockTest'].includes(A.routeArea(A.loc.hash));
-  const phone = () => matchMedia('(max-width: 759px)').matches;
+  const phone = () => A.khopMan('(max-width: 759px)');
   /* Kỳ thi, đầu ra, chặng đang nói tới: đọc lùi trong đoạn chat, "Xóa đoạn chat" là quên. Nhắc nhiều kỳ thi một lúc thì coi như chưa rõ */
   const ctx = () => { const last = (L.filter((m) => m.id0).pop() || {}).id0 || ''; for (let i = L.length - 1; i >= 0; i--) { const m = L[i]; if (m.me) continue; if (m.clr) return { last, clr: 1 }; if (m.said) return { said: 1, ex: m.ex, goal: m.goal, cid: m.cid, last }; } return { last }; };
   const ask = (q, e) => {

@@ -38,7 +38,7 @@ export const dangNghi = (want?: string) => {
   const L = Q.liveNow().filter((id) => !want || id === want);
   return L.length > 0 && L.every((id) => Q.liveBy(id)?.pause);
 };
-export const dienThoai = () => matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+export const dienThoai = () => A.khopMan('(max-width: 760px), (pointer: coarse)');
 export const sapHet = (e: Luot) => Q.turnLeft(e) <= (C().warnMins || 1) * 6e4;
 export const coKyNang = (e: { skill?: string }) => !!e.skill && e.skill !== T('skillAny');
 

@@ -115,6 +115,7 @@ export function ThanhTren({ M }: { M: MayBaiHoc }) {
         </button>
       </div>
       <div className="row" style={{ gap: 12 }}>
+        <Html h={A.coChuBtn('bai')} />
         {A.tourBtn ? <Html h={A.tourBtn()} /> : null}
         <NutSo M={M} />
         <div className="vong-pt" style={kieu({ '--p': st.prog })}>

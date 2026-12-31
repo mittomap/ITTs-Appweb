@@ -185,6 +185,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
             <Html h={Qt.IC.ext} />
             {' Mở app'}
           </a>
+          <Html h={A.coChuBtn('qt')} />
           {A.admTourBtn ? <Html h={A.admTourBtn()} /> : null}
           {A.auth && A.auth.isAdmin ? (
             <button className="qtr-btn ghost qtr-out" data-a="admlogout" title="Đăng xuất tài khoản quản trị trên tab này" aria-label="Đăng xuất">
