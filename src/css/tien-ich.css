@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu af0d3bd1ed06306d */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 8e13fb88479576d8 */
 *,
 ::before,
 ::after {
@@ -2945,14 +2945,6 @@
   }
   .max-860\:\[border\:0\] {
     border: 0;
-  }
-}
-@media (max-width: 820px) {
-  .max-820\:px-2\.5 {
-    padding-inline: calc(4px * 2.5);
-  }
-  .max-820\:py-0 {
-    padding-block: 0px;
   }
 }
 @media (max-width: 760px) {
