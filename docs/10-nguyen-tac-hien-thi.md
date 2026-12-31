@@ -973,3 +973,23 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Đã loại: Lato, Figtree, DM Sans, Poppins, Outfit, Rubik, Atkinson Hyperlegible Next vì bản Google Fonts không có bộ chữ tiếng Việt; Lexend vì anh vừa đổi khỏi phông này.
 - Phông chỉ tải khi có người chọn. Tắt từng phông ở admin › Cỡ hiển thị (`phongTron`, `phongViet`, `phongRo`); máy đang dùng phông bị tắt tự về mặc định.
 - CSS không ghi tên phông ở từng khối: mọi thứ kế thừa `var(--phong)` ở `body`. Thêm phông thì thêm vào `PHONG` trong `scripts/co-chu-test.js`, bài kiểm soi phông đó ở mọi điểm khuyến nghị.
+
+## 87. Menu dọc: một thang giãn cách, không ép riêng một nhánh (31/12/2026, Team academic gửi ảnh menu trái: "chưa có bộ quy tắc giãn cách, nhìn chật chội quá")
+
+- **Lỗi cũ:** mở Module khác thì riêng năm mục con bị ép còn 26px, cách nhau 1px, các mục bên dưới còn 30px, trong khi VSTEP, APTIS ngay trên cao 30px, cách 2px. Mỗi lần thiếu chỗ lại ép thêm một chỗ nên cùng một menu có bốn nhịp.
+- **Thang chung** là năm biến ở đầu `src/css/app.css`; menu trái app, trang quản trị, Cổng Mentor cùng đọc:
+
+| Biến | Là gì | Màn rất cao (trên 1000) | 960 đến 1000 | 840 đến 960 | Dưới 840 (laptop) |
+|---|---|---|---|---|---|
+| `--nav-cha` | Cao mục cha | 48 | 44 | 40 | 36 |
+| `--nav-con` | Cao mục con | 40 | 36 | 34 | 32 |
+| `--nav-gc` | Giữa hai mục con, cha tới con đầu | 2 | 2 | 2 | 2 |
+| `--nav-g` | Giữa hai mục cha | 4 | 4 | 4 | 4 |
+| `--nav-gn` | Mục con cuối tới mục cha kế | 10 | 10 | 8 | 8 |
+
+  Chiều cao tính theo px của trang sau khi phóng (`data-cao`, `A.applyUiZoom`), nên đúng cả khi người học kéo Cỡ chữ.
+- **Thiếu chỗ thì đổi cả thang một nấc, không ép riêng mục nào.** Mục con không dưới 32px, mục cha không dưới 36px. Vẫn thiếu thì theo thứ tự: ẩn thẻ Tiếp tục học, chỉ mở một nhánh (dưới 785), cuối cùng mới cuộn riêng menu, có dải mờ ở mép dưới và mục đang mở luôn nằm trong khung.
+- **Khoảng cách nói lên quan hệ:** trong nhánh hẹp hơn giữa hai mục cha, sau nhánh rộng gấp đôi giữa hai mục cha.
+- **Trục:** biểu tượng mục con thẳng mép chữ mục cha; đường nối nằm dưới biểu tượng mục cha. Nền mục đang mở cách chữ ít nhất 6px mỗi bên.
+- Thêm menu dọc mới thì đọc năm biến này, không ghi số riêng. Quản trị web chép `admin.css` nên theo cùng thang laptop vừa (40, 34).
+- Kiểm: `scripts/gian-cach-menu-test.js`.

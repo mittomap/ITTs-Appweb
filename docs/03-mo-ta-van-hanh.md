@@ -176,6 +176,7 @@ Trước khi báo xong việc nào: chạy hết **docs/checklist-dong-bo.md** (
 | `khoa-test.js` | Trang khóa: đủ chặng, link vào đúng chặng, mở và thu gọn, Quay lại, quyền vào bài, cột bài trong màn học; 6 loại học viên, 2 cỡ màn |
 | `doi-chang-test.js` | Đổi chặng, tốc độ ở trang khóa, hộp Đổi chặng, cột bài màn học: demo, quản trị, mua gói, mua lẻ, hết hạn × 18 chương trình VSTEP, APTIS đều hiện đúng bài, ô đang mở khác màu (~1 phút) |
 | `nguon-test.js` | Bài ghi là giống OLMS (`data/nguon.js`) đúng là bản công cụ kéo về; tên bài trong hộp chương trình trùng tên bài học; trang khóa, màn học, kho đề, admin không còn nhãn OLMS, Demo (~15 giây) |
+| `gian-cach-menu-test.js` | Giãn cách menu trái app, trang quản trị, Cổng Mentor theo một thang (docs/10 mục 87): 9 cỡ màn và cỡ chữ, mọi nhóm của trang quản trị; mục con đều nhau, thẳng trục, chữ không cắt, mục đang mở luôn thấy (~30 giây; `ANH=thư mục` chụp từng ca) |
 | `man-rong-test.js` | Màn hình rộng (docs/10 mục 63): 10 cỡ cửa sổ, 7 trang; hai lề bằng nhau, bé không đè viền, menu còn thẻ Tiếp tục học, trang quản trị và Cổng Mentor phóng cùng, phóng to thu nhỏ trình duyệt, tắt trong admin, kéo cửa sổ khi đang gõ. Địa chỉ: `BASE` |
 | `cao-the-test.js` | Thẻ khóa ở trang Khóa học: chiều cao tối đa ở 4 cỡ màn, đủ mọi thành phần, bé không đè nút |
 | `da-mua-test.js` | Người đã mua đổi đầu ra, đổi VSTEP và APTIS: đủ hạn, thiếu, hết hạn, TOEIC mua riêng, mục tiêu chỉ đổi khi bấm nhận; khối mua thêm ở màn khách theo tới thanh toán |

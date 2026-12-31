@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Menu trái có một thang giãn cách** (Team academic: menu chật): app, trang quản trị, Cổng Mentor dùng chung; laptop thấp chỉ mở một nhánh. docs/10 mục 87, bài kiểm `scripts/gian-cach-menu-test.js`.
 - [app] **Cỡ hiển thị sẵn trên máy tính từ 90% lên 100%** (anh duyệt); nút Cỡ chữ đổi từ ba nút sang thanh kéo có điểm Mặc định, Lớn, Rất lớn (Team academic yêu cầu). Web giới thiệu theo cùng cỡ. docs/02 mục cuối, docs/10 mục 1, 2, 63, 85.
 - [app] **Người học chọn được phông chữ** trong hộp Cỡ chữ: Nunito, Be Vietnam Pro, Andika; mặc định vẫn Plus Jakarta Sans. docs/10 mục 86.
 - [app][web] **Chữ thường đậm thêm một chút** (nét 500 lên 560), Team academic thấy phông mặc định hơi mỏng. docs/10 mục 69.
