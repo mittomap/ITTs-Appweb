@@ -145,7 +145,8 @@ export const S = {
      và lần mở lại sau khi máy chủ tự tắt phòng (đóng tab, máy ngủ, mất mạng quá 3 phút, MQ_LIVE_MS trong mentor.gs) thì nói rõ ca đã kết thúc.
      itts-mq-was: lần cuối thấy mình đang trực; itts-mq-autoend: ca tự kết thúc vì lý do gì. Ngưỡng sửa ở admin › Khung giờ & phòng (endWarnMins, idleEndMins) */
   mqAutoWhy: '',
-  /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai cũng hỏi một câu: kết thúc ca là đăng xuất, bấm nhầm phải nhập lại mã (vòng chấm 10) */
+  /* Bấm Kết thúc ca khi còn người chờ hoặc đang trong lượt: hỏi lại, nêu số người và họ sẽ ra sao (22/12/2026). Không còn ai cũng hỏi một câu: bấm nhầm là phòng đóng với học viên.
+     mqBye: tổng kết ca vừa xong, hiện ở màn Sẵn sàng vào trực tới khi vào trực lại */
   mqBye: null as any,
   mqByeN: null as any,
   /* Báo hết ca nằm NGAY TRONG thanh ca trực của trang Điều hành (anh 18/12/2026: "mấy ai liếc lên góc đó để xem thông báo"), cùng kiểu khối vàng học viên vắng (.mqs-gone).

@@ -48,7 +48,7 @@ Phía học viên: **Thẻ** = "Phòng Mentor lúc này" · **Đồng hồ** · 
 | 15 | Hết giờ lượt (`endWhy` time) | về 1 / gọi người kế | — | dòng lượt đã xong | — | Thẻ | Popup hết giờ (`nTime`) | — |
 | 16 | Mentor Xong lượt, mời tiếp (học viên đang trong phòng) | về 2 cho người kế | — | dòng lượt đã xong | — | Bong bóng `tDoneNext` | App tự rời Zoom, popup kết thúc; còn trong Zoom quá 30 giây (vd. app Zoom điện thoại) thì bị mời ra | — |
 | 17 | Xong lượt, tạm nghỉ 30s | "Tạm nghỉ, còn n giây" | — | dòng lượt đã xong | Nhận lại ngay | Bong bóng `tBreak`; hết nghỉ: thẻ `tBreakEnd` | như 16 | — |
-| 18 | Kết thúc ca khi đang có lượt | màn Vào trực | Khối tắt, dữ liệu vắng xóa | — | Vào trực | — | Thẻ phòng: chưa có Mentor | — |
+| 18 | Kết thúc ca khi đang có lượt | màn Sẵn sàng vào trực, vẫn đăng nhập, có dòng tổng kết ca | Khối tắt, dữ liệu vắng xóa | — | Vào trực | — | Thẻ phòng: chưa có Mentor | — |
 | 18a | Kết thúc ca khi phòng còn người chờ | hộp `mEndAskT`: nêu số người chờ, Ở lại trực / Kết thúc ca (tự kết thúc vì rảnh thì không hỏi) | — | người chọn phòng vừa đóng được phòng còn lại nhận (`A.mq.fits`) | Vào trực | — | Thẻ đang chờ báo `wShut`, nút Chuyển sang phòng còn mở (giữ chỗ) / Nhắn câu hỏi; hết mọi phòng: `nClosed` | chuông + toast một lần khi đang ở trang khác |
 | 18b | Còn 10 phút hết giờ trực (`endWarnMins`) | khối xám `mqs-shift` dưới thanh | — | — | — | Bong bóng `mEndSoon` (giờ hết ca, giờ nhận lượt cuối, số người chờ), một lần mỗi ca | — | — |
 | 18c | Hết giờ trực, phòng rảnh `idleEndMins` phút | khối vàng `mqs-shift` dưới thanh (nút ngay trong khối; ở trang khác mới có thẻ góc) | — | — | Kết thúc ca (khối `mEndEmpty`/`mEndNow`; đang trong lượt: `mEndInTurn` không nút), Vẫn trực (khối đếm ngược `mIdleEnd`, hỏi lại sau 30 phút) | Thẻ hết giờ một lần; thẻ đếm ngược 60 giây | Hết đếm ngược: tắt phòng như bấm Kết thúc ca; màn đăng nhập / Tổng quan / Vào trực có dòng vàng `mAutoIdle` | Thẻ phòng: chưa có Mentor |
@@ -98,7 +98,7 @@ Mỗi bước so **chữ thanh lượt, đồng hồ (lệch ≤ 3 giây), chấ
 | 11 | Mentor bấm Bỏ lượt lúc đang gọi | học viên hết hộp gọi, Mentor hết "Đang gọi" |
 | 12 | Xong lượt, giải lao | Mentor đếm giải lao, học viên ra khỏi Zoom, camera Mentor tự tắt; người mới xếp hàng lúc giải lao chỉ được gọi khi hết 30 giây |
 | 13 | Rời hàng chờ; rời đúng lúc đang được gọi | máy chủ bỏ khỏi hàng, Mentor hết "Đang gọi"; hàng trống thì phòng Mentor tự đóng |
-| 9 | Kết thúc ca, F5 | về màn chưa trực, F5 không tự vào trực lại |
+| 9 | Kết thúc ca, F5 | về màn Sẵn sàng vào trực, vẫn đăng nhập; F5 không tự vào trực lại |
 | – | Thông báo | mọi thông báo trang Mentor là bong bóng neo trỏ chuột (không thẻ góc); học viên: chỉ tin có nút bấm mới là thẻ |
 | – | Lỗi JavaScript | không có ở hai trang |
 

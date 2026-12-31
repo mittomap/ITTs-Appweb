@@ -1,6 +1,5 @@
 import { A } from '../gio';
 import { mqSS, S, PORTAL, K, esc } from './trang-thai';
-import { mqDkClear } from './ghi-chu';
 import { mpTurns } from './cong';
 import { mqNm } from './phong';
 import { mqAlert, mqUnlock } from './tieng';
@@ -45,27 +44,24 @@ export function mqShiftClear() {
 }
 /* Dòng báo ca trước tự kết thúc: màn đăng nhập cổng (ghi tên Mentor), Tổng quan và màn Vào trực (chỉ của đúng tài khoản). Khai báo function để gọi được cả lúc vẽ lần đầu */
 /* Chưa tới giờ trực chung: vẫn vào trực được, nhưng nói rõ để Mentor không ngồi chờ nhầm giờ */
-/* Kết thúc ca ở Cổng Mentor (anh 18/12/2026): đăng xuất ngay, về thẻ đăng nhập token (máy chung không giữ phiên). Bản demo (chưa nối máy chủ) giữ tài khoản mẫu */
-export const mqOtOut = () => {
-  if (!PORTAL || !S.ME) return false;
-  /* Còn tin nhắn hỏi chờ trả lời: ở lại để trả lời nốt, không bắt nhập mã lại */
-  const nA = A.mq.read(false).asks.filter((x: any) => x.status === 'new').length;
-  if (nA) {
-    A.toast(`Đã hết ca. Còn ${nA} tin nhắn chờ trả lời, trả lời xong bạn nhớ Đăng xuất.`, { type: 'info', long: true });
-    return false;
+/* Kết thúc ca xong (anh 31/12/2026, thay cách tự đăng xuất 18/12): giữ đăng nhập, về màn Sẵn sàng vào trực kèm dòng tổng kết ca.
+   Ca tự kết thúc vì rảnh thì đã có dòng mAutoIdle ở màn đó, và không kéo Mentor khỏi trang đang mở. Muốn thoát thì bấm Đăng xuất */
+export const mqEndDone = (ok: boolean, why: string) => {
+  const tk = S.mqByeN;
+  S.mqByeN = null;
+  if (ok && PORTAL && !why) {
+    S.mqBye = tk && Object.assign({ at: Date.now() }, tk);
+    if (K.route !== 'mentorq') {
+      /* Hộp hỏi lại vừa đóng còn đang gỡ mục đệm lịch sử (dialog.js): đợi gỡ xong mới chuyển trang, không thì bị kéo về trang cũ */
+      const di = (n: number) => {
+        if (n && history.state && history.state.ov) setTimeout(di, 50, n - 1);
+        else A.loc.hash = K.secHref('mentorq');
+      };
+      di(10);
+      return;
+    }
   }
-  localStorage.removeItem(A.mq.AKEY);
-  mqDkClear();
-  S.ME = null;
-  S.MESTAT = null;
-  S.MEISS = [];
-  S.MEERR = '';
-  if (S.mqByeN) {
-    S.mqBye = Object.assign({ at: Date.now() }, S.mqByeN);
-    S.mqByeN = null;
-  } else A.toast(A.mq.tx('mpShiftOut'), 'ok');
-  K.render();
-  return true;
+  K.rerender();
 };
 /* Tổng kết ca: đếm ngay trước khi tắt phòng (tắt xong hàng chờ đã đổi) */
 export const mqByeSum = () => {
@@ -147,13 +143,12 @@ export const mqEndShift = (why: string) => {
   mqByeSum();
   A.mq.setLive(S.mqHostRoom || A.mq.hb(), false).then((res: any) => {
     if (res.ok && w0) mqAlert(A.mq.tx('mAutoIdle', { time: A.mq.hm(Date.now()), who: A.mq.tx('mAutoYou') }), { long: true, key: 'mq-autoend' });
-    else
+    else if (!res.ok || !PORTAL) /* Cổng Mentor đã có dòng tổng kết ca */
       A.toast(
         res.ok ? 'Đã kết thúc ca: phòng tắt với học viên' : res.error || 'Chưa gửi được lên máy chủ, thử lại',
         res.ok ? 'ok' : { type: 'err', long: true },
       );
-    if (res.ok && mqOtOut()) return;
-    K.rerender();
+    mqEndDone(!!res.ok, w0);
   });
 };
 /* Giờ hết ca: nối các khung giờ liền nhau hoặc cách nhau tối đa 15 phút thành một ca (ca 9-12 nối 12-15 không báo hết giờ lúc 12:00) */
@@ -222,6 +217,7 @@ export function mqGoLive(b: any) {
       return K.rerender();
     }
     mqShiftMark(null); /* vào trực được rồi: bỏ dòng báo ca trước tự kết thúc */
+    S.mqBye = null;
     S.mqHostRoom = res.room;
     S.mqInSeen = null;
     const rr = A.mq.rooms().find((x: any) => x.id === res.room);
