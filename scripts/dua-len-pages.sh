@@ -8,6 +8,8 @@ B=claude/project-thread-hwxu91 DAU='Trang html của bản tĩnh cho'
 export GIT_AUTHOR_NAME="${GIT_AUTHOR_NAME:-$(git config user.name || echo itts-pages)}" GIT_AUTHOR_EMAIL="${GIT_AUTHOR_EMAIL:-$(git config user.email || echo itts-pages@users.noreply.github.com)}"
 export GIT_COMMITTER_NAME="${GIT_COMMITTER_NAME:-$GIT_AUTHOR_NAME}" GIT_COMMITTER_EMAIL="${GIT_COMMITTER_EMAIL:-$GIT_AUTHOR_EMAIL}"
 T=$(mktemp -d); trap 'git worktree remove --force "$T/w" 2>/dev/null || true; rm -rf "$T"' EXIT
+# Bản chép chỉ có một phần lịch sử (máy trên mây) thì so nhầm: commit cũ của main bị coi là đẩy thẳng (31/12/2026)
+[ "$(git rev-parse --is-shallow-repository)" = true ] && git fetch -q --unshallow origin main "+refs/heads/$B:refs/remotes/origin/$B"
 for lan in 1 2 3; do # có người vừa đưa trước thì lấy lại rồi làm lại
   git fetch -q origin main "+refs/heads/$B:refs/remotes/origin/$B"
   c=$(git rev-parse "${1:-origin/main}^{commit}")

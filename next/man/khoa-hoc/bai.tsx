@@ -42,13 +42,13 @@ export function ThongTinNhanh({ c }: { c: KhoaHoc }) {
   const [lau, theo] = thoiLuong(c);
   const O: [string, string, string][] = [
     ['timer', t('ckDur'), lau],
-    ['flag', t('ckLevel'), `${I.from} → ${I.to}`],
+    ['flag', t('ckLevel'), `${I.from}\u00a0→\u00a0${I.to}`],
     ['book', t('ckBook'), hocLieu(I.books || I.booksHead || '')],
     ['users', t('ckFit'), c.fit || ''],
   ];
   return (
     <div className="flex flex-col gap-2">
-      <div className="cd-facts ck-facts grid grid-cols-[1.15fr_.8fr_1.1fr_1.15fr] gap-2.5 max-1300:grid-cols-2 max-640:gap-2">
+      <div className="cd-facts ck-facts grid grid-cols-[1.15fr_minmax(max-content,.8fr)_1.1fr_1.15fr] gap-2.5 max-1300:grid-cols-2 max-640:gap-2">
         {O.filter((o) => o[2]).map(([ve, nhan, chu]) => (
           <div key={ve}>
             <small>
