@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app] **Quản lý tài trợ theo đúng quyền từng chức danh**: Leader tư vấn không còn thấy nút thêm người, cấp mã; phần không xem được thì nói rõ. Leader sửa đợt, kỳ thi thì báo Đã gửi duyệt, trước đó báo nhầm là Đã lưu. docs/luong/afi.md.
 - [app] **Hướng dẫn trang quản trị chỉ tự hiện một lần** (Team academic yêu cầu): vừa hiện là ghi vào trình duyệt, dù bỏ qua, tải lại hay đăng nhập lại; lời mời xem hướng dẫn ở Trang chủ học viên cũng một lần. docs/03 mục 12, bài kiểm `huong-dan-mot-lan-test.js`.
 - [app] **Quản lý tài trợ thành mục riêng ở menu trái trang quản trị** (anh giao): mở vào danh sách trưởng nhóm, thêm người là có mã để gửi. Mã trưởng nhóm không vào được trang quản trị (ca cuối `scripts/tai-tro-ca.js`, chạy ở cả hai máy chủ). Trường demo không tính vào ô số liệu. Không đổi bảng, cột. docs/02 mục Tài trợ, `docs/luong/afi.md`.
 - [app] **Nhân viên theo chức danh** (Team academic yêu cầu, duyệt 5 bảng): 11 chức danh, quyền kiểm ở máy chủ từng lượt gọi, giảm giá và tài trợ leader soạn thì chờ duyệt. Database phiên bản 24, chỉ thêm bảng. Trang quản trị: mục Nhân sự (cây nhân sự, quyền từng chức danh, Chờ duyệt), menu theo chức danh, đăng nhập bằng số điện thoại. docs/luong/quan-tri.md mục Nhân viên.
