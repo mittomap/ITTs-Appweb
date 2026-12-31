@@ -39,7 +39,9 @@ const C0 = () => A.mq.cfg();
    Tích là lưu luôn (A.mq.consentSet, kèm thời điểm), lần sau không hỏi lại. Dùng lại ô tích .er-chk của trang Đăng ký thi */
 const consentLine = () =>
   A.mq.consent()
-    ? ''
+    ? A.auth && A.auth.trial
+      ? `<p class="muted text-13 m-0 mt-0.5">${esc(A.uiTx('tryMqNote'))}</p>`
+      : ''
     : `<label class="er-chk mq-consent text-13 text-ink2 mt-0.5 [&_input]:w-4.5 [&_input]:h-4.5 [&_input]:mt-0.25 [&_a]:text-inherit [&_a]:underline"><input type="checkbox" data-mqconsent><span>${H('cAgree')} <a href="${esc(T('cPolicyUrl'))}" target="_blank" rel="noopener">${H('cPolicy')}</a></span></label>`;
 /* Chưa tích mà bấm gửi: tô chữ ô đồng ý, đưa ô vào tầm nhìn */
 const consentNudge = () => {
@@ -196,7 +198,7 @@ A.mentorAsk = (x?: HoiTu) => {
         if (r.err) A.toast(r.err, 'err');
         else {
           A.loc.hash = '#/hoi-mentor';
-          A.mq.sent().then((ok: boolean) => (ok ? A.toast(T('tQueued'), 'ok') : notSent(q)));
+          A.mq.sent().then((ok: boolean) => (A.auth && A.auth.trial ? baoThu() : ok ? A.toast(T('tQueued'), 'ok') : notSent(q)));
         }
       });
     else if (v === 'start') A.startMentor();
@@ -225,8 +227,13 @@ const notSent = (q: CauGui) => {
   if (!A.mq.net().err) A.toast(T('tNotSent'), { type: 'warn', long: true, key: 'mq-notsent' });
   if (A.hoiMentor.khiTra) A.hoiMentor.khiTra();
 };
+const baoThu = () => A.toast(A.uiTx('tryMqNote'), { type: 'info', long: true, key: 'thu-gui' });
 const sendAsk = (q: CauGui, trial: boolean, done: string): Promise<boolean> => {
   A.mq.ask(Object.assign(q, { trial }));
+  if (A.auth && A.auth.trial) {
+    baoThu();
+    return Promise.resolve(true);
+  } /* bản học thử: câu hỏi chỉ nằm ở tab này */
   if (trial) A.mq.useFree();
   return A.mq.sent().then((ok: boolean) => {
     if (ok) {

@@ -25,7 +25,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 | `#/module/tu-vung[/<topic>\|/so-tay]` | `vocab`, `vocabMine` | `next/man/module/TuVung.tsx`, `SoTayTu.tsx` (mở ra lọc sẵn từ tự lưu); gom từ: `views/tools.js` |
 | `#/module/nghe-chep[/<bài>]` | `chep` | `next/man/module/NgheChep.tsx`; bài: `A.CHEP` |
 | `#/module/luyen-go[/<bài>]` | `write` | `next/man/module/LuyenGo.tsx`; kho bài `A.copyTexts`: `views/tools.js` |
-| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho mọi người, không khóa, không bán (30/12/2026) |
+| `#/module/nhin-tranh[/<bộ>]` | `pic` | `next/man/module/NhinTranh.tsx`; `views/modules.js` (`A.PIC_SETS`, `A.MODULES`, `A.modDs`, `A.modSo`). Module mở hết cho học viên thật (30/12/2026); bản học thử khóa phần không chọn: `KhoaModule.tsx`, `A.modCo` |
 | `#/module/shadowing[/<mã>]`, `/cau-mau[/<mã>]` | `shadow`, `phrases` | `next/man/module/Shadowing.tsx`, `CauMau.tsx`; nội dung: `views/modules2.js` |
 
 ## Lõi của luồng

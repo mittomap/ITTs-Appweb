@@ -2,11 +2,17 @@ import { A, chu, type MaModule } from '../nen/app';
 import { Icon, kieu } from '../nen/chung';
 import { dangKy, useDuLieu } from '../nen/man';
 
-/* Trang Module khác: mỗi module một thẻ. Mọi module mở hết bài, không khóa, không bán riêng (anh 30/12/2026) */
-function The({ id, hinh, nhan }: { id: MaModule; hinh: string; nhan: string }) {
-  const M = A.MODULES[id];
+/* Trang Module khác: mỗi module một thẻ. Học viên thật mở hết bài (anh 30/12/2026); trong bản học thử, module chưa chọn hiện như chưa mua (A.modCo, anh 31/12/2026) */
+function The({ id, hinh, nhan, dau }: { id: MaModule; hinh: string; nhan: string; dau?: boolean }) {
+  const M = A.MODULES[id],
+    co = A.modCo(id);
   return (
-    <article className="card mod-card flex flex-col overflow-hidden p-0" data-mod={id} style={kieu({ '--mc': M.color })}>
+    <article
+      className="card mod-card flex flex-col overflow-hidden p-0"
+      data-mod={id}
+      data-tour-at={dau ? 'mod-mua' : undefined}
+      style={kieu({ '--mc': M.color })}
+    >
       <div className="mod-art [&_span]:text-44 [&_span]:font-extrabold [&_span]:leading-none [&_span]:grid [&_span]:place-items-center">
         <span>
           <Icon ve={hinh} s={48} />
@@ -17,9 +23,9 @@ function The({ id, hinh, nhan }: { id: MaModule; hinh: string; nhan: string }) {
         <h3>{M.name}</h3>
         <p className="muted">{M.desc}</p>
         <div className="flex items-center justify-between gap-3 flex-wrap mt-auto pt-3 [border-top:1px_dashed_var(--line2)]">
-          <span className="text-14 font-semibold text-ink2">{A.modSo(M)}</span>
-          <a className="btn b-r" href={M.href}>
-            {chu('modGo', 'Vào học')}
+          {co ? <span className="text-14 font-semibold text-ink2">{A.modSo(M)}</span> : <span className="tag t-gray">{A.uiTx('modThem', {})}</span>}
+          <a className={'btn ' + (co ? 'b-r' : 'b-o')} href={M.href}>
+            {co ? chu('modGo', 'Vào học') : A.uiTx('modThemXem', {})}
           </a>
         </div>
       </div>
@@ -39,10 +45,12 @@ const NHAN: Record<string, string> = {
 
 function ModuleKhac() {
   useDuLieu();
+  const DS = A.modDs(),
+    d = DS.find((M) => !A.modCo(M.id)) || DS[0]; /* tour học thử chỉ vào thẻ này */
   return (
     <div className="mod-grid grid grid-cols-[repeat(auto-fit,minmax(300px,1fr))] gap-4">
-      {A.modDs().map((M) => (
-        <The key={M.id} id={M.id} hinh={A.modHinh(M.id)} nhan={NHAN[M.id] || ''} />
+      {DS.map((M) => (
+        <The dau={M === d} key={M.id} id={M.id} hinh={A.modHinh(M.id)} nhan={NHAN[M.id] || ''} />
       ))}
     </div>
   );

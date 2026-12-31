@@ -27,6 +27,7 @@ export type Module = {
   desc: string;
   color: string;
   tint: string;
+  tips?: string[];
   menu?: boolean; /* có mục riêng dưới Module khác ở menu trái (admin) */
 };
 export type LuotChep = { acc: number; secs: number; hints: number; at: number };
@@ -655,7 +656,9 @@ export interface AppCu {
   mauNgay(d: number): { backgroundColor: string; color: string } | undefined; /* ô ngày trong tuần đang chọn (DISPLAY.ngayMau), 0 là Chủ nhật */
   mauMuc(icon: string): string; /* màu biểu tượng mục menu (DISPLAY.navMau), '' là theo màu chữ */
   menuCua(hash: string): { trai: MucMenu[]; duoi: MucMenu[]; them: boolean };
-  tryStops(): { href: string; ten: string; loi: string; re: RegExp }[];
+  tryHv(ky?: string): string;
+  thuGui?: () => boolean;
+  thuTour?: { tt(): string };
   adminToggle?: () => string;
   store: {
     lesson(bai: string): LamBuoi;
@@ -763,6 +766,8 @@ export interface AppCu {
     sample?: boolean;
     guest?: boolean;
     trial?: boolean;
+    tryAi?: string;
+    tryKem?: { mt: string[]; mod: string[] };
     who?: string;
     canPass?: boolean;
     user(): { id: string; phone?: string } | null;
@@ -801,6 +806,9 @@ export interface AppCu {
   appActive(): boolean;
   startExam(): string;
   MODULES: Record<MaModule, Module>;
+  modTotal(id: string): number;
+  modGia(id: string): number; /* giá bán ở Bảng giá, 0: chưa có giá */
+  modCo(id: string): boolean; /* người đang xem có module này không */
   modDs(): Module[]; /* mọi module, đúng thứ tự */
   modHinh(id: string): string; /* biểu tượng của module, một chỗ cho menu, thẻ, Trang chủ */
   modSo(m: Module): string; /* dòng số bài trên thẻ */
@@ -1376,7 +1384,6 @@ export interface AppCu {
     worn(): DanhHieuST | null;
     show(t: DanhHieuST): void;
   };
-  demoOwnAsk?: unknown;
   demoOwn(): string[];
   demoAdd(): { mt: string[] };
   demo?: { on(): boolean; seed(): void };
