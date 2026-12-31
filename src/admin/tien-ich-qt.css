@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 7609ab4cbbf83901 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 5d63f2154e7e19c1 */
 *,
 ::before,
 ::after {
@@ -254,9 +254,6 @@
 }
 .my-2\.5 {
   margin-block: calc(4px * 2.5);
-}
-.my-4 {
-  margin-block: calc(4px * 4);
 }
 .my-6 {
   margin-block: calc(4px * 6);
@@ -1976,6 +1973,9 @@
 }
 .py-0 {
   padding-block: 0px;
+}
+.py-0\! {
+  padding-block: 0px !important;
 }
 .py-0\.5 {
   padding-block: calc(4px * 0.5);
@@ -5164,9 +5164,6 @@
 }
 .\[\&_li\]\:gap-2 li {
   gap: calc(4px * 2);
-}
-.\[\&_li\]\:gap-2\.5 li {
-  gap: calc(4px * 2.5);
 }
 .\[\&_li\]\:text-15 li {
   font-size: 15px;

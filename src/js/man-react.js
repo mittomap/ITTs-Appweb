@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 1819ea194bfb1c0f */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu b558656378069800 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -5822,7 +5822,8 @@
             I.who ? /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("p", { className: "text-16 leading-[1.55] text-ink2 max-w-[600px] m-0", children: I.who }) : null,
             TD.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "flex flex-col gap-2", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("b", { className: "text-15", children: U("ckhTd", "Tốc độ học") }),
-              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "sh-seg self-start max-640:self-stretch", role: "radiogroup", "aria-label": U("ckhTd", "Tốc độ học"), children: TD.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", role: "radio", "data-ckhtd": x.sp, "aria-checked": x.c.id === c.id, className: "max-640:flex-1", onClick: (e2) => doi2(x.c.id, e2.currentTarget), children: x.ten }, x.sp)) })
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "sh-seg self-start max-640:self-stretch", role: "radiogroup", "aria-label": U("ckhTd", "Tốc độ học"), children: TD.map((x) => /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("button", { type: "button", role: "radio", "data-ckhtd": x.sp, "aria-checked": x.c.id === c.id, className: "max-640:flex-1", onClick: (e2) => doi2(x.c.id, e2.currentTarget), children: x.ten }, x.sp)) }),
+              /* @__PURE__ */ (0, import_jsx_runtime32.jsx)("div", { className: "flex", children: /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Html, { h: A.curCmp(c.id) }) })
             ] }) : null,
             /* @__PURE__ */ (0, import_jsx_runtime32.jsxs)("div", { className: "grid grid-cols-2 gap-x-6 gap-y-3 max-w-[600px]", children: [
               /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(Muc2, { nhan: U("ckhBai", "Số bài"), chinh: U("bdBai", "{n} bài", { n: c.sessions }) }),

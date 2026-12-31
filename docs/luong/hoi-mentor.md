@@ -21,6 +21,8 @@ Hàng chờ và phòng gặp Mentor qua Zoom, hai phía: học viên (`#/hoi-men
 
 Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và theo tháng đều chỉ dùng khi đang có app, anh chốt 30/12/2026; `A.mq.right().cho` = còn gói Mentor mà app hết hạn; Mentor 1-1, Giáo viên 1-1 không cần app và không đi qua hàng chờ; `A.MENTOR` hiện trống, gói chấm 10 bài bỏ 29/12/2026) thuộc `luong/ban-khoa.md`.
 
+**Quyền theo phòng (31/12/2026).** Ở cả hai máy chủ, vé chủ trì phòng Zoom, mời người, xong lượt, cho phòng tạm nghỉ chỉ nhận từ Mentor đang trực đúng phòng đó hoặc quản trị: hàm `phongToi` trong `mentor.gs`, `mentor.ts`. Đang trực là ca còn nhịp trong 3 phút, đúng người và đúng máy (`mine`). Thêm việc mới theo phòng thì gọi hàm này. Kiểm: ca cuối của `scripts/quyen-mentor-ca.js`.
+
 **Máy chủ kiểm gói Mentor (30/12/2026).** Chỉ kiểm sau khi admin xuất bản Đang bán thật (cài đặt hàng chờ có `ban: 1`); trước đó đội ngũ thử bằng tài khoản mẫu như cũ. Đã bật thì bản admin khác không tự tắt được, chỉ tắt bằng chính công tắc đó. Xếp hàng, hỏi, hỏi tiếp, lấy vé, vào phòng đều phải có tài khoản đăng nhập và gói còn hạn. Máy chủ tự ghi ngày đã dùng, mỗi ngày trừ một lần. Hạn gói app chỉ app kiểm.
 
 | Nơi | Giữ gì |
@@ -48,7 +50,7 @@ Giá và gói Mentor (`A.MENTOR_UNITS` theo ngày, tháng; Mentor theo ngày và
 | `ghi-chu-cu.ts` | Chuyển ghi chú kiểu cũ |
 | `dieu-hanh/trang-thai.ts` | Biến chung `S`, phần mượn của `admin.js` (`K`) |
 | `dieu-hanh/phong.ts`, `khung-noi.ts` | Mở Zoom vai chủ trì (`mqZOpen`); khung gọi nổi (`mqDock`) |
-| `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
+| `dieu-hanh/ca-truc.ts`, `nhip.ts`, `tieng.ts` | Vào trực, kết thúc ca (`mqGoLive`, `mqEndShift`; xong ca giữ đăng nhập, về màn Sẵn sàng vào trực: `mqEndDone`); hỏi máy chủ mỗi giây; chuông gọi Mentor |
 | `dieu-hanh/ghi-chu.ts` | Ghi chú lượt, nháp gõ dở, giao bài (`mqNoteSave`, `mqNdKeep`) |
 | `dieu-hanh/cong.ts`, `doi-ngu.ts`, `cai-dat.ts` | Đăng nhập Cổng Mentor; Tài khoản Mentor; gửi cài đặt lên máy chủ (`mqCfgSync`) |
 | `dieu-hanh/zoom-cau-hinh.ts` | Đổi phòng, đổi tài khoản Zoom trong admin: hộp nhập, tách lời mời Zoom, gửi `roomset`, `zoomset`. Thẻ vẽ ở `next/man/quan-tri/mentor-admin.tsx` `mqZoomCard`. Luật và chỗ giữ khóa: mục Cấu hình Zoom |

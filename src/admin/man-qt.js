@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 1819ea194bfb1c0f */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu b558656378069800 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -1199,7 +1199,7 @@
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "qtr-ph", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h1", { children: "Tài khoản Mentor" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute", children: "Mỗi Mentor đăng nhập Cổng Mentor bằng một mã riêng. Bạn gửi mã kèm link cổng qua Zalo hoặc email, nếu Mentor quên thì tạo mã mới. Kết thúc ca mà không còn tin nhắn chờ thì cổng tự đăng xuất. Mentor đang bị tạm khóa sẽ không vào trực được." })
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { className: "qtr-mute", children: "Mỗi Mentor đăng nhập Cổng Mentor bằng một mã riêng. Bạn gửi mã kèm link cổng qua Zalo hoặc email, nếu Mentor quên thì tạo mã mới. Kết thúc ca xong Mentor vẫn đăng nhập, dùng máy chung thì nhắc họ bấm Đăng xuất. Mentor đang bị tạm khóa sẽ không vào trực được." })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "qtr-ra", children: [
           A.nvQt.han() ? null : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { className: "qtr-btn ghost", "data-a": "mtadd", children: [
@@ -1611,6 +1611,7 @@
           A.icon && A.icon.video ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(import_html5.Html, { h: A.icon.video(20) }) : null,
           " Vào trực"
         ] }),
+        mqByeNote(),
         mqShiftNote(),
         mqOffNote(),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("p", { className: "qtr-mute m-0 text-13", children: !R.length ? A.mq.tx(Qt.PORTAL ? "mpNoZoom" : "mpNoZoomQt") : !free.length ? A.mq.tx("mpFullShort") : !demo && !live ? A.mq.srv() === "off" ? "Chưa nối được máy chủ Mentor. Trang tự thử lại." : "Đang kết nối máy chủ…" : !demo && !key ? "Đăng nhập lại ở trên để vào trực." : "App tự vào phòng còn trống và mở phòng Mentor ngay trong trang." }),
@@ -2823,17 +2824,6 @@
         if (document.querySelector(".mp-login, .mp-boot")) Qt.render();
       }, 1e3);
     if (loading && localStorage.getItem(A.mq.AKEY)) return portalShell(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "mp-boot min-h-[calc(50vh_*_var(--vf,1))] grid place-items-center", children: qtrBusy(A.mq.tx("mpLoading")) }), true);
-    if (Qt.mqBye)
-      return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "mp-login", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("section", { className: "mp-login-card mp-bye", role: "status", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("img", { src: "assets/logo.png", alt: "The Tutors", className: "mp-logo", width: 320, height: 164 }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h1", { children: A.mq.tx("mByeT", { time: A.mq.hm(Qt.mqBye.at) }) }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "[list-style:none] mx-0 my-4 p-0 grid gap-2.5 text-left [&_li]:flex [&_li]:gap-2.5 [&_li]:items-start [&_svg]:text-grn [&_svg]:flex-none [&_svg]:mt-0.5", children: Qt.mqBye.L.map((t, iK) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("li", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_html6.Html, { h: A.icon.check(18) }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: t })
-        ] }, iK)) }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "qtr-mute", children: A.mq.tx("mByeOut") }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { type: "button", className: "qtr-btn pri mp-go", "data-a": "mpbye", children: A.mq.tx("mByeBtn") })
-      ] }) });
     const hint = mpHintHTML(), sdt = !!A.nvQt.mpSdt;
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "mp-login", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("form", { className: "mp-login-card", "data-mpform": "", noValidate: true, "data-tour-at": "mp-login", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("img", { src: "assets/logo.png", alt: "The Tutors", className: "mp-logo", width: 320, height: 164 }),
@@ -2900,6 +2890,21 @@
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "exp-note warn mqc-autoend [border:0]! mx-0 mt-0 mb-3 text-left", role: "status", children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: A.icon && A.icon.clock ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_html6.Html, { h: A.icon.clock(18) }) : null }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { children: A.mq.tx(v.k, { time: A.mq.hm(v.at), who }) })
+    ] });
+  }
+  function mqByeNote() {
+    const b = Qt.mqBye;
+    if (!b || A.dayKey(new Date(b.at)) !== A.dayKey(/* @__PURE__ */ new Date())) return null;
+    return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "exp-note mqc-autoend mqc-bye [border:0]! mx-0 my-0 py-0! text-left", role: "status", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_html6.Html, { h: A.icon.check(18) }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("b", { children: [
+          A.mq.tx("mByeT", { time: A.mq.hm(b.at) }),
+          "."
+        ] }),
+        " ",
+        b.L.concat(A.mq.tx("mByeShare")).join(" ")
+      ] })
     ] });
   }
   function mqOffNote() {
