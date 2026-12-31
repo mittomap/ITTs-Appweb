@@ -15,6 +15,7 @@ const HANG = {
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|co-chu|phong|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$|^src\/js\/data\/tien-do-mau\.js$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|co-chu|phong|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
+  'Thêm, đổi đường dẫn, trang của app': /^src\/js\/(app|routes)\.js$|^next\/man\/khach\/ChangKhach/,
   'Thêm, đổi mục hay nút trên thanh đầu trang': /^next\/man\/nen\/Khung|^src\/js\/app\.js$/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,

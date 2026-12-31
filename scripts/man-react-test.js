@@ -56,7 +56,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
 
     /* Tiến độ, Sổ câu sai */
     await p.evaluate(() => { App.sessionsOf('vstep-b1ft').slice(0, 2).forEach((S) => { const L = App.store.lesson(S.id), P = (L.parts = {}); let n = 0; S.parts.forEach((x, pi) => { P[pi] = { qi: 0, res: {}, done: true }; x.pages.forEach((q, gi) => { if (n++ < 30) P[pi].res[gi] = n % 3 > 0; }); }); }); App.store.save(); });
-    await go('#/tien-do'); const t1 = await chu('.hz-t'); if (await co('[data-pc]')) await bam('[data-pc][aria-selected=false]'); ok(await chu('.hz-t') !== t1 || await co('[data-pc][aria-selected=true]') === 1, T('Tiến độ: đổi chặng'));
+    await go('#/tien-do'); const S1 = '.pg-csel select'; if (await co(S1)) { const v = await p.$eval(S1, (e) => [...e.options].find((o) => !o.selected).value); await p.selectOption(S1, v, { force: true }); await p.waitForTimeout(200); ok(await p.$eval(S1, (e) => e.value) === v, T('Tiến độ: đổi chặng')); } ok(!await co('#view .hz'), T('Tiến độ: không có thẻ chặng'));
     await go('#/khoa-hoc/vstep-b1ft/so-cau-sai'); const n0 = +(await chu('[data-mkf="st:open"] i')); await bam('.ws-card [data-mk^="got:"]'); const n1 = +(await chu('[data-mkf="st:open"] i')); ok(n1 < n0 && await co('.ws-card[open]') === 1, T('Sổ câu sai: Đã hiểu thì bớt câu, chỉ câu đầu mở'), [n0, n1]);
     await bam('[data-mkf="st:done"]'); ok(await co('.ws-card.done') >= 1, T('Sổ câu sai: lọc Đã xong')); await go('#/tien-do'); await go('#/khoa-hoc/vstep-b1ft/so-cau-sai'); ok(await p.getAttribute('#view [data-mkf="st:done"]', 'aria-pressed') === 'true', T('Sổ câu sai: quay lại còn đúng mục đang lọc'));
 

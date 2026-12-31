@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 8350d7ce2c3a78f7 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu c6813035852071d3 */
 *,
 ::before,
 ::after {
@@ -917,9 +917,6 @@
 }
 .max-w-\[640px\] {
   max-width: 640px;
-}
-.max-w-\[700px\] {
-  max-width: 700px;
 }
 .max-w-\[720px\] {
   max-width: 720px;
@@ -2328,6 +2325,9 @@
 .text-\[length\:clamp\(24px\,2\.6vw\,34px\)\] {
   font-size: clamp(24px, 2.6vw, 34px);
 }
+.text-\[length\:clamp\(26px\,3vw\,38px\)\] {
+  font-size: clamp(26px, 3vw, 38px);
+}
 .text-\[length\:clamp\(28px\,3\.6vw\,46px\)\] {
   font-size: clamp(28px, 3.6vw, 46px);
 }
@@ -2365,6 +2365,10 @@
 .leading-\[1\.8\] {
   --tw-leading: 1.8;
   line-height: 1.8;
+}
+.leading-\[1\.15\] {
+  --tw-leading: 1.15;
+  line-height: 1.15;
 }
 .leading-\[1\.16\] {
   --tw-leading: 1.16;
@@ -4060,6 +4064,9 @@
   .max-640\:self-start {
     align-self: flex-start;
   }
+  .max-640\:self-stretch {
+    align-self: stretch;
+  }
   .max-640\:\[justify-self\:end\] {
     justify-self: end;
   }
@@ -4669,11 +4676,6 @@
   }
   .max-900\:\[\&_button\]\:py-0 button {
     padding-block: 0px;
-  }
-}
-@media (max-width: 640px) {
-  .max-640\:\[\&_button\]\:min-h-11 button {
-    min-height: calc(4px * 11);
   }
 }
 @media (max-width: 600px) {
