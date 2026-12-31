@@ -45,19 +45,6 @@ export function descHtml(t?: any) {
   );
 }
 
-/* Máy chủ chưa xác nhận lần đăng nhập này (vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ đã đổi). Không trang nào hỏi mật khẩu:
-   mọi chỗ cần dữ liệu học viên chỉ có nút về màn đăng nhập, đăng nhập đúng một lần thì mọi mục mở thẳng (admin.js: data-admform, data-a="admlai") */
-export const lyDoLai = (sai?: any) =>
-  sai
-    ? 'Máy chủ không nhận mật khẩu đang lưu trên máy này.'
-    : 'Bạn đang vào bằng mật khẩu dùng chung nên máy chủ chưa mở phần có tên, số điện thoại, tiền của học viên.';
-export function nutLai() {
-  return (
-    <button type="button" className="qtr-btn pri" data-a="admlai">
-      Đăng nhập lại
-    </button>
-  );
-}
 /* Người giữ mật khẩu máy chủ: tên ở ô techWho, chưa điền thì người quản lý trung tâm */
 export function hoiAi() {
   const w = Qt.techWho();
@@ -68,19 +55,14 @@ export function hoiAi() {
     </>
   );
 }
-export function theLai(viec: string, sai?: any, at?: string) {
-  if (!(A.afi && A.afi.api && A.afi.api()))
-    return (
-      <section className="qtr-card max-w-[560px]" data-tour-at={at}>
-        <h2>Chưa nối máy chủ</h2>
-        <p className="qtr-mute mt-1.5">Bạn điền địa chỉ máy chủ ở mục Hỏi Mentor › Phòng hỏi Mentor rồi mở lại trang này.</p>
-      </section>
-    );
+/* Trang cần máy chủ mà máy này chưa có mật khẩu: chỉ còn trường hợp chưa điền địa chỉ máy chủ.
+   Có máy chủ thì cửa vào (src/admin/cua.js) đã hỏi mật khẩu trước, không trang nào hỏi hay mời đăng nhập lại (anh 31/12/2026) */
+export function chuaNoi(at?: string) {
+  if (A.afi && A.afi.api && A.afi.api()) return qtrBusy('Đang mở…');
   return (
-    <section className="qtr-card max-w-[560px]" data-tour-at={at} data-can-lai="">
-      <h2>Đăng nhập lại để xem {viec}</h2>
-      <p className="qtr-mute mt-1.5 mb-3">{lyDoLai(sai)} Đăng nhập lại một lần bằng mật khẩu máy chủ, sau đó mọi mục mở thẳng. {hoiAi()}</p>
-      {nutLai()}
+    <section className="qtr-card max-w-[560px]" data-tour-at={at}>
+      <h2>Chưa nối máy chủ</h2>
+      <p className="qtr-mute mt-1.5">Bạn điền địa chỉ máy chủ ở mục Mentor › Khung giờ & phòng rồi mở lại trang này.</p>
     </section>
   );
 }

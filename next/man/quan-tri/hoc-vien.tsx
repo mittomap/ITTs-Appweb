@@ -1,5 +1,5 @@
 import { Html } from '../nen/html';
-import { crumbHtml, qtrBusy, theLai } from './chung';
+import { chuaNoi, crumbHtml, qtrBusy } from './chung';
 import { A, chuoi, css, O, Qt, qua } from './nen';
 
 /* Trang Học viên (admin › Học viên). CHỈ GIAO DIỆN: dữ liệu, phép tính, nút bấm ở src/admin/hoc-vien.js (nút mang data-hv="tên việc").
@@ -17,7 +17,7 @@ const Tag = ({ m, t }: { m: string; t: string }) => <span className={'tag ' + m}
 
 /* Máy chủ chưa xác nhận đăng nhập, lỗi mạng, đang tải: dùng chung hai màn */
 function cho(err: string, xong: boolean) {
-  if (!Hv.key() || err === 'key') return theLai('học viên', err === 'key');
+  if (!Hv.key() || err === 'key') return chuaNoi();
   if (err)
     return (
       <section className="qtr-card">

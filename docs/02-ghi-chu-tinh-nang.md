@@ -1458,7 +1458,7 @@ File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài ki�
 
 - **Đơn chuyển khoản:** hoàn tiền giữ lại số tiền, giờ, tên người hoàn (`refund` trong `order.gs`). Nút Nhắn Zalo ở mỗi đơn có tin soạn sẵn theo tình trạng (thiếu tiền, đã hủy, đã hoàn, chưa thấy tiền). Hủy đơn hỏi lý do. Nút xác nhận tên là "Xác nhận đã nhận tiền".
 - **App học viên đọc từ đơn:** `short` (còn thiếu), `canceled` (trung tâm hủy; học viên tự đổi đơn thì `false`), `why` (lý do hủy), `refunded` (đã hoàn).
-- **Tổng quan:** máy chủ chưa xác nhận đăng nhập thì có nút Đăng nhập lại. Số đỏ trên menu tự cập nhật mỗi phút.
+- **Tổng quan:** số đỏ trên menu tự cập nhật mỗi phút.
 - **Sự cố Mentor báo:** ghi giờ và tên người xử lý, xem lại và mở lại được ở cuối trang.
 - **Ô tìm trên cùng:** bấm kết quả ở đúng trang đang mở vẫn mở ra đơn đó. Sang trang khác thì ô tìm trống lại.
 - **Trình soạn:** nút "Xuất bản" (sang trang Xuất bản & sao lưu, ở đó mới có nút Tải file xuất bản); Xóa toàn bộ hoạt động nằm trong "Mẹo & việc khác".
@@ -1487,7 +1487,7 @@ File: `next/man/bai-hoc/`, `qt.js`, `rich.js`, `util.js`, `dialog.js`. Bài ki�
 - **Phản ánh:** tự tải khi đứng ở trang, có giờ cập nhật, nút Tải lại, dòng Đang lọc.
 - **Tin hỏi Mentor** kèm các phương án, đáp án đúng, nút Mở câu này (`ctx.opts`, `ctx.key`, `ctx.link`; vẽ ở `A.mq.ctxMore`, chỉ phía Mentor).
 - **Vào trực ngoài giờ:** có dòng nhắc giờ trực chung kế tiếp (`mOffHrs`).
-- **Tour quản trị** không tự chạy khi đang ở ô nhập hoặc trang còn mời đăng nhập lại; Cổng Mentor không tự chạy tour trong giờ trực.
+- **Tour quản trị** không tự chạy khi đang ở ô nhập hoặc còn ở màn đăng nhập; Cổng Mentor không tự chạy tour trong giờ trực.
 
 ## Phần học viên: sửa sau vòng chấm 5 (23/12/2026)
 
@@ -1917,7 +1917,7 @@ Trước đây chỉ app kiểm gói, máy chủ nhận mọi lượt xếp hàn
 Team academic duyệt: tìm tài khoản, xem gói và hạn, cấp, thu hồi gói, tạm khóa; nối hai chiều với tài trợ thành viên.
 
 - **Ở đâu:** admin › Học viên, mục riêng ở menu chính (`/admin/hoc-vien`). Hai thẻ Học viên quên mật khẩu và Cấp khóa ở trang Đơn chuyển khoản đã dời sang đây; mỗi đơn có nút Mở tài khoản.
-- **Vào trang (anh, 31/12/2026: bỏ ô hỏi mật khẩu):** đăng nhập trang quản trị bằng mật khẩu máy chủ một lần thì Học viên, Đơn chuyển khoản, Đăng ký thi, Bài nộp, Phản ánh, Mentor, câu trợ lý chưa trả lời, kho bài mở thẳng, kể cả lần sau. Mật khẩu dùng chung chỉ vào phần soạn nội dung; các mục trên hiện nút Đăng nhập lại, xong về đúng trang đang mở. Máy chủ vẫn kiểm từng lượt gọi (`tkAdmOk`, `laQuanTri`), gọi thẳng không có mật khẩu thì bị từ chối. Mật khẩu cũ không tự nổi thông báo ở trang khác.
+- **Vào trang (anh, 31/12/2026: "bỏ logic đăng nhập máy chủ khi đã ở trong trang admin"):** mật khẩu máy chủ hỏi đúng một lần ở màn đăng nhập, máy nhớ, vào trong mọi mục mở thẳng, kể cả lần sau. Các thẻ và nút Đăng nhập lại ở trang con đã bỏ hết. Vào bằng mật khẩu dùng chung thì màn đăng nhập hỏi tiếp mật khẩu máy chủ, hoặc bấm Chỉ soạn nội dung: menu không có Học viên, Đơn chuyển khoản, Bài nộp, Đăng ký thi, Sự cố Mentor, Tài trợ, Mentor đang trực; cần thì bấm Mở đủ mọi mục ở cuối menu. Trung tâm đổi mật khẩu máy chủ thì trang tự về màn đăng nhập, phần đang sửa còn nguyên. Mất mạng thì vẫn ở trong. Máy chủ vẫn kiểm từng lượt gọi (`tkAdmOk`, `laQuanTri`), gọi thẳng không có mật khẩu thì bị từ chối. Nơi sửa: `src/admin/cua.js`.
 - **Danh sách:** mở trang là thấy mọi tài khoản: khóa đã mua và hạn, Mentor, tình trạng, lần app lưu gần nhất; bấm đâu trong hàng cũng mở được. Tìm theo số hoặc tên (không cần dấu), lọc Đang có gói, Đã hết hạn, Chưa có gói, Đang tạm khóa. Số chưa có tài khoản thì mời cấp trước.
 - **Một học viên, đầu trang:** bốn ô Lộ trình (mục tiêu, ngày thi), Tiến độ, Khóa đã mua (hết trước ngày thi thì nói rõ mấy ngày), Mentor còn lại. Khối Lộ trình: từng chặng đã xong mấy bài, bài học tiếp theo, giờ học, đề đã làm, kịp hay chưa kịp. Các con số tính bằng chính hàm của app (`loTrinh` ở `src/admin/hoc-vien.js`), học viên chưa chọn gì thì ghi chưa chọn, không lấy mặc định của app.
 - **Máy chủ trả gì:** act xem có thêm `hoc.lo` (`tkLo` ở `tk.gs`, `phanLo` ở `hoc-vien.ts`): bài đã làm, mục tiêu, ngày thi, giờ học, điểm đề. Không gửi bài viết, câu trả lời, họ tên, email. Không thêm bảng, cột. Máy chủ Google chưa triển khai lại mã mới thì các ô này ghi Chưa rõ.

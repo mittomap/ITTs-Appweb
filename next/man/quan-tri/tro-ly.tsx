@@ -1,5 +1,4 @@
 import { Fragment } from 'react';
-import { nutLai } from './chung';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, OVan, rong, qua } from './nen';
 
@@ -299,7 +298,7 @@ export function pageQ() {
     !/^http/.test(Tro.url()) || Tro.X.sErr === 'action' || Tro.X.sErr === 'old'
       ? 'Đang chỉ thấy câu hỏi trên máy này. Câu của mọi học viên sẽ hiện khi máy chủ Hỏi Mentor được cập nhật bản mới (nhờ người phụ trách kỹ thuật, docs/08 mục cập nhật máy chủ).'
       : !Tro.key() || Tro.X.sErr === 'key'
-        ? 'Đang chỉ thấy câu hỏi trên máy này. Đăng nhập lại bằng mật khẩu máy chủ để xem câu của mọi học viên.'
+        ? 'Đang chỉ thấy câu hỏi trên máy này.'
         : Tro.X.sErr
           ? 'Chưa tải được danh sách từ máy chủ, đang hiện câu trên máy này.'
           : '';
@@ -315,9 +314,6 @@ export function pageQ() {
         <p className="qtr-help" style={css('margin:0 0 12px')}>
           {src}
         </p>
-      ) : null}
-      {/^http/.test(Tro.url()) && (!Tro.key() || Tro.X.sErr === 'key') ? (
-        <p className="mb-3.5">{nutLai()}</p>
       ) : null}
       {Tro.X.edit ? (
         form()

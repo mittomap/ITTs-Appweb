@@ -75,6 +75,7 @@ const ADMIN_OLD = { '#/s/dash': '#/tong-quan', '#/e/VSTEP_SESSIONS/0': '#/soan/k
     check(dlg > 0 && h === start, `hỏi trước khi thoát ${start} (${how === 'back' ? 'Back trình duyệt' : 'nút trong app'})`);
   }
   /* Trang quản trị */
+  { const M = require('./may-chu-gia')(); await M.noi(p); await p.addInitScript((k) => { try { localStorage.setItem('itts-mq-key', k); } catch (e) { /* trang trống */ } }, M.KEY); } /* mục có dữ liệu học viên cần mật khẩu máy chủ (cua.js) */
   for (const [r, name] of Object.entries(ADMIN)) {
     await open(BASE + 'admin.html' + r);
     const t = await p.title(), on = await p.locator('.qtr-ni.on').count();

@@ -23,7 +23,7 @@ export const mau = (ic: string) => {
 export function nav() {
   const dk = Qt.dirtyKeys(),
     drk = Qt.draftKeys();
-  return Qt.SECTIONS.filter((g?: any) => !g.hidden).map((g: any, gi: any) => {
+  return Qt.SECTIONS.filter((g?: any) => !g.hidden && g.items.some(Qt.shown)).map((g: any, gi: any) => {
     let nrSum: any = 0,
       chSum: any = 0;
     const doc = !gi || g.items.filter(Qt.shown).length === 1; /* mục đứng thẳng ở menu, không nằm trong nhóm */
@@ -58,7 +58,7 @@ export function nav() {
         chSum += ch;
         return (
           <Fragment key={iK}>
-            <a href={Qt.secHref(s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
+            <a href={Qt.secHref(s.id === 'mentorq' && A.cuaQt.an(s.id) ? 'MENTOR_ROOM' : s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
               <span>{s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}
@@ -146,6 +146,12 @@ export function shell(main: ReactNode, trang = trangDang()) {
           <img src="assets/logo.png" alt="The Tutors, về Tổng quan" width={320} height={164} />
         </a>
         <nav aria-label="Mục quản trị">{nav()}</nav>
+        {A.cuaQt.thieu() ? (
+          <button type="button" className="qtr-ni" data-a="admmocua" title="Học viên, đơn, bài nộp, Mentor, tài trợ. Cần mật khẩu máy chủ">
+            <Html h={Qt.IC.shield} />
+            <span>Mở đủ mọi mục</span>
+          </button>
+        ) : null}
         {A.auth && A.auth.isAdmin ? (
           <button className="qtr-ni hidden max-640:flex" data-a="admlogout">
             <Html h={Qt.IC.logout} />
@@ -220,24 +226,29 @@ export function shell(main: ReactNode, trang = trangDang()) {
   );
 }
 
+/* Cửa vào trang quản trị: nơi duy nhất hỏi mật khẩu (luật ở src/admin/cua.js). Chưa đăng nhập: tài khoản và mật khẩu.
+   Đã vào bằng mật khẩu dùng chung, hoặc mật khẩu máy chủ vừa đổi: chỉ còn ô mật khẩu máy chủ, kèm lối Chỉ soạn nội dung */
 export function admLogin() {
+  const C = A.cuaQt,
+    b2 = !!A.auth.isAdmin,
+    chung = C.chung();
   return (
     <div className="mp-login">
       <form className="mp-login-card" data-admform="" noValidate>
         <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
         <div className="eyebrow">Dành cho nhân sự trung tâm</div>
-        <h1>Trang quản trị</h1>
+        <h1>{b2 ? 'Mật khẩu máy chủ' : 'Trang quản trị'}</h1>
         <p className="qtr-mute">
-          {Qt.admLai
-            ? 'Dùng mật khẩu máy chủ để mở cả học viên, đơn chuyển khoản, bài nộp. Đăng nhập một lần, máy này nhớ.'
-            : 'Đăng nhập để sửa nội dung, giá, Mentor. Muốn xem học viên, đơn, bài nộp thì dùng mật khẩu máy chủ.'}
+          {b2 && C.doi()
+            ? 'Mật khẩu máy chủ vừa đổi. Bạn nhập mật khẩu mới, nội dung đang soạn vẫn còn.'
+            : 'Đăng nhập bằng mật khẩu máy chủ một lần. Máy này nhớ, vào trong mọi mục mở thẳng.'}
         </p>
-        <label className="qtr-f">
+        <label className="qtr-f" hidden={b2}>
           <span>Tài khoản</span>
-          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value={Qt.admLai ? 'admin' : ''} />
+          <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value="admin" />
         </label>
         <label className="qtr-f">
-          <span>Mật khẩu</span>
+          <span>{b2 ? 'Mật khẩu máy chủ' : 'Mật khẩu'}</span>
           {pwBox(<O id="adm-p" className="qtr-in" type="password" autoComplete="current-password" />)}
         </label>
         {Qt.ADMERR ? (
@@ -246,9 +257,14 @@ export function admLogin() {
           </p>
         ) : null}
         <button className="qtr-btn pri mp-go" type="submit">
-          Đăng nhập
+          {b2 ? 'Mở trang quản trị' : 'Đăng nhập'}
         </button>
-        {Qt.admLai || Qt.ADMERR ? <p className="qtr-mute mt-3">{hoiAi()}</p> : null}
+        {b2 && chung ? (
+          <button className="qtr-btn ghost w-full justify-center mt-2" type="button" data-a="admsoan">
+            Chỉ soạn nội dung
+          </button>
+        ) : null}
+        {b2 || Qt.ADMERR ? <p className="qtr-mute mt-3">{hoiAi()}</p> : null}
       </form>
     </div>
   );
