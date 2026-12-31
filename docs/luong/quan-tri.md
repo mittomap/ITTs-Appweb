@@ -14,6 +14,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 | `scripts/khung.js` | Khung `admin.html` của bản tĩnh; bản thật: `next/app/(quan-tri)/admin/page.tsx` |
 | `src/admin/admin.js` | Menu `SECTIONS`, dữ liệu, nút bấm, chọn trang (`render`) của mọi trang quản trị, cả Cổng Mentor |
 | `next/man/quan-tri/*.tsx` | **Phần vẽ** của các trang đó, viết bằng React: file nào, luật gì ở `next-postgres.md` mục Màn quản trị. Gói thành `src/admin/man-qt.js` (sinh ra) |
+| `src/admin/cua.js` | Cửa vào: ai mở được mục nào, hỏi mật khẩu một lần (xem dưới) |
 | `src/admin/kho.js` | Chỉ ở bản Next.js: Kho bài tập, chọn mục để xuất bản, hộp hỏi khi hai người sửa trùng. Bài nằm trong PostgreSQL: `next-postgres.md` mục Kho bài |
 | `src/admin/do-luong-qt.js` | Cài đặt › Đo lường quảng cáo: docs/luong/nen-chung.md mục cuối |
 | `src/admin/mo-ban.js` | Tổng quan › Sẵn sàng mở bán: công tắc Đang bán thật (`RULES.selling`, đọc bằng `A.selling()`), công tắc Hiện trên Google và tiêu đề, mô tả trên Google của từng trang (`RULES.googleOn`, `RULES.seo`; bản chính đọc lúc xuất bản, docs/luong/lien-ket-web.md), danh sách tự kiểm. Bật rồi thì đăng nhập quản trị bằng mật khẩu máy chủ (`A.auth.adminSafe`) |
@@ -30,7 +31,7 @@ Trang `/admin`, trình soạn nội dung, nháp và xuất bản. **Không phả
 - Mã giới thiệu lúc tạo tài khoản (thẻ Mã giới thiệu của mục Quản lý tài trợ, `#/tai-tro-gioi-thieu`): `src/admin/ma-gioi-thieu.js` (máy chủ, hộp thoại, dùng chung `send`, `hop`, `o` của `A.hvQt`), giao diện `next/man/quan-tri/ma-gioi-thieu.tsx`; máy chủ `ma.gs`, `next/lib/may-chu/ma-gioi-thieu.ts`. Luật: docs/luong/nen-chung.md. Kiểm: `ma-gioi-thieu-test.js`.
 - Đơn hủy cần hoàn: `due`, `offDlg` trong `orders.js`; đếm ở Tổng quan qua `A.ordAdmin.refunds()` (`TODO.refund` trong `admin.js`).
 - Tên khóa hiện cho nhân sự: `courseName` (`admin.js`, `studio.js`) gọi `A.courseName`; tên mục nháp: `drName`.
-- Không trang nào hỏi mật khẩu máy chủ. Hỏi đúng một lần ở màn đăng nhập (`data-admform` trong `admin.js`): mật khẩu từ 8 ký tự thì máy chủ xác nhận, máy nhớ ở `itts-mq-key`. Vào bằng mật khẩu dùng chung thì mọi chỗ cần dữ liệu học viên hiện nút Đăng nhập lại (`theLai`, `nutLai` ở `next/man/quan-tri/chung.tsx`, `data-a="admlai"`). Trang mới cần dữ liệu học viên thì dùng lại `theLai`, đừng thêm ô mật khẩu.
+- **Cửa vào (anh, 31/12/2026):** mật khẩu máy chủ chỉ hỏi ở màn đăng nhập (`admLogin` trong `khung.tsx`), máy nhớ ở `itts-mq-key`; bên trong không trang nào hỏi hay mời đăng nhập lại. Luật nằm trọn ở `src/admin/cua.js`: `KHOA` là các mục có dữ liệu học viên, `dung(id)` là lúc phải ra cửa, `vao(pw)` là đăng nhập. Máy chủ từ chối mật khẩu đang nhớ (vừa đổi) thì cua.js tự đưa ra cửa, phần đang sửa còn nguyên. Vào bằng mật khẩu dùng chung thì cửa hỏi mật khẩu máy chủ, hoặc bấm Chỉ soạn nội dung: menu bỏ các mục `KHOA`, cuối menu có Mở đủ mọi mục. Trang mới cần dữ liệu học viên: thêm mã trang vào `KHOA`, đừng thêm ô mật khẩu, nút Đăng nhập lại. Tắt hẳn mật khẩu dùng chung: `LOI_CHUNG` ở `auth.js`, chờ anh báo đã vào được bằng mật khẩu máy chủ. Kiểm: `cua-qt-test.js`.
 
 ## Cách làm
 

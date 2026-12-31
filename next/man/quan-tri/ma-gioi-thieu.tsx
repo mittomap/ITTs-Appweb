@@ -1,4 +1,4 @@
-import { qtrBusy, theLai } from './chung';
+import { chuaNoi, qtrBusy } from './chung';
 import { A, chuoi, qua } from './nen';
 
 /* Khối Mã giới thiệu ở trang Tài trợ thành viên. CHỈ GIAO DIỆN: dữ liệu, nút bấm ở src/admin/ma-gioi-thieu.js (nút mang data-magt="tên việc") */
@@ -53,7 +53,7 @@ export function MaGioiThieu() {
   if (!A.maQt) return null; /* file dữ liệu nạp sau, nạp xong tự vẽ lại */
   Ma.mo();
   const X = Ma.X;
-  if (!Hv.key() || X.err === 'key') return theLai('mã giới thiệu', X.err === 'key');
+  if (!Hv.key() || X.err === 'key') return chuaNoi();
   return (
     <section className="qtr-card" data-tour-at="ma-gt">
       <div className="flex flex-wrap items-start justify-between gap-3">

@@ -68,7 +68,7 @@ const quet = async (b, v) => {
 };
 /* Menu trang quản trị, Cổng Mentor: bấm mục nào thì tên mục đó phải có trên trang mở ra (tiêu đề, hoặc tên nhóm thẻ đầu trang) */
 const menu = async (b, ai, tr, it) => {
-  const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await M.noi(c); await c.addInitScript(() => { try { localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } });
+  const M = require('./may-chu-gia')(), c = await b.newContext({ viewport: { width: 1440, height: 900 } }); await M.noi(c); await c.addInitScript((k) => { try { if (k) localStorage.setItem('itts-mq-key', k); /* đủ mục: cua.js */ localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); } catch (e) { /* trang trống */ } }, ai === 'mentor' ? '' : M.KEY);
   const p = await c.newPage(), loi = [], X = []; p.on('pageerror', (e) => loi.push(e.message)); await p.goto(B + tr);
   if (ai === 'mentor') { await p.fill('#mp-code', 'MT-THU-TEST-0001'); await p.press('#mp-code', 'Enter'); } await p.waitForSelector('.qtr-side', { state: 'attached' }); await p.waitForTimeout(700);
   const L = await p.$$eval('.qtr-side a.qtr-ni', (E) => E.map((a) => [((a.querySelector('span') || a).textContent || '').trim(), a.getAttribute('href')]).filter((x) => /^#/.test(x[1])));

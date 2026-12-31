@@ -16,7 +16,7 @@ const nhan = (r: any) => {
       : r.error === 'uid' || r.error === 'action'
         ? 'Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút.'
         : r.error === 'key'
-          ? 'Máy chủ không nhận lần đăng nhập này. Đăng nhập lại ở ô phía trên.'
+          ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.'
           : r.error === 'busy'
             ? 'Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây.'
             : r.error || 'Chưa đọc được cấu hình Zoom.';
@@ -95,7 +95,7 @@ const hop = (o1: { title: string; html: (V: Gt) => string; ok: string; cls: stri
           });
           return;
         }
-        hop(o1, V, r.error === 'key' ? 'Máy chủ không nhận lần đăng nhập này. Đăng nhập lại rồi thử lại.' : r.error === 'busy' ? 'Máy chủ đang bận, bấm lại sau ít giây.' : r.error || 'Chưa lưu được, thử lại sau.');
+        hop(o1, V, r.error === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : r.error === 'busy' ? 'Máy chủ đang bận, bấm lại sau ít giây.' : r.error || 'Chưa lưu được, thử lại sau.');
         return;
       }
       Object.keys(V).forEach((k) => delete V[k]);

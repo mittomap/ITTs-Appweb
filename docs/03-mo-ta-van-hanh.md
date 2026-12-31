@@ -97,6 +97,7 @@ node scripts/assist-ui-test.js       # khung chat trợ lý bé + máy chủ hoi
 node scripts/assist-nut-test.js      # mọi nút của trợ lý bé mở đúng kỳ thi, đúng đầu ra và có câu báo (VSTEP, APTIS, TOEIC × khách, học viên, chưa mua × máy tính, iPhone; ~1 phút, --loi chỉ in lỗi)
 node scripts/assist-mo-test.js       # mọi nút mở trang của trợ lý bé báo đúng sự thật: mở được, đang ở sẵn, đang khóa, cần đăng nhập, mạng chậm, mất mạng (~40 giây, cần build trước; --loi chỉ in lỗi)
 ./scripts/kiem-nhanh.sh             # trọn bộ kiểm, chạy song song (GitHub cũng chạy bằng lệnh này, LAI=1: bài hỏng tự chạy lại một lần; chia bốn máy bằng PHAN=1/4 đến 4/4; LIET=1 chỉ in danh sách bài)
+node scripts/cua-qt-test.js        # cửa vào trang quản trị: hỏi mật khẩu một lần, 70 trang con không hỏi lại (~40 giây)
 node scripts/hoc-vien-test.js      # trang Học viên ở admin: cấp, thu hồi, tạm khóa, hai máy, link từ Quản trị web (~40 giây)
 node scripts/nhan-vien-test.js    # nhân viên theo chức danh: ai làm được gì, chính sách chờ duyệt (~5 giây)
 node scripts/ma-gioi-thieu-test.js # mã giới thiệu lúc tạo tài khoản, khối quản lý trong admin (~40 giây)
@@ -360,6 +361,7 @@ Mọi dữ liệu nằm trong trình duyệt. **Đây là những gì backend c�
 | `itts-consults` | Yêu cầu tư vấn (lựa chọn Được tư vấn trước trong hộp Mua thêm) | `account.js`, admin |
 | `itts-mentor-q` | Điều hành buổi trong ngày, tin nhắn hỏi Mentor và câu trả lời, lịch sử lượt, cộng bù `cred` (app và admin cùng trình duyệt dùng chung; chỉ dùng khi chưa điền máy chủ) | `mentorq.js`, `views/mentor.js`, admin |
 | `itts-mq-uid`, `itts-mq-remote` | Có máy chủ chạy thử: mã ngẫu nhiên của học viên trên trình duyệt này, bản hàng chờ gần nhất lấy từ máy chủ | `mentorq.js` |
+| `itts-ad-soan` | Admin: đã chọn Chỉ soạn nội dung trên máy này | `cua.js` |
 | `itts-mq-key`, `itts-mq-cfgsent`, `itts-mq-by` | Admin, có máy chủ: mật khẩu máy chủ, cài đặt đã gửi lên máy chủ, tên người cộng bù gần nhất | `admin.js` |
 | `itts-app-v1` › `hw`, `hwD`; `itts-hw-by` | Bài thầy giao: trạng thái lấy từ máy chủ, chữ đang viết dở; admin: tên người chấm gần nhất | `homework.js`, `admin/homework.js` |
 | `itts-afi-dev` | Tài trợ thành viên: mã máy (riêng từng tài khoản); suất đã kích hoạt ở `itts-app-v1` › `afi` | `afi.js`, `next/man/tai-tro/` |

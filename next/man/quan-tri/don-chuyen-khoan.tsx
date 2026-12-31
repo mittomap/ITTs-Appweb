@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { qtrBusy, theLai } from './chung';
+import { chuaNoi, qtrBusy } from './chung';
 import { form } from './form';
 import { table } from './o-nhap';
 import { A, chuoi, css, O, qua } from './nen';
@@ -50,7 +50,7 @@ export function page() {
     return (
       <>
         {head}
-        {theLai('đơn', Don.X.err === 'key')}
+        {chuaNoi()}
       </>
     );
   if (!Don.X.list) {

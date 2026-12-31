@@ -7,7 +7,7 @@ Bản chạy thử dùng Google Apps Script gắn vào chính Google Sheet nhậ
 
 ## Đổi phòng, đổi tài khoản Zoom trong admin
 
-Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Trang quản trị phải đăng nhập bằng mật khẩu máy chủ; chưa thì bấm Đăng nhập lại ở thẻ phía trên.
+Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Trang quản trị phải đăng nhập bằng mật khẩu máy chủ; đang ở phần chỉ soạn nội dung thì bấm Mở đủ mọi mục ở cuối menu.
 
 **Đổi hoặc nối một phòng:** bấm **Đổi phòng** (hoặc **Nối phòng**), dán cả lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã, link. Bấm **Lưu phòng**. Máy chủ hỏi Zoom trước, sai thì báo ngay và giữ phòng cũ.
 
@@ -200,7 +200,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 
 ## Tạo tài khoản Cổng Mentor cho giáo viên
 
-1. Vào admin › Mentor › Đang trực, nhập mật khẩu quản trị Mentor (MENTOR_KEY) ở ô máy chủ (một lần trên máy đó).
+1. Vào admin › Mentor › Đang trực, đăng nhập trang quản trị bằng mật khẩu máy chủ (MENTOR_KEY), một lần trên máy đó.
 2. Mở admin › Mentor › **Tài khoản Mentor**. Lần đầu đã điền sẵn Thầy Danh và Thầy Tín; sửa tên nếu cần. Không còn phân ca, phân phòng.
 3. Bấm **Tạo token đăng nhập** ở từng thầy: app lưu lên máy chủ và hiện token kèm link cổng `https://mittomap.github.io/ITTs-Appweb/mentor.html`. Bấm Chép rồi gửi riêng cho từng thầy (Zalo, email). Máy chủ chỉ giữ bản mã hóa nên không xem lại mã được; quên mã thì tạo mã mới, mã cũ hết dùng ngay.
 4. Thầy mở link, nhập token, bấm **Vào trực**: app tự xếp vào phòng còn trống (Phòng 1 trước, rồi Phòng 2). Các phòng đều có người thì báo đầy, không cho vào. Quản trị có nút **Mời ra và khóa** ở trang Điều hành buổi và Mentor › Đang trực: Mentor bị đẩy ra ngay, token hết dùng; mở lại ở Tài khoản (bật Đang dùng) hoặc tạo token mới. Mentor không cần mật khẩu quản trị và không thấy mật mã Zoom.

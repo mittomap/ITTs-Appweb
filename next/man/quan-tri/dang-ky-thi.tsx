@@ -1,6 +1,6 @@
 import { Fragment } from 'react';
 import { Html } from '../nen/html';
-import { qtrBusy, theLai } from './chung';
+import { chuaNoi, qtrBusy } from './chung';
 import { form } from './form';
 import { table } from './o-nhap';
 import { A, Chon, chuoi, css, Muc, O, OVan, qua } from './nen';
@@ -21,7 +21,7 @@ export function okTag(r?: any) {
   ) : null;
 }
 
-export const keyCard = (at?: string) => theLai('đăng ký thi', Thi.X.err === 'key', at);
+export const keyCard = (at?: string) => chuaNoi(at);
 
 export function page(id?: any) {
   if (id) return one(id);
@@ -191,9 +191,7 @@ export function page(id?: any) {
               <p className="qtr-mute">
                 {Thi.X.q
                   ? 'Không tìm thấy ai. Bạn thử số điện thoại, hoặc bấm Tất cả.'
-                  : need
-                    ? 'Bạn đăng nhập lại ở trên thì thấy đăng ký học viên gửi.'
-                    : L.length
+                  : L.length
                       ? 'Không có đăng ký nào ở mục này.'
                       : 'Chưa có đăng ký nào. Học viên gửi ở trang Đăng ký thi trong app thì hiện ở đây.'}
               </p>

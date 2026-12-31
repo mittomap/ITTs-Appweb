@@ -149,6 +149,7 @@
  "quanTri": [
   "src/admin/flag.js",
   "src/admin/guard.js",
+  "src/admin/cua.js",
   "src/admin/man-qt.js",
   "src/admin/kho.js",
   "src/admin/mentor-qt.js",
