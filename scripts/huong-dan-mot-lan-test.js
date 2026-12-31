@@ -9,7 +9,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
     const c = await b.newContext({ viewport: { width: w, height: 820 }, deviceScaleFactor: ANH ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(30000); p.on('pageerror', (e) => ok(false, 'lỗi JS', e.message));
     await c.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort());
     /* trình duyệt máy thì tour không tự chạy: giả như người thật */
-    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); }, ai);
+    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); if (a === 'admin') localStorage.setItem('itts-ad-soan', '1'); /* đã qua cửa mật khẩu máy chủ, chọn Chỉ soạn nội dung (cua.js) */ }, ai);
     if (dau) await c.addInitScript(dau);
     return { c, p };
   };
@@ -24,7 +24,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
   const viec = [
     ...Object.entries(CA).map(([ten, f], i) => async () => {
       const { c, p } = await moi('admin', i % 2 ? 390 : 1440); ok(await vao(p, undefined, 1) === 1, `quản trị, ${ten}: lần đầu có hiện`); if (ANH && i < 2) await p.screenshot({ path: `${ANH}/${i}-lan-dau.png` });
-      await f(p); const sau = [await vao(p), await vao(p)]; if (ANH && i < 2) await p.screenshot({ path: `${ANH}/${i}-lan-sau.png` });
+      await f(p); await p.waitForTimeout(400); const sau = [await vao(p), await vao(p)]; if (ANH && i < 2) await p.screenshot({ path: `${ANH}/${i}-lan-sau.png` });
       /* thẻ mới, cùng trình duyệt */
       const q = await c.newPage(); sau.push(await vao(q)); ok(sau.join() === '0,0,0', `quản trị, ${ten}: các lần sau không hiện`, sau);
       if (!i) { await q.click('.qtr-top [data-tour-open]'); await q.waitForTimeout(700); ok(await q.locator('.tour-card').count() === 1, 'nút Hướng dẫn vẫn mở lại được'); await q.keyboard.press('Escape');
