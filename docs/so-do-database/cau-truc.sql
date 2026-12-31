@@ -1,5 +1,5 @@
 -- SINH RA bởi next/scripts/so-do.mjs (cd next && npm run so-do), không sửa tay, không chạy file này. Muốn đổi bảng thì thêm file trong next/bang.
--- Database app The Tutors, phiên bản 22: 32 bảng, 395 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
+-- Database app The Tutors, phiên bản 22: 33 bảng, 398 cột. Dấu ràng buộc: PK khóa chính, FK khóa ngoại.
 
 -- ==================== Kho bài học ====================
 -- Khóa, bài học, từng câu hỏi trong bài
@@ -409,7 +409,6 @@ create table orders (
   note                text not null default '',                -- Ghi chú của trung tâm. Đơn trung tâm cấp thì là lý do cấp
   terms_agreed_at     timestamptz,                             -- Lúc khách đánh dấu đồng ý điều khoản và chính sách hoàn tiền, theo giờ máy chủ. Đơn trung tâm cấp thì trống
   opened_at           timestamptz,                             -- Lúc app học viên thấy đơn đã nhận tiền và mở gói. Hạn Mentor tính từ đây, trống thì từ processed_at
-  referral_code_id    uuid,                                    -- FK. Đơn trung tâm cấp này do người học nhập mã giới thiệu nào, trống là không phải
   CHECK ((status = ANY (ARRAY['wait'::text, 'paid'::text, 'off'::text, 'granted'::text, 'revoked'::text]))),
   CHECK (
 CASE
@@ -417,7 +416,6 @@ CASE
     ELSE (total_amount > 0)
 END),
   FOREIGN KEY (account_id) REFERENCES accounts(id) ON DELETE SET NULL,
-  FOREIGN KEY (referral_code_id) REFERENCES referral_codes(id) ON DELETE RESTRICT,
   PRIMARY KEY (id),
   UNIQUE (code)
 );
@@ -425,7 +423,6 @@ create index orders_account_id_idx on orders (account_id);
 create index orders_buyer_phone_status_idx on orders (buyer_phone, status);
 create index orders_created_at_idx on orders (created_at DESC);
 create index orders_granted_pending_idx on orders (buyer_phone) WHERE ((status = 'granted'::text) AND (account_id IS NULL) AND (processed_at IS NULL));
-create index orders_referral_code_idx on orders (referral_code_id) WHERE (referral_code_id IS NOT NULL);
 
 -- Món trong đơn. Cộng price rồi trừ total_amount của đơn là phần được giảm trên cả đơn.
 create table order_items (
@@ -486,7 +483,7 @@ create table payment_events (
 );
 create index payment_events_payment_id_idx on payment_events (payment_id);
 
--- Mã giới thiệu lúc tạo tài khoản. Một mã cho nhiều người, vd ITTs cho nhân viên. Nhập mã thì máy chủ tạo một đơn 0 đồng, mỗi số điện thoại một lần. Đã dùng bao nhiêu lượt thì đếm ở orders.referral_code_id.
+-- Mã giới thiệu lúc tạo tài khoản. Một mã cho nhiều người, vd ITTs cho nhân viên. Nhập mã thì máy chủ tạo một đơn 0 đồng, mỗi số điện thoại một lần. Đã dùng bao nhiêu lượt thì đếm số dòng ở referral_code_uses.
 create table referral_codes (
   id            uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
   code          text not null,                           -- Mã viết hoa để so, không trùng, vd ITTS
@@ -511,6 +508,19 @@ create table referral_codes (
   PRIMARY KEY (id),
   UNIQUE (code)
 );
+
+-- Lượt nhập mã giới thiệu. Mỗi lượt nhập mã một dòng, nối mã với đơn 0 đồng tạo ra từ lượt đó. Tên, số điện thoại đọc ở đơn. Trung tâm rút lại lần cấp chưa tới máy thì đơn xóa, dòng này xóa theo, mã có lại lượt.
+create table referral_code_uses (
+  id               uuid not null default gen_random_uuid(), -- PK. Khóa chính, uuid máy chủ tự sinh
+  referral_code_id uuid not null,                           -- FK. Mã được nhập
+  order_id         uuid not null,                           -- FK. Đơn 0 đồng tạo ra từ lượt này. Một đơn chỉ thuộc một lượt
+  created_at       timestamptz not null default now(),      -- Lúc nhập mã
+  FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
+  FOREIGN KEY (referral_code_id) REFERENCES referral_codes(id) ON DELETE RESTRICT,
+  PRIMARY KEY (id),
+  UNIQUE (order_id)
+);
+create index referral_code_uses_code_idx on referral_code_uses (referral_code_id);
 
 -- ==================== Đăng ký thi và bài nộp ====================
 -- Hồ sơ đăng ký thi, tài liệu thầy gửi, bài học viên nộp

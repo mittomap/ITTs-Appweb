@@ -1,7 +1,8 @@
 -- Phiên bản 22 (31/12/2026): mã giới thiệu dùng chung, nhập lúc tạo tài khoản thì máy chủ tự cấp gói.
 -- Bảng để trống: mã ITTs của đợt nhân viên dùng thử là dữ liệu thử, chỉ có ở bản Google Sheet (MA_GOC trong ma.gs). Bản này cần mã nào thì thêm trong admin.
---   Mỗi lần nhập là một đơn 0 đồng như trung tâm cấp (orders.status = 'granted'), nối với mã bằng orders.referral_code_id: đếm lượt, xem ai đã dùng đều đọc từ đó.
+--   Mỗi lần nhập là một đơn 0 đồng như trung tâm cấp (orders.status = 'granted'), nối với mã ở bảng referral_code_uses: đếm lượt, xem ai đã dùng đều đọc từ đó.
 --   Tháng Mentor trung tâm cấp là món mentor có item_code 'mm:<số tháng>' ở order_items, không thêm cột.
+--   Chỉ thêm bảng, không đổi bảng đang có (dev dặn 31/12/2026).
 create table referral_codes (
   id uuid primary key default gen_random_uuid(),
   code text not null unique check (code ~ '^[A-Z0-9]{3,20}$'),
@@ -19,8 +20,13 @@ create table referral_codes (
   check (app_months + mentor_months + mentor_days > 0),
   check (app_months = 0 or exam <> '')
 );
-alter table orders add column referral_code_id uuid references referral_codes(id) on delete restrict;
-create index orders_referral_code_idx on orders (referral_code_id) where referral_code_id is not null;
+create table referral_code_uses (
+  id uuid primary key default gen_random_uuid(),
+  referral_code_id uuid not null references referral_codes(id) on delete restrict,
+  order_id uuid not null unique references orders(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+create index referral_code_uses_code_idx on referral_code_uses (referral_code_id);
 
 comment on table referral_codes is 'Mã giới thiệu dùng chung: nhiều người nhập một mã lúc tạo tài khoản, mỗi số điện thoại nhận một lần';
 comment on column referral_codes.id is 'Khóa chính';
@@ -36,4 +42,8 @@ comment on column referral_codes.mentor_months is 'Số tháng Mentor, tính t�
 comment on column referral_codes.mentor_days is 'Số ngày Mentor';
 comment on column referral_codes.updated_by is 'Ai sửa lần cuối, là tên gõ tay';
 comment on column referral_codes.updated_at is 'Sửa lần cuối lúc nào';
-comment on column orders.referral_code_id is 'Đơn 0 đồng này do nhập mã giới thiệu nào, trống là không phải';
+comment on table referral_code_uses is 'Mỗi lượt nhập mã giới thiệu một dòng: mã nào, tạo ra đơn 0 đồng nào. Rút lại lần cấp thì đơn xóa, dòng này xóa theo, mã có lại lượt';
+comment on column referral_code_uses.id is 'Khóa chính';
+comment on column referral_code_uses.referral_code_id is 'Mã được nhập';
+comment on column referral_code_uses.order_id is 'Đơn 0 đồng tạo ra từ lượt này. Số điện thoại, tài khoản đọc ở đơn';
+comment on column referral_code_uses.created_at is 'Lúc nhập mã';
