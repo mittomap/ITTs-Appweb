@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu b0f29f976b7bb699 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 691f1394fe512b21 */
 *,
 ::before,
 ::after {
@@ -1474,11 +1474,11 @@
 .bg-\[color\:var\(--mc\)\] {
   background-color: var(--mc);
 }
-.bg-\[color\:var\(--mt\)\] {
-  background-color: var(--mt);
-}
 .bg-\[color\:var\(--pb\)\] {
   background-color: var(--pb);
+}
+.bg-\[color\:var\(--soft\)\] {
+  background-color: var(--soft);
 }
 .bg-\[color\:var\(--thB\)\] {
   background-color: var(--thB);

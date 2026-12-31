@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu a61c8410527efcd0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 7a9ff0ebc4805044 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -172,9 +172,9 @@
         {
           className: "card pad mx-auto flex max-w-[640px] flex-col items-start gap-3",
           "data-khoamod": id,
-          style: (0, import_chung2.kieu)({ "--mc": M.color, "--mt": M.tint }),
+          style: (0, import_chung2.kieu)({ "--mc": M.color }),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "grid size-14 place-items-center rounded-16 bg-[color:var(--mt)] text-[color:var(--mc)]", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: import_app2.A.modHinh(id), s: 28 }) }),
+            /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "grid size-14 place-items-center rounded-16 bg-[color:var(--soft)] text-[color:var(--mc)]", children: /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(import_chung2.Icon, { ve: import_app2.A.modHinh(id), s: 28 }) }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "tag t-gray self-start", children: import_app2.A.uiTx("modThem", {}) }),
             /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("h2", { className: "m-0 text-24", children: [
               M.name,

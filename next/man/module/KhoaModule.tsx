@@ -17,9 +17,9 @@ export function khoaModule(id: MaModule): Mo | null {
       <section
         className="card pad mx-auto flex max-w-[640px] flex-col items-start gap-3"
         data-khoamod={id}
-        style={kieu({ "--mc": M.color, "--mt": M.tint })}
+        style={kieu({ "--mc": M.color })}
       >
-        <span className="grid size-14 place-items-center rounded-16 bg-[color:var(--mt)] text-[color:var(--mc)]">
+        <span className="grid size-14 place-items-center rounded-16 bg-[color:var(--soft)] text-[color:var(--mc)]">
           <Icon ve={A.modHinh(id)} s={28} />
         </span>
         <span className="tag t-gray self-start">{A.uiTx("modThem", {})}</span>
