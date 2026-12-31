@@ -42,6 +42,7 @@ node scripts/dong-bo-test.js --chat                      # TRƯỚC KHI BÁO XON
 node scripts/logic-test.js                               # khi đụng điều hướng, nút, con số (tiến độ, hạn, giá): 8 loại học viên + admin + Mentor (~1 phút); smoke-test tự gọi
 node scripts/man-rong-test.js                            # khi đụng cỡ hiển thị, lề trang, thanh trên, bé nổi (util.js applyUiZoom, .content, .topbar; docs/10 mục 63) (~30 giây); smoke-test tự gọi
 node scripts/co-chu-test.js                              # khi đụng nút Cỡ chữ, thanh trên, mã chọn bố cục theo bề rộng màn (co-chu.js, A.khopMan, A.rongMan; docs/10 mục 85) (~1 phút; ANH=/tmp/co chụp từng màn); smoke-test tự gọi
+node scripts/thanh-dau-test.js                          # khi thêm, đổi mục hay nút trên thanh đầu trang của khách: số mục, khoảng thở, không tràn (docs/10 mục 86; thước chung với web: thanh-dau-do.js) (~10 giây); smoke-test tự gọi
 node scripts/hai-the-test.js                             # khi đụng store.js, việc ghi dữ liệu lúc mở app: ba thẻ mở cùng lúc không đứng máy, dữ liệu sang thẻ kia (~15 giây); smoke-test tự gọi
 node scripts/cuon-test.js                                # khi đụng khối đứng yên (sticky), khung cuộn, hộp thoại dài: 28 màn, 7 cỡ màn hình (~1 phút); smoke-test tự gọi
 node scripts/the-chang-test.js                           # khi đụng thẻ chặng, con đường ở Trang chủ (TheChang.tsx, A.heroCta, A.myCourse), tên bài kiểm tra (~30 giây); smoke-test tự gọi

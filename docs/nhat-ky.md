@@ -4,6 +4,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 ## 31/12/2026
 
+- [app][web] **Nguyên tắc và bài kiểm cho thanh đầu trang** (anh yêu cầu): số mục, khoảng thở, trang khóa tách khỏi phần trong trang. Web, app chưa đổi giao diện, anh tạm ngưng để cân nhắc. docs/10 mục 86.
 - [app][web] **Tài trợ thành viên về hết app, bỏ khỏi web** (anh yêu cầu): trang quản trị, trưởng nhóm, voucher, máy chủ; mã đã phát dùng như cũ, link và QR cũ tự sang app. Database thêm 3 bảng `sponsor_*` (bản 23, Vercel chưa có). Voucher vẫn in địa chỉ thetutors.edu.vn, web tự chuyển sang app. docs/luong/afi.md.
 - [app] **Database: chỉ thêm bảng, không đổi bảng đang có** (dev dặn, Team academic chuyển lời): bỏ cột `orders.referral_code_id` khỏi bản 22 (chưa chạy trên Vercel), thay bằng bảng `referral_code_uses`. `kiem-bang` chặn sửa bảng cũ từ bản 22.
 - [app] **Sơ đồ database** (Team academic xin xem lại): đăng lại theo bản 22, phần chưa lên app.thetutors.edu.vn tô xanh; bảng mới quên đặt chỗ trên hình thì `npm run so-do` báo.

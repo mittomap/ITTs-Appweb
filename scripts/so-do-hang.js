@@ -15,6 +15,7 @@ const HANG = {
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|co-chu|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$|^src\/js\/data\/tien-do-mau\.js$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|co-chu|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
+  'Thêm, đổi mục hay nút trên thanh đầu trang': /^next\/man\/nen\/Khung|^src\/js\/app\.js$/,
   'Trang quản trị, Cổng Mentor': /^src\/admin\/(?!man-qt)|^next\/man\/quan-tri\/|^src\/js\/data\/admin-tour\.js$|^src\/js\/(adminmode|liveedit|pv)\.js$/,
   'Đường link': /^src\/js\/(routes|duong-dan|app)\.js$|^src\/dia-chi\.json$|^next\/app\/\((hoc-vien|quan-tri)\)\/|^next\/thanh-phan\/|^next\/lib\/trang\.ts$|^next\/app\/(layout|not-found)\.tsx$/,
   'Nội dung bài, đề, thêm bài học': /^src\/js\/(de-luyen|nguon|qt|qt-them|rich|rl|sessionsload|examclock|timing|ghi-am|soan-noi)\.js$|^src\/js\/data\/(sessions-|the-hinh|mock-|practice-|courses|roadmap|syllabus|vstep|toeic|chep|vtopics|wordpics|extra|nguon)|^src\/js\/views\/(lesson|practice|mix|mock|mock-a2|mock-sets|qbank|wbook|mistakes|tools|tvideo)\.js$|^scripts\/olms\/|^src\/admin\/(studio|toeic|qt-them|import-parse|kho)\.js$|^next\/man\/quan-tri\/(soan|kho)/,
