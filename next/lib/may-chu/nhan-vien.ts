@@ -67,7 +67,7 @@ const bamApp = (phone: string, mk: string) => bam('tk|' + sha(`itts-tk|${phone}|
 const so = (v: unknown) => { const s = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(s) ? s : ''; };
 export const laNhanVien = async (phone: string) => !!(await db.query(`select 1 from ${NV} e join accounts a on a.id = e.account_id where a.login_phone = $1`, [phone])).rows[0];
 /* Tài khoản lưu bài lần đầu là thành học viên */
-export const thanhHocVien = (c: Db, id: string) => c.query('insert into students (account_id) select $1 where not exists (select 1 from students where account_id = $1) on conflict (account_id) do nothing', [id]);
+export const thanhHocVien = (c: Db, id: string) => c.query("insert into students (account_id, source) select $1::uuid, case when exists (select 1 from accounts a join sponsor_codes g on g.recipient_phone = a.login_phone where a.id = $1 and g.activated_at is not null) then 'tai-tro' else '' end where not exists (select 1 from students where account_id = $1) on conflict (account_id) do nothing", [id]);
 
 const ra = (e: any) => ({ id: e.id, so: e.employee_number, sdt: e.login_phone, ten: e.registered_name, vt: e.role, ld: e.is_leader ? 1 : 0, ql: e.manager_id || '', qlTen: e.ql_ten || '', on: e.is_active ? 1 : 0, khoaTk: e.locked_at ? 1 : 0, mt: e.mt || '', mtTen: e.mt_ten || '', ngay: e.ngay || '', note: e.note, vao: e.activated_at ? 1 : 0, cuoi: ngayGio(e.last_login_at), at: ngayGio(e.created_at), by: e.created_by });
 
@@ -100,7 +100,7 @@ export async function nhanVien(p: P): Promise<TraLoi> {
   const lon = !p.nvId || p.nvVt === 'director', by = chu(p.by, 60); /* lon: Giám đốc, hoặc vào bằng mật khẩu máy chủ */
   if (act === 'gui') return gui(p); if (act === 'cho') return dsXin(p); if (act === 'rut') return rut(p);
   if (act === 'sale') return dsSale(p); if (act === 'chia') return chia(p);
-  if (act === 'ds') return { ok: true, lon: lon ? 1 : 0, toi: p.nvId || '', ds: (await db.query(COT + ' order by e.is_active desc, e.employee_number')).rows.map(ra), doi: (await db.query('select code id, name ten from mentors where in_team order by sort_order, code')).rows };
+  if (act === 'ds') return { ok: true, lon: lon ? 1 : 0, toi: p.nvId || '', ds: (await db.query(COT + ' order by e.is_active desc, e.created_at, e.employee_number')).rows.map(ra), doi: (await db.query('select code id, name ten from mentors where in_team order by sort_order, code')).rows };
   if (act === 'luu') return luu(p, lon, by); if (act === 'duyet') return duyet(p, by);
   if (act !== 'khoa' && act !== 'mk') return loi('action');
   if (!UUID.test(p.id || '')) return loi('none');
@@ -139,7 +139,7 @@ async function luu(p: P, lon: boolean, by: string): Promise<TraLoi> {
     await c.query('select pg_advisory_xact_lock(hashtextextended($1, 0))', ['itts-app|tk:' + phone]); /* học viên có thể đang tạo tài khoản bằng đúng số này */
     const mk = taoMk(), h = await bamMatKhau(bamApp(phone, mk)); let tk = (await c.query('select a.id, p.registered_name ten from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0];
     if (tk) {
-      const N = (await c.query(`select e.bang, e.is_active on from ${NV} e where e.account_id = $1`, [tk.id])).rows; if (N.some((x) => x.on || x.bang === (vt === 'sponsorship' ? 'sponsor_members' : 'employees'))) return loi('trung'); /* mỗi người một chức danh đang dùng */
+      const N = (await c.query(`select e.bang, e.is_active "on" from ${NV} e where e.account_id = $1`, [tk.id])).rows; if (N.some((x) => x.on || x.bang === (vt === 'sponsorship' ? 'sponsor_members' : 'employees'))) return loi('trung'); /* mỗi người một chức danh đang dùng */
       if (p.co !== '1') return { ...loi('co'), ten: tk.ten }; /* số này đang là tài khoản học viên: người tạo phải xem đúng tên rồi mới nối */
     } else {
       tk = (await c.query('insert into accounts (login_phone, password_hash) values ($1, $2) returning id', [phone, h])).rows[0]; await c.query('insert into profiles (id, registered_name, updated_at) values ($1, $2, now())', [tk.id, ten]);

@@ -96,9 +96,9 @@ insert into students (account_id, created_at) select id, created_at from account
 -- Trưởng nhóm đang có ở sponsor_records. Số nào đã có tài khoản thì nối luôn, chưa có thì để trống; họ vẫn vào bằng mã trưởng nhóm như cũ
 insert into sponsor_members (account_id, role, sponsor_record_id) select a.id, 'group_lead', r.id from sponsor_records r left join accounts a on a.login_phone = nullif(r.data->>'phone', '') where r.record_type = 'leader' order by r.sort_order;
 insert into sponsor_groups (member_id, club_record_id, started_at, ended_at)
-  select distinct on (m.id, c.id) m.id, c.id, to_timestamp((a.data->>'from')::numeric / 1000), to_timestamp(nullif((a.data->>'to')::numeric, 0) / 1000)
+  select distinct on (m.id, c.id) m.id, c.id, coalesce(to_timestamp(nullif((a.data->>'from')::numeric, 0) / 1000), now()), to_timestamp(nullif((a.data->>'to')::numeric, 0) / 1000)
   from sponsor_records a join sponsor_records l on l.record_type = 'leader' and l.code = a.data->>'l' join sponsor_members m on m.sponsor_record_id = l.id join sponsor_records c on c.record_type = 'club' and c.code = a.data->>'c'
-  where a.record_type = 'assignment' order by m.id, c.id, a.sort_order desc;
+  where a.record_type = 'assignment' order by m.id, c.id, (a.data->>'from')::numeric desc nulls last;
 
 comment on table employees is 'Nhân viên của trung tâm, 1 - 1 với accounts. Họ tên, số, email đọc ở accounts, profiles';
 comment on column employees.id is 'Khóa chính';

@@ -76,7 +76,7 @@ function nvDoc(p) {
   var T = {}, sh = tkSheet(), n = sh.getLastRow() - 1, D = mqTeam(); (n > 0 ? sh.getRange(2, 1, n, TK_COL).getValues() : []).forEach(function (r) { try { var o = JSON.parse(r[TK_COL - 1]); T[o.phone] = o; } catch (x) { /* dòng hỏng: bỏ qua */ } });
   var TEN = {}; nvDs().forEach(function (e) { TEN[e.id] = (T[e.phone] || {}).name || ''; });
   return { ok: true, lon: !p.nvId || p.nvVt === 'director' ? 1 : 0, toi: p.nvId || '', doi: D.map(function (m) { return { id: m.id, ten: m.name }; }), ds: nvDs().map(function (e) { var o = T[e.phone] || {}, m = D.filter(function (x) { return x.id === e.mt; })[0];
-    return { id: e.id, so: e.so, sdt: e.phone, ten: o.name || '', vt: e.vt, ld: e.ld ? 1 : 0, ql: e.ql || '', qlTen: TEN[e.ql] || '', on: e.on ? 1 : 0, khoaTk: o.khoa ? 1 : 0, mt: e.mt || '', mtTen: m ? m.name : '', ngay: e.ngay || '', note: e.note || '', vao: e.act ? 1 : 0, cuoi: e.last || 0, at: e.at, by: e.by }; }).sort(function (a, b) { return b.on - a.on || a.so - b.so; }) };
+    return { id: e.id, so: e.so, sdt: e.phone, ten: o.name || '', vt: e.vt, ld: e.ld ? 1 : 0, ql: e.ql || '', qlTen: TEN[e.ql] || '', on: e.on ? 1 : 0, khoaTk: o.khoa ? 1 : 0, mt: e.mt || '', mtTen: m ? m.name : '', ngay: e.ngay || '', note: e.note || '', vao: e.act ? 1 : 0, cuoi: e.last || 0, at: e.at, by: e.by }; }).sort(function (a, b) { return b.on - a.on || a.at - b.at || a.so - b.so; }) };
 }
 /* Khóa nhân viên thì mã riêng ở Cổng Mentor cũng tạm khóa, đang trực thì đóng phòng (teamset lo) */
 function nvMentor(ma, on) {
