@@ -1,10 +1,12 @@
 import { Html } from '../nen/html';
 import { crumbHtml, qtrBusy, theLai } from './chung';
 import { A, chuoi, css, O, Qt, qua } from './nen';
+import { PhuTrach } from './nhan-vien';
 
 /* Trang Học viên (admin › Học viên). CHỈ GIAO DIỆN: dữ liệu, phép tính, nút bấm ở src/admin/hoc-vien.js (nút mang data-hv="tên việc").
    hocVien(): danh sách tài khoản. hocVienXem(): một học viên, từ trên xuống: TomTat, LoTrinh, khóa đã mua và Mentor, Lịch sử, Tài khoản. Sửa xong chạy ./scripts/build.sh */
-const Hv = qua('hvQt');
+const Hv = qua('hvQt'),
+  xemThoi = () => A.nvQt.han(); /* tư vấn viên: chỉ xem, không cấp, thu hồi, khóa, đặt lại mật khẩu */
 const mauTt: any = { co: ['er-t-grn', 'Đang có gói'], het: ['er-t-gray', 'Đã hết hạn'], chua: ['er-t-gray', 'Chưa có gói'], cu: ['er-t-gray', 'Chưa rõ hạn'] };
 /* Câu app lưu lên, vd "Gói VSTEP và APTIS đến 30/06/2027; Mentor 3 ngày": tách phần khóa và phần Mentor */
 const tach = (what: string, mentor: boolean) =>
@@ -89,6 +91,7 @@ export function hocVien() {
                         <b>{r.ten || 'Chưa có tên'}</b>
                         <br />
                         <span className="qtr-mute">{r.sdt}</span>
+                        {r.tvTen ? <div className="qtr-mute text-[13px]">{chuoi`Phụ trách: ${r.tvTen}`}</div> : null}
                       </td>
                       <td>
                         <Dong ds={tach(r.what, false)} trong="Chưa mua khóa" />
@@ -120,7 +123,7 @@ export function hocVien() {
             </section>
           ) : (
             <section className="qtr-card">
-              {sdt && !X.busy && !X.dem.tat ? (
+              {sdt && !X.busy && !X.dem.tat && !xemThoi() ? (
                 <>
                   <p className="mb-3">
                     Số <b>{sdt}</b> chưa có tài khoản. Bạn có thể cấp gói trước, học viên tạo tài khoản bằng số này là nhận.
@@ -270,6 +273,7 @@ export function hocVienXem() {
     ['App lưu lên gần nhất', Hv.when(h.luu)],
     ['Ngày học gần nhất', h.hoc && h.hoc.hoc ? A.fmtDate(h.hoc.hoc + 'T00:00:00') : 'Chưa học'],
     ['Thiết bị đang đăng nhập', chuoi`${h.may} trên 3`],
+    ['Tư vấn viên phụ trách', <PhuTrach key="tv" tv={h.tv || ''} ten={h.tvTen || ''} />],
   ];
   return (
     <>
@@ -289,9 +293,11 @@ export function hocVienXem() {
           <a className="qtr-btn ghost" href={chuoi`https://zalo.me/${X.sdt}`} target="_blank" rel="noopener">
             {A.icon?.zalo ? <Html h={A.icon.zalo(14)} /> : null} Nhắn Zalo
           </a>
-          <button type="button" className="qtr-btn pri" data-hv="cap">
-            Cấp gói
-          </button>
+          {xemThoi() ? null : (
+            <button type="button" className="qtr-btn pri" data-hv="cap">
+              Cấp gói
+            </button>
+          )}
         </div>
       </div>
       {h.khoa ? (
@@ -299,9 +305,11 @@ export function hocVienXem() {
           <p>
             <b>{chuoi`Tạm khóa từ ${Hv.when(h.khoa.at)}${h.khoa.by ? ', ' + h.khoa.by : ''}.`}</b> {chuoi`Lý do: ${h.khoa.ly}`}
           </p>
-          <button type="button" className="qtr-btn ghost sm" data-hv="khoa">
-            Mở khóa
-          </button>
+          {xemThoi() ? null : (
+            <button type="button" className="qtr-btn ghost sm" data-hv="khoa">
+              Mở khóa
+            </button>
+          )}
         </div>
       ) : null}
       {h.co && h.hoc && !h.loi ? <TomTat h={h} /> : null}
@@ -342,7 +350,7 @@ export function hocVienXem() {
                     <td className="act">
                       {g.cho ? (
                         <Tag m="er-t-amb" t="Chờ app đóng gói" />
-                      ) : g.het ? null : (
+                      ) : g.het || xemThoi() ? null : (
                         <button type="button" className="qtr-btn ghost sm" data-hv="thu" data-i={i} aria-label={chuoi`Thu hồi ${g.t}`}>
                           Thu hồi
                         </button>
@@ -402,12 +410,12 @@ export function hocVienXem() {
                   </td>
                   <td>
                     <div className="first-letter:uppercase">{x.t}</div>
-                    {x.k === 'don' ? <div className="qtr-mute">{A.money(x.tien)}</div> : null}
+                    {x.k === 'don' && !xemThoi() ? <div className="qtr-mute">{A.money(x.tien)}</div> : null}
                     {x.ly || (x.by && x.k !== 'don') ? <div className="qtr-mute">{[x.ly, x.by && x.k !== 'don' ? x.by : ''].filter(Boolean).join(' · ')}</div> : null}
                   </td>
                   <td>
                     {x.k === 'don' ? (
-                      <Tag m={ST[x.st][0]} t={x.st === 'paid' && !x.tien ? 'Miễn phí' : ST[x.st][1]} />
+                      <Tag m={ST[x.st][0]} t={x.st === 'paid' && !x.tien && !xemThoi() ? 'Miễn phí' : ST[x.st][1]} />
                     ) : x.k === 'afi' ? (
                       <Tag m={x.off ? 'er-t-gray' : 'er-t-grn'} t={x.off ? 'Đã thu hồi suất' : 'Đã dùng mã'} />
                     ) : (
@@ -415,7 +423,7 @@ export function hocVienXem() {
                     )}
                   </td>
                   <td className="act">
-                    {x.cho ? (
+                    {x.cho && !xemThoi() ? (
                       <button type="button" className="qtr-btn ghost sm" data-hv="rut" data-id={x.id}>
                         Rút lại
                       </button>
@@ -433,7 +441,7 @@ export function hocVienXem() {
         <section className="qtr-card" data-tour-at="hv-tk">
           <h2>Tài khoản</h2>
           <Kv ds={kv} />
-          <div className="flex flex-wrap gap-2 mt-4">
+          <div className={'flex flex-wrap gap-2 mt-4' + (xemThoi() ? ' hidden' : '')}>
             <button type="button" className="qtr-btn ghost" data-hv="mk">
               Cấp mật khẩu tạm
             </button>

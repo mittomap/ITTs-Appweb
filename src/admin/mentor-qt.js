@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 3e254b843633fdf1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 204befdb75452c5a */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -748,7 +748,21 @@
   });
   var mpTok = () => mpDemo() ? String(S.TEAMDEMO.tok || "") : String((A.mq.net() || {}).tok || "");
   var mpTokGo = () => {
-    const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim();
+    const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim(), NV = A.nvQt;
+    if (NV.mpSdt) {
+      const u = K.root.querySelector("#mp-sdt"), sdt = String((u || {}).value || "");
+      const xong = (loi2) => {
+        S.MEERR = loi2;
+        if (!loi2) mpLoad(true);
+        K.render();
+        const i = K.root.querySelector("#mp-sdt");
+        if (loi2 && i) i.value = sdt;
+      };
+      return A.busyBtn(
+        NV.vao(sdt, v).then(xong, () => xong("Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.")),
+        K.root.querySelector(".mp-go")
+      );
+    }
     if (v.length < 8) {
       S.MEERR = A.mq.tx("mpTokShort");
       K.render();
@@ -1721,6 +1735,15 @@
       b.disabled = true;
       b.dataset.tat = "1";
       A.mq.devNoti().then(() => K.rerender());
+      return;
+    }
+    if (a === "mpsdt") {
+      const NV = A.nvQt;
+      NV.mpSdt = !NV.mpSdt;
+      S.MEERR = "";
+      K.render();
+      const i = K.root.querySelector(NV.mpSdt ? "#mp-sdt" : "#mp-code");
+      if (i) i.focus();
       return;
     }
     if (a === "mptokfill") {

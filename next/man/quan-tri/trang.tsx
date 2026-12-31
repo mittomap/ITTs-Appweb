@@ -1485,7 +1485,9 @@ export function search() {
         walk(key, path.concat(k), v[k]);
       });
   };
-  Qt.KEYS.forEach((k?: any) => walk(k, [], Qt.W[k]));
+  const Nv = A.nvQt,
+    han = !Qt.PORTAL && Nv.han(); /* chức danh giới hạn: chỉ tìm trong trang của họ */
+  Qt.KEYS.forEach((k?: any) => (!han || Nv.duoc((Qt.secOfKey(k) || {}).id)) && walk(k, [], Qt.W[k]));
   const target = (key?: any, path?: any) => {
     let p: any = path.slice(0, -1);
     while (p.length) {
@@ -1515,7 +1517,7 @@ export function search() {
     seen: any = {};
   const addPg = (id?: any, label?: any, old?: any) => {
     const sc = Qt.SEC[id];
-    if (!sc || seen[id]) return;
+    if (!sc || seen[id] || !Nv.duoc(id)) return;
     seen[id] = 1;
     const par = Qt.TAB_OF[id] && Qt.TAB_OF[id].id !== id ? Qt.TAB_OF[id] : null;
     pages.push({ href: Qt.secHref(id), where: [sc.g].concat(par && par.name !== sc.g ? [par.name] : []).join(' › '), name: sc.name, old });
@@ -1532,16 +1534,17 @@ export function search() {
   });
   if (!Qt.PORTAL)
     Qt.VIEC()
+      .filter((v?: any) => !han || Object.keys(Qt.SEC).some((id) => Nv.duoc(id) && Qt.secHref(id) === v[1]))
       .filter((v?: any) => [v[0]].concat(v[3]).some((n?: any) => Qt.norm(n).includes(nq) || (nq.length > 4 && nq.includes(Qt.norm(n)))))
       .reverse()
       .forEach((v?: any) => pages.unshift({ href: v[1], where: v[2], name: v[0] }));
   Qt.modIds().forEach((mid?: any) => {
-    if (Qt.norm(Qt.modName(mid)).includes(nq))
+    if (!han && Qt.norm(Qt.modName(mid)).includes(nq))
       pages.push({ href: '#/module/' + encodeURIComponent(mid), where: 'Nội dung học › Module', name: Qt.modName(mid) });
   });
   const dg = Qt.q.replace(/\D/g, ''),
-    hit = (t?: any) => Qt.norm(t).includes(nq) || (dg.length >= 4 && String(t).replace(/\D/g, '').includes(dg)),
-    ppl: any = [];
+    hit = (t?: any) => Qt.norm(t).includes(nq) || (dg.length >= 4 && String(t).replace(/\D/g, '').includes(dg));
+  let ppl: any = [];
   if (!Qt.PORTAL) {
     ((A.ordAdmin && A.ordAdmin.list()) || []).forEach((o?: any) => {
       const t = [o.name, o.phone, o.email, o.ref || o.id].filter(Boolean).join(' · ');
@@ -1561,6 +1564,7 @@ export function search() {
       if (t && hit(t)) ppl.push(['reports', t, r.note || r.text || '']);
     });
   }
+  if (han) ppl = ppl.filter((x: any) => Nv.duoc(x[0]));
   const pplHtml = ppl.length ? (
     <section className="qtr-card flush">
       <h3 className="qtr-res-h">Học viên, đơn</h3>
@@ -1617,7 +1621,7 @@ export function search() {
         <div>
           <h1>{chuoi`Kết quả tìm “${Qt.q}”`}</h1>
           <p className="qtr-mute">
-            {A.ordAdmin && A.ordAdmin.state().need && !Qt.PORTAL ? (
+            {A.ordAdmin && A.ordAdmin.state().need && !Qt.PORTAL && !han ? (
               <>
                 {'Chưa tìm trong đơn chuyển khoản, bạn đang vào bằng mật khẩu dùng chung. '}
                 <button type="button" className="qtr-btn ghost sm" data-a="admlai">

@@ -88,7 +88,8 @@ export function mpLogin() {
         </section>
       </div>
     );
-  const hint = mpHintHTML();
+  const hint = mpHintHTML(),
+    sdt = !!A.nvQt.mpSdt; /* nhân viên vào bằng số điện thoại (nhan-vien.js) */
   return (
     <div className="mp-login">
       <form className="mp-login-card" data-mpform="" noValidate data-tour-at="mp-login">
@@ -106,18 +107,25 @@ export function mpLogin() {
           </div>
         ) : (
           <>
+            {sdt ? (
+              <label className="qtr-f">
+                <span>Số điện thoại</span>
+                <O id="mp-sdt" className="qtr-in" type="tel" inputMode="numeric" autoComplete="username" />
+              </label>
+            ) : null}
             <label className="qtr-f">
-              <span>{A.mq.tx('mpTokLabel')}</span>
+              <span>{sdt ? 'Mật khẩu' : A.mq.tx('mpTokLabel')}</span>
               {pwBox(
                 <O
+                  key={sdt ? 'mk' : 'ma'}
                   id="mp-code"
                   name="mp-tok"
                   className="qtr-in"
                   type="password"
-                  autoComplete="off"
-                  data-lpignore="true"
+                  autoComplete={sdt ? 'current-password' : 'off'}
+                  data-lpignore={sdt ? undefined : 'true'}
                   spellCheck={false}
-                  placeholder={A.mq.tx('mpTokPh')}
+                  placeholder={sdt ? undefined : A.mq.tx('mpTokPh')}
                 />,
               )}
             </label>
@@ -129,8 +137,11 @@ export function mpLogin() {
             <button className="qtr-btn pri mp-go" type="submit">
               {A.mq.tx('mpTokBtn')}
             </button>
-            <p className="qtr-mute text-12">{A.mq.tx('mpTokNote')}</p>
-            <div className="mp-hint">{hint}</div>
+            <button type="button" className="qtr-btn ghost" data-a="mpsdt">
+              {sdt ? 'Vào bằng mã đăng nhập' : 'Vào bằng số điện thoại'}
+            </button>
+            {sdt ? <p className="qtr-mute text-12">Dành cho nhân viên đã có tài khoản. Quên mật khẩu thì bạn nhờ người quản lý cấp lại.</p> : <p className="qtr-mute text-12">{A.mq.tx('mpTokNote')}</p>}
+            {sdt ? null : <div className="mp-hint">{hint}</div>}
           </>
         )}
       </form>

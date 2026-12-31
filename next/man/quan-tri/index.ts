@@ -14,6 +14,7 @@ import { page as dangKyThi } from './dang-ky-thi';
 import { page as doLuong } from './do-luong';
 import { page as don } from './don-chuyen-khoan';
 import { hocVien, hocVienXem } from './hoc-vien';
+import { chiXem, choDuyet, khongQuyen, nhanVien, nhanVienQuyen } from './nhan-vien';
 import { page as moBan } from './mo-ban';
 import { soan, soanBang, soanChuyen, soanDan, soanHop, soanLoi, soanNhap } from './soan';
 import { soanDanDoan, soanLayMoc, soanVideo } from './soan-video';
@@ -25,6 +26,11 @@ A.qtrMan = {
   ...trang,
   hocVien,
   hocVienXem,
+  nhanVien,
+  nhanVienQuyen,
+  chiXem,
+  choDuyet,
+  khongQuyen,
   FPREVIEW,
   editPage,
   multiPage,

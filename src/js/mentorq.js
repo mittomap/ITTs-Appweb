@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 3e254b843633fdf1 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Hàng chờ Hỏi Mentor, mã nguồn: next/man/mentor/index.ts · dấu 204befdb75452c5a */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -1486,6 +1486,7 @@
         { action: "mentor_" + act },
         ADM ? Object.assign(
           { key: ls(AKEY) },
+          PORTAL ? { cong: "1" } : {},
           HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: "1" } : {}) : {},
           HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(",") }, ZK.tr ? { zr: "1" } : {}) : {}
         ) : Object.assign(

@@ -115,8 +115,8 @@ function tkXem(phone) {
   if (!phone) return tkErr('bad'); var o = tkFind(phone);
   var don = typeof ordRows === 'function' ? ordRows().filter(function (x) { return (x.acc || x.phone) === phone; }).map(ordAdm).sort(function (a, b) { return b.at - a.at; }).slice(0, 50) : [];
   if (!o) return { ok: true, co: 0, sdt: phone, cap: tkCho(phone), don: don };
-  var bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return c.acc === phone; }).map(function (c) { return { n: +c.n || 0, at: +c.at || 0 }; });
-  return { ok: true, co: 1, sdt: phone, ten: o.name || '', tao: +o.at || 0, luu: +o.up || 0, what: o.what, khoa: o.khoa || null, may: (o.devs || []).length, cap: o.cap || [], don: don, bu: bu, hoc: tkHoc(o._data) };
+  var tv = o.tv && typeof nvDs === 'function' ? nvDs().filter(function (e) { return e.id === o.tv; })[0] : null, bu = mqRows(mqTab(MQ_TAB_C, MQ_HEAD_C), MQ_HEAD_C.length).filter(function (c) { return c.acc === phone; }).map(function (c) { return { n: +c.n || 0, at: +c.at || 0 }; });
+  return { ok: true, co: 1, sdt: phone, ten: o.name || '', tao: +o.at || 0, luu: +o.up || 0, what: o.what, khoa: o.khoa || null, may: (o.devs || []).length, cap: o.cap || [], don: don, bu: bu, tv: tv ? o.tv : '', tvTen: tv ? tv.ten || '' : '', hoc: tkHoc(o._data) };
 }
 
 /* Gọi từ mentorRoute, đã giữ khóa ghi */

@@ -94,10 +94,12 @@ export function mentorTeam() {
           </p>
         </div>
         <div className="qtr-ra">
-          <button className="qtr-btn ghost" data-a="mtadd">
-            <Html h={Qt.IC.plus} />
-            {' Thêm Mentor'}
-          </button>
+          {A.nvQt.han() ? null : (
+            <button className="qtr-btn ghost" data-a="mtadd">
+              <Html h={Qt.IC.plus} />
+              {' Thêm Mentor'}
+            </button>
+          )}
           <button className="qtr-btn pri" data-a="mtsave" disabled={!(Qt.teamDirty || Object.keys(Qt.teamCodes).length)}>
             Lưu thay đổi
           </button>

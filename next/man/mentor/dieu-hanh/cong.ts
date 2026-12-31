@@ -123,7 +123,23 @@ export const mpMyLive = () =>
 /* Token dùng thử: máy chủ trả qua ping; bản demo lấy bản đặt trên máy này. Bấm token là tự điền ô (gõ trên điện thoại dễ sai dấu -) */
 export const mpTok = () => (mpDemo() ? String(S.TEAMDEMO.tok || '') : String((A.mq.net() || {}).tok || ''));
 export const mpTokGo = () => {
-  const v = String((K.root.querySelector<any>('#mp-code') || {}).value || '').trim();
+  const v = String((K.root.querySelector<any>('#mp-code') || {}).value || '').trim(),
+    NV = (A as any).nvQt;
+  if (NV.mpSdt) {
+    const u = K.root.querySelector<any>('#mp-sdt'),
+      sdt = String((u || {}).value || '');
+    const xong = (loi: string) => {
+      S.MEERR = loi;
+      if (!loi) mpLoad(true);
+      K.render();
+      const i = K.root.querySelector<any>('#mp-sdt');
+      if (loi && i) i.value = sdt;
+    };
+    return (A as any).busyBtn(
+      NV.vao(sdt, v).then(xong, () => xong('Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.')),
+      K.root.querySelector<any>('.mp-go'),
+    );
+  }
   if (v.length < 8) {
     S.MEERR = A.mq.tx('mpTokShort');
     K.render();

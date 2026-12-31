@@ -968,6 +968,7 @@ export const send = (act: string, p?: Record<string, any> | null): Promise<TraLo
       ADM
         ? Object.assign(
             { key: ls(AKEY) },
+            PORTAL ? { cong: '1' } : {} /* nhân viên vào bằng số điện thoại: ở Cổng Mentor thì làm việc như Mentor (nhan-vien.ts) */,
             HB ? Object.assign({ live: HB, cid: cid(), by: myName() }, ZX === HB ? { zx: '1' } : {}) : {},
             HB && ZK.room === HB ? Object.assign({ zk: ZK.room, zin: ZK.ids.join(',') }, ZK.tr ? { zr: '1' } : {}) : {},
           )

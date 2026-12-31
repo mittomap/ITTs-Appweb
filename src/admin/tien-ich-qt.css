@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu b663716a7ac5bd41 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho trang quản trị, Cổng Mentor · dấu 8350d7ce2c3a78f7 */
 *,
 ::before,
 ::after {
@@ -324,6 +324,9 @@
 .mt-7 {
   margin-top: calc(4px * 7);
 }
+.mt-\[3px\] {
+  margin-top: 3px;
+}
 .mt-auto {
   margin-top: auto;
 }
@@ -426,6 +429,9 @@
 .ml-4 {
   margin-left: calc(4px * 4);
 }
+.ml-5 {
+  margin-left: calc(4px * 5);
+}
 .ml-\[clamp\(8px\,2vw\,28px\)\] {
   margin-left: clamp(8px, 2vw, 28px);
 }
@@ -446,6 +452,9 @@
 }
 .block {
   display: block;
+}
+.contents {
+  display: contents;
 }
 .flex {
   display: flex;
@@ -1019,6 +1028,9 @@
 }
 .\[flex-basis\:100\%\] {
   flex-basis: 100%;
+}
+.basis-\[320px\] {
+  flex-basis: 320px;
 }
 .basis-full {
   flex-basis: 100%;
@@ -3767,6 +3779,9 @@
   .max-700\:-mx-4 {
     margin-inline: calc(4px * -4);
   }
+  .max-700\:ml-3 {
+    margin-left: calc(4px * 3);
+  }
   .max-700\:block {
     display: block;
   }
@@ -3871,6 +3886,9 @@
   }
   .max-700\:pb-2 {
     padding-bottom: calc(4px * 2);
+  }
+  .max-700\:pl-3 {
+    padding-left: calc(4px * 3);
   }
   .max-700\:text-17 {
     font-size: 17px;

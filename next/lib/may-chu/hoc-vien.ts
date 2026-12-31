@@ -54,11 +54,11 @@ function phanHoc(data: string) {
 
 export async function xemHocVien(phone: string, p: P = {}): Promise<TraLoi> {
   if (!(await thayHocVien(p, phone))) return loi('quyen');
-  const o = (await db.query('select a.*, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
+  const o = (await db.query('select a.*, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals, s.advisor_id tv, ep.registered_name tv_ten from accounts a join profiles p on p.id = a.id left join students s on s.account_id = a.id left join employees e on e.id = s.advisor_id left join profiles ep on ep.id = e.account_id where a.login_phone = $1', [phone])).rows[0], id: string | null = o ? o.id : null;
   const don = (await db.query(`select o.*, ${MUA} from orders o where status not in ('granted', 'revoked') and (o.account_id = $1 or (o.account_id is null and o.buyer_phone = $2)) order by o.created_at desc limit 50`, [id, phone])).rows.map(so).map(choAdmin), L = await cap(db, id, phone, true);
   if (!o) return { ok: true, co: 0, sdt: phone, cap: L, don };
   const bu = (await db.query("select (data->>'n')::numeric::int n, created_at from mentor_sessions where status = 'credit' and account_id = $1", [id])).rows.map((x) => ({ n: x.n, at: ngayGio(x.created_at) }));
-  return { ok: true, co: 1, sdt: phone, ten: o.registered_name, tao: ngayGio(o.created_at), luu: ngayGio(o.updated_at), what: o.owned_courses_text, khoa: o.locked_at ? { at: ngayGio(o.locked_at), ly: o.lock_reason, by: o.locked_by } : null, may: o.device_codes.length, cap: L, don, bu, hoc: phanHoc(await bung(await ghepHoSo(await docHoc(db, o.id), o))) /* mục tiêu, ngày thi nằm ở bảng profiles */ };
+  return { ok: true, co: 1, sdt: phone, ten: o.registered_name, tao: ngayGio(o.created_at), luu: ngayGio(o.updated_at), what: o.owned_courses_text, khoa: o.locked_at ? { at: ngayGio(o.locked_at), ly: o.lock_reason, by: o.locked_by } : null, may: o.device_codes.length, cap: L, don, bu, tv: o.tv || '', tvTen: o.tv_ten || '', hoc: phanHoc(await bung(await ghepHoSo(await docHoc(db, o.id), o))) /* mục tiêu, ngày thi nằm ở bảng profiles */ };
 }
 
 /* Tạm khóa, mở khóa đăng nhập. Dữ liệu học, gói đã mua giữ nguyên */

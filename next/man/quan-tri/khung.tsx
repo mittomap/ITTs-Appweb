@@ -34,6 +34,7 @@ export function nav() {
         const ch = [
           'orders',
           'hocvien',
+          'choduyet',
           'moban',
           'doluong',
           'baitap',
@@ -142,7 +143,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
   return (
     <>
       <aside className="qtr-side" id="qtr-side" data-tour-at="nav">
-        <a className="qtr-brand" href={Qt.secHref('dash')}>
+        <a className="qtr-brand" href={Qt.secHref(A.nvQt.dau() || 'dash')}>
           <img src="assets/logo.png" alt="The Tutors, về Tổng quan" width={320} height={164} />
         </a>
         <nav aria-label="Mục quản trị">{nav()}</nav>
@@ -170,7 +171,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
               aria-label="Tìm học viên, đơn, trang, nội dung"
             />
           </label>
-          {Qt.APP_URL ? null : (
+          {Qt.APP_URL || A.nvQt.han() ? null : (
             <label className="flex items-center gap-2 text-[13.5px] font-semibold text-ink2 ml-auto cursor-pointer whitespace-nowrap [&_input]:w-4 [&_input]:h-4 [&_input]:[accent-color:var(--red)]" data-tour-at="preview" title="Bật để app trên máy này dùng bản nháp">
               <O type="checkbox" data-a="preview" checked={!!(localStorage.getItem(Qt.PK) !== '0')} />
               <span className="max-640:hidden">Xem trước bản nháp</span>
@@ -202,7 +203,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
           <div className="qtr-save" data-tour-at="savebar" role="region" aria-label="Thay đổi chưa lưu">
             <span>
               <b>{dk.length}</b>
-              {chuoi` mục có thay đổi chưa lưu: ${dk.map((k?: any) => Qt.KEY_NAME[k] || k).join(', ')}`}
+              {chuoi` mục có thay đổi chưa ${A.nvQt.han() ? 'gửi duyệt' : 'lưu'}: ${dk.map((k?: any) => Qt.KEY_NAME[k] || k).join(', ')}`}
             </span>
             <div>
               <button className="qtr-btn ghost" data-a="revert">
@@ -210,7 +211,7 @@ export function shell(main: ReactNode, trang = trangDang()) {
                 {' Hoàn tác'}
               </button>
               <button className="qtr-btn pri" data-a="save">
-                Lưu thay đổi
+                {A.nvQt.han() ? 'Gửi duyệt' : 'Lưu thay đổi'}
               </button>
             </div>
           </div>
@@ -230,10 +231,10 @@ export function admLogin() {
         <p className="qtr-mute">
           {Qt.admLai
             ? 'Dùng mật khẩu máy chủ để mở cả học viên, đơn chuyển khoản, bài nộp. Đăng nhập một lần, máy này nhớ.'
-            : 'Đăng nhập để sửa nội dung, giá, Mentor. Muốn xem học viên, đơn, bài nộp thì dùng mật khẩu máy chủ.'}
+            : 'Nhân viên đăng nhập bằng số điện thoại và mật khẩu của mình.'}
         </p>
         <label className="qtr-f">
-          <span>Tài khoản</span>
+          <span>Tài khoản hoặc số điện thoại</span>
           <O id="adm-u" className="qtr-in" autoComplete="username" spellCheck={false} value={Qt.admLai ? 'admin' : ''} />
         </label>
         <label className="qtr-f">
