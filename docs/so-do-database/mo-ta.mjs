@@ -431,7 +431,8 @@ raw | object | Nguyên gói app gửi, khi máy chủ không chẻ được` },
     ['Hồ sơ, mục tiêu', `
 profile | object | Cài đặt học tập. Tên, số điện thoại, email, ngày thi, đầu ra nằm ở bảng profiles; ô nào học viên để trống thì chỉ có chuỗi rỗng ở đây
 profile.target | chữ | Đầu ra của bản lưu cũ, nay dùng profiles.goals
-profile.examDates | {kỳ thi: ngày} | Ngày thi cất lại của các kỳ thi đang không theo
+profile.examOf | chữ | Ngày thi ở profiles.exam_date là của kỳ thi nào
+profile.examDates | {kỳ thi: ngày} | Ngày thi của các kỳ thi khác
 profile.starts | {kỳ thi: mã khóa} | Bắt đầu từ chặng nào
 profile.focus | object hoặc trống | Gói chung VSTEP, APTIS: đang tập trung kỳ thi nào
 profile.focus.ex | chữ | Kỳ thi

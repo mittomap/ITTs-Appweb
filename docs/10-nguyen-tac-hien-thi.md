@@ -762,6 +762,7 @@ Gốc chung: từng khối làm riêng rồi xếp chồng lên nhau, không ai 
 6. **Ý dùng chung cho nhiều lựa chọn phải đúng với từng lựa chọn.** Không đúng thì tách về từng cột.
 7. **Khoảng cách nói lên quan hệ:** trong một nhóm hẹp hơn giữa hai nhóm, tiêu đề gần khối của nó hơn khối phía trước. Thẻ kết quả khác nền với ô lựa chọn.
 8. **Nút nằm cùng cột với thứ nó mua, nó mở.** Món chính phải nặng hơn món phụ.
+   - Form hỏi cùng một nhóm ô cho nhiều kỳ thi (ngày thi, mục tiêu): **mỗi kỳ thi một dòng**, các ô cùng loại thẳng cột, kể cả trên điện thoại; không thả ô nối đuôi nhau rồi để lưới tự rớt hàng (anh 31/12/2026: "mỗi kỳ thi 1 dòng mới đúng"). Dùng `next/man/nen/DongKyThi.tsx`.
 9. **Thẻ giá nằm trọn một màn** (anh, 30/12/2026, ảnh thẻ học phí ở trang Học phí: "tỉ lệ thẻ này quá bựa không chung 1 khung hình"). Máy tính: từ tiêu đề thẻ tới nút và dòng ghi chú thấy cùng lúc, tính theo phần trang còn lại sau thanh trình duyệt và thanh trên (máy 1366x768 chỉ còn khoảng 588px). Điện thoại: vừa mở trang đã thấy nút chính; thanh chọn, giá và nút nằm chung một màn. Thẻ cao quá thì cắt theo thứ tự này, không thu chữ nhỏ hơn 13px: Điện thoại nhỏ (360px, còn 580px cao) cũng phải thấy nút chính lúc vừa mở, đo bằng bài kiểm chứ không căn vừa khít một cỡ: khách chưa tư vấn thì giá và nút đứng trước, "Học phí gồm" ở cuối thẻ; đang có thanh số tháng thì giá và nút bám đáy màn.
    - giá ghi một lần, ở dòng Tổng cộng ngay trên nút; chỉ khi có mua thêm món khác mới ghi riêng giá từng món;
    - điều đã có chỗ chọn ngay trên (kỳ thi) thì không ghi lại thành nhãn;

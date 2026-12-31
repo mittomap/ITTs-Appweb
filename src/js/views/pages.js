@@ -41,15 +41,32 @@
     const mine = opts.includes(said.v) ? (said.by !== 'self' && !whole && opts.indexOf(top) > opts.indexOf(said.v) ? top : said.v) : '', known = mine || top;
     return { opts, val: known || (opts.includes('B2') ? 'B2' : opts[0]), set: !!known, mine, exam: ex, label: scored(ex) ? ex : '' };
   };
-  /* Ô chọn mục tiêu ở Hồ sơ, Lộ trình: học nhiều kỳ thi thì mỗi kỳ thi một ô, có tên kỳ thi. attr: 'data-f' / 'data-pf' */
-  A.targetInputs = (id, attr, label, draft) => {
-    const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam, L = own.length ? own : [cur];
-    return L.map((e, i) => { const t = A.targetField(e), k = id + (i ? '-' + e.toLowerCase() : ''), sold = A.goalGoals && A.GOAL ? A.goalGoals(A.GOAL, A.goalData(), e).map((x) => String(x[0])) : t.opts, L2 = t.opts.filter((x) => sold.includes(x) || x === t.val || x === t.mine); /* chỉ mức đang có chặng để học (C1 chưa mở thì không mời), giữ mức đã đặt từ trước */ return `<div class="field"><label for="${k}">${esc(L.length > 1 ? 'Mục tiêu ' + e : label)}</label><select id="${k}" ${attr}="target:${esc(e)}">${t.set || ((draft || {})['target:' + e]) ? '' : `<option value="">${esc(A.uiTx('goalNone'))}</option>`}${L2.map((x) => `<option ${x === ((draft || {})['target:' + e] || (t.set ? t.val : '')) ? 'selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`; }).join('');
+  /* Ngày thi của từng kỳ thi. profile.examDate là ngày của kỳ thi đang học (Lộ trình, Trang chủ, đếm ngược đều đọc ô này), profile.examOf ghi ngày đó là của kỳ nào,
+     ngày của các kỳ khác cất ở profile.examDates. Học sang kỳ thi khác thì A.examDateDoi đổi chỗ hai ô, gọi trước mỗi lần vẽ màn (app.js).
+     Chưa có khóa nào thì chỉ có một ngày, theo lần tư vấn */
+  const coKhoa = () => (A.COURSES || []).some((c) => c && c.owned);
+  A.examDateDoi = () => {
+    if (!coKhoa()) return; const p = store.get().profile, ky = A.targetField().exam, cu = p.examOf || ((p.examDates || {})[ky] ? (p.focus || {}).ex : '') /* bản lưu trước 31/12/2026 chưa ghi examOf */; if (!ky || cu === ky) return;
+    if (cu) { const D = Object.assign({}, p.examDates, { [cu]: p.examDate || '' }); p.examDate = D[ky] || ''; delete D[ky]; p.examDates = D; } else if (!p.examDate && !(p.examDates || {})[ky]) return; /* chưa đặt ngày nào: không ghi gì */
+    else if (!p.examDate) p.examDate = p.examDates[ky];
+    p.examOf = ky; store.save();
   };
-  /* Học viên đổi thông tin ở Hồ sơ / Lộ trình. Mục tiêu (f = 'target' hoặc 'target:VSTEP') ghi theo kỳ thi, trang chọn lộ trình đang lưu cùng kỳ thi thì đổi theo */
+  A.examDateOf = (ex) => { A.examDateDoi(); const p = store.get().profile; return (A.targetField().exam === ex ? p.examDate : (p.examDates || {})[ex]) || ''; };
+  A.setExamDate = (ex, v) => {
+    A.examDateDoi(); const p = store.get().profile;
+    if (!coKhoa()) p.examDate = v; else if (A.targetField().exam === ex) { p.examDate = v; p.examOf = ex; } else p.examDates = Object.assign({}, p.examDates, { [ex]: v });
+    store.save();
+  };
+  /* Ngày thi, mục tiêu ở Hồ sơ, Lộ trình: mỗi kỳ thi còn hạn một dòng (next/man/nen/DongKyThi.tsx). goal trống là chưa chọn mục tiêu */
+  A.examRows = () => {
+    const own = A.examList().filter((e) => A.COURSES.some((c) => c && c.owned && c.exam === e && A.courseAccess(c.id) === 'on')), cur = A.targetField().exam;
+    return (own.includes(cur) ? own : [cur].concat(own)).map((e) => { const t = A.targetField(e), sold = A.goalGoals && A.GOAL ? A.goalGoals(A.GOAL, A.goalData(), e).map((x) => String(x[0])) : t.opts;
+      return { ex: e, dang: e === cur, ngay: A.examDateOf(e), goal: t.set ? t.val : '', opts: t.opts.filter((x) => sold.includes(x) || x === t.val || x === t.mine) /* chỉ mức đang có chặng để học (C1 chưa mở thì không mời), giữ mức đã đặt từ trước */ }; });
+  };
+  /* Học viên đổi thông tin ở Hồ sơ / Lộ trình. Mục tiêu (f = 'target' hoặc 'target:VSTEP') ghi theo kỳ thi, ngày thi ('examDate', 'examDate:VSTEP') cũng vậy; trang chọn lộ trình đang lưu cùng kỳ thi thì đổi theo */
   A.setProfile = (f, v) => {
     const p = store.get().profile;
-    if (/^target\b/.test(f)) { const ex = f.split(':')[1] || A.targetField().exam, G = A.goalState; if (G && G.saved().exam === ex && String(G.get().goal) !== String(v)) G.set({ goal: G.fit(ex, v) }); (p.goals = p.goals || {})[ex] = { v: String(v), by: 'self' }; } else p[f] = v;
+    if (/^target\b/.test(f)) { const ex = f.split(':')[1] || A.targetField().exam, G = A.goalState; if (G && G.saved().exam === ex && String(G.get().goal) !== String(v)) G.set({ goal: G.fit(ex, v) }); (p.goals = p.goals || {})[ex] = { v: String(v), by: 'self' }; } else if (/^examDate\b/.test(f)) A.setExamDate(f.split(':')[1] || A.targetField().exam, v); else p[f] = v;
     store.save();
   };
   /* Đầu ra của chặng đang học trong một kỳ thi (khóa đang học), '' nếu chưa có khóa của kỳ thi đó. Học viên học dần A2, B1, B2 thì đề hợp chặng này lên trước */

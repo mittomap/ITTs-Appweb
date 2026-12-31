@@ -10,7 +10,7 @@ Bài học, luyện tập, thi thử, sổ câu sai, lộ trình, module. VSTEP 
 |---|---|---|
 | `#/khoa-hoc/<mã>/buoi-N[/phan-M\|/tu-danh-gia]` | `lesson` | React `next/man/bai-hoc/` (trạng thái, chấm, lưu: `may.ts`; + `notes.js` ngăn sổ tay) |
 | `#/khoa-hoc/<mã>/so-cau-sai` | `mistakes` | React `next/man/hoc-vien/SoCauSai.tsx`; thẻ câu, danh sách `views/mistakes.js` |
-| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, đường mỗi ngày một nút `DuongNgay.tsx` (docs/10 mục 76, kiểm `duong-ngay-test.js`), thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
+| `#/lo-trinh` | `plan` | React `next/man/lo-trinh/LoTrinh.tsx`, đường mỗi ngày một nút `DuongNgay.tsx` (docs/10 mục 76, kiểm `duong-ngay-test.js`), ô ngày thi, mục tiêu mỗi kỳ thi một dòng `next/man/nen/DongKyThi.tsx` (dùng chung với Hồ sơ, kiểm `dong-ky-thi-test.js`), thẻ và mảnh `manh.tsx`; lịch, số phút, Nhà tiên tri: `A.loTrinh` ở `views/plan.js` |
 | Chặng bắt đầu, chọn chặng rồi tốc độ, hộp Đổi chặng, tốc độ | | `start-stage.js` (`A.startOf`, `A.startNeed`, `A.startAsk`, `A.startPick`, `A.startGo`, `A.startFast`: chặng tốc độ Nhanh) |
 | Ghi âm, nghe lại bài Nói (Luyện tập, Thi thử) | | `ghi-am.js` (`A.ghi`); bản ghi chỉ nằm trong phiên, không gửi đi |
 | `#/luyen-tap/kho-de-<vstep\|aptis\|toeic>` (`#/luyen-tap`: kho đang theo) | `practice` | Ba tab kỳ thi: `next/man/luyen-tap/LuyenTap.tsx`, theo dạng và đề mini: `TheoDang.tsx`, tab `TabKho` ở `the-de.tsx`; kiểm `scripts/kho-de-test.js` |

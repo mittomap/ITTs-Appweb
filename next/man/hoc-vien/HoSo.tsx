@@ -1,5 +1,6 @@
 import { useEffect, useState, type InputHTMLAttributes, type ReactNode } from 'react';
 import { A, chu, type HoSo as TT } from '../nen/app';
+import { DongKyThi } from '../nen/DongKyThi';
 import { CongTacDoc, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useNghe } from '../nen/man';
@@ -146,22 +147,13 @@ function FormThongTin() {
           maxLength={80}
           phu={<small className="muted">Dùng khi mua khóa và nhận biên nhận</small>}
         />
-        <Html h={A.targetInputs('f-target', 'data-f', 'Trình độ mục tiêu')} />
-        <O
-          id="f-date"
-          f="examDate"
-          nhan="Ngày thi dự kiến"
-          gt={p.examDate}
-          type="date"
-          phu={
-            A.hien('lotrinh') ? (
-              <a className="text-13 font-semibold no-underline mt-0.5" href="#/lo-trinh">
-                Xem lộ trình đến ngày thi ›
-              </a>
-            ) : null
-          }
-        />
+        <DongKyThi id="f" attr="data-f" nhanNgay="Ngày thi dự kiến" nhanDich="Trình độ mục tiêu" />
       </div>
+      {A.hien('lotrinh') ? (
+        <a className="text-13 font-semibold no-underline" href="#/lo-trinh">
+          Xem lộ trình đến ngày thi ›
+        </a>
+      ) : null}
     </section>
   );
 }

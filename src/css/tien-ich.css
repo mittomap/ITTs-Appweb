@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 2e90356e41c26004 */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu fff31cea37217131 */
 *,
 ::before,
 ::after {
@@ -3694,6 +3694,9 @@
   .max-480\:grid-cols-\[110px_minmax\(0\,1fr\)_44px\] {
     grid-template-columns: 110px minmax(0, 1fr) 44px;
   }
+  .max-480\:grid-cols-\[minmax\(0\,4fr\)_minmax\(0\,3fr\)\] {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 3fr);
+  }
   .max-480\:flex-col {
     flex-direction: column;
   }
@@ -3708,6 +3711,9 @@
   }
   .max-480\:gap-1\.5 {
     gap: calc(4px * 1.5);
+  }
+  .max-480\:gap-2\.5 {
+    gap: calc(4px * 2.5);
   }
   .max-480\:gap-x-2 {
     column-gap: calc(4px * 2);

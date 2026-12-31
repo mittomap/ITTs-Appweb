@@ -84,8 +84,7 @@ function MotDangKy({ id }: { id: string }) {
     );
   };
   const theoNgay = () => {
-    ho.examDate = r.date;
-    A.store.save();
+    A.setExamDate(r.exam, r.date || '');
     A.toast('Lộ trình đã được tính theo ngày thi này');
     ve();
   };
@@ -129,7 +128,7 @@ function MotDangKy({ id }: { id: string }) {
               {' ' + X('erZalo')}
             </button>
           ) : null}
-          {r.status === 'registered' && r.date && n! >= 0 && ho.examDate !== r.date ? (
+          {r.status === 'registered' && r.date && n! >= 0 && A.examDateOf(r.exam) !== r.date ? (
             <button className="btn b-o" data-er="setdate" onClick={theoNgay}>
               Dùng ngày này cho lộ trình
             </button>

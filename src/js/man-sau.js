@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 8e3a8f3b36aaae4a */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu af2b1e3e3650c549 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -86,6 +86,13 @@
   var require_manh = __commonJS({
     "chung:lo-trinh/manh"(exports, module) {
       module.exports = window.ITTS_MAN["lo-trinh/manh"];
+    }
+  });
+
+  // chung:nen/DongKyThi
+  var require_DongKyThi = __commonJS({
+    "chung:nen/DongKyThi"(exports, module) {
+      module.exports = window.ITTS_MAN["nen/DongKyThi"];
     }
   });
 
@@ -2469,6 +2476,7 @@
   // man/hoc-vien/HoSo.tsx
   var import_react11 = __toESM(require_react());
   var import_app12 = __toESM(require_app());
+  var import_DongKyThi = __toESM(require_DongKyThi());
   var import_chung12 = __toESM(require_chung());
   var import_html7 = __toESM(require_html());
   var import_man11 = __toESM(require_man());
@@ -2580,19 +2588,9 @@
             phu: /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("small", { className: "muted", children: "Dùng khi mua khóa và nhận biên nhận" })
           }
         ),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html7.Html, { h: import_app12.A.targetInputs("f-target", "data-f", "Trình độ mục tiêu") }),
-        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(
-          O2,
-          {
-            id: "f-date",
-            f: "examDate",
-            nhan: "Ngày thi dự kiến",
-            gt: p2.examDate,
-            type: "date",
-            phu: import_app12.A.hien("lotrinh") ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { className: "text-13 font-semibold no-underline mt-0.5", href: "#/lo-trinh", children: "Xem lộ trình đến ngày thi ›" }) : null
-          }
-        )
-      ] })
+        /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_DongKyThi.DongKyThi, { id: "f", attr: "data-f", nhanNgay: "Ngày thi dự kiến", nhanDich: "Trình độ mục tiêu" })
+      ] }),
+      import_app12.A.hien("lotrinh") ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)("a", { className: "text-13 font-semibold no-underline", href: "#/lo-trinh", children: "Xem lộ trình đến ngày thi ›" }) : null
     ] });
   }
   function MauNhan() {
@@ -3098,8 +3096,7 @@
       );
     };
     const theoNgay = () => {
-      ho.examDate = r.date;
-      import_app17.A.store.save();
+      import_app17.A.setExamDate(r.exam, r.date || "");
       import_app17.A.toast("Lộ trình đã được tính theo ngày thi này");
       ve3();
     };
@@ -3128,7 +3125,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime17.jsx)(import_chung18.Icon, { ve: "zalo", s: 18 }),
             " " + X("erZalo")
           ] }) : null,
-          r.status === "registered" && r.date && n >= 0 && ho.examDate !== r.date ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { className: "btn b-o", "data-er": "setdate", onClick: theoNgay, children: "Dùng ngày này cho lộ trình" }) : null,
+          r.status === "registered" && r.date && n >= 0 && import_app17.A.examDateOf(r.exam) !== r.date ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { className: "btn b-o", "data-er": "setdate", onClick: theoNgay, children: "Dùng ngày này cho lộ trình" }) : null,
           mo2 ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { className: "btn b-link", "data-er": "cancel", onClick: (e) => huy(e.currentTarget), children: "Hủy đăng ký" }) : null,
           dong ? /* @__PURE__ */ (0, import_jsx_runtime17.jsx)("button", { className: "btn b-o", "data-er": "del", onClick: (e) => xoa2(e.currentTarget), children: "Xóa hẳn" }) : null
         ] })

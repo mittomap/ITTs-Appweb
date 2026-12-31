@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react';
 import { A, type NgayHoc, type NhapLoTrinh } from '../nen/app';
+import { DongKyThi } from '../nen/DongKyThi';
 import { Be, Icon } from '../nen/chung';
 import { Html } from '../nen/html';
 import { dangKy, useDuLieu, useGiuCho, useNghe, veLai } from '../nen/man';
@@ -130,11 +131,13 @@ function CaiDat({ dau }: { dau: boolean }) {
   const ve = useDuLieu(),
     giu = useGiuCho(),
     /* lấy sẵn hạn đã trả lời lúc tư vấn */
-    [D, datD] = useState<NhapLoTrinh>(() => {
+    [D, datD] = useState<NhapLoTrinh>((): NhapLoTrinh => {
       const han = dau ? L.hanTuVan() : '';
-      return han ? { examDate: han, goi: 1 } : {};
+      if (!han) return {};
+      const o: NhapLoTrinh = { goi: 1 };
+      o[`examDate:${(A.goalState && A.goalState.saved().exam) || A.targetField().exam}`] = han; /* hạn của kỳ thi nào điền vào dòng của kỳ đó */
+      return o;
     }),
-    p = A.store.get().profile,
     phut = D.mins || L.phut(),
     wd = D.wd || L.P().wd,
     T = A.targetField();
@@ -157,7 +160,8 @@ function CaiDat({ dau }: { dau: boolean }) {
       const i = document.getElementById(id);
       if (i) i.focus();
     };
-    if (!(D.examDate != null ? D.examDate : (A.examDays() || 0) > 0 ? p.examDate : '')) return thieu('plNoDate', 'pl-date');
+    const ngay = D[`examDate:${T.exam}`];
+    if (!(ngay != null ? ngay : (A.examDays() || 0) > 0)) return thieu('plNoDate', 'pl-date');
     if (!T.set && !D[`target:${T.exam}`]) return thieu('plNoGoal', 'pl-target'); /* không tự gán mục tiêu */
     L.luu(D);
     datD({});
@@ -171,20 +175,9 @@ function CaiDat({ dau }: { dau: boolean }) {
       <h2 style={{ fontSize: 18 }}>{dau ? 'Lập lộ trình của bạn' : 'Cài đặt lộ trình'}</h2>
       {dau && A.examDays() === 0 ? <p>Hôm nay là ngày thi, chúc bạn thi thật tốt! Nếu còn thi tiếp, bạn đặt ngày thi mới nhé.</p> : null}
       <div className="form">
-        <div className="field">
-          <label htmlFor="pl-date">{'Ngày thi' + (A.studyExams().length > 1 && T.exam ? ' ' + T.exam : '')}</label>
-          <input
-            key={p.examDate || ''}
-            id="pl-date"
-            type="date"
-            data-pf="examDate"
-            min={A.today()}
-            defaultValue={D.examDate != null ? D.examDate : dau ? '' : p.examDate}
-          />
-          {D.goi ? <small className="muted">{t('plFromAsk')}</small> : null}
-        </div>
-        <Html h={A.targetInputs('pl-target', 'data-pf', 'Mục tiêu', D)} />
+        <DongKyThi id="pl" attr="data-pf" nhanNgay="Ngày thi" nhanDich="Mục tiêu" nhap={D} tuNay />
       </div>
+      {A.examRows().length > 1 ? <p className="muted text-14">{t('plMoiKy', { kythi: T.exam })}</p> : null}
       <div className="field">
         <span className="text-14 font-semibold text-ink2">Thời gian học mỗi ngày</span>
         <div className="seg" role="group" aria-label="Thời gian học mỗi ngày">
