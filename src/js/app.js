@@ -86,16 +86,17 @@
   /* Mục trên menu: khung React (next/man/nen/Khung.tsx) và khung chờ bên dưới cùng đọc ở đây.
      trai: menu trái máy tính; duoi: thanh dưới điện thoại (bốn mục học, thêm Mentor nếu có gói, các mục còn lại ở nút Thêm, views/hub.js); them: trang đang mở nằm trong nút Thêm */
   const TOUR = { '#/khoa-hoc': 'courses', '#/luyen-tap': 'practice', '#/thi-thu': 'mock', '#/module': 'modules', '#/dang-ky-thi': 'examreg', '#/hoi-mentor': 'mentor', '#/tien-do': 'progress' }; /* mã chỗ chỉ của tour hướng dẫn (tour.js) */
-  A.LOGO = 'assets/logo.png?v=1798700252';
+  A.LOGO = 'assets/logo.png?v=1798700622';
   /* Nhánh menu trái mở hay gập: nhớ lần bấm gần nhất. Chưa bấm lần nào thì Luyện tập mở sẵn, Module khác mở khi đang ở trang module (mở cả hai thì menu dài quá màn hình laptop) */
   const NHANH = { practice: 'itts-nav-kho', modules: 'itts-nav-mod' };
   const nhanhTu = (k, hash) => { let v = null; try { v = localStorage.getItem(NHANH[k]); } catch (e) { /* máy chặn lưu: theo mặc định */ } return v == null ? k === 'practice' || /^#\/module/.test(hash) : v !== '0'; };
-  /* Màn quá thấp (data-cao có het, util.js): không đủ chỗ cho cả hai nhánh, chỉ mở một; ở trang module thì mở Module khác, chỗ khác mở Luyện tập (docs/10 mục 87) */
-  const manThap = () => / het/.test(document.documentElement.dataset.cao || ''), nhanhMo = (k, hash) => nhanhTu(k, hash) && !(manThap() && nhanhTu(k === 'modules' ? 'practice' : 'modules', hash) && (k === 'modules') !== /^#\/module/.test(hash));
-  document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; const k = n.dataset.navkho;
+  /* Màn quá thấp (data-cao có het, util.js): không đủ chỗ cho cả hai nhánh, chỉ mở một; ở trang module thì mở Module khác, chỗ khác mở Luyện tập. Bấm trên màn thấp chỉ nhớ trong lượt mở này (nhanhThap: tên nhánh đang mở, '' là gập hết), không ghi đè lựa chọn ở màn thường (docs/10 mục 87) */
+  let nhanhThap = null; const manThap = () => / het/.test(document.documentElement.dataset.cao || '');
+  const nhanhMo = (k, hash) => !manThap() ? nhanhTu(k, hash) : nhanhThap !== null ? nhanhThap === k : nhanhTu(k, hash) && ((k === 'modules') === /^#\/module/.test(hash) || !nhanhTu(k === 'modules' ? 'practice' : 'modules', hash));
+  document.addEventListener('click', (e) => { const n = e.target.closest && e.target.closest('[data-navkho]'); if (!n) return; const k = n.dataset.navkho, mo = nhanhMo(k, A.loc.hash);
     /* Module khác: mở nhánh từ trang khác thì vào luôn trang Module (mọi module); nhánh tự mở ở đó. Đang ở trang module thì chỉ mở, gập */
-    if (k === 'modules' && !/^#\/module/.test(A.loc.hash) && !nhanhMo(k, A.loc.hash)) { try { localStorage.removeItem(NHANH[k]); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.loc.hash = '#/module'; return; }
-    try { const mo = !nhanhMo(k, A.loc.hash); localStorage.setItem(NHANH[k], mo ? '1' : '0'); if (mo && manThap() && !nhanhMo(k, A.loc.hash)) localStorage.setItem(NHANH[k === 'modules' ? 'practice' : 'modules'], '0'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
+    if (k === 'modules' && !/^#\/module/.test(A.loc.hash) && !mo) { nhanhThap = null; try { localStorage.removeItem(NHANH[k]); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.loc.hash = '#/module'; return; }
+    if (manThap()) nhanhThap = mo ? '' : k; else try { localStorage.setItem(NHANH[k], mo ? '0' : '1'); } catch (er) { /* máy chặn lưu: giữ nguyên */ } A.veKhung(); });
   A.menuCua = (hash) => {
     const mOn = !G0 && !!A.mentor && !(A.MENTOR_ROOM && A.MENTOR_ROOM.on === false) && (() => { const M = A.mentor(); return (M.unl && M.uLeft > 0) || M.left > 0 || !!M.pend; })(); /* M.pend: Mentor tháng đã mua, chưa bấm Bắt đầu */
     const so = A.mhwList ? A.mhwList().filter((h) => !h.res).length : 0; /* bài Mentor giao chưa làm: số đỏ trên mục Luyện tập */

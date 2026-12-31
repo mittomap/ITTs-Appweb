@@ -40,6 +40,7 @@ p{margin:0}
 [data-cao]{--nav-cha:44px;--nav-con:36px}
 [data-cao~=thap]{--nav-cha:40px;--nav-con:34px;--nav-gn:8px}
 [data-cao~=lun]{--nav-cha:36px;--nav-con:32px}
+[data-cao~=het]{--nav-g:3px;--nav-gn:6px}
 .side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow-y:auto;overscroll-behavior:contain;width:248px;flex:none;background:var(--card);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 14px;gap:6px}
 .brand{display:flex;align-items:center;gap:10px;padding:4px 8px 18px;text-decoration:none;color:var(--ink)}
 .brand b{font-size:18px;font-weight:700;display:block;line-height:1.1;white-space:nowrap}.brand small{font-size:12px;color:var(--mute);white-space:nowrap}
@@ -508,7 +509,7 @@ button.ses-h:hover{background:var(--soft2)}
 
 /* ---------- Thương hiệu The Tutors (logo trắng trên nền đỏ) ---------- */
 .brand{padding:0 0 14px}
-@media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}}
+@media (max-width:1023px){.side .brand-logo{padding:8px 6px;border-radius:12px}.side .brand{padding:0 0 14px;width:56px}.side{--nav-cha:48px}}
 @media (max-width:759px){.topbar .brand{padding:0}.topbar .brand-logo{padding:6px 10px;border-radius:10px;box-shadow:0 2px 0 var(--redD)}.topbar .brand-logo img{width:auto;height:30px;max-width:none}}
 @media (max-width:1023px){.side .brand .brand-logo{display:flex}}
 .prog-card{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;padding:12px 18px}
@@ -3673,9 +3674,9 @@ button.hz-tip{border:0;background:none;font:inherit;font-weight:600;cursor:point
 .hz-stair b{white-space:nowrap}.hz-stair li>a b{font-size:14px;padding:2px 7px}
 /* Màn thấp: menu và thẻ Tiếp tục học gọn lại từng nấc, vẫn đủ tên khóa, bài và nút học tiếp; chỉ màn quá thấp (het) mới ẩn thẻ */
 [data-cao~=thap] .side-course{padding:10px 14px;gap:3px;flex:none}[data-cao~=thap] .side-course .sc-t,[data-cao~=thap] .side-course .bar,[data-cao~=lun] .side-course small,[data-cao~=het] .side-course{display:none}
-@media (min-width:1024px){[data-cao~=thap] .side{padding-block:14px}[data-cao~=thap] .side .brand{padding-bottom:10px}[data-cao~=lun] .side{padding-block:12px}[data-cao~=lun] .side .brand{padding-bottom:6px}}
+@media (min-width:1024px){[data-cao~=thap] .side{padding-block:14px}[data-cao~=thap] .side .brand{padding-bottom:10px}[data-cao~=lun] .side{padding-block:12px}[data-cao~=lun] .side .brand{padding-bottom:6px}[data-cao~=het] .side{padding-block:8px}[data-cao~=het] .side .brand-logo img{max-width:88px}[data-cao~=het] .side .brand{padding:0 8px 2px}}
 /* Menu dài hơn màn: dải mờ báo còn mục (data-con) nằm sát mép dưới màn, trừ phần đệm của menu; không thì nó phủ mờ mục ở giữa */
-:is(.side,.qtr-side)[data-con]::after{bottom:-18px}
+:is(.side,.qtr-side)[data-con]::after{bottom:-18px;height:40px;margin-top:-40px}
 @media (max-width:759px){.od-w .od-a{grid-column:1/-1;justify-content:stretch}.od-w .od-a .btn{flex:1 1 auto;min-height:44px}
   .tabbar a>span,.tabbar button.tab>span{white-space:nowrap;letter-spacing:-.02em}.tabbar button.tab{font-size:10.5px}}
 /* Buổi học và đề luyện: chung kiểu số câu, bớt khung lồng, màn hết phần có một nút chính, một nút phụ, còn lại chữ nhẹ */
@@ -4116,6 +4117,10 @@ span.vt-cover{display:grid;place-items:center;font-size:56px;background:var(--so
 .k1-g{display:grid;grid-template-columns:1fr 1fr;gap:8px}.k1-g button{text-align:left;padding:12px 14px;border-radius:14px;border:0;background:var(--bg);font:inherit;color:inherit;display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;column-gap:12px;row-gap:2px;cursor:pointer;min-width:0}.k1-ic{grid-row:1/3;align-self:center;width:34px;height:34px;border-radius:10px;background:var(--card);color:var(--redI);display:grid;place-items:center}.k1-g b{font-size:15px}.k1-g small{font-size:13px;color:var(--mute)}
 .k1-g button[aria-checked=true]{background:var(--ac);color:#fff}.k1-g button[aria-checked=true] :is(b,small){color:#fff}.k1-g button[aria-checked=true] .k1-ic{background:rgba(255,255,255,.2);color:#fff}
 @media (hover:hover){.k1-g button:hover{background:var(--soft)}.k1-g button[aria-checked=true]:hover{background:var(--ac)}}
+/* Trang Giáo viên 1-1: mục đang chọn nền hồng nhạt, chữ đậm, để nút Liên hệ là chỗ đỏ duy nhất (anh 31/12/2026, ngoại lệ của docs/10 mục 72) */
+.k1[data-nguoi=gv] .k1-g button[aria-checked=true],.k1[data-nguoi=gv] .k1-g button[aria-checked=true]:hover{background:color-mix(in srgb,var(--ac) 18%,var(--card));color:var(--ink)}
+.k1[data-nguoi=gv] .k1-g button[aria-checked=true] b{color:var(--acI)}.k1[data-nguoi=gv] .k1-g button[aria-checked=true] small{color:var(--ink)}
+.k1[data-nguoi=gv] .k1-g button[aria-checked=true] .k1-ic{background:var(--ac);color:#fff}
 .k1-k{border-radius:16px;background:var(--bg);padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0;scroll-margin-top:84px}.k1-k h3{margin:0;font-size:19px}.k1-k ul{margin:0;padding-left:18px;font-size:14.5px;line-height:1.55}
 .k1-p{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;margin-top:auto}.k1-p b{font-size:22px;white-space:nowrap}.k1-p span{color:var(--mute);font-size:14px}.k1-mua{display:flex;flex-direction:column;gap:14px;margin-top:auto}.k1-mua>.btn{width:100%;justify-content:center}.k1-mua>.btn.b-r,.btn.b-r[data-tvhoi],.btn.b-r[data-xuong-gia],.dlg-shop .dlg-acts .btn.b-r{background:var(--ac);color:#fff;border-color:transparent;box-shadow:0 3px 0 var(--acD)}/* nút Liên hệ tư vấn viên đỏ sẵn, không chờ rê chuột (anh 30/12/2026) */
 .k1-n{margin:0;font-size:13.5px;line-height:1.5;color:var(--mute)}.k1-m{display:flex;flex-direction:column;gap:8px}.k1-m>b{font-size:15px}

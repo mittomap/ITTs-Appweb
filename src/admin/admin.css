@@ -3,7 +3,7 @@ body.qtr{background:var(--bg)}
 #admin{display:grid;grid-template-columns:276px minmax(0,1fr);min-height:calc(100vh * var(--vf, 1))}
 #admin>.mp-login{grid-column:1/-1}
 /* Sidebar cùng kiểu app học viên (.side, .nav-a trong app.css): cùng bề rộng, logo, cỡ dòng, bo góc, màu mục đang chọn và khi rê chuột.
-   Riêng admin có nhóm thu gọn (nhiều trang hơn app), dòng con thấp hơn một chút để menu không phải cuộn trên laptop. */
+   Riêng admin có nhóm thu gọn (nhiều trang hơn app), chiều cao dòng theo thang chung bên dưới. */
 .qtr-side{position:sticky;top:0;height:calc(100vh * var(--vf, 1));overflow:auto;background:var(--card);border-right:1px solid var(--line);padding:14px 14px 8px;display:flex;flex-direction:column}
 .qtr-brand{display:flex;align-items:center;justify-content:center;padding:4px 6px;margin:0 0 10px;text-decoration:none;color:var(--ink);border-radius:14px}
 .qtr-brand img{display:block;width:100%;max-width:156px;height:auto}.qtr-brand span{font-weight:700;font-size:14px;color:var(--mute);border-left:1px solid var(--line);padding-left:10px}
