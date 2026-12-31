@@ -703,7 +703,7 @@ export function BoTuVan({ M, nhan }: { M: MayTuVan; nhan?: () => void }) {
       datO(n);
       setTimeout(() => {
         const o = document.querySelector('.tv-bo');
-        if (innerWidth < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: 'start' });
+        if (A.rongMan() < 1024 && o && o.getBoundingClientRect().top < 0) o.scrollIntoView({ block: 'start' });
       }, 0);
     },
     /* trả lời xong câu q: tới câu chưa trả lời kế tiếp, đủ rồi thì tới kết quả */

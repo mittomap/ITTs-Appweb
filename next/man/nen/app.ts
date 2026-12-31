@@ -708,6 +708,10 @@ export interface AppCu {
   theHinh?(the: string[]): string;
   sqFit(khung: Element | null, d?: number): void;
   zf?: () => number;
+  /* Cỡ chữ tự chọn (co-chu.js): bề rộng màn đã trừ phần phóng, hỏi mốc màn hình theo bề rộng đó */
+  rongMan(): number;
+  khopMan(q: string): boolean;
+  coChuBtn(cho?: 'bai' | 'de' | 'qt'): string;
   buddySay(kieu: string, hat?: number, mood?: string): string;
   buddyEvent?: (viec: string, v?: { n: number }) => void;
   HINTS?: MeoLanDau[];

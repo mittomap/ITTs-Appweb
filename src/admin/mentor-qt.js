@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu ae67c0b623bcb28b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 3cdb69ca58e4ef72 */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -2176,9 +2176,9 @@
   // man/mentor/dieu-hanh/khung-noi.ts
   var MQDK = "itts-mq-dock";
   var mqDK = () => K.readJSON(MQDK, {});
-  var mqDkBarH = () => innerWidth > 900 ? 36 : 44;
+  var mqDkBarH = () => A.rongMan() > 900 ? 36 : 44;
   function mqDockFit(el, o2) {
-    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o2 || {}), wide = innerWidth > 900;
+    const w0 = parseFloat(el.style.width) || el.offsetWidth || 640, h0 = el.offsetHeight || 360, D = Object.assign(mqDK(), o2 || {}), wide = A.rongMan() > 900;
     const sb = document.body.getBoundingClientRect(), z = document.body.offsetWidth && sb.width ? sb.width / document.body.offsetWidth : 1, vw = innerWidth / z, vh = innerHeight / z;
     const side = wide && document.querySelector(".mqs-side"), sl = side ? side.getBoundingClientRect().left / z : 0;
     const def = wide ? sl > 200 ? vw - sl - 20 : 480 : vw * 0.62, barH = mqDkBarH();

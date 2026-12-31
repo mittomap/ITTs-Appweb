@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu ae67c0b623bcb28b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 3cdb69ca58e4ef72 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2867,6 +2867,7 @@
             lv ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)("i", {}) : null,
             st
           ] }) : null,
+          /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: A.coChuBtn("qt") }),
           A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_html6.Html, { h: A.admTourBtn() }) : null
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Ruot, { trang: trangDang(), children: main })
@@ -4597,6 +4598,7 @@
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html9.Html, { h: Qt.IC.ext }),
             " Mở app"
           ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html9.Html, { h: A.coChuBtn("qt") }),
           A.admTourBtn ? /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html9.Html, { h: A.admTourBtn() }) : null,
           A.auth && A.auth.isAdmin ? /* @__PURE__ */ (0, import_jsx_runtime12.jsxs)("button", { className: "qtr-btn ghost qtr-out", "data-a": "admlogout", title: "Đăng xuất tài khoản quản trị trên tab này", "aria-label": "Đăng xuất", children: [
             /* @__PURE__ */ (0, import_jsx_runtime12.jsx)(import_html9.Html, { h: Qt.IC.logout }),

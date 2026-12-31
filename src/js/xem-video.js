@@ -4,7 +4,7 @@
 (function () {
   const A = (window.App = window.App || {}), co = {}; /* tên phim → undefined chưa hỏi, 0 đang hỏi hoặc không có, 1 có */
   const T = (k) => { const v = (A.UI_TEXT || {})[k]; return v == null ? '' : String(v).trim(); };
-  const kho = () => (innerWidth < 700 ? 'doc' : 'ngang');
+  const kho = () => (A.rongMan() < 700 ? 'doc' : 'ngang');
   const goc = () => { const u = T('vdGoc'); return /^https:\/\//.test(u) ? u.replace(/\/*$/, '/') : ''; };
   const hoi = (id) => { co[id] = 0; const i = new Image(); i.onload = () => { co[id] = 1; document.querySelectorAll(`[data-xemvd="${id}"]`).forEach((b) => { b.hidden = false; }); }; i.src = goc() + id + '-' + kho() + '.webp'; };
   A.xemVideo = (id, khoa) => {

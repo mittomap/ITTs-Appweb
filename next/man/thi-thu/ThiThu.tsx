@@ -83,7 +83,7 @@ function ThiThu({ ky, thieu }: { ky: string; thieu?: string }) {
     return len.length ? [...len, ...L.filter((T) => !len.includes(T))] : L;
   };
   /* Mỗi nhóm hiện vài đề đầu, bấm Xem đủ để mở hết: nhóm trọn vẹn là nhóm chính nên hiện nhiều hơn */
-  const hep = matchMedia('(max-width: 700px)').matches;
+  const hep = A.khopMan('(max-width: 700px)');
   const the = (T: DeThi) => {
     const o = dangO(T),
       b = diemCao(T.id, true),

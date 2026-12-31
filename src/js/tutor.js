@@ -66,7 +66,7 @@
   window.addEventListener('scroll', () => { if (!el.classList.contains('quiet') && Date.now() - shownAt > 1000) thu(); }, { passive: true }); /* bỏ qua cú cuộn về đầu trang khi đổi trang */
   document.addEventListener('pointerdown', (e) => { if (!el.contains(e.target) && !el.classList.contains('quiet')) thu(); }, true);
   /* Điện thoại: mặc định không tự chào khi mở trang hay đổi trang (lời chào hay nằm đè nút chính), bật lại ở admin › Cỡ hiển thị (DISPLAY.greetPhone) */
-  const greetOk = () => !(window.matchMedia && matchMedia('(max-width: 600px)').matches) || !!(A.DISPLAY || {}).greetPhone;
+  const greetOk = () => !A.khopMan('(max-width: 600px)') || !!(A.DISPLAY || {}).greetPhone;
   window.addEventListener('hashchange', () => {
     if (!greetOk() && !sessionStorage.getItem('itts-bub-ev')) return;
     const pending = !!sessionStorage.getItem('itts-bub-ev');

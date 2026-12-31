@@ -10,7 +10,7 @@ const { norm, store } = A;
 type CauNhom = { i: number; ok: boolean; y: { r: number; n: number }; s: NonNullable<LamXem['sub']>[number] };
 export const EPS = 1e-9; /* cộng phân số của câu đúng một phần có thể lệch vài phần tỷ */
 /* Điện thoại gộp còn hai hàng trên câu hỏi, cùng mốc với CSS */
-export const laDienThoai = () => innerWidth <= 640;
+export const laDienThoai = () => A.rongMan() <= 640;
 export const coQT = (k: string) => A.qt.owns(k);
 export const dangThem = (q: Cau) => A.qt.EXT[q.kind] || {};
 export const chiDoc = (q: Cau) => q.kind === 'passage' && !(q.qs || []).length; /* trang bài giảng, không có câu hỏi */

@@ -140,7 +140,7 @@
   rl.explain = (ok, letter, ex, blank, extra) => `<div class="fb ${ok ? 'ok' : 'no'} qx"><div class="fbs-res">${ok ? `${icon.check(18)} Chính xác: <b>${esc(letter)}</b>` : `${icon.x(18)} ${blank ? 'Chưa làm. ' : ''}Đáp án đúng: <b>${esc(letter)}</b>`}</div>${ex ? `<div class="qx-say">${A.cam(ok ? 'ok' : 'think', 36)}<p>${A.buddyName()}: ${esc(ex)}</p></div>` : ''}${extra || ''}</div>`;
 
   /* ---------- Tương tác (dùng chung, không cần màn hình tự xử lý) ---------- */
-  const mobile = (w) => { const t = w && w.querySelector('.rl-tabs'); return t ? getComputedStyle(t).display !== 'none' : innerWidth <= 900; }; /* đang hiện một trong hai cột (thẻ Bài đọc / Câu hỏi) */
+  const mobile = (w) => { const t = w && w.querySelector('.rl-tabs'); return t ? getComputedStyle(t).display !== 'none' : A.rongMan() <= 900; }; /* đang hiện một trong hai cột (thẻ Bài đọc / Câu hỏi) */
   function apply(wrap) {
     const s = st(wrap.dataset.rlwrap);
     wrap.querySelectorAll('[data-rlpass] [data-para]').forEach((p) => p.classList.toggle('rl-hi', s.p.includes(+p.dataset.para)));

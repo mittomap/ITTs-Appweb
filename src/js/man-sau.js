@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu ae67c0b623bcb28b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 3cdb69ca58e4ef72 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2026,6 +2026,7 @@
               "data-phan": "",
               className: "absolute w-max max-w-[92px] text-12 leading-[1.35] " + (giua ? "text-center" : phai ? "text-left" : "text-right"),
               style: {
+                maxWidth: giua ? void 0 : `min(92px, calc(50% - ${(Math.abs(x) - 10).toFixed(1)}px))`,
                 left: `calc(50% + ${(x + (phai ? 1 : -1)).toFixed(1)}px)`,
                 top: `calc(50% + ${y2.toFixed(1)}px)`,
                 transform: `translate(${giua ? "-50%" : phai ? "0" : "-100%"},${(-50 - 50 * c * Math.abs(c)).toFixed(0)}%)`
@@ -3963,7 +3964,7 @@
         x.id
       );
     };
-    const it = matchMedia("(max-width: 700px)").matches ? 3 : 6;
+    const it = import_app21.A.khopMan("(max-width: 700px)") ? 3 : 6;
     const nhom2 = (g) => {
       const dai = loc2 === "all" && g.list.length > it + 1, het = mo2.includes(g.id);
       return /* @__PURE__ */ (0, import_jsx_runtime21.jsx)(
@@ -4551,6 +4552,7 @@
         ] })
       ] }),
       children,
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html15.Html, { h: import_app24.A.coChuBtn("de") }),
       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)(import_html15.Html, { h: import_app24.A.reportBtn(baoLoi2, "bar") })
     ] });
   }
@@ -5237,7 +5239,7 @@
       this.luu();
       this.ve();
       const m = this.choDapAn(i);
-      if (m && innerWidth > 900) m.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      if (m && import_app27.A.rongMan() > 900) m.scrollIntoView({ block: "nearest", behavior: "smooth" });
     }
     choDapAn(i) {
       return this.goc && this.goc.querySelector(`mark[data-evn="${i}"]`);
@@ -6933,7 +6935,7 @@
       const len = L.filter((T2) => dangDo.includes(T2) || T2 === nen && L.indexOf(T2) >= it);
       return len.length ? [...len, ...L.filter((T2) => !len.includes(T2))] : L;
     };
-    const hep = matchMedia("(max-width: 700px)").matches;
+    const hep = import_app34.A.khopMan("(max-width: 700px)");
     const the = (T2) => {
       const o2 = dangO(T2), b = diemCao(T2.id, true), khoa = !import_app34.A.guestCan("m", T2.id) && !import_app34.A.testDone("m", T2.id);
       return /* @__PURE__ */ (0, import_jsx_runtime32.jsx)(
@@ -9443,7 +9445,7 @@
       return (_a = Q.liveBy(id)) == null ? void 0 : _a.pause;
     });
   };
-  var dienThoai = () => matchMedia("(max-width: 760px), (pointer: coarse)").matches;
+  var dienThoai = () => import_app43.A.khopMan("(max-width: 760px), (pointer: coarse)");
   var sapHet = (e) => Q.turnLeft(e) <= (C().warnMins || 1) * 6e4;
   var coKyNang2 = (e) => !!e.skill && e.skill !== T("skillAny");
   function useMoiGiay() {
@@ -11381,7 +11383,7 @@
   var import_app54 = __toESM(require_app());
   var { norm, store } = import_app54.A;
   var EPS = 1e-9;
-  var laDienThoai = () => innerWidth <= 640;
+  var laDienThoai = () => import_app54.A.rongMan() <= 640;
   var coQT = (k) => import_app54.A.qt.owns(k);
   var dangThem = (q) => import_app54.A.qt.EXT[q.kind] || {};
   var chiDoc = (q) => q.kind === "passage" && !(q.qs || []).length;
@@ -13528,6 +13530,7 @@
         ] })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime49.jsxs)("div", { className: "row", style: { gap: 12 }, children: [
+        /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.coChuBtn("bai") }),
         import_app57.A.tourBtn ? /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(import_html31.Html, { h: import_app57.A.tourBtn() }) : null,
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)(NutSo, { M }),
         /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("div", { className: "vong-pt", style: (0, import_chung60.kieu)({ "--p": st.prog }), children: /* @__PURE__ */ (0, import_jsx_runtime49.jsx)("span", { children: st.prog + "%" }) }),
@@ -13641,7 +13644,7 @@
       k = localStorage.getItem("itts-tip") || "";
     } catch {
     }
-    return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("details", { className: "ls-tip mx-6 mt-2.5 mb-0 rounded-12 bg-ambT [&:has(+.fb-bar)]:mb-3 max-759:mx-3.5 max-640:[&>summary]:min-h-11 max-640:[&>summary]:px-3 max-640:[&>summary]:py-1 max-640:[&>summary]:gap-2", open: k === "1" && innerWidth > 759, children: [
+    return /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)("details", { className: "ls-tip mx-6 mt-2.5 mb-0 rounded-12 bg-ambT [&:has(+.fb-bar)]:mb-3 max-759:mx-3.5 max-640:[&>summary]:min-h-11 max-640:[&>summary]:px-3 max-640:[&>summary]:py-1 max-640:[&>summary]:gap-2", open: k === "1" && import_app58.A.rongMan() > 759, children: [
       /* @__PURE__ */ (0, import_jsx_runtime50.jsxs)(
         "summary",
         {

@@ -85,7 +85,7 @@ function Meo({ ds }: { ds: string[] }) {
     /* bỏ qua */
   }
   return (
-    <details className="ls-tip mx-6 mt-2.5 mb-0 rounded-12 bg-ambT [&:has(+.fb-bar)]:mb-3 max-759:mx-3.5 max-640:[&>summary]:min-h-11 max-640:[&>summary]:px-3 max-640:[&>summary]:py-1 max-640:[&>summary]:gap-2" open={k === '1' && innerWidth > 759}>
+    <details className="ls-tip mx-6 mt-2.5 mb-0 rounded-12 bg-ambT [&:has(+.fb-bar)]:mb-3 max-759:mx-3.5 max-640:[&>summary]:min-h-11 max-640:[&>summary]:px-3 max-640:[&>summary]:py-1 max-640:[&>summary]:gap-2" open={k === '1' && A.rongMan() > 759}>
       <summary
         onClick={(e) => {
           try {

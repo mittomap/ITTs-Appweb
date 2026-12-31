@@ -88,7 +88,7 @@
     const n = document.querySelector('[data-gt-nudge]'); if (n && !n.innerHTML.trim()) n.innerHTML = nudge();
   });
   /* Bàn phím ảo trên điện thoại: bấm vào ô gõ thì đưa ô lên giữa màn hình */
-  document.addEventListener('focusin', (e) => { const i = e.target.closest && e.target.closest('.gt-in'); if (i && matchMedia('(max-width:700px)').matches) setTimeout(() => i.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); });
+  document.addEventListener('focusin', (e) => { const i = e.target.closest && e.target.closest('.gt-in'); if (i && A.khopMan('(max-width:700px)')) setTimeout(() => i.scrollIntoView({ block: 'center', behavior: 'smooth' }), 300); });
 
   /* ---------- Bộ nghe chung ---------- */
   let rec = null, mine = null;
