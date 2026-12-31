@@ -26,7 +26,7 @@ Thư mục `next/` là app học viên, trang quản trị, Cổng Mentor và m�
 | `next/thanh-phan/` | Khung chung: `AppHocVien`, `AppQuanTri`, `goi.tsx` (nạp gói mã, chặn Next ghi đè lịch sử, giữ tiêu đề, dự phòng khi mã của Next hỏng), `NoiReact` (màn dùng chung React với Next) |
 | `next/app/` | API `/api/may-chu` (`next/app/api/may-chu/`, mọi action `mentor_...`), `/api/suc-khoe` (`next/app/api/suc-khoe/`, kiểm sống), `/content-data.js` (nội dung đã xuất bản), trang không tìm thấy |
 | `next/lib/db.ts` | Kết nối, giao dịch có khóa theo tên |
-| `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
+| `next/lib/may-chu/` | `chung` (mã hóa, chữ ký, hàm dùng chung), `tai-khoan` + `ho-so` (tách, ghép thông tin cá nhân) ← `tk.gs`, `ma-gioi-thieu` ← `ma.gs`, `don` ← `order.gs`, `thi` ← `thi.gs`, `bai` ← `bai.gs`, `hoi` ← `hoi.gs`, `mentor` ← `mentor.gs`, `noi-dung` (xuất bản, mới), `kho` + `don-vi` (kho bài, mới), `nhap` (nhập từ Sheet), `index` (cửa vào) |
 | `next/bang/*.sql` | Bảng. Đổi bảng thì **thêm file mới** `002_...sql`, không sửa file đã chạy |
 | `next/khach/` | Đoạn chạy quanh `content.js`: đặt địa chỉ máy chủ là chính trang đang mở, lấy bài từ database; `kho.ts` (admin: chưa đăng nhập thì mở ô đăng nhập trước, đăng nhập rồi thì tải đủ bài, gửi nháp); `chu-xuat-ban.js` (câu hướng dẫn xuất bản khác bản tĩnh) |
 | `next/app/bai/[goi]/` | Gói bài học viên tải: `/bai/<khóa>-<bản>.js`, mỗi bản một địa chỉ, giữ được trong bộ nhớ đệm mãi mãi |
@@ -218,6 +218,8 @@ Sau đó `scripts/lay-bai.sh` tự lấy bài từ database cho `ci.yml` và `sc
 **Database phiên bản 20 (30/12/2026):** `020_quan_ly_hoc_vien.sql` thêm trạng thái `revoked` cho `orders.status` (mỗi lần thu hồi gói là một đơn 0 đồng) và ba cột `accounts.locked_at`, `lock_reason`, `locked_by` (tạm khóa). Mã: `hoc-vien.ts`, `tai-khoan.ts`. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
 
 **Database phiên bản 19 (30/12/2026):** `019_quyen_mentor.sql` thêm `mentor_sessions.account_id`, `mentor_questions.account_id`, `orders.opened_at`, và ghi `orders.account_id` cho cả đơn mua, để máy chủ tự kiểm gói Mentor (`quyen-mentor.ts`, luật ở `hoi-mentor.md`). Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`.
+
+**Database phiên bản 22 (31/12/2026, CHƯA chạy trên Vercel):** `022_ma_gioi_thieu.sql` thêm bảng `referral_codes` (mã giới thiệu lúc tạo tài khoản; để trống, mã ITTs của đợt dùng thử chỉ ở bản Google Sheet, anh chốt 31/12: bản này là dữ liệu sạch) và cột `orders.referral_code_id` (đơn 0 đồng này do nhập mã nào; đếm lượt, xem ai dùng từ đây). Tháng Mentor được cấp là món mentor `item_code` `mm:<số tháng>` ở `order_items`.
 
 **Database phiên bản 21 (30/12/2026):** `021_khoa_zoom.sql` thêm `mentor_rooms.zoom_keys` (dòng code `*`), 5 khóa Zoom và bộ cấu hình trước đó, mã hóa bằng DATA_KEY, để đổi được trong admin. Đã chạy trên Vercel 31/12/2026, dấu ở `DAU`. Mỗi lần đồng bộ có file bảng mới thì sửa `TREN_VERCEL`, `LAN_CUOI` ở `mo-ta.mjs` rồi `npm run so-do`: sơ đồ tô vàng các cột vừa thêm.
 

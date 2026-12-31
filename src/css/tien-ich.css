@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu ae136bb36b96cdaf */
+/* FILE SINH RA (next/scripts/goi-css.mjs), không sửa tay. Lớp Tailwind 4.3.5 cho app học viên · dấu 47af9e4ad86a8b2d */
 *,
 ::before,
 ::after {
@@ -2269,6 +2269,9 @@
 }
 .\[text-underline-offset\:3px\] {
   text-underline-offset: 3px;
+}
+.underline-offset-4 {
+  text-underline-offset: 4px;
 }
 .opacity-0 {
   opacity: 0%;

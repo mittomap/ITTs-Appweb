@@ -3,7 +3,7 @@
    Tất cả nằm trong một giao dịch: một dòng hỏng thì báo dòng đó và không ghi gì. */
 import { cacMon, ghiMon, ghiTien, so as soDon } from './don';
 import { giaoDich, type Db } from '../db';
-import { bamMatKhau, maHoa } from './chung';
+import { bam, bamMatKhau, maHoa } from './chung';
 import { CONG_BU, ghiKho } from './kho-mentor';
 import { bung, ghiHoc } from './hoc';
 import { tachHoSo } from './ho-so';
@@ -12,7 +12,7 @@ import { ghiCap, ghiHoSo } from './tai-khoan';
 type Dong = unknown[]; export type TepXuat = { luc: number; tab: Record<string, Dong[]>; prop: Record<string, string> };
 const luc = (t: unknown) => (Number(t) > 0 ? new Date(Number(t)) : null), so = (v: unknown) => Number(v) || 0;
 /* Cột JSON của từng tab (đếm từ 0), khớp các dòng *_HEAD trong scripts/apps-script/*.gs */
-const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8 };
+const COT: Record<string, number> = { 'Tai khoan': 5, 'Cap cho tai khoan moi': 2, 'Don hang': 11, 'Dang ky thi': 10, 'Bai nop': 11, 'Tro ly chua biet': 7, 'Phan anh': 9, 'Mentor hang cho': 13, 'Mentor cau hoi': 11, 'Mentor cong bu': 7, 'Mentor su co': 8, 'Ma gioi thieu': 4 };
 const BANG: Record<string, string> = { 'Tai khoan': 'accounts', 'Don hang': 'orders', 'Dang ky thi': 'exam_registrations', 'Bai nop': 'homework', 'Tro ly chua biet': 'assistant_misses', 'Phan anh': 'content_reports', 'Mentor hang cho': 'mentor_sessions', 'Mentor cau hoi': 'mentor_questions', 'Mentor cong bu': 'mentor_sessions', 'Mentor su co': 'mentor_issues' };
 /* Bảng chứa hai loại dòng: tab nào đếm loại nấy */
 const LOC: Record<string, string> = { 'Don hang': " where status not in ('granted', 'revoked')", 'Mentor hang cho': " where status <> 'credit'", 'Mentor cong bu': " where status = 'credit'" };
@@ -21,7 +21,7 @@ const khongDuCho = (e: string) => { throw new Error(e); };
 export function doc(f: TepXuat, tab: string): any[] {
   return (f.tab[tab] || []).flatMap((r, i) => { const s = r[COT[tab]]; if (r.every((x) => x === '' || x == null)) return []; try { return [{ ...JSON.parse(String(s)), _r: r }]; } catch { return khongDuCho(`tab "${tab}" dòng ${i + 2}: cột dữ liệu không đọc được`); } });
 }
-const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
+const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), mm: so(g.mm), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
 export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
@@ -39,6 +39,13 @@ export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg
       for (const g of o.cap || []) await cap(c, id, o.phone, g);
     }
     for (const r of f.tab['Cap cho tai khoan moi'] || []) { const p = String(r[0]).replace(/\D/g, ''); for (const g of JSON.parse(String(r[2] || '[]'))) await cap(c, null, p, g); }
+    /* Mã giới thiệu: bảng có sẵn mã ITTs từ lúc tạo, nên ghi đè theo Sheet. Người đã dùng: đơn cấp có mã tính từ mã và số (ma-gioi-thieu.ts nhanMa) */
+    for (const o of doc(f, 'Ma gioi thieu')) {
+      const m = (await c.query(`insert into referral_codes (code, display_code, audience, is_active, max_uses, last_day, exam, app_months, mentor_months, mentor_days, updated_by, updated_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
+        on conflict (code) do update set display_code = excluded.display_code, audience = excluded.audience, is_active = excluded.is_active, max_uses = excluded.max_uses, last_day = excluded.last_day, exam = excluded.exam, app_months = excluded.app_months, mentor_months = excluded.mentor_months, mentor_days = excluded.mentor_days, updated_by = excluded.updated_by, updated_at = excluded.updated_at returning id`,
+        [o.ma, o.hien, o.ten, !!o.on, so(o.max), o.het || null, o.kt || '', so(o.thang), so(o.mm), so(o.ngay), o.by || '', luc(o.at) || new Date()])).rows[0].id;
+      for (const [sdt] of o.dung || []) await c.query('update orders set referral_code_id = $1 where code = $2', [m, 'ma' + bam('ma|' + o.ma + '|' + sdt).slice(0, 14)]);
+    }
     for (const o of doc(f, 'Don hang')) {
       const d = soDon((await c.query('insert into orders (code, token_hash, status, total_amount, transfer_note, buyer_name, buyer_phone, buyer_email, received_amount, cancel_reason, refunded_amount, refunded_by, processed_by, created_at, payment_reported_at, underpaid_at, processed_at, refunded_at, terms_agreed_at, opened_at, account_id) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21) returning *',
       [o.id, o.h, o.st, o.total, o.ref || '', o.name || '', o.phone, o.email || '', so(o.got), o.why || '', so(o.refd), o.refBy || '', o.by || '', luc(o.at), luc(o.said), luc(o.lackAt), luc(o.doneAt), luc(o.refAt), luc(o.dongY), luc(o.openAt), tk.get(o.acc) || null])).rows[0]);
