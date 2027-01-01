@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu fa35bcd69e0d1c69 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu db8c8412eeffce93 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -2030,6 +2030,8 @@
   var import_jsx_runtime11 = __toESM(require_jsx_runtime());
   var VE = 176;
   var M_BAI = ["#12A66A", "#F59E0B", "#DADDE3"];
+  var M_NGAY = { dat: "#12A66A", chua: "#F59E0B", khong: "#2563EB" };
+  var M_HUONG = { len: "#0B7A53", xuong: "#D92D20", ngang: "#2563EB", dau: "#475467" };
   var t2 = (k, o2) => import_app11.A.uiTx(k, o2);
   function phanTram(L) {
     const tong = L.reduce((a, n) => a + n, 0);
@@ -2041,19 +2043,19 @@
     });
     return P;
   }
-  function cong(P) {
+  function doan(P) {
     const doc3 = P.slice(1).map((p2, i) => (p2[1] - P[i][1]) / (p2[0] - P[i][0])), m = P.map((_, i) => {
       var _a;
       const a = doc3[i - 1], b = doc3[i];
       if (a == null || b == null) return (_a = a != null ? a : b) != null ? _a : 0;
       return a * b <= 0 ? 0 : 2 * a * b / (a + b);
     });
-    return P.map((p2, i) => {
-      if (!i) return `M${p2[0]} ${p2[1]}`;
-      const q = P[i - 1], h = (p2[0] - q[0]) / 3;
+    return P.slice(1).map((p2, k) => {
+      const i = k + 1, q = P[k], h = (p2[0] - q[0]) / 3;
       return `C${q[0] + h} ${q[1] + h * m[i - 1]} ${p2[0] - h} ${p2[1] - h * m[i]} ${p2[0]} ${p2[1]}`;
-    }).join("");
+    });
   }
+  var cong = (P) => P[0] ? `M${P[0][0]} ${P[0][1]}` + doan(P).join("") : "";
   function The2({ ten, ben, children, rong }) {
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       "section",
@@ -2069,6 +2071,11 @@
       }
     );
   }
+  var ChuThich = ({ ds }) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("ul", { "data-chu-thich": "", className: "list-none m-0 p-0 mt-auto flex flex-wrap justify-center gap-x-4 gap-y-1 text-13 text-ink2", children: ds.map(([ten, hinh]) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("li", { className: "flex items-center gap-1.5", children: [
+    hinh,
+    /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: ten })
+  ] }, ten)) });
+  var Cham = ({ mau: mau2 }) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "w-2.5 h-2.5 rounded-full flex-none", style: { background: mau2 } });
   function Truc({ moc, cao, chu: chu23 }) {
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_jsx_runtime11.Fragment, { children: moc.map((v) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { "data-moc": v, className: "absolute inset-x-0 h-0 border-0 border-t border-line " + (v === moc[0] ? "border-solid" : "border-dashed"), style: { top: cao(v) + "%" }, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "absolute right-full mr-2 [transform:translateY(-50%)] text-12 leading-none text-mute whitespace-nowrap", children: chu23(v) }) }, v)) });
   }
@@ -2134,15 +2141,12 @@
           );
         })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("ul", { className: "list-none m-0 p-0 mt-auto flex flex-wrap justify-center gap-x-4 gap-y-1 text-13 text-ink2", children: ten.map((x, i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("li", { className: "flex items-center gap-1.5", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "w-2.5 h-2.5 rounded-full flex-none", style: { background: M_BAI[i] } }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: `${x} (${t2("tdN", { n: so2[i] })})` })
-      ] }, i)) })
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ChuThich, { ds: ten.map((x, i) => [`${x} (${t2("tdN", { n: so2[i] })})`, /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Cham, { mau: M_BAI[i] })]) })
     ] });
   }
   function CotNgay({ ds, muc }) {
     const lon = Math.max(muc, 1, ...ds.map((d) => d[1])), buoc = [5, 10, 15, 20, 30, 60, 120, 240].find((b) => lon / b <= 4.5) || 360, dinh = Math.ceil(lon / buoc) * buoc, moc = Array.from({ length: dinh / buoc + 1 }, (_, i) => i * buoc), cao = (v) => 100 - v / dinh * 100;
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(
       The2,
       {
         ten: t2("tdPhut"),
@@ -2150,20 +2154,23 @@
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "w-5 flex-none h-0 border-0 border-t-2 border-dashed border-pur" }),
           t2("tdMuc", { n: muc })
         ] }) : null,
-        children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mt-auto pt-6 pl-7", role: "img", "aria-label": ds.map((d) => `${d[0]} ${d[1]}`).join(", "), children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { "data-ve": "ngay", className: "relative", style: { height: VE }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Truc, { moc, cao, chu: (v) => v }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "absolute inset-0 flex", children: ds.map(([ten, v], i) => {
-              const h = v / dinh * VE, cach = (muc - v) / dinh * VE, sat = cach > 0 && cach < 24, trong = sat && h > 28;
-              return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "flex-1 flex flex-col justify-end items-center", children: [
-                trong ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { "data-nhan": "", className: "text-13 leading-none mb-1 px-0.5 py-0.5 bg-card", style: sat ? { marginBottom: cach + 4 } : void 0, children: v }),
-                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { "data-tri": v, "data-cot": "", className: "flex-none w-[58%] max-w-9 rounded-t-6 bg-[linear-gradient(180deg,#2563EB,#0891B2)] text-center text-white", style: { height: h }, children: trong ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { "data-nhan": "", className: "block text-13 leading-none pt-2", children: v }) : null })
-              ] }, ten + i);
-            }) }),
-            muc ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { "data-muc": "", className: "absolute inset-x-0 h-0 border-0 border-t-2 border-dashed border-pur", style: { top: `calc(${cao(muc)}% - 1px)` } }) : null
+        children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mt-auto pt-6 pl-7", role: "img", "aria-label": ds.map((d) => `${d[0]} ${d[1]}` + (muc ? " " + t2(d[1] >= muc ? "tdDat" : "tdKhongDat") : "")).join(", "), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { "data-ve": "ngay", className: "relative", style: { height: VE }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Truc, { moc, cao, chu: (v) => v }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "absolute inset-0 flex", children: ds.map(([ten, v], i) => {
+                const h = v / dinh * VE, cach = (muc - v) / dinh * VE, sat = cach > 0 && cach < 24, trong = sat && h > 28;
+                return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "flex-1 flex flex-col justify-end items-center", children: [
+                  trong ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { "data-nhan": "", className: "text-13 leading-none mb-1 px-0.5 py-0.5 bg-card", style: sat ? { marginBottom: cach + 4 } : void 0, children: v }),
+                  /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { "data-tri": v, "data-cot": "", "data-mau": muc ? v >= muc ? "dat" : "chua" : "khong", className: "flex-none w-[58%] max-w-9 rounded-t-6 text-center text-ink", style: { height: h, background: M_NGAY[muc ? v >= muc ? "dat" : "chua" : "khong"] }, children: trong ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("b", { "data-nhan": "", className: "block text-13 leading-none pt-2", children: v }) : null })
+                ] }, ten + i);
+              }) }),
+              muc ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { "data-muc": "", className: "absolute inset-x-0 h-0 border-0 border-t-2 border-dashed border-pur", style: { top: `calc(${cao(muc)}% - 1px)` } }) : null
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "flex pt-2.5", children: ds.map(([ten], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "flex-1 text-12 leading-[1.3] text-mute text-center", children: ten }, ten + i)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "flex pt-2.5", children: ds.map(([ten], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "flex-1 text-12 leading-[1.3] text-mute text-center", children: ten }, ten + i)) })
-        ] })
+          muc ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(ChuThich, { ds: [[t2("tdDat"), /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Cham, { mau: M_NGAY.dat })], [t2("tdKhongDat"), /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Cham, { mau: M_NGAY.chua })]] }) : null
+        ]
       }
     );
   }
@@ -2209,27 +2216,45 @@
     return khung;
   }
   function DiemTuan({ ds }) {
-    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, mau2 = "#7C3AED", duong = cong(P), khung = useGon();
-    return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(The2, { ten: t2("tdTuan"), rong: true, children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mt-auto pt-8 pl-7", role: "img", "aria-label": ds.map((d) => `${d[0]} ${t2("tdDiem", { n: d[1] })}`).join(", "), children: [
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { ref: khung, "data-ve": "tuan", className: "group relative", style: { height: VE }, children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Truc, { moc, cao, chu: (v) => v }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("svg", { className: "absolute inset-0 w-full h-full overflow-visible", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("linearGradient", { id: "td-tuan", x1: "0", y1: "0", x2: "0", y2: "100", gradientUnits: "userSpaceOnUse", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("stop", { offset: "0", stopColor: mau2, stopOpacity: ".32" }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("stop", { offset: "1", stopColor: mau2, stopOpacity: ".02" })
+    const V = ds.map((d) => d[1]), day = Math.min(80, Math.max(0, Math.floor((Math.min(...V) - 5) / 10) * 10)), dinh = Math.min(100, Math.max(day + 20, Math.ceil(Math.max(...V) / 10) * 10)), buoc = dinh - day > 50 ? 20 : 10, moc = Array.from({ length: Math.floor((dinh - day) / buoc) + 1 }, (_, i) => day + i * buoc), cao = (v) => 100 - (v - day) / (dinh - day) * 100, P = ds.map(([, v], i) => [(i + 0.5) / ds.length * 100, cao(v)]), gon2 = ds.length > 5 || Math.max(...V) >= 100, lech = Math.max(1, +(import_app11.A.rule("bdNgang") || 2)), huong = V.map((v, i) => !i ? "dau" : Math.abs(v - V[i - 1]) < lech ? "ngang" : v > V[i - 1] ? "len" : "xuong"), TEN3 = { len: t2("tdTang"), xuong: t2("tdGiam"), ngang: t2("tdNgang"), dau: "" }, D = doan(P), khung = useGon();
+    return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(The2, { ten: t2("tdTuan"), rong: true, children: [
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { className: "mt-auto pt-8 pl-7", role: "img", "aria-label": ds.map((d, i) => `${d[0]} ${t2("tdDiem", { n: d[1] })} ${TEN3[huong[i]]}`.trim()).join(", "), children: [
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("div", { ref: khung, "data-ve": "tuan", className: "group relative", style: { height: VE }, children: [
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(Truc, { moc, cao, chu: (v) => v }),
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("svg", { className: "absolute inset-0 w-full h-full overflow-visible", viewBox: "0 0 100 100", preserveAspectRatio: "none", "aria-hidden": "true", children: [
+            ["len", "xuong", "ngang"].map((h) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("linearGradient", { id: "td-" + h, x1: "0", y1: "0", x2: "0", y2: "100", gradientUnits: "userSpaceOnUse", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("stop", { offset: "0", stopColor: M_HUONG[h], stopOpacity: ".32" }),
+              /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("stop", { offset: "1", stopColor: M_HUONG[h], stopOpacity: ".04" })
+            ] }, h)),
+            D.map((d, i) => {
+              const q = P[i], h = huong[i + 1], dau2 = `M${q[0]} ${q[1]}${d}`;
+              return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("g", { children: [
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: `${dau2}L${P[i + 1][0]} 100L${q[0]} 100Z`, fill: `url(#td-${h})` }),
+                /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { "data-doan": h, d: dau2, fill: "none", stroke: M_HUONG[h], strokeWidth: "3", strokeLinecap: "round", vectorEffect: "non-scaling-stroke" })
+              ] }, i);
+            })
           ] }),
-          P.length > 1 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_jsx_runtime11.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: `${duong}L${P[P.length - 1][0]} 100L${P[0][0]} 100Z`, fill: "url(#td-tuan)" }),
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d: duong, fill: "none", stroke: mau2, strokeWidth: "2.5", vectorEffect: "non-scaling-stroke" })
-          ] }) : null
+          ds.map(([ten, v], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Nhan, { tri: v, duoi: oDay(P, i), x: P[i][0], y: P[i][1], mau: M_HUONG[huong[i]], children: [
+            gon2 ? v : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "group-data-gon:hidden", children: t2("tdDiem", { n: v }) }),
+            gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hidden group-data-gon:inline", children: v })
+          ] }, ten + i))
         ] }),
-        ds.map(([ten, v], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(Nhan, { tri: v, duoi: oDay(P, i), x: P[i][0], y: P[i][1], mau: mau2, children: [
-          gon2 ? v : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "group-data-gon:hidden", children: t2("tdDiem", { n: v }) }),
-          gon2 ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "hidden group-data-gon:inline", children: v })
-        ] }, ten + i))
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "flex pt-2.5", children: ds.map(([ten], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "flex-1 text-12 leading-[1.3] text-mute text-center whitespace-nowrap", children: ds.length > 6 && (ds.length - 1 - i) % 2 ? "" : ten }, ten + i)) })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "flex pt-2.5", children: ds.map(([ten], i) => /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { className: "flex-1 text-12 leading-[1.3] text-mute text-center whitespace-nowrap", children: ds.length > 6 && (ds.length - 1 - i) % 2 ? "" : ten }, ten + i)) })
-    ] }) });
+      D.length ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(
+        ChuThich,
+        {
+          ds: [
+            ["len", "M2 10 14 2"],
+            ["xuong", "M2 2 14 10"],
+            ["ngang", "M2 6H14"]
+          ].map(([h, d]) => [
+            TEN3[h],
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("svg", { className: "flex-none", width: "16", height: "12", viewBox: "0 0 16 12", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("path", { d, fill: "none", stroke: M_HUONG[h], strokeWidth: "3", strokeLinecap: "round" }) })
+          ])
+        }
+      ) : null
+    ] });
   }
   function DiemKyNang({ ds }) {
     const het = ds.map(([k, v], i) => ({ k, v, m: import_app11.A.skMeta(k), x: (i + 0.5) / ds.length * 100 })), L = het.flatMap((o2) => o2.v == null ? [] : [{ ...o2, v: o2.v, y: 100 - o2.v }]), muc = (v) => v >= +(import_app11.A.rule("bdTot") || 80) ? t2("tdTot") : v >= +(import_app11.A.rule("bdKha") || 70) ? t2("tdKha") : "", duong = cong(L.map((o2) => [o2.x, o2.y])), dau2 = L[0] ? L[0].x : 0, cuoi = L[L.length - 1] ? L[L.length - 1].x : 0, khung = useGon();
@@ -4254,9 +4279,9 @@
   function TienDo2({ p: p2 }) {
     const n = p2.so.length ? cong2(p2.so, (s) => s.y || 1) : p2.tien ? p2.tien.tong : 0, lam = p2.so.length ? cong2(p2.so, (s) => s.lam) : p2.tien ? p2.tien.lam : 0;
     if (!n) return null;
-    const doan = Math.min(p2.so.length || 8, 12), day = Math.min(doan, Math.floor(lam / n * doan + (lam ? 0.999 : 0)) || 0);
+    const doan2 = Math.min(p2.so.length || 8, 12), day = Math.min(doan2, Math.floor(lam / n * doan2 + (lam ? 0.999 : 0)) || 0);
     return /* @__PURE__ */ (0, import_jsx_runtime24.jsxs)(import_jsx_runtime24.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "segs mt-1.5 mb-1", "aria-hidden": "true", children: Array.from({ length: doan }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("i", { className: i < (lam >= n ? doan : Math.min(day, doan - 1)) ? "ok" : "" }, i)) }),
+      /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("span", { className: "segs mt-1.5 mb-1", "aria-hidden": "true", children: Array.from({ length: doan2 }, (_, i) => /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("i", { className: i < (lam >= n ? doan2 : Math.min(day, doan2 - 1)) ? "ok" : "" }, i)) }),
       /* @__PURE__ */ (0, import_jsx_runtime24.jsx)("small", { className: "block text-12 text-mute", children: p2.tien ? p2.tien.chu : `${(0, import_app24.chu)("mkLam", "Đã làm")} ${lam}/${n} câu` })
     ] });
   }
@@ -4958,7 +4983,7 @@
     );
   }
   function CauDe({ M, q, i }) {
-    const { T: T2, pm, done } = M, x = import_app27.A.qIsT(q), v = M.picks[i], c = M.hienKq(i), doan = (T2.passage || {}).text, hl = (pm || done) && T2.passage ? M.doanCua(q) : null, ev = c && !x ? import_app27.A.qEvidence(T2, q) : null, noi2 = `${T2.title} · Câu ${i + 1}`;
+    const { T: T2, pm, done } = M, x = import_app27.A.qIsT(q), v = M.picks[i], c = M.hienKq(i), doan2 = (T2.passage || {}).text, hl = (pm || done) && T2.passage ? M.doanCua(q) : null, ev = c && !x ? import_app27.A.qEvidence(T2, q) : null, noi2 = `${T2.title} · Câu ${i + 1}`;
     if (done && M.chiSai && M.laDung(q, i)) return null;
     const hoi2 = {
       where: "Luyện tập · " + noi2,
@@ -4980,7 +5005,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("h4", { children: q.p ? `${i + 1}. ${q.p}` : `Câu ${i + 1}` }),
         /* @__PURE__ */ (0, import_jsx_runtime27.jsxs)("div", { className: "rl-acts", children: [
           x ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("span", { className: "tag t-gray", children: import_app27.A.qt.name(q.kind) }) : null,
-          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html16.Html, { h: import_app27.A.rl.chip(hl, doan) }),
+          /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html16.Html, { h: import_app27.A.rl.chip(hl, doan2) }),
           done ? null : /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(NutDanhDau, { ma: i, bat: !!M.fl[i], bam: () => M.danhDau(i) }),
           /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
             import_html16.Html,
@@ -4994,7 +5019,7 @@
       x && q.s && !import_app27.A.qt.ownsS(q.kind) ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sent", children: q.s }) : null,
       x && q.ctx ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "sent ctx", children: q.ctx }) : null,
       !x && q.pic && import_app27.A.art[q.pic] ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { className: "pic", children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html16.Html, { h: import_app27.A.art[q.pic]() }) }) }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html16.Html, { h: import_app27.A.rl.doan(hl, doan) }),
+      /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(import_html16.Html, { h: import_app27.A.rl.doan(hl, doan2) }),
       x ? /* @__PURE__ */ (0, import_jsx_runtime27.jsx)(
         KhungCau,
         {
@@ -8124,7 +8149,7 @@
     ] });
   }
   function BaiDoc2({ M, si, s }) {
-    const doan = (t9) => t9.split(/\(\((\d+)\)\)/).map((x, i) => {
+    const doan2 = (t9) => t9.split(/\(\((\d+)\)\)/).map((x, i) => {
       if (!(i % 2)) return x;
       const q = s.items[+x - 1];
       if (!q) return `((${x}))`;
@@ -8133,7 +8158,7 @@
     });
     return /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("div", { className: "flex flex-col gap-3", children: s.docs.map((d, i) => /* @__PURE__ */ (0, import_jsx_runtime35.jsxs)("div", { className: "card pad ts-doc", children: [
       d.h ? /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("b", { className: "text-15", children: d.h }) : null,
-      (d.text || []).map((p2, j) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { children: doan(p2) }, j))
+      (d.text || []).map((p2, j) => /* @__PURE__ */ (0, import_jsx_runtime35.jsx)("p", { children: doan2(p2) }, j))
     ] }, i)) });
   }
   function MotBo({ M, si, s }) {

@@ -6,7 +6,7 @@
     mau: true,
     baiHoc: { xong: 12, dang: 5, chua: 19 }, /* số bài; phần trăm màn tự tính */
     phutNgay: { mucTieu: 45, ds: [['Thứ 2', 45], ['Thứ 3', 30], ['Thứ 4', 60], ['Thứ 5', 25], ['Thứ 6', 50], ['Thứ 7', 75], ['CN', 40]] }, /* [tên ngày, số phút] */
-    diemTuan: [['Tuần 1', 62], ['Tuần 2', 68], ['Tuần 3', 72], ['Tuần 4', 76], ['Tuần 5', 82]], /* [tên tuần, điểm trên 100] */
+    diemTuan: [['Tuần 1', 62], ['Tuần 2', 72], ['Tuần 3', 72], ['Tuần 4', 66], ['Tuần 5', 82]], /* [tên tuần, điểm trên 100]; có đủ tuần tăng, giảm, đi ngang để thấy ba màu */
     kyNang: [['core', 82], ['listening', 75], ['reading', 68], ['writing', 60], ['speaking', 70]] /* [mã kỹ năng, điểm trên 100, null nếu chưa có điểm]; Core chỉ hiện khi chặng đang xem là APTIS */
   };
 })(window.App);
