@@ -14,7 +14,7 @@ async function tra(req: Request, p: P) {
   let r: TraLoi | undefined;
   try { if (dem1 && (await mangBiChan(db, ip))) r = loi('busy'); } catch { /* database lỗi: xuLy báo */ }
   r ??= await xuLy(p);
-  if (r.error === 'key' || (vaoNv && r.error === 'pass')) {
+  if (r.error === 'key' || (vaoNv && r.error === 'pass') || (p.action === 'mentor_nv_dau' && r.error === 'ma')) {
     try { if (dem1) await demSaiKhoa(db, ip, khoa); } catch { /* bỏ qua */ }
     await new Promise((ok) => setTimeout(ok, 1200)); /* chống dò mật khẩu, chờ ngoài mọi khóa */
   }

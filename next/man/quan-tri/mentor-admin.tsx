@@ -259,7 +259,7 @@ export function mqServer() {
     N.net === false ? (
       <span className="tag er-t-red">Không kết nối được máy chủ</span>
     ) : N.err === 'key' ? (
-      <span className="tag er-t-red">Mật khẩu máy chủ vừa đổi</span>
+      <span className="tag er-t-red">Mật khẩu admin vừa đổi</span>
     ) : N.at ? (
       <>
         <span className="tag er-t-grn">Đã nối máy chủ</span> <span className="qtr-mute">{chuoi`cập nhật ${A.mq.hm(N.at)}`}</span>

@@ -116,7 +116,7 @@
   };
   /* Thông tin trung tâm (lấy từ ieltsthetutors.edu.vn, trang Giới thiệu, 12/12/2026; Zalo và hotline anh cập nhật 15/12/2026) */
   A.CONTACT = {
-    techWho: '', /* người phụ trách kỹ thuật: giữ mật khẩu máy chủ, nhận file xuất bản. Trống: trang quản trị ghi "người quản lý trung tâm" */
+    techWho: '', /* người phụ trách kỹ thuật: giữ mật khẩu admin, nhận file xuất bản. Trống: trang quản trị ghi "người quản lý trung tâm" */
     company: 'Công ty TNHH Dịch vụ Giáo dục The Tutors', brand: 'The Tutors', hotline: '0907 345 178', zalo: '0359 253 864', hours: '9:00 đến 21:00, thứ Hai đến thứ Bảy' /* giờ làm việc của trung tâm (anh chốt 30/12/2026): chân trang app, web, câu giờ xác nhận đơn; khác giờ trực Mentor (MENTOR_ROOM.slots); trống thì app không ghi giờ */, email: 'meandyourstutor@gmail.com',
     website: 'https://ieltsthetutors.edu.vn', facebook: 'https://www.facebook.com/ieltsthetutors', facebook2: 'https://www.facebook.com/thetutorseducation',
     branches: [
@@ -417,10 +417,11 @@
     ['zSound', 'Khung Zoom: dải nhắc bật tiếng (iPhone, iPad và máy chưa kết nối âm thanh)', 'Bạn chưa nghe được tiếng trong phòng. Bấm Bật âm thanh để nghe và nói nhé.'],
     ['zSoundBtn', 'Khung Zoom: nút bật âm thanh', 'Bật âm thanh'],
     ['mpLoading', 'Cổng Mentor, màn đăng nhập: chữ khi đang mở cổng', 'Đang mở cổng…'],
-    ['mpTokLabel', 'Cổng Mentor, màn đăng nhập: nhãn ô mã', 'Mã đăng nhập'],
-    ['mpTokPh', 'Cổng Mentor, màn đăng nhập: chữ mờ trong ô mã', 'Dán mã quản trị gửi bạn'],
-    ['mpTokBtn', 'Cổng Mentor, màn đăng nhập: nút vào cổng', 'Vào cổng'],
-    ['mpTokNote', 'Cổng Mentor, màn đăng nhập: dòng nhỏ dưới nút', 'Nếu chưa có mã, bạn hỏi quản trị trung tâm nhé. Dùng máy chung thì xong việc bạn nhớ bấm Đăng xuất.'],
+    ['mpUserLabel', 'Cổng Mentor, màn đăng nhập: nhãn ô tên đăng nhập (số điện thoại)', 'Tên đăng nhập'],
+    ['mpPassLabel', 'Cổng Mentor, màn đăng nhập: nhãn ô mật khẩu', 'Mật khẩu'],
+    ['mpMaCu', 'Cổng Mentor, màn đăng nhập: báo khi ô tên đăng nhập không phải số điện thoại', 'Tên đăng nhập là số điện thoại, đủ 10 số. Đang dùng mã Mentor cũ thì bạn để trống ô này.'],
+    ['mpPassNote', 'Cổng Mentor, màn đăng nhập: dòng nhỏ dưới nút', 'Chưa có tài khoản hoặc quên mật khẩu thì bạn nhờ người quản lý cấp ở trang Nhân viên. Đang dùng mã Mentor cũ: bạn để trống tên đăng nhập, dán mã vào ô mật khẩu.'],
+    ['mpTokBtn', 'Cổng Mentor, màn đăng nhập: nút vào cổng', 'Đăng nhập'],
     ['mpTokHint', 'Cổng Mentor, màn đăng nhập: dòng gợi ý mã dùng thử, {token} = mã đặt ở Tài khoản Mentor, bấm vào mã là tự điền ô (tắt mã ở đó hoặc để trống dòng này = ẩn)', 'Mã dùng thử: {token}'],
     ['mpTokShort', 'Cổng Mentor, màn đăng nhập: báo khi mã quá ngắn', 'Mã có ít nhất 8 ký tự. Bạn nhập đúng như quản trị đã gửi nhé.'],
     ['mpTokBad', 'Cổng Mentor, màn đăng nhập: báo khi mã sai hoặc đã đổi', 'Mã không đúng, hoặc quản trị đã đổi mã. Bạn hỏi quản trị để lấy mã mới nhé.'],
@@ -858,6 +859,7 @@ logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc 
     ccT: 'Cỡ chữ', ccGoc: 'Mặc định', ccLon: 'Lớn', ccRat: 'Rất lớn', ccMau: 'Chữ sẽ to cỡ này', phT: 'Phông chữ', phGoc: 'Mặc định', phTron: 'Tròn, mềm', phViet: 'Gọn, hiện đại', phRo: 'Dễ phân biệt I, l, 1', /* thanh kéo Cỡ chữ (co-chu.js) */
     followFb: 'Theo dõi fanpage', /* khách: nút hình Facebook cạnh Đăng nhập, chữ hiện khi rê chuột và cho trình đọc màn hình */
     loginTitle: 'Đăng nhập', loginTab: 'Đăng nhập', signupTab: 'Tạo tài khoản', signupTitle: 'Tạo tài khoản', loginBtn: 'Đăng nhập', signupBtn: 'Tạo tài khoản',
+    admMaNote: 'Chỉ cần một lần. Mã do người phụ trách kỹ thuật giữ.',
     loginLead: 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn vẫn được giữ.', loginWhy_mentor: 'Bạn đăng nhập để gửi câu hỏi cho Mentor. Số câu hỏi miễn phí được tính theo tài khoản.',
     loginWhy_more: 'Để làm các đề còn lại, bạn cần có khóa học của kỳ thi này. Bạn đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ. Tạo tài khoản miễn phí.',

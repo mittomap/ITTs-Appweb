@@ -1,6 +1,6 @@
 /* Trang quản trị › Quản lý tài trợ (docs/luong/afi.md). Chuyển từ Quản trị web về app 31/12/2026 (anh: "chuyển lại afi về app, bỏ afi trên web").
    Địa chỉ: tai-tro (đơn vị, câu lạc bộ; tai-tro/<mã> chi tiết, tai-tro/them), tai-tro-nguoi (trưởng nhóm), tai-tro-dot (đợt), tai-tro-ma (mã), tai-tro-cai-dat. Thẻ Chữ trên trang là trang ô chữ thường (A.AFI).
-   Dữ liệu ở máy chủ (scripts/apps-script/afi-luat.gs, afi.gs), lưu là có hiệu lực ngay, không qua Xuất bản. Đăng nhập một lần bằng mật khẩu máy chủ như trang Học viên, trang này không hỏi mật khẩu.
+   Dữ liệu ở máy chủ (scripts/apps-script/afi-luat.gs, afi.gs), lưu là có hiệu lực ngay, không qua Xuất bản. Đăng nhập một lần bằng tài khoản quản trị như trang Học viên, trang này không hỏi mật khẩu.
    admin.js gọi A.admPages.taitro... để vẽ; khung React bọc ngoài: next/man/quan-tri/tai-tro.tsx. Nút dùng data-tta, ô nhập data-ttf, form data-ttform. */
 (function (A) {
   if (!window.ITTS_ADMIN || !A.afi) return;
@@ -11,7 +11,7 @@
   const TRANG = { taitro: 'tai-tro', ttnguoi: 'tai-tro-nguoi', ttdot: 'tai-tro-dot', ttma: 'tai-tro-ma', ttcai: 'tai-tro-cai-dat' }, at = () => { const p = String(U() ? U().route() : '').split('/'); try { return [TRANG[p[0]] || '', decodeURIComponent(p[1] || '')]; } catch (e) { return [TRANG[p[0]] || '', '']; } };
   const on = () => !!U() && /^(taitro|ttnguoi|ttdot|ttma|ttcai)(\/|$)/.test(U().route()), draw = () => { if (on()) U().rerender(); }, go = (h) => { X.f = null; if (A.loc.hash === '#/' + h) draw(); else A.loc.hash = '#/' + h; };
   const by = (k, id) => (X.d[k] || []).find((x) => x.id === id) || {}, live = (a) => a.from <= now() && (!a.to || a.to > now());
-  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : r.error === 'quyen' ? 'Chức danh của bạn không làm được việc này. Bạn nhờ Admin nhé.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
+  const errTx = (r) => (/\s/.test(r.error || '') ? r.error : r.error === 'key' ? 'Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.' : r.error === 'quyen' ? 'Chức danh của bạn không làm được việc này. Bạn nhờ Admin nhé.' : r.error === 'old' ? 'Máy chủ đang cập nhật phần này. Bạn thử lại sau ít phút.' : 'Chưa kết nối được máy chủ, thay đổi chưa được lưu. Bạn thử lại nhé.');
   const key = () => localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '';
 
   /* ---------- Máy chủ ---------- */

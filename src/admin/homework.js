@@ -1,6 +1,6 @@
 /* Bài học viên nộp (docs/luong/bai-nop.md): admin › Việc cần xử lý, và Cổng Mentor. Xem bài, chấm điểm, nhận xét, cho nộp lại; xem ai đã nhận tài liệu.
    Dữ liệu ở máy chủ (scripts/apps-script/bai.gs): lưu là học viên thấy ngay, không qua Xuất bản. admin.js gọi A.hwAdmin.page() để vẽ; nút dùng data-hwa.
-   Người vào được: quản trị (mật khẩu máy chủ) và Mentor có mã riêng. Thẻ soạn tài liệu, bài giao ở trang buổi học: next/man/quan-tri/soan-bai.tsx. */
+   Người vào được: quản trị (mật khẩu admin) và Mentor có mã riêng. Thẻ soạn tài liệu, bài giao ở trang buổi học: next/man/quan-tri/soan-bai.tsx. */
 (function (A) {
   if (!A.hw || !window.ITTS_ADMIN) return;
   const H = A.hw, U = () => A.adm, PORTAL = window.ITTS_PORTAL === 'mentor';

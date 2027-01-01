@@ -1,6 +1,6 @@
 /* Luồng đăng ký thi: admin › Việc cần xử lý › Đăng ký thi (docs/luong/dang-ky-thi.md). Học viên gửi thông tin và tuần muốn thi (src/js/views/examreg.js),
    nhân viên tìm lịch, liên hệ, rồi ghi lịch đã chốt ở đây; app của học viên tự thấy. Dữ liệu ở máy chủ (scripts/apps-script/thi.gs, mentor_thi_...),
-   mở bằng mật khẩu máy chủ như Đơn chuyển khoản. Đăng ký của tài khoản mẫu (demo) và bản chỉ nằm trên trình duyệt này (dùng thử) có nhãn Mẫu.
+   mở bằng tài khoản quản trị như Đơn chuyển khoản. Đăng ký của tài khoản mẫu (demo) và bản chỉ nằm trên trình duyệt này (dùng thử) có nhãn Mẫu.
    admin.js gọi A.admPages.examregs(id) để vẽ; nút dùng data-era. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
@@ -17,7 +17,7 @@
   const load = (force) => { if (!key() || !A.nvQt.duoc('examregs') || !api() || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
     X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); const was = JSON.stringify(X.list) + X.err; if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net';
       if (JSON.stringify(X.list) + X.err === was) return; redraw(); if (U() && U().navRedraw) U().navRedraw(); if (U() && U().route() === 'dash' && !/^(INPUT|TEXTAREA)$/.test((document.activeElement || {}).tagName)) U().rerender(); }); };
-  const errText = (e) => ({ key: 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.', noapi: 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).', action: 'Máy chủ chưa có phần đăng ký thi. Thử lại sau ít phút.', id: 'Học viên đã xóa đăng ký này.', date: 'Đã đăng ký thi thì cần có nơi thi và ngày thi.', data: 'Máy chủ không nhận thông tin này. Bấm Tải lại rồi thử lại.' }[e] || 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
+  const errText = (e) => ({ key: 'Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.', noapi: 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ).', action: 'Máy chủ chưa có phần đăng ký thi. Thử lại sau ít phút.', id: 'Học viên đã xóa đăng ký này.', date: 'Đã đăng ký thi thì cần có nơi thi và ngày thi.', data: 'Máy chủ không nhận thông tin này. Bấm Tải lại rồi thử lại.' }[e] || 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi thử lại.');
   const local = () => A.examRegs.all().filter((r) => !r.srv).map((r) => Object.assign(r, { local: 1 }));
   /* Việc gấp lên đầu, rồi tới người gửi trước */
   const list = () => (X.list || []).concat(local()).sort((a, b) => (A.regSoon(b) && WAIT.includes(b.status) ? 1 : 0) - (A.regSoon(a) && WAIT.includes(a.status) ? 1 : 0) || (OPEN.includes(b.status) ? 1 : 0) - (OPEN.includes(a.status) ? 1 : 0) || (OPEN.includes(a.status) ? a.at - b.at : b.upd - a.upd));

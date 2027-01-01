@@ -45,12 +45,12 @@ export function descHtml(t?: any) {
   );
 }
 
-/* Người giữ mật khẩu máy chủ: tên ở ô techWho, chưa điền thì người quản lý trung tâm */
+/* Người giữ mật khẩu admin: tên ở ô techWho, chưa điền thì người quản lý trung tâm */
 export function hoiAi() {
   const w = Qt.techWho();
   return (
     <>
-      {'Chưa có mật khẩu máy chủ thì hỏi '}
+      {'Quên hoặc chưa có mật khẩu thì hỏi '}
       {w ? <b>{w}</b> : 'người quản lý trung tâm'}.
     </>
   );

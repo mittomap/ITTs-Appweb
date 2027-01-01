@@ -10,7 +10,7 @@ export const mqTHint0 = (() => {
 })();
 export const mqTime = (t: any) => A.mq.when(t); /* "15:09" hôm nay, "15:09 14/12" ngày khác, theo giờ VN (giống trang Hỏi Mentor) */
 export const mqFiles = (L: any) => (L && L.length ? '<br>' + L.map((f: any) => `<span class="tag">${esc(f.name)}</span>`).join(' ') : '');
-/* Máy chủ chạy thử (Apps Script): mật khẩu máy chủ lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
+/* Máy chủ chạy thử (Apps Script): mật khẩu admin lưu trên máy này; cài đặt hàng chờ gửi lên máy chủ khi đổi */
 export const MQ_CFG_KEYS = [
   'on',
   'slots',

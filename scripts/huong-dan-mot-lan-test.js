@@ -9,7 +9,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
     const c = await b.newContext({ viewport: { width: w, height: 820 }, deviceScaleFactor: ANH ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(30000); p.on('pageerror', (e) => ok(false, 'lỗi JS', e.message));
     await c.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort());
     /* trình duyệt máy thì tour không tự chạy: giả như người thật */
-    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); if (a === 'admin') localStorage.setItem('itts-ad-soan', '1'); /* đã qua cửa mật khẩu máy chủ, chọn Chỉ soạn nội dung (cua.js) */ }, ai);
+    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); /* đã qua cửa mật khẩu admin, chọn Chỉ soạn nội dung (cua.js) */ }, ai);
     if (dau) await c.addInitScript(dau);
     return { c, p };
   };

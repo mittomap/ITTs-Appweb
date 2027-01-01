@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu d6a0be00c3c413d0 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Phần Mentor của trang quản trị, Cổng Mentor, mã nguồn: next/man/mentor/dieu-hanh/quan-tri.ts · dấu 58b50867f7965c5d */
 "use strict";
 (() => {
   // man/mentor/gio.ts
@@ -147,7 +147,7 @@
       S.ZCF = r.zcf;
       S.zcfErr = "";
     } else
-      S.zcfErr = !r ? "Máy chủ chưa trả lời. Kiểm tra mạng rồi bấm Kiểm tra lại." : r.error === "uid" || r.error === "action" ? "Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút." : r.error === "key" ? "Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé." : r.error === "busy" ? "Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây." : r.error || "Chưa đọc được cấu hình Zoom.";
+      S.zcfErr = !r ? "Máy chủ chưa trả lời. Kiểm tra mạng rồi bấm Kiểm tra lại." : r.error === "uid" || r.error === "action" ? "Máy chủ chưa cập nhật bản mới nên chưa cấu hình Zoom ở đây được. Bấm Kiểm tra lại sau vài phút." : r.error === "key" ? "Phiên đăng nhập đã hết, bạn đăng nhập lại nhé." : r.error === "busy" ? "Máy chủ đang bận. Bấm Kiểm tra lại sau ít giây." : r.error || "Chưa đọc được cấu hình Zoom.";
   };
   var zoomTai = (force) => {
     if (S.zcfBusy || !force && S.zcfAt) return;
@@ -207,7 +207,7 @@
             });
             return;
           }
-          hop(o1, V, r.error === "key" ? "Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé." : r.error === "busy" ? "Máy chủ đang bận, bấm lại sau ít giây." : r.error || "Chưa lưu được, thử lại sau.");
+          hop(o1, V, r.error === "key" ? "Phiên đăng nhập đã hết, bạn đăng nhập lại nhé." : r.error === "busy" ? "Máy chủ đang bận, bấm lại sau ít giây." : r.error || "Chưa lưu được, thử lại sau.");
           return;
         }
         Object.keys(V).forEach((k) => delete V[k]);
@@ -335,7 +335,7 @@
       if (!res || !res.zoom) {
         S.mqZ = {
           st: "",
-          err: res && res.error && res.error !== "key" ? res.error : res && res.error === "key" ? PORTAL ? "Mã đăng nhập không còn dùng được, bạn đăng xuất rồi nhập lại nhé." : "Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé." : "Máy chủ chưa phản hồi."
+          err: res && res.error && res.error !== "key" ? res.error : res && res.error === "key" ? PORTAL ? "Mã đăng nhập không còn dùng được, bạn đăng xuất rồi nhập lại nhé." : "Phiên đăng nhập đã hết, bạn đăng nhập lại nhé." : "Máy chủ chưa phản hồi."
         };
         return K.rerender();
       }
@@ -761,8 +761,8 @@
   };
   var mpTokGo = () => {
     const v = String((K.root.querySelector("#mp-code") || {}).value || "").trim(), NV = A.nvQt;
-    if (NV.mpSdt) {
-      const u = K.root.querySelector("#mp-sdt"), sdt = String((u || {}).value || "");
+    const u = K.root.querySelector("#mp-sdt"), sdt = String((u || {}).value || "").trim();
+    if (sdt) {
       const xong = (loi2) => {
         S.MEERR = loi2;
         if (!loi2) mpLoad(true);
@@ -770,6 +770,7 @@
         const i = K.root.querySelector("#mp-sdt");
         if (loi2 && i) i.value = sdt;
       };
+      if (!NV.so(sdt)) return xong(A.mq.tx("mpMaCu"));
       return A.busyBtn(
         NV.vao(sdt, v).then(xong, () => xong("Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.")),
         K.root.querySelector(".mp-go")
@@ -1557,7 +1558,7 @@
           K.log("Mentor: mời " + by + " ra khỏi " + (rr ? A.mq.roomLabel(rr) : room) + " và khóa tài khoản");
           if (!res.demo && !res.locked) S.mqKicked = null;
           A.toast(
-            res.demo || res.locked ? "Đã mời " + by + " ra và khóa tài khoản" : res.byKey ? "Đã đóng phòng. Người này vào bằng mật khẩu máy chủ nên không khóa được; muốn chặn thì nhờ người phụ trách kỹ thuật đổi mật khẩu đó" : "Đã đóng phòng. " + by + " không có trong danh sách Tài khoản nên chưa khóa được"
+            res.demo || res.locked ? "Đã mời " + by + " ra và khóa tài khoản" : res.byKey ? "Đã đóng phòng. Người này vào bằng tài khoản quản trị nên không khóa được; muốn chặn thì nhờ người phụ trách kỹ thuật đổi mật khẩu đó" : "Đã đóng phòng. " + by + " không có trong danh sách Tài khoản nên chưa khóa được"
           );
           K.rerender();
         });
@@ -1739,19 +1740,12 @@
       A.mq.devNoti().then(() => K.rerender());
       return;
     }
-    if (a === "mpsdt") {
-      const NV = A.nvQt;
-      NV.mpSdt = !NV.mpSdt;
-      S.MEERR = "";
-      K.render();
-      const i = K.root.querySelector(NV.mpSdt ? "#mp-sdt" : "#mp-code");
-      if (i) i.focus();
-      return;
-    }
     if (a === "mptokfill") {
       const i = K.root.querySelector("#mp-code");
       if (i) {
         i.value = mpTok();
+        const u = K.root.querySelector("#mp-sdt");
+        if (u) u.value = "";
         i.focus();
       }
       return;
@@ -1914,7 +1908,7 @@
     if (a === "mqping") {
       A.mq.send("ping").then((r) => {
         A.toast(
-          !r || !("zoom" in r) ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa' : "Máy chủ trả lời. Zoom: " + (r.zoom ? "đã có khóa" : "chưa có khóa") + " · Mật khẩu máy chủ: " + (r.key ? "đã đặt" : "chưa đặt") + (r.rooms ? " · Phòng Zoom: " + Object.keys(r.rooms).length : "")
+          !r || !("zoom" in r) ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa' : "Máy chủ trả lời. Zoom: " + (r.zoom ? "đã có khóa" : "chưa có khóa") + " · Mật khẩu admin: " + (r.key ? "đã đặt" : "chưa đặt") + (r.rooms ? " · Phòng Zoom: " + Object.keys(r.rooms).length : "")
         );
         K.rerender();
       });

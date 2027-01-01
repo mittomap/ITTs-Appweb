@@ -15,7 +15,7 @@ const pk = (s) => crypto.createHash('sha256').update(s).digest('hex');
   check(api('up', Object.assign({}, A, { pk: pk('b'), rev: 1 })).error === 'pass' && api('up', Object.assign({}, A, { phone: '123' })).error === 'bad' && api('up', Object.assign({}, A, { rev: 1, data: 'x'.repeat(300000) })).error === 'big', 'sai mật khẩu, số hỏng, quá lớn: từ chối');
   check(!JSON.stringify(may.sheets['Tai khoan'].rows).includes(A.pk), 'Sheet không chứa dấu mật khẩu gốc');
   const dau = (pw) => pk('itts-tk|' + A.phone + '|' + pw), g = (k, dev) => api('get', { phone: A.phone, pk: k, dev }), M1 = 'maymot00001', M2 = 'mayhai00002';
-  check(api('reset', { phone: A.phone, key: 'sai' }).error === 'key', 'cấp mật khẩu tạm: sai mật khẩu máy chủ thì từ chối');
+  check(api('reset', { phone: A.phone, key: 'sai' }).error === 'key', 'cấp mật khẩu tạm: sai mật khẩu admin thì từ chối');
   g(A.pk, M1); { const r = api('reset', { phone: A.phone, key: may.KEY }), t = dau(r.tam); check(/^\d{6}$/.test(r.tam) && g(A.pk, M1).ok, 'cấp mật khẩu tạm: máy cũ tải lại trang không làm mất lượt cấp', r);
     check(g(pk('doan'), M2).error === 'pass' && g(t, M2).tam === 1 && g(A.pk, M1).error === 'pass', 'mật khẩu tạm vào được, mật khẩu cũ hết dùng');
     check(api('pass', { phone: A.phone, pk: t, nk: pk('n2'), dev: M2 }).ok && g(pk('n2'), M2).tam === 0, 'đổi mật khẩu tạm thành mật khẩu riêng'); }

@@ -80,7 +80,7 @@ const mayChu = () => {
   await di(dt, '#/dang-ky-thi/moi'); check((await dau(dt)).lap <= 1, 'gửi thêm kỳ thi khác: không lặp tên trang'); await anh(dt, 'dt-6c-them'); check(!!(await dt.$('a.er-opt')), 'đã gửi VSTEP: chỗ chọn kỳ thi dẫn về đăng ký cũ');
 
   const qt = await mo({ width: 1366, height: 860 }); await qt.goto(O + 'admin.html#/ho-so-thi'); await qt.waitForSelector('#adm-p'); await anh(qt, 'qt-1-dang-nhap');
-  await qt.fill('#adm-p', may.KEY); await qt.keyboard.press('Enter'); await qt.waitForSelector('[data-pgl=examregs] tbody tr a'); await anh(qt, 'qt-2-danh-sach');
+  await qt.fill('#adm-u', 'admin'); await qt.fill('#adm-p', may.KEY); await qt.keyboard.press('Enter'); await qt.waitForSelector('[data-pgl=examregs] tbody tr a'); await anh(qt, 'qt-2-danh-sach');
   const rowT = await qt.innerText('[data-pgl=examregs]'); check(/Trần Thị Hà/.test(rowT) && /0987111222/.test(rowT) && /Tuần 2, 3/.test(rowT), 'admin thấy đăng ký, tuần muốn thi', rowT);
   await qt.click('[data-pgl=examregs] tbody tr a'); await qt.waitForSelector('[data-erf=status]'); check(!(await qt.innerText('#admin')).includes('075302001234'), 'admin: số giấy tờ che sẵn');
   await qt.click('[data-era=no]'); await qt.waitForTimeout(200); check(!(await qt.innerText('#admin')).includes('075302001234'), 'chưa ghi tên thì chưa xem được số'); await qt.fill('[data-erwho]', 'Hoa'); await qt.click('[data-era=no]'); await qt.waitForFunction(() => document.body.innerText.includes('075302001234'), null, { timeout: 5000 }); check(true, 'bấm Hiện thấy số đầy đủ'); await qt.click('[data-era=no]');

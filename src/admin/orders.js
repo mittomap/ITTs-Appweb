@@ -1,6 +1,6 @@
 /* Luồng bán: admin › Việc cần xử lý › Đơn chuyển khoản (docs/luong/ban-khoa.md). Đơn học viên chuyển khoản qua QR nằm ở máy chủ (scripts/apps-script/order.gs).
    Nhân viên đối chiếu sao kê ngân hàng (số tiền + nội dung chuyển khoản), bấm "Đã nhận tiền": app của học viên tự mở khóa trong vòng vài giây khi đang mở,
-   hoặc lần mở app sau. Đăng nhập máy chủ bằng mật khẩu máy chủ (như Quản lý tài trợ). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
+   hoặc lần mở app sau. Đăng nhập máy chủ bằng tài khoản quản trị (như Quản lý tài trợ). admin.js gọi A.admPages.orders() để vẽ; nút dùng data-oda. */
 (function (A) {
   if (!window.ITTS_ADMIN) return;
   const { esc } = A, U = () => A.adm;
@@ -16,7 +16,7 @@
   };
   const load = (force) => { if (!key() || !A.nvQt.duoc('orders') || X.busy || (!force && Date.now() - X.at < 20000)) return Promise.resolve();
     X.busy = true; return send('list').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) { X.list = r.list; X.err = ''; } else X.err = r.error || 'net'; redraw(); if (r.ok && U() && U().navRedraw) { U().navRedraw(); } if (U() && U().route() === 'dash') U().rerender(); }); };
-  const errText = (e) => (e === 'key' ? 'Mật khẩu máy chủ vừa đổi, bạn đăng nhập lại nhé.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'bad' ? 'Máy chủ không nhận thao tác này. Bấm Tải lại rồi xem lại đơn.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
+  const errText = (e) => (e === 'key' ? 'Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.' : e === 'noapi' ? 'Chưa có địa chỉ máy chủ (mục Hỏi Mentor › Máy chủ). Đơn chuyển khoản cần máy chủ để nhận đơn.' : e === 'action' ? 'Máy chủ chưa có phần đơn chuyển khoản. Thử lại sau ít phút.' : e === 'bad' ? 'Máy chủ không nhận thao tác này. Bấm Tải lại rồi xem lại đơn.' : e === 'paid' ? 'Đơn đã nhận tiền thì không hủy được. Bấm Bỏ xác nhận trước nếu nhập nhầm.' : 'Chưa kết nối được máy chủ. Kiểm tra mạng rồi bấm Thử lại.');
   const ST = { wait: ['er-t-amb', 'Chưa xác nhận tiền'], paid: ['er-t-grn', 'Đã nhận tiền'], off: ['', 'Đã hủy'] };
   const FIL = [['wait', 'Chưa xác nhận'], ['paid', 'Đã nhận tiền'], ['off', 'Đã hủy'], ['due', 'Cần hoàn tiền'], ['all', 'Tất cả']];
   /* Đơn đã hủy mà khách đã chuyển tiền, chưa bấm Đã hoàn tiền */
@@ -38,7 +38,7 @@
   /* Phần vẽ ở next/man/quan-tri đọc dữ liệu qua đây */
   A.donQt = { B, FIL, ST, U, X, api, due, errText, gotOf, hit, inF, key, lack, load, when };
   A.admPages = Object.assign(A.admPages || {}, { orders: A.qtrMan.don });
-  /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Đã đăng nhập bằng mật khẩu máy chủ thì tự tải khi mở trang quản trị */
+  /* Số đơn chờ tiền ở menu, Tổng quan; danh sách cho ô tìm trên cùng (admin.js). Đã đăng nhập bằng tài khoản quản trị thì tự tải khi mở trang quản trị */
   A.ordAdmin = { /* need: cần đăng nhập lại; busy: chưa có số mới; at: lúc cập nhật; fresh: Tổng quan mở ra là tải ngay (bản cũ hơn 10 giây) */
     askMe: (...z) => askMe(...z), state: () => ({ bad: !!key() && X.err === 'key', need: !!api() && (!key() || X.err === 'key'), busy: !!key() && !!api() && (X.busy || (!X.list && !X.err)), err: key() && X.err && X.err !== 'key' ? errText(X.err) : '', at: X.at }), fresh: () => { if (key() && api() && Date.now() - X.at > 10000) load(true); },
     waiting: () => (X.list || []).filter((o) => o.st === 'wait').length, refunds: () => (X.list || []).filter(due), gotOf, list: () => X.list || [], hit };

@@ -136,9 +136,10 @@ const veGiu = () => {
 export const mpTokGo = () => {
   const v = String((K.root.querySelector<any>('#mp-code') || {}).value || '').trim(),
     NV = (A as any).nvQt;
-  if (NV.mpSdt) {
-    const u = K.root.querySelector<any>('#mp-sdt'),
-      sdt = String((u || {}).value || '');
+  const u = K.root.querySelector<any>('#mp-sdt'),
+    sdt = String((u || {}).value || '').trim();
+  /* Có tên đăng nhập: tài khoản nhân viên (nhan-vien.js). Để trống tên thì ô mật khẩu là mã Mentor cũ, còn nhận tới khi mọi Mentor có tài khoản */
+  if (sdt) {
     const xong = (loi: string) => {
       S.MEERR = loi;
       if (!loi) mpLoad(true);
@@ -146,6 +147,7 @@ export const mpTokGo = () => {
       const i = K.root.querySelector<any>('#mp-sdt');
       if (loi && i) i.value = sdt;
     };
+    if (!NV.so(sdt)) return xong(A.mq.tx('mpMaCu'));
     return (A as any).busyBtn(
       NV.vao(sdt, v).then(xong, () => xong('Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.')),
       K.root.querySelector<any>('.mp-go'),
