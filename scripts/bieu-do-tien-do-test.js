@@ -11,6 +11,7 @@ const CA = {
   'mới học': { D: { baiHoc: { xong: 0, dang: 1, chua: 35 }, phutNgay: ngay([0, 0, 0, 0, 0, 0, 8], 30), diemTuan: tuan([40]), kyNang: kn([null, 50, null, null, 70]) }, pt: [0, 3, 97], core: 0 },
   'học xong': { D: { baiHoc: { xong: 27, dang: 0, chua: 0 }, phutNgay: ngay([240, 180, 300, 95, 120, 415, 60], 90), diemTuan: tuan([100, 100, 100, 100, 100]), kyNang: kn([100, 100, 100, 100, 100]) }, pt: [100, 0, 0], core: 0 },
   'lên xuống mạnh': { D: { baiHoc: { xong: 1, dang: 1, chua: 1 }, phutNgay: ngay([44, 43, 46, 40, 5, 0, 38], 45), diemTuan: tuan([50, 60, 20, 95, 30, 88, 10, 70, 60, 75]), kyNang: kn([10, 100, 0, 95, 50]) }, pt: [34, 33, 33], core: 0 },
+  'giảm dần, không đặt mục tiêu': { D: { baiHoc: { xong: 12, dang: 5, chua: 19 }, phutNgay: ngay([45, 30, 60, 25, 50, 75, 40], 0), diemTuan: tuan([82, 76, 75, 75, 60]), kyNang: kn([82, 75, 68, 60, 70]) }, pt: [33, 14, 53], core: 0 },
   'chỉ VSTEP': { L: ['vstep-b1'], pt: [33, 14, 53], core: 0 },
   'chỉ APTIS': { L: ['aptis-b1'], pt: [33, 14, 53], core: 1 },
 };
@@ -26,6 +27,11 @@ const doc = () => { const R = (e) => e.getBoundingClientRect(), o = [], $ = (q, 
     $('[data-tri]', box).forEach((e) => { const q = R(e), y = e.hasAttribute('data-cot') ? q.top : (q.top + q.bottom) / 2, v = T.cua(y); if (Math.abs(v - +e.dataset.tri) > Math.abs(g) * 1.6) o.push(`${box.dataset.ve}: ${e.dataset.tri} vẽ ở ${v.toFixed(1)}`); });
     N.forEach((n, i) => { if (T.so.some((s) => cham(n, s))) o.push(box.dataset.ve + ': nhãn đè số trục'); N.slice(i + 1).forEach((m) => { if (cham(n, m)) o.push(box.dataset.ve + ': hai nhãn đè nhau'); }); });
     const mt = box.querySelector('[data-muc]'); if (mt) $('[data-nhan]', box).forEach((e) => { const q = R(e), y = R(mt).top; if (!e.closest('[data-tri]') && y > q.top + 2 && y < q.bottom - 2) o.push('nhãn ' + e.textContent + ' đè vạch mục tiêu'); }); });
+  /* màu nói xu hướng (anh 01/01/2027): cột đạt, chưa đạt; đoạn tăng, giảm, đi ngang; có chú thích, mỗi nghĩa một màu */
+  const muc = D.phutNgay.mucTieu, cot = $('[data-cot]').map((e) => e.dataset.mau).join(), cotDung = D.phutNgay.ds.map((d) => (muc ? (d[1] >= muc ? 'dat' : 'chua') : 'khong')).join(); if (cot !== cotDung) o.push('màu cột: ' + cot);
+  const W = D.diemTuan.slice(-8).map((d) => d[1]), huong = $('[data-doan]').map((e) => e.dataset.doan).join(), hDung = W.slice(1).map((v, i) => (Math.abs(v - W[i]) < 2 ? 'ngang' : v > W[i] ? 'len' : 'xuong')).join(); if (huong !== hDung) o.push('màu đoạn: ' + huong);
+  const mau = {}; $('[data-cot]').forEach((e) => { mau[e.dataset.mau] = getComputedStyle(e).backgroundColor; }); $('[data-doan]').forEach((e) => { mau[e.dataset.doan] = getComputedStyle(e).stroke; }); if (mau.dat && mau.dat === mau.chua) o.push('đạt, chưa đạt cùng màu'); const mh = ['len', 'xuong', 'ngang'].map((k) => mau[k]).filter(Boolean); if (new Set(mh).size !== mh.length) o.push('hai hướng cùng màu');
+  if ($('[data-chu-thich]').map((e) => e.children.length).join() !== [3, muc ? 2 : 0, W.length > 1 ? 3 : 0].filter(Boolean).join()) o.push('thiếu chú thích màu');
   const V = $('[data-vong] [data-phan]').map(R); V.forEach((n, i) => V.slice(i + 1).forEach((m) => { if (cham(n, m)) o.push('nhãn vòng tròn đè nhau'); }));
   return { loi: o, pt: document.querySelector('[data-vong]').getAttribute('aria-label').match(/\d+(?=%)/g).map(Number), core: !!$('[data-kn=core]').length, mau: S.every((s) => /Dữ liệu mẫu/.test(s.textContent)) === !!D.mau, ngang: document.documentElement.scrollWidth <= innerWidth, dau: !document.querySelector('#view .hz') && !document.querySelector('#view .mascot') /* anh bỏ thẻ chặng 31/12/2026 */ }; };
 (async () => {

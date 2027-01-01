@@ -96,8 +96,8 @@ Khung app, đăng nhập, Trang chủ, Hồ sơ, Tiến độ, bé, tour, build,
 |---|---|---|
 | `mau` | đúng / sai | Còn là số mẫu |
 | `baiHoc` | `{ xong, dang, chua }` | Số bài đã xong, đang học dở, chưa học; phần trăm màn tự tính |
-| `phutNgay` | `{ mucTieu, ds: [[tên ngày, số phút]] }` | Phút học từng ngày, vạch mục tiêu; `mucTieu` 0 thì không vẽ vạch |
-| `diemTuan` | `[[tên tuần, điểm]]` | Điểm trên 100, tuần cũ trước; màn vẽ 8 tuần gần nhất |
+| `phutNgay` | `{ mucTieu, ds: [[tên ngày, số phút]] }` | Phút học từng ngày, vạch mục tiêu; `mucTieu` 0 thì không vẽ vạch, cột một màu |
+| `diemTuan` | `[[tên tuần, điểm]]` | Điểm trên 100, tuần cũ trước; màn vẽ 8 tuần gần nhất, tự so với tuần trước để tô màu tăng, giảm, đi ngang |
 | `kyNang` | `[[mã, điểm]]` | Mã `core`, `listening`, `reading`, `writing`, `speaking`; điểm trên 100, `null` là chưa có điểm |
 
 Còn chờ chốt: điểm lấy từ bài nào, thang 100 hay thang 10 như các phần dưới của trang.
