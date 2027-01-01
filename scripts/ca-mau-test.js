@@ -9,9 +9,11 @@ const lech = (a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return a.
 const TEN = { mid: 'Bình thường', fast: 'Nhanh', rush: 'Cấp tốc' };
 
 /* Đáp án: chỉ dùng số bài, giờ mỗi bài, số đề */
+/* Số ngày học tới ngày thi, đếm trên lịch thật: nghỉ Chủ nhật, nghỉ thêm hôm sát ngày thi. Nhân 6/7 thì sát ngày thi lệch tùy thứ trong tuần (01/01/2027 ca 7 đỏ vì còn 8 ngày học mà tính 9) */
+const demNgay = (n) => { let k = 0; for (let i = 0; i < n; i++) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() && i < n - 1) k++; } return k; };
 const dapAn = (ca, KH, HOC) => { /* HOC: nhịp đang học dở; bài đã học chỉ tính cho nhịp đó, vì mỗi nhịp là một chương trình riêng */
   const bac = KH.bac, i = (x) => bac.indexOf(String(x)), ch = KH.chang.filter((c) => i(c.dich) > i(ca.now) && i(c.dich) <= i(ca.goal));
-  const ngayHoc = ca.ngay ? Math.floor(ca.ngay * 6 / 7) : 0, nhip = {};
+  const ngayHoc = ca.ngay ? demNgay(ca.ngay) : 0, nhip = {};
   for (const n of ['mid', 'fast', 'rush']) { if (!ch.length || !ch.every((c) => c[n])) continue; let con = 0, ca0 = 0; ch.forEach((c, k) => { const [bai, gio] = c[n], xong = k || n !== HOC ? 0 : ca.daHoc; con += (bai - xong) * gio; ca0 += bai * gio; });
     const con2 = con + Math.max(0, KH.de - ca.deDaLam) * KH.gioDe; nhip[n] = { con: con2, tong: ca0 + KH.de * KH.gioDe, moiNgay: ngayHoc ? con2 / ngayHoc : 0, xong: Math.ceil(con2 / ca.gio / 6 * 7) }; }
   /* Giờ tối thiểu mỗi ngày của Nhanh, Cấp tốc (anh 30/12/2026: "cần học tối thiểu bao nhiêu tiếng mỗi ngày, khác nhau chỗ đó"): học ít giờ hơn mức đó thì nhịp này không hợp; đang học dở thì không chặn */
@@ -77,7 +79,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     /* 1. Nhịp nên học. Chưa có ngày thi thì chưa có luật nào được chốt, để người đọc */
     if (ca.ngay && (r.lop ? !M.thieu : !M.duoc.includes(r.pace))) loi.push(`nhịp: app chọn ${TEN[r.pace]}${N && ca.ngay ? ' (cần ' + hm(N.moiNgay) + ')' : ''}, nên là ${M.duoc.map((x) => TEN[x]).join(' hoặc ')}${ca.ngay ? ' (cần ' + hm(M.nhip[M.duoc[0]].moiNgay) + ')' : ''}`);
     /* 2. Giờ còn phải học, giờ cần mỗi ngày */
-    if (N && !r.lop && r.pace === r.hoc && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, Math.floor(ca.ngay * 6 / 7)); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
+    if (N && !r.lop && r.pace === r.hoc && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, demNgay(ca.ngay)); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
     if (N && !r.lop && Math.abs(r.con - N.con) > Math.max(1, N.con * 0.15)) loi.push(`giờ còn lại: app ${Math.round(r.con * 10) / 10}, tính tay ${N.con}`);
     if (ca.ngay) r.sp.filter((s) => !s.cls && s.needH && M.nhip[s.id]).forEach((s) => { const x = M.nhip[s.id].moiNgay; if (s.needH < x - 0.1 || s.needH > x + 0.5) loi.push(`giờ cần mỗi ngày, nhịp ${TEN[s.id]}: app ${s.needH}, tính tay ${x.toFixed(1)}`); });
     /* 3. Số tháng: ít nhất đủ học xong hoặc tới ngày thi, nhiều nhất phủ tới ngày thi (dời thi thì phủ ngày mới); 5 lên 6 vì 6 tháng rẻ hơn */

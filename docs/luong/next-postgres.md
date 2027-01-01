@@ -378,6 +378,16 @@ Project Vercel của app nối với một repo riêng tư chép từ repo này.
 4. Mở `/api/suc-khoe` thấy `ok`, rồi đi thử tạo tài khoản, đặt đơn, hỏi Mentor, xuất bản **trên bản thử có database riêng** (nhánh Neon, tự chạy `npm run tao-bang` với địa chỉ của nhánh đó; xem lại biến môi trường Preview không trỏ vào database chính). Database chính để trống: lệnh nhập từ Sheet từ chối khi bảng đã có dữ liệu.
 5. Tên miền `app.thetutors.edu.vn`: đã trỏ 28/12/2026, đang chặn Google (docs/04 dòng 8g).
 
+## Máy chủ thử cho bản mittomap.github.io (anh chọn 01/01/2027)
+
+Bản GitHub Pages đội ngũ dùng thôi lưu ở Google Sheet, chuyển sang máy chủ và database **riêng** trên Vercel: project `itts-thu`, nối thẳng repo này (Root Directory `next`), database Neon riêng, `MENTOR_KEY` và `DATA_KEY` riêng. Không chung gì với app.thetutors.edu.vn. Trang vẫn do GitHub Pages phát, chỉ đổi `MENTOR_ROOM.api`.
+
+- Project `itts-thu` tự dựng khi `main` đổi phần máy chủ (`next/lib`, `next/app/api`, `next/bang`, `next/scripts`, `afi-luat.gs`); đổi giao diện thì bỏ qua cho đỡ tốn. Vì vậy trang và bài học xem ở địa chỉ của máy chủ thử có thể cũ; xem trang thì dùng mittomap.github.io.
+- Chép dữ liệu: `scripts/apps-script/chuyen.gs` gửi, `next/app/api/nhap-sheet` nhận rồi gọi `nhap.ts`. Cửa nhận chỉ mở khi có biến `NHAP_SHEET=1` và **mỗi lượt nhận xóa dữ liệu cũ rồi nhập lại**: không đặt biến này ở app.thetutors.edu.vn. Gọi: `POST /api/nhap-sheet` với `viec=goi`, `key=<MENTOR_KEY của máy chủ thử>`, `che=thu` (chép thử, Sheet vẫn chạy) hoặc `che=that` (chép lần cuối, Sheet thôi ghi và chuyển tiếp mọi yêu cầu sang máy chủ thử). Chuyển thật xong thì gỡ `NHAP_SHEET`.
+- Khóa Zoom không nằm trong dữ liệu chép: nhập lại một lần trong admin.
+- Quay về Sheet: xóa thuộc tính `CHUYEN_XONG` ở Apps Script. Dữ liệu ghi ở máy chủ thử sau lúc chuyển không tự về.
+- Kiểm: `npm run kiem` (phần `kiem-nhap.mjs`).
+
 ## Chuyển hẳn (chỉ khi anh chốt ngày)
 
 1. Báo đội ngũ ngưng dùng trong lúc chuyển. Chặn ghi vào Sheet: thêm dòng đầu `doPost` trả `{"ok":false,"error":"busy"}`, rồi Manage deployments › sửa **đúng bản triển khai đang dùng** › New version. Không Archive: giữ địa chỉ để còn đường quay về. Không chặn cả `doPost` thì ít nhất đặt `AFI_DICH` (docs/luong/afi.md, mục Máy chủ) để một mã tài trợ không dùng được ở hai bản.

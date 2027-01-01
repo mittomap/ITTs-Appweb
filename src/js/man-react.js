@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 5c2939e079ff52b7 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu aaf2ff115fcee9e9 */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -896,7 +896,7 @@
       if (!x.nhan) return false;
       return !ds.some((y, j) => {
         if (j === i || !y.nhan || Math.floor(j / W) !== Math.floor(i / W) || (y.uu || 0) <= (x.uu || 0)) return false;
-        return Math.abs(i - j) < (x.uu === 1 || y.uu === 1 ? cach : W < 12 ? 2 : 1);
+        return Math.abs(i - j) < (x.uu === 1 || y.uu === 1 ? cach : 2);
       });
     };
     return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ol", { className: "nd [list-style:none] m-0 p-0", style: kieu2({ "--w": W, "--nd": mau }), "aria-label": ten, children: ds.map((x, i) => {

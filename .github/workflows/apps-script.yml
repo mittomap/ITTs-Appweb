@@ -78,7 +78,7 @@ jobs:
         if: steps.ready.outputs.ok && (steps.sync.outputs.state == 'changed' || github.event_name == 'workflow_dispatch')
         run: |
           # Mã bản triển khai = đoạn giữa /macros/s/ và /exec của link app đang dùng
-          DEP=$(grep -o "script.google.com/macros/s/[A-Za-z0-9_-]*/exec" src/js/data/settings.js | head -1 | sed 's#.*/s/##; s#/exec##')
+          DEP=$(grep -o "script.google.com/macros/s/[A-Za-z0-9_-]*/exec" src/js/data/settings.js next/app/api/nhap-sheet/route.ts -h | head -1 | sed 's#.*/s/##; s#/exec##')
           [ -n "$DEP" ] || DEP="$DEPLOYMENT_ID"
           [ -n "$DEP" ] || { echo "Không tìm thấy link /exec trong settings.js và chưa có DEPLOYMENT_ID"; exit 1; }
           echo "Triển khai lại bản ${DEP:0:12}…"

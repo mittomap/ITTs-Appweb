@@ -48,8 +48,12 @@ if (fs.existsSync(nvNew)) put(files.find((f) => /^nv\.gs$/i.test(f)) || 'nv.gs',
 const thiNew = path.join(path.dirname(mentorNew), 'thi.gs');
 if (fs.existsSync(thiNew)) put(files.find((f) => /^thi\.gs$/i.test(f)) || 'thi.gs', fs.readFileSync(thiNew, 'utf8'));
 
+/* chuyen.gs (chuyển dữ liệu sang máy chủ thử trên Vercel): cùng chỗ */
+const chNew = path.join(path.dirname(mentorNew), 'chuyen.gs');
+if (fs.existsSync(chNew)) put(files.find((f) => /^chuyen\.gs$/i.test(f)) || 'chuyen.gs', fs.readFileSync(chNew, 'utf8'));
+
 /* File nhận form */
-const formFile = files.find((f) => f !== mentorFile && !/^(afi|afi-luat|bai|order|hoi|tk|ma|nv|thi)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
+const formFile = files.find((f) => f !== mentorFile && !/^(afi|afi-luat|bai|order|hoi|tk|ma|nv|thi|chuyen)\.gs$/i.test(f) && /function\s+doPost/.test(read(f)) && /HEADERS/.test(read(f)));
 if (!formFile) { console.error('Không thấy file nhận form trong dự án Apps Script, bỏ qua file này.'); }
 else {
   const cur = read(formFile);

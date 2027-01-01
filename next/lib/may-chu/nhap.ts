@@ -25,11 +25,14 @@ export function doc(f: TepXuat, tab: string): any[] {
 const cap = async (c: Db, tk: string | null, phone: string, g: any) => { if (!tk && g.nhan) khongDuCho(`Lượt cấp ${g.id} ghi đã nhận mà số đó chưa có tài khoản`); if (!(await ghiCap(c, tk, phone, { id: g.id, kt: g.kt || '', thang: so(g.thang), mm: so(g.mm), ngay: so(g.ngay), ly: g.ly || '', by: g.by || '', at: luc(g.at), nhan: luc(g.nhan), ...(g.thu ? { thu: g.thu } : {}) }))) khongDuCho(`Mã lượt cấp ${g.id} bị trùng`); };
 const sach = (o: any) => { const { _r, ...x } = o; return JSON.stringify(x, (_k, v) => (typeof v === 'string' ? v.replace(/\0/g, '') : v)); };
 
-export async function nhap(f: TepXuat): Promise<{ tab: string; sheet: number; pg: number }[]> {
+/* lai: máy chủ thử nhập lại từ đầu (app/api/nhap-sheet). Cùng giao dịch: nhập hỏng thì dữ liệu cũ còn nguyên */
+const XOA = 'truncate accounts, learning_records, profiles, orders, order_items, payments, payment_events, exam_registrations, homework, assistant_misses, content_reports, mentor_sessions, mentor_questions, mentor_issues, sponsor_records, sponsor_codes, sponsor_logs, mentors, mentor_rooms, referral_codes, referral_code_uses, employees, students, sponsor_members, sponsor_groups, policy_requests';
+export async function nhap(f: TepXuat, lai = false): Promise<{ tab: string; sheet: number; pg: number }[]> {
   if (!f?.tab || !f.prop) khongDuCho('File không đúng dạng xuatDuLieu tạo ra');
   /* Một mã chỉ ở một nơi: Sheet phải thôi giữ mã (thuộc tính AFI_DICH) rồi mới xuất, kẻo hai bản cùng cho kích hoạt */
   const giuTaiTro = f.prop.AFI_GIU === 'dich'; if (!giuTaiTro && f.tab['Tai tro ma']?.length) khongDuCho(f.prop.AFI_GIU === 'day' ? 'Sheet vẫn đang giữ mã tài trợ: đặt thuộc tính AFI_DICH, đợi 1 phút rồi xuất lại (docs/luong/afi.md)' : 'Tab tài trợ có dữ liệu mà Sheet không giữ mã: xem docs/luong/afi.md, mục chuyển hẳn');
   return giaoDich('nhap', async (c) => {
+    if (lai) await c.query(XOA);
     for (const b of new Set(Object.values(BANG))) if ((await c.query(`select 1 from ${b} limit 1`)).rows[0]) khongDuCho(`Bảng ${b} đã có dữ liệu. Chỉ nhập vào database mới tạo bảng, chưa ai dùng.`);
     const tk = new Map<string, string>(); /* số đăng nhập → id: Sheet ghi số ở trường acc, database nối bằng id */
     const noi = (o: any) => { const { acc, ...x } = o, id = tk.get(acc); return id ? { ...x, acc: id } : x; };
