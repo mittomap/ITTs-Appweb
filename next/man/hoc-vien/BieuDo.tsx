@@ -8,6 +8,10 @@ import { Icon } from '../nen/chung';
 type Diem = [number, number]; /* x, y theo % của khung, y tính từ trên xuống */
 const VE = 176; /* chiều cao vùng vẽ của biểu đồ cột và đường tuần, px */
 const M_BAI = ['#12A66A', '#F59E0B', '#DADDE3'];
+const M_NGAY = { dat: '#12A66A', chua: '#F59E0B', khong: '#2563EB' }; /* phút học: đạt mục tiêu, chưa đạt, không đặt mục tiêu */
+/* Điểm theo tuần: màu nói tuần đó tăng, giảm hay đi ngang so với tuần trước (docs/10 mục 84). Đủ đậm để chữ trắng đọc rõ */
+type Huong = 'len' | 'xuong' | 'ngang' | 'dau';
+const M_HUONG: Record<Huong, string> = { len: '#0B7A53', xuong: '#D92D20', ngang: '#2563EB', dau: '#475467' };
 const t = (k: string, o?: Record<string, string | number>) => A.uiTx(k, o);
 
 /* Phần trăm làm tròn mà cộng lại vẫn đủ 100 */
@@ -24,8 +28,8 @@ function phanTram(L: number[]) {
     });
   return P;
 }
-/* Đường cong đi qua đúng các điểm, không vọt quá điểm cao nhất, thấp nhất */
-function cong(P: Diem[]) {
+/* Đường cong đi qua đúng các điểm, không vọt quá điểm cao nhất, thấp nhất. Trả từng đoạn nối hai điểm liền nhau, để mỗi đoạn tô được một màu */
+function doan(P: Diem[]) {
   const doc = P.slice(1).map((p, i) => (p[1] - P[i]![1]) / (p[0] - P[i]![0])),
     m = P.map((_, i) => {
       const a = doc[i - 1],
@@ -33,13 +37,14 @@ function cong(P: Diem[]) {
       if (a == null || b == null) return a ?? b ?? 0;
       return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
     });
-  return P.map((p, i) => {
-    if (!i) return `M${p[0]} ${p[1]}`;
-    const q = P[i - 1]!,
+  return P.slice(1).map((p, k) => {
+    const i = k + 1,
+      q = P[k]!,
       h = (p[0] - q[0]) / 3;
     return `C${q[0] + h} ${q[1] + h * m[i - 1]!} ${p[0] - h} ${p[1] - h * m[i]!} ${p[0]} ${p[1]}`;
-  }).join('');
+  });
 }
+const cong = (P: Diem[]) => (P[0] ? `M${P[0][0]} ${P[0][1]}` + doan(P).join('') : '');
 function The({ ten, ben, children, rong }: { ten: string; ben?: ReactNode; children: ReactNode; rong?: boolean }) {
   return (
     <section
@@ -55,6 +60,18 @@ function The({ ten, ben, children, rong }: { ten: string; ben?: ReactNode; child
     </section>
   );
 }
+/* Chú thích màu dưới biểu đồ */
+const ChuThich = ({ ds }: { ds: [string, ReactNode][] }) => (
+  <ul data-chu-thich="" className="list-none m-0 p-0 mt-auto flex flex-wrap justify-center gap-x-4 gap-y-1 text-13 text-ink2">
+    {ds.map(([ten, hinh]) => (
+      <li key={ten} className="flex items-center gap-1.5">
+        {hinh}
+        <span>{ten}</span>
+      </li>
+    ))}
+  </ul>
+);
+const Cham = ({ mau }: { mau: string }) => <i className="w-2.5 h-2.5 rounded-full flex-none" style={{ background: mau }} />;
 /* Vạch ngang và số của trục đứng */
 function Truc({ moc, cao, chu }: { moc: number[]; cao: (v: number) => number; chu: (v: number) => ReactNode }) {
   return (
@@ -133,14 +150,7 @@ function VongBai({ so }: { so: [number, number, number] }) {
           );
         })}
       </div>
-      <ul className="list-none m-0 p-0 mt-auto flex flex-wrap justify-center gap-x-4 gap-y-1 text-13 text-ink2">
-        {ten.map((x, i) => (
-          <li key={i} className="flex items-center gap-1.5">
-            <i className="w-2.5 h-2.5 rounded-full flex-none" style={{ background: M_BAI[i] }} />
-            <span>{`${x} (${t('tdN', { n: so[i]! })})`}</span>
-          </li>
-        ))}
-      </ul>
+      <ChuThich ds={ten.map((x, i) => [`${x} (${t('tdN', { n: so[i]! })})`, <Cham mau={M_BAI[i]!} />])} />
     </The>
   );
 }
@@ -163,7 +173,7 @@ function CotNgay({ ds, muc }: { ds: [string, number][]; muc: number }) {
         ) : null
       }
     >
-      <div className="mt-auto pt-6 pl-7" role="img" aria-label={ds.map((d) => `${d[0]} ${d[1]}`).join(', ')}>
+      <div className="mt-auto pt-6 pl-7" role="img" aria-label={ds.map((d) => `${d[0]} ${d[1]}` + (muc ? ' ' + t(d[1] >= muc ? 'tdDat' : 'tdKhongDat') : '')).join(', ')}>
         <div data-ve="ngay" className="relative" style={{ height: VE }}>
           <Truc moc={moc} cao={cao} chu={(v) => v} />
           <div className="absolute inset-0 flex">
@@ -176,7 +186,7 @@ function CotNgay({ ds, muc }: { ds: [string, number][]; muc: number }) {
               return (
                 <div key={ten + i} className="flex-1 flex flex-col justify-end items-center">
                   {trong ? null : <b data-nhan="" className="text-13 leading-none mb-1 px-0.5 py-0.5 bg-card" style={sat ? { marginBottom: cach + 4 } : undefined}>{v}</b>}
-                  <div data-tri={v} data-cot="" className="flex-none w-[58%] max-w-9 rounded-t-6 bg-[linear-gradient(180deg,#2563EB,#0891B2)] text-center text-white" style={{ height: h }}>
+                  <div data-tri={v} data-cot="" data-mau={muc ? (v >= muc ? 'dat' : 'chua') : 'khong'} className="flex-none w-[58%] max-w-9 rounded-t-6 text-center text-ink" style={{ height: h, background: M_NGAY[muc ? (v >= muc ? 'dat' : 'chua') : 'khong'] }}>
                     {trong ? <b data-nhan="" className="block text-13 leading-none pt-2">{v}</b> : null}
                   </div>
                 </div>
@@ -193,6 +203,7 @@ function CotNgay({ ds, muc }: { ds: [string, number][]; muc: number }) {
           ))}
         </div>
       </div>
+      {muc ? <ChuThich ds={[[t('tdDat'), <Cham mau={M_NGAY.dat} />], [t('tdKhongDat'), <Cham mau={M_NGAY.chua} />]]} /> : null}
     </The>
   );
 }
@@ -252,28 +263,37 @@ function DiemTuan({ ds }: { ds: [string, number][] }) {
     cao = (v: number) => 100 - ((v - day) / (dinh - day)) * 100,
     P = ds.map(([, v], i): Diem => [((i + 0.5) / ds.length) * 100, cao(v)]),
     gon = ds.length > 5 || Math.max(...V) >= 100 /* nhãn dài thì chỉ ghi số cho khỏi đè nhau */,
-    mau = '#7C3AED',
-    duong = cong(P),
+    lech = Math.max(1, +(A.rule('bdNgang') || 2)) /* đổi ít hơn chừng này điểm thì coi là đi ngang */,
+    huong = V.map((v, i): Huong => (!i ? 'dau' : Math.abs(v - V[i - 1]!) < lech ? 'ngang' : v > V[i - 1]! ? 'len' : 'xuong')),
+    TEN: Record<Huong, string> = { len: t('tdTang'), xuong: t('tdGiam'), ngang: t('tdNgang'), dau: '' },
+    D = doan(P),
     khung = useGon();
   return (
     <The ten={t('tdTuan')} rong>
-      <div className="mt-auto pt-8 pl-7" role="img" aria-label={ds.map((d) => `${d[0]} ${t('tdDiem', { n: d[1] })}`).join(', ')}>
+      <div className="mt-auto pt-8 pl-7" role="img" aria-label={ds.map((d, i) => `${d[0]} ${t('tdDiem', { n: d[1] })} ${TEN[huong[i]!]}`.trim()).join(', ')}>
         <div ref={khung} data-ve="tuan" className="group relative" style={{ height: VE }}>
           <Truc moc={moc} cao={cao} chu={(v) => v} />
           <svg className="absolute inset-0 w-full h-full overflow-visible" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <linearGradient id="td-tuan" x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0" stopColor={mau} stopOpacity=".32" />
-              <stop offset="1" stopColor={mau} stopOpacity=".02" />
-            </linearGradient>
-            {P.length > 1 ? (
-              <>
-                <path d={`${duong}L${P[P.length - 1]![0]} 100L${P[0]![0]} 100Z`} fill="url(#td-tuan)" />
-                <path d={duong} fill="none" stroke={mau} strokeWidth="2.5" vectorEffect="non-scaling-stroke" />
-              </>
-            ) : null}
+            {(['len', 'xuong', 'ngang'] as const).map((h) => (
+              <linearGradient key={h} id={'td-' + h} x1="0" y1="0" x2="0" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stopColor={M_HUONG[h]} stopOpacity=".32" />
+                <stop offset="1" stopColor={M_HUONG[h]} stopOpacity=".04" />
+              </linearGradient>
+            ))}
+            {D.map((d, i) => {
+              const q = P[i]!,
+                h = huong[i + 1]!,
+                dau = `M${q[0]} ${q[1]}${d}`;
+              return (
+                <g key={i}>
+                  <path d={`${dau}L${P[i + 1]![0]} 100L${q[0]} 100Z`} fill={`url(#td-${h})`} />
+                  <path data-doan={h} d={dau} fill="none" stroke={M_HUONG[h]} strokeWidth="3" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                </g>
+              );
+            })}
           </svg>
           {ds.map(([ten, v], i) => (
-            <Nhan key={ten + i} tri={v} duoi={oDay(P, i)} x={P[i]![0]} y={P[i]![1]} mau={mau}>
+            <Nhan key={ten + i} tri={v} duoi={oDay(P, i)} x={P[i]![0]} y={P[i]![1]} mau={M_HUONG[huong[i]!]}>
               {gon ? v : <span className="group-data-gon:hidden">{t('tdDiem', { n: v })}</span>}
               {gon ? null : <span className="hidden group-data-gon:inline">{v}</span>}
             </Nhan>
@@ -288,6 +308,22 @@ function DiemTuan({ ds }: { ds: [string, number][] }) {
           ))}
         </div>
       </div>
+      {D.length ? (
+        <ChuThich
+          ds={(
+            [
+              ['len', 'M2 10 14 2'],
+              ['xuong', 'M2 2 14 10'],
+              ['ngang', 'M2 6H14'],
+            ] as const
+          ).map(([h, d]) => [
+            TEN[h],
+            <svg className="flex-none" width="16" height="12" viewBox="0 0 16 12" aria-hidden="true">
+              <path d={d} fill="none" stroke={M_HUONG[h]} strokeWidth="3" strokeLinecap="round" />
+            </svg>,
+          ])}
+        />
+      ) : null}
     </The>
   );
 }
