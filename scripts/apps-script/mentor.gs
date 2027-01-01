@@ -57,6 +57,8 @@ var MQ_ADM_ACT = /^mentor_(admin|cfg|pause|next|callto|remove|finish|answer|cred
 /* Nhân viên gọi (khóa phiên nv1....): nv.gs xét vai trò trước, sửa câu trả lời lúc ra */
 function mentorRoute(e) {
   var p = (e && e.parameter) || {}, cua;
+  /* Chuyển sang máy chủ thử (chuyen.gs); đã chuyển thì mọi yêu cầu sang bên đó */
+  if (typeof chuyenTiep === 'function') { try { var ch = p.action === 'mentor_chuyen' ? chuyenRoute(p) : chuyenTiep(p); if (ch) return mqOut(ch); } catch (err) { return mqOut({ ok: false, error: 'net' }); } }
   try { cua = typeof nvCua === 'function' ? nvCua(p) : null; } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); }
   if (!cua) return mentorRe(p); MQ_RA = cua; try { return mentorRe(p); } finally { MQ_RA = null; }
 }
