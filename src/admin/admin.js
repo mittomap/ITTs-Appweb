@@ -1056,7 +1056,7 @@
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; A.loc.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     /* Cổng Mentor */
     if (a === 'admmocua') { A.cuaQt.moCua(); A.cuaVe(); scrollTo(0, 0); return; }
-    if (a === 'admdau') { A.cuaQt.X.dau = !A.cuaQt.X.dau; A.cuaVe(); const f = root.querySelector(A.cuaQt.X.dau ? '#adm-t' : '#adm-u'); if (f) f.focus(); return; }
+    if (a === 'admdau') { A.cuaQt.X.dau = !A.cuaQt.X.dau; A.cuaVe(); ['adm-u', 'adm-p'].forEach((i) => { const x = root.querySelector('#' + i); if (x) x.value = ''; }); const f = root.querySelector(A.cuaQt.X.dau ? '#adm-t' : '#adm-u'); if (f) f.focus(); return; }
     if (a === 'admsoan') { veSoan(); A.cuaVe(); return; }
     if (a === 'admlogout') { if (!dirtyKeys().length) { dangXuat(); return; }
       A.dialog({ title: 'Đăng xuất?', html: '<p class="muted">Còn thay đổi chưa lưu. Đăng xuất là mất các thay đổi này.</p>', ok: 'Vẫn đăng xuất', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { thoat = true; dangXuat(); } }); return; }
