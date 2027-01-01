@@ -368,6 +368,7 @@ Anh chốt: coi như app đã ra mắt; vào app mà chưa đăng nhập là **k
 - **File chính:** `src/js/report.js`, `scripts/apps-script/hoi.gs` (`mentor_hoi_rpadd` học viên gửi, `rplist`, `rpset`, `rpdel` quản trị; tab Sheet "Phan anh", giữ 500 dòng mới nhất), `src/admin/admin.js` (`rpAll`, `rpLoad`, `rpSet`, `rpPin`).
 - **Dữ liệu:** máy chủ là nguồn chung mọi máy, kèm tên và số điện thoại tài khoản. Máy học viên giữ một bản ở `localStorage['itts-reports']` (`srv` = đã gửi), nháp `itts-report-draft`.
 - **Chưa gửi được lên máy chủ** (mất mạng, máy chủ bản cũ, tài khoản mẫu): mở Zalo như trước.
+- **Sửa câu không làm hỏng đáp án (01/01/2027):** câu chọn nhiều đáp án, xóa hay kéo phương án thì đáp án đúng đi theo (trước đây giữ số cũ nên trỏ sang câu khác); xóa đúng phương án là đáp án thì để trống cho người soạn chọn lại. Đổi dạng câu, thêm câu con thì khung xem trước làm lại từ đầu, không còn trắng màn. Kiểm: `scripts/qt-them-test.js`.
 - **Sửa câu này:** lời phản ánh ghim ở đầu trình soạn kèm nút Đã sửa.
 
 ### 18. Lưu nháp

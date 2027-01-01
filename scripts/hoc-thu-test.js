@@ -81,6 +81,12 @@ const CO = { mt: [1366, 768], dt: [390, 844] }, MAN = ['', 'khoa-hoc', 'lo-trinh
     check(await p.$('.tour [data-tour="tk"]') && await p.$('.tour [data-tour="tv"]'), T + 'bước cuối thiếu lối đi tiếp');
     await Promise.all([p.waitForNavigation(), p.click('.tour [data-tour="tv"]')]); await p.waitForFunction(() => window.App && App.auth && App.auth.guest); check(await p.evaluate(() => /tu-van/.test(App.loc.hash)), T + 'Tư vấn lộ trình không tới màn tư vấn'); await p.context().close(); }));
 
+  /* Bấm Tiếp đúng lúc thẻ vừa hiện, màn còn đang cuộn tới chỗ chỉ (máy GitHub chậm 01/01/2027: bấm bị bỏ, tour đứng lại một bước) */
+  L.push(async () => { const p = await mo('dt'), T = 'tour bấm sớm: '; await vao(p, 'aptis');
+    await p.evaluate(() => { const o = new MutationObserver(() => { const b = document.querySelector('.tour [data-tour="next"]'); if (b) { o.disconnect(); window.__som = document.querySelector('.tour-card small').textContent; b.click(); b.click(); } }); o.observe(document.body, { childList: true, subtree: true }); });
+    await p.click('[data-thutour]'); await p.waitForTimeout(4000); const r = await p.evaluate(() => [window.__som, (document.querySelector('.tour-card small') || {}).textContent].map((x) => String(x).replace(/\u00a0/g, ' ')));
+    check(/Bước 1\//.test(r[0]) && /Bước 2\//.test(r[1]), T + 'phải sang đúng bước 2', r.join(' | ')); await p.context().close(); });
+
   /* 4. An toàn */
   L.push(async () => { const p = await mo('mt'); await raKhach(p); check(await p.evaluate(() => App.loc.hash === '#/'), 'Thoát không về trang chủ khách'); await p.evaluate(() => App.loginDlg('')); await p.waitForSelector('#lg-u'); await p.fill('#lg-u', 'demo'); await p.fill('#lg-p', '12345'); await p.press('#lg-p', 'Enter');
     await p.waitForSelector('[data-lg="demo"]', { timeout: 8000 }).catch(() => {}); check(await p.$('[data-lg="demo"]') && await p.evaluate(() => App.auth.guest), 'hộp đăng nhập chưa từ chối demo'); if (ANH) await p.screenshot({ path: `${ANH}/dang-nhap-mt.png` });

@@ -287,6 +287,15 @@
 
   /* ---------- Chấm điểm ---------- */
   const fresh = (q) => (q && q.kind === 'tvideo' ? TV().fresh() : q && q.kind === 'passage' ? { sub: (q.qs || []).map(fresh) } : { pick: null, picks: [], vals: [], at: 0, text: '', sel: [], place: {}, cur: null, said: null, score: null, rec: false, err: '', ck: {} });
+  /* Bài làm đang giữ có đúng khuôn của câu không. Câu vừa đổi dạng hay thêm câu con (người soạn sửa, xuất bản giữa lúc học viên làm dở) thì bài làm cũ lệch khuôn, đọc vào là trắng màn (01/01/2027) */
+  const loai = (s) => (Array.isArray(s.sub) ? 'passage' : s.qs && !s.vals ? 'tvideo' : 'cau'), loaiQ = (q) => (q.kind === 'passage' || q.kind === 'tvideo' ? q.kind : 'cau');
+  const khop = (q, s) => !!q && !!s && loai(s) === loaiQ(q) && (q.kind === 'tvideo' ? !!(s.ans && s.qs && s.order) : q.kind === 'passage' ? s.sub.length === (q.qs || []).length && q.qs.every((c, i) => khop(c, s.sub[i])) : !!(s.vals && s.picks && s.sel && s.place));
+  /* Lệch khuôn thì sửa ngay trên bài làm đó: cùng loại mà thiếu trường thì chỉ bù trường thiếu; khác loại, hay nhóm đổi số câu con (không biết câu nào là câu nào) thì làm mới */
+  const vua = (q, s) => { if (!q || !s || khop(q, s)) return s; const g = fresh(q);
+    if (loai(s) !== loaiQ(q)) { Object.keys(s).forEach((k) => delete s[k]); return Object.assign(s, g); }
+    if (q.kind === 'passage') { if (s.sub.length !== g.sub.length) s.sub = g.sub; else s.sub = s.sub.map((x, i) => (x ? vua(q.qs[i], x) : g.sub[i])); return s; }
+    Object.keys(g).forEach((k) => { if (s[k] == null) s[k] = g[k]; }); return s; };
+  const giuKhuon = (f) => (q, s, ...r) => f(q, vua(q, s), ...r);
   /* viết tắt hay viết đầy đủ (didn't / did not, it's / it is, let's / let us) đều được */
   const full = (x) => norm(x).replace(/\bcan't\b|\bcannot\b/g, 'can not').replace(/\bwon't\b/g, 'will not').replace(/n't\b/g, ' not').replace(/'re\b/g, ' are').replace(/'m\b/g, ' am').replace(/'ll\b/g, ' will').replace(/'ve\b/g, ' have').replace(/\b(it|he|she|that|there|what|where|who|here)'s\b/g, '$1 is').replace(/\blet's\b/g, 'let us'); /* 'd: có thể là would hoặc had */
   const fulls = (x) => { const t = full(x); return /\b(i|you|he|she|it|we|they|there|who)'d\b/.test(t) ? [t.replace(/'d\b/g, ' would'), t.replace(/'d\b/g, ' had')] : [t]; };
@@ -687,7 +696,7 @@
     /* Câu cho sẵn (s) đã nằm trong phần làm bài, không in thêm ở đầu thẻ */
     ownsS: (k) => k === 'rd' || ['fill', 'dd', 'hot', 'ar'].includes(k),
     migrate, migrateAll, migrateSessions, fromSpec, fromSpecList, toSpec, toSpecList,
-    noText, exText, exCau, boHinh, boHinhT, laDe, khoaBtn, refocus, err, fresh, done, grade, partial, raw, points, partOn, filled, gapW, mockKinds, soft, ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText, est, body, click, input, stop,
+    noText, exText, exCau, boHinh, boHinhT, laDe, khoaBtn, refocus, err, fresh, khop, done: giuKhuon(done), grade: giuKhuon(grade), partial: giuKhuon(partial), raw: giuKhuon(raw), points: giuKhuon(points), partOn, filled: giuKhuon(filled), gapW, mockKinds, soft: giuKhuon(soft), ngan, haiThe, tenGiang, isUrl, scriptOf, answerText, userText: giuKhuon(userText), est, body: giuKhuon(body), click: giuKhuon(click), input: giuKhuon(input), stop,
     tokens, gapCount, ddOpts, fillChips, catItems, orderItems, sayScore, mix, norm
   };
   if (typeof module !== 'undefined' && module.exports) { module.exports = qt; require('./qt-them.js')(qt); }

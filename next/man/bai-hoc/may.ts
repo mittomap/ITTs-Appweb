@@ -373,7 +373,7 @@ export class MayBaiHoc extends May {
           cu = D[k],
           sub = ((cu || {}).x || {}).sub;
         if (!q || !A.nhieuCau(q)) return;
-        if (sub && sub.length === q.qs!.length && (ten === 'dr' || cu.n === maCau(q)))
+        if (sub && sub.length === q.qs!.length && (ten === 'dr' ? A.qt.khop(q, cu.x!) : cu.n === maCau(q)))
           sub.forEach((x, i) => {
             const v = this.motCua(P!, q, i),
               y = v.qs![0];
@@ -440,8 +440,8 @@ export class MayBaiHoc extends May {
     if (!d) return this.napKetQua(g, q);
     try {
       const c = chep(d);
-      if (c.x && c.x.sub && c.x.sub.length !== (q!.qs || []).length) {
-        xoa(this.L.dr, this.khoaCau()); /* nội dung câu đã sửa trong admin (đổi số câu con): bỏ phần dở cũ */
+      if (c.x && (!A.qt.khop(q!, c.x) || (c.x.sub && c.x.sub.length !== (q!.qs || []).length))) {
+        xoa(this.L.dr, this.khoaCau()); /* nội dung câu đã sửa trong admin (đổi số câu con, đổi giữa bài đọc, video, câu lẻ): bỏ phần dở cũ */
         return this.napKetQua(g, q);
       }
       return Object.assign(g, c);
@@ -459,7 +459,7 @@ export class MayBaiHoc extends May {
       D = this.dsCau(gi),
       d = (L.dr || {})[this.khoaCau()];
     const lamLai = !!L.redoN || !!(ps.redo && ps.redo.includes(gi)),
-      nhap = () => (d && d.x && d.x.sub && d.x.sub.length === q.qs!.length ? Object.assign(g, chep(d)) : null);
+      nhap = () => (d && d.x && d.x.sub && d.x.sub.length === q.qs!.length && A.qt.khop(q, d.x) ? Object.assign(g, chep(d)) : null);
     if (lamLai || (d && d.lai)) return nhap() || g;
     const x = A.qt.fresh(q) as LamXem,
       tt = D.map((i) => this.ttCau(L.part, gi, i));

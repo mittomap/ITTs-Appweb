@@ -104,3 +104,23 @@ test('mọi câu thật: đổi cấu trúc cũ sang mới (migrate) chạy lầ
 test('mọi câu thật: không câu nào bị trình soạn báo thiếu', () => {
   const sai = CAU.map(({ q, noi }) => [noi, q.kind, [].concat(Q.err(q) || []).join('; ')]).filter((x) => x[2]).map((x) => x.join(' · ')); assert.deepEqual(sai.slice(0, 20), []);
 });
+
+/* 01/01/2027: câu đổi dạng, thêm câu con lúc bài làm còn đang mở (khung xem trước của trình soạn, học viên làm dở rồi trung tâm xuất bản) từng làm trắng màn */
+test('bài làm lệch khuôn: câu đổi sang dạng nào thì vẫn vẽ, chấm được', () => {
+  const MAU = {}; CAU.forEach(({ q }) => { if (!MAU[q.kind]) MAU[q.kind] = q; }); const D = Object.values(MAU); let dem = 0; assert.ok(D.length >= 10);
+  for (const cu of D) for (const q of D) for (const daLam of [0, 1]) {
+    const s = (daLam && dung(cu)) || Q.fresh(cu); assert.ok(Q.khop(cu, s), cu.kind);
+    if (Q.owns(q.kind) && q.kind !== 'tvideo') for (const checked of [false, true]) assert.equal(typeof Q.body(q, s, { checked, qi: '' }), 'string', cu.kind + ' sang ' + q.kind);
+    Q.done(q, s); Q.grade(q, s); Q.raw(q, s); Q.filled(q, s); assert.ok(Q.khop(q, s), cu.kind + ' sang ' + q.kind); dem++;
+  }
+  assert.ok(dem >= 100);
+});
+test('bài làm lệch khuôn: nhóm đổi số câu con thì làm mới, không để đáp án dính sang câu khác', () => {
+  const c = (a) => ({ kind: 'mc', p: 'x', opts: ['a', 'b'], a }), q = { kind: 'passage', qs: [c(0), c(1)] }, s = Q.fresh(q); s.sub[0].pick = 0; s.sub[1].pick = 1;
+  assert.deepEqual(thuong(Q.raw(q, s)), { r: 2, n: 2 }); q.qs.unshift(c(1)); assert.ok(!Q.khop(q, s));
+  assert.equal(Q.filled(q, s), 0); assert.equal(s.sub.length, 3); assert.ok(s.sub.every((x) => x.pick === null));
+});
+test('bài làm lưu kiểu cũ thiếu trường: chỉ bù trường thiếu, câu trả lời còn nguyên', () => {
+  const q = { kind: 'mc', p: 'x', opts: ['a', 'b'], a: 1 }, s = Q.fresh(q); s.pick = 1; delete s.place; assert.ok(Q.grade(q, s)); assert.equal(s.pick, 1); assert.ok(s.place);
+  const v = { kind: 'tvideo', segs: [] }, t = Q.fresh(v); t.seg = 2; delete t.order; Q.filled(v, t); assert.equal(t.seg, 2);
+});

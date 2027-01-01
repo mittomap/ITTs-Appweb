@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu aaf2ff115fcee9e9 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 088acd6e162aea6b */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -12209,7 +12209,7 @@
         Object.keys(D).forEach((k) => {
           const m = /^(\d+):(\d+)$/.exec(k), P = m && this.S.parts[+m[1]], q = P && P.pages[+m[2]], cu = D[k], sub = ((cu || {}).x || {}).sub;
           if (!q || !import_app55.A.nhieuCau(q)) return;
-          if (sub && sub.length === q.qs.length && (ten === "dr" || cu.n === maCau(q)))
+          if (sub && sub.length === q.qs.length && (ten === "dr" ? import_app55.A.qt.khop(q, cu.x) : cu.n === maCau(q)))
             sub.forEach((x, i) => {
               const v = this.motCua(P, q, i), y2 = v.qs[0];
               if (!import_app55.A.qt.done(y2, x) && !(import_app55.A.qt.filled(y2, x) > 0)) return;
@@ -12268,7 +12268,7 @@
       if (!d) return this.napKetQua(g, q);
       try {
         const c = chep(d);
-        if (c.x && c.x.sub && c.x.sub.length !== (q.qs || []).length) {
+        if (c.x && (!import_app55.A.qt.khop(q, c.x) || c.x.sub && c.x.sub.length !== (q.qs || []).length)) {
           xoa(this.L.dr, this.khoaCau());
           return this.napKetQua(g, q);
         }
@@ -12280,7 +12280,7 @@
     /* Nhóm câu nghe chung: đã chấm đủ thì mở lại bài đã chấm; mới có vài câu (học dở theo cách một câu một màn trước 29/12/2026) thì điền sẵn các câu đó, làm nốt rồi chấm cả nhóm */
     napNhom(g, q) {
       const { L } = this, ps = this.PS(), gi = ps.qi, goc = L.part + ":" + gi, F2 = this.hd(), D = this.dsCau(gi), d = (L.dr || {})[this.khoaCau()];
-      const lamLai = !!L.redoN || !!(ps.redo && ps.redo.includes(gi)), nhap = () => d && d.x && d.x.sub && d.x.sub.length === q.qs.length ? Object.assign(g, chep(d)) : null;
+      const lamLai = !!L.redoN || !!(ps.redo && ps.redo.includes(gi)), nhap = () => d && d.x && d.x.sub && d.x.sub.length === q.qs.length && import_app55.A.qt.khop(q, d.x) ? Object.assign(g, chep(d)) : null;
       if (lamLai || d && d.lai) return nhap() || g;
       const x = import_app55.A.qt.fresh(q), tt = D.map((i) => this.ttCau(L.part, gi, i));
       let du2 = true, co = false;

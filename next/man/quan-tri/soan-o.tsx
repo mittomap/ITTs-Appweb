@@ -265,14 +265,14 @@ export function choice(op?: any, ap?: any, label: any = 'Phương án') {
 
 export function choiceMulti(op?: any, ap?: any) {
   const opts = St.gv(op) || [],
-    a = St.gv(ap) || [];
+    a = [St.gv(ap) ?? []].flat();
   return (
     <div className="st-f wide">
       <label>
         {'Phương án '}
         <small>· tích mọi đáp án đúng (ít nhất 2)</small>
       </label>
-      <div className="flex flex-col gap-1.5" data-dnd={PA(op)}>
+      <div className="flex flex-col gap-1.5" data-dnd={PA(op)} data-sans={PA(ap)}>
         {opts.map((o: any, i: any) => (
           <div key={i} className={chuoi`st-opt flex items-center gap-1.5 p-0.5 rounded-10${a.includes(i) ? ' ok' : ''}`} data-di={i}>
             <span className="st-grip" draggable="true" title="Kéo để đổi thứ tự">

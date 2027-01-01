@@ -22,8 +22,8 @@ const khung = (n: number, o: NgayHoc, nay: boolean) =>
 /* uu: nhãn nào nhường nhãn nào khi đứng gần (3 ngày thi, 2 hôm nay, 1 cờ chặng, 0 ngày tháng) */
 type Nut = { o: ReactNode; nhan?: string | null; uu?: number; to?: boolean; cls?: string };
 /* Các nút nối nhau, W nút một hàng; hàng chẵn đi ngược lại, hai đầu nối bằng khúc cong nên đường luôn liền */
-function Duong({ ds, W, mau, ten }: { ds: Nut[]; W: number; mau: string; ten: string }) {
-  const cach = W < 12 ? 4 : 3, /* nhãn cờ chặng dài khoảng ba ô */
+function Duong({ ds, W, rong, mau, ten }: { ds: Nut[]; W: number; rong: number; mau: string; ten: string }) {
+  const cach = rong / W < 44 ? 4 : 3, /* nhãn cờ chặng dài khoảng ba ô, ô hẹp thì bốn */
     hien = (i: number) => {
       const x = ds[i];
       if (!x.nhan) return false;
@@ -129,6 +129,7 @@ export function DuongNgay({ q }: { q: TongQuanLoTrinh }) {
             </h3>
             <Duong
               W={W}
+              rong={rong}
               mau="var(--grn)"
               ten={t('ndQua')}
               ds={cu.map((d, i) => {
@@ -202,7 +203,7 @@ export function DuongNgay({ q }: { q: TongQuanLoTrinh }) {
                       <small>{phu}</small>
                     </h3>
                   )}
-                  {hien ? <Duong ds={ds} W={W} mau={mau} ten={ten} /> : null}
+                  {hien ? <Duong ds={ds} W={W} rong={rong} mau={mau} ten={ten} /> : null}
                   {cuoi && !hien ? (
                     <p className="nd-cuoi flex items-center gap-2 mt-4 mb-0 text-15 font-bold">
                       <LogoDich s={24} />
