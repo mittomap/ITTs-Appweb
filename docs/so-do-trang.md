@@ -89,7 +89,7 @@ Trang khóa đang có: `vstep`, `aptis`, `vstep-a2`, `vstep-a2ft`, `vstep-b1`, `
 | Hôm nay | Tổng quan `/admin/dash/`<br>Sẵn sàng mở bán `/admin/moban/` |
 | Học viên | Học viên `/admin/hocvien/` |
 | Nhân sự | Nhân viên (Cây nhân sự, Quyền từng chức danh, Sửa mô tả) `/admin/nhanvien/`<br>Chờ duyệt `/admin/choduyet/` |
-| Việc cần xử lý | Đơn chuyển khoản `/admin/orders/`<br>Yêu cầu tư vấn `/admin/consults/`<br>Bài học viên nộp (Bài nộp, Chữ & thang điểm) `/admin/baitap/`<br>Phản ánh của học viên `/admin/reports/`<br>Đăng ký thi `/admin/examregs/`<br>Sự cố Mentor báo `/admin/mtiss/`<br>Câu học viên hay vấp `/admin/pace/` |
+| Việc cần xử lý | Đơn chuyển khoản `/admin/orders/`<br>Yêu cầu tư vấn `/admin/consults/`<br>Bài học viên nộp (Bài nộp, Chữ & thang điểm) `/admin/baitap/`<br>Học viên phản ánh `/admin/reports/`<br>Đăng ký thi `/admin/examregs/`<br>Sự cố Mentor báo `/admin/mtiss/`<br>Câu học viên hay vấp `/admin/pace/` |
 | Nội dung học | Khóa học `/admin/courses/`<br>Luyện tập `/admin/soan/luyen-tap/`<br>Thi thử `/admin/soan/thi-thu/`<br>Kho bài tập `/admin/kho/`<br>Module `/admin/modhub/`<br>Dạng câu hỏi `/admin/QTYPES/` |
 | Kỳ thi | Thông tin kỳ thi `/admin/examinfo/`<br>Đơn đăng ký thi `/admin/EXAM_REG/`<br>Đơn vị tổ chức thi `/admin/EXAM_CENTERS/` |
 | Bán hàng | Bảng giá (Gói khóa học, Mentor, Mentor 1-1, Giáo viên 1-1, Module) `/admin/APP_PLANS/`<br>Chiến dịch ưu đãi `/admin/CAMPS/`<br>Early bird `/admin/EARLY/`<br>Mã giới thiệu `/admin/PROMOS/`<br>Trang chọn lộ trình `/admin/GOAL/`<br>Hỏi tư vấn trước `/admin/CONSULT/`<br>Thanh toán `/admin/PAYMENT/` |
