@@ -19,6 +19,9 @@ export const mau = (ic: string) => {
   const m = A.mauMucQt(ic);
   return m ? ({ '--mi': m } as CSSProperties) : undefined;
 };
+/* Mục con: màu theo thứ tự trong nhóm (con1, con2...), khác nhau và khác màu mọi nhóm */
+const SO_MAU_CON = 10;
+const mauCon = (g: any, s: any) => mau('con' + ((g.items.filter((x: any) => x && !x.hidden).indexOf(s) % SO_MAU_CON) + 1));
 /* Khung trang quản trị (menu, thanh trên, thanh Lưu), màn đăng nhập */
 export function nav() {
   const dk = Qt.dirtyKeys(),
@@ -59,7 +62,7 @@ export function nav() {
         chSum += ch;
         return (
           <Fragment key={iK}>
-            <a href={Qt.secHref(s.id === 'mentorq' && A.cuaQt.an(s.id) ? 'MENTOR_ROOM' : s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={mau(doc ? s.ic || g.ic : g.ic)} aria-current={on ? 'page' : undefined}>
+            <a href={Qt.secHref(s.id === 'mentorq' && A.cuaQt.an(s.id) ? 'MENTOR_ROOM' : s.id)} data-tour-at={chuoi`m-${s.id}`} className={chuoi`qtr-ni${on ? ' on' : ''}`} style={doc ? mau(s.ic || g.ic) : mauCon(g, s)} aria-current={on ? 'page' : undefined}>
               <Html h={Qt.IC[s.ic || g.ic]} />
               <span>{s.menu || s.name}</span>
               {ch ? <i className="qtr-dot" title="Có thay đổi chưa xuất bản" /> : null}

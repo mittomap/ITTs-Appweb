@@ -222,7 +222,7 @@
     G('Bán hàng', 'Cài tài khoản nhận tiền', 'Trước khi mở bán thật.', [
       'Mở Bán hàng › Thanh toán. Bật Cho học viên tự mua trên app nếu đang tắt.', 'Điền ngân hàng, số tài khoản, tên chủ tài khoản: app tự tạo mã VietQR có sẵn số tiền và nội dung.', 'Đặt tiền tố nội dung chuyển khoản và số phút giữ đơn.', 'MoMo, ZaloPay, VNPay đang tắt sẵn, chỉ bật khi đã nối cổng thật.', 'Khi học viên chuyển khoản xong, đơn hiện ở Việc cần xử lý › Đơn chuyển khoản. Bạn đối chiếu sao kê rồi bấm Xác nhận đã nhận tiền, tài khoản của học viên sẽ tự kích hoạt.', 'Lưu, xuất bản, rồi thử một đơn trên app.'], '#/thanh-toan', 'payment'),
     G('Học viên & kỳ thi', 'Xử lý phản ánh của học viên', 'Mỗi ngày, khi menu Phản ánh có số đỏ.', [
-      'Mở Phản ánh của học viên (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ tải file xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
+      'Mở Học viên phản ánh (mặc định lọc Mới).', 'Đọc vị trí và mô tả, bấm Sửa câu này để mở đúng câu.', 'Lời phản ánh ghim ở đầu trình soạn. Sửa xong bấm Đã sửa ở đó; phản ánh không đúng thì về danh sách chọn Bỏ qua.', 'Nhớ tải file xuất bản để học viên thấy bản đã sửa.'], '#/phan-anh', 'reports'),
     G('Bán hàng', 'Gọi lại học viên cần tư vấn', 'Mỗi ngày, khi menu Yêu cầu tư vấn có số đỏ.', [
       'Mở Yêu cầu tư vấn (mặc định lọc Mới).', 'Dòng ghi Qua Zalo: học viên được mở sang Zalo trung tâm, bạn trả lời trong Zalo. Dòng có số điện thoại thì gọi hoặc nhắn theo số đó. Cột Đang xem và Muốn hỏi cho biết học viên quan tâm gói nào.', 'Đổi trạng thái thành Đã liên hệ; học viên mua thì Đã mua, không mua thì Chưa mua.', 'Muốn đổi chữ hoặc tạm ẩn lựa chọn này trong app, bạn vào Bán hàng › Hỏi tư vấn trước.'], '#/yeu-cau-tu-van', 'consults'),
     G('Học viên & kỳ thi', 'Theo dõi Mentor đang trực', 'Trong giờ trực Mentor, khi cần xem các phòng.', [
@@ -272,7 +272,7 @@
     'mod-list': { name: 'Module: danh sách module' },
     'm-soan-lt': { name: 'Menu: Luyện tập', side: 'right' },
     'm-soan-tt': { name: 'Menu: Thi thử', side: 'right' },
-    'm-reports': { name: 'Menu: Phản ánh của học viên', side: 'right' },
+    'm-reports': { name: 'Menu: Học viên phản ánh', side: 'right' },
     'm-hocvien': { name: 'Menu: Học viên', side: 'right' },
     'm-examregs': { name: 'Menu: Đăng ký thi', side: 'right' },
     'nv-them': { name: 'Nhân viên: Nút Thêm nhân viên', srv: 1 },
@@ -367,7 +367,7 @@
     modhub: { name: 'Module (danh sách module)', re: R('module'), go: () => '#/module' },
     mtiss: { name: 'Sự cố Mentor báo', re: R('su-co-mentor'), go: () => '#/su-co-mentor' },
     tourcfg: { name: 'Sửa tour, mẹo, hướng dẫn', re: /^#\/(tour-huong-dan|meo-lan-dau|huong-dan-quan-tri|so-tay-cong-viec)$/, go: () => '#/huong-dan-quan-tri' },
-    reports: { name: 'Phản ánh của học viên', re: R('phan-anh'), go: () => '#/phan-anh' },
+    reports: { name: 'Học viên phản ánh', re: R('phan-anh'), go: () => '#/phan-anh' },
     baitap: { name: 'Bài học viên nộp', re: R('bai-nop'), go: () => '#/bai-nop' },
     consults: { name: 'Yêu cầu tư vấn', re: R('yeu-cau-tu-van'), go: () => '#/yeu-cau-tu-van' },
     mentorq: { name: 'Mentor › Đang trực', re: R('(hang-cho-mentor|dieu-hanh-mentor)'), go: () => '#/hang-cho-mentor' },

@@ -1,5 +1,5 @@
 /* Nút "Phản ánh": học viên báo lỗi gắn với đúng bài, câu hoặc hoạt động.
-   Gửi lên máy chủ (hoi.gs, action mentor_hoi_rpadd) kèm tên, số điện thoại của tài khoản; quản trị đọc chung mọi máy ở Phản ánh của học viên.
+   Gửi lên máy chủ (hoi.gs, action mentor_hoi_rpadd) kèm tên, số điện thoại của tài khoản; quản trị đọc chung mọi máy ở Học viên phản ánh.
    Máy này giữ một bản (localStorage 'itts-reports'; srv = máy chủ đã nhận). Chưa gửi được thì mời gửi qua Zalo như trước. */
 (function (A) {
   const KEY = 'itts-reports';

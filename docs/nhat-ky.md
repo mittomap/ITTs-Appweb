@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 1/1/2027
+
+- [app][web] **Mỗi mục con trong menu quản trị một màu**, không trùng nhau và không trùng màu nhóm (anh yêu cầu). Mục "Phản ánh của học viên" đổi tên thành "Học viên phản ánh" để không bị cắt chữ khi có số báo. docs/10 mục 67.
+
 ## 31/12/2026
 
 - [app] **Quản lý tài trợ theo đúng quyền từng chức danh**: Leader tư vấn không còn thấy nút thêm người, cấp mã; phần không xem được thì nói rõ. Leader sửa đợt, kỳ thi thì báo Đã gửi duyệt, trước đó báo nhầm là Đã lưu. docs/luong/afi.md.
