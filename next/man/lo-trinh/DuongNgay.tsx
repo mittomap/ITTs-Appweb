@@ -29,7 +29,7 @@ function Duong({ ds, W, mau, ten }: { ds: Nut[]; W: number; mau: string; ten: st
       if (!x.nhan) return false;
       return !ds.some((y, j) => {
         if (j === i || !y.nhan || Math.floor(j / W) !== Math.floor(i / W) || (y.uu || 0) <= (x.uu || 0)) return false;
-        return Math.abs(i - j) < (x.uu === 1 || y.uu === 1 ? cach : W < 12 ? 2 : 1);
+        return Math.abs(i - j) < (x.uu === 1 || y.uu === 1 ? cach : 2); /* ngày tháng đứng sát Hôm nay, Ngày thi thì nhường, hai chữ rộng hơn một ô */
       });
     };
   return (
