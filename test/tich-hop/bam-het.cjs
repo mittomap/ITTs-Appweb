@@ -43,7 +43,7 @@ const bamTrang = async (h) => {
     await c.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, (r) => (r.request().isNavigationRequest() ? r.fulfill({ contentType: 'text/html', body: 'ngoai' }) : r.abort())); await may.noi(c);
     const p = await c.newPage(), da = {}; let cuoi = '', dang = '';
     const loi = (k, x) => { const s = `${ten}, ${co}, ${dang}`; const g = k + ' ‹' + x + '›'; if (!LOI.has(g)) { LOI.set(g, s); sai++; } };
-    c.on('page', (q) => { if (q !== p) q.close().catch(() => {}); }); p.on('dialog', (d) => d.accept('Thử').catch(() => {})); p.on('pageerror', (e) => loi('LỖI JS ' + e.message.split('\n')[0], cuoi));
+    c.on('page', (q) => { if (q !== p) q.close().catch(() => {}); }); p.on('dialog', (d) => d.accept('Thử').catch(() => {})); p.on('pageerror', (e) => loi('LỖI JS ' + e.message.split('\n')[0] + ' @' + (String(e.stack).split('\n').slice(1, 4).map((x) => x.trim().replace(/https?:\/\/[^/]+\/|\?v=\d+/g, '')).join(' < ')), cuoi));
     await p.exposeFunction('__daBam', (k) => { da[k] = 1; cuoi = k; if (process.env.GHI) console.log(`${ten} ${dang} ${k}`); }); await p.exposeFunction('__trang', (k) => loi('Màn trắng', k));
     await p.addInitScript(() => { window.print = () => {}; window.close = () => {}; });
     await p.goto(O + W.trang); await p.evaluate((W) => { localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-admin-tour-off', '1'); localStorage.setItem('itts-hints-seen', '["x"]'); if (W.nv) { localStorage.setItem('itts-mp-key', 'mentor-12345'); localStorage.setItem('itts-mq-key', W.khoa); localStorage.setItem('itts-admtour-state', JSON.stringify({ done: 1, off: 1 })); return; }

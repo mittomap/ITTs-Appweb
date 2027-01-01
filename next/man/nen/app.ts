@@ -576,6 +576,7 @@ export interface Qt {
   khoaBtn(a: AppCu): string;
   isUrl(t: string): boolean;
   fresh(q: CauQT): LamQT;
+  khop(q: CauQT, s: unknown): boolean;
   done(q: CauQT, v: unknown): boolean;
   filled(q: CauQT, v: unknown): number;
   raw(q: CauQT, v: unknown): { r: number; n: number };

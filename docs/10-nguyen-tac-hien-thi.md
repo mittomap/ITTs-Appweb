@@ -885,6 +885,7 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - "Ngày n" là ngày học thứ n trên app: nối tiếp các ngày đã học thật, nên bỏ một buổi thì số của các ngày sau lùi lại một.
 - Không vẽ ổ khóa ở ngày sau: các ngày đó không bị khóa, chỉ là chưa tới.
 - Đường luôn liền: hàng sau đi ngược lại, nối bằng khúc cong. Nhãn đứng gần nhau thì nhãn ít quan trọng nhường (ngày thi, hôm nay, cờ chặng, rồi mới tới ngày tháng).
+- Nhãn trên đường nhường nhau theo bề rộng thật: ngày tháng đứng sát Hôm nay, Ngày thi thì ẩn; cờ chặng cần 3 ô trống, ô hẹp dưới 44px thì 4 (01/01/2027: "Hôm nay" từng đè "02/01"). Hai nhãn hở ít nhất 3px.
 - Kiểm: `scripts/duong-ngay-test.js`.
 
 ## 77. Form tư vấn: ba nhóm câu, ba màu ô đang chọn (31/12/2026, anh: "mỗi màu active của từng nội dung dùng các màu khác nhau, chỉ cần 3 màu khác nhau là được")

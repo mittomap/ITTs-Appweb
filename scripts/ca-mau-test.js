@@ -8,12 +8,14 @@ const B = (process.env.BASE || 'http://localhost:8765/').replace(/index\.html$/,
 const lech = (a, b) => { let i = 0; while (a[i] && a[i] === b[i]) i++; return a.slice(Math.max(0, i - 25), i + 50); };
 const TEN = { mid: 'Bình thường', fast: 'Nhanh', rush: 'Cấp tốc' };
 
+/* Đếm ngày học trên lịch: học 6 ngày một tuần, nghỉ Chủ nhật; hôm sát ngày thi chỉ ôn nhẹ nên không tính (luật 23/12/2026, docs/02 mục Kịp hay chưa kịp), trừ khi chỉ còn dưới 4 ngày học.
+   Trước 01/01/2027 chỗ này lấy số ngày x 6/7: còn 11 ngày thì luôn ra 9, trong khi từ thứ Sáu tới thứ Ba tuần sau nữa có hai Chủ nhật, chỉ còn 8 buổi học thật. Bài kiểm qua hay hỏng tùy chạy vào thứ mấy */
+const demNgay = (n, tu) => { let hoc = 0, cn = false; for (let i = 0; i < n; i++) { const d = new Date(tu); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); cn = d.getDay() === 0; if (!cn) hoc++; } return hoc >= 4 && !cn ? hoc - 1 : hoc; };
+
 /* Đáp án: chỉ dùng số bài, giờ mỗi bài, số đề */
-/* Số ngày học tới ngày thi, đếm trên lịch thật: nghỉ Chủ nhật, nghỉ thêm hôm sát ngày thi. Nhân 6/7 thì sát ngày thi lệch tùy thứ trong tuần (01/01/2027 ca 7 đỏ vì còn 8 ngày học mà tính 9) */
-const demNgay = (n) => { let k = 0; for (let i = 0; i < n; i++) { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + i); if (d.getDay() && i < n - 1) k++; } return k; };
 const dapAn = (ca, KH, HOC) => { /* HOC: nhịp đang học dở; bài đã học chỉ tính cho nhịp đó, vì mỗi nhịp là một chương trình riêng */
   const bac = KH.bac, i = (x) => bac.indexOf(String(x)), ch = KH.chang.filter((c) => i(c.dich) > i(ca.now) && i(c.dich) <= i(ca.goal));
-  const ngayHoc = ca.ngay ? demNgay(ca.ngay) : 0, nhip = {};
+  const ngayHoc = ca.ngay ? demNgay(ca.ngay, ca.tu || Date.now()) : 0, nhip = {};
   for (const n of ['mid', 'fast', 'rush']) { if (!ch.length || !ch.every((c) => c[n])) continue; let con = 0, ca0 = 0; ch.forEach((c, k) => { const [bai, gio] = c[n], xong = k || n !== HOC ? 0 : ca.daHoc; con += (bai - xong) * gio; ca0 += bai * gio; });
     const con2 = con + Math.max(0, KH.de - ca.deDaLam) * KH.gioDe; nhip[n] = { con: con2, tong: ca0 + KH.de * KH.gioDe, moiNgay: ngayHoc ? con2 / ngayHoc : 0, xong: Math.ceil(con2 / ca.gio / 6 * 7) }; }
   /* Giờ tối thiểu mỗi ngày của Nhanh, Cấp tốc (anh 30/12/2026: "cần học tối thiểu bao nhiêu tiếng mỗi ngày, khác nhau chỗ đó"): học ít giờ hơn mức đó thì nhịp này không hợp; đang học dở thì không chặn */
@@ -32,16 +34,18 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
 
 (async () => {
   const br = await chromium.launch();
+  /* Ca có ca.tu (mốc giờ) thì trình duyệt chạy như đang ở ngày đó */
+  const ngu = async (ca) => { const c = await br.newContext({ viewport: { width: 1366, height: 900 } }); if (ca.tu) await c.clock.setFixedTime(ca.tu); return c; };
   const CHU_K = "(K) => (K ? [K.t, K.s, K.optT].concat(K.opts.flatMap((o) => [o.t, o.s, o.gia]), K.nguoi ? [K.nguoi.t, K.nguoi.s, K.nguoi.btn] : []).filter(Boolean).join(' | ') : '').replace(/\\u2060/g, '').replace(/\\u00a0/g, ' ')";
   /* Lời khuyên cho người chưa có khóa: khách ở app; web tính bằng dữ liệu nằm trong trang chủ của web */
-  const khach = async (ca) => { const c = await br.newContext(), q = await c.newPage(); await q.route(/script\.google\.com|youtube|ytimg|vietqr/, (x) => x.abort()); await q.goto(B + 'index.html'); await q.evaluate(() => sessionStorage.setItem('itts-login', '')); await q.reload(); await q.waitForFunction(() => window.App && App.goalState && App.curView && App.curView());
+  const khach = async (ca) => { const c = await ngu(ca), q = await c.newPage(); await q.route(/script\.google\.com|youtube|ytimg|vietqr/, (x) => x.abort()); await q.goto(B + 'index.html'); await q.evaluate(() => sessionStorage.setItem('itts-login', '')); await q.reload(); await q.waitForFunction(() => window.App && App.goalState && App.curView && App.curView());
     const g = await q.evaluate(([ca, f]) => { const A = App, d = new Date(A.today() + 'T00:00:00'), T = A.goalState; if (!A.auth.guest) return { pace: 'mid', mua: -1, chu: 'KHÔNG VÀO ĐƯỢC VAI KHÁCH' }; d.setDate(d.getDate() + ca.ngay); T.set({ exam: ca.exam, goal: ca.goal, now: ca.now, nowMode: 'self', whenMode: ca.ngay ? 'date' : 'none', date: ca.ngay ? A.dayKey(d) : '', hpd: ca.gio, tk: { goal: 1, now: 1, when: 1, hpd: 1 } });
       const R0 = T.run(T.get()), n = R0.adv && R0.adv.pace; if (n && n !== R0.pace) T.paceSet(T.get(), n); const R = T.run(T.get()); return { pace: R.pace, mua: R.plan ? R.sugMonths || 0 : 0, chu: eval(f)(T.khuyen(T.get())) }; }, [ca, CHU_K]); await c.close(); return g; };
-  const web = async (ca) => { if (!fs.existsSync(WEB)) return null; if ((JSON.parse(fs.readFileSync(path.join(WEB, '../src/app-data.json'), 'utf8')).examsOff || []).includes(ca.exam)) return null; /* kỳ thi web đang ẩn thì không so */ const P = JSON.parse(fs.readFileSync(WEB, 'utf8').match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/)[1]), c = await br.newContext(), q = await c.newPage(); await q.goto('about:blank'); await q.addScriptTag({ content: 'window.App = {};' }); await q.addScriptTag({ path: path.join(WEB, '../assets/js/goal-calc.js') });
+  const web = async (ca) => { if (!fs.existsSync(WEB)) return null; if ((JSON.parse(fs.readFileSync(path.join(WEB, '../src/app-data.json'), 'utf8')).examsOff || []).includes(ca.exam)) return null; /* kỳ thi web đang ẩn thì không so */ const P = JSON.parse(fs.readFileSync(WEB, 'utf8').match(/data-plan-data[^>]*>([\s\S]*?)<\/script>/)[1]), c = await ngu(ca), q = await c.newPage(); await q.goto('about:blank'); await q.addScriptTag({ content: 'window.App = {};' }); await q.addScriptTag({ path: path.join(WEB, '../assets/js/goal-calc.js') });
     const g = await q.evaluate(([ca, P, f]) => { if (!P.real) P.soon = []; /* như site.js */ App.GOAL = P.G; App.MENTOR_UNITS = P.D.MENTOR_UNITS; App.TUTOR = P.tutor || { on: false }; const a = { exam: ca.exam, now: ca.now, goal: ca.goal, weeks: ca.ngay ? Math.max(1, Math.floor(ca.ngay / 7)) : 0, examDays: ca.ngay || undefined, hpd: ca.gio, pace: 'auto' }, run = (x) => App.goalCalc(x, P.G, P.D);
       let R = run(a); const n = R.adv && R.adv.pace; if (n && n !== R.pace) { a.pace = n; R = run(a); } return { pace: R.pace, mua: R.plan ? R.sugMonths || 0 : 0, chu: eval(f)(App.goalAdvise(a, run, P.G, (ids) => ids.some((id) => (P.soon || []).includes(id)))) }; }, [ca, P, CHU_K]); await c.close(); return g; };
   const mot = async (ca) => {
-    const loi = [], c = await br.newContext({ viewport: { width: 1366, height: 900 } }), q = await c.newPage(); await q.route(/script\.google\.com|youtube|ytimg|vietqr/, (x) => x.abort()); await q.goto(B + 'index.html');
+    const loi = [], c = await ngu(ca), q = await c.newPage(); await q.route(/script\.google\.com|youtube|ytimg|vietqr/, (x) => x.abort()); await q.goto(B + 'index.html');
     /* Người này đăng nhập thật: gói đang có, số bài, số đề đã làm, rồi trả lời form Tư vấn */
     await q.evaluate(([ca, DAY]) => { localStorage.clear(); sessionStorage.setItem('itts-login', 'c1'); localStorage.setItem('itts-tour-off', '1'); localStorage.setItem('itts-accounts', JSON.stringify([{ id: 'c1', name: 'Lan', phone: '0900000001', pw: 'x' }]));
       const ids = !ca.goiCon && !ca.daHoc ? [] : ca.exam === 'TOEIC' ? ['toeic-450', 'toeic-550', 'toeic-650', 'toeic-750'] : ['vstep-a2', 'vstep-b1', 'vstep-b2', 'aptis-a2', 'aptis-b1', 'aptis-b2'];
@@ -79,7 +83,7 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     /* 1. Nhịp nên học. Chưa có ngày thi thì chưa có luật nào được chốt, để người đọc */
     if (ca.ngay && (r.lop ? !M.thieu : !M.duoc.includes(r.pace))) loi.push(`nhịp: app chọn ${TEN[r.pace]}${N && ca.ngay ? ' (cần ' + hm(N.moiNgay) + ')' : ''}, nên là ${M.duoc.map((x) => TEN[x]).join(' hoặc ')}${ca.ngay ? ' (cần ' + hm(M.nhip[M.duoc[0]].moiNgay) + ')' : ''}`);
     /* 2. Giờ còn phải học, giờ cần mỗi ngày */
-    if (N && !r.lop && r.pace === r.hoc && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, demNgay(ca.ngay)); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
+    if (N && !r.lop && r.pace === r.hoc && ca.daHoc) { const x = r.that + Math.max(0, r.KH.de - ca.deDaLam) * r.KH.gioDe; if (Math.abs(x - r.con) < 1 && r.con < N.con) { N.con = x; N.moiNgay = x / Math.max(1, demNgay(ca.ngay, ca.tu || Date.now())); } } /* cộng số phút của đúng các bài còn lại, chính xác hơn số bài nhân giờ trung bình */
     if (N && !r.lop && Math.abs(r.con - N.con) > Math.max(1, N.con * 0.15)) loi.push(`giờ còn lại: app ${Math.round(r.con * 10) / 10}, tính tay ${N.con}`);
     if (ca.ngay) r.sp.filter((s) => !s.cls && s.needH && M.nhip[s.id]).forEach((s) => { const x = M.nhip[s.id].moiNgay; if (s.needH < x - 0.1 || s.needH > x + 0.5) loi.push(`giờ cần mỗi ngày, nhịp ${TEN[s.id]}: app ${s.needH}, tính tay ${x.toFixed(1)}`); });
     /* 3. Số tháng: ít nhất đủ học xong hoặc tới ngày thi, nhiều nhất phủ tới ngày thi (dời thi thì phủ ngày mới); 5 lên 6 vì 6 tháng rẻ hơn */
@@ -97,10 +101,11 @@ const thang = (ngay) => Math.max(0, Math.ceil((ngay - 7) / 30.44));
     if (!ca.ngay && cau.some((x) => /^(Kịp|Chưa kịp|Vừa kịp)/.test(x))) loi.push('màn: chưa có ngày thi mà nói kịp hay không');
     return { ca, loi: [...new Set(loi)], chu: r.chu, man };
   };
-  const ds = CA.filter((c) => !ONLY || c.id === ONLY), kq = [], hang = ds.slice(); await Promise.all([1, 2, 3, 4].map(async () => { let c; while ((c = hang.shift())) kq.push(await mot(c).catch((e) => ({ ca: c, loi: ['không chạy được: ' + e.message.slice(0, 200)] }))); }));
+  /* Còn dưới 3 tuần thì một ngày lệch là đổi hẳn số giờ: chạy đủ bảy thứ trong tuần. NGAY=2027-01-04 chạy mọi ca như đang ở ngày đó */
+  const HN = process.env.NGAY ? +new Date(process.env.NGAY + 'T12:00:00') : 0, ds = CA.filter((c) => !ONLY || c.id === ONLY).flatMap((c) => [HN ? { ...c, tu: HN } : c].concat(c.ngay && c.ngay < 21 ? [1, 2, 3, 4, 5, 6].map((i) => ({ ...c, tu: (HN || Date.now()) + i * DAY })) : [])), kq = [], hang = ds.slice(); await Promise.all([1, 2, 3, 4].map(async () => { let c; while ((c = hang.shift())) kq.push(await mot(c).catch((e) => ({ ca: c, loi: ['không chạy được: ' + e.message.slice(0, 200)] }))); }));
   /* Máy chỉ soi được con số và hướng đi. Điều phải nói, không được nói là phần của người duyệt: in ra cho họ, không coi "máy qua" là đạt */
   let sai = 0, bo = 0; const TT = {}; kq.sort((a, b) => a.ca.id - b.ca.id).forEach((k) => { const t = TT[k.ca.tinhTrang] = TT[k.ca.tinhTrang] || [0, 0]; t[1]++; if (k.bo) bo++; else if (k.loi.length) sai++; else t[0]++;
-    console.log(`${k.bo ? 'CHƯA CHẠY' : k.loi.length ? 'SAI      ' : 'MÁY QUA  '} ca ${k.ca.id} (${k.ca.tinhTrang}): ${k.ca.nguoi}${k.bo ? ' · ' + k.bo : ''}`); (k.loi || []).forEach((x) => console.log('      ' + x));
+    console.log(`${k.bo ? 'CHƯA CHẠY' : k.loi.length ? 'SAI      ' : 'MÁY QUA  '} ca ${k.ca.id}${k.ca.tu ? ', ' + ['Chủ nhật', 'thứ Hai', 'thứ Ba', 'thứ Tư', 'thứ Năm', 'thứ Sáu', 'thứ Bảy'][new Date(k.ca.tu).getDay()] : ''} (${k.ca.tinhTrang}): ${k.ca.nguoi}${k.bo ? ' · ' + k.bo : ''}`); (k.loi || []).forEach((x) => console.log('      ' + x));
     if (process.env.CHU) console.log('      app nói: ' + k.chu + `\n      người đọc kiểm, phải nói: ${k.ca.phaiNoi.join(' · ')}\n      không được nói: ${k.ca.camNoi.join(' · ')}` + (ONLY ? '\n' + k.man : '')); });
-  await br.close(); console.log('\nTheo tình trạng (máy qua / tổng): ' + Object.keys(TT).map((t) => `${t} ${TT[t][0]}/${TT[t][1]}`).join(' · ')); console.log(`${ds.length - sai - bo} ca máy qua, ${sai} ca sai${bo ? ', ' + bo + ' ca CHƯA CHẠY (tính là trượt)' : ''}. Lời khuyên từng ca: chạy với CHU=1 ANH=/tmp/ca, đưa người duyệt đọc.`); process.exit(sai + bo ? 1 : 0);
+  await br.close(); console.log('\nTheo tình trạng (máy qua / tổng): ' + Object.keys(TT).map((t) => `${t} ${TT[t][0]}/${TT[t][1]}`).join(' · ')); console.log(`${new Set(ds.map((c) => c.id)).size} người, ${ds.length} lượt: ${ds.length - sai - bo} lượt máy qua, ${sai} lượt sai${bo ? ', ' + bo + ' lượt CHƯA CHẠY (tính là trượt)' : ''}. Lời khuyên từng ca: chạy với CHU=1 ANH=/tmp/ca, đưa người duyệt đọc.`); process.exit(sai + bo ? 1 : 0);
 })().catch((e) => { console.log('LỖI  ' + e.message.slice(0, 400)); process.exit(1); });

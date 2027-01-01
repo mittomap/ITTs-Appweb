@@ -81,7 +81,7 @@ ok(!Q.okText('25', '2.5', []) && !Q.okText('930', '9:30', []) && Q.okText('9.30'
   const admin = async () => {
     const [p, errs, c] = await open(1440, 900, false), url = (g) => BASE + 'admin.html#/soan/khoa-hoc/toeic-450/1/4/' + g;
     const at = async (g) => { await p.evaluate((u) => { location.hash = u.split('#')[1]; }, url(g)); await p.waitForTimeout(500); };
-    const pg = async (g) => { await p.waitForTimeout(700); return p.evaluate((g) => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][1].parts[4].pages[g]; }, g); };
+    const pg = async (g) => { await p.waitForTimeout(700); await p.waitForFunction(() => !/Đang lưu/.test(document.getElementById('st').innerText), null, { timeout: 15000 }); /* máy GitHub chậm, 700ms chưa chắc nháp đã ghi */ return p.evaluate((g) => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')); return (d.data || d).COURSE_SESSIONS['toeic-450'][1].parts[4].pages[g]; }, g); };
     try {
       await p.goto(url(1)); await p.waitForSelector('.st-add', { timeout: 20000 });
       await p.click(`[data-sa=rm][data-sp*='"list"'][data-i="0"]`); let q = await pg(1); ok(JSON.stringify(q.items.map((x) => x[1])) === '[2,0,-1]', 'soạn lm: xóa một mục, đáp án các câu khác đi theo', q.items);
@@ -92,6 +92,13 @@ ok(!Q.okText('25', '2.5', []) && !Q.okText('930', '9:30', []) && Q.okText('9.30'
       const bx = await m.boundingBox(); await m.click({ position: { x: bx.width * 0.2, y: bx.height * 0.7 } }); q = await pg(4); ok(q.pins.length === 4, 'soạn lb: bấm chỗ trống thì thêm số', q.pins);
       const codes = await p.evaluate(() => Object.keys(App.qt.EXT).map((k) => App.qt.EXT[k].code));
       for (const k of codes) { const nm = await p.evaluate((k) => App.qt.LIST.find((x) => x.code === k).name, k); /* menu ghi tên tiếng Việt, không ghi mã */ await p.locator('.st-add').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(150); await p.click('.st-add'); await p.evaluate((k) => [...document.querySelectorAll('.st-menu button')].find((x) => x.textContent.trim().startsWith(k)).click(), nm); await p.waitForTimeout(250); ok((await p.textContent('.st-pageh')).includes(nm), 'soạn: thêm dạng ' + k); if (k === 'DESCRIBE_PICTURE') { await p.waitForTimeout(700); await p.reload(); await p.waitForSelector('.st-add', { timeout: 20000 }); ok(!!(await p.$('.st-pic')), 'soạn pic: tải lại trang vẫn còn chỗ chọn tranh'); } }
+      /* Chọn nhiều đáp án: xóa, kéo phương án thì đáp án đi theo, không trỏ sang câu khác (01/01/2027) */
+      const ms = async (a, groups) => { await pg(0); await p.evaluate(([a, groups]) => { const d = JSON.parse(localStorage.getItem('itts-admin-draft')), P = (d.data || d).COURSE_SESSIONS['toeic-450'][1].parts[4].pages; P[0] = groups ? { kind: 'cat', instr: 'x', p: 'y' } : { kind: 'ms', instr: 'x', p: 'y', opts: ['A1', 'B1', 'C1', 'D1'], a }; localStorage.setItem('itts-admin-draft', JSON.stringify(d)); }, [a, groups]); await p.goto('about:blank'); await p.goto(url(0)); await p.waitForSelector('.st-add', { timeout: 20000 }); await p.waitForTimeout(400); };
+      const AP = '[data-dnd*=\'"opts"\']'; await ms([1, 3]); await p.click(AP + ' [data-sa=rmopt][data-i="0"]'); q = await pg(0); ok(JSON.stringify([q.opts, q.a]) === '[["B1","C1","D1"],[0,2]]', 'soạn ms: xóa phương án, đáp án đúng đi theo', q);
+      await ms([2]); await p.click(AP + ' [data-sa=rmopt][data-i="0"]'); q = await pg(0); ok(JSON.stringify(q.a) === '[1]', 'soạn ms: một đáp án, xóa phương án khác thì vẫn là danh sách', q);
+      await ms([2]); await p.click(AP + ' [data-sa=rmopt][data-i="2"]'); q = await pg(0); ok(JSON.stringify(q.a) === '[]', 'soạn ms: xóa đúng phương án là đáp án thì để trống cho người soạn chọn lại', q);
+      await ms([0, 1]); await p.dragAndDrop(AP + ' [data-di="0"] .st-grip', AP + ' [data-di="2"]'); q = await pg(0); ok(JSON.stringify([q.opts, q.a]) === '[["B1","C1","A1","D1"],[0,2]]', 'soạn ms: kéo đổi chỗ, đáp án đúng đi theo', q);
+      await ms(0, true); await p.click('[data-sa=addrow][data-sp*=\'"groups"\']'); q = await pg(0); ok(q.groups && q.groups.length === 1, 'soạn cat: chưa có nhóm nào thì bấm Thêm nhóm vẫn ăn', q);
     } catch (e) { ok(false, 'trình soạn chạy hết', e.message.slice(0, 300)); }
     ok(!errs.length, 'trình soạn không có lỗi JS', errs); await c.close();
   };

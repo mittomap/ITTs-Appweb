@@ -122,6 +122,8 @@ Anh, 28/12/2026: *"em cần sắp xếp và nghiên cứu lại logic hội đ�
 - Anh bắt được lỗi nào thì viết thành ca mẫu trước khi sửa, rồi rà các tình trạng khác có cùng lỗi không.
 - Không bắt anh chờ: gửi bản xem được ngay, kèm một dòng ca nào còn sai hay chưa soi. Không gọi đó là "xong".
 
+**Đáp án đếm ngày trên lịch thật** (`demNgay` ở `ca-mau-test.js`: nghỉ Chủ nhật, hôm sát ngày thi ôn nhẹ không tính; cùng luật 23/12/2026 của app nhưng viết riêng), không nhân 6/7: còn 11 ngày thì tùy thứ trong tuần là 8 hoặc 9 buổi (01/01/2027).
+
 **Bộ ca đang có:** tư vấn chọn khóa, 20 ca, `node scripts/ca-mau-test.js` (~25 giây; `CHU=1 ANH=/tmp/ca` để in lời khuyên, điều người duyệt phải đọc và chụp màn). Lần chạy đầu 28/12/2026: 4 ca máy qua, 14 ca sai; khung tư vấn mới (tối cùng ngày): qua hết, đã nằm trong smoke-test.
 
 **Chưa có ca:** màn thật của web và khách (mới so lời khuyên với lúc đã đăng nhập), đang học APTIS hoặc TOEIC, có khóa kỳ thi này hỏi kỳ thi khác, đang học nhịp Nhanh hoặc Cấp tốc, trình độ lấy từ bài kiểm tra, đã có Mentor.

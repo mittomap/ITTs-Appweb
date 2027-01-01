@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu aaf2ff115fcee9e9 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Màn viết bằng React mở ngay sau khi đăng nhập, mã nguồn: next/man/index.ts · dấu 088acd6e162aea6b */
 (() => {
   var __create = Object.create;
   var __defProp = Object.defineProperty;
@@ -890,8 +890,8 @@
   var MAU = ["var(--ac)", "var(--blu)", "#0F766E"];
   var MAU_KHAC = { de: "var(--pur)", on: "var(--pur)", thi: "var(--orgI)" };
   var khung = (n, o, nay) => `<small>${e(t("ndNgay", { n }) + " · " + L.ngan(o.d))}${nay ? `<span class="rd-tt">${e(t("ndNay"))}</span>` : ""}</small>` + (o.L.length ? `<ul class="nd-v">${o.L.map((v) => `<li class="${L.xong(v) && nay ? "ok" : ""}">${e(v.title)}</li>`).join("")}</ul>` : `<b>${e(t(o.phut ? "ndNhanh" : "ndTrong"))}</b>`) + (o.phut ? `<p>${A.icon.clock(13)} ${e(L.gio(o.phut))}</p>` : "") + (nay && o.L.some((v) => !L.xong(v)) ? `<p class="nd-bam">${e(t("ndBam"))}</p>` : "");
-  function Duong({ ds, W, mau, ten }) {
-    const cach = W < 12 ? 4 : 3, hien = (i) => {
+  function Duong({ ds, W, rong, mau, ten }) {
+    const cach = rong / W < 44 ? 4 : 3, hien = (i) => {
       const x = ds[i];
       if (!x.nhan) return false;
       return !ds.some((y, j) => {
@@ -967,6 +967,7 @@
             Duong,
             {
               W,
+              rong,
               mau: "var(--grn)",
               ten: t("ndQua"),
               ds: cu.map((d, i) => {
@@ -1018,7 +1019,7 @@
               ten,
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: phu })
             ] }),
-            hien ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Duong, { ds, W, mau, ten }) : null,
+            hien ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(Duong, { ds, W, rong, mau, ten }) : null,
             cuoi && !hien ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "nd-cuoi flex items-center gap-2 mt-4 mb-0 text-15 font-bold", children: [
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(LogoDich, { s: 24 }),
               t("ndDich") + " " + L.dayDu(q.exam)

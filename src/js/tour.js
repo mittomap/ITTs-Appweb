@@ -327,8 +327,11 @@
     for (let k = 0; k < 40 && root; k++) { if (tgt(s).length) { await wait(120); /* màn vẽ xong hẳn */ return true; } await wait(100); }
     return false;
   }
+  let doi = null, theDau = false; /* theDau: thẻ đầu tiên vừa hiện, màn còn đang cuộn tới chỗ chỉ mà đã bấm Tiếp: nhớ lại rồi đi tiếp, không để bấm mà không ăn (máy chậm, 01/01/2027) */
   async function go(i) {
+    if (root && busy && theDau && i > idx) { doi = i; return; }
     if (!root || busy || i < 0) return;
+    doi = null; theDau = false;
     if (i >= list.length) return finish('done');
     busy = true;
     if (laThu(curPage)) { /* chỗ chỉ không hiện trên màn này thì bỏ qua bước, đi tiếp đúng chiều đang bấm */
@@ -341,7 +344,7 @@
     if (!first && !reduce()) { card.classList.add('swap'); await wait(140); }
     if (!root) return;
     idx = i; const s = list[i];
-    card.innerHTML = content(s, i);
+    card.innerHTML = content(s, i); theDau = first;
     card.dataset.mood = s.mood || 'hi'; card.dataset.at = s.at;
     const els = free(s.at) ? [] : tgt(s);
     await bring(els);
@@ -349,6 +352,7 @@
     pin(); busy = false; place();
     if (first) { await frame(); if (!root) return; /* đóng ngay lúc vừa mở */ root.classList.remove('tour-noanim'); }
     card.classList.remove('swap');
+    theDau = false; if (doi != null && doi > idx) return go(doi);
     const nb = card.querySelector('.b-r[data-tour="next"]'); if (nb) nb.focus({ preventScroll: true });
   }
 

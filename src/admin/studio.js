@@ -19,6 +19,8 @@
   const J = JSON.stringify, clone = (v) => (v === undefined ? undefined : JSON.parse(J(v)));
   const gv = (p) => p.reduce((v, k) => (v == null ? v : v[k]), W);
   const sv = (p, v) => { const par = gv(p.slice(0, -1)); if (par != null) par[p[p.length - 1]] = v; };
+  /* Danh sách để thêm dòng vào; câu chưa có danh sách đó thì tạo, không thì bấm Thêm không ăn */
+  const dsO = (p) => { if (!Array.isArray(gv(p))) sv(p, []); return gv(p) || []; };
   const S = (p, d = '') => (v => (v == null ? d : v))(gv(p));
   const SV = (s) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
   const I = {
@@ -749,9 +751,9 @@
     if (a === 'mvsub') { const arr = gv(p), j = i + +d.d; if (j < 0 || j >= arr.length) return; snap(); [arr[i], arr[j]] = [arr[j], arr[i]]; return changed(true); }
     if (a === 'setv') { snap(); sv(p, pj(d.val)); return changed(true); }
     if (a === 'unset') { snap(); const par = gv(p.slice(0, -1)); delete par[p[p.length - 1]]; return changed(true); }
-    if (a === 'addrow') { snap(); const arr = gv(p); arr.push(pj(d.blank)); fixAround(p); changed(true); return; }
+    if (a === 'addrow') { if (gv(p.slice(0, -1)) == null) return; snap(); const arr = dsO(p); arr.push(pj(d.blank)); fixAround(p); changed(true); return; }
     if (a === 'rm') { snap(); gv(p).splice(i, 1); if (QXS) QXS.moved(p, i, -1); fixAround(p); return changed(true); }
-    if (a === 'rmopt') { snap(); const arr = gv(p), ap = pj(d.ap), cur = gv(ap); arr.splice(i, 1); if (TV) TV.opts(p, i); if (cur === i) sv(ap, 0); else if (cur > i) sv(ap, cur - 1); return changed(true); }
+    if (a === 'rmopt') { snap(); const arr = gv(p), ap = pj(d.ap), cur = gv(ap); arr.splice(i, 1); if (TV) TV.opts(p, i); if (Array.isArray(cur)) sv(ap, cur.filter((x) => x !== i).map((x) => (x > i ? x - 1 : x))); else if (cur === i) sv(ap, -1); /* như fixPage: không tự nhận phương án A */ else if (cur > i) sv(ap, cur - 1); return changed(true); }
     if (a === 'addcol') { snap(); const pg = gv(p); { const w = Math.max(pg.head.length, ...pg.rows.map((r) => r.length)) + 1; while (pg.head.length < w) pg.head.push(''); pg.rows.forEach((r) => { while (r.length < w) r.push(''); }); } return changed(true); }
     if (a === 'delcol') { snap(); const pg = gv(p); pg.head.splice(i, 1); pg.rows.forEach((r) => r.splice(i, 1)); fixAround(p); return changed(true); }
     if (a === 'pastelines' || a === 'pastegrid') {
@@ -759,7 +761,7 @@
       modal('Dán nhiều dòng', Q.soanDan(!!cols), 'Thêm vào').then((res) => {
         if (!res) return; const v = res.el.querySelector('#st-pastex').value; res.close();
         const lines = v.replace(/\r/g, '').split('\n').filter((x) => x.trim()); if (!lines.length) return;
-        snap(); const arr = gv(p);
+        snap(); const arr = dsO(p);
         lines.forEach((l) => { if (!cols) arr.push(l.trim()); else { const cells = l.includes('\t') ? l.split('\t') : l.split('|'); arr.push(cols.map((c, j) => (c === 'bar' ? String(cells[j] || '').split('/').map((x) => x.trim()).filter(Boolean) : String(cells[j] || '').trim()))); } });
         fixAround(p); changed(true); A.toast('Đã thêm ' + lines.length + ' dòng');
       });
@@ -866,7 +868,7 @@
     const p = pj(dg.path), arr = gv(p); snap();
     const [x] = arr.splice(dg.from, 1); arr.splice(to, 0, x); if (TV) TV.opts(p, dg.from, to); if (QXS) QXS.moved(p, dg.from, to);
     /* Đáp án đúng đi theo phương án khi kéo đổi thứ tự */
-    const ans = dg.box.dataset.sans; if (ans) { const ap = pj(ans), cur = gv(ap); if (cur === dg.from) sv(ap, to); else if (dg.from < cur && to >= cur) sv(ap, cur - 1); else if (dg.from > cur && to <= cur) sv(ap, cur + 1); }
+    const ans = dg.box.dataset.sans; if (ans) { const ap = pj(ans), cur = gv(ap), theo = (c) => (c === dg.from ? to : dg.from < c && to >= c ? c - 1 : dg.from > c && to <= c ? c + 1 : c); if (Array.isArray(cur)) sv(ap, cur.map(theo).sort((x, y) => x - y)); else if (typeof cur === 'number') sv(ap, theo(cur)); }
     fixAround(p);
     const go = dg.box.dataset.go; changed(!go);
     if (go) { const cur = A.loc.hash, sel = R.area === 'khoa-hoc' ? R.gi : null; A.loc.hash = go.replace('{i}', to); if (cur === A.loc.hash || sel == null) changed(true); }

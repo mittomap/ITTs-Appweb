@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu aaf2ff115fcee9e9 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 088acd6e162aea6b */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5998,13 +5998,14 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     ] });
   }
   function choiceMulti(op, ap) {
-    const opts = St.gv(op) || [], a = St.gv(ap) || [];
+    var _a;
+    const opts = St.gv(op) || [], a = [(_a = St.gv(ap)) != null ? _a : []].flat();
     return /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "st-f wide", children: [
       /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("label", { children: [
         "Phương án ",
         /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("small", { children: "· tích mọi đáp án đúng (ít nhất 2)" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "flex flex-col gap-1.5", "data-dnd": PA(op), children: [
+      /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: "flex flex-col gap-1.5", "data-dnd": PA(op), "data-sans": PA(ap), children: [
         opts.map((o, i) => /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("div", { className: chuoi`st-opt flex items-center gap-1.5 p-0.5 rounded-10${a.includes(i) ? " ok" : ""}`, "data-di": i, children: [
           /* @__PURE__ */ (0, import_jsx_runtime19.jsx)("span", { className: "st-grip", draggable: "true", title: "Kéo để đổi thứ tự", children: /* @__PURE__ */ (0, import_jsx_runtime19.jsx)(Ic, { k: "grip" }) }),
           /* @__PURE__ */ (0, import_jsx_runtime19.jsxs)("label", { className: "st-rad flex-none cursor-pointer [&_input]:absolute [&_input]:opacity-0 [&_input]:pointer-events-none", title: "Đáp án đúng", children: [

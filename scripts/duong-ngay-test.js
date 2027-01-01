@@ -1,4 +1,4 @@
-/* Đường các ngày ở Lộ trình (next/man/lo-trinh/DuongNgay.tsx, docs/10 mục 76): 10 tình trạng học viên x 4 cỡ màn.
+/* Đường các ngày ở Lộ trình (next/man/lo-trinh/DuongNgay.tsx, docs/10 mục 76): 11 tình trạng học viên x 5 cỡ màn.
    Kiểm: số nút đúng bằng số ngày học, ngày tăng dần không sót không trùng, số thứ tự nối tiếp ngày đã học, khúc theo đúng chặng có bài, cờ chỉ cắm khi học hết chặng,
    nút kề nhau nằm cạnh nhau (đường liền), nhãn không đè nhau, không tràn, rê chuột hoặc chạm hiện đúng việc của ngày.
    Chạy: python3 scripts/may-chu.py & node scripts/duong-ngay-test.js   (~40 giây; ANH=/tmp/dn chụp từng ca; CA="tên ca" chạy một ca; smoke-test.js tự gọi). Không gọi máy chủ thật. */
@@ -22,7 +22,7 @@ const CA = {
 let loi = 0, dem = 0; const co = (ok, t, x) => { dem++; if (!ok) { loi++; console.log('FAIL ' + t, x === undefined ? '' : JSON.stringify(x).slice(0, 400)); } };
 (async () => {
   const b = await chromium.launch(), Q = [];
-  for (const k of Object.keys(CA)) if (!process.env.CA || process.env.CA === k) for (const [w, h] of [[1440, 900], [1024, 768], [390, 844], [360, 640]]) Q.push([k, w, h]);
+  for (const k of Object.keys(CA)) if (!process.env.CA || process.env.CA === k) for (const [w, h] of [[1440, 900], [1024, 768], [800, 1000], [390, 844], [360, 640]]) Q.push([k, w, h]);
   const lam = async () => { for (let x; (x = Q.shift());) {
     const [k, w, h] = x, C = CA[k], T = (t) => `${k} ${w}px: ${t}`, dt = w < 700, c = await b.newContext({ viewport: { width: w, height: h }, isMobile: dt, hasTouch: dt, deviceScaleFactor: ANH ? 2 : 1 }), p = await c.newPage(); p.on('pageerror', (e) => co(false, T('lỗi JS ' + e.message)));
     await p.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort()); await p.goto(B); await p.waitForFunction(() => window.App && App.curView);
@@ -42,14 +42,14 @@ let loi = 0, dem = 0; const co = (ok, t, x) => { dem++; if (!ok) { loi++; consol
     for (let i = 0; i < 5 && await p.$('.dlg-back'); i++) { await p.keyboard.press('Escape'); await p.waitForTimeout(300); }
     if (ANH) { fs.mkdirSync(ANH, { recursive: true }); const e = await p.$('.nd-the'); if (e) await e.screenshot({ path: `${ANH}/${k.replace(/[ ,]+/g, '-')}-${w}.png` }); }
     const cuoi = await p.evaluate(() => !!document.querySelector('.nd-cuoi') || !!document.querySelector('.nd-o.dich'));
-    if (dt) for (let i = 0; i < 6 && await p.$('.nd-mo[aria-expanded=false]'); i++) { const m = await p.$('.nd-mo[aria-expanded=false]'), t0 = Date.now(); await m.tap(); await p.waitForFunction((x) => x.getAttribute('aria-expanded') === 'true', m, { timeout: 5000 }).catch(() => co(false, T('bấm tên chặng phải mở ra'))); if (process.env.DO) console.log(k, w, 'mở', Date.now() - t0, 'ms'); await p.waitForTimeout(700); }
+    /* khung hẹp (kể cả máy tính bảng 800px còn cột menu) thì các chặng gập lại */ for (let i = 0; i < 6 && await p.$('.nd-mo[aria-expanded=false]'); i++) { const m = await p.$('.nd-mo[aria-expanded=false]'), t0 = Date.now(); await (dt ? m.tap() : m.click()); await p.waitForFunction((x) => x.getAttribute('aria-expanded') === 'true', m, { timeout: 5000 }).catch(() => co(false, T('bấm tên chặng phải mở ra'))); if (process.env.DO) console.log(k, w, 'mở', Date.now() - t0, 'ms'); await p.waitForTimeout(700); }
     const r = await p.evaluate(() => {
       const A = App, q = A.loTrinh.tongQuan(), the = document.querySelector('.nd-the'); if (!the) return null;
       const nay = A.loTrinh.P().wd.includes(new Date().getDay()) ? 1 : 0, F = q.duong.khuc.flatMap((k) => k.ngay), D = F.map((o) => A.dayKey(o.d));
       const nut = [...the.querySelectorAll('.nd-o')].filter((e) => !e.classList.contains('dich') && !/Đã học/.test(e.querySelector('[data-rdh]').dataset.rdh)), so = nut.map((e) => +(e.querySelector('[data-rdh]').getAttribute('aria-label').match(/\d+/) || [])[0]);
       const R = (e) => e.getBoundingClientRect(), xa = [], de = [];
       the.querySelectorAll('.nd').forEach((o) => { const L = [...o.children]; L.forEach((e, i) => { const f = L[i + 1]; if (!f) return; const a = R(e), b = R(f), ngang = Math.abs(a.top - b.top) < 2 && Math.abs(Math.abs(a.left - b.left) - a.width) < 2, doc = Math.abs(a.left - b.left) < 2 && Math.abs(b.top - a.top - a.height) < 2; if (!ngang && !doc) xa.push(i); });
-        const N = [...o.querySelectorAll('.nd-nh')]; N.forEach((a, i) => N.slice(i + 1).forEach((b) => { const x = R(a), y = R(b); if (x.left < y.right - 1 && y.left < x.right - 1 && x.top < y.bottom - 1 && y.top < x.bottom - 1) de.push(a.textContent + '|' + b.textContent); })); });
+        /* hở ít nhất 3px: sát hơn thì đổi ngày, đổi máy là đè nhau */ const N = [...o.querySelectorAll('.nd-nh')]; N.forEach((a, i) => N.slice(i + 1).forEach((b) => { const x = R(a), y = R(b); if (x.left < y.right + 3 && y.left < x.right + 3 && x.top < y.bottom - 1 && y.top < x.bottom - 1) de.push(a.textContent + '|' + b.textContent); })); });
       const kh = R(the), tran = [...the.querySelectorAll('.nd-nh,.nd-o>*')].filter((e) => R(e).left < kh.left || R(e).right > kh.right).map((e) => e.textContent);
       return { con: q.ngay.length + nay, F: F.length, D, nut: nut.length, so, xa, de, tran, qua: q.duong.qua.length, khuc: q.duong.khuc.map((k) => k.ma), co: the.querySelectorAll('.nd-o.co').length, dich: the.querySelectorAll('.nd-o.dich').length, over: q.sesOver, thieu: (the.querySelector('.nd-thieu') || {}).textContent || '', xong: the.querySelectorAll('.nay.xong').length, chu: the.innerText.slice(0, 200), homNay: the.querySelectorAll('[aria-current=step]').length, nay, ngang: document.documentElement.scrollWidth > innerWidth + 1, exam: A.store.get().profile.examDate };
     });
