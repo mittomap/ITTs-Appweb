@@ -2,6 +2,11 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 1/1/2027
+
+- [app] **Một cách đăng nhập cho mọi người** (anh yêu cầu): trang quản trị và Cổng Mentor cùng một kiểu form, tên đăng nhập là số điện thoại, chức danh gắn theo tài khoản. Có nút tạo tài khoản Giám đốc đầu tiên; tạo xong thì tên admin dùng chung đóng lại. Mã Mentor cũ còn vào được. Chờ: Mentor nào cũng có tài khoản thì bỏ mã cũ. docs/luong/quan-tri.md mục Cửa vào, docs/03 mục Mã cài đặt.
+- [app][web] **Mỗi mục con trong menu quản trị một màu**, không trùng nhau và không trùng màu nhóm (anh yêu cầu). Mục "Phản ánh của học viên" đổi tên thành "Học viên phản ánh" để không bị cắt chữ khi có số báo. docs/10 mục 67.
+
 ## 31/12/2026
 
 - [app] **Quản lý tài trợ theo đúng quyền từng chức danh**: Leader tư vấn không còn thấy nút thêm người, cấp mã; phần không xem được thì nói rõ. Leader sửa đợt, kỳ thi thì báo Đã gửi duyệt, trước đó báo nhầm là Đã lưu. docs/luong/afi.md.

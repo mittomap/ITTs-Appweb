@@ -974,7 +974,7 @@ export function reports() {
     <>
       <div className="qtr-ph">
         <div>
-          <h1>Phản ánh của học viên</h1>
+          <h1>Học viên phản ánh</h1>
           <p className="qtr-mute">{chuoi`Đây là phản ánh học viên gửi từ từng câu, hoạt động hoặc bài thi. Bạn bấm Sửa câu này để mở đúng chỗ. ${Qt.RP.list ? chuoi`Danh sách và trạng thái dùng chung cho mọi máy quản trị${all.some((r?: any) => !r._s) ? ', trừ phản ánh ghi “Chỉ trên máy này”.' : '.'}` : ''}`}</p>
         </div>
         {Qt.rpApi() && Qt.rpKey() ? (

@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 803b97397ccb905e */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 5c2939e079ff52b7 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3928,7 +3928,7 @@
     return /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)(import_jsx_runtime10.Fragment, { children: [
       /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ph", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Phản ánh của học viên" }),
+          /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("h1", { children: "Học viên phản ánh" }),
           /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-mute", children: chuoi`Đây là phản ánh học viên gửi từ từng câu, hoạt động hoặc bài thi. Bạn bấm Sửa câu này để mở đúng chỗ. ${Qt.RP.list ? chuoi`Danh sách và trạng thái dùng chung cho mọi máy quản trị${all.some((r) => !r._s) ? ", trừ phản ánh ghi “Chỉ trên máy này”." : "."}` : ""}` })
         ] }),
         Qt.rpApi() && Qt.rpKey() ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "qtr-ra", children: [
@@ -4358,6 +4358,8 @@
     const m = A.mauMucQt(ic);
     return m ? { "--mi": m } : void 0;
   };
+  var SO_MAU_CON = 10;
+  var mauCon = (g, s) => mau("con" + (g.items.filter((x) => x && !x.hidden).indexOf(s) % SO_MAU_CON + 1));
   function nav() {
     const dk = Qt.dirtyKeys(), drk = Qt.draftKeys();
     return Qt.SECTIONS.filter((g) => !g.hidden && g.items.some(Qt.shown)).map((g, gi) => {
@@ -4391,7 +4393,7 @@
           nrSum += nr;
           chSum += ch;
           return /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)(import_react7.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id === "mentorq" && A.cuaQt.an(s.id) ? "MENTOR_ROOM" : s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: mau(doc ? s.ic || g.ic : g.ic), "aria-current": on ? "page" : void 0, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("a", { href: Qt.secHref(s.id === "mentorq" && A.cuaQt.an(s.id) ? "MENTOR_ROOM" : s.id), "data-tour-at": chuoi`m-${s.id}`, className: chuoi`qtr-ni${on ? " on" : ""}`, style: doc ? mau(s.ic || g.ic) : mauCon(g, s), "aria-current": on ? "page" : void 0, children: [
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC[s.ic || g.ic] }),
               /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: s.menu || s.name }),
               ch ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("i", { className: "qtr-dot", title: "Có thay đổi chưa xuất bản" }) : null,
