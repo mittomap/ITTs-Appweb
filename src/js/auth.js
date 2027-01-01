@@ -19,10 +19,10 @@
   const lr = (k) => { try { r0.call(L, k); } catch (e) { /* bỏ qua */ } };
   const sg = (k) => { try { return g0.call(SS, k); } catch (e) { return null; } };
   const sset = (k, v) => { try { s0.call(SS, k, v); } catch (e) { /* bỏ qua */ } };
-  /* Lối vào trang quản trị bằng mật khẩu dùng chung (admin / 12345), chỉ tới được phần soạn nội dung. Đổi thành false là tắt hẳn: trang quản trị chỉ nhận mật khẩu máy chủ, như lúc bán thật.
-     Chỉ tắt khi anh báo đã đăng nhập được bằng mật khẩu máy chủ, không thì không ai vào sửa nội dung được (31/12/2026) */
+  /* Lối vào trang quản trị bằng mật khẩu dùng chung (admin / 12345), chỉ tới được phần soạn nội dung. Đổi thành false là tắt hẳn: trang quản trị chỉ nhận mật khẩu admin, như lúc bán thật.
+     Chỉ tắt khi anh báo đã đăng nhập được bằng tài khoản quản trị, không thì không ai vào sửa nội dung được (31/12/2026) */
   const LOI_CHUNG = true;
-  const PASS = '12345', OK = 'itts-ad-ok'; /* OK: lần cuối máy này đăng nhập quản trị bằng mật khẩu máy chủ */
+  const PASS = '12345', OK = 'itts-ad-ok'; /* OK: lần cuối máy này đăng nhập quản trị bằng tài khoản quản trị */
   const BUILTIN = { demo: { id: 'demo', name: 'Học viên mẫu', role: 'student' }, admin: { id: 'admin', name: 'Quản trị', role: 'admin' },
     /* Học thử (22/12/2026, 31/12/2026): học viên mẫu, dữ liệu chỉ trong tab, không đăng nhập bằng mật khẩu, không nhớ sang tab mới */
     thu: { id: 'thu', name: 'Bạn học thử', role: 'student', trial: true } };
@@ -146,11 +146,11 @@
       if (!id || !pw) return 'Bạn nhập tài khoản và mật khẩu nhé.';
       /* Tài khoản mẫu dời sang trang Học thử (anh 31/12/2026): hộp đăng nhập không mở nữa, mật khẩu nào cũng vậy */
       if (id === 'demo') return opt && opt.adminOnly ? 'Trang quản trị cần tài khoản quản trị.' : (A.UI_TEXT || {}).demoDoi || 'Tài khoản mẫu nay ở trang Học thử, bạn vào xem không cần đăng nhập.';
-      /* Đang bán thật: mật khẩu quản trị là mật khẩu máy chủ (admin.js hỏi máy chủ rồi gọi enterAdmin), mật khẩu mẫu ai cũng biết nên không mở được gì */
+      /* Đang bán thật: mật khẩu quản trị là mật khẩu admin (admin.js hỏi máy chủ rồi gọi enterAdmin), mật khẩu mẫu ai cũng biết nên không mở được gì */
       if (id === 'admin' && this.adminSafe()) return opt && opt.adminOnly ? 'Mật khẩu chưa đúng.' : 'Tài khoản này chỉ dùng ở trang quản trị.';
       if (BUILTIN[id] && !BUILTIN[id].trial) { if (pw !== PASS) return 'Mật khẩu chưa đúng.';
-        /* mật khẩu dùng chung ai cũng biết: vào từ cửa nào cũng gỡ mật khẩu máy chủ người trước để lại trên máy, không thì mở được dữ liệu học viên */
-        if (id === 'admin') { lr('itts-mq-key'); lr('itts-mq-cfgsent'); lr('itts-ad-soan'); } go(id); return ''; }
+        /* mật khẩu dùng chung ai cũng biết: vào từ cửa nào cũng gỡ mật khẩu admin người trước để lại trên máy, không thì mở được dữ liệu học viên */
+        if (id === 'admin') { lr('itts-mq-key'); lr('itts-mq-cfgsent'); try { ['itts-ad-mo', 'itts-ad-doi'].forEach((k) => sessionStorage.removeItem(k)); } catch (e) { /* trình duyệt chặn bộ nhớ */ } } go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
       if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';
@@ -159,7 +159,8 @@
       if (!who || who === 'thu') moveGuest(a.id);
       go(a.id); return '';
     },
-    adminSafe: () => !!((!LOI_CHUNG || (A.selling && A.selling())) && A.afi && A.afi.api && A.afi.api()),
+    adminSafe: () => !!((!LOI_CHUNG || lg('itts-ad-tk') === '1' /* đã có tài khoản quản trị thật (cua.js hỏi máy chủ) */ || (A.selling && A.selling())) && A.afi && A.afi.api && A.afi.api()),
+    laChung: (u, p) => String(u || '').trim().toLowerCase() === 'admin' && p === PASS && !A.auth.adminSafe(), /* gõ đúng mật khẩu dùng chung, và lối đó còn mở */
     enterAdmin() { ls(OK, String(Date.now())); go('admin'); },
     adminOk() { ls(OK, String(Date.now())); },
     /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ số này có tài khoản chưa) */

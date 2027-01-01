@@ -365,7 +365,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     const LATER = ['savebar', 'er-update']; /* chỉ hiện khi có thay đổi chưa lưu / khi mở một hồ sơ */
     const p = await b.newPage({ viewport: { width: 1280, height: 800 } }); const errs = []; /* Máy chủ Apps Script đã điền sẵn (bản Sheet đăng ký cũ, chưa có mentor.gs): trả lời như bản cũ để kiểm app vẫn chạy demo */ await p.route(/script\.google\.com/, (r) => r.fulfill({ status: 200, contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: '{"ok":true,"sheet":"ITTs - App data"}' }));
     p.on('pageerror', (e) => errs.push(e.message));
-    await p.addInitScript(() => { if (location.protocol !== 'about:') localStorage.setItem('itts-mq-key', 'thu-smoke'); }); /* mục có dữ liệu học viên chỉ mở khi máy nhớ mật khẩu máy chủ (cua.js) */
+    await p.addInitScript(() => { if (location.protocol !== 'about:') localStorage.setItem('itts-mq-key', 'thu-smoke'); }); /* mục có dữ liệu học viên chỉ mở khi máy nhớ mật khẩu admin (cua.js) */
     await p.goto(ORIGIN + 'admin.html#/tong-quan'); await p.waitForTimeout(300);
     const ADM_PAGE = await p.evaluate(() => Object.fromEntries(Object.entries(window.App.ADMIN_TOUR_PAGES).filter(([k]) => k !== 'examreg').map(([k, P]) => [k, P.go()])));
     for (const [pg, route] of Object.entries(ADM_PAGE)) {

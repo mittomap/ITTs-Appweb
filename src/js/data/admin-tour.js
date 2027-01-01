@@ -128,7 +128,7 @@
     S('mteam', 'mt-list', 'Danh sách Mentor', 'Mỗi Mentor có một thẻ, gồm tên học viên nhìn thấy và mã đăng nhập. Khi Mentor nghỉ, bạn chọn Tạm khóa rồi bấm Lưu thay đổi.'),
     S('mteam', 'mt-code', 'Mã đăng nhập', 'Khi bạn bấm Tạo mã đăng nhập, app hiện mã và link để gửi cho Mentor. Bạn không xem lại mã được về sau. Nếu Mentor quên, bạn tạo mã mới và mã cũ sẽ ngừng dùng được ngay.', 'think'),
     S('mtiss', 'mt-issues', 'Sự cố Mentor báo', 'Khi Mentor báo sự cố ở Cổng Mentor, sự cố hiện ở đây kèm số đỏ trên menu. Xử lý xong, bạn bấm Đã xử lý. Sự cố cũ vẫn xem lại và mở lại được ở cuối trang.', 'hi'),
-    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Đăng nhập trang quản trị bằng mật khẩu máy chủ thì xem được các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
+    S('mentorq', 'mq-server', 'Mới: Nối máy chủ và Zoom', 'Ô này cho biết máy chủ đã kết nối chưa và Zoom đã sẵn sàng chưa. Đăng nhập trang quản trị bằng tài khoản quản trị thì xem được các phòng, lưu tài khoản Mentor và cộng bù.', 'hi'),
     S('mentorq', 'mq-zoom', 'Mới: phòng và tài khoản Zoom', 'Bạn đổi phòng Zoom hoặc đổi cả tài khoản Zoom ngay tại đây. Dán lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã và link. Máy chủ hỏi Zoom trước rồi mới lưu, đổi nhầm thì bấm Quay lại cấu hình trước.', 'think'),
     S('mentorq', 'mq-rooms', 'Mới: Mentor đang trực', 'Mỗi phòng có một dòng, ghi Mentor nào đang trực và đang làm gì. Nếu Mentor làm sai quy định, bạn bấm Mời ra và khóa. Mentor sẽ rời phòng ngay, học viên trở về đầu hàng chờ và tài khoản bị tạm khóa. Bạn mở lại ở thẻ Tài khoản.', 'think'),
     S('mentorq', 'mq-turns', 'Mới: lượt đã gặp và cộng bù', 'Với Mentor theo ngày, lượt đầu tiên trong ngày trừ 1 ngày. Nếu có sai sót như video lỗi, Mentor vắng hay trừ nhầm, bạn bấm Cộng bù và ghi lý do. Học viên được cộng lại ngày và thấy lý do trong app.', 'ok'),
@@ -147,7 +147,7 @@
     S('choduyet', 'cd-ds', 'Chính sách chờ duyệt', 'Leader soạn ưu đãi, đợt tài trợ thì nằm ở đây. Bạn so cột Đang chạy với cột Xin đổi thành, rồi bấm Duyệt hoặc Từ chối.', 'hi'),
 
     /* Đăng ký thi */
-    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Đăng nhập bằng mật khẩu máy chủ là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
+    S('examregs', 'er-filter', 'Đăng ký theo trạng thái', 'Đăng nhập bằng tài khoản quản trị là thấy danh sách. Mục Đang xử lý có mọi đăng ký chưa xong, đăng ký gấp nằm trên cùng. Bạn bấm Mở để xem thông tin và tuần học viên muốn thi.', 'hi'),
     S('examregs', 'er-links', 'Tra lịch thi', 'Danh bạ đơn vị tổ chức thi có link tới trang lịch của từng nơi. Học viên không thấy danh bạ này.', 'think'),
     S('examreg', 'er-update', 'Cập nhật cho học viên', 'Tìm được lịch thì bạn chọn Chờ học viên chốt lịch, ghi nơi thi, ngày thi, lệ phí. Học viên bấm đồng ý trong app thì bạn đăng ký rồi chuyển sang Đã đăng ký thi.', 'hi'),
 
@@ -206,7 +206,7 @@
     G('Bán hàng', 'Đổi gợi ý học tiếp (khi bán lẻ khóa)', 'Chỉ dùng khi tắt Bán theo tháng. Khi đổi khóa gợi ý, chạy giảm thêm cho học viên nâng cấp, hoặc tạm ẩn thẻ nâng cấp.', [
       'Tắt Bán theo tháng thì mục này hiện ở menu: Bán hàng › Gợi ý học tiếp (khi bán lẻ khóa).', 'Khóa gợi ý: để trống là tự theo lộ trình, hoặc điền mã khóa trung tâm muốn gợi ý.', 'Giá nâng cấp tự tính: giá Trọn bộ trừ số học viên đã trả cho khóa lẻ cùng kỳ thi. Muốn giảm thêm thì điền Giảm thêm (đồng).', 'Có giảm thêm thì đặt số giờ đếm ngược (từ lần đầu học viên thấy) hoặc ngày kết thúc chung.', 'Sửa nhãn, lời mời, chữ trên nút nếu cần. Tắt Đang mời nâng cấp để ẩn thẻ.', 'Lưu, mở app xem trang Khóa học và trang thanh toán, rồi xuất bản.'], '#/uu-dai-khoa-them', 'upsell'),
     G('Bán hàng', 'Bật bán thật', 'Khi đã có số tài khoản, người trực đơn và giá đã chốt.', [
-      'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Đăng nhập bằng mật khẩu máy chủ. Từ lúc bật, trang quản trị chỉ nhận mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
+      'Mở Tổng quan › Sẵn sàng mở bán, làm hết các dòng ghi Còn thiếu.', 'Đăng nhập bằng tài khoản quản trị. Từ lúc bật, trang quản trị chỉ nhận mật khẩu đó.', 'Gạt Đang bán thật và Hiện trên Google, rồi xuất bản.', 'Tự mua thử một đơn nhỏ từ điện thoại, xác nhận đơn, xem khóa có mở không.'], '#/mo-ban', ''),
     G('Cài đặt', 'Đổi mã Facebook, Google để đo quảng cáo', 'Khi đổi Pixel, Tag Manager hoặc xác minh lại tên miền app.', [
       'Mở Cài đặt › Đo lường quảng cáo.', 'Dán mã vào đúng ô. Ô chỉ nhận mã, không nhận cả đoạn script.', 'Muốn ngừng đo thì gạt công tắc sang Đang tắt.', 'Xuất bản, đợi khoảng một phút rồi mới bấm Xác minh bên Facebook hoặc Google.'], '#/do-luong', ''),
     G('Bán hàng', 'Học viên quên mật khẩu', 'Khi học viên nhắn không đăng nhập được.', [

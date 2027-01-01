@@ -80,9 +80,12 @@ function nvMk() { var C = 'abcdefghjkmnpqrstuvwxyz23456789', h = mqHash(Utilitie
 function nvBam(phone, mk) { return mqHash('tk|' + Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, 'itts-tk|' + phone + '|' + mk, Utilities.Charset.UTF_8).map(function (b) { return ('0' + (b & 255).toString(16)).slice(-2); }).join('')); }
 function nvNgay(s) { return !s || maNgay(String(s)); }
 
+/* Đã có Giám đốc hay Admin nào vào được bằng tài khoản của mình chưa. Ai hỏi cũng trả, chỉ có hay không: trang đăng nhập dựa vào đây để đóng lối cũ (admin / 12345, MENTOR_KEY) */
+function nvCoQt() { return nvDs().some(function (e) { return nvTop(e.vt) && e.on && e.act && !(tkFind(e.phone) || {}).khoa; }); }
 /* Chỉ đọc, không giữ khóa ghi */
 function nvDoc(p) {
   var act = String(p.action).replace(/^mentor_nv_/, '');
+  if (act === 'cua') return { ok: true, tk: nvCoQt() ? 1 : 0 };
   if (act === 'toi') { if (p.nvId) { var e = nvTim(p.nvId); return { ok: true, ten: p.by, vt: e.vt, ld: e.ld ? 1 : 0, mt: e.mt || '' }; } return tkAdmOk(p.key) ? { ok: true, ten: '', vt: 'director', ld: 0, mt: '', chu: 1 } : tkErr('key'); }
   if (!tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('key'); }
   if (act === 'sale') return { ok: true, ds: nvSale(p).map(function (e) { return { id: e.id, ten: e.ten || '', ld: e.ld ? 1 : 0 }; }) };
@@ -130,6 +133,19 @@ function nvDuyet(p, by) {
   if (ok && r.loai === 'sponsorship') { var e = tkFind(r.ai), k = afiDuyet(r.d, ((e || {}).name || r.ai) + ' (duyệt: ' + (by || 'quản trị') + ')'); if (!k.ok) return k; }
   r.st = ok ? 'approved' : 'rejected'; r.duyet = by || 'Quản trị'; r.ly = ly; r.luc = Date.now(); nvXinLuu(r); SpreadsheetApp.flush(); return ok && r.loai === 'discount' ? { ok: true, xb: 0 } : { ok: true };
 }
+function nvKhoa(e, h) { var han = (Date.now() + NV_HAN).toString(36); return ['nv1', e.id, han, nvKy(e.id, han, h)].join('.'); }
+/* Tài khoản Giám đốc đầu tiên, hoặc Giám đốc quên mật khẩu (01/01/2027). Cần MENTOR_KEY do chính người gửi gõ: người đang đăng nhập bằng tài khoản (nvCua đã đổi khóa giúp) không dùng được, không thì Admin tự nâng mình lên Giám đốc */
+function nvDau(p) {
+  if (p.nvId || !tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('ma'); }
+  var phone = tkPhone(p.phone), ten = ordTkStr(p.ten, 80), m = tkMark(p.pk), now = Date.now(), L = nvDs(); if (!phone || !ten || !m) return tkErr('bad');
+  if (L.some(function (x) { return x.phone === phone && x.on && x.vt !== 'director'; })) return tkErr('trung');
+  var e = L.filter(function (x) { return x.phone === phone && x.vt !== 'sponsorship'; })[0], o = tkFind(phone), h = mqHash('tk|' + m); if (o && o.khoa) return tkErr('khoa');
+  if (o && !(e && e.vt === 'director') && p.co !== '1') return { ok: false, error: 'co', ten: o.name || '', nv: L.some(function (x) { return x.phone === phone; }) ? 1 : 0 }; /* số đang là tài khoản học viên, hoặc nhân viên đã nghỉ: xem đúng tên rồi mới nối */
+  if (!o) { o = { phone: phone, at: now, up: now, rev: 0, devs: [], cap: [], nv: 1 }; } o.name = ten; o.h = h; o.tmp = ''; o.reset = 0; o.tam = 0; o.devs = []; tkSave(o, o._data || '');
+  if (!e) e = { id: Utilities.getUuid(), so: L.reduce(function (n, x) { return x.vt === 'sponsorship' ? n : Math.max(n, x.so); }, 0) + 1, phone: phone, ngay: '', note: '', at: now, by: 'Mã cài đặt' };
+  Object.assign(e, { vt: 'director', ld: 0, ql: '', mt: '', on: 1, inv: '', act: e.act || now, last: now, up: now, upBy: 'Mã cài đặt' }); nvLuu(e, ten); CacheService.getScriptCache().remove('nv_sai_' + phone); SpreadsheetApp.flush();
+  return { ok: true, key: nvKhoa(e, h), ten: ten, vt: 'director', ld: 0, mt: '' };
+}
 function nvVao(p) {
   var phone = tkPhone(p.phone), now = Date.now(), C = CacheService.getScriptCache(), k = 'nv_sai_' + phone, n = +(C.get(k) || 0), sai = function () { C.put(k, String(n + 1), 900); return tkErr('pass'); };
   if (!phone || !tkMark(p.pk) || mqProp('MENTOR_KEY').length < 8) return tkErr('pass'); if (n >= 10) return tkErr('busy');
@@ -137,12 +153,12 @@ function nvVao(p) {
   var moi = !e.act || !!e.inv, h = mqHash('tk|' + tkMark(p.pk)); if (h !== (moi ? e.inv : o.h)) return sai(); if (!e.on || o.khoa) return tkErr('khoa');
   if (moi) { o.h = h; o.tmp = ''; o.reset = 0; o.tam = 0; o.devs = []; tkSave(o, o._data); }
   e.act = e.act || now; e.inv = ''; e.last = now; nvLuu(e, o.name); C.remove(k); SpreadsheetApp.flush();
-  var han = (now + NV_HAN).toString(36); return { ok: true, key: ['nv1', e.id, han, nvKy(e.id, han, h)].join('.'), ten: o.name, vt: e.vt, ld: e.ld ? 1 : 0, mt: e.mt || '' };
+  return { ok: true, key: nvKhoa(e, h), ten: o.name, vt: e.vt, ld: e.ld ? 1 : 0, mt: e.mt || '' };
 }
 /* Gọi từ mentorRoute, đã giữ khóa ghi */
 function nvRoute(p) {
   var act = String(p.action).replace(/^mentor_nv_/, ''), now = Date.now(), lon = !p.nvId || p.nvVt === 'director' /* Giám đốc, hoặc vào bằng mật khẩu máy chủ */, by = ordTkStr(p.by, 60), e, o, mk;
-  if (act === 'vao') return nvVao(p);
+  if (act === 'vao') return nvVao(p); if (act === 'dau') return nvDau(p);
   if (!tkAdmOk(p.key)) { Utilities.sleep(1200); return tkErr('key'); }
   if (act === 'gui') { var g = nvGui(p); SpreadsheetApp.flush(); return g; } if (act === 'duyet') return nvDuyet(p, by);
   if (act === 'rut') { var x0 = nvXin().filter(function (r) { return r.id === String(p.id || '') && r.ai === p.nvTk && r.st === 'pending'; })[0]; if (!x0) return tkErr('xong'); x0.st = 'withdrawn'; x0.luc = now; nvXinLuu(x0); return { ok: true }; }

@@ -127,7 +127,7 @@ export function nhanVien() {
                   </button>
                 ) : null}
               </div>
-              {g.L.length ? <Nhanh L={g.L} goc /> : <p className="qtr-mute mt-1">{g.k === 'director' ? 'Chưa có ai. Người giữ mật khẩu máy chủ đang có quyền này.' : 'Chưa có ai.'}</p>}
+              {g.L.length ? <Nhanh L={g.L} goc /> : <p className="qtr-mute mt-1">{g.k === 'director' ? 'Chưa có ai. Người giữ mật khẩu admin đang có quyền này.' : 'Chưa có ai.'}</p>}
               {g.k === 'sponsorship' ? (
                 <p className="qtr-mute mt-2">
                   {'Trưởng nhóm câu lạc bộ là người ngoài trung tâm, vào trang riêng bằng mã. Xem ở '}

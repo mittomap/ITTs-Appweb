@@ -458,7 +458,10 @@ export function todoCard() {
           <span className="exp-ic" aria-hidden="true">
             {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
           </span>
-          <p>Bạn đang ở phần chỉ soạn nội dung nên ở đây chưa có đơn, bài nộp, câu hỏi Mentor và phản ánh gửi từ máy học viên.</p>
+          <p>
+            Bạn đang ở phần chỉ soạn nội dung nên ở đây chưa có học viên, đơn, bài nộp và câu hỏi Mentor. Muốn xem, bạn bấm Mở đủ mọi mục ở menu rồi đăng nhập bằng mật
+            khẩu admin.
+          </p>
         </div>
       ) : null}
     </section>

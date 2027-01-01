@@ -175,7 +175,7 @@
   function snap() { undo.push(chup()); if (undo.length > 60) undo.shift(); redo = []; }
   function restore(from, to) { if (!from.length) return; to.push(chup()); const o = from.pop(); SKEYS.forEach((k) => { W[k] = moLai(o[k]); }); changed(true); }
   /* Bản Next.js: nháp bài học, đề nằm chung trên máy chủ (next/khach/kho.ts) */
-  const KHO = window.ITTS_KHO, khoTx = () => (status !== 'saved' || !savedAt || KHO.st === 'xong' ? '' : KHO.st === 'gui' ? 'Đang lưu lên máy chủ…' : KHO.st === 'khoa' ? 'Nháp chỉ ở máy này, cần đăng nhập bằng mật khẩu máy chủ' : KHO.st === 'loi' ? 'Chưa gửi lên máy chủ, nháp còn ở máy này' : '');
+  const KHO = window.ITTS_KHO, khoTx = () => (status !== 'saved' || !savedAt || KHO.st === 'xong' ? '' : KHO.st === 'gui' ? 'Đang lưu lên máy chủ…' : KHO.st === 'khoa' ? 'Nháp chỉ ở máy này, cần đăng nhập bằng tài khoản quản trị' : KHO.st === 'loi' ? 'Chưa gửi lên máy chủ, nháp còn ở máy này' : '');
   if (KHO) KHO.nghe.push(() => lai('luu'));
   const stTx = () => (KHO && khoTx() ? khoTx() : status === 'saving' ? 'Đang lưu…' : status === 'fail' ? 'Chưa lưu được' : savedAt ? 'Đã lưu nháp lúc ' + A.mq.hm(savedAt) : SKEYS.some((k) => M.isDraft(k)) ? 'Có bản nháp, học viên chưa thấy' : 'Chưa sửa gì');
   function setStatus(s) { if (s === 'saved') savedAt = Date.now(); status = s; lai('luu'); }

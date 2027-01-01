@@ -199,7 +199,7 @@ export function bam(a: string, b: any) {
           res.demo || res.locked
             ? 'Đã mời ' + by + ' ra và khóa tài khoản'
             : res.byKey
-              ? 'Đã đóng phòng. Người này vào bằng mật khẩu máy chủ nên không khóa được; muốn chặn thì nhờ người phụ trách kỹ thuật đổi mật khẩu đó'
+              ? 'Đã đóng phòng. Người này vào bằng tài khoản quản trị nên không khóa được; muốn chặn thì nhờ người phụ trách kỹ thuật đổi mật khẩu đó'
               : 'Đã đóng phòng. ' + by + ' không có trong danh sách Tài khoản nên chưa khóa được',
         );
         K.rerender();
@@ -417,19 +417,12 @@ export function bam(a: string, b: any) {
     A.mq.devNoti().then(() => K.rerender());
     return;
   }
-  if (a === 'mpsdt') {
-    const NV = (A as any).nvQt;
-    NV.mpSdt = !NV.mpSdt;
-    S.MEERR = '';
-    K.render();
-    const i = K.root.querySelector<any>(NV.mpSdt ? '#mp-sdt' : '#mp-code');
-    if (i) i.focus();
-    return;
-  }
   if (a === 'mptokfill') {
     const i = K.root.querySelector<any>('#mp-code');
     if (i) {
       i.value = mpTok();
+      const u = K.root.querySelector<any>('#mp-sdt');
+      if (u) u.value = '';
       i.focus();
     }
     return;
@@ -601,7 +594,7 @@ export function bam(a: string, b: any) {
           ? 'Máy chủ chưa trả lời như máy chủ Hỏi Mentor. Kiểm tra địa chỉ /exec, quyền truy cập "Bất kỳ ai", file mentor.gs và đã triển khai Phiên bản mới chưa'
           : 'Máy chủ trả lời. Zoom: ' +
               (r.zoom ? 'đã có khóa' : 'chưa có khóa') +
-              ' · Mật khẩu máy chủ: ' +
+              ' · Mật khẩu admin: ' +
               (r.key ? 'đã đặt' : 'chưa đặt') +
               (r.rooms ? ' · Phòng Zoom: ' + Object.keys(r.rooms).length : ''),
       );

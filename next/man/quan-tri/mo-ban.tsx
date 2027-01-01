@@ -68,7 +68,7 @@ export function page() {
           </label>
         </div>
         <p className="qtr-help">
-          Bật thì app bỏ nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng mật khẩu máy chủ. Học viên
+          Bật thì app bỏ nút điền thông tin mẫu, tài khoản mẫu và mã giảm 100%. Trang quản trị đăng nhập bằng tài khoản quản trị. Học viên
           thấy sau khi bạn xuất bản.
         </p>
         {on && pay.length ? (
