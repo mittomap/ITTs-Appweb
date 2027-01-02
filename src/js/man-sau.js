@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu e67b666e2edffb04 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 76ef0597f57b65e8 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -243,7 +243,7 @@
             }
           ),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "btn b-o btn-sm", href: import_app3.A.url.notebook(), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "cards", s: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "soTay", s: 16 }),
             " Sổ tay của tôi" + (luu ? ` (${luu})` : "")
           ] })
         ] })
@@ -298,7 +298,7 @@
         /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "row gap-2.5", children: [
           /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.TocDoDoc, {}),
           /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("a", { className: "btn b-o btn-sm", href: import_app3.A.url.notebook(), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "cards", s: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "soTay", s: 16 }),
             " Sổ tay của tôi"
           ] })
         ] })
@@ -13705,7 +13705,7 @@
           "aria-haspopup": "dialog",
           "aria-label": "Mở " + ten.charAt(0).toLowerCase() + ten.slice(1),
           children: [
-            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: h.vocab ? "cards" : "book", s: 16 }),
+            /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: h.vocab ? "soTay" : "book", s: 16 }),
             /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("span", { children: ten })
           ]
         }
@@ -14249,7 +14249,7 @@
     );
   }
   var ChuaToi = ({ truoc }) => /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)(import_jsx_runtime54.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_chung65.Icon, { ve: "bulb", s: 12 }),
+    /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_chung65.Icon, { ve: "bulb", s: 14 }),
     " " + import_app62.A.skipText("skipBadge", { prev: truoc })
   ] });
   function MucCuoi({ M }) {
@@ -14474,7 +14474,7 @@
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime54.jsxs)("p", { className: "mx-4.5 mt-3.5 mb-4.5 text-12 text-mute flex gap-1.5 items-center", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_chung65.Icon, { ve: "bulb", s: 13 }),
+          /* @__PURE__ */ (0, import_jsx_runtime54.jsx)(import_chung65.Icon, { ve: "bulb", s: 14 }),
           " " + (moHet ? `Các bài và phần đang mở hết. Bạn tắt nút gạt nếu muốn học theo thứ tự (cần đạt ${import_app62.A.passPct()}%).` : `Bạn nên học lần lượt và làm đúng từ ${import_app62.A.passPct()}% rồi sang phần sau. Nếu muốn học trước phần nào, bạn bấm vào phần đó để mở.`)
         ] })
       ] })

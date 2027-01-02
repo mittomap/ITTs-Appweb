@@ -8,19 +8,22 @@ import { GOC } from './env.mjs';
 import { moTs } from './goi-ts.mjs';
 
 const U = process.env.TEST_DATABASE_URL || ''; if (!/\/\w+_test(\?|$)/.test(U)) { console.error('Cần TEST_DATABASE_URL trỏ tới database thử có tên kết thúc bằng _test'); process.exit(1); }
-const KEY = 'test-key-123', S = 'http://127.0.0.1:9/sheet'; Object.assign(process.env, { URL_DATABASE: U, MENTOR_KEY: KEY, DATA_KEY: '01'.repeat(32), SHEET_API: S });
+const KEY = 'test-key-123'; Object.assign(process.env, { URL_DATABASE: U, MENTOR_KEY: KEY, DATA_KEY: '01'.repeat(32) });
 if (spawnSync(process.execPath, [path.join(GOC, 'scripts/tao-bang.mjs')], { stdio: 'inherit', env: process.env }).status) process.exit(1);
 const { xuLy, db, pool, quenTaiTro, afiLuat } = await moTs("export { xuLy } from './may-chu'; export { db, pool } from './db'; export { quenTaiTro } from './may-chu/tai-tro'; export { default as afiLuat } from '../.goi/afi-luat.mjs';", 'kiem-tai-tro');
 const ca = createRequire(import.meta.url)('../../scripts/tai-tro-ca.js'), q = async (s, v) => (await db.query(s, v)).rows, goi = async (o) => JSON.parse(JSON.stringify(await xuLy({ ...o })));
 let hong = 0, dung = 0; const la = (t, ok, x = '') => { console.log(ok ? '  ✓' : '  ✗', t, ok ? '' : JSON.stringify(x).slice(0, 500)); if (ok) dung++; else hong++; };
 await db.query('truncate sponsor_records, sponsor_codes, sponsor_logs cascade');
 
-/* Chưa giữ mã: chuyển tiếp về Sheet, không tự tạo mã, không gọi vòng */
-const that = globalThis.fetch, nhan = []; globalThis.fetch = async (u, o) => { if (String(u) !== S) throw new Error('gọi lạ: ' + u); nhan.push(Object.fromEntries(o.body)); return new Response('{"ok":true,"tuSheet":1}'); };
-let r = await goi({ action: 'mentor_afi_look', code: 'ABCD2345', key: 'x', _ip: '1.1.1.1' }); la('chưa có dữ liệu: hỏi bản Sheet, không gửi mật khẩu', r.tuSheet === 1 && nhan.length === 1 && nhan[0].action === 'mentor_afi_look' && !nhan[0].key && !nhan[0]._ip, nhan);
-r = await goi({ action: 'mentor_afi_look', code: 'ABCD2345', qua: '1' }); la('Sheet cũng chưa giữ mã: dừng, không gọi vòng', r.error === 'net' && nhan.length === 1, r);
-r = await goi({ action: 'mentor_afi_admin', key: KEY }); la('quản trị ở bản chưa giữ mã: báo chưa dùng được', r.error === 'old', r); la('không tạo dòng nào', !(await q('select 1 from sponsor_records')).length);
-globalThis.fetch = that;
+/* Database mới, chưa nhập từ Sheet: trống sạch, không trường demo, không ITTs, không gọi ra ngoài */
+const that = globalThis.fetch; let ngoai = 0; globalThis.fetch = async () => { ngoai++; throw new Error('gọi ra ngoài'); };
+let r = await goi({ action: 'mentor_afi_ping' }); la('database mới: không có nút demo nào', r.ok && !r.demo.length && !r.vh, r);
+for (const tok of ['TN-SMVH-2026-SAOM', 'TN-VLUV-2026-CLBA', 'TN-ITTS-2026-TUVA']) { r = await goi({ action: 'mentor_afi_me', tok }); la('mã trưởng nhóm công khai không vào được: ' + tok.slice(3, 7), r.error === 'tok', r); }
+r = await goi({ action: 'mentor_afi_look', code: 'ABCD2345' }); la('mã lạ: báo sai, không hỏi bản Sheet', r.ok === false && ngoai === 0, [r, ngoai]);
+r = await goi({ action: 'mentor_afi_admin', key: KEY }); la('quản trị thấy danh sách trống, không có thẻ trường demo', r.ok && !r.demo.length && !r.truong.length && !r.clb.length && !r.leads.length && !r.grants.length && !r.progs.length, r);
+r = await goi({ action: 'mentor_afi_vhnew', key: KEY, id: 'van-hien' }); la('không tạo được trường demo', r.ok === false, r); la('chưa ghi dòng nào: còn nhập từ Sheet được', !(await q('select 1 from sponsor_records')).length);
+r = await goi({ action: 'mentor_afi_truong', key: KEY, v: JSON.stringify({ name: 'Trường thật' }) }); la('tạo được đơn vị thật', r.ok && r.truong.length === 1, r); la('không có mã nào tự sinh', !(await q('select 1 from sponsor_codes')).length);
+globalThis.fetch = that; await db.query('truncate sponsor_records, sponsor_codes, sponsor_logs cascade');
 
 await db.query("insert into sponsor_records (record_type, code, data) values ('setting', 'nhap', '{\"luc\":1}')");
 const L = afiLuat({ sha: (s) => createHash('sha256').update(s, 'utf8').digest('hex'), rnd: () => [...randomBytes(32)] });

@@ -101,7 +101,7 @@ Một màn chỉ có một nguồn: chuyển xong thì xóa bản cũ trong `src
 | `man/nen/Khung.tsx` | Khung app: menu trái, thanh trên, thanh dùng thử, thanh tab, chỗ đặt màn (`#view`, `#full`). `app.js` gọi `A.khung(ô, màn, địa chỉ, sang màn mới?)`; mục nào hiện trên menu, nhánh có mục con (Luyện tập, Module khác) tính ở `A.menuCua` (`app.js`). Gói React chưa tới thì `app.js` vẽ `khungCho`: menu bấm được, chưa có cụm nút bên phải |
 | `man/nen/TheChan.tsx`, `KhongThay.tsx`, `man/bai-hoc/ChuaMo.tsx` | Thẻ mời đăng nhập, đề đang khóa; không tìm thấy; bài đang khóa, bài đang soạn |
 | `man/tai-tro/*`, `man/quan-tri/tai-tro.tsx` | [afi] Trang nhập mã, nhận voucher; khung trang quản trị tài trợ |
-| `lib/may-chu/tai-tro.ts` | [afi] Mã tài trợ trong PostgreSQL. Luật lấy nguyên từ `scripts/apps-script/afi-luat.gs` (`scripts/goi-ts.mjs`); chưa nhập dữ liệu thì chuyển tiếp về bản Sheet |
+| `lib/may-chu/tai-tro.ts` | [afi] Mã tài trợ trong PostgreSQL. Luật lấy nguyên từ `scripts/apps-script/afi-luat.gs` (`scripts/goi-ts.mjs`); database mới thì bắt đầu trống, không trường demo, không hỏi sang bản Sheet |
 | `man/module/*.tsx` | 7 màn Module khác |
 | `man/thi/*.tsx` | Đăng ký thi: danh sách, một đăng ký, biểu mẫu 3 bước. Dữ liệu, ngày tuần, máy chủ ở `A.thi` (`src/js/views/examreg.js`, admin dùng chung) |
 | `man/nen/duong.tsx` | Đường bài học: đường to, đường nhỏ, bậc thang. Khung thông tin bài vẫn ở `src/js/duong-buoi.js` |
