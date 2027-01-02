@@ -6,6 +6,7 @@ Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi ti
 
 - [app][web] **Đổi toàn bộ icon nét sang Tabler của react-icons** (anh yêu cầu): app, trang quản trị, Cổng Mentor, web, Quản trị web. Vẫn một màu, nét 2, màu menu giữ nguyên. Hình nằm ở một bảng `src/icon-bang.json`; docs/10 mục 94.
 - [app] **Tài trợ thành viên ở bản PostgreSQL bắt đầu trống**: không trường demo, không hỏi chung kho mã với Google Sheet, để app.thetutors.edu.vn là dữ liệu sạch. docs/luong/afi.md.
+- [app] **Đã đồng bộ lên app.thetutors.edu.vn** (anh yêu cầu): bản gốc 493220de, database lên phiên bản 24, chỉ thêm 10 bảng (mã giới thiệu, tài trợ, nhân viên, học viên, chính sách chờ duyệt). Còn chờ: anh tạo tài khoản Giám đốc đầu tiên ở đó. docs/luong/next-postgres.md, docs/so-do-database.
 
 ## 1/1/2027
 
