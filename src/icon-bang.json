@@ -1,0 +1,18 @@
+{
+  "coChu": "TbTextSize", "home": "TbHome", "book": "TbBook2", "test": "TbFileText", "chart": "TbChartBar", "user": "TbUser", "mark": "TbBookmark",
+  "back": "TbArrowLeft", "next": "TbChevronRight", "toi": "TbArrowRight", "prev": "TbChevronLeft", "down": "TbChevronDown", "up": "TbArrowUp", "len": "TbChevronUp", "xuong": "TbArrowDown",
+  "more": "TbDots", "phone": "TbPhone", "phoneOff": "TbPhoneOff", "grid": "TbLayoutGridAdd", "cart": "TbShoppingCart", "move": "TbArrowsMove", "resize": "TbArrowsDiagonal",
+  "timer": "TbStopwatch", "clock": "TbClock", "read": "TbBook", "cards": "TbCards", "layers": "TbStack2", "smile": "TbMoodSmile", "wrench": "TbTool",
+  "pen": "TbPencil", "mic": "TbMicrophone", "micOff": "TbMicrophoneOff", "chat": "TbMessage", "bulb": "TbBulb", "check": "TbCheck", "redo": "TbReload", "circle": "TbCircle",
+  "x": "TbX", "map": "TbMap2", "info": "TbInfoCircle", "alert": "TbAlertTriangle", "xCircle": "TbCircleX", "plus": "TbPlus", "video": "TbVideo", "videoOff": "TbVideoOff",
+  "clip": "TbPaperclip", "users": "TbUsers", "bell": "TbBell", "mentor": "TbChalkboardTeacher", "shield": "TbShield", "sparkle": "TbSparkles", "keyboard": "TbKeyboard",
+  "volume": "TbVolume", "headphones": "TbHeadphones", "image": "TbPhoto", "reg": "TbClipboardCheck", "cap": "TbSchool", "flameO": "TbFlame", "boltO": "TbBolt", "quote": "TbQuote",
+  "play": "TbPlayerPlayFilled", "pause": "TbPlayerPauseFilled", "stop": "TbPlayerStopFilled", "flame": "TbFlameFilled", "bolt": "TbBoltFilled", "sao": "TbStarFilled",
+  "gear": "TbSettings", "bank": "TbBuildingBank", "wallet": "TbWallet", "card": "TbCreditCard", "sachMo": "TbBook", "flag": "TbFlag", "award": "TbAward", "share": "TbShare2",
+  "copy": "TbCopy", "guide": "TbBook", "soTay": "TbNotebook", "help": "TbHelpCircle", "lock": "TbLock",
+  "calendar": "TbCalendar", "lich": "TbCalendarMonth", "speed": "TbGauge", "giaoVien": "TbUserStar", "tag": "TbTag", "star": "TbStar", "mail": "TbMail", "pin": "TbMapPin", "menu": "TbMenu2",
+  "edit": "TbPencil", "ext": "TbExternalLink", "globe": "TbWorld", "device": "TbDevices", "target": "TbTarget", "heart": "TbHeart", "tap": "TbHandClick", "messenger": "TbBrandMessenger",
+  "eye": "TbEye", "eyeOff": "TbEyeOff", "dash": "TbLayoutDashboard", "be": "TbMoodKid", "search": "TbSearch", "trash": "TbTrash", "undo": "TbArrowBackUp", "redoR": "TbArrowForwardUp",
+  "inbox": "TbInbox", "logout": "TbLogout", "ma": "TbTicket", "chu": "TbTypography", "chonCho": "TbTextScan2", "troChuot": "TbPointer", "grip": "TbGripVertical",
+  "mobile": "TbDeviceMobile", "desk": "TbDeviceDesktop", "side": "TbLayoutSidebar", "fileUp": "TbFileUpload", "paste": "TbClipboardText", "reload": "TbRefresh", "dl": "TbDownload", "upload": "TbUpload", "laptop": "TbDeviceLaptop", "expand": "TbMaximize", "link": "TbLink"
+}

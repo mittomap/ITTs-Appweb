@@ -6,7 +6,7 @@
   const isTh = (q) => q.kind === 'theory' || (q.kind === 'passage' && !!q.plain); /* bảng lý thuyết, hoặc bài giảng dạng chữ có bảng (nội dung từ OLMS) */
   const grammar = (S) => S.parts.filter((p) => /^grammar\d*$/.test(p.key));
   const richTh = (q) => `<section class="nt-th">${q.title ? `<b>${esc(q.title)}</b>` : ''}<div class="rich">${A.rich(q.text)}</div></section>`;
-  const speaker = `<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`;
+  const speaker = A.icon.volume(16);
   const hl = (ex, w) => { const e = esc(ex || ''), k = esc(w); const i = e.toLowerCase().indexOf(k.toLowerCase()); return i < 0 ? e : e.slice(0, i) + '<b>' + e.slice(i, i + k.length) + '</b>' + e.slice(i + k.length); };
 
   function vocabHTML(S) {
@@ -14,7 +14,7 @@
     if (!W.length) return '<p class="muted">Bài này chưa có thẻ từ vựng.</p>';
     return `<p class="nt-sum">${W.length} từ · đã thuộc <b>${n}</b></p><ul class="nt-words">${W.map((w) => `<li class="${K[w[0]] ? 'on' : ''}"><div class="nt-w"><b>${esc(w[0])}</b><span>${esc(w[1])}</span>${w[2] ? `<small>${hl(w[2], w[0])}</small>` : ''}</div>
       <div class="nt-act"><button class="nt-ib" data-ntsay="${esc(w[0])}" aria-label="Nghe ${esc(w[0])}">${speaker}</button><button class="nt-k" data-ntk="${esc(w[0])}" aria-pressed="${!!K[w[0]]}">${K[w[0]] ? icon.check(14) + ' Đã thuộc' : 'Đã thuộc?'}</button></div></li>`).join('')}</ul>
-      <a class="btn b-o btn-sm" href="${A.url.notebook()}">${icon.cards(16)} Mở toàn bộ Sổ tay của tôi</a>`;
+      <a class="btn b-o btn-sm" href="${A.url.notebook()}">${icon.soTay(16)} Mở toàn bộ Sổ tay của tôi</a>`;
   }
   function grammarHTML(S) {
     const G = grammar(S);
@@ -25,7 +25,7 @@
 
   /* Buổi có gì thì hiện sổ đó: có thẻ từ vựng → Sổ từ vựng, có lý thuyết ngữ pháp → Sổ ngữ pháp */
   A.notesHas = (S) => ({ vocab: S.parts.some((p) => p.pages.some((q) => q.kind === 'cards' && (!q.items /* khung buổi chưa tải nội dung */ || q.items.length))), grammar: grammar(S).some((g) => g.th || g.pages.some(isTh)) });
-  A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.cards(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong text-redI" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
+  A.notesBtns = (S, cls) => { const h = A.notesHas(S), w = A.mistakes ? A.mistakes.count(S) : 0; return (h.vocab ? `<button class="${cls}" data-notes="${S.id}:vocab">${icon.soTay(15)} Sổ từ vựng</button>` : '') + (h.grammar ? `<button class="${cls}" data-notes="${S.id}:grammar">${icon.book(15)} Sổ ngữ pháp</button>` : '') + (w ? `<button class="${cls} sn-wrong text-redI" data-notes="${S.id}:wrong">${icon.redo(15)} Sổ câu sai <i>${w}</i></button>` : ''); };
   let open = null;
   A.showNotes = (sid, tab) => {
     const S = A.findSession(sid); if (!S) return;

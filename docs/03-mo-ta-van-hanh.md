@@ -115,6 +115,7 @@ node scripts/kem-giang-test.js     # bài giảng nằm cạnh câu viết, câu
 node scripts/nghe-chung-test.js    # các câu nghe chung một đoạn: một màn, chấm một lượt, lời thoại, làm lại câu sai (~30 giây); smoke-test tự gọi
 node scripts/mot-cau-test.js       # NGUYÊN TẮC CỨNG: mỗi màn học một câu, quét mọi bài mọi khóa (docs/10 mục 57), khi sửa next/man/bai-hoc/, qt.js hoặc nội dung bài: ~5 phút; smoke-test tự gọi
 node scripts/tailwind-test.js      # lớp Tailwind: gõ sai, trùng tên lớp viết tay, hai file CSS sinh ra còn khớp mã (~1 giây, docs/17); smoke-test tự gọi
+node scripts/icon-test.js          # một bộ icon nét Tabler, không icon vẽ tay (docs/10 mục 94); smoke-test tự gọi
 node scripts/lop-chung-test.js     # tên lớp trạng thái (.cur, .on, .ok...) không được mang kiểu bố cục đứng một mình (dưới 1 giây); smoke-test tự gọi
 node scripts/bo-tim-test.js        # nháp cũ mở ra không còn chữ, ô nào về tim (content.js); smoke-test tự gọi
 node scripts/so-cau-test.js        # số câu ở đầu phần, dãy ô, màn xong, cột bài khớp nhau (docs/10 mục 60), quét mọi phần mọi khóa, khi sửa next/man/bai-hoc/, util.js (A.partTally, A.khongCham): ~1 phút; smoke-test tự gọi

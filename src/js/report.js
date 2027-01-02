@@ -3,7 +3,7 @@
    Máy này giữ một bản (localStorage 'itts-reports'; srv = máy chủ đã nhận). Chưa gửi được thì mời gửi qua Zalo như trước. */
 (function (A) {
   const KEY = 'itts-reports';
-  const FLAG = (s = 15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>`;
+  const FLAG = (s = 15) => A.icon.flag(s);
   A.REPORT_REASONS = ['Đáp án chưa đúng', 'Lỗi chính tả, ngữ pháp', 'Giải thích chưa rõ', 'Âm thanh, lời đọc có lỗi', 'Hiển thị bị lỗi', 'Khác'];
   A.reports = () => A.userBag.all(KEY); /* admin: gộp mọi tài khoản (auth.js) */
   const save = (list) => { try { A.userBag.save(KEY, list, 300); } catch (e) { /* bộ nhớ đầy */ } };

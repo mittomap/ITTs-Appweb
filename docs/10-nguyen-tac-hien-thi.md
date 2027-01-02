@@ -1063,3 +1063,12 @@ Vì sao bản cũ hỏng: câu hỏi, lời khuyên, tốc độ, Mentor, giá x
 - Nút thoát trong bài nói đúng nơi nó dẫn về (`A.loiRaBai`).
 - Trang chặng của khách không mời học thử (mục 89); nút chính là Tư vấn lộ trình.
 - Kiểm: `node scripts/khung-khach-test.js` (mọi lối vào, tải lại, Quay lại, mọi link trên trang khách, đăng nhập, đăng xuất).
+
+## 94. Một bộ icon nét: Tabler qua react-icons (02/01/2027, Team academic: "dùng bộ icon react", chọn "Cả app, kiểu nét một màu")
+
+- Mọi icon ở nút, menu, nhãn của app, trang quản trị, Cổng Mentor, web giới thiệu, Quản trị web là nhóm **Tabler Icons** (`Tb...`) của react-icons, giấy phép MIT. Không trộn nhóm khác, không vẽ tay, không dán SVG vào màn. Hình đặc (phát, dừng, ngọn lửa, tia chớp, ngôi sao) là bản `...Filled` của cùng nhóm.
+- Nét 2, màu theo chữ, như trước. Màu từng mục menu giữ nguyên (mục 67).
+- **Một nguồn:** `src/icon-bang.json` ghi tên icon của app ứng với hình nào của Tabler. Đổi hình hay thêm icon thì sửa bảng đó rồi chạy `build.sh` (`next/scripts/goi-icon.mjs` lấy đúng những hình trong bảng, ghi ra `src/js/icon-net.js`). Dùng: `A.icon.<tên>(cỡ)`, màn React `<Icon ve="tên" />`. Web đọc cùng bộ này khi đồng bộ từ app.
+- Cùng một việc thì cùng một hình ở mọi trang. Kỹ năng Nghe là tai nghe, không dùng lỗ tai (anh 31/12/2026).
+- Không thuộc bộ này: logo Zalo, Facebook, The Tutors; hình minh họa nhiều màu (mục 79); các bé; biểu đồ; nét bút đỏ ở trang Giáo viên 1-1.
+- Kiểm: `node scripts/icon-test.js` (icon vẽ tay, tên không có, lấy nhóm khác, nét lệch).

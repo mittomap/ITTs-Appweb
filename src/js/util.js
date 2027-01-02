@@ -296,7 +296,6 @@ window.App = window.App || {};
   let rzT = 0; let gocCu = null; window.addEventListener('resize', () => { if (gocCu === null) gocCu = goc; A.applyUiZoom(); /* áp ngay: các chỗ khác nghe resize sau đó đo đúng cỡ mới */ clearTimeout(rzT); rzT = setTimeout(() => { const before = gocCu; gocCu = null; if (goc !== before /* kéo cửa sổ rộng hẹp chỉ đổi cỡ, không vẽ lại trang */ && A.reroute && !window.ITTS_ADMIN) A.reroute(); }, 150); });
   if (DESK) { const re = () => A.applyUiZoom(); if (DESK.addEventListener) DESK.addEventListener('change', re); else if (DESK.addListener) DESK.addListener(re); }
 
-  const svg = (d, s = 20, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
   /* Vẽ lại không nháy (16/12/2026): so HTML mới với trang đang hiện, chỉ sửa chỗ khác. Phần tử có data-keep (khung Zoom đang chạy)
      được giữ nguyên tại chỗ, không bị gỡ ra gắn lại (gỡ ra gắn lại làm video nháy đen). Ô đang gõ giữ nguyên chữ; <details> giữ trạng thái mở */
   /* Hiệu ứng vào trang (18/12/2026, anh: "chuyển trang hơi kém"): vùng nội dung hiện dần và nhích lên 8px (0,24 giây). Chỉ hiện dần, không nhích (flat):
@@ -331,86 +330,17 @@ window.App = window.App || {};
     };
     kids(el, tpl.content);
   };
+  /* Bộ icon nét chung: Tabler Icons qua react-icons, một nhóm duy nhất (anh 02/01/2027). Hình nằm ở icon-net.js, sinh từ bảng src/icon-bang.json; thêm hay đổi icon thì sửa bảng đó, không vẽ tay (docs/10 mục 94).
+     A.icon.<tên>(cỡ): màu theo chữ, nét 2. CO_IC: cỡ khi không truyền, tên không có trong đó là 18 */
+  const CO_IC = { 16: 'mark back copy lock', 20: 'coChu home book test chart user more phone grid read cards pen reg pause stop sachMo guide', 22: 'play', 24: 'chat' }, coIc = (k) => +Object.keys(CO_IC).find((c) => CO_IC[c].split(' ').includes(k)) || 18;
+  const veIc = (k, s) => { const d = A.NET[k], dac = d[0] === '*'; return `<svg width="${s}" height="${s}" viewBox="0 0 24 24" ${dac ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"'} aria-hidden="true">${(dac ? d.slice(1) : d).split('|').map((x) => `<path d="${x}"/>`).join('')}</svg>`; };
   A.icon = {
-    coChu: (s) => svg('<path d="M21 15.5h-5"/><path d="M15.5 18v-4a3 3 0 0 1 6 0v4"/><path d="M4 14h7"/><path d="M2.5 18l5-12 5 12"/>', s),
-    home: (s) => svg('<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>', s),
-    book: (s) => svg('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>', s),
-    test: (s) => svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>', s),
-    chart: (s) => svg('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', s),
-    user: (s) => svg('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>', s),
-    mark: (s = 16) => svg('<path d="M6 3h12v18l-6-4.5L6 21z"/>', s),
-    back: (s = 16) => svg('<path d="M19 12H5M12 19l-7-7 7-7"/>', s),
-    next: (s = 18) => svg('<path d="M9 18l6-6-6-6"/>', s),
-    toi: (s = 18) => svg('<path d="M5 12h14M13 6l6 6-6 6"/>', s),
-    prev: (s = 18) => svg('<path d="M15 18l-6-6 6-6"/>', s),
-    more: (s) => svg('<circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/>', s),
-    phone: (s) => svg('<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>', s),
-    grid: (s = 20) => svg('<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/>', s),
-    cart: (s = 18) => svg('<circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L22 8H6.2"/>', s),
-    move: (s = 18) => svg('<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>', s),
-    resize: (s = 18) => svg('<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>', s),
-    timer: (s = 18) => svg('<circle cx="12" cy="14" r="8"/><path d="M12 10v4l2.5 2M9 2h6M12 2v4M19 7l1.5-1.5"/>', s),
-    clock: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', s),
     ear: (s = 18) => A.icon.headphones(s), // tên cũ (nháp admin, web còn lưu): cùng vẽ tai nghe, không dùng hình lỗ tai
-    read: (s) => svg('<path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>', s),
-    cards: (s) => svg('<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>', s),
-    layers: (s = 18) => svg('<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 12.5l9 5 9-5"/><path d="M3 17l9 5 9-5"/>', s),
-    smile: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M8 14.5a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/>', s),
-    wrench: (s = 18) => svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-8 8l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 8-8z"/>', s),
-    pen: (s) => svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>', s),
-    mic: (s = 18) => svg('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5"/>', s),
     /* Logo Zalo thật (anh, 30/12/2026): nền tròn trắng, chữ và nét xanh #0068FF nên hiện rõ trên nút xanh lẫn nền trắng. Vẽ lớn hơn cỡ gọi 1/3 để đọc được chữ. Nút có logo này tự đổi sang màu xanh: app.css .btn:has(.ic-zl). Web dùng cùng hình ở render.js */
     fb: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M16.7 15.5l.5-3.5h-3.3V9.8c0-1 .5-1.9 2-1.9h1.5v-3s-1.4-.2-2.7-.2c-2.7 0-4.5 1.6-4.5 4.6V12H7.1v3.5h3.1v8.4a12 12 0 0 0 3.7 0v-8.4z" fill="#fff"/></svg>`,
     zalo: (s = 24) => { const n = Math.round(s * 1.34); return `<svg class="ic-zl" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><g fill="#0068FF"><path d="M13 5C4 12 3 32 10 38c7 6 21 5 30 0-8 8-26 9-33 2C-1 32 2 11 13 5z"/><path stroke="#0068FF" stroke-width=".55" transform="translate(9.6 6.2) scale(1.36)" d="M12.49 10.2722v-.4496h1.3467v6.3218h-.7704a.576.576 0 01-.5763-.5729l-.0006.0005a3.273 3.273 0 01-1.9372.6321c-1.8138 0-3.2844-1.4697-3.2844-3.2823 0-1.8125 1.4706-3.2822 3.2844-3.2822a3.273 3.273 0 011.9372.6321l.0006.0005zM6.9188 7.7896v.205c0 .3823-.051.6944-.2995 1.0605l-.03.0343c-.0542.0615-.1815.206-.2421.2843L2.024 14.8h4.8948v.7682a.5764.5764 0 01-.5767.5761H0v-.3622c0-.4436.1102-.6414.2495-.8476L4.8582 9.23H.1922V7.7896h6.7266zm8.5513 8.3548a.4805.4805 0 01-.4803-.4798v-7.875h1.4416v8.3548H15.47zM20.6934 9.6C22.52 9.6 24 11.0807 24 12.9044c0 1.8252-1.4801 3.306-3.3066 3.306-1.8264 0-3.3066-1.4808-3.3066-3.306 0-1.8237 1.4802-3.3044 3.3066-3.3044zm-10.1412 5.253c1.0675 0 1.9324-.8645 1.9324-1.9312 0-1.065-.865-1.9295-1.9324-1.9295s-1.9324.8644-1.9324 1.9295c0 1.0667.865 1.9312 1.9324 1.9312zm10.1412-.0033c1.0737 0 1.945-.8707 1.945-1.9453 0-1.073-.8713-1.9436-1.945-1.9436-1.0753 0-1.945.8706-1.945 1.9436 0 1.0746.8697 1.9453 1.945 1.9453z"/></g></svg>`; },
-    chat: (s = 24) => svg('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>', s),
-    bulb: (s = 18) => svg('<path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>', s),
-    check: (s = 18) => svg('<path d="M5 12l5 5L20 7"/>', s),
-    redo: (s = 18) => svg('<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>', s),
-    circle: (s = 18) => svg('<circle cx="12" cy="12" r="8"/>', s),
-    x: (s = 18) => svg('<path d="M18 6L6 18M6 6l12 12"/>', s),
-    map: (s = 18) => svg('<path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20zM9 4v13.5M15 6.5V20"/>', s),
-    info: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', s),
-    alert: (s = 18) => svg('<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>', s),
-    xCircle: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M15 9l-6 6M9 9l6 6"/>', s),
-    plus: (s = 18) => svg('<path d="M12 5v14M5 12h14"/>', s),
-    video: (s = 18) => svg('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>', s),
-    videoOff: (s = 18) => svg('<path d="M10 6h4a2 2 0 0 1 2 2v4l6-3v10l-6-3"/><path d="M16 18H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2"/><path d="M2 2l20 20"/>', s),
-    micOff: (s = 18) => svg('<path d="M9 5a3 3 0 0 1 6 0v5"/><path d="M15 14a3 3 0 0 1-6-1v-1"/><path d="M5 11a7 7 0 0 0 11.5 5.4M19 11a7 7 0 0 1-.4 2.3"/><path d="M12 18v3M2 2l20 20"/>', s),
-    clip: (s = 18) => svg('<path d="M21 11l-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>', s),
-    users: (s = 18) => svg('<circle cx="9" cy="8" r="3.5"/><path d="M2 20c.8-3.5 3.6-5.5 7-5.5s6.2 2 7 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.8.8 3 2.6 3.5 5.2"/>', s),
-    bell: (s = 18) => svg('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>', s),
-    phoneOff: (s = 18) => svg('<path d="M4.5 13.5C2.6 11.6 2 10 2 10c3-3 6.5-4.5 10-4.5S19 7 22 10c0 0-.6 1.6-2.5 3.5l-3-1.5v-3A10 10 0 0 0 12 8a10 10 0 0 0-4.5 1v3z"/>', s),
-    mentor: (s = 18) => svg('<circle cx="8" cy="7" r="3"/><path d="M2 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5"/><path d="M13 4h8v8h-5"/>', s),
-    shield: (s = 18) => svg('<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>', s),
-    sparkle: (s = 18) => svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16v4M17 18h4"/>', s),
-    keyboard: (s = 18) => svg('<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/>', s),
-    volume: (s = 18) => svg('<path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>', s),
-    headphones: (s = 18) => svg('<path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/>', s),
-    image: (s = 18) => svg('<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/>', s),
-    reg: (s = 20) => svg('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h3"/><path d="M13.5 16.5l1.8 1.8 3.2-3.3"/>', s),
-    cap: (s = 18) => svg('<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/>', s),
-    flameO: (s = 18) => svg('<path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-5.5 1-8.5z"/>', s),
-    boltO: (s = 18) => svg('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', s),
-    quote: (s = 18) => svg('<path d="M4 7h6v6H6a2 2 0 0 1-2-2zM14 7h6v6h-4a2 2 0 0 1-2-2z"/><path d="M10 13c0 3-1.5 4.5-4 5M20 13c0 3-1.5 4.5-4 5"/>', s),
-    play: (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.8l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>`,
-    pause: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>`,
-    stop: (s = 20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>`,
-    gear: (s = 18) => svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', s),
-    bank: (s = 18) => svg('<path d="M3 10l9-6 9 6"/><path d="M5 10v8M10 10v8M14 10v8M19 10v8M3 21h18"/>', s),
-    down: (s = 18) => svg('<path d="M6 9l6 6 6-6"/>', s),
-    wallet: (s = 18) => svg('<path d="M19 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3"/><path d="M21 9h-6a3 3 0 0 0 0 6h6z"/>', s),
-    card: (s = 18) => svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>', s),
-    sachMo: (s = 20) => svg('<path d="M12 6.5C10.4 5 8 4.5 3 4.5v13.5c5 0 7.4.5 9 2 1.6-1.5 4-2 9-2V4.5c-5 0-7.4.5-9 2z"/><path d="M12 6.5V20"/>', s),
-    flag: (s = 18) => svg('<path d="M5 22V4"/><path d="M5 4h13l-2.5 4.5L18 13H5"/>', s),
-    award: (s = 18) => svg('<circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/>', s),
-    share: (s = 18) => svg('<path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>', s),
-    copy: (s = 16) => svg('<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>', s),
-    guide: (s = 20) => svg('<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>', s),
-    help: (s = 18) => svg('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/>', s),
-    lock: (s = 16) => svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', s),
-    flame: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9.5z"/></svg>`,
-    bolt: (s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>`
   };
+  Object.keys(A.NET).forEach((k) => { const co = coIc(k); A.icon[k] = (s = co) => veIc(k, s); });
 
   A.skillMeta = {
     listening: { name: 'Nghe', en: 'Listening', icon: 'headphones', tag: 't-blu', color: '#1D4ED8', tint: 'var(--bluT)' },

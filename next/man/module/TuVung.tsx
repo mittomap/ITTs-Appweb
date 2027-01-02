@@ -10,17 +10,6 @@ const so = () => {
   const s = A.store.get();
   return (s.notebook = s.notebook || {});
 };
-const Cong = () => (
-  <svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
-    <path d="M12 5v14M5 12h14" />
-  </svg>
-);
-const Loa = () => (
-  <svg width={18} height={18} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-    <path d="M4 9h4l5-4v14l-5-4H4z" />
-    <path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" />
-  </svg>
-);
 
 let locNho = 'all',
   timNho = ''; /* giữ mức đang lọc, chữ đang tìm khi vào một topic rồi quay ra */
@@ -63,7 +52,7 @@ function DanhSach() {
             onChange={(e) => setTim((timNho = e.target.value))}
           />
           <a className="btn b-o btn-sm" href={A.url.notebook()}>
-            <Icon ve="cards" s={16} />
+            <Icon ve="soTay" s={16} />
             {' Sổ tay của tôi' + (luu ? ` (${luu})` : '')}
           </a>
         </div>
@@ -137,7 +126,7 @@ function MotTopic({ t }: { t: Topic }) {
         <div className="row gap-2.5">
           <TocDoDoc />
           <a className="btn b-o btn-sm" href={A.url.notebook()}>
-            <Icon ve="cards" s={16} />
+            <Icon ve="soTay" s={16} />
             {' Sổ tay của tôi'}
           </a>
         </div>
@@ -154,7 +143,7 @@ function MotTopic({ t }: { t: Topic }) {
                   title={nhanDu}
                   onClick={(e) => doiHet(e.currentTarget)}
                 >
-                  {du ? <Icon ve="check" s={18} /> : <Cong />}
+                  {du ? <Icon ve="check" s={18} /> : <Icon ve="plus" s={20} />}
                 </button>
               </th>
               {['Từ', 'Hình', 'Nghĩa tiếng Anh', 'Nghĩa tiếng Việt', 'Cấp độ', 'Trái nghĩa', 'Đồng nghĩa', 'Ví dụ'].map((x) => (
@@ -175,7 +164,7 @@ function MotTopic({ t }: { t: Topic }) {
                       aria-label={`${co ? 'Bỏ khỏi' : 'Thêm vào'} sổ tay: ${w}`}
                       onClick={(e) => doi(w, e.currentTarget)}
                     >
-                      {co ? <Icon ve="check" s={18} /> : <Cong />}
+                      {co ? <Icon ve="check" s={18} /> : <Icon ve="plus" s={20} />}
                     </button>
                   </td>
                   <td className="c-word">
@@ -188,7 +177,7 @@ function MotTopic({ t }: { t: Topic }) {
                         <span className="ipa">{ipa}</span>
                       </div>
                       <button className="vt-say" data-say={w} aria-label={'Nghe ' + w} onClick={() => A.tts.play(w)}>
-                        <Loa />
+                        <Icon ve="volume" s={18} />
                       </button>
                     </div>
                   </td>

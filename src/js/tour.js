@@ -124,7 +124,7 @@
   const HOME = ADM ? 'main' : 'home', BAR = ADM ? '.qtr-top,.st-top' : '.topbar,.l-top,.exam-bar'; /* thanh dính trên cùng (buổi học, phòng thi có thanh riêng) */
 
   const SEEN = 'itts-tour-seen';
-  const HELP = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/></svg>';
+  const HELP = A.icon.help(18);
   /* Nút dấu hỏi trên thanh trên cùng của trang quản trị: st = thanh của trình soạn */
   const unseen = () => { try { const pg = pageNow(), P = pg && stGet().pages[pg]; return !!pg && steps(pg).length > 0 && !(P && P.done); } catch (e) { return false; } };
   A.admTourBtn = (st) => TAT() ? '' : `<button type="button" class="${st ? 'st-btn ghost' : 'qtr-btn ghost'}" data-tour-open data-tour-at="help" title="Xem lại hướng dẫn của trang này" aria-label="Xem lại hướng dẫn" aria-haspopup="dialog">${HELP}${st ? '<span class="max-700:hidden"> Hướng dẫn</span>' : ' Hướng dẫn'}${unseen() ? '<i class="qtr-dot" title="Trang này có hướng dẫn bạn chưa xem"></i>' : ''}</button>`;

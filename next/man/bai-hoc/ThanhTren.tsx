@@ -5,32 +5,9 @@ import { laDienThoai, loaiPhan, type MayBaiHoc } from './may';
 import type { KhongCham, PhanHoc } from './kieu';
 
 /* Mảnh chung của màn học và thanh trên cùng, dãy số câu */
-const net = {
-  width: 18,
-  height: 18,
-  viewBox: '0 0 24 24',
-  fill: 'none',
-  stroke: 'currentColor',
-  strokeWidth: 2,
-  strokeLinecap: 'round',
-  strokeLinejoin: 'round',
-  'aria-hidden': true,
-} as const;
-export const MuiXuong = ({ s = 18 }: { s?: number }) => (
-  <svg {...net} width={s} height={s}>
-    <path d="M6 9l6 6 6-6" />
-  </svg>
-);
-export const MuiTrai = () => (
-  <svg {...net}>
-    <path d="M15 18l-6-6 6-6" />
-  </svg>
-);
-export const DauX = () => (
-  <svg {...net} width={20} height={20}>
-    <path d="M18 6L6 18M6 6l12 12" />
-  </svg>
-);
+export const MuiXuong = ({ s = 18 }: { s?: number }) => <Icon ve="down" s={s} />;
+export const MuiTrai = () => <Icon ve="prev" s={18} />;
+export const DauX = () => <Icon ve="x" s={20} />;
 export const LoaiPhan = ({ p }: { p: PhanHoc }) => {
   const t = A.partType(p);
   return t ? <em className={'ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-' + loaiPhan(p)}>{t}</em> : null;
@@ -70,7 +47,7 @@ function NutSo({ M }: { M: MayBaiHoc }) {
           aria-haspopup="dialog"
           aria-label={'Mở ' + ten.charAt(0).toLowerCase() + ten.slice(1)}
         >
-          <Icon ve={h.vocab ? 'cards' : 'book'} s={16} />
+          <Icon ve={h.vocab ? 'soTay' : 'book'} s={16} />
           <span>{ten}</span>
         </button>
       ) : null}

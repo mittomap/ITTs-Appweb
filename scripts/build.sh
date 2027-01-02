@@ -16,6 +16,7 @@ for f in $(grep -rlE '^(<<<<<<<|>>>>>>>)' dist 2>/dev/null); do
 done
 V=$(date +%s)
 ESB=${ESBUILD:-"npx --yes esbuild@0.28.2"}
+node next/scripts/goi-icon.mjs # bộ icon nét chung (src/icon-bang.json): src/js/icon-net.js
 node next/scripts/goi-man.mjs # màn viết bằng React (next/man) gói thành src/js/man-react.js, man-sau.js
 node next/scripts/goi-css.mjs # lớp Tailwind có dùng trong mã giao diện: src/css/tien-ich.css, src/admin/tien-ich-qt.css (docs/17-tailwind.md)
 node scripts/kiem-the-script.js # gộp main làm rơi thẻ <script> thì thêm lại (quản trị) hoặc dừng (app)

@@ -69,7 +69,7 @@ function DongPhan({ M, s, si, pi }: { M: MayBaiHoc; s: BuoiHoc; si: number; pi: 
 }
 const ChuaToi = ({ truoc }: { truoc: string }) => (
   <>
-    <Icon ve="bulb" s={12} />
+    <Icon ve="bulb" s={14} />
     {' ' + A.skipText('skipBadge', { prev: truoc })}
   </>
 );
@@ -423,7 +423,7 @@ export function MucLuc({ M }: { M: MayBaiHoc }) {
           </div>
         </div>
         <p className="mx-4.5 mt-3.5 mb-4.5 text-12 text-mute flex gap-1.5 items-center">
-          <Icon ve="bulb" s={13} />
+          <Icon ve="bulb" s={14} />
           {' ' +
             (moHet
               ? `Các bài và phần đang mở hết. Bạn tắt nút gạt nếu muốn học theo thứ tự (cần đạt ${A.passPct()}%).`
