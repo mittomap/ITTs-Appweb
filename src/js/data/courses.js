@@ -53,12 +53,7 @@
   /* Ảnh bìa khóa: c.cover là link ảnh (tỉ lệ khoảng 3:1). Để trống thì vẽ bìa mặc định: tranh trang trí không có chữ
      (tên kỳ thi và trình độ đã có ở thân thẻ). Màu theo kỳ thi; bậc thang lên đỉnh, cờ (giữa cờ là logo trung tâm) cắm ở bậc ứng với trình độ của khóa. */
   const STEP = { A1: 1, A2: 2, B1: 3, B2: 4, C1: 5, '5.5': 3, '6': 4, '6.5': 4, 450: 2, 550: 3, 650: 4, 750: 5 };
-  const SKILL_ICONS = [
-    'M5 13v-1a7 7 0 0 1 14 0v1M5 13h2.5v5H5zM16.5 13H19v5h-2.5z', /* nghe */
-    'M12 7c-2-1.6-4.6-2-7-1.6v11c2.4-.4 5 0 7 1.6 2-1.6 4.6-2 7-1.6v-11c-2.4-.4-5 0-7 1.6zM12 7v11', /* đọc */
-    'M15.5 5.5l3 3L9 18l-4 1 1-4zM13.5 7.5l3 3', /* viết */
-    'M5 6.5h14v9H11l-4 3v-3H5z' /* nói */
-  ];
+  const SKILL_ICONS = ['headphones', 'read', 'pen', 'chat']; /* nghe, đọc, viết, nói: nét của bộ icon chung (icon-net.js) */
   A.courseCover = (c) => {
     const ex = (A.EXAMS[c.exam] || {}).color || '#E11D2A', lv = A.LEVEL_COLORS[c.target] || '#334155';
     if (c.cover) return `<div class="c-cover has-img" style="--cx:${ex}"><img src="${A.esc(c.cover)}" alt="" loading="lazy" onerror="this.parentNode.classList.remove('has-img');this.remove()"></div>`;
@@ -69,7 +64,7 @@
     }).join('');
     const fx = 340 + (n - 1) * 44 + 22, fy = 196 - (26 + (n - 1) * 22);
     const spots = [[86, 76, -8], [196, 128, 6], [262, 62, 5], [112, 156, -5]];
-    const icons = spots.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><circle class="cv-ic" r="29"/><path class="cv-ip" transform="scale(1.45) translate(-12 -12)" d="${SKILL_ICONS[i]}"/></g>`).join('');
+    const icons = spots.map(([x, y, r], i) => `<g transform="translate(${x} ${y}) rotate(${r})"><circle class="cv-ic" r="29"/><path class="cv-ip" transform="scale(1.45) translate(-12 -12)" d="${A.NET[SKILL_ICONS[i]].replace(/\|/g, ' ')}"/></g>`).join('');
     /* Nền chấm và vòng tròn vẽ bằng CSS; biểu tượng kỹ năng neo trái, bậc thang + cờ luôn nằm trọn ở góc phải dưới,
        co theo chiều cao bìa, nên cờ và logo không bao giờ bị cắt ở mọi trình độ và mọi cỡ màn hình. */
     return `<div class="c-cover" style="--cx:${ex};--cl:${lv}" aria-hidden="true"><svg class="cv-bg" viewBox="40 20 270 180" preserveAspectRatio="xMinYMid meet">${icons}</svg>

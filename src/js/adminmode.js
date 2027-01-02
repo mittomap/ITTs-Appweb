@@ -7,10 +7,10 @@
   const K = 'itts-admin-mode';
   const ADMIN_PAGE = window.ITTS_ADMIN_PAGE || 'admin.html';
   A.adminMode = () => !!A.SHOW_ADMIN_LINK && localStorage.getItem(K) === '1';
-  const PEN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
-  const AIM = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M9 9h6M12 9v7"/></svg>';
-  const PIN = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l7 17 2.5-7.5L21 11z"/></svg>';
-  const SHIELD = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>';
+  const PEN = A.icon.edit(16);
+  const AIM = A.icon.chonCho(16);
+  const PIN = A.icon.troChuot(16);
+  const SHIELD = A.icon.shield(16);
   /* Bánh răng Quản trị trên thanh trên cùng: bấm mở menu 2 lựa chọn, Vào trang quản trị hoặc công tắc Sửa trực tiếp tại giao diện
      (16/12/2026 gộp công tắc riêng vào đây cho gọn). Đang bật Sửa trực tiếp thì bánh răng có chấm đỏ. */
   A.adminToggle = () => (A.SHOW_ADMIN_LINK ? `<details class="adm-menu relative flex-none [&_summary]:[list-style:none] [&_summary]:cursor-pointer [&_summary]:relative [&[open]_summary]:bg-[color:var(--soft,#f2f4f7)]" data-tour-at="admin"${A.adminMode() ? ' data-on' : ''}><summary class="chip-stat chip-adm" aria-label="Quản trị" title="Quản trị">${A.icon.gear(18)}<span class="max-1180:hidden">Quản trị</span></summary><div class="absolute right-0 top-[calc(100%_+_8px)] z-90 [width:max-content] min-w-65 max-w-[calc(100vw_-_24px)] p-1.5 flex flex-col gap-0.5 [box-shadow:0_12px_32px_rgba(0,0,0,.16)] max-700:fixed max-700:left-3 max-700:right-3 max-700:top-16.5 max-700:w-auto max-700:min-w-0 max-700:max-w-none card" role="menu"><a class="adm-mi" role="menuitem" href="admin.html">${A.icon.gear(18)}<span>Vào trang quản trị</span></a><button type="button" class="adm-mi" data-admtog role="menuitemcheckbox" aria-checked="${A.adminMode()}" title="Bật để sửa nội dung ngay trên trang học viên">${PEN}<span>Sửa trực tiếp tại giao diện</span><i aria-hidden="true"></i></button></div></details>` : '');

@@ -13,6 +13,7 @@ const HANG = {
   'Tài khoản, đăng nhập': /^src\/js\/(auth|login|dong-bo|demo|hoc-thu-mau|hoc-thu-chon|store)\.js$|\/tk\.gs$|^next\/lib\/may-chu\/(tai-khoan|ho-so|hoc|google)\.ts$|^next\/man\/hoc-vien\/HoSo/,
   'Tên gọi, cách bán': /^src\/js\/data\/(settings|goal|admin-tour|assist|courses|chu-cu)\.js$|^scripts\/dong-bo-chung\.js$/,
   'Màn hình, nút, bố cục': /^next\/man\/(?!quan-tri\/)|^src\/css\/|^src\/js\/(app|util|co-chu|phong|tour|bubble|buddy|dialog|art|art-toeic|cuon|duong-buoi|navgrip|ngat-dong|o-chon|titles|streak|tieng|doc-chon|xem-video|report)\.js$|^src\/js\/views\/(hub|pages|notes)\.js$|^src\/js\/data\/tien-do-mau\.js$/,
+  'Thêm, đổi icon nét': /^src\/js\/(icon-net|util)\.js$|^src\/icon-bang\.json$|^next\/scripts\/goi-icon\.mjs$/,
   'Thêm khối, thẻ, cột, form; đổi cách bày một phần': /^next\/man\/|^src\/css\/|^src\/admin\/(admin|studio)\.css$/,
   'Màn hình rộng, máy tính bảng, lề, cỡ hiển thị': /^src\/css\/|^src\/js\/(util|co-chu|phong|bubble|navgrip)\.js$|^src\/admin\/(admin|studio)\.css$|^next\/man\/nen\/Khung/,
   'Thêm, đổi đường dẫn, trang của app': /^src\/js\/(app|routes)\.js$|^next\/man\/khach\/ChangKhach/,

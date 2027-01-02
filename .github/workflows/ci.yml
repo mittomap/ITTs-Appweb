@@ -235,6 +235,7 @@ jobs:
         timeout-minutes: 10
         run: |
           npm ci
+          node scripts/goi-icon.mjs --kiem
           node scripts/goi-man.mjs --kiem
           node scripts/goi-css.mjs --kiem
           npm run chuan-bi
