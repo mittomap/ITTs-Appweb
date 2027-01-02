@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 03/01/2027
+
+- [app] **Tài khoản admin có sẵn, thấy đủ mọi mục** (anh yêu cầu): bỏ form tạo Giám đốc đầu tiên, bỏ hỏi mã cài đặt, bỏ lối dùng chung chỉ soạn nội dung. Thêm Đổi mật khẩu cho mọi nhân viên. Không thêm bảng, cột. Còn dở: đổi mật khẩu có sẵn trước khi mở bán. docs/luong/quan-tri.md mục Cửa vào.
+
 ## 02/01/2027
 
 - [app][web] **Đổi toàn bộ icon nét sang Tabler của react-icons** (anh yêu cầu): app, trang quản trị, Cổng Mentor, web, Quản trị web. Vẫn một màu, nét 2, màu menu giữ nguyên. Hình nằm ở một bảng `src/icon-bang.json`; docs/10 mục 94.

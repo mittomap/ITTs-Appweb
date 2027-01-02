@@ -81,35 +81,33 @@ export const thanhHocVien = (c: Db, id: string) => c.query("insert into students
 const ra = (e: any) => ({ id: e.id, so: e.employee_number, sdt: e.login_phone, ten: e.registered_name, vt: e.role, ld: e.is_leader ? 1 : 0, ql: e.manager_id || '', qlTen: e.ql_ten || '', on: e.is_active ? 1 : 0, khoaTk: e.locked_at ? 1 : 0, mt: e.mt || '', mtTen: e.mt_ten || '', ngay: e.ngay || '', note: e.note, vao: e.activated_at ? 1 : 0, cuoi: ngayGio(e.last_login_at), at: ngayGio(e.created_at), by: e.created_by });
 
 const khoa = (id: string, bamMk: string) => { const han = (Date.now() + HAN).toString(36); return `nv1.${id}.${han}.${ky(id, han, bamMk)}`; };
-/* Đã có Giám đốc hay Admin nào vào được bằng tài khoản của mình chưa. Ai hỏi cũng trả, chỉ có hay không: trang đăng nhập dựa vào đây để đóng lối cũ (admin / 12345, MENTOR_KEY) */
-const coQuanTri = async () => !!(await db.query("select 1 from employees e join accounts a on a.id = e.account_id where e.role in ('director','admin') and e.is_active and e.activated_at is not null and a.locked_at is null limit 1")).rows[0];
-/* Tài khoản Giám đốc đầu tiên, hoặc Giám đốc quên mật khẩu (01/01/2027). Cần MENTOR_KEY do chính người gửi gõ: người đang đăng nhập bằng tài khoản (cuaNhanVien đã đổi khóa giúp) không dùng được, không thì Admin tự nâng mình lên Giám đốc */
-async function dau(p: P): Promise<TraLoi> {
-  if (p.nvId || !laQuanTri(p.key)) return loi('ma');
-  const phone = so(p.phone), ten = chu(p.ten, 80), pk = /^[a-f0-9]{64}$/.test(p.pk || '') ? bam('tk|' + p.pk) : ''; if (!phone || !ten || !pk) return loi('bad');
-  return giaoDich('nhan-vien', (c) => taoDau(c, phone, ten, pk, p.co === '1'));
+/* Tài khoản quản trị có sẵn (anh, 03/01/2027: "chỉ cần username, mật khẩu: admin là truy cập được full tính năng, sau này sẽ phân quyền trên từng role của tài khoản"): tên đăng nhập admin, mật khẩu admin, chức danh Giám đốc.
+   Là một tài khoản như mọi tài khoản khác, chỉ khác tên: cột login_phone chỉ nhận số điện thoại nên app và máy chủ đổi tên admin thành số giữ chỗ QT. Tạo đúng một lần, lúc có người đăng nhập admin / admin mà máy chủ chưa có tài khoản này; từ đó mật khẩu là mật khẩu đã đổi, không lần nào đặt lại */
+export const QT = '0000000000';
+async function taoQt(c: Db): Promise<void> {
+  const h = await bamMatKhau(bamApp(QT, 'admin')), a = (await c.query("insert into accounts (login_phone, password_hash) values ($1, $2) on conflict (login_phone) do update set password_hash = excluded.password_hash, temp_password_hash = '', locked_at = null returning id", [QT, h])).rows[0];
+  await c.query('insert into profiles (id, registered_name, updated_at) values ($1, $2, now()) on conflict (id) do update set registered_name = excluded.registered_name', [a.id, 'Quản trị']);
+  await c.query("insert into employees (account_id, role, is_active, activated_at, created_by, updated_by) values ($1, 'director', true, now(), 'Có sẵn', 'Có sẵn')", [a.id]);
 }
-async function taoDau(c: Db, phone: string, ten: string, pk: string, co: boolean): Promise<TraLoi> {
-  const L = (await c.query(COT + ' where a.login_phone = $1', [phone])).rows; if (L.some((x) => x.is_active && x.role !== 'director')) return loi('trung');
-  const e = L.find((x) => x.role !== 'sponsorship'), a = (await c.query('select a.id, a.locked_at, p.registered_name from accounts a join profiles p on p.id = a.id where a.login_phone = $1 for update of a', [phone])).rows[0]; if (a?.locked_at) return loi('khoa');
-  if (a && e?.role !== 'director' && !co) return { ok: false, error: 'co', ten: a.registered_name, nv: L.length ? 1 : 0 }; /* số đang là tài khoản học viên, hoặc nhân viên đã nghỉ: xem đúng tên rồi mới nối */
-  const h = await bamMatKhau(pk); let id = a?.id;
-  if (!id) { id = (await c.query('insert into accounts (login_phone, password_hash) values ($1, $2) returning id', [phone, h])).rows[0].id; await c.query('insert into profiles (id, registered_name, updated_at) values ($1, $2, now())', [id, ten]); }
-  else { await c.query("update accounts set password_hash = $2, temp_password_hash = '', device_codes = '{}' where id = $1", [id, h]); await c.query('update profiles set registered_name = $2 where id = $1', [id, ten]); }
-  const n = (await c.query(`insert into employees (account_id, role, is_active, activated_at, last_login_at, created_by, updated_by) values ($1, 'director', true, now(), now(), 'Mã cài đặt', 'Mã cài đặt')
-    on conflict (account_id) do update set role = 'director', is_leader = false, manager_id = null, mentor_id = null, is_active = true, invite_password_hash = '', activated_at = coalesce(employees.activated_at, now()), last_login_at = now(), updated_by = excluded.updated_by, updated_at = now() returning id`, [id])).rows[0];
-  return { ok: true, key: khoa(n.id, h), ten, vt: 'director', ld: 0, mt: '' };
+/* Tự đổi mật khẩu của mình, chức danh nào cũng làm được. Khóa phiên ký kèm mật khẩu nên các máy khác đang mở tài khoản này tự thoát */
+async function doiMk(p: P): Promise<TraLoi> {
+  const cu = /^[a-f0-9]{64}$/.test(p.cu || '') ? bam('tk|' + p.cu) : '', pk = /^[a-f0-9]{64}$/.test(p.pk || '') ? bam('tk|' + p.pk) : ''; if (!p.nvId) return SAI_KHOA; if (!cu || !pk) return loi('bad'); if (cu === pk) return loi('nhu');
+  return giaoDich('nhan-vien', async (c) => {
+    const e = (await c.query(COT + ' where e.id = $1', [p.nvId])).rows[0]; if (!e || !(await dungMatKhau(cu, e.password_hash))) return loi('pass');
+    const h = await bamMatKhau(pk); await c.query("update accounts set password_hash = $2, temp_password_hash = '', device_codes = '{}' where id = $1", [e.account_id, h]); return { ok: true, key: khoa(e.id, h) };
+  });
 }
 
 async function vao(p: P): Promise<TraLoi> {
   const phone = so(p.phone), pk = /^[a-f0-9]{64}$/.test(p.pk || '') ? bam('tk|' + p.pk) : ''; if (!phone || !pk || (process.env.MENTOR_KEY || '').length < 8) return loi('pass');
   return giaoDich('tk:' + phone, async (c) => {
-    const e = (await c.query(COT + ' where a.login_phone = $1 order by e.is_active desc, e.created_at desc limit 1', [phone])).rows[0]; if (!e) { await bamMatKhau(pk); return loi('pass'); } /* mất thời gian như nhau, không lộ số nào là nhân viên */
+    const tim = async () => (await c.query(COT + ' where a.login_phone = $1 order by e.is_active desc, e.created_at desc limit 1', [phone])).rows[0], macDinh = phone === QT && pk === bamApp(QT, 'admin'); let e = await tim();
+    if (!e && macDinh) { await taoQt(c); e = await tim(); } if (!e) { await bamMatKhau(pk); return loi('pass'); } /* mất thời gian như nhau, không lộ số nào là nhân viên */
     const moi = !e.activated_at || !!e.invite_password_hash; if (!(await dungMatKhau(pk, moi ? e.invite_password_hash : e.password_hash))) return loi('pass');
     if (!e.is_active || e.locked_at) return loi('khoa');
     if (moi) { await c.query("update accounts set password_hash = $2, temp_password_hash = '', device_codes = '{}' where id = $1", [e.account_id, e.invite_password_hash]); e.password_hash = e.invite_password_hash; }
     await c.query(`update ${e.bang} set last_login_at = now(), activated_at = coalesce(activated_at, now()), invite_password_hash = '' where id = $1`, [e.id]);
-    return { ok: true, key: khoa(e.id, e.password_hash), ten: e.registered_name, vt: e.role, ld: e.is_leader ? 1 : 0, mt: e.mt || '' };
+    return { ok: true, key: khoa(e.id, e.password_hash), ten: e.registered_name, vt: e.role, ld: e.is_leader ? 1 : 0, mt: e.mt || '', ...(macDinh ? { md: 1 } : {}) }; /* md: còn mật khẩu có sẵn, trang quản trị nhắc đổi */
   });
 }
 
@@ -121,9 +119,9 @@ async function batMentor(ma: string, on: boolean) {
 
 export async function nhanVien(p: P): Promise<TraLoi> {
   const act = p.action.replace(/^mentor_nv_/, '');
-  if (act === 'vao') return vao(p); if (act === 'cua') return { ok: true, tk: (await coQuanTri()) ? 1 : 0 }; if (act === 'dau') return dau(p);
+  if (act === 'vao') return vao(p); if (act === 'doimk') return doiMk(p);
   if (act === 'toi') {
-    if (p.nvId) { const e = (await db.query(COT + ' where e.id = $1', [p.nvId])).rows[0]; return { ok: true, ten: e.registered_name, vt: e.role, ld: e.is_leader ? 1 : 0, mt: e.mt || '' }; }
+    if (p.nvId) { const e = (await db.query(COT + ' where e.id = $1', [p.nvId])).rows[0]; return { ok: true, ten: e.registered_name, dn: e.login_phone, vt: e.role, ld: e.is_leader ? 1 : 0, mt: e.mt || '' }; } /* dn: app băm mật khẩu theo tên đăng nhập */
     return laQuanTri(p.key) ? { ok: true, ten: '', vt: 'director', ld: 0, mt: '', chu: 1 } : SAI_KHOA;
   }
   if (!laQuanTri(p.key)) return SAI_KHOA;
@@ -155,7 +153,7 @@ const quanDuoc = (q: any, vt: string, ld: boolean) => CAP(q.role, q.is_leader) >
 
 async function luu(p: P, lon: boolean, by: string): Promise<TraLoi> {
   const ten = chu(p.ten, 80), vt = VAI.includes(p.vt) ? p.vt : '', ld = vt === 'sponsorship' || (p.ld === '1' && CO_LD.test(vt)), ngay = laNgay(p.ngay), note = chu(p.note, 300), mt = CO_MENTOR.test(vt) ? chu(p.mt, 24) : '', phone = so(p.phone);
-  if (!ten || !vt || (p.ngay && (!ngay || Number.isNaN(Date.parse(ngay)) || luc(Date.parse(ngay)).toISOString().slice(0, 10) !== ngay)) || (!p.id && !phone) || (p.id && !UUID.test(p.id)) || (p.ql && !UUID.test(p.ql))) return loi('bad');
+  if (!ten || !vt || (p.ngay && (!ngay || Number.isNaN(Date.parse(ngay)) || luc(Date.parse(ngay)).toISOString().slice(0, 10) !== ngay)) || (!p.id && !phone) || (!p.id && phone === QT) || (p.id && !UUID.test(p.id)) || (p.ql && !UUID.test(p.ql))) return loi('bad');
   if (canLon(vt, ld) && !lon) return loi('chu');
   if (vt === 'mentor' && !ld && !mt) return loi('canmt'); /* Mentor chỉ vào được Cổng Mentor, chưa nối thì không vào được đâu */
   return giaoDich('nhan-vien', async (c) => {

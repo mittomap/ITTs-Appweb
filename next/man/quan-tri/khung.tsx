@@ -151,10 +151,10 @@ export function shell(main: ReactNode, trang = trangDang()) {
           <img src="assets/logo.png" alt="The Tutors, về Tổng quan" width={320} height={164} />
         </a>
         <nav aria-label="Mục quản trị">{nav()}</nav>
-        {A.cuaQt.thieu() ? (
-          <button type="button" className="qtr-ni" data-a="admmocua" title="Học viên, đơn, bài nộp, Mentor, tài trợ. Cần mật khẩu admin hoặc tài khoản nhân viên">
+        {A.nvQt.coTk() ? (
+          <button type="button" className="qtr-ni" data-nv="doimk">
             <Html h={Qt.IC.shield} />
-            <span>Mở đủ mọi mục</span>
+            <span>Đổi mật khẩu</span>
           </button>
         ) : null}
         {A.auth && A.auth.isAdmin ? (
@@ -231,79 +231,34 @@ export function shell(main: ReactNode, trang = trangDang()) {
   );
 }
 
-/* Cửa vào trang quản trị: nơi duy nhất hỏi mật khẩu (luật ở src/admin/cua.js). Một form cho mọi người: số điện thoại và mật khẩu của tài khoản, vai trò gắn theo tài khoản.
-   Đang ở phần chỉ soạn nội dung mà bấm Mở đủ mọi mục: vẫn form này, thêm nút quay lại */
+/* Cửa vào trang quản trị: nơi duy nhất hỏi mật khẩu (luật ở src/admin/cua.js). Một form cho mọi người: tên đăng nhập và mật khẩu của tài khoản, vai trò gắn theo tài khoản */
 export function admLogin() {
-  const C = A.cuaQt,
-    b2 = !!A.auth.isAdmin,
-    dau = !!C.X.dau /* đang tạo tài khoản quản trị đầu tiên, hoặc Giám đốc đặt lại mật khẩu */,
-    chung = C.chung();
   return (
     <div className="mp-login">
       <form className="mp-login-card" data-admform="" noValidate>
         <img src="assets/logo.png" alt="The Tutors" className="mp-logo" width={320} height={164} />
         <div className="eyebrow">Dành cho nhân sự trung tâm</div>
-        <h1>{dau ? (C.X.tk === 1 ? 'Tài khoản Giám đốc' : 'Tạo tài khoản quản trị') : 'Đăng nhập quản trị'}</h1>
+        <h1>Đăng nhập quản trị</h1>
         <p className="qtr-mute">
-          {dau
-            ? C.X.tk === 1
-              ? 'Dành cho Giám đốc chưa có tài khoản hoặc quên mật khẩu. Người khác nhờ Giám đốc ở trang Nhân viên.'
-              : 'Tài khoản này có chức danh Giám đốc, tạo được tài khoản cho cả đội. Tạo xong thì tên đăng nhập admin dùng chung đóng lại.'
-            : C.X.dong
-              ? 'Trung tâm đã có tài khoản riêng cho từng người nên mật khẩu dùng chung đã đóng. Bạn đăng nhập bằng tài khoản của mình, nội dung đang soạn vẫn còn.'
-              : C.doi()
-              ? 'Phiên đăng nhập đã hết. Bạn đăng nhập lại, nội dung đang soạn vẫn còn.'
-              : 'Bạn vào bằng tài khoản của mình, chức danh nào thấy phần việc đó.'}
+          {A.cuaQt.doi() ? 'Phiên đăng nhập đã hết. Bạn đăng nhập lại, nội dung đang soạn vẫn còn.' : 'Bạn vào bằng tài khoản của mình, chức danh nào thấy phần việc đó.'}
         </p>
-        {dau ? (
-          <label className="qtr-f">
-            <span>Họ và tên</span>
-            <O id="adm-t" className="qtr-in" autoComplete="name" />
-          </label>
-        ) : null}
         <label className="qtr-f">
           <span>Tên đăng nhập</span>
-          <O id="adm-u" className="qtr-in" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder={dau || !chung ? 'Số điện thoại của bạn' : 'Số điện thoại hoặc admin'} />
+          <O id="adm-u" className="qtr-in" autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Số điện thoại hoặc admin" />
         </label>
         <label className="qtr-f">
-          <span>{dau ? 'Mật khẩu mới, ít nhất 8 ký tự' : 'Mật khẩu'}</span>
-          {pwBox(<O key={dau ? 'moi' : 'cu'} id="adm-p" className="qtr-in" type="password" autoComplete={dau ? 'new-password' : 'current-password'} />)}
+          <span>Mật khẩu</span>
+          {pwBox(<O id="adm-p" className="qtr-in" type="password" autoComplete="current-password" />)}
         </label>
-        {dau ? (
-          <label className="qtr-f">
-            <span>Mã cài đặt</span>
-            {pwBox(<O id="adm-m" className="qtr-in" type="password" autoComplete="off" />)}
-            <small className="qtr-hint">{(A.UI_TEXT || {}).admMaNote || 'Chỉ cần một lần. Mã do người phụ trách kỹ thuật giữ.'}</small>
-          </label>
-        ) : null}
         {Qt.ADMERR ? (
           <p className="mq-err" role="alert">
             {Qt.ADMERR}
           </p>
         ) : null}
         <button className="qtr-btn pri mp-go" type="submit">
-          {dau ? 'Lưu và đăng nhập' : 'Đăng nhập'}
+          Đăng nhập
         </button>
-        {dau ? (
-          <button className="qtr-btn ghost w-full justify-center mt-2" type="button" data-a="admdau">
-            Quay lại đăng nhập
-          </button>
-        ) : C.X.tk === 0 ? (
-          <button className="qtr-btn ghost w-full justify-center mt-2" type="button" data-a="admdau">
-            Tạo tài khoản quản trị đầu tiên
-          </button>
-        ) : null}
-        {!dau && b2 && chung ? (
-          <button className="qtr-btn ghost w-full justify-center mt-2" type="button" data-a="admsoan">
-            Quay lại soạn nội dung
-          </button>
-        ) : null}
-        {dau ? null : <p className="qtr-mute mt-3">{hoiAi()}</p>}
-        {!dau && C.X.tk === 1 ? (
-          <button className="qtr-btn ghost w-full justify-center mt-2" type="button" data-a="admdau">
-            Giám đốc: tạo hoặc đặt lại tài khoản
-          </button>
-        ) : null}
+        <p className="qtr-mute mt-3">{hoiAi()}</p>
       </form>
     </div>
   );

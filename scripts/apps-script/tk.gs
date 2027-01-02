@@ -21,7 +21,7 @@ function tkCho(phone, set) {
   return L;
 }
 function tkErr(e) { return { ok: false, error: e }; }
-function tkPhone(v) { v = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(v) ? v : ''; }
+function tkPhone(v) { v = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(v) && v !== '0000000000' /* số giữ chỗ của tên đăng nhập admin (nv.gs NV_QT), không phải học viên */ ? v : ''; }
 function tkMark(v) { v = String(v || ''); return /^[a-f0-9]{64}$/.test(v) ? v : ''; }
 function tkSheet() { return mqTab(TK_TAB, TK_HEAD); }
 /* Tìm dòng của một số điện thoại. Cột A ghi "ĐT 09..." để Sheet không đổi thành số */

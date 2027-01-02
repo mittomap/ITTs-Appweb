@@ -668,7 +668,7 @@ const ROUTES = ['#/', '#/hoi-mentor', '#/khoa-hoc', '#/khoa-hoc/vstep-b1ft', '#/
     const a = await ctx.newPage(); await a.goto(BASE.replace('index.html', '') + 'admin.html'); await a.waitForTimeout(1000);
     check(!!(await a.$('[data-admform]')) && !(await a.$('.qtr-side')), `${vp.width}px admin.html khi tab chưa đăng nhập admin: chỉ khung đăng nhập`);
     { const t = await a.evaluate(() => (document.querySelector('.mp-login-card') || {}).innerText || ''); check(t && !LOTK.test(t) && !(await a.$('.mp-login-card .demo-b')), `${vp.width}px đăng nhập quản trị: không nút vào thử, không lộ tài khoản thử`, t.slice(-80)); }
-    await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', '12345'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
+    await a.fill('#adm-u', 'admin'); await a.fill('#adm-p', 'admin'); await Promise.all([a.waitForNavigation(), a.click('.mp-go')]); await a.waitForTimeout(1500);
     check(!!(await a.$('.qtr-side')), `${vp.width}px đăng nhập admin: vào trang quản trị`);
     await p.reload(); await p.waitForTimeout(800); check(await p.evaluate(() => App.auth.who === 'u1'), `${vp.width}px tab học viên vẫn là học viên sau khi tab kia đăng nhập admin`);
     check(!errs.length, `${vp.width}px đăng nhập: không lỗi JS${errs.length ? ': ' + errs[0] : ''}`);

@@ -9,7 +9,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
     const c = await b.newContext({ viewport: { width: w, height: 820 }, deviceScaleFactor: ANH ? 2 : 1 }), p = await c.newPage(); p.setDefaultTimeout(30000); p.on('pageerror', (e) => ok(false, 'lỗi JS', e.message));
     await c.route(/script\.google\.com|youtube|ytimg|vietqr/, (r) => r.abort());
     /* trình duyệt máy thì tour không tự chạy: giả như người thật */
-    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); /* đã qua cửa mật khẩu admin, chọn Chỉ soạn nội dung (cua.js) */ }, ai);
+    await c.addInitScript((a) => { if (location.protocol === 'about:') return; Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }); if (sessionStorage.getItem('itts-login') == null) sessionStorage.setItem('itts-login', a); if (a === 'admin' && !localStorage.getItem('kiem-khoa')) { localStorage.setItem('kiem-khoa', '1'); localStorage.setItem('itts-mq-key', 'nv1.kiem'); localStorage.setItem('itts-ad-ok', String(Date.now())); localStorage.setItem('itts-nv', '{"ten":"Quản trị","vt":"director","ld":0}'); } /* máy đang nhớ phiên quản trị; mạng bị chặn nên không ai từ chối khóa này */ /* đã qua cửa mật khẩu admin, chọn Chỉ soạn nội dung (cua.js) */ }, ai);
     if (dau) await c.addInitScript(dau);
     return { c, p };
   };
@@ -34,7 +34,7 @@ const ok = (c, t, x) => { if (!c) fail++; console.log((c ? 'OK  ' : 'FAIL ') + t
     async () => { /* đăng xuất thật rồi đăng nhập lại bằng form */
       const { c, p } = await moi('admin'); await vao(p, undefined, 1); await p.keyboard.press('Escape'); await p.waitForTimeout(400);
       await p.click('[data-a=admlogout]:visible'); await p.waitForTimeout(800);
-      await p.goto('about:blank'); await p.goto(B + 'admin.html'); await p.fill('#adm-u', 'admin'); await p.fill('#adm-p', '12345'); await p.press('#adm-p', 'Enter');
+      await require('./may-chu-gia')().noi(c); await p.goto('about:blank'); await p.goto(B + 'admin.html'); await p.fill('#adm-u', 'admin'); await p.fill('#adm-p', 'admin'); await p.press('#adm-p', 'Enter');
       await p.waitForSelector('.qtr-top [data-tour-open]'); await p.waitForTimeout(1800); ok(await p.locator('.tour-card').count() === 0, 'quản trị, đăng xuất rồi đăng nhập lại: không hiện'); await c.close(); },
     async () => { /* thêm bước mới (app lên bản mới) */
       const { c, p } = await moi('admin'); await vao(p, undefined, 1); await p.keyboard.press('Escape'); await p.evaluate(() => { const o = JSON.parse(localStorage.getItem('itts-admtour-state')); o.pages.main.ids.pop(); o.pages.main.all.pop(); localStorage.setItem('itts-admtour-state', JSON.stringify(o)); });
