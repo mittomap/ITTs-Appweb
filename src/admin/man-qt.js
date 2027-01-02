@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 0504ef10905729b9 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e64ac9a80609e942 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -5260,7 +5260,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     const dau = /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "qtr-ph", children: [
       /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h1", { children: "Nhân viên" }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Mỗi người đăng nhập trang quản trị bằng số điện thoại của mình và chỉ thấy phần thuộc chức danh. Tài khoản admin là tài khoản có sẵn." })
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Mỗi người đăng nhập bằng số điện thoại của mình, chỉ thấy phần thuộc chức danh." })
       ] }),
       X.ds && !X.err ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "qtr-ra", children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-nv": "tai", children: "Tải lại" }),
