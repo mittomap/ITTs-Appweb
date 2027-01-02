@@ -4,7 +4,7 @@
      Bốn học viên mẫu (A.auth.tryAi: vstep, aptis, ca-hai, moi; dữ liệu ở demo.js). Mọi thứ người thử làm nằm trong sessionStorage của đúng tab đó: hai người, hai tab không thấy nhau,
      không ghi gì vào dữ liệu của tài khoản thật hay bản nháp quản trị trên máy, không gửi gì lên máy chủ; đóng tab hoặc bấm Thoát là hết.
    - Phiên 'demo' cũ: hộp Đăng nhập không nhận nữa; chỉ còn cho máy kiểm tự động (navigator.webdriver).
-   - admin / 12345: như học viên mẫu, thêm bánh răng Quản trị (trang quản trị, Sửa trực tiếp). admin.html bắt đăng nhập admin.
+   - admin: như học viên mẫu, thêm bánh răng Quản trị (trang quản trị, Sửa trực tiếp). Mật khẩu hỏi máy chủ, xem chú thích ở PASS.
    - Tạo tài khoản: họ tên, số điện thoại, mật khẩu; lưu trên máy (localStorage 'itts-accounts'). Tạo xong thì tiến độ học thử của khách chuyển sang tài khoản.
    Phiên theo TỪNG TAB (sessionStorage 'itts-login'), nên mở admin ở tab này, demo ở tab kia được. Tab mới mở lấy phiên đăng nhập gần nhất ('itts-login-last').
    Dữ liệu học viên tách theo người: khóa của học viên (USER bên dưới) được thêm đuôi ~khach / ~u<mã> khi không phải admin,
@@ -19,10 +19,12 @@
   const lr = (k) => { try { r0.call(L, k); } catch (e) { /* bỏ qua */ } };
   const sg = (k) => { try { return g0.call(SS, k); } catch (e) { return null; } };
   const sset = (k, v) => { try { s0.call(SS, k, v); } catch (e) { /* bỏ qua */ } };
-  /* Lối vào trang quản trị bằng mật khẩu dùng chung (admin / 12345), chỉ tới được phần soạn nội dung. Đổi thành false là tắt hẳn: trang quản trị chỉ nhận mật khẩu admin, như lúc bán thật.
-     Chỉ tắt khi anh báo đã đăng nhập được bằng tài khoản quản trị, không thì không ai vào sửa nội dung được (31/12/2026) */
-  const LOI_CHUNG = true;
-  const PASS = '12345', OK = 'itts-ad-ok'; /* OK: lần cuối máy này đăng nhập quản trị bằng tài khoản quản trị */
+  /* Quản trị (anh 03/01/2027): tài khoản thật trên máy chủ, tên đăng nhập admin, mật khẩu ban đầu admin, đổi được trong trang quản trị (scripts/apps-script/nv.gs, next/lib/may-chu/nhan-vien.ts). Máy chủ giữ tên admin bằng số giữ chỗ QT.
+     Chỉ hai nơi nhận admin / admin mà không hỏi máy chủ, và cả hai không đọc được dữ liệu học viên: bản xem nhanh trên claude.ai (không gọi được máy chủ) và máy chạy bài kiểm, máy chụp ảnh (bài kiểm chính cái cửa thì đặt sessionStorage 'itts-ad-cua') */
+  const PASS = 'admin', QT = '0000000000', OK = 'itts-ad-ok'; /* OK: lần cuối máy này đăng nhập quản trị */
+  const xemNhanh = () => !!window.ITTS_PREVIEW_URL || /(^|\.)claude(usercontent)?\.(ai|com)$/.test(location.hostname) || !(A.afi && A.afi.api && A.afi.api());
+  const bamNv = async (phone, pw) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`itts-tk|${phone}|${pw}`)))].map((x) => x.toString(16).padStart(2, '0')).join('');
+  const may = () => !!navigator.webdriver && sg('itts-ad-cua') !== '1';
   const BUILTIN = { demo: { id: 'demo', name: 'Học viên mẫu', role: 'student' }, admin: { id: 'admin', name: 'Quản trị', role: 'admin' },
     /* Học thử (22/12/2026, 31/12/2026): học viên mẫu, dữ liệu chỉ trong tab, không đăng nhập bằng mật khẩu, không nhớ sang tab mới */
     thu: { id: 'thu', name: 'Bạn học thử', role: 'student', trial: true } };
@@ -146,11 +148,7 @@
       if (!id || !pw) return 'Bạn nhập tài khoản và mật khẩu nhé.';
       /* Tài khoản mẫu dời sang trang Học thử (anh 31/12/2026): hộp đăng nhập không mở nữa, mật khẩu nào cũng vậy */
       if (id === 'demo') return opt && opt.adminOnly ? 'Trang quản trị cần tài khoản quản trị.' : (A.UI_TEXT || {}).demoDoi || 'Tài khoản mẫu nay ở trang Học thử, bạn vào xem không cần đăng nhập.';
-      /* Đang bán thật: mật khẩu quản trị là mật khẩu admin (admin.js hỏi máy chủ rồi gọi enterAdmin), mật khẩu mẫu ai cũng biết nên không mở được gì */
-      if (id === 'admin' && this.adminSafe()) return opt && opt.adminOnly ? 'Mật khẩu chưa đúng.' : 'Tài khoản này chỉ dùng ở trang quản trị.';
-      if (BUILTIN[id] && !BUILTIN[id].trial) { if (pw !== PASS) return 'Mật khẩu chưa đúng.';
-        /* mật khẩu dùng chung ai cũng biết: vào từ cửa nào cũng gỡ mật khẩu admin người trước để lại trên máy, không thì mở được dữ liệu học viên */
-        if (id === 'admin') { lr('itts-mq-key'); lr('itts-mq-cfgsent'); try { ['itts-ad-mo', 'itts-ad-doi'].forEach((k) => sessionStorage.removeItem(k)); } catch (e) { /* trình duyệt chặn bộ nhớ */ } } go(id); return ''; }
+      if (id === 'admin') { if (!this.mau(id, pw)) return 'Mật khẩu chưa đúng.'; lr('itts-mq-key'); lr('itts-mq-cfgsent'); lr('itts-nv'); go(id); return ''; }
       if (opt && opt.adminOnly) return 'Trang quản trị cần tài khoản quản trị.';
       const a = accounts().find((x) => x.phone && x.phone === digits(id));
       if (!a) return 'Máy này chưa có tài khoản này. Bạn bấm Tạo tài khoản nhé.';
@@ -159,8 +157,16 @@
       if (!who || who === 'thu') moveGuest(a.id);
       go(a.id); return '';
     },
-    adminSafe: () => !!((!LOI_CHUNG || lg('itts-ad-tk') === '1' /* đã có tài khoản quản trị thật (cua.js hỏi máy chủ) */ || (A.selling && A.selling())) && A.afi && A.afi.api && A.afi.api()),
-    laChung: (u, p) => String(u || '').trim().toLowerCase() === 'admin' && p === PASS && !A.auth.adminSafe(), /* gõ đúng mật khẩu dùng chung, và lối đó còn mở */
+    QT, xemNhanh, may,
+    /* admin / admin ở nơi không hỏi máy chủ (chú thích ở đầu file) */
+    mau: (u, p) => String(u || '').trim().toLowerCase() === 'admin' && p === PASS && (xemNhanh() || may()),
+    /* Hỏi máy chủ tên đăng nhập và mật khẩu của nhân viên. phone: số điện thoại, hoặc QT. Trả câu trả lời của mentor_nv_vao; mất mạng thì { error: 'net' } */
+    async hoiNv(phone, pw) { const pk = await bamNv(phone, pw); return fetch(A.afi.api(), { method: 'POST', body: new URLSearchParams({ action: 'mentor_nv_vao', key: '', phone, pk }) }).then((r) => r.json()).then((r) => (r && typeof r === 'object' ? r : { ok: false, error: 'net' })).catch(() => ({ ok: false, error: 'net' })); },
+    bamDoi: async (phone, cu, moi) => ({ cu: await bamNv(phone, cu), pk: await bamNv(phone, moi) }),
+    /* Giữ phiên của nhân viên vào trang quản trị trên máy này (nhan-vien.js đọc lại) */
+    giuNv(r) { ls('itts-nv', JSON.stringify({ ten: r.ten, vt: r.vt, ld: r.ld ? 1 : 0, mt: r.mt || '', md: r.md ? 1 : 0 })); if (r.ten) ls('itts-adm-ten', r.ten); ls('itts-mq-key', r.key); lr('itts-mq-cfgsent'); },
+    /* Đăng nhập admin ở hộp Đăng nhập của app. Trả '' là đã vào, không thì mã lỗi */
+    async vaoQt(pw) { if (this.mau('admin', pw)) { this.login('admin', pw); return ''; } const r = await this.hoiNv(QT, pw); if (!r.ok) return r.error || 'net'; this.giuNv(r); this.enterAdmin(); return ''; },
     enterAdmin() { ls(OK, String(Date.now())); go('admin'); },
     adminOk() { ls(OK, String(Date.now())); },
     /* Soát ô nhập khi tạo tài khoản, '' là đúng (hộp đăng nhập gọi trước khi hỏi máy chủ số này có tài khoản chưa) */
@@ -217,6 +223,6 @@
     tryStart(x, to, kem) { if (who && who !== 'admin' && who !== 'demo' && !THU) return; if (!THU) { sset('itts-thu-truoc', who); sset('itts-thu-cu', JSON.stringify(Object.keys(SS))); } tryClean(); r0.call(SS, 'itts-thu-tour'); roi = true; sset(AI, AIS.includes(x) ? x : 'vstep'); if (kem) sset(KEM, JSON.stringify(kem)); sset(SK, 'thu'); A.loc.hash = to || '#/'; lenDau(); },
     tryEnd(to) { tryClean(); /* bỏ cả ghi nhớ của tab sinh ra trong lúc học thử (bộ lọc, ô đang mở...), giữ những gì có từ trước */ try { const cu = JSON.parse(sg('itts-thu-cu') || '[]'); Object.keys(SS).filter((k) => /^itts-/.test(k) && !cu.includes(k) && !['itts-thu-truoc', 'itts-thu-left', SK].includes(k)).forEach((k) => r0.call(SS, k)); } catch (e) { /* bỏ qua */ } roi = true; const ve = sg('itts-thu-truoc') || ''; ['itts-thu-truoc', AI, KEM, 'itts-thu-cu'].forEach((k) => r0.call(SS, k)); sset(SK, ve); A.loc.hash = to || '#/'; lenDau(); }
   };
-  /* Đang bán thật mà phiên quản trị trên máy này vào bằng mật khẩu mẫu, hoặc quá 30 ngày: đăng nhập lại */
-  if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (A.auth.adminSafe() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));
+  /* Phiên quản trị quá 30 ngày: đăng nhập lại */
+  if (who === 'admin' && !navigator.webdriver) document.addEventListener('DOMContentLoaded', () => setTimeout(() => { if (!xemNhanh() && Date.now() - (+lg(OK) || 0) > 30 * 864e5) A.auth.logout(); }, 0));
 })(window.App = window.App || {});

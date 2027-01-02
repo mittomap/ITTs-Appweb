@@ -40,7 +40,7 @@ function noi() {
   const K = Kh.K;
   if (K.st === 'khoa')
     return (
-      <Note nhac>Bạn đang ở phần chỉ soạn nội dung nên phần sửa chỉ nằm trên máy này. Muốn gửi lên máy chủ, bạn bấm Mở đủ mọi mục ở menu.</Note>
+      <Note nhac>Bản xem nhanh này không nối máy chủ nên phần sửa chỉ nằm trên máy này. Muốn gửi lên, bạn mở trang quản trị trên app.</Note>
     );
   if (K.st === 'trong') return <Note nhac>Máy chủ chưa có bài nào. Người phụ trách kỹ thuật chạy lệnh nạp bài một lần là có.</Note>;
   if (K.st === 'loi')

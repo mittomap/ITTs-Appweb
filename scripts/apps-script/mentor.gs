@@ -80,7 +80,7 @@ function mentorRe(p) {
   /* Mã giới thiệu (ma.gs): hỏi trước khi tạo tài khoản, danh sách cho quản trị */
   if (((act0 === 'mentor_tk_ma' && String(p.xem) === '1') || act0 === 'mentor_tk_mads') && typeof maDoc === 'function') { try { return mqOut(maDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Nhân viên (nv.gs): ai đang đăng nhập, danh sách */
-  if (/^mentor_nv_(cua|toi|ds|sale|cho)$/.test(act0) && typeof nvDoc === 'function') { try { return mqOut(nvDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
+  if (/^mentor_nv_(toi|ds|sale|cho)$/.test(act0) && typeof nvDoc === 'function') { try { return mqOut(nvDoc(p)); } catch (err) { return mqOut({ ok: false, error: String((err && err.message) || err) }); } }
   /* Hỏi thử máy chủ và xem hàng chờ mà không có gì phải ghi: trả lời ngay, không xếp hàng chờ khóa ghi. Trước đây mọi máy đang mở app đều chờ chung một khóa,
      đông người là quá 12 giây, app học viên tưởng mất máy chủ (anh báo 23/12/2026) */
   if (act0 === 'mentor_ping' || act0 === 'mentor_state') { try { var mq0 = act0 === 'mentor_ping' ? mqHandle(p) : mqStateQuick(p); if (mq0) return mqOut(mq0); } catch (err) { /* lỗi lúc đọc nhanh: đi đường thường bên dưới */ } }

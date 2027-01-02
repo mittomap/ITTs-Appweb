@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 03/01/2027
+
+- [app] **Tài khoản admin có sẵn, thấy đủ mọi mục** (anh yêu cầu): bỏ form tạo Giám đốc đầu tiên, bỏ hỏi mã cài đặt, bỏ lối dùng chung chỉ soạn nội dung. Thêm Đổi mật khẩu cho mọi nhân viên. Không thêm bảng, cột. Còn dở: đổi mật khẩu có sẵn trước khi mở bán. docs/luong/quan-tri.md mục Cửa vào.
+
 ## 02/01/2027
 
 - [app] **Tài trợ thành viên ở bản PostgreSQL bắt đầu trống**: không trường demo, không hỏi chung kho mã với Google Sheet, để app.thetutors.edu.vn là dữ liệu sạch. docs/luong/afi.md.

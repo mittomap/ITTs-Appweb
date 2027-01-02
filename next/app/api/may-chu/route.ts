@@ -9,12 +9,12 @@ export const maxDuration = 60;
 const DAU = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*' };
 async function tra(req: Request, p: P) {
   const vaoNv = p.action === 'mentor_nv_vao'; if (vaoNv) p.key = `${p.phone}|${p.pk}`; /* đăng nhập nhân viên: đếm sai theo mạng như mật khẩu máy chủ */
-  const khoa = p.key; /* cửa nhân viên đổi p.key trong lúc xử lý */
+  const doiMk = p.action === 'mentor_nv_doimk', khoa = doiMk ? `${p.key}|${p.cu}` : p.key; /* cửa nhân viên đổi p.key trong lúc xử lý */
   const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim().slice(0, 45).replace(/^((?:[0-9a-f]{0,4}:){4}).+$/i, '$1'), /* IPv6: cả dải /64 là một nhà */ dem1 = coDb() && !!ip && !!p.key; p._ip = ip; /* đặt sau cùng: không nhận từ người gửi */
   let r: TraLoi | undefined;
   try { if (dem1 && (await mangBiChan(db, ip))) r = loi('busy'); } catch { /* database lỗi: xuLy báo */ }
   r ??= await xuLy(p);
-  if (r.error === 'key' || (vaoNv && r.error === 'pass') || (p.action === 'mentor_nv_dau' && r.error === 'ma')) {
+  if (r.error === 'key' || ((vaoNv || doiMk) && r.error === 'pass')) {
     try { if (dem1) await demSaiKhoa(db, ip, khoa); } catch { /* bỏ qua */ }
     await new Promise((ok) => setTimeout(ok, 1200)); /* chống dò mật khẩu, chờ ngoài mọi khóa */
   }

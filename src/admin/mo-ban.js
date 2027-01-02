@@ -38,7 +38,8 @@
     const tok = U().demoTok ? U().demoTok() : null;
     if (tok !== null) L.push({ must: 1, ok: !tok, t: 'Mã dùng thử của Cổng Mentor', s: tok ? 'Đang bật và hiện ngay ở màn đăng nhập, ai cũng vào được phòng thật. Tắt ở thẻ Tài khoản.' : 'Đã tắt.', go: h('mteam') });
     const key = String(localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || '');
-    if (key && (/demo|test|thu-?nghiem|123456|password|matkhau/i.test(key) || key.length < 12)) L.push({ must: 1, ok: false, t: 'Mật khẩu xem đơn', s: 'Mật khẩu đang lưu trên máy này ngắn hoặc giống mật khẩu thử nên dễ bị đoán. Bạn nhờ người phụ trách kỹ thuật đổi mật khẩu dài hơn.', go: h('orders') });
+    if (A.nvQt.macDinh()) L.push({ must: 1, ok: false, t: 'Mật khẩu tài khoản admin', s: 'Còn là mật khẩu có sẵn, ai cũng đoán được. Bạn bấm Đổi mật khẩu ở cuối menu.' });
+    if (key && !/^nv1\./.test(key) && (/demo|test|thu-?nghiem|123456|password|matkhau/i.test(key) || key.length < 12)) L.push({ must: 1, ok: false, t: 'Mật khẩu xem đơn', s: 'Mật khẩu đang lưu trên máy này ngắn hoặc giống mật khẩu thử nên dễ bị đoán. Bạn nhờ người phụ trách kỹ thuật đổi mật khẩu dài hơn.', go: h('orders') });
     return L;
   };
   /* Việc máy không tự biết được, người phụ trách phải trả lời */
@@ -69,7 +70,7 @@
     const set = () => { (W.RULES = W.RULES || {}).selling = v; A.RULES.selling = v; const n = U().saveKeys(['RULES']); if (n < 0) { A.toast('Trình duyệt hết chỗ lưu nên chưa lưu được.', { type: 'err' }); return; } if (v) localStorage.removeItem('itts-mq-tatban'); else localStorage.setItem('itts-mq-tatban', '1'); U().log(v ? 'Bật chế độ bán thật' : 'Tắt chế độ bán thật'); U().rerender(); if (v && !gg()) return hoiGg(); A.toast(v ? 'Đã bật. Bạn xuất bản để học viên thấy.' : 'Đã tắt. Bạn xuất bản để học viên thấy.', 'ok'); };
     if (v) { /* từ lúc bật, trang quản trị đăng nhập bằng tài khoản quản trị: máy này phải có mật khẩu đúng rồi mới cho bật, để không tự khóa mình ở ngoài */
       const url = A.afi && A.afi.api ? A.afi.api() : '', k = localStorage.getItem((A.mq && A.mq.AKEY) || 'itts-mq-key') || ''; if (!url) return set();
-      if (!k) { A.toast('Bạn bấm Mở đủ mọi mục ở menu, nhập mật khẩu admin trước đã. Khi bán thật, trang này chỉ nhận mật khẩu đó.', { type: 'warn', long: true }); return U().rerender(); }
+      if (!k) { A.toast('Bản xem nhanh này không nối máy chủ nên chưa bật được. Bạn mở trang quản trị trên app nhé.', { type: 'warn', long: true }); return U().rerender(); }
       t.disabled = true; t.dataset.tat = '1'; fetch(url, { method: 'POST', body: new URLSearchParams({ action: 'mentor_ord_list', key: k }) }).then((r) => r.json()).catch(() => ({ error: 'net' })).then((r) => { if (r.ok) { A.auth.adminOk(); return set(); } A.toast(r.error === 'key' ? 'Phiên đăng nhập đã hết, bạn đăng nhập lại nhé.' : 'Chưa kết nối được máy chủ nên chưa bật được. Bạn thử lại nhé.', { type: 'warn', long: true }); U().rerender(); }); return; }
     A.dialog({ cls: 'dlg-sm', title: 'Quay lại chế độ dùng thử?', html: '<p class="muted">Sau khi xuất bản, ai bấm mua cũng được mở khóa mà không trả tiền.</p>', ok: 'Tắt bán thật', cancel: 'Giữ nguyên' }).then((ok) => { if (ok) set(); else U().rerender(); }); });
   if (U() && U().route() === 'moban') U().rerender();

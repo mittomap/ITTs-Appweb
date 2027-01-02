@@ -15,7 +15,7 @@ import { dsMa, ghiMa, nhanMa, traLuot, xemMa } from './ma-gioi-thieu';
 
 const TO_DA = 4_000_000; /* một tài khoản tối đa 4 triệu ký tự; app tự nén khi quá 260.000 */
 type TK = { id: string; login_phone: string; registered_name: string; password_hash: string; temp_password_hash: string; device_codes: string[]; owned_courses_text: string; revision: number; created_at: Date; updated_at: Date; locked_at: Date | null; lock_reason: string } & HoSo;
-export const soDT = (v: unknown) => { const s = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(s) ? s : ''; };
+export const soDT = (v: unknown) => { const s = String(v || '').replace(/\D/g, ''); return /^0\d{9}$/.test(s) && s !== '0000000000' /* số giữ chỗ của tên đăng nhập admin (nhan-vien.ts QT), không phải học viên */ ? s : ''; };
 const dauBam = (v: unknown) => (/^[a-f0-9]{64}$/.test(String(v || '')) ? String(v) : '');
 const may = (v: unknown) => (/^[a-z0-9]{8,40}$/.test(String(v || '')) ? String(v) : '');
 const tim = async (c: Db, phone: string): Promise<TK | undefined> => (await c.query('select a.id, a.login_phone, a.password_hash, a.temp_password_hash, a.device_codes, a.owned_courses_text, a.revision, a.created_at, a.updated_at, a.locked_at, a.lock_reason, p.registered_name, p.display_name, p.full_name, p.contact_phone, p.email, p.exam_date::text as exam_date, p.goals::text as goals from accounts a join profiles p on p.id = a.id where a.login_phone = $1 for update', [phone])).rows[0];

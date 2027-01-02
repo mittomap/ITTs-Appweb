@@ -716,7 +716,7 @@
   /* Web, 7 trang chính sách đọc giá, giờ trực, thời hạn của bản vừa xuất bản: báo web dựng lại ngay. Web tự đối chiếu số bản rồi mới dựng (server/app.js repo web, theoApp); không gọi được thì lịch 10 phút của web tự thấy */
   const baoWeb = A.baoWeb = () => { try { const w = new URL((A.UI_TEXT || {}).termsUrl).origin; if (/^https:/.test(w)) fetch(w + '/api/app-moi', { method: 'POST', mode: 'no-cors', keepalive: true }).catch(() => {}); } catch (e) { /* chưa điền địa chỉ web */ } };
   const xbTai = () => { XB.busy = true; return xbGoi('list').then((r) => { XB.busy = false; XB.list = (r.ok && r.list) || []; XB.err = r.ok ? '' : r.error; if (route === 'publish') rerender(); }); };
-  const xbLoi = (e) => ({ key: 'Bạn đang ở phần chỉ soạn nội dung nên chưa xuất bản được. Bản nháp vẫn còn trên máy này. Muốn xuất bản, bạn bấm Mở đủ mọi mục ở menu.', new: 'Có người vừa xuất bản một bản mới hơn. Bạn tải lại trang để lấy bản đó rồi xuất bản lại. Bản nháp của bạn vẫn còn.', big: 'Nội dung đã sửa quá lớn nên máy chủ không nhận. Bạn báo người phụ trách kỹ thuật.', id: 'Không tìm thấy bản này.', busy: 'Máy chủ đang bận hoặc mật khẩu đã nhập sai nhiều lần. Bạn chờ 10 phút rồi thử lại.' }[e] || 'Chưa nối được máy chủ. Bạn thử lại nhé.');
+  const xbLoi = (e) => ({ key: 'Phiên đăng nhập đã hết nên chưa xuất bản được. Bản nháp vẫn còn trên máy này. Bạn tải lại trang, đăng nhập rồi xuất bản lại.', new: 'Có người vừa xuất bản một bản mới hơn. Bạn tải lại trang để lấy bản đó rồi xuất bản lại. Bản nháp của bạn vẫn còn.', big: 'Nội dung đã sửa quá lớn nên máy chủ không nhận. Bạn báo người phụ trách kỹ thuật.', id: 'Không tìm thấy bản này.', busy: 'Máy chủ đang bận hoặc mật khẩu đã nhập sai nhiều lần. Bạn chờ 10 phút rồi thử lại.' }[e] || 'Chưa nối được máy chủ. Bạn thử lại nhé.');
   const xbLuc = (t) => new Date(t).toLocaleString('vi-VN', { hour: '2-digit', minute: '2-digit', day: '2-digit', month: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' }).replace('-', '/');
 
   /* ---------------- Học viên phản ánh ---------------- */
@@ -816,25 +816,19 @@
   function qtrBusy(t) { return `<div class="co-busy flex items-center gap-2.5 qtr-busy text-mute text-14 font-semibold" role="status"><span class="co-spin" aria-hidden="true"></span><span>${esc(t)}</span></div>`; }
   /* Màn đăng nhập của cổng */
   /* Khung đăng nhập trang quản trị: cùng kiểu thẻ đăng nhập Cổng Mentor */
-  /* Màn đăng nhập, luật ai vào được mục nào: src/admin/cua.js. Mật khẩu từ 8 ký tự thì máy chủ xác nhận; ngắn hơn là mật khẩu dùng chung (ai cũng biết, in trong mã), chỉ vào phần soạn nội dung */
+  /* Màn đăng nhập, luật ai vào được mục nào: src/admin/cua.js. */
   let ADMERR = '';
   A.cuaVe = () => { ADMERR = ''; rerender(); };
-  root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-admform]'); if (!f) return; e.preventDefault(); const o = (id) => root.querySelector('#' + id) || {}, u = o('adm-u').value || '', pw = String(o('adm-p').value || '').trim(), co = !!(A.afi && A.afi.api && A.afi.api());
+  root.addEventListener('submit', (e) => { const f = e.target.closest && e.target.closest('[data-admform]'); if (!f) return; e.preventDefault(); const o = (id) => root.querySelector('#' + id) || {}, u = o('adm-u').value || '', pw = String(o('adm-p').value || '').trim();
     const loi = (m, x) => { ADMERR = m; render(); if (o('adm-u').value !== undefined) o('adm-u').value = u; if (o(x).focus) o(x).focus(); };
-    /* Nhân viên: tài khoản là số điện thoại (nhan-vien.js), máy nhớ khóa riêng của người đó ở itts-mq-key. Mentor không có trang nào ở đây, sang thẳng Cổng Mentor */
-    /* Tạo tài khoản quản trị đầu tiên, hoặc Giám đốc đặt lại mật khẩu */
-    if (A.cuaQt.X.dau) { const F = { ten: String(o('adm-t').value || '').trim(), sdt: u, mk: pw, ma: String(o('adm-m').value || '').trim() }, giu = (m, x) => { loi(m, x); [['adm-t', F.ten], ['adm-p', F.mk], ['adm-m', F.ma]].forEach(([i, v]) => { if (o(i).value !== undefined) o(i).value = v; }); };
-      if (!F.ten) return giu('Bạn nhập họ và tên nhé.', 'adm-t'); if (!NV.so(u)) return giu('Số điện thoại cần đủ 10 số, bắt đầu bằng 0.', 'adm-u'); if (pw.length < 8) return giu('Mật khẩu cần ít nhất 8 ký tự.', 'adm-p'); if (!F.ma) return giu('Bạn nhập mã cài đặt nhé.', 'adm-m');
-      const gui = (c) => A.busyBtn(NV.dauTien(F, c).then((r) => { if (r.loi) return giu(r.loi, /Mã cài đặt/.test(r.loi) ? 'adm-m' : 'adm-u'); if (r.co) return A.dialog({ cls: 'dlg-sm', title: r.nv ? 'Số này của nhân viên đã nghỉ' : 'Số này đã có tài khoản học viên', html: `<p>Tài khoản đang đứng tên <b>${esc(r.co)}</b>. Nếu đúng là bạn, tài khoản này thành Giám đốc, đổi tên thành <b>${esc(F.ten)}</b> và dùng mật khẩu vừa đặt.${r.nv ? '' : ' Bài đã học vẫn còn.'}</p>`, ok: 'Đúng là tôi', cancel: 'Dùng số khác' }).then((y) => { if (y) gui(1); });
-        A.cuaQt.X.dau = false; A.cuaQt.chiSoan(); A.cuaQt.daCo(); A.loc.hash = secHref('nhanvien'); A.auth.enterAdmin(); A.toast('Xong. Lần sau bạn đăng nhập bằng số điện thoại và mật khẩu này. Giờ bạn thêm tài khoản cho từng người trong đội ở đây nhé.', { long: true }); }).catch(() => giu('Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.', 'adm-p')), root.querySelector('.mp-go')); gui(0); return; }
+    /* Tên đăng nhập là số điện thoại hoặc admin (nhan-vien.js), máy nhớ khóa riêng của người đó ở itts-mq-key. Mentor không có trang nào ở đây, sang thẳng Cổng Mentor */
     if (!u.trim() || !pw) return loi('Bạn nhập tên đăng nhập và mật khẩu nhé.', u.trim() ? 'adm-p' : 'adm-u');
-    if (NV.so(u)) { if (!pw) return loi('Bạn nhập mật khẩu nhé.', 'adm-p');
-      A.busyBtn(NV.vao(NV.so(u), pw).then((l) => { if (l) return loi(l, 'adm-p'); A.cuaQt.chiSoan(); /* gỡ dấu đang ở cửa */ if (NV.vt() === 'mentor') { location.href = NV.linkVao('mentor'); return; } A.loc.hash = secHref(NV.dau()); A.auth.enterAdmin(); }).catch(() => loi('Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.', 'adm-p')), f.querySelector('button[type=submit]')); return; }
-    if (u.trim().toLowerCase() === 'admin' && A.cuaQt.X.tk === 1) return loi('Tên đăng nhập admin dùng chung đã đóng. Bạn đăng nhập bằng số điện thoại của mình. Chưa có tài khoản thì nhờ Giám đốc thêm ở trang Nhân viên.', 'adm-u');
-    if (u.trim().toLowerCase() === 'admin' && pw && co && (pw.length >= 8 || !A.cuaQt.chung())) { A.busyBtn(A.cuaQt.vao(pw).then((m) => { if (m) loi(m, 'adm-p'); }), f.querySelector('button[type=submit]')); return; }
-    if (A.auth.laChung(u, pw)) { veSoan(); if (!A.auth.isAdmin) A.auth.login(u, pw, { adminOnly: true }); else A.cuaVe(); return; } /* vào thẳng phần soạn nội dung; link đang mở là mục có dữ liệu học viên thì về Tổng quan */
-    loi('Tên đăng nhập hoặc mật khẩu chưa đúng.', 'adm-p'); });
-  const veSoan = () => { A.cuaQt.chiSoan(); if (A.cuaQt.laKhoa(toInternal(A.loc.hash).slice(2))) A.loc.replace(secHref('dash')); };
+    const o1 = toInternal(A.loc.hash).slice(2), xong = () => A.loc.replace(secHref('dash'));
+    /* Bản xem nhanh, máy chạy bài kiểm: không hỏi máy chủ (auth.js). Ở mục có dữ liệu học viên thì máy kiểm vẫn hỏi, như người thật */
+    if (A.auth.mau(u, pw) && (A.auth.xemNhanh() || !A.cuaQt.laKhoa(o1))) { A.cuaQt.vaoRoi(); if (A.cuaQt.laKhoa(o1)) xong(); if (!A.auth.isAdmin) A.auth.login(u, pw, { adminOnly: true }); else A.cuaVe(); return; }
+    if (!NV.soDn(u)) return loi('Tên đăng nhập là số điện thoại đủ 10 số, hoặc admin.', 'adm-u');
+    A.busyBtn(NV.vao(u, pw).then((l) => { if (l) return loi(l, 'adm-p'); A.cuaQt.vaoRoi(); if (NV.vt() === 'mentor') { location.href = NV.linkVao('mentor'); return; } if (NV.han() && !NV.duoc(o1.split('/')[0])) A.loc.hash = secHref(NV.dau()); A.auth.enterAdmin(); }).catch(() => loi('Trình duyệt này không đăng nhập được. Bạn dùng Chrome, Safari hoặc Edge bản mới.', 'adm-p')), f.querySelector('button[type=submit]'));
+  });
   /* ---------------- Tìm kiếm toàn bộ ---------------- */
   /* Tên trang cũ (trước khi sắp lại menu theo việc, 16/12/2026) → trang mới, để người quen tên cũ vẫn tìm ra */
   const OLD_NAMES = { 'Bảng điều khiển': 'dash', 'Tour hướng dẫn': 'TOUR', 'Tour trang quản trị': 'ADMIN_TOUR', 'Hướng dẫn': 'guide', 'Nội dung cần xem lại': 'pace', 'Điều hành Mentor': 'mentorq', 'Điều hành buổi': 'mentorq', 'Mentor đang trực': 'mentorq', 'Giá Mentor': 'mentor', 'Giá module': 'modhub', 'Danh sách khóa': 'courses', 'Soạn khóa học': 'courses', 'Khóa học & đề': 'courses', 'Danh sách module': 'modhub', 'Thông tin module': 'MODULES', 'Gói học trên app': 'APP_PLANS', 'Chữ trên giao diện': 'uitext', 'Chữ & ảnh sửa trên app': 'UI_EDITS', 'Cài đặt Mentor': 'MENTOR_ROOM', 'Trợ giúp': 'guide', 'Tour Cổng Mentor': 'MENTOR_TOUR', 'Danh hiệu cuối phần': 'LESSON_RANKS', 'Báo sự cố của Mentor': 'mtiss' };
@@ -890,9 +884,9 @@
       document.title = (MS.ME ? (mqMsg() ? 'Tin nhắn hỏi' : SEC[id0].name) + ' · ' : '') + 'Cổng Mentor · The Tutors';
       return y0;
     }
-    /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026, bản demo: src/js/auth.js, admin / 12345). Phiên theo từng tab */
+    /* Trang quản trị bắt đăng nhập tài khoản quản trị (anh 18/12/2026; luật: src/admin/cua.js). Phiên theo từng tab */
     const oCua = (A.auth && !A.auth.isAdmin) || (!(q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q') && A.cuaQt.dung(h.startsWith('e/') ? '' : h.slice(2).split('/')[0]));
-    if (oCua) { if (A.cuaQt.X.tk < 0) setTimeout(A.cuaQt.hoi, 0); ruotCu = null; A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector('#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
+    if (oCua) { ruotCu = null; A.qtrVe(root, M.admLogin()); document.title = 'Đăng nhập quản trị · The Tutors'; const f = root.querySelector('#adm-u'); if (f && !document.activeElement.closest('.mp-login')) f.focus(); return 0; }
     if (/^#\/([se]\/|khoa-hoc\/\d+\/|module\/~|dieu-hanh-mentor|toc-do-hoc)/.test(A.loc.hash)) window.history.replaceState(null, '', toHash(h)); /* link cũ → link mới */
     const parts = h.slice(2).split('/'), tim = q.trim().length >= 2 && document.activeElement && document.activeElement.id === 'qtr-q';
     if (!tim) {
@@ -1055,9 +1049,6 @@
     if (a === 'admtourreset') { if (A.tourLai) A.tourLai(); A.toast('Đã đặt lại. Lần tới mở Tổng quan, hướng dẫn sẽ hiện lại một lần.'); rerender(); return; }
     if (a === 'admtour') { const pg = b.dataset.pg, P = (A.ADMIN_TOUR_PAGES || {})[pg]; if (!P || !A.tour) return; A.loc.hash = P.go(); setTimeout(() => A.tour(pg), 400); return; }
     /* Cổng Mentor */
-    if (a === 'admmocua') { A.cuaQt.moCua(); A.cuaVe(); scrollTo(0, 0); return; }
-    if (a === 'admdau') { A.cuaQt.X.dau = !A.cuaQt.X.dau; A.cuaVe(); ['adm-u', 'adm-p'].forEach((i) => { const x = root.querySelector('#' + i); if (x) x.value = ''; }); const f = root.querySelector(A.cuaQt.X.dau ? '#adm-t' : '#adm-u'); if (f) f.focus(); return; }
-    if (a === 'admsoan') { veSoan(); A.cuaVe(); return; }
     if (a === 'admlogout') { if (!dirtyKeys().length) { dangXuat(); return; }
       A.dialog({ title: 'Đăng xuất?', html: '<p class="muted">Còn thay đổi chưa lưu. Đăng xuất là mất các thay đổi này.</p>', ok: 'Vẫn đăng xuất', cancel: 'Ở lại', cls: 'dlg-sm' }).then((ok) => { if (ok) { thoat = true; dangXuat(); } }); return; }
     if (a === 'csf') { csFilter = b.dataset.f; return rerender(); }

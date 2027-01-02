@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 088acd6e162aea6b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 707f3b35e43583c2 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -3214,7 +3214,7 @@
   function noi3() {
     const K = Kh.K;
     if (K.st === "khoa")
-      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Note, { nhac: true, children: "Bạn đang ở phần chỉ soạn nội dung nên phần sửa chỉ nằm trên máy này. Muốn gửi lên máy chủ, bạn bấm Mở đủ mọi mục ở menu." });
+      return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Note, { nhac: true, children: "Bản xem nhanh này không nối máy chủ nên phần sửa chỉ nằm trên máy này. Muốn gửi lên, bạn mở trang quản trị trên app." });
     if (K.st === "trong") return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(Note, { nhac: true, children: "Máy chủ chưa có bài nào. Người phụ trách kỹ thuật chạy lệnh nạp bài một lần là có." });
     if (K.st === "loi")
       return /* @__PURE__ */ (0, import_jsx_runtime9.jsxs)(Note, { nhac: true, children: [
@@ -3627,9 +3627,14 @@
         todoRows()
       ] }) : busy ? qtrBusy("Đang tải việc cần làm…") : O3.need ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-mute", children: "Không có việc nào trong phần máy này đọc được." }) : O3.err ? null : /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-mute", children: "Không có việc nào đang chờ." }),
       !O3.need && Qt.RP.err && A.zaloNum && A.zaloNum() ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { className: "qtr-help", children: "Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm." }) : null,
+      A.nvQt.macDinh() ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: A.icon && A.icon.info ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: A.icon.info(18) }) : null }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Tài khoản admin còn dùng mật khẩu có sẵn, ai đoán trúng cũng xem được học viên. Bạn đổi mật khẩu trước khi mở bán." }),
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("button", { type: "button", className: "qtr-btn", "data-nv": "doimk", children: "Đổi mật khẩu" })
+      ] }) : null,
       A.cuaQt.thieu() ? /* @__PURE__ */ (0, import_jsx_runtime10.jsxs)("div", { className: "exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]", children: [
         /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("span", { className: "exp-ic", "aria-hidden": "true", children: A.icon && A.icon.info ? /* @__PURE__ */ (0, import_jsx_runtime10.jsx)(import_html8.Html, { h: A.icon.info(18) }) : null }),
-        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Bạn đang ở phần chỉ soạn nội dung nên ở đây chưa có học viên, đơn, bài nộp và câu hỏi Mentor. Muốn xem, bạn bấm Mở đủ mọi mục ở menu rồi đăng nhập bằng mật khẩu admin." })
+        /* @__PURE__ */ (0, import_jsx_runtime10.jsx)("p", { children: "Bản xem nhanh này không nối máy chủ, chỉ soạn được nội dung. Muốn xem học viên, đơn, bài nộp và câu hỏi Mentor, bạn mở trang quản trị trên app." })
       ] }) : null
     ] });
   }
@@ -4452,9 +4457,9 @@
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("aside", { className: "qtr-side", id: "qtr-side", "data-tour-at": "nav", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("a", { className: "qtr-brand", href: Qt.secHref(A.nvQt.dau() || "dash"), children: /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: "assets/logo.png", alt: "The Tutors, về Tổng quan", width: 320, height: 164 }) }),
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("nav", { "aria-label": "Mục quản trị", children: nav() }),
-        A.cuaQt.thieu() ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-ni", "data-a": "admmocua", title: "Học viên, đơn, bài nộp, Mentor, tài trợ. Cần mật khẩu admin hoặc tài khoản nhân viên", children: [
+        A.nvQt.coTk() ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { type: "button", className: "qtr-ni", "data-nv": "doimk", children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC.shield }),
-          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Mở đủ mọi mục" })
+          /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Đổi mật khẩu" })
         ] }) : null,
         A.auth && A.auth.isAdmin ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("button", { className: "qtr-ni hidden max-640:flex", "data-a": "admlogout", children: [
           /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(import_html9.Html, { h: Qt.IC.logout }),
@@ -4518,35 +4523,22 @@
     ] });
   }
   function admLogin() {
-    const C = A.cuaQt, b2 = !!A.auth.isAdmin, dau = !!C.X.dau, chung = C.chung();
     return /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "mp-login", children: /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("form", { className: "mp-login-card", "data-admform": "", noValidate: true, children: [
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("img", { src: "assets/logo.png", alt: "The Tutors", className: "mp-logo", width: 320, height: 164 }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("div", { className: "eyebrow", children: "Dành cho nhân sự trung tâm" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h1", { children: dau ? C.X.tk === 1 ? "Tài khoản Giám đốc" : "Tạo tài khoản quản trị" : "Đăng nhập quản trị" }),
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute", children: dau ? C.X.tk === 1 ? "Dành cho Giám đốc chưa có tài khoản hoặc quên mật khẩu. Người khác nhờ Giám đốc ở trang Nhân viên." : "Tài khoản này có chức danh Giám đốc, tạo được tài khoản cho cả đội. Tạo xong thì tên đăng nhập admin dùng chung đóng lại." : C.X.dong ? "Trung tâm đã có tài khoản riêng cho từng người nên mật khẩu dùng chung đã đóng. Bạn đăng nhập bằng tài khoản của mình, nội dung đang soạn vẫn còn." : C.doi() ? "Phiên đăng nhập đã hết. Bạn đăng nhập lại, nội dung đang soạn vẫn còn." : "Bạn vào bằng tài khoản của mình, chức danh nào thấy phần việc đó." }),
-      dau ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "qtr-f", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Họ và tên" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-t", className: "qtr-in", autoComplete: "name" })
-      ] }) : null,
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("h1", { children: "Đăng nhập quản trị" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute", children: A.cuaQt.doi() ? "Phiên đăng nhập đã hết. Bạn đăng nhập lại, nội dung đang soạn vẫn còn." : "Bạn vào bằng tài khoản của mình, chức danh nào thấy phần việc đó." }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "qtr-f", children: [
         /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Tên đăng nhập" }),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-u", className: "qtr-in", autoComplete: "username", autoCapitalize: "none", spellCheck: false, placeholder: dau || !chung ? "Số điện thoại của bạn" : "Số điện thoại hoặc admin" })
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-u", className: "qtr-in", autoComplete: "username", autoCapitalize: "none", spellCheck: false, placeholder: "Số điện thoại hoặc admin" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "qtr-f", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: dau ? "Mật khẩu mới, ít nhất 8 ký tự" : "Mật khẩu" }),
-        pwBox(/* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-p", className: "qtr-in", type: "password", autoComplete: dau ? "new-password" : "current-password" }, dau ? "moi" : "cu"))
+        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Mật khẩu" }),
+        pwBox(/* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-p", className: "qtr-in", type: "password", autoComplete: "current-password" }))
       ] }),
-      dau ? /* @__PURE__ */ (0, import_jsx_runtime11.jsxs)("label", { className: "qtr-f", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("span", { children: "Mã cài đặt" }),
-        pwBox(/* @__PURE__ */ (0, import_jsx_runtime11.jsx)(O, { id: "adm-m", className: "qtr-in", type: "password", autoComplete: "off" })),
-        /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("small", { className: "qtr-hint", children: (A.UI_TEXT || {}).admMaNote || "Chỉ cần một lần. Mã do người phụ trách kỹ thuật giữ." })
-      ] }) : null,
       Qt.ADMERR ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "mq-err", role: "alert", children: Qt.ADMERR }) : null,
-      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn pri mp-go", type: "submit", children: dau ? "Lưu và đăng nhập" : "Đăng nhập" }),
-      dau ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn ghost w-full justify-center mt-2", type: "button", "data-a": "admdau", children: "Quay lại đăng nhập" }) : C.X.tk === 0 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn ghost w-full justify-center mt-2", type: "button", "data-a": "admdau", children: "Tạo tài khoản quản trị đầu tiên" }) : null,
-      !dau && b2 && chung ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn ghost w-full justify-center mt-2", type: "button", "data-a": "admsoan", children: "Quay lại soạn nội dung" }) : null,
-      dau ? null : /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute mt-3", children: hoiAi() }),
-      !dau && C.X.tk === 1 ? /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn ghost w-full justify-center mt-2", type: "button", "data-a": "admdau", children: "Giám đốc: tạo hoặc đặt lại tài khoản" }) : null
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("button", { className: "qtr-btn pri mp-go", type: "submit", children: "Đăng nhập" }),
+      /* @__PURE__ */ (0, import_jsx_runtime11.jsx)("p", { className: "qtr-mute mt-3", children: hoiAi() })
     ] }) });
   }
 
@@ -5268,7 +5260,7 @@ ${[o.text, o.link].filter(Boolean).join("\n")}` : ""}`
     const dau = /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "qtr-ph", children: [
       /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("h1", { children: "Nhân viên" }),
-        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Mỗi người đăng nhập trang quản trị bằng số điện thoại của mình và chỉ thấy phần thuộc chức danh." })
+        /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("p", { className: "qtr-mute", children: "Mỗi người đăng nhập trang quản trị bằng số điện thoại của mình và chỉ thấy phần thuộc chức danh. Tài khoản admin là tài khoản có sẵn." })
       ] }),
       X.ds && !X.err ? /* @__PURE__ */ (0, import_jsx_runtime16.jsxs)("div", { className: "qtr-ra", children: [
         /* @__PURE__ */ (0, import_jsx_runtime16.jsx)("button", { type: "button", className: "qtr-btn ghost", "data-nv": "tai", children: "Tải lại" }),

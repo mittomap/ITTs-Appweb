@@ -860,7 +860,6 @@ logoutDone: 'Bạn đã đăng xuất. Đăng nhập lại bằng nút ở góc 
     ccT: 'Cỡ chữ', ccGoc: 'Mặc định', ccLon: 'Lớn', ccRat: 'Rất lớn', ccMau: 'Chữ sẽ to cỡ này', phT: 'Phông chữ', phGoc: 'Mặc định', phTron: 'Tròn, mềm', phViet: 'Gọn, hiện đại', phRo: 'Dễ phân biệt I, l, 1', /* thanh kéo Cỡ chữ (co-chu.js) */
     followFb: 'Theo dõi fanpage', /* khách: nút hình Facebook cạnh Đăng nhập, chữ hiện khi rê chuột và cho trình đọc màn hình */
     loginTitle: 'Đăng nhập', loginTab: 'Đăng nhập', signupTab: 'Tạo tài khoản', signupTitle: 'Tạo tài khoản', loginBtn: 'Đăng nhập', signupBtn: 'Tạo tài khoản',
-    admMaNote: 'Chỉ cần một lần. Mã do người phụ trách kỹ thuật giữ.',
     loginLead: 'Bạn đăng nhập để mua khóa, lưu tiến độ và hỏi Mentor.', loginUser: 'Tài khoản hoặc số điện thoại', loginPass: 'Mật khẩu',
     loginWhy_buy: 'Bạn đăng nhập hoặc tạo tài khoản để thanh toán. Đơn đang chọn vẫn được giữ.', loginWhy_mentor: 'Bạn đăng nhập để gửi câu hỏi cho Mentor. Số câu hỏi miễn phí được tính theo tài khoản.',
     loginWhy_more: 'Để làm các đề còn lại, bạn cần có khóa học của kỳ thi này. Bạn đăng nhập hoặc tạo tài khoản để chọn khóa, phần đã học thử vẫn được giữ.', loginWhy_page: 'Phần này cần tài khoản để lưu tiến độ. Tạo tài khoản miễn phí.',

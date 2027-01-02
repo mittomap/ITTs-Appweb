@@ -97,6 +97,8 @@
         A.busyBtn(tkGo(mode, phone, mode === 'login' ? val('p') : N.pass, N, () => { if (kem) F.setGo(code); }).then((m) => { busy = false; if (m && el.isConnected) fail(m); }), el.querySelector('.lg-go')); return;
       }
       if (kem) F.setGo(code);
+      if (mode === 'login' && val('u').trim().toLowerCase() === 'admin' && val('p')) { busy = true;
+        A.busyBtn(A.auth.vaoQt(val('p')).catch(() => 'net').then((e) => { busy = false; if (e && el.isConnected) fail(e === 'pass' ? T('qtSai', 'Tên đăng nhập hoặc mật khẩu chưa đúng.') : e === 'khoa' ? T('qtKhoa', 'Tài khoản này đang bị khóa. Bạn hỏi người quản lý nhé.') : e === 'busy' ? T('qtBusy', 'Đã nhập sai nhiều lần. Bạn chờ 15 phút rồi thử lại.') : A.tkErr(e)); }), el.querySelector('.lg-go')); return; }
       fail(mode === 'login' ? A.auth.login(val('u'), val('p')) : A.auth.signup(N));
       function fail(m) {
       if (m && A.doLuong) A.doLuong.thoi();

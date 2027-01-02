@@ -7,7 +7,7 @@ Bản chạy thử dùng Google Apps Script gắn vào chính Google Sheet nhậ
 
 ## Đổi phòng, đổi tài khoản Zoom trong admin
 
-Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Trang quản trị phải đăng nhập bằng tài khoản quản trị; đang ở phần chỉ soạn nội dung thì bấm Mở đủ mọi mục ở cuối menu.
+Vào admin › Mentor › **Đang trực**, thẻ **Phòng và tài khoản Zoom**. Trang quản trị phải đăng nhập bằng tài khoản quản trị, ví dụ tên đăng nhập `admin`.
 
 **Đổi hoặc nối một phòng:** bấm **Đổi phòng** (hoặc **Nối phòng**), dán cả lời mời Zoom vào ô đầu, app tự tách số phòng, mật mã, link. Bấm **Lưu phòng**. Máy chủ hỏi Zoom trước, sai thì báo ngay và giữ phòng cũ.
 
@@ -53,7 +53,7 @@ Chỉ `MENTOR_KEY` là phải đặt ở đây. Khóa Zoom và phòng nhập tro
 |---|---|
 | `ZOOM_SDK_KEY` | Client ID ở bước 1 |
 | `ZOOM_SDK_SECRET` | Client Secret ở bước 1 |
-| `MENTOR_KEY` | Mã cài đặt anh tự đặt, ít nhất 8 ký tự. Chỉ gõ ở form Tạo tài khoản quản trị đầu tiên, sau đó đăng nhập bằng số điện thoại và mật khẩu (docs/03 mục Mã cài đặt) |
+| `MENTOR_KEY` | Mã cài đặt anh tự đặt, ít nhất 8 ký tự. Máy chủ dùng nội bộ, không form nào hỏi. Trang quản trị đăng nhập bằng `admin` hoặc số điện thoại (docs/03 mục Mã cài đặt) |
 | `ROOM_p1` | `số phòng họp|mật mã|link mời` của Phòng 1, ví dụ `81234567890|abc123|https://us06web.zoom.us/j/81234567890?pwd=xxxx` |
 | `ROOM_p2` | Như trên, cho Phòng 2. Không cần dán tay: nối trong admin (mục đầu trang) |
 
@@ -182,7 +182,7 @@ Nên thử trên trang GitHub của app. Khung Zoom có thể không chạy bên
 | Hiện tượng | Cách xử lý |
 |---|---|
 | Admin báo "Không kết nối được máy chủ" | Link /exec sai, hoặc bản triển khai chưa để **Bất kỳ ai** truy cập |
-| Màn đăng nhập admin báo "Tên đăng nhập hoặc mật khẩu chưa đúng" | Đăng nhập bằng số điện thoại và mật khẩu của tài khoản nhân viên, không phải `MENTOR_KEY`. Form tạo tài khoản báo "Mã cài đặt chưa đúng" thì mã vừa gõ khác `MENTOR_KEY` |
+| Màn đăng nhập admin báo "Tên đăng nhập hoặc mật khẩu chưa đúng" | Đăng nhập bằng `admin` hoặc số điện thoại, với mật khẩu của tài khoản đó, không phải `MENTOR_KEY`. Quên mật khẩu admin: docs/03 mục Mã cài đặt |
 | "Máy chủ chưa có khóa Zoom" | Nhập khóa app Meeting SDK ở admin › Mentor › Đang trực › Đổi tài khoản Zoom |
 | Thẻ Zoom ghi "Zoom chưa nhận khóa" | Bấm Vào trực ở Cổng Mentor để thử. Phòng mở được thì không sao; không mở được thì chép lại khóa |
 | Báo "Đang có Mentor trực" khi đổi | Đợi Mentor kết thúc ca, hoặc bấm Mời ra ở bảng phòng, rồi đổi |

@@ -453,14 +453,24 @@ export function todoCard() {
       {!O.need && Qt.RP.err && A.zaloNum && A.zaloNum() ? (
         <p className="qtr-help">Chưa đọc được phản ánh trên máy chủ. Phản ánh gửi qua Zalo thì bạn xem ở Zalo của trung tâm.</p>
       ) : null}
+      {A.nvQt.macDinh() ? (
+        <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
+          <span className="exp-ic" aria-hidden="true">
+            {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
+          </span>
+          <p>Tài khoản admin còn dùng mật khẩu có sẵn, ai đoán trúng cũng xem được học viên. Bạn đổi mật khẩu trước khi mở bán.</p>
+          <button type="button" className="qtr-btn" data-nv="doimk">
+            Đổi mật khẩu
+          </button>
+        </div>
+      ) : null}
       {A.cuaQt.thieu() ? (
         <div className="exp-note warn qtr-need mt-3.5 flex-wrap max-700:[&_p]:flex-[1_1_calc(100%_-_40px)] [&>p]:flex-[1_1_320px]">
           <span className="exp-ic" aria-hidden="true">
             {A.icon && A.icon.info ? <Html h={A.icon.info(18)} /> : null}
           </span>
           <p>
-            Bạn đang ở phần chỉ soạn nội dung nên ở đây chưa có học viên, đơn, bài nộp và câu hỏi Mentor. Muốn xem, bạn bấm Mở đủ mọi mục ở menu rồi đăng nhập bằng mật
-            khẩu admin.
+            Bản xem nhanh này không nối máy chủ, chỉ soạn được nội dung. Muốn xem học viên, đơn, bài nộp và câu hỏi Mentor, bạn mở trang quản trị trên app.
           </p>
         </div>
       ) : null}
