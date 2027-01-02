@@ -5,9 +5,9 @@
 
 /* ================= Nhóm bảng ================= */
 /* Phiên bản cấu trúc đang chạy trên database thật ở Vercel. Lần đồng bộ nào có file next/bang/ mới thì đổi số này rồi chạy npm run so-do: cột của file mới hơn được đánh dấu "Vercel chưa có" */
-export const TREN_VERCEL = 21;
+export const TREN_VERCEL = 24;
 /* Lần đồng bộ gần nhất: từ bản nào, ngày nào. Trang sơ đồ kể và tô vàng các cột vừa thêm từ sau bản này; đổi cùng lúc với TREN_VERCEL */
-export const LAN_CUOI = { tu: 18, ngay: '31/12/2026', them: ['orders.status có thêm trạng thái revoked (trung tâm thu hồi gói)'] };
+export const LAN_CUOI = { tu: 21, ngay: '02/01/2027', them: [] };
 /* Bảng còn chờ anh duyệt, chưa lên main: trang sơ đồ tô cam và ghi nhãn. Duyệt xong thì để trống */
 export const CHO_DUYET = [];
 export const NHOM = [
