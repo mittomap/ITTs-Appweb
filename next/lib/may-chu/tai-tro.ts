@@ -1,23 +1,24 @@
 /* Tài trợ thành viên (docs/luong/afi.md), action mentor_afi_*: đọc, ghi PostgreSQL. Mọi luật nằm ở scripts/apps-script/afi-luat.gs, dùng chung nguyên văn với bản Google Sheet (gói ở scripts/goi-ts.mjs).
-   Chưa nhập dữ liệu tài trợ (chưa có cài đặt 'nhap') thì chuyển tiếp về bản Google Sheet: lúc nào cũng chỉ một nơi giữ mã, một mã không dùng được ở hai bản. */
+   Mỗi máy chủ giữ mã của riêng mình. Database chưa nhập từ Google Sheet (chưa có cài đặt 'nhap') thì bắt đầu trống: không tạo trường demo, không tạo ITTs, không hỏi sang bản Sheet, vì mã ở đó ai cũng xem được (anh dặn 31/12/2026: app.thetutors.edu.vn là dữ liệu sạch). */
 import { createHash, randomBytes } from 'node:crypto';
 import { db, giaoDich, type Db } from '../db';
 import afiLuat from '../../.goi/afi-luat.mjs';
 import { laQuanTri, loi, type P, type TraLoi } from './chung';
 
-const SHEET = process.env.SHEET_API || 'https://script.google.com/macros/s/AKfycbyb1NDmhkjAStIghZ2erJeifrQPQtnjHZua6WvPskKqfblc41vWR8cm_XHBYREFnGvUlg/exec';
 const L = afiLuat({ sha: (s: string) => createHash('sha256').update(s, 'utf8').digest('hex'), rnd: () => [...randomBytes(32)] });
 export const LOAI: Record<string, string> = { T: 'school', C: 'club', L: 'leader', A: 'assignment', P: 'campaign', S: 'setting' }, CHU = Object.fromEntries(Object.entries(LOAI).map(([k, v]) => [v, k]));
 const J = (v: any) => JSON.stringify(v), gio = (t: any) => (Number(t) > 0 ? new Date(Number(t)) : null), cho = (n: number) => new Promise((ok) => setTimeout(ok, n));
 
-export const giuMa = async (c: Db) => !!(await c.query("select 1 from sponsor_records where record_type = 'setting' and code = 'nhap'")).rows[0];
+/* Việc chuẩn bị ở afi-luat.gs (trường demo, ITTs) chỉ dành cho dữ liệu chép từ Sheet. Database mới: coi như đã xóa demo, chỉ đặt trong bộ nhớ, không ghi dòng nào để sau này còn nhập từ Sheet được */
+const DEMO: string[] = L.quanTri('admin', {}, L.moD({}, ''), 0).demo.map((t: any) => t.id);
+function datSach(S: any) { if (S.nhap) return; for (const t of DEMO) S['seed_' + t] = 0; S.seed_itts = 1; S.demo_ngay = 1e9; }
 
 export async function moTaiTro(c: Db, ai: string) {
   const raw: any = { T: [], C: [], L: [], A: [], P: [], G: [], S: {} }, id = new Map<any, string>(), loai = new Map<any, string>();
   for (const r of (await c.query("select id, record_type k, code, data, sort_order n from sponsor_records union all select id, 'G', code, data, sort_order from sponsor_codes order by n")).rows) {
     const k = r.k === 'G' ? 'G' : CHU[r.k]; if (k === 'S') raw.S[r.code] = r.data; else { raw[k].push(r.data); id.set(r.data, r.id); loai.set(r.data, k); }
   }
-  const D = L.moD(raw, ai); D.pg = id; D.loai = loai;
+  datSach(raw.S); const D = L.moD(raw, ai); D.pg = id; D.loai = loai;
   D.backup = () => { if (!D.doi.sao) D.saoCu = ['P', 'G'].flatMap((k) => D[k].map((x: any) => [k, J(x)])); D.doi.sao = true; }; return D;
 }
 
@@ -66,13 +67,13 @@ const nguoiLam = (p: P) => 'admin' + (p.nvId ? ':' + p.by : '');
 async function chay(c: Db, act: string, p: P, ghi: boolean): Promise<TraLoi | null> {
   const qt = L.laQT(act, p), ai = qt ? nguoiLam(p) : '', now = Date.now(); if (!ghi && !L.chiXem(act, p)) return null;
   let D = await moTaiTro(c, ai); if (L.can(D.S, now)) { if (!ghi) return null; L.chuanBi(D, now); await ghiTaiTro(c, D); D = await moTaiTro(c, D.ai || ai); }
-  const r = qt ? L.quanTri(act, p, D, now) : L.congKhai(act, p, D, now); if (!D.ban() || !L.lucGhi(act, r, p) || (act === 'exams' && p.dry === '1')) return r;
+  if (act === 'vhnew' && !D.S.nhap) return loi('Bản này không dùng trường demo. Bạn thêm trường thật ở Câu lạc bộ, phòng.');
+  const r = qt ? L.quanTri(act, p, D, now) : L.congKhai(act, p, D, now); if (r.demo && qt && !D.S.nhap) r.demo = []; if (!D.ban() || !L.lucGhi(act, r, p) || (act === 'exams' && p.dry === '1')) return r;
   if (!ghi) return null; await ghiTaiTro(c, D); return r;
 }
 
 /* Leader gọi (nhan-vien.ts): việc không đụng chính sách làm luôn, phần đụng chính sách trả ở xin để ghi vào policy_requests. tt: Leader tài trợ */
 export async function soanTaiTro(c: Db, act: string, p: P, tt: boolean): Promise<{ r: TraLoi; xin?: { t: string; d: any } }> {
-  if (!(await giuMa(c))) return { r: loi('old') };
   const now = Date.now(), D = await moTaiTro(c, nguoiLam(p)), S = L.soanLam(act, p, D, now, tt); if (S.error) return { r: S as TraLoi };
   let r: TraLoi = { ok: true }; if (S.lam) { r = L.quanTri(S.lam.act, S.lam.p, D, now); if (!r.ok) return { r }; }
   let xin; if (S.xin) { const X = L.soanXin(S.xin(r.id), S.lam ? L.moD(JSON.parse(J({ T: D.T, C: D.C, L: D.L, A: D.A, P: D.P, G: D.G, S: D.S })), '') : await moTaiTro(c, ''), now); if (!X.ok) return { r: X }; xin = { t: X.t, d: X.d }; } /* chạy thử trên bản chép: sai thì không ghi gì cả */
@@ -80,17 +81,12 @@ export async function soanTaiTro(c: Db, act: string, p: P, tt: boolean): Promise
 }
 /* Người duyệt đồng ý: chạy lệnh đã soạn, nhật ký ghi cả người soạn lẫn người duyệt */
 export async function duyetTaiTro(c: Db, d: any, ai: string): Promise<TraLoi> {
-  if (!(await giuMa(c))) return loi('old'); const D = await moTaiTro(c, 'admin:' + ai), r = L.duyetXin(d, D, Date.now()); if (r.ok) await ghiTaiTro(c, D); return r.ok ? { ok: true } : r;
+  const D = await moTaiTro(c, 'admin:' + ai), r = L.duyetXin(d, D, Date.now()); if (r.ok) await ghiTaiTro(c, D); return r.ok ? { ok: true } : r;
 }
 
 export async function taiTro(p: P): Promise<TraLoi> {
   const act = p.action.replace(/^mentor_afi_/, ''), sai = L.soatVao(act, p); if (sai) return sai;
   if (L.laQT(act, p) && !laQuanTri(p.key)) { await cho(1200); return loi('key'); }
-  if (!(await giuMa(db))) {
-    if (L.laQT(act, p)) return loi('old'); if (p.qua === '1') return loi('net'); /* hai bản cùng không giữ mã: dừng, không gọi vòng */
-    const { key: _k, _ip, ...q } = p;
-    try { return await (await fetch(SHEET, { method: 'POST', body: new URLSearchParams({ ...q, qua: '1' }), signal: AbortSignal.timeout(20000) })).json(); } catch { return loi('net'); }
-  }
   if (act === 'nhatky') return nhatKy(p);
   const r = await chay(db, act, p, false); if (r && (r.error === 'code' || r.error === 'tok')) await cho(700); /* dò mã thì chậm lại */
   return r || (await giaoDich('tai-tro', async (c) => (await chay(c, act, p, true))!));
@@ -98,6 +94,6 @@ export async function taiTro(p: P): Promise<TraLoi> {
 
 /* Học viên được cấp lại mật khẩu: bỏ dấu mật khẩu cũ trên các mã của số này (tai-khoan.ts gọi) */
 export async function quenTaiTro(phone: string) {
-  try { if (await giuMa(db)) await giaoDich('tai-tro', async (c) => { const D = await moTaiTro(c, 'quen-mat-khau'); L.quen(D, phone); if (D.ban()) await ghiTaiTro(c, D); }); }
+  try { await giaoDich('tai-tro', async (c) => { const D = await moTaiTro(c, 'quen-mat-khau'); L.quen(D, phone); if (D.ban()) await ghiTaiTro(c, D); }); }
   catch (e: any) { console.error('Tài trợ: chưa bỏ được mật khẩu cũ', e?.code || ''); } /* vẫn cấp được mật khẩu; trung tâm mở máy ở trang Tài trợ */
 }

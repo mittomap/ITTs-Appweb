@@ -300,7 +300,7 @@ Còn phải làm:
 ## Tài trợ thành viên: việc trước khi chạy thật (22/12/2026)
 
 - **Tài khoản trên máy chủ:** khóa được tài trợ đang mở trong trình duyệt, nên người rành kỹ thuật tự mở được, đổi trình duyệt phải kích hoạt lại. Có đăng nhập thật (P0) thì suất gắn vào tài khoản, bỏ đếm máy. Luật tài trợ của bản PostgreSQL dùng chung file với bản Google Sheet (docs/luong/afi.md mục Máy chủ).
-- **Chuyển mã sang PostgreSQL (31/12/2026):** lúc chuyển hẳn, đặt `AFI_DICH` ở Apps Script trước khi xuất Sheet, để không mã nào dùng được ở cả hai bản. Ba bước ở docs/luong/afi.md mục Máy chủ. Trước đó bản Vercel tự chuyển tiếp về Sheet.
+- **Chuyển mã sang PostgreSQL (31/12/2026):** lúc chuyển hẳn, đặt `AFI_DICH` ở Apps Script trước khi xuất Sheet, để không mã nào dùng được ở cả hai bản. Ba bước ở docs/luong/afi.md mục Máy chủ. Từ 02/01/2027 bản Vercel không hỏi sang Sheet nữa, mỗi bản giữ mã riêng.
 - **Xóa hai trường demo và tắt nút điền mã nhanh:** xem dòng 15a3 ở bảng trên.
 - **OTP số điện thoại:** mã gắn với số người dùng tự khai lúc tạo tài khoản. Có OTP thì xác nhận đúng chủ số, hết cảnh gõ nhầm. Không dùng để cấm bán suất (anh cho phép, docs/luong/afi.md mục Luật).
 - **Xác nhận thanh toán từ cổng:** mức dưới 100% đang tin app báo "đã trả". Có cổng thật thì chỉ webhook được đặt `paidAt`.

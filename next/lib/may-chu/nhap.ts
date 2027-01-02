@@ -81,7 +81,7 @@ export async function nhap(f: TepXuat, lai = false): Promise<{ tab: string; shee
     for (const [t, n] of [['employees', 'employee_number'], ['sponsor_members', 'member_number']]) await c.query(`select setval(pg_get_serial_sequence('${t}', '${n}'), (select coalesce(max(${n}), 0) + 1 from ${t}), false)`);
     for (const o of doc(f, 'Tai khoan')) if (ma.has(o.tv)) await c.query('update students set advisor_id = $2 where account_id = $1', [tk.get(o.phone), o.tv]);
     for (const o of doc(f, 'Cho duyet')) await c.query('insert into policy_requests (id, kind, title, data, status, requested_by, reviewer_name, review_note, reviewed_at, created_at) values ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10)', [o.id, o.loai, o.t, JSON.stringify(o.d), o.st, tk.get(o.ai), o.duyet || '', o.ly || '', luc(o.luc), luc(o.at)]);
-    if (giuTaiTro) { /* Sheet không giữ mã thì máy chủ này vẫn chuyển tiếp về Sheet (tai-tro.ts) */
+    if (giuTaiTro) { /* Sheet không giữ mã thì máy chủ này bắt đầu trống (tai-tro.ts) */
       const D = await moTaiTro(c, ''); for (const { _r, k, x, id } of doc(f, 'Tai tro ho so')) { if (k === 'S') D.set(id, x); else D.add(k, x); }
       for (const { _r, ...x } of doc(f, 'Tai tro ma')) D.add('G', x); await ghiTaiTro(c, D);
       for (const { _r, ...x } of doc(f, 'Tai tro nhat ky')) await ghiNhatKy(c, x);
