@@ -21,10 +21,10 @@
      that: đơn vị dùng thật, chỉ điền mã do chính nút này lấy (ghi chú Xem thử), không đụng mã trưởng nhóm lấy sẵn để gửi. Trước khi mở bán lọc theo ghi chú này để thu hồi */
   const DEMO = [{ id: 'van-hien', name: 'Văn Hiến', tok: 'TN-SMVH-2026-SAOM' }, { id: 'van-lang', name: 'Văn Lang', tok: 'TN-VLUV-2026-CLBA' }, { id: 'itts', name: 'ITTs', tok: 'TN-ITTS-2026-TUVA', that: 1 }];
   const isOld = (c) => /^DEMO[A-Z0-9]{4}$/.test(codeOf(c)); /* DEMO....: mã thử đời đầu, chỉ còn để dọn */
-  /* Nơi nào đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app */
-  let asked = false, coDemo = DEMO.map((d) => d.id); const datDemo = (L) => { if (L.length === coDemo.length) return; coDemo = L; if (A.rerenderView) A.rerenderView(); };
-  const demoDs = () => { if (cfg().demo === false || A.selling()) return []; if (!asked) { asked = true; send('ping').then((r) => { if (r.ok && Array.isArray(r.demo)) datDemo(coDemo.filter((x) => r.demo.includes(x))); }); } return DEMO.filter((d) => coDemo.includes(d.id)); };
-  const sampleCode = (id) => { const d = DEMO.find((x) => x.id === id) || DEMO[0], tok = d.tok; return send('me', { tok }).then((r) => { if (r.error === 'tok') { datDemo(coDemo.filter((x) => x !== d.id)); return { ok: false, error: 'het' }; } if (!r.ok) return r;
+  /* Nơi nào đã bị xóa thì tự ẩn nút, không chờ Xuất bản. Hỏi máy chủ một lần mỗi lượt mở app. Máy chủ PostgreSQL bắt đầu không có trường demo, nên ở đó chờ trả lời rồi mới hiện nút */
+  let asked = false, coDemo = null; const coNut = () => coDemo || (coDemo = /script\.google\.com/.test(api()) ? DEMO.map((d) => d.id) : []), datDemo = (L) => { if (L.length === coNut().length) return; coDemo = L; if (A.rerenderView) A.rerenderView(); };
+  const demoDs = () => { if (cfg().demo === false || A.selling()) return []; if (!asked) { asked = true; send('ping').then((r) => { if (r.ok && Array.isArray(r.demo)) datDemo(DEMO.map((d) => d.id).filter((x) => r.demo.includes(x))); }); } return DEMO.filter((d) => coNut().includes(d.id)); };
+  const sampleCode = (id) => { const d = DEMO.find((x) => x.id === id) || DEMO[0], tok = d.tok; return send('me', { tok }).then((r) => { if (r.error === 'tok') { datDemo(coNut().filter((x) => x !== d.id)); return { ok: false, error: 'het' }; } if (!r.ok) return r;
     const now = Date.now(), N = r.grants.filter((g) => g.mine && g.st === 'new' && !g.held && (!d.that || g.nt === 'Xem thử') && (!g.until || g.until - now > 864e5)), G = N[Math.floor(Math.random() * N.length)]; if (G) return { ok: true, c: G.c };
     const c = r.clubs.find((x) => !x.shut && Object.values(x.left).some((n) => n > 0)), p = c && r.progs.find((x) => !x.shut && c.left[x.id] > 0); return p ? send('give', Object.assign({ tok, prog: p.id, clb: c.id, n: 1 }, d.that ? { note: 'Xem thử' } : {})).then((q) => (q.ok ? { ok: true, c: q.grants.find((g) => q.added.includes(g.id)).c } : q)) : { ok: false, error: 'het' }; }); };
 
