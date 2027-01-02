@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu 088acd6e162aea6b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Trang quản trị, Cổng Mentor viết bằng React, mã nguồn: next/man/quan-tri · dấu e67b666e2edffb04 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -721,7 +721,7 @@
       if (c === "skill") return Qt.SKILL[v] || v;
       if (c === "kind") return Qt.KIND[v] || v;
       if ((Qt.TOURISH(key) || key === "CHEP") && Qt.enumOf(key, c)[1]) return Qt.enumOf(key, c)[1][v] || v;
-      if (typeof v === "boolean") return v ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: Qt.SVG('<path d="M5 12l5 5L20 7"/>', 16) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "–" });
+      if (typeof v === "boolean") return v ? /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_html3.Html, { h: A.icon.check(16) }) : /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(import_jsx_runtime4.Fragment, { children: "–" });
       if (typeof v === "number" && /price/i.test(c))
         return A.money(v) + (key === "APP_PLANS" && r.priceBy ? Object.keys(r.priceBy).filter((e) => r.priceBy[e] !== "" && r.priceBy[e] != null).map((e) => " · " + e + " " + A.money(+r.priceBy[e])).join("") : "");
       if (c === "a" && typeof v === "number") return "ABCDEFGH"[v] || v;

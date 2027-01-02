@@ -2,6 +2,10 @@
 
 Mỗi ngày làm việc một mục, mới ở trên, ngắn: đổi gì, chi tiết ở đâu, còn dở gì. Repo công khai: không ghi mật khẩu, số điện thoại, đường dẫn Quản trị web. Nội dung lấy từ OLMS có nhật ký riêng: `docs/olms-nhat-ky.md`.
 
+## 2/1/2027
+
+- [app][web] **Đổi toàn bộ icon nét sang Tabler của react-icons** (anh yêu cầu): app, trang quản trị, Cổng Mentor, web, Quản trị web. Vẫn một màu, nét 2, màu menu giữ nguyên. Hình nằm ở một bảng `src/icon-bang.json`; docs/10 mục 94.
+
 ## 1/1/2027
 
 - [app] **Một cách đăng nhập cho mọi người** (anh yêu cầu): trang quản trị và Cổng Mentor cùng một kiểu form, tên đăng nhập là số điện thoại, chức danh gắn theo tài khoản. Có nút tạo tài khoản Giám đốc đầu tiên; tạo xong thì tên admin dùng chung đóng lại. Mã Mentor cũ còn vào được. Chờ: Mentor nào cũng có tài khoản thì bỏ mã cũ. docs/luong/quan-tri.md mục Cửa vào, docs/03 mục Mã cài đặt.

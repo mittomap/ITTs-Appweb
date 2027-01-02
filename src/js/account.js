@@ -178,7 +178,7 @@
      để trống = các khóa chưa mua nằm sau khóa cao nhất đã có trong lộ trình mỗi kỳ thi (đi cho hết lộ trình). recoMax = tối đa bao nhiêu khóa. */
   A.bestLabel = () => (A.UI_TEXT || {}).bestLabel || 'Nên chọn';
   /* Dấu gợi ý trên dòng chọn gói (chọn liên quan đến tiền): nhãn viên nhỏ có ngôi sao NẰM TRONG nhãn, cạnh tên gói, đi cùng dòng. Không huy hiệu tròn đè góc dòng (bỏ 17/12/2026, lơ lửng khi rê chuột). Chọn nội dung (tab, bộ lọc) không dùng ngôi sao. docs/10 mục 11 */
-  A.bestMark = () => `<i class="sh-best not-italic text-12 font-bold px-2 py-0.5 ml-1.5 rounded-full bg-grnT text-grnI [vertical-align:2px] whitespace-nowrap inline-flex items-center gap-1"><svg viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg>${A.esc(A.bestLabel())}</i>`;
+  A.bestMark = () => `<i class="sh-best not-italic text-12 font-bold px-2 py-0.5 ml-1.5 rounded-full bg-grnT text-grnI [vertical-align:2px] whitespace-nowrap inline-flex items-center gap-1">${A.icon.sao(11)}${A.esc(A.bestLabel())}</i>`;
   A.recoCourses = () => {
     const U = A.UPSELL || {}, C = A.COURSES || [], P = A.PATHS || {}, max = Math.max(0, +U.recoMax || 0);
     if (U.recoOn === false || !max) return [];
@@ -309,7 +309,7 @@
     return out;
   };
 
-  const plusSvg = (s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
+  const plusSvg = (s = 22) => A.icon.plus(s);
   const state = (left) => left <= 0 ? ['t-red', 'Đã hết hạn'] : left <= 30 ? ['t-amb', 'Sắp hết hạn'] : ['t-grn', 'Đang hoạt động'];
 
   /* Mentor theo ngày, tháng: A.MENTOR_UNITS (data/ban.js), A.mentorPk (ban.js). Gói lẻ khác của Mentor: đang không bán gói nào (gói chấm 10 bài 2.000.000đ bỏ ngày 29/12/2026, chấm chữa bài nay là một mục của buổi học, A.TUTOR) */

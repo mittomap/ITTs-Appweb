@@ -90,46 +90,12 @@
   const draftKeys = () => nvHan() ? [] : KEYS.filter((k) => k in DRAFT && !same(DRAFT[k], base(k)));
 
   /* ---------------- Cấu trúc menu ---------------- */
-  const SVG = (d, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const IC = {
-    video: SVG('<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3"/>'),
-    eye: SVG('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
-    eyeOff: SVG('<path d="M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.6 3.5M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7c1.8 0 3.4-.5 4.8-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/>'),
-    dash: SVG('<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>'),
-    course: SVG('<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7"/>'),
-    test: SVG('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>'),
-    vocab: SVG('<rect x="3" y="5" width="13" height="15" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v13"/>'),
-    module: SVG('<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><path d="M17 13v8M13 17h8"/>'),
-    price: SVG('<path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>'),
-    buddy: SVG('<circle cx="12" cy="13" r="8"/><path d="M9 12h.01M15 12h.01M9.5 16a3.5 3.5 0 0 0 5 0M12 5c0-2 1.5-3 3-3"/>'),
-    sys: SVG('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
-    search: SVG('<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>', 16),
-    plus: SVG('<path d="M12 5v14M5 12h14"/>', 16),
-    copy: SVG('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>', 15),
-    trash: SVG('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>', 15),
-    up: SVG('<path d="M12 19V5M6 11l6-6 6 6"/>', 15),
-    down: SVG('<path d="M12 5v14M6 13l6 6 6-6"/>', 15),
-    edit: SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/>', 15),
-    menu: SVG('<path d="M4 6h16M4 12h16M4 18h16"/>', 20),
-    ext: SVG('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>', 15),
-    undo: SVG('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>', 15),
-    chat: SVG('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>'),
-    chev: SVG('<path d="M9 6l6 6-6 6"/>', 15),
-    flag: SVG('<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>'),
-    pace: SVG('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M10 2h4"/>'),
-    guide: SVG('<path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/>'),
-    help: SVG('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6"/><path d="M12 17.3h.01"/>'),
-    nguoi: SVG('<circle cx="12" cy="8" r="4"/><path d="M4 21c.6-4 3.8-6 8-6s7.4 2 8 6"/>'),
-    reg: SVG('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/><path d="M15 17l1.5 1.5L19 16"/>'),
-    inbox: SVG('<path d="M3 13h5l1.5 3h5L16 13h5"/><path d="M5.5 5h13L21 13v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6z"/>'),
-    users: SVG('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>'),
-    logout: SVG('<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="M10 16l-4-4 4-4M6 12h10"/>', 18),
-    cal: SVG('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>')
+  /* Hình của trang quản trị lấy từ bộ icon chung (A.icon, bảng src/icon-bang.json); cùng việc với app thì cùng hình */
+  const I = A.icon, IC = {
+    video: I.video(18), eye: I.eye(18), eyeOff: I.eyeOff(18), dash: I.dash(18), course: I.book(18), test: I.test(18), vocab: I.cards(18), module: I.grid(18), price: I.tag(18), buddy: I.be(18), sys: I.gear(18), search: I.search(16), plus: I.plus(16), copy: I.copy(15), trash: I.trash(15), up: I.up(15), down: I.xuong(15), edit: I.edit(15), menu: I.menu(20), ext: I.ext(15), undo: I.undo(15), chat: I.chat(18), chev: I.next(15), flag: I.flag(18), pace: I.speed(18), guide: I.guide(18), help: I.help(18), nguoi: I.user(18), reg: I.reg(18), inbox: I.inbox(18), users: I.users(18), logout: I.logout(18), cal: I.calendar(18), ma: I.ma(18), chu: I.chu(18)
   };
-  /* Hình dùng chung với app (A.icon) cho các mục con của menu; mã giảm giá, chữ chỉ có ở đây */
+  /* Hình dùng chung với app (A.icon) cho các mục con của menu */
   ['card', 'alert', 'cap', 'timer', 'cards', 'check', 'info', 'bank', 'wallet', 'sparkle', 'clock', 'award', 'layers', 'bulb', 'phone', 'shield', 'resize', 'share', 'chart'].forEach((k) => { if (!IC[k] && A.icon[k]) IC[k] = A.icon[k](18); });
-  IC.ma = SVG('<path d="M3 9V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v3a3 3 0 0 0 0 6v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a3 3 0 0 0 0-6z"/><path d="M14 5v3M14 11v2M14 16v3"/>');
-  IC.chu = SVG('<path d="M5 7V4h14v3M12 4v16M9 20h6"/>');
   /* Lời giới thiệu trang: chỉ hiện câu đầu, phần hướng dẫn dài gập vào “Xem cách dùng” để đầu trang gọn. */
   const SECTIONS = [
     { g: 'Hôm nay', ic: 'dash', items: [
@@ -1178,7 +1144,7 @@
   /* Phần vẽ (next/man/quan-tri) đọc dữ liệu, nhãn và gọi việc qua A.qtr; biến có thể đổi thì đọc, ghi thẳng vào biến ở đây */
   A.qtr = {
     APP_URL, CODES, CST, DATEK, DEF, EMBED, F, FGROUPS, IC, KEYS, KEY_HELP, KEY_NAME, KIND, LK, LONG, MOD_NOTE, MOD_TABS, MOVED, OLD_NAMES, OPTNUM,
-    PK, PORTAL, PUB, QUICK, RP, RST, SEC, SECTIONS, SKILL, STUDIO_KEYS, SVG, TAB_OF, TODO, TODO_N, TOURISH, VIEC, W, WIDE, XB, appHref, appTarget,
+    PK, PORTAL, PUB, QUICK, RP, RST, SEC, SECTIONS, SKILL, STUDIO_KEYS, TAB_OF, TODO, TODO_N, TOURISH, VIEC, W, WIDE, XB, appHref, appTarget,
     base, count, courseList, courseName, crumbLabel, ctxOf, dirtyKeys, drName, draftKeys, dtx, embCls, embTx, enc, enumOf, fid, fieldLabel, fixedKeys,
     get, isMap, isScalar, keyLabel, laNgay, match, merged, modIds, modName, modTabs, mpNavN, mqMsg, mqN, navKeys, navOn, navOpenG, ngay, norm,
     paceSample, pat, readJSON, render, rerender, rpAll, rpApi, rpCourse, rpEdit, rpKey, rpLoad, same, secHref, secOfKey, shown, snaps, splitLabel,

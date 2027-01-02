@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 088acd6e162aea6b */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu e67b666e2edffb04 */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -212,11 +212,6 @@
     const s = import_app3.A.store.get();
     return s.notebook = s.notebook || {};
   };
-  var Cong = () => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("svg", { width: 20, height: 20, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M12 5v14M5 12h14" }) });
-  var Loa = () => /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("svg", { width: 18, height: 18, viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M4 9h4l5-4v14l-5-4H4z" }),
-    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: "M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12", fill: "none", stroke: "currentColor", strokeWidth: 2, strokeLinecap: "round" })
-  ] });
   var locNho = "all";
   var timNho = "";
   var CAP = ["A1", "A2", "B1", "B2", "C1", "C2"];
@@ -318,7 +313,7 @@
               "aria-label": nhanDu,
               title: nhanDu,
               onClick: (e) => doiHet(e.currentTarget),
-              children: du2 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "check", s: 18 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Cong, {})
+              children: du2 ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "check", s: 18 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "plus", s: 20 })
             }
           ) }),
           ["Từ", "Hình", "Nghĩa tiếng Anh", "Nghĩa tiếng Việt", "Cấp độ", "Trái nghĩa", "Đồng nghĩa", "Ví dụ"].map((x) => /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("th", { children: x }, x))
@@ -334,7 +329,7 @@
                 "aria-pressed": co,
                 "aria-label": `${co ? "Bỏ khỏi" : "Thêm vào"} sổ tay: ${w}`,
                 onClick: (e) => doi(w, e.currentTarget),
-                children: co ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "check", s: 18 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Cong, {})
+                children: co ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "check", s: 18 }) : /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "plus", s: 20 })
               }
             ) }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "c-word", children: /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("div", { className: "vt-w flex items-center justify-between gap-2.5 [&_b]:block [&_b]:text-18 [&_b]:text-ink [&_em]:not-italic [&_em]:font-semibold [&_em]:text-mute [&_em]:text-15 max-759:[&_b]:text-17", children: [
@@ -345,7 +340,7 @@
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("span", { className: "ipa", children: ipa })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "vt-say", "data-say": w, "aria-label": "Nghe " + w, onClick: () => import_app3.A.tts.play(w), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(Loa, {}) })
+              /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("button", { className: "vt-say", "data-say": w, "aria-label": "Nghe " + w, onClick: () => import_app3.A.tts.play(w), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.Icon, { ve: "volume", s: 18 }) })
             ] }) }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { className: "c-img", children: hinh ? /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(import_chung3.AnhKho, { u: hinh, w: 256, cls: "vt-pic", alt: "Hình minh họa " + w }) : null }),
             /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("td", { "data-h": "Nghĩa (Anh)", className: "c-en", children: en }),
@@ -13680,20 +13675,9 @@
   var import_chung61 = __toESM(require_chung());
   var import_html31 = __toESM(require_html());
   var import_jsx_runtime50 = __toESM(require_jsx_runtime());
-  var net = {
-    width: 18,
-    height: 18,
-    viewBox: "0 0 24 24",
-    fill: "none",
-    stroke: "currentColor",
-    strokeWidth: 2,
-    strokeLinecap: "round",
-    strokeLinejoin: "round",
-    "aria-hidden": true
-  };
-  var MuiXuong = ({ s = 18 }) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("svg", { ...net, width: s, height: s, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("path", { d: "M6 9l6 6 6-6" }) });
-  var MuiTrai = () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("svg", { ...net, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("path", { d: "M15 18l-6-6 6-6" }) });
-  var DauX = () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("svg", { ...net, width: 20, height: 20, children: /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("path", { d: "M18 6L6 18M6 6l12 12" }) });
+  var MuiXuong = ({ s = 18 }) => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: "down", s });
+  var MuiTrai = () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: "prev", s: 18 });
+  var DauX = () => /* @__PURE__ */ (0, import_jsx_runtime50.jsx)(import_chung61.Icon, { ve: "x", s: 20 });
   var LoaiPhan = ({ p: p2 }) => {
     const t9 = import_app58.A.partType(p2);
     return t9 ? /* @__PURE__ */ (0, import_jsx_runtime50.jsx)("em", { className: "ptype not-italic inline-flex items-center px-2 py-0.25 rounded-full text-12 font-bold tracking-[.02em] normal-case [vertical-align:1px] ml-1 text-[color:var(--pc)] bg-[color:var(--pb)] pt-" + loaiPhan(p2), children: t9 }) : null;

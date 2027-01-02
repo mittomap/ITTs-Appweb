@@ -22,20 +22,8 @@
   /* Danh sách để thêm dòng vào; câu chưa có danh sách đó thì tạo, không thì bấm Thêm không ăn */
   const dsO = (p) => { if (!Array.isArray(gv(p))) sv(p, []); return gv(p) || []; };
   const S = (p, d = '') => (v => (v == null ? d : v))(gv(p));
-  const SV = (s) => `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s}</svg>`;
-  const I = {
-    plus: SV('<path d="M12 5v14M5 12h14"/>'), copy: SV('<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>'),
-    trash: SV('<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>'), left: SV('<path d="M15 18l-6-6 6-6"/>'), right: SV('<path d="M9 6l6 6-6 6"/>'),
-    up: SV('<path d="M12 19V5M6 11l6-6 6 6"/>'), down: SV('<path d="M12 5v14M6 13l6 6 6-6"/>'), grip: SV('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>'),
-    undo: SV('<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/>'), redo: SV('<path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/>'),
-    warn: SV('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/>'), ok: SV('<path d="M5 12l5 5L20 7"/>'), x: SV('<path d="M18 6L6 18M6 6l12 12"/>'),
-    phone: SV('<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>'), desk: SV('<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>'),
-    eye: SV('<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'), side: SV('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>'),
-    move: SV('<path d="M5 12h14M13 6l6 6-6 6"/>'), file: SV('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 18v-6M9 15l3-3 3 3"/>'),
-    paste: SV('<rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6"/>'), reload: SV('<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>'),
-    pin: SV('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>'),
-    back: SV('<path d="M15 18l-6-6 6-6"/>'), chev: SV('<path d="M9 6l6 6-6 6"/>'), chevd: SV('<path d="M6 9l6 6 6-6"/>'), dl: SV('<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>')
-  };
+  /* Hình lấy từ bộ icon chung (A.icon, bảng src/icon-bang.json) */
+  const I = { plus: A.icon.plus(16), copy: A.icon.copy(16), trash: A.icon.trash(16), left: A.icon.prev(16), right: A.icon.next(16), up: A.icon.up(16), down: A.icon.xuong(16), grip: A.icon.grip(16), undo: A.icon.undo(16), redo: A.icon.redoR(16), warn: A.icon.alert(16), ok: A.icon.check(16), x: A.icon.x(16), phone: A.icon.mobile(16), desk: A.icon.desk(16), eye: A.icon.eye(16), side: A.icon.side(16), move: A.icon.toi(16), file: A.icon.fileUp(16), paste: A.icon.paste(16), reload: A.icon.reload(16), pin: A.icon.timer(16), back: A.icon.prev(16), chev: A.icon.next(16), chevd: A.icon.down(16), dl: A.icon.dl(16) };
 
   /* ---------------- Question template trong buổi học (theo tài liệu đặc tả, src/js/qt.js) ---------------- */
   const QL = A.qt ? A.qt.LIST : [], QP = A.qt ? A.qt.PAGES : [];
