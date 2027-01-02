@@ -47,7 +47,7 @@
 
   /* ---------- Trang Nhân viên ---------- */
   const X = { ds: null, doi: [], lon: 0, toi: '', err: '', busy: false, at: 0, khoa: false }, on = (id) => (U() ? U().route() : '') === id, ve = (id) => { if (on(id)) U().rerender(); };
-  const tai = () => { if (!ls(KEY)) return Promise.resolve(); X.busy = true; X.err = ''; return send('ds').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) Object.assign(X, { ds: r.ds.map((x) => Object.assign({}, x, { sdt: tenDn(x.sdt) })), doi: r.doi, lon: r.lon, toi: r.toi }); else X.err = r.error || 'net'; ve('nhanvien'); }); };
+  const tai = () => { if (!ls(KEY)) return Promise.resolve(); X.busy = true; X.err = ''; return send('ds').then((r) => { X.busy = false; X.at = Date.now(); if (r.ok) Object.assign(X, { ds: (r.ds || []).map((x) => Object.assign({}, x, { sdt: tenDn(x.sdt) })), doi: r.doi, lon: r.lon, toi: r.toi }); else X.err = r.error || 'net'; ve('nhanvien'); }); };
   const mo = () => { if (ls(KEY) && !X.busy && X.err !== 'key' && (!X.ds ? !X.err : Date.now() - X.at > 60000)) tai(); };
   const chuc = (r) => r.vt + (r.ld ? '+' : ''), CAP = (k) => (k === 'director' ? 3 : k === 'admin' ? 2 : /\+$/.test(k) ? 1 : 0), nhom = (k) => { const g = k.replace('+', ''); return g === 'teacher' ? 'mentor' : g; };
   const duocSua = (r) => (X.lon || !CAP(chuc(r))) && r.id !== X.toi;

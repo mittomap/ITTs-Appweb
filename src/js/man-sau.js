@@ -1,4 +1,4 @@
-/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 707f3b35e43583c2 */
+/* FILE SINH RA (next/scripts/goi-man.mjs), không sửa tay. Các màn viết bằng React còn lại, mã nguồn: next/man/sau.ts · biểu tượng Fc*: Flat Color Icons (icons8, MIT) qua react-icons (MIT) · dấu 7676aaa7382a286f */
 "use strict";
 (() => {
   var __create = Object.create;
@@ -9493,10 +9493,10 @@
   var import_TheChan = __toESM(require_TheChan());
   var import_man29 = __toESM(require_man());
 
-  // node_modules/react-icons/lib/iconBase.mjs
+  // ../../app2/next/node_modules/react-icons/lib/iconBase.mjs
   var import_react27 = __toESM(require_react(), 1);
 
-  // node_modules/react-icons/lib/iconContext.mjs
+  // ../../app2/next/node_modules/react-icons/lib/iconContext.mjs
   var import_react26 = __toESM(require_react(), 1);
   var DefaultContext = {
     color: void 0,
@@ -9507,7 +9507,7 @@
   };
   var IconContext = import_react26.default.createContext && /* @__PURE__ */ import_react26.default.createContext(DefaultContext);
 
-  // node_modules/react-icons/lib/iconBase.mjs
+  // ../../app2/next/node_modules/react-icons/lib/iconBase.mjs
   var _excluded = ["attr", "size", "title"];
   function _objectWithoutProperties(e, t9) {
     if (null == e) return {};
@@ -9608,7 +9608,7 @@
     return IconContext !== void 0 ? /* @__PURE__ */ import_react27.default.createElement(IconContext.Consumer, null, (conf) => elem(conf)) : elem(DefaultContext);
   }
 
-  // node_modules/react-icons/fc/index.mjs
+  // ../../app2/next/node_modules/react-icons/fc/index.mjs
   function FcVideoCall(props) {
     return GenIcon({ "tag": "svg", "attr": { "version": "1", "viewBox": "0 0 48 48", "enableBackground": "new 0 0 48 48" }, "child": [{ "tag": "path", "attr": { "fill": "#4CAF50", "d": "M8,12h22c2.2,0,4,1.8,4,4v16c0,2.2-1.8,4-4,4H8c-2.2,0-4-1.8-4-4V16C4,13.8,5.8,12,8,12z" }, "child": [] }, { "tag": "polygon", "attr": { "fill": "#388E3C", "points": "44,35 34,29 34,19 44,13" }, "child": [] }] })(props);
   }
