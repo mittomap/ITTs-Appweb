@@ -81,7 +81,7 @@ export function nhanVien() {
     <div className="qtr-ph">
       <div>
         <h1>Nhân viên</h1>
-        <p className="qtr-mute">Mỗi người đăng nhập trang quản trị bằng số điện thoại của mình và chỉ thấy phần thuộc chức danh. Tài khoản admin là tài khoản có sẵn.</p>
+        <p className="qtr-mute">Mỗi người đăng nhập bằng số điện thoại của mình, chỉ thấy phần thuộc chức danh.</p>
       </div>
       {X.ds && !X.err ? (
         <div className="qtr-ra">
